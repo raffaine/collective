@@ -578,3 +578,86 @@ Lorsqu'une équipe fondatrice ($N_{s,\mathrm{cult}} = 4$ jardiniers de Rosemont�
   "col:hlcTimestampMs": 1805800000000
 }
 ```
+
+---
+
+## 5. Intention de récolte éthique du museau à la queue (*Ragoût de pattes*, *Cretons*, *Tourtière du Lac-Saint-Jean*, *Feijoada Completa* + *Feijoada* végane parallèle) et poissons des biomes fluviaux/maritimes (`HumaneNoseToTailAndBiomeFishHarvestIntent` / `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "agro": "https://w3id.org/collective/v1/agro#",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "agro:montageType",
+    "biomeProteinArchetype": "agro:biomeProteinArchetype",
+    "cafoFactoryConfinementBanned": "agro:cafoFactoryConfinementBanned",
+    "humanEdibleGrainFedMg": "agro:humanEdibleGrainFedMg",
+    "companionAnimalFoodOrHideUseBanned": "agro:companionAnimalFoodOrHideUseBanned",
+    "zeroLiveHaulSlaughterhouseTransportVerified": "agro:zeroLiveHaulSlaughterhouseTransportVerified",
+    "mobileOnPastureAbattoirUsed": "agro:mobileOnPastureAbattoirUsed",
+    "antiTraumaSeasonalRotationVerified": "agro:antiTraumaSeasonalRotationVerified",
+    "wholeAnimalNoseToTailUtilizationBp": "agro:wholeAnimalNoseToTailUtilizationBp",
+    "dietaryPluralismSeparateTrackVerified": "agro:dietaryPluralismSeparateTrackVerified",
+    "fifthQuarterZeroWasteRoutedVerified": "agro:fifthQuarterZeroWasteRoutedVerified",
+    "domesticCareTokenMinting": "agro:domesticCareTokenMinting",
+    "storageVolumeCm3": "agro:storageVolumeCm3",
+    "transportMassMg": "agro:transportMassMg",
+    "culinaryAndBiomeOutputs": "agro:culinaryAndBiomeOutputs",
+    "biomeTag": "agro:biomeTag",
+    "preparations": "agro:preparations",
+    "byproductHandoffs": "agro:byproductHandoffs"
+  },
+  "id": "urn:uuid:c8a91032-d4e5-4567-ef78-768594031207",
+  "type": "HumaneNoseToTailAndBiomeFishHarvestIntent",
+  "montageType": "HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50",
+  "biomeProteinArchetype": "NOSE_TO_TAIL_FEIJOADA_SILVOPASTURE",
+  "cafoFactoryConfinementBanned": true,
+  "humanEdibleGrainFedMg": 0,
+  "companionAnimalFoodOrHideUseBanned": true,
+  "zeroLiveHaulSlaughterhouseTransportVerified": true,
+  "mobileOnPastureAbattoirUsed": true,
+  "antiTraumaSeasonalRotationVerified": true,
+  "wholeAnimalNoseToTailUtilizationBp": 9800,
+  "dietaryPluralismSeparateTrackVerified": true,
+  "fifthQuarterZeroWasteRoutedVerified": true,
+  "domesticCareTokenMinting": 0,
+  "storageVolumeCm3": 210000,
+  "transportMassMg": 96000000,
+  "culinaryAndBiomeOutputs": [
+    {
+      "biomeTag": "SILVOPASTURE_HEARTH_FEIJOADA_AND_FIFTH_QUARTER",
+      "preparations": [
+        "QUEBECOIS_RAGOUT_DE_PATTES_DE_COCHON_CRETONS_ET_TOURTIERE_DU_LAC_SAINT_JEAN",
+        "BRAZILIAN_NOSE_TO_TAIL_FEIJOADA_COMPLETA_WITH_COUVE_ORANGE_FAROFA",
+        "PARALLEL_SEPARATE_GN11_VEGAN_MUSHROOM_AND_SMOKED_ROOT_FEIJOADA",
+        "SLOW_HEARTH_RABADA_OSSOBUCO_MOCOTO_AND_ZERO_NITRITE_COPA"
+      ],
+      "byproductHandoffs": [
+        "NU_VEGETABLE_BARK_TANNERY_HIDES",
+        "LAMBDA_ALPHA_REVERSIBLE_HIDE_GLUE_AND_HORN_BONE_CRAFT",
+        "MU_CHI_CALCINED_BONE_ASH_AND_TALLOW_SOAP_DUBBIN"
+      ]
+    },
+    {
+      "biomeTag": "OASIS_RIVER_AND_MARITIME_BIOMES",
+      "preparations": [
+        "SAINT_LAURENT_RIVER_OMBLE_DE_FONTAINE_DORE_JAUNE_ET_ESTURGEON",
+        "GASPESIE_MARITIME_MAQUEREAU_MORUE_ET_MOULES_DU_SAINT_LAURENT",
+        "RIVER_TAMBAQUI_NA_BRASA_PIRARUCU_DE_CASACA_AND_FISH_HEAD_PIRAO",
+        "MARITIME_MOQUECA_BAIANA_CAPIXABA_BOBO_AND_CALDEIRADA"
+      ],
+      "byproductHandoffs": [
+        "NU_STURGEON_SALMON_PIRARUCU_TAMBAQUI_TILAPIA_FISH_LEATHER_SKINS",
+        "GAMMA_MU_FISH_EMULSION_AND_SHELL_CALCIUM_SOIL_MINERALIZER"
+      ]
+    }
+  ]
+}
+```
+* **Relecture déterministe Étape 4 (`fr-ca`) :**
+  > *« Exécution de `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` (`wholeAnimalNoseToTailUtilizationBp : 9 800 bp` / `98,0 %`, `domesticCareTokenMinting : 0`, `storageVolumeCm3 : 210 000 cm³`, `transportMassMg : 96,00 kg`) :*
+  > *• **Portails éthiques et anti-trauma (`MAPAQ` / `RCCQ`) :** Vérifié `cafoFactoryConfinementBanned : true`, `humanEdibleGrainFedMg : 0`, `companionAnimalFoodOrHideUseBanned : true`, abattoir mobile sur pâturage (`zeroLiveHaulSlaughterhouseTransportVerified : true`), inspection vétérinaire `Scénario Chi` et rotation saisonnière anti-trauma volontaire `Scénario Sigma`.*
+  > *• **Museau à la queue et biomes fluviaux/maritimes du Québec et d'Oasis :** Préparation du **ragoût de pattes de cochon**, des **cretons**, de la **tourtière du Lac-Saint-Jean** et de la **Feijoada Completa** de la diaspora brésilienne (oreilles, pieds, queue, joue, langue, épaule + *couve*, orange, *farofa*) aux côtés d'une **Feijoada végane aux champignons boréaux et racines fumées dans des bacs `GN 1/1` isolés** (`dietaryPluralismSeparateTrackVerified : true`), ainsi que des poissons du Saint-Laurent et de Gaspésie (*omble de fontaine*, *doré jaune*, *esturgeon*, *maquereau*, *morue*, *moules du Saint-Laurent*) et des plats fluviaux/maritimes d'Oasis (*pirarucu de casaca*, *tambaqui na brasa*, *moqueca*, *pirão* zéro déchet).*
+  > *• **Remise zéro déchet du cinquième quartier :** Acheminement de 100 % des peaux et peaux de poisson vers le `Scénario Nu` (`0 mg Cr(VI)`/`PFAS`), colle de peau/corne/os vers `Lambda`/`Alpha`, et cendre osseuse/suif/calcium coquillier vers `Gamma`/`Chi`/`Mu`. »*

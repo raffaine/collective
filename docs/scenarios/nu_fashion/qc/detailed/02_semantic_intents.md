@@ -259,6 +259,82 @@ Chaque intention émise par `NuFiberShedTanneryAndLoomNode` (Domaine A) ou `NuEp
 }
 ```
 
+### 2.3 Montage 3 : `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` et `EthicalByproductAndBioLeatherSourcingIntent` (*Sous-produits zéro-abattage-pour-le-cuir et peaux de poisson, parité bio-cuirs végétaux/mycéliens sans plastique et cascade du cinquième quartier*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "anchorNodeClass": "col:anchorNodeClass",
+    "leatherSourcingTier": "col:leatherSourcingTier",
+    "slaughterSolelyForHideBanned": "col:slaughterSolelyForHideBanned",
+    "companionAnimalFoodOrHideUseBanned": "col:companionAnimalFoodOrHideUseBanned",
+    "hexavalentChromiumMg": "col:hexavalentChromiumMg",
+    "pfasMassMg": "col:pfasMassMg",
+    "plantAndMycelialLeatherParityGuaranteed": "col:plantAndMycelialLeatherParityGuaranteed",
+    "dietaryPluralismSeparateTrackVerified": "col:dietaryPluralismSeparateTrackVerified",
+    "fifthQuarterZeroWasteRoutedVerified": "col:fifthQuarterZeroWasteRoutedVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "parallelMaterialTracks": "col:parallelMaterialTracks",
+    "trackId": "col:trackId",
+    "feedstockOrigins": "col:feedstockOrigins",
+    "downstreamUses": "col:downstreamUses"
+  },
+  "id": "urn:uuid:b7f80921-c3d4-4456-df67-657483920106",
+  "type": "EthicalByproductAndBioLeatherSourcingIntent",
+  "montageType": "HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50",
+  "anchorNodeClass": "NuFiberShedTanneryAndLoomNode",
+  "leatherSourcingTier": "TIER_1_GAMMA_HUMANE_BYPRODUCT_AND_FISH_SKIN",
+  "slaughterSolelyForHideBanned": true,
+  "companionAnimalFoodOrHideUseBanned": true,
+  "hexavalentChromiumMg": 0,
+  "pfasMassMg": 0,
+  "plantAndMycelialLeatherParityGuaranteed": true,
+  "dietaryPluralismSeparateTrackVerified": true,
+  "fifthQuarterZeroWasteRoutedVerified": true,
+  "storageVolumeCm3": 148000,
+  "transportMassMg": 42500000,
+  "parallelMaterialTracks": [
+    {
+      "trackId": "BYPRODUCT_VEGETABLE_AND_FISH_SKIN_TANNERY",
+      "feedstockOrigins": [
+        "GAMMA_QUEBEC_PASTURE_PORK_BEEF_CERVID_AND_FEIJOADA_BYPRODUCT_HIDES",
+        "GAMMA_RIVER_MARITIME_STURGEON_SALMON_PIRARUCU_TAMBAQUI_TILAPIA_SKINS",
+        "ETA_HEMLOCK_OAK_SPRUCE_BARK_TANNINS_AND_CENSUS_CAPPED_CULL_HIDES",
+        "MU_URBAN_UNBUILDING_RECLAIMED_FULL_GRAIN_LEATHER"
+      ],
+      "downstreamUses": [
+        "NU_GOODYEAR_WELT_BOOTS_AND_T3_FOUNDRY_PPE",
+        "LAMBDA_REVERSIBLE_HIDE_GLUE_AND_BONE_GUITAR_NUTS",
+        "ALPHA_JOINERY_GLUE_AND_HORN_TOOL_HANDLES",
+        "CHI_MU_TALLOW_BOOT_DUBBIN_AND_SOVEREIGN_SOAP"
+      ]
+    },
+    {
+      "trackId": "PLASTIC_FREE_PLANT_AND_MYCELIAL_BIO_LEATHER_PARITY",
+      "feedstockOrigins": [
+        "ETA_XI_BARK_TANNED_GANODERMA_MYCELIUM_MATS",
+        "GAMMA_QUEBEC_APPLE_POMACE_AND_RENEWABLE_CORK_SHEETS",
+        "GAMMA_NU_WAXED_HEMP_FLAX_LINEN_BIO_LEATHER_COMPOSITES"
+      ],
+      "downstreamUses": [
+        "NU_VEGAN_GOODYEAR_WELT_BOOTS_BELTS_AND_PPE_PARITY"
+      ]
+    }
+  ]
+}
+```
+* **Relecture déterministe Étape 4 (`fr-ca`) :**
+  > *« Exécution de `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` (`storageVolumeCm3 : 148 000 cm³`, `transportMassMg : 42,50 kg`, `hexavalentChromiumMg : 0 mg`, `pfasMassMg : 0 mg`) :*
+  > *• **Zéro abattage pour le cuir et mur animaux de compagnie (`slaughterSolelyForHideBanned : true`, `companionAnimalFoodOrHideUseBanned : true`) :** Tannage des sous-produits de pâturage du Québec (porc, bœuf, cervidés) et peaux de poissons fluviaux/maritimes (*esturgeon*, *saumon*, *pirarucu*, *tambaqui*, *tilapia*) du `Scénario Gamma`, des peaux de prélèvements encadrés du `Scénario Êta` et du cuir pleine fleur récupéré du `Scénario Mu` strictement dans des bains de tanins d'écorce de **pruche, chêne et épinette** du `Scénario Êta` ou de tannage à la graisse.*
+  > *• **Parité bio-cuirs végétaux/mycéliens sans plastique (`plantAndMycelialLeatherParityGuaranteed : true`, `dietaryPluralismSeparateTrackVerified : true`) :** Exploitation parallèle des pistes mycélium tanné à l'écorce, bio-cuir de marc de pomme du Québec, liège et toile cirée de lin/chanvre (`0` plastique PU/PVC) avec lentilles d'Atelier séparées par défaut pour les résidents véganes, végétariens et jaïns.*
+  > *• **Cinquième quartier zéro déchet (`fifthQuarterZeroWasteRoutedVerified : true`) :** Acheminement des retailles vers la colle de peau réversible de lutherie/ébénisterie (`Lambda`/`Alpha`), du suif vers la graisse à bottes/savon (`Nu`/`Chi`/`Mu`) et des os/cornes vers les boutons et sillets (`Alpha`/`Nu`/`Lambda`). »*
+
 ---
 
 ## 3. Intentions de cycle de vie autopoïétique du nœud et des ontologies (`v3.3`)

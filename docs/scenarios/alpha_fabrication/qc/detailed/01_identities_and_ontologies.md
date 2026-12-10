@@ -175,6 +175,14 @@ flowchart TD
     "LifecycleRepairIntent": "alpha:LifecycleRepairIntent",
     "ToolCustodyLeaseIntent": "alpha:ToolCustodyLeaseIntent",
     "PersonalSlotIntent": "alpha:PersonalSlotIntent",
+    "GlassCeramicAndBioFiberFabricationIntent": "alpha:GlassCeramicAndBioFiberFabricationIntent",
+    "fabricationMaterialModality": { "@id": "alpha:fabricationMaterialModality", "@type": "xsd:string" },
+    "leadCadmiumLeachateUg": { "@id": "alpha:leadCadmiumLeachateUg", "@type": "xsd:long" },
+    "borosilicateThermalShockDeltaMk": { "@id": "alpha:borosilicateThermalShockDeltaMk", "@type": "xsd:long" },
+    "gammaAnimalOrVegetableFiberSourcedVerified": { "@id": "alpha:gammaAnimalOrVegetableFiberSourcedVerified", "@type": "xsd:boolean" },
+    "zeroToAlphaDigitalGenesisVerified": { "@id": "alpha:zeroToAlphaDigitalGenesisVerified", "@type": "xsd:boolean" },
+    "alphaToZeroSubstrateReturnVerified": { "@id": "alpha:alphaToZeroSubstrateReturnVerified", "@type": "xsd:boolean" },
+    "openSpiralBeyondDigitalClosureVerified": { "@id": "alpha:openSpiralBeyondDigitalClosureVerified", "@type": "xsd:boolean" },
     "materialMaturityState": { "@id": "alpha:materialMaturityState", "@type": "xsd:string" },
     "consumedMassMg": { "@id": "alpha:consumedMassMg", "@type": "xsd:long" },
     "remnantOffcutMassMg": { "@id": "alpha:remnantOffcutMassMg", "@type": "xsd:long" },
@@ -240,6 +248,203 @@ alpha:BlueprintSpecificationShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Le budget exergétique doit être exprimé en microjoules QUDT canoniques (uJ)."
+    ] .
+
+alpha:ArtifactFabricationIntentShape a sh:NodeShape ;
+    sh:targetClass alpha:ArtifactFabricationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:blueprintClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:blueprintSpecificationCid ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:executableBpmnProcessId ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:blueprintSpecification ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:visualArtifactBundle ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:recursiveCompositeBuildTree ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:finishedCompositeArtifactEnvelope ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:cribStorageAndExergyVerification ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+alpha:MaterialStockLotShape a sh:NodeShape ;
+    sh:targetClass alpha:MaterialStockLotV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:lotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:materialClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:materialMaturityState ;
+        sh:in ( "RAW_FEEDSTOCK" "DEVELOPED_INTERMEDIATE" "COMPOSITE_SUBASSEMBLY" "FINISHED_DURABLE_ARTIFACT" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Tout lot de matériau consommé ou produit doit déclarer son état : RAW_FEEDSTOCK, DEVELOPED_INTERMEDIATE (ex. : pièce pré-coupée), COMPOSITE_SUBASSEMBLY ou FINISHED_DURABLE_ARTIFACT."
+    ] ;
+    sh:property [
+        sh:path alpha:consumedMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:remnantOffcutMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:reCatalogedRemnantLotId ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Chaque lot de matériau (bobines, madriers bruts, pièces pré-coupées, sous-ensembles) doit déclarer son volume de stockage en cm3 entiers."
+    ] ;
+    sh:property [
+        sh:path alpha:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Chaque lot ou sous-ensemble doit déclarer sa masse brute de transport en milligrammes entiers (mg) pour le routage logistique du Scénario Bêta."
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxXUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxYUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:boundingBoxZUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:rackSlotClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:humidityCeilingRhBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:filamentDiameterUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:linearConsumedUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:remainingSpoolMassAfterMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintXUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintYUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:assembledFootprintZUm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 100 ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:transitContainerClass ;
+        sh:datatype xsd:string ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:scenarioBetaTransitHandoffReady ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
     ] .
 
 alpha:PersonalSlotIntentShape a sh:NodeShape ;
@@ -530,5 +735,68 @@ alpha:ModularArtisanBakeryAndPastaToolsetBlueprintShape a sh:NodeShape ;
         sh:maxInclusive 10 ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
+    ] .
+
+alpha:GlassCeramicAndBioFiberFabricationShape a sh:NodeShape ;
+    sh:targetClass alpha:GlassCeramicAndBioFiberFabricationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:fabricationMaterialModality ;
+        sh:datatype xsd:string ;
+        sh:in ( "GLASS_AND_CERAMIC_CRAFT" "GAMMA_ANIMAL_AND_VEGETABLE_FIBER_BIOCOMPOSITE" "ALPHA_ZERO_AUTOPOIETIC_SUBSTRATE_CIRCLE" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:leadCadmiumLeachateUg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Toute verrerie clinique du Scénario Chi et toute céramique ou verre en contact alimentaire du Scénario Gamma DOIT réussir l'essai de lixiviation à 0 ug de plomb/cadmium."
+    ] ;
+    sh:property [
+        sh:path alpha:borosilicateThermalShockDeltaMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 150000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "La verrerie de laboratoire en borosilicate 3.3 et les plats de cuisson haute température doivent résister à un choc thermique >= 150 000 mK (150 K)."
+    ] ;
+    sh:property [
+        sh:path alpha:gammaAnimalOrVegetableFiberSourcedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Confirme l'approvisionnement en fibres animales vivantes (laine, lanoline, cire d'abeille) ou végétales libériennes (chanvre, lin, ortie, tige de bananier) depuis Scénario Gamma / Êta / Nu."
+    ] ;
+    sh:property [
+        sh:path alpha:zeroToAlphaDigitalGenesisVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:alphaToZeroSubstrateReturnVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:openSpiralBeyondDigitalClosureVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Le cercle de fabrication Zéro <-> Alpha demeure une spirale ouverte ascendante au service de l'écologie vivante, du métier humain et de la culture — jamais une boucle machinique fermée."
+    ] ;
+    sh:property [
+        sh:path alpha:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path alpha:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```

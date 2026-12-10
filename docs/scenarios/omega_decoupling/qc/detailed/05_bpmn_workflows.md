@@ -69,3 +69,25 @@ sequenceDiagram
     OmegaB->>AlphaChiZero: 7. Allouer >= 500 bp (680 bp) surplus -> assembler Trousse Genesis Stade 1A (storageVolumeCm3, transportMassMg)
     AlphaChiZero->>TauNew: 8. Livrer CNC Machine-Mere, skid solaire Sodium-ion/eau, semences nordiques & mentors T4
 ```
+
+---
+
+## 4. Flux XML BPMN 2.0 exécutable du Montage 3 : ***Sentier de l'Horizon*** (*Horizon Path*) — Transition concrète en 5 jalons de 5 amis à la terre libérée (`OmegaHorizonPathSeedToLiberatedLandProcess`)
+
+Compile `HorizonPathTransitionPlaybookIntent` (`HorizonPathSeedKitToLiberatedLandMontageV50`, `LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`) à travers le **Scénario Zéro**, le **Scénario Tau**, le **Scénario Zêta**, le **Scénario Épsilon**, le **Scénario Pi** et le **Scénario Oméga** — imposant la liberté financière de sortie anti-secte, les prêts de gérance remboursables sans intérêt ni voix supplémentaires, le verrouillage foncier antispéculatif en **Fiducie d'utilité sociale (`FUS`, art. 1270–1298 C.c.Q.)**, la dissolution volontaire au `REQ` (`art. 181, RLRQ, c. C-67.2`) et le cercle d'essaimage des **Trousses-Graines du Collectif** :
+
+```xml
+<bpmn:process id="OmegaHorizonPathSeedToLiberatedLandProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_Milestone0FiveFriends" name="Jalon 0 : 5 amis deploient une Trousse-Graine du Collectif Niveau 1 (TIER_1_MINIMAL_SPROUT_5X via /l6/zero/home)"/>
+  <bpmn:serviceTask id="Task_M0ImmediateBillRelief" name="Zero, Tau, Beta et Gamma : Activer recuperation Shamir 3-sur-5, fibre mutualisee, achats groupes GPO, outils partages et preserver fonds Passe-Libre R0 non depositaires (activeStewardMinimumCount &gt;= 1)"/>
+  <bpmn:serviceTask id="Task_M1PorchlightAndEpsilonEngine" name="Jalon 1 (Zeta, Epsilon et Mu) : Imposer bail partage sans surprime Lanterne de Galerie (subleaseProfitMarkupBcc == 0, art. 1870 C.c.Q.) et lancer moteur cooperatif d'emancipation RLRQ c. C-67.2 (zeroPlutocraticBuyInRequired == true)"/>
+  <bpmn:serviceTask id="Task_M2AntiCultLandAcquisition" name="Jalon 2 (Omega, Zeta, Epsilon et Rho) : Acquerir premiere parcelle via prets remboursables sans interet ni voix (irrevocableAssetSurrenderOrCultLockInBanned == true, financialContributionBuysExtraVotesBanned == true, Caisse economie solidaire Desjardins / Batir son quartier) et verrouiller acte FUS art. 1270-1298 C.c.Q."/>
+  <bpmn:serviceTask id="Task_M3HalfwayGateAndFederation" name="Jalon 3 (Omega, Pi, Xi et Upsilon) : Renover parcelle, federer horizontalement entre cellules de 5 amis (horizontalFederationBeforeVerticalScaleEnforced == true), franchir D_t &lt;= 5 000 bp et solder hypotheque a 0 CAD"/>
+  <bpmn:serviceTask id="Task_M4TaxEndowmentAndSunset" name="Jalon 4 (Omega) : Capitaliser dotation FUS taxes foncieres a 10 000 bp, verifier D_t &lt;= 500 bp sur 12 lunes, dissoudre cooperative commerciale au REQ (art. 181, &lt;= 900 min/sem) et offrir &gt;= 500 bp de Trousses-Graines Niveau 1 (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:endEvent id="End_HorizonPathCircleClosed" name="Terre liberee a perpetuite en FUS et prochaine cellule de 5 amis lancee"/>
+</bpmn:process>
+```

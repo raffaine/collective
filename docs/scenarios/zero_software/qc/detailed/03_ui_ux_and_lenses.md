@@ -10,7 +10,7 @@
 Chaque lentille d'application du Scénario Zéro respecte cinq contraintes d'ingénierie non négociables :
 1. **HTML5 pur / WebComponents sans cadre lourd + formulaires déclaratifs SHACL :** Pour fonctionner aisément sous le **Mandat du matériel récupéré de 20 ans** (`<= 256 MiB` de mémoire vive OS de base, `<= 512 MiB` par application), les lentilles utilisent des éléments personnalisés HTML5 natifs (`<col-shacl-form>`, `<col-readback-card>`, `<col-nutrition-label>`, `<col-pareto-curve>`), CSS Grid hors ligne et zéro télémétrie ni moteur lourd.
 2. **Même paquet sur la balise héritée et sur le `VLAN 30` local :** Le même paquet HTML5 adressé par contenu (`sha256:lens_zero_genesis_v32`) est servi d'abord en HTTPS par `col-gatewayd` sur la **Balise de Genèse** (`https://balise.<domaine>/l6/zero/genese`), puis directement depuis la passerelle locale sur `VLAN 30` (`https://zero.local/l6/zero/genese`), avec interface intégralement en français conformément à la *Charte de la langue française* (*Loi 101*).
-3. **Foncteur de localisation SI à la bordure (`CCI-1`) :** Tous les échanges réseau entre la lentille et `/api/l6/v1/scenario-zero/*` emploient exclusivement des entiers SI 64 bits (`mW`, `uJ`, `mK`, `cB`, `bp`, `ms`, `MiB`), tandis que le foncteur d'affichage traduit côté interface en unités québécoises lisibles (`450 000 mW` $\to$ `450,0 W` ; `295 150 mK` $\to$ `22,0 °C` ; `4 200 cB` $\to$ `42,0 dBA` ; `9 150 bp` $\to$ `91,50 %`).
+3. **Foncteur de localisation SI à la bordure (`CCI-1`) :** Tous les échanges réseau entre la lentille et `/api/l6/v1/scenario-zero/*` emploient exclusivement des entiers SI 64 bits (`mW`, `uJ`, `mK`, `cB`, `bp`, `ms`, `MiB`), tandis que le foncteur d'affichage traduit côté interface en unités québécoises lisibles (`450 000 mW` $\to$ `450,0 W` ; `295 150 mK` $\to$ `22,0 °C` ; `420 cB` $\to$ `42,0 dBA` ; `9 150 bp` $\to$ `91,50 %`).
 4. **Atténuation de variété de 91 % et typographie calme :** Les compilations d'arrière-plan, vérifications de magasin Nix et battements CRDT sont filtrés ; l'attention humaine n'est sollicitée que pour les **Lectures Déterministes**, les **cartes de réveil par dérive de substrat** et la création explicite.
 5. **Accessibilité WCAG v2.2 AAA et compatibilité encre électronique / sans écran :** Thèmes monochromes ou ambre à contraste élevé (`>= 7,0:1`), navigation intégrale au clavier et sur afficheur braille HID, zéro minuterie anxiogène et lecture vocale TTS hors ligne en français québécois.
 
@@ -99,7 +99,8 @@ Parce que faire évoluer l'**Échelle**, l'**Aptitude de service ($\mathcal{F}_{
 |     +---------------------------------------------------------------------------+ |
 |     (*) Note de compromis : Couper le CI infonuagique décale les grosses builds   |
 |         hors pointe hivernale (~15 min d'attente) mais élimine 190 CAD/mois de   |
-|         facture externe et fournit 13,2 MJ/jour d'eau chaude aux bains Zeta.      |
+|         facture externe et fournit 13 200 000 000 000 uJ/jour (13,2 MJ/jour)      |
+|         d'eau chaude aux bains Zeta.                                              |
 +-----------------------------------------------------------------------------------+
 |   [ Examiner diff télémétrique Oasis 10k ]   [ Ratifier NodeEvolutionIntent ]     |
 +-----------------------------------------------------------------------------------+
@@ -163,6 +164,41 @@ Lorsqu'un module en **Équilibre dormant (« L'asymptote du $\TeX$ »)** est ré
 
 ---
 
-## 6. Lentilles complémentaires de services communs (`PaaS` et `SaaS`)
+## 6. Lentille 5 : ***La Lentille du Seuil*** (*The Threshold Lens*) — Portail d'accueil du Collectif (`/l6/zero/home`)
+
+***La Lentille du Seuil*** est le point d'entrée canonique du Collectif sur tout appareil — ordinateur, tablette à encre électronique ou navigateur/enveloppe légère sur cellulaire hérité — tout en appliquant strictement l'**interdiction de persistance flash sur téléphone intelligent** (`smartphonePermanentStorageForbidden == true`, `zeroClientFlashPersistenceVerified == true`). Tous les actifs numériques du Sanctuaire $R_0$ s'affichent exclusivement en mémoire vive volatile (effacée immédiatement au verrouillage d'écran, à l'expiration ou à la fermeture) et proviennent uniquement **(1) de l'effet maillage du Collectif** (`VLAN 30` / Wi-Fi Direct / Reticulum / `iroh`) ou **(2) d'une clé de poche `LocalFirstR0PersonalPocketDriveV50` portée sur soi et synchronisée par `Scénario Bêta` DTN**.
+
+```
++-----------------------------------------------------------------------------------+
+| [COLLECTIF L6] LA LENTILLE DU SEUIL — PORTAIL D'ACCUEIL DU COLLECTIF      [/home] |
+| Garde client : [ZÉRO ÉCRITURE FLASH CELLULAIRE : PASS] | RAM session : 94/192 MiB |
+| Lien : [x] Maillage local (Graine 5 amis 5/5 en ligne) [x] Clé de poche + Bêta DTN|
++-----------------------------------------------------------------------------------+
+| 1. CRÉER & ACCUEILLIR (Nœuds, Humains & Animaux de compagnie)                     |
+|  [ + Lancer un nouveau nœud (R1/R2 NodeGenesisIntent) ]                           |
+|  [ + Accueillir une personne (Gardien N_s ou Non-Gardien N_p — Scénario Tau) ]    |
+|  [ + Inscrire un animal de compagnie (Parenté R0/R1 — Tau/Omicron/Chi) ]          |
++-----------------------------------------------------------------------------------+
+| 2. MES ACTIFS NUMÉRIQUES DU SANCTUAIRE R0 (Strictement local / Maillage / Clé)    |
+|  • L'Œil Intérieur & Boussole 5 piliers (/l6/tau/inner-eye) [Optionnel | R0 local]|
+|  • Coffre migration, permis & fonds fiduciaire non custodial (Tau) [0 expos. L7]  |
+|  • Examens cliniques clé de poche & dossiers vétérinaires (Chi) [Droit destruction]|
+|  • Compétences Almanach (Kappa/Iota) | Agora (Pi) | Jukebox (Lambda)              |
+|  • Pactes de parenté choisie & tutelle animale (Omicron/Phi)                      |
++-----------------------------------------------------------------------------------+
+| 3. LIENS DE DONNÉES GÉRÉS COUCHE 7 EN QUARANTAINE (Sortie via col-gatewayd/Eps.)  |
+|  • [↗] Favori portail municipal / MIFI / immigration  [Anti-traceur : ON | R0 iso]|
+|  • [↗] Lien Desjardins / facture coopérative externe  [Zéro fuite témoin/stockage]|
++-----------------------------------------------------------------------------------+
+| 4. HORIZON MAILLAGE TROUSSE-GRAINE (Du bas R0 -> R1 -> R2 -> Monde partagé R6)    |
+|  • Grappe : Pousse 5 amis (1 Gardien actif + 4 Ancres passives | RS 3-de-5 sain)  |
+|  • Maillage planétaire R6 : Relié (Alexandrie, Sarau, Agora, 3 Bibliothèques)     |
+|  [ Effacer RAM volatile & éjecter clé de poche ]  [ File de synchro DTN hors-ligne]|
++-----------------------------------------------------------------------------------+
+```
+
+---
+
+## 7. Lentilles complémentaires de services communs (`PaaS` et `SaaS`)
 * **Inspecteur de coffres de stockage et fragments Reed-Solomon (`/l6/zero/stockage-paas`) :** Affiche en français la répartition des fragments `k-de-n` entre clés de poche personnelles $R_0$ (`LocalFirstR0PersonalPocketDriveV50`), grappes locales `col-storaged` et progression de l'évacuation des fragments aveugles Couche 7 ($D_{\mathrm{storage}} \to 0$).
 * **Répartiteur de compilation et calcul spécialisé (`/l6/zero/calcul-saas`) :** Permet de soumettre des lots vers les bâtis hydroniques locaux (`COMPILATION_AS_A_SERVICE`, `OASIS_AND_FEA_SIMULATION_SAAS`), suivre la fraction de chaleur transférée aux serres hivernales (`>= 8 000 bp`) et consulter les reçus déterministes `deterministicOutputCid`.

@@ -5,7 +5,7 @@
 
 ---
 
-## 1. Vue d'ensemble des six familles d'intentions du cycle de vie
+## 1. Vue d'ensemble des huit familles d'intentions du cycle de vie
 
 Toutes les transitions de cycle de vie du Scénario Zéro sont déclenchées par des gardiennes et gardiens humains au moyen d'intentions déclaratives JSON-LD en Couche 6 soumises à la **validation zéro virgule flottante** (`floats == []`), au **hachage canonique W3C RDFC v1.0 + RFC 8785 JCS** et à une **Lecture Déterministe (*Read-Back*)** obligatoire avant compilation descendante sur `l5_l6.sock` :
 
@@ -14,7 +14,9 @@ Toutes les transitions de cycle de vie du Scénario Zéro sont déclenchées par
 3. **`NodeDecommissionIntent` (appairée à `TombstoneAndSuccessorManifest`)** — Termine, fusionne ou place proprement un nœud en **Équilibre dormant (« L'asymptote du $\TeX$ »)** après réplication $r \ge 3$, clôture `BCC` et libération du bail spatial, démontage des fournisseurs Couche 7 (`Phi_t = 0 CAD`) et effacement des clés `col-kmsd` en `< 100 ms`.
 4. **`OntologyLifecycleIntent`** — Régit la création, la liaison `SHACL`/`QUDT`, la ratification (`Context_CID`) et l'adaptation par **Dérive de substrat** des significations sémantiques et ontologies.
 5. **`SovereignDataStorageVaultIntent` (jumelée à `ErasureCodedStorageLeaseV50`)** — Provisionne du stockage numérique au repos (`PaaS`) codé Reed-Solomon (`k-de-n`) et chiffré côté client (`clientSideCiphertextVerified == true`), ou régit les fragments aveugles entrants et les baux d'archivage coopératif sortants tout en déléguant tout transport en mouvement au `Scénario Beta` (`dataTransferDelegatedToScenarioBeta == true`).
-6. **`SpecializedComputeAndCompilationServiceIntent` (jumelée à `DeterministicComputeBatchLeaseV50`)** — Répartit la puissance de calcul générale ou spécialisée (`SaaS` — **Compilation-como-service**, simulations **Oasis** / `FEA` en entiers `Xi`, parcours CAO/FAO `Alpha`, vérification formelle `Iota`/`Chi`) sur les bâtis locaux à récupération thermique ou via des canaux Couche 7 encadrés.
+6. **`SpecializedComputeAndCompilationServiceIntent` (jumelée à `DeterministicComputeBatchLeaseV50`)** — Répartit la puissance de calcul générale ou spécialisée (`SaaS` — **Compilation-comme-service**, simulations **Oasis** / `FEA` en entiers `Xi`, parcours CAO/FAO `Alpha`, vérification formelle `Iota`/`Chi`) sur les bâtis locaux à récupération thermique ou via des canaux Couche 7 encadrés.
+7. **`ThresholdHomeLensPortalIntent` (***La Lentille du Seuil*** — `/l6/zero/home`)** — Ouvre le portail d'accueil universel du Collectif en mémoire vive éphémère (`smartphonePermanentStorageForbidden == true`), créant nœuds et membres (humains et animaux de compagnie) et montant les actifs $R_0$ et liens Couche 7 cloisonnés via le maillage du Collectif ou une clé de poche synchronisée par `Scénario Bêta` DTN.
+8. **`CollectiveSeedKitDeploymentIntent` (`CollectiveSeedKitMontageV50`)** — Déploie une Trousse-Graine du Collectif autonome à 3 paliers (`TIER_1_MINIMAL_SPROUT_5X`, `TIER_2_COOLING_CHAMBER_5X_OR_7X`, `TIER_3_ECOLOGICAL_CEILING_CASCADE`) selon la règle *« Ne jamais monter en hauteur avant d'essaimer en largeur »* (`<= 100 kW`, `<= 5 000` personnes).
 
 ---
 
@@ -48,8 +50,8 @@ Lorsqu'aucune infrastructure locale n'existe encore dans un quartier de Montréa
   "env:requestedBoundaryLease": {
     "@type": "env:EnvelopingBoundaryLeaseV50",
     "env:envelopingParentNodeDid": "did:peer:4z6MkTriplexRosemontEnvelope01",
-    "env:acousticCeilingCb": 4200,
-    "env:nightQuietCeilingCb": 3800,
+    "env:acousticCeilingCb": 420,
+    "env:nightQuietCeilingCb": 380,
     "env:electricalPowerCeilingMw": 150000,
     "env:thermalExhaustDeltaMk": 1200,
     "env:spatialFootprintPolygonMm": [ 600, 600, 1200 ],
@@ -70,7 +72,7 @@ Dès que le premier nœud local tourne sur matériel souverain, tout `NodeGenesi
 > * **Nœud matériel souverain cible :** `did:peer:4z6MkLocalZeroNode01a9b8c7d6e5f4` (ThinkPad / Mini-PC réusiné sur `VLAN 30`, ruelle verte de Rosemont)
 > * **Groupe de travail fondateur ($N_s$) :** `3` gardiens — chacun initialisé avec le socle civique universel $B = 1$ (`10 000 bp`) et une réputation opérationnelle de Jour 0 $R_i(0) = 0$ (`0 bp`), assurant un poids initial de vote égal de $V_i(0) = 10\,000\,\mathrm{bp}$ (`33,33 %` chacun).
 > * **Trois Bibliothèques Souveraines épinglées hors ligne :** Graphe ontologique (`sha256:11a2...`), Registre d'orchestration (`sha256:22b3...`), Ligne de base physique (`sha256:33c4...`).
-> * **Bail physique du nœud enveloppant :** Placard serveur du triplex `<= 4 200 cB` le jour / `<= 3 800 cB` la nuit, `<= 150 000 mW` (`150 W`), rejet hydronique `+1 200 mK` vers le chauffe-eau domestique, renouvellement TTL de 30 jours.
+> * **Bail physique du nœud enveloppant :** Placard serveur du triplex `<= 420 cB` le jour / `<= 380 cB` la nuit, `<= 150 000 mW` (`150 W`), rejet hydronique `+1 200 mK` vers le chauffe-eau domestique, renouvellement TTL de 30 jours.
 > * **Engagement automatique de rétrogradation :** Aussitôt la racine Merkle-CRDT vérifiée localement, la balise infonuagique effacera ses clés privées `col-kmsd` en `< 100 ms` et basculera en mandataire inverse sans état.
 
 ---
@@ -117,8 +119,8 @@ où chaque composante s'exprime en points de base (`0..10 000 bp`) :
   "env:updatedBoundaryLease": {
     "@type": "env:EnvelopingBoundaryLeaseV50",
     "env:envelopingParentNodeDid": "did:peer:4z6MkTriplexRosemontEnvelope01",
-    "env:acousticCeilingCb": 4200,
-    "env:nightQuietCeilingCb": 3800,
+    "env:acousticCeilingCb": 420,
+    "env:nightQuietCeilingCb": 380,
     "env:electricalPowerCeilingMw": 450000,
     "env:thermalExhaustDeltaMk": 2000,
     "env:hydronicHeatCaptureTargetBp": 8200
@@ -174,7 +176,7 @@ Lorsqu'un groupe du Scénario Zéro fusionne son bâti dans un commun de calcul 
 > **LECTURE DÉTERMINISTE — `NodeDecommissionIntent` (`CELLULAR_NODE_MERGER`)**
 > 1. **Préservation des savoirs et artefacts vérifiée ($r = 3$) :** Tous les dépôts sources, DAG Merkle de SBOM et ontologies dialectales locales ont été vérifiés cryptographiquement sur `3` pairs d'Alexandrie (`Scénario Iota` / `col-storaged`).
 > 2. **Continuité des nœuds dépendants :** Un `TombstoneAndSuccessorManifest` co-signé par seuil FROST sera diffusé sur `col-meshd`, redirigeant automatiquement les nœuds dépendants (`Beta` mobilité, `Alpha` CNC, tablettes `Gamma`) vers `did:peer:4z6MkEpsilonComputeCommonsRack01`.
-> 3. **Clôture Couche 3 et nœud enveloppant :** Tous les canaux `BCC` sont réglés à `0`, les reçus historiques de Preuve de Garde restent acquis, et le bail de `4 200 cB` / `450 000 mW` est libéré vers l'hyperviseur du triplex.
+> 3. **Clôture Couche 3 et nœud enveloppant :** Tous les canaux `BCC` sont réglés à `0`, les reçus historiques de Preuve de Garde restent acquis, et le bail de `420 cB` / `450 000 mW` est libéré vers l'hyperviseur du triplex.
 > 4. **Démontage Couche 7 (`Phi_t = 0 CAD`) :** Le mandataire VPS résiduel à Beauharnois, les enregistrements DNS `did:web` (`CIRA`/`deSEC`) et les certificats ACME ont été résiliés via `l6_l7.sock` avec `0 CAD` de facturation récurrente.
 > 5. **Effacement irréversible des clés en `< 100 ms` :** Dès la co-signature finale, `col-kmsd` détruira cryptographiquement les clés privées du nœud en `85 ms`.
 
@@ -279,3 +281,168 @@ Qu'un vieux ThinkPad du `Scénario Tau` délègue une compilation multi-architec
 > * **Classe et demandeur :** Compilation hermétique multi-architectures (`x86_64`, `aarch64`, `riscv64`, `WASM`) pour micrologiciel matériel ouvert Stade II du `Scénario Alpha` (`120 000 ms` max, `54 000 000 000 uJ`, `>= 8 000 bp` de capture hydronique vers les bains `Zeta` / serres `Gamma`).
 > * **Reproductibilité et garde-fou L7 entrant :** Le binaire produit doit correspondre bit à bit à `sha256:99a8b7c6...` (`reproducibleReceiptVerificationRequired == true`) ; en calcul de pointe L7, aucune donnée $R_0/R_1$ ne sort du nœud.
 > * **Isolation L7 sortante et normes `LNT` :** Pour les clients externes via `Scénario Epsilon`, l'exécution est confinée en `VLAN 40` (`l7TenantSandboxEscapePacketsCount == 0`), plafonnée à `Phi_t = 0 CAD`, et toute prestation humaine respecte la *Loi sur les normes du travail* (`statutoryMinimumWageAndUnionFloorCompliant == true`) vers le **Fonds fiduciaire privé non custodial en $R_0$** (`Scénario Tau`).
+
+---
+
+## 8. Intention 7 : `ThresholdHomeLensPortalIntent` (***La Lentille du Seuil*** — `/l6/zero/home`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "forge": "https://w3id.org/collective/v1/forge#",
+    "portalSessionId": "forge:portalSessionId",
+    "intentType": "forge:intentType",
+    "lensRoute": "forge:lensRoute",
+    "hostClientClass": "forge:hostClientClass",
+    "smartphonePermanentStorageForbidden": "forge:smartphonePermanentStorageForbidden",
+    "zeroClientFlashPersistenceVerified": "forge:zeroClientFlashPersistenceVerified",
+    "volatileRamSessionZeroizedOnExit": "forge:volatileRamSessionZeroizedOnExit",
+    "collectiveMeshNavigationEnabled": "forge:collectiveMeshNavigationEnabled",
+    "betaDtnPocketDriveNavigationEnabled": "forge:betaDtnPocketDriveNavigationEnabled",
+    "carriedPocketDriveClass": "forge:carriedPocketDriveClass",
+    "l7ManagedDataLinksCompartmentalized": "forge:l7ManagedDataLinksCompartmentalized",
+    "memberAndCompanionAnimalCreationEnabled": "forge:memberAndCompanionAnimalCreationEnabled",
+    "dispatchedCreationIntents": "forge:dispatchedCreationIntents",
+    "r0SanctuaryNamespacesMounted": "forge:r0SanctuaryNamespacesMounted",
+    "sessionRamCeilingMib": "forge:sessionRamCeilingMib"
+  },
+  "portalSessionId": "urn:uuid:e4a9120f-7b31-4c92-9e50-112233445566",
+  "intentType": "ThresholdHomeLensPortalIntent",
+  "lensRoute": "/l6/zero/home",
+  "hostClientClass": "LEGACY_SMARTPHONE_EPHEMERAL_WEB_OR_NATIVE_WRAPPER",
+  "smartphonePermanentStorageForbidden": true,
+  "zeroClientFlashPersistenceVerified": true,
+  "volatileRamSessionZeroizedOnExit": true,
+  "collectiveMeshNavigationEnabled": true,
+  "betaDtnPocketDriveNavigationEnabled": true,
+  "carriedPocketDriveClass": "LocalFirstR0PersonalPocketDriveV50",
+  "l7ManagedDataLinksCompartmentalized": true,
+  "memberAndCompanionAnimalCreationEnabled": true,
+  "dispatchedCreationIntents": [
+    "NodeGenesisIntent",
+    "GenesisOnboardingIntent",
+    "NonHumanCompanionGenesisAndDignityIntent"
+  ],
+  "r0SanctuaryNamespacesMounted": [
+    "tau_inner_eye",
+    "tau_migration_and_license_vault",
+    "chi_pocket_clinical_chart",
+    "kappa_almanac_credentials",
+    "omicron_kin_and_companion_bonds",
+    "lambda_jukebox_personal_library"
+  ],
+  "sessionRamCeilingMib": 192
+}
+```
+
+---
+
+## 9. Intention 8 : `CollectiveSeedKitDeploymentIntent` et `CollectiveSeedKitMontageV50` (Trousses-Graines à 3 paliers et *« Ne jamais monter en hauteur avant d'essaimer en largeur »*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "forge": "https://w3id.org/collective/v1/forge#",
+    "montageId": "forge:montageId",
+    "montageType": "forge:montageType",
+    "intentType": "forge:intentType",
+    "primaryDriverScenario": "forge:primaryDriverScenario",
+    "secondaryAnchorScenario": "forge:secondaryAnchorScenario",
+    "alliedScenarios": "forge:alliedScenarios",
+    "seedKitScalingTier": "forge:seedKitScalingTier",
+    "seedKitPackUnitCount": "forge:seedKitPackUnitCount",
+    "activeStewardsMinCount": "forge:activeStewardsMinCount",
+    "passiveFriendAnchorsSupported": "forge:passiveFriendAnchorsSupported",
+    "erasureCodingDataShardsK": "forge:erasureCodingDataShardsK",
+    "erasureCodingTotalShardsN": "forge:erasureCodingTotalShardsN",
+    "r0R1R2BottomUpWithR6PlanetaryMeshEnabled": "forge:r0R1R2BottomUpWithR6PlanetaryMeshEnabled",
+    "horizontalFederationBeforeVerticalScaleEnforced": "forge:horizontalFederationBeforeVerticalScaleEnforced",
+    "evaporativeCoolingTowersBanned": "forge:evaporativeCoolingTowersBanned",
+    "scaledTierSpecifications": "forge:scaledTierSpecifications",
+    "peopleCapacityMinCount": "forge:peopleCapacityMinCount",
+    "peopleCapacityMaxCount": "forge:peopleCapacityMaxCount",
+    "supportingNodesMinCount": "forge:supportingNodesMinCount",
+    "supportingNodesMaxCount": "forge:supportingNodesMaxCount",
+    "ecologicalThermalCeilingMaxMw": "forge:ecologicalThermalCeilingMaxMw",
+    "coolingChamberQuickDisconnectReady": "forge:coolingChamberQuickDisconnectReady",
+    "thermalCascadeStagesCount": "forge:thermalCascadeStagesCount",
+    "thermalSinkTargets": "forge:thermalSinkTargets"
+  },
+  "montageId": "urn:uuid:f9b8c7d6-5e43-4a21-8f09-9876543210aa",
+  "montageType": "CollectiveSeedKitMontageV50",
+  "intentType": "CollectiveSeedKitDeploymentIntent",
+  "primaryDriverScenario": "zero_software",
+  "secondaryAnchorScenario": "tau_genesis",
+  "alliedScenarios": [
+    "kappa_apprenticeship",
+    "omicron_kinship",
+    "phi_elder",
+    "chi_paramedic",
+    "pi_guild",
+    "beta_transit",
+    "alpha_fabrication",
+    "gamma_kitchen",
+    "zeta_lodging",
+    "sigma_burnout"
+  ],
+  "seedKitScalingTier": "TIER_1_MINIMAL_SPROUT_5X",
+  "seedKitPackUnitCount": 5,
+  "activeStewardsMinCount": 1,
+  "passiveFriendAnchorsSupported": true,
+  "erasureCodingDataShardsK": 3,
+  "erasureCodingTotalShardsN": 5,
+  "r0R1R2BottomUpWithR6PlanetaryMeshEnabled": true,
+  "horizontalFederationBeforeVerticalScaleEnforced": true,
+  "evaporativeCoolingTowersBanned": true,
+  "scaledTierSpecifications": [
+    {
+      "seedKitScalingTier": "TIER_1_MINIMAL_SPROUT_5X",
+      "seedKitPackUnitCount": 5,
+      "peopleCapacityMinCount": 5,
+      "peopleCapacityMaxCount": 50,
+      "supportingNodesMinCount": 5,
+      "supportingNodesMaxCount": 25,
+      "ecologicalThermalCeilingMaxMw": 225000,
+      "coolingChamberQuickDisconnectReady": false,
+      "thermalCascadeStagesCount": 0,
+      "thermalSinkTargets": [
+        "FANLESS_PASSIVE_HOME_BOOKSHELF_SILENT_200CB"
+      ]
+    },
+    {
+      "seedKitScalingTier": "TIER_2_COOLING_CHAMBER_5X_OR_7X",
+      "seedKitPackUnitCount": 7,
+      "peopleCapacityMinCount": 50,
+      "peopleCapacityMaxCount": 500,
+      "supportingNodesMinCount": 25,
+      "supportingNodesMaxCount": 120,
+      "ecologicalThermalCeilingMaxMw": 10500000,
+      "coolingChamberQuickDisconnectReady": true,
+      "thermalCascadeStagesCount": 2,
+      "thermalSinkTargets": [
+        "ALPHA_BLUEPRINT_4_DOUBLE_WALL_BPHE_STAGE_2",
+        "SIGMA_RESTORATIVE_SHOWERS",
+        "GAMMA_HEARTH_AND_WINTER_GREENHOUSE"
+      ]
+    },
+    {
+      "seedKitScalingTier": "TIER_3_ECOLOGICAL_CEILING_CASCADE",
+      "seedKitPackUnitCount": 5,
+      "peopleCapacityMinCount": 500,
+      "peopleCapacityMaxCount": 5000,
+      "supportingNodesMinCount": 100,
+      "supportingNodesMaxCount": 500,
+      "ecologicalThermalCeilingMaxMw": 100000000,
+      "coolingChamberQuickDisconnectReady": true,
+      "thermalCascadeStagesCount": 3,
+      "thermalSinkTargets": [
+        "STAGE_A_55C_65C_APARTMENT_COMPLEX_DHW_AND_MU_WASH_PREHEAT",
+        "STAGE_B_35C_45C_APARTMENT_AND_PHI_ELDER_RADIANT_FLOORS_AND_ZETA_BATHHOUSE",
+        "STAGE_C_26C_32C_COMMUNITY_SWIMMING_POOLS_CHI_HYDROTHERAPY_AND_GREENHOUSES"
+      ]
+    }
+  ]
+}
+```

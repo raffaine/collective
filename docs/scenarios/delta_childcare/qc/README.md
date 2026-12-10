@@ -36,7 +36,7 @@ Dans la ville héritée (*Montréal Grise* — Couche 7), mettre un enfant au mo
 
 ## 3. Horizon élargi des fonctionnalités
 
-Le Scénario Delta dissout l'isolement parental, la pénurie commerciale et le piège des gardiennes ponctuelles grâce à six boucles intégrées :
+Le Scénario Delta dissout l'isolement parental, la pénurie commerciale et le piège des gardiennes ponctuelles grâce à sept boucles intégrées :
 
 1. **Cocon post-partum de 90 jours en une seule signature (`PostpartumCocoonIntent`) :** Signer une seule intention avant l'accouchement ou l'accueil orchestre silencieusement **90 jours (`7 776 000 s`) de flux inter-scénarios en arrière-plan**, sans aucune gestion quotidienne pour des parents épuisés :
    * Livraison silencieuse quotidienne dans la boîte isotherme de la galerie arrière de gamelles en inox (`boîtes à lunch thermiques`, `Scénario Gamma`) : soupe aux pois jaunes du Québec, bouillons de collagène, ragoûts riches en fer et tisanes d'allaitement au fenouil, à l'avoine et à l'érable.
@@ -53,6 +53,7 @@ Le Scénario Delta dissout l'isolement parental, la pénurie commerciale et le p
    * **Stade II (`Scénario Omicron`, 5-10 ans) :** Élargissement du cercle de parenté choisie et couloirs de libre circulation sécuritaire entre jardins de ruelle verte, cuisines collectives et cercles d'aînés.
    * **Stade III (`Scénario Kappa` + `Eta`/`Iota`/`Alpha`, 7-15 ans) :** Guildes de curiosité polytechnique et micro-apprentissages manuels où l'adolescent accumule son propre portefeuille `BBS+` de savoir-faire sans travail forcé ni classement compétitif.
    * **Stade IV (`Scénario Tau`, Graduation de majorité & Table rase) :** Mise à zéro cryptographique en `< 100 ms` de tous les jetons éphémères d'enfance (`urn:collective:ephemeral:delta-child-fob:*` — garantissant une **majorité adulte *Tabula Rasa*** sans aucun dossier comportemental d'enfance), création de l'identité matérielle `Ed25519` souveraine du jeune adulte, activation de sa base `BCC` indépendante (`B_baseline`) et entrée en autonomie avec voix égale `V_i(t) = 1 + R_i(t)`.
+7. **Papier de dessin de Niveau 1 abondant et sans culpabilité & feuilles ensemencées pour le jeu (`ThreeTierPaperLifecycleAndPrintArtsMontageV50` — Pont entre `Iota`, `Lambda` & `Mu`) :** Approvisionne chaque halte-garderie coopérative de ruelle verte en **Papier de rêverie éphémère de Niveau 1** non blanchi (`TIER_1_EPHEMERAL_DREAMING_PAPER`, `0–2 ans`, paille d'avoine ou de blé du Québec, fibres de chanvre et pâte recyclée locale, `chlorineBleachMassMg == 0`, `heavyMetalInkMassMg == 0`, incluant des feuilles plantables ensemencées de fleurs indigènes) afin que les enfants dessinent, plient et peignent librement sans aucune culpabilité matérielle — tandis que les dessins terminés demeurent avec les familles ou retournent proprement dans la boucle de repulpage 5–7× et le compost de jardin du `Scénario Mu` (`cleanCircularPaperReturnToCircleVerified == true`).
 
 ---
 

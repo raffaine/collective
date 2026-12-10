@@ -117,19 +117,44 @@ Interface d'assemblage de caravane communautaire (par exemple, visite d'une ferm
 +----------------------------------------------------------------------+
 ```
 
+### 3.5 ***Arpenteur*** (*Wanderer*) — Explorateur personnel et de groupe des paysages naturels et humains (`<beta-wanderer-landscape-lens>`, `/l6/beta/wanderer`)
+
+```text
++----------------------------------------------------------------------------------------------------+
+| [COLLECTIF L6] ARPENTEUR — EXPLORATEUR DE PAYSAGES NATURELS & HUMAINS      [/l6/beta/wanderer]    |
+| Mode : [ ( ) Marche solo | (•) Sortie de groupe (6) ] | Traces GPS : BANNIES | Flash : 0 o        |
+| Couches : [x] Naturel (Scénario Êta)  [x] Humain/Culturel (Scénario Lambda)  [x] Zones calmes     |
++-------------------------------------------------+--------------------------------------------------+
+| CARTE TOPOGRAPHIQUE & CULTURELLE HORS LIGNE     | FICHE DE REPÈRE & ACCESSIBILITÉ UNIVERSELLE      |
+|                                                 |                                                  |
+|   /\  Mont-Royal & Boisé ancien (Arbre-Mère[Q]) | [1] Passerelle Kigumi & Murales — Canal Lachine  |
+|  /  \~~~ Source potable #2 ~~~[Cueillette<=25%] |     • Pente : 420 bp (Sans marche OK) | 44,0 dBA |
+|  |  * Boulangerie & Soupe — Ruelle Rosemont (G) |     • Récit oral : Aînée & Arrivant (3 min)    |
+|  |  o Place acoustique & Jukebox (Lambda/Verdun)|     • Piste Jukebox : « Suite du Saint-Laurent » |
+|  \_____ Sentier Fleuve / Ski de fond (780 bp)__ |                                                  |
+|                                                 | [2] Cédrière & Sentier de raquette — Laurentides |
+|  Capacité de charge écologique (k >= 5) : CALME |     • Jauge cueillette : 1 400 / 2 500 bp [OK]   |
+|  (Zéro note étoilée | Zéro point chaud viral)   |     • Corridor nidification Arbre-Mère : 80 m    |
++-------------------------------------------------+--------------------------------------------------+
+| [ Composer Montage Bêta/Alpha/Gamma ] [ Sauver esquisse sur clé R0 ] [ Imprimer carte chiffon ]    |
+| [ Guidage vocal hors ligne Piper TTS fr-CA ] [ Effacer session RAM volatile à la sortie ]          |
++----------------------------------------------------------------------------------------------------+
+```
+
 ---
 
 ## 4. Catalogue des composants Web (*WebComponents* locaux)
 
-Les lentilles de navigateur hors-ligne du Scénario Bêta sont bâties sur sept composants Web autonomes sans dépendance externe (`CDN` interdit, zéro télémétrie) :
+Les lentilles de navigateur hors-ligne du Scénario Bêta sont bâties sur huit composants Web autonomes sans dépendance externe (`CDN` interdit, zéro télémétrie) :
 
 1. `<beta-artery-genesis-wizard>` : Assistant de mise en service d'une nouvelle artère logistique (Domaine A fret ou Domaine B énergie/eau). Valide la déclaration de non-commercialité (article 2313 C.c.Q. commodat / art. 2280 C.c.Q. dépôt gratuit), génère l'ancre topologique `FUS` (Fiducie d'utilité sociale, art. 1270 C.c.Q.) et enregistre la carte matérielle `Open-BMS` + `VESC`.
 2. `<beta-passenger-mobility-lens>` : Interface citoyenne d'appétit de déplacement (Domaine C). Permet d'émettre une requête `PassengerMobilityIntent` prioritaire (fauteuil roulant, poussette d'hiver, personne aînée) ou un partage sans suivi `SharedMobilityCustodyIntent`, en affichant en direct l'écart quai-marchepied en `um` et la marge `>= 420 s` vers le réseau `STM`/`REM`/`exo`.
 3. `<beta-roaming-montage-composer>` : Constructeur de voyages conviviaux multi-scénarios (`Beta` + `Alpha` + `Gamma` + `Eta`). Vérifie le verrouillage matériel du sectionneur Faraday GNSS (`PHYSICALLY_OPEN_CIRCUIT`) et calcule le bilan énergétique aller-retour à `-25 °C` (`248 150 mK`).
-4. `<beta-cvrp-volumetric-packer>` : Solveur interactif 3D d'empilage des bacs Euro isothermes en géométrie entière (`mm` et `mg`). Empêche la déformation de caisses chaudes (`Gamma` `>= 333 150 mK`) contre des charges froides (`<= 277 150 mK`) et équilibre le centre de gravité sur essieu avant-arrière en chaussée glacée.
-5. `<beta-no-transit-polygon-editor>` : Éditeur de polygones géographiques locaux (`geojson` entier en micro-degrés `uDeg`) permettant aux résidents d'une *ruelle verte*, d'une zone scolaire ou d'un territoire protégé de tracer une zone `No-Transit` opposable en `< 10 ms` par le contrôleur `VESC` du triporteur (avec dérogation d'urgence vitale `Chi`/`Upsilon`).
-6. `<beta-red-lever-intertie-panel>` : Tableau de supervision du conduit enterré partagé (`48V/380V`) et de l'écrêtage de crue pluviale ou de fonte des neiges. Affiche les seuils d'arrêt gravitaire (`8 000 bp` rivière / `3 000 bp` plancher batterie) et l'historique d'activation du Levier rouge mécanique.
-7. `<beta-fleet-harmonic-bms-monitor>` : Oscilloscope d'atelier de mécanique prédictive : surveille l'impédance des cellules `LiFePO4` / sodium-ion (`uOhm`), la température de chaque brin thermique (`mK`) et le spectre vibratoire des roulements de moyeu (`ug_rms`, alerte préventive à `1 400 000 ug_rms` avant rupture due au calcium routier).
+4. `<beta-wanderer-landscape-lens>` : Explorateur hors ligne personnel (`SOLO_CONTEMPLATIVE_ROAM`) ou collectif (`GROUP_CONVIVIAL_EXCURSION`) pour les paysages naturels (`Scénario Êta` : Mont-Royal, Parc Jean-Drapeau, Laurentides, Fleuve Saint-Laurent, sentiers hivernaux en raquettes/ski de fond) et humains (`Scénario Lambda` : ruelles vertes de Rosemont et Verdun, Canal de Lachine, murales, paysages sonores `Jukebox`/`Sarau`, récits oraux d'aînés et de migrants) — affichant les pentes `CSA B651` et générant des fiches imprimables sur papier chiffon `Scénario Iota`, avec `gpsBreadcrumbTrackingBanned == true`, `smartphonePermanentStorageForbidden == true` et `overtourismViralHotspotRankingBanned == true`.
+5. `<beta-cvrp-volumetric-packer>` : Solveur interactif 3D d'empilage des bacs Euro isothermes en géométrie entière (`mm` et `mg`). Empêche la déformation de caisses chaudes (`Gamma` `>= 333 150 mK`) contre des charges froides (`<= 277 150 mK`) et équilibre le centre de gravité sur essieu avant-arrière en chaussée glacée.
+6. `<beta-no-transit-polygon-editor>` : Éditeur de polygones géographiques locaux (`geojson` entier en micro-degrés `uDeg`) permettant aux résidents d'une *ruelle verte*, d'une zone scolaire ou d'un territoire protégé de tracer une zone `No-Transit` opposable en `< 10 ms` par le contrôleur `VESC` du triporteur (avec dérogation d'urgence vitale `Chi`/`Upsilon`).
+7. `<beta-red-lever-intertie-panel>` : Tableau de supervision du conduit enterré partagé (`48V/380V`) et de l'écrêtage de crue pluviale ou de fonte des neiges. Affiche les seuils d'arrêt gravitaire (`8 000 bp` rivière / `3 000 bp` plancher batterie) et l'historique d'activation du Levier rouge mécanique.
+8. `<beta-fleet-harmonic-bms-monitor>` : Oscilloscope d'atelier de mécanique prédictive : surveille l'impédance des cellules `LiFePO4` / sodium-ion (`uOhm`), la température de chaque brin thermique (`mK`) et le spectre vibratoire des roulements de moyeu (`ug_rms`, alerte préventive à `1 400 000 ug_rms` avant rupture due au calcium routier).
 
 ---
 

@@ -298,3 +298,62 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. Flux 5 : Sylvopâturage éthique du museau à la queue (*Ragoût de pattes*, *Cretons*, *Tourtière du Lac-Saint-Jean*, *Feijoada Completa* + *Feijoada* végane parallèle), poissons du Saint-Laurent/Gaspésie et remise zéro déchet du cinquième quartier (`GammaHumaneNoseToTailAndBiomeFishProcess`)
+
+Flux BPMN 2.0 exécutable imposant la récolte zéro-CAFO, zéro-grain par abattoir mobile sur pâturage conforme `MAPAQ` / `RCCQ` (inspection vétérinaire `Scénario Chi` + rotation saisonnière anti-trauma `Scénario Sigma`), orchestrant des pistes culinaires plurielles isolées (patrimoine québécois et *Feijoada Completa* aux côtés d'une *Feijoada* végane en bacs `GN 1/1` séparés, ainsi que poissons et bivalves du Saint-Laurent, de Gaspésie et des biomes d'Oasis), et acheminant 100 % des peaux, peaux de poisson, colle de peau, suif et os sans gaspillage (`HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50`) :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_GammaHumaneNoseToTailAndBiomeFishV50"
+                  targetNamespace="https://w3id.org/collective/v1/gamma">
+
+  <bpmn:process id="GammaHumaneNoseToTailAndBiomeFishProcess"
+                name="Sylvopaturage ethique du museau a la queue (Ragout de pattes, Cretons, Tourtiere, Feijoada + Vegane parallele), Poissons du Saint-Laurent/Gaspesie et Cascade du cinquieme quartier"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_SeasonalHumaneHarvest" name="Recevoir HumaneNoseToTailAndBiomeFishHarvestIntent (cafoFactoryConfinementBanned == true, humanEdibleGrainFedMg == 0, companionAnimalFoodOrHideUseBanned == true)" />
+
+    <bpmn:serviceTask id="Task_VetAssayMobileAbattoirAndSigmaRotation" name="Verifier inspection veterinaire ante/post-mortem Scenario Chi (MAPAQ), abattoir mobile calme sur paturage (0 stress transport vivant) et rotation saisonniere anti-trauma Scenario Sigma"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_GH01" sourceRef="Start_SeasonalHumaneHarvest" targetRef="Task_VetAssayMobileAbattoirAndSigmaRotation" />
+
+    <bpmn:parallelGateway id="Gateway_ForkPluralisticCulinaryAndByproducts" name="Bifurquer cuisine du museau a la queue, Feijoada vegane en bacs GN 1/1 isoles, poissons fluviaux/maritimes et remise du cinquieme quartier" />
+    <bpmn:sequenceFlow id="Flow_GH02" sourceRef="Task_VetAssayMobileAbattoirAndSigmaRotation" targetRef="Gateway_ForkPluralisticCulinaryAndByproducts" />
+
+    <bpmn:serviceTask id="Task_CookFeijoadaCompletaAndOffal" name="Piste A (Foyer museau a la queue RCCQ/MAPAQ) : Mijoter ragout de pattes de cochon, cretons, tourtiere du Lac-Saint-Jean, Feijoada Completa bresilienne (oreilles, pieds, queue, joue, langue, epaule) et charcuteries sans nitrites (Bigelow F_0 &gt;= 347150 mK)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_A" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_CookFeijoadaCompletaAndOffal" />
+
+    <bpmn:serviceTask id="Task_CookParallelVeganFeijoadaGn11" name="Piste B (Isolation pluraliste vegane/vegetarienne/Halal/Casher/jaine) : Mijoter Feijoada et ragout veganes aux champignons boreaux et racines fumees en bacs GN 1/1 dedies (dietaryPluralismSeparateTrackVerified == true)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_B" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_CookParallelVeganFeijoadaGn11" />
+
+    <bpmn:serviceTask id="Task_PrepareRiverAndMaritimeBiomeFish" name="Piste C (Biomes fluviaux et maritimes Saint-Laurent/Gaspesie et Oasis) : Preparer omble de fontaine, dore jaune, esturgeon, maquereau, morue, moules du Saint-Laurent, tambaqui, pirarucu, moqueca et pirao zero dechet"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_C" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_PrepareRiverAndMaritimeBiomeFish" />
+
+    <bpmn:serviceTask id="Task_DispatchFifthQuarterHidesAndFishSkins" name="Piste D (Cinquieme quartier zero dechet &gt;= 9500 bp) : Acheminer peaux et peaux de poisson (esturgeon/saumon/pirarucu/tambaqui/tilapia) vers Scenario Nu, colle de peau/os/corne vers Lambda/Alpha et cendre osseuse/suif vers Mu/Chi"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_D" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_DispatchFifthQuarterHidesAndFishSkins" />
+
+    <bpmn:parallelGateway id="Gateway_JoinFeastAndByproductCascade" name="Converger festin communautaire pluriel et remises zero dechet du cinquieme quartier" />
+    <bpmn:sequenceFlow id="Flow_GH03_A" sourceRef="Task_CookFeijoadaCompletaAndOffal" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_B" sourceRef="Task_CookParallelVeganFeijoadaGn11" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_C" sourceRef="Task_PrepareRiverAndMaritimeBiomeFish" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_D" sourceRef="Task_DispatchFifthQuarterHidesAndFishSkins" targetRef="Gateway_JoinFeastAndByproductCascade" />
+
+    <bpmn:serviceTask id="Task_DispenseZkTiffinsAndSigmaDecompression" name="Temoin C1 : Verifier masques d'exclusion alimentaire BBS+ Zero-Knowledge, wholeAnimalNoseToTailUtilizationBp &gt;= 9500, 0 jeton et declencher decompression de recolte Scenario Sigma"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_GH04" sourceRef="Gateway_JoinFeastAndByproductCascade" targetRef="Task_DispenseZkTiffinsAndSigmaDecompression" />
+
+    <bpmn:endEvent id="End_HumaneNoseToTailFeastComplete" name="HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50 engage (storageVolumeCm3 == 210000, transportMassMg == 96000000)" />
+    <bpmn:sequenceFlow id="Flow_GH05" sourceRef="Task_DispenseZkTiffinsAndSigmaDecompression" targetRef="End_HumaneNoseToTailFeastComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

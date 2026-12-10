@@ -431,4 +431,78 @@ kappa:AlmanacLivingNetworkSyncShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
     ] .
+
+kappa:GuildmarkEmbodiedCertificationShape a sh:NodeShape ;
+    sh:targetClass kappa:GuildmarkEmbodiedCertificationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path kappa:aiSoloSafetyCertificationBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Les outils d'IA (incluant Tuteur Socratique) ne peuvent JAMAIS certifier la sécurité physique ni siéger sur un jury 3-sur-3 ; seuls des pairs humains non apparentés et une preuve physique à l'établi peuvent émettre des titres T2+."
+    ] ;
+    sh:property [
+        sh:path kappa:surveillanceProctoringAndKeystrokeLoggingBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:publicMistakeTelemetryPermitted ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:bktReadinessThresholdBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:omicronKinshipOverlapCount ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:bbsPlusUnlockLatencyMaxMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 50 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:pluggableDomainSimulationToolingEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:oasisSingleGodToolMythRejected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:scenarioZeroMissingToolCommissionBridgeEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:l7OpenSourceAndFreeToolPreferenceEnforced ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kappa:l7CommercialToolFallbackPermittedWhenNeeded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```

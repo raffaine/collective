@@ -163,6 +163,121 @@ col:AnonymousOpenHearthDisasterRefugePassV50Shape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Jeton R0_GUEST Voie 4 accueillant tout voisin ou sinistre dans le Refuge de Foyer Ouvert HEPA pour chaleur, soupe chaude, recharge et premiers soins a 0 uJ et sans piece d'identite."
     ] .
+
+col:RefugeGridDownMutualAidShape a sh:NodeShape ;
+    sh:targetClass col:RefugeGridDownMutualAidIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:islandingBreakerTripMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 16 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Transition d'ilotage statique IEEE 1547 / CSA C22.2 en <= 16 ms vers le mode d'entraide hors reseau."
+    ] ;
+    sh:property [
+        sh:path col:welfareSweepDeadlineS ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 1800 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Ronde obligatoire de porte-a-porte en <= 1 800 s (30 minutes) pour alimentation medicale oxygene/insuline, aines (Phi), nourrissons (Delta), personnes en fauteuil roulant (Beta) et animaux compagnons (SPCA de Montreal)."
+    ] ;
+    sh:property [
+        sh:path col:emergencyDurationMaxSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Extinction materielle monotone anti-autoritaire figee a 72 heures (259 200 s) sur toute delegation de triage d'urgence."
+    ] ;
+    sh:property [
+        sh:path col:openHearthNeighborRefugeFeeUj ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Tarif inconditionnel de 0 uJ (0 CAD) pour tous les voisins Couche 7 entrant dans Refuge."
+    ] ;
+    sh:property [
+        sh:path col:domesticCareTokenMinting ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "L'hebergement d'urgence, la soupe aux pois chaude, les premiers soins et les secours ne frappent aucun jeton de dette interne."
+    ] ;
+    sh:property [
+        sh:path col:coldChainMinTempMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 275150 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:coldChainMaxTempMk ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 277150 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:zeroCloudOrCellularDependencyVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Refuge (LENS-UPSILON-REFUGE) fonctionne 100 % hors ligne sur E-Ink 0 mW, LoRa Reticulum 915 MHz (ISDE Canada) et coursiers DTN Scenario Beta."
+    ] ;
+    sh:property [
+        sh:path col:smartphonePermanentStorageForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:streetSideCaptiveRefugeBoardActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Diffuse un tableau captif local R0_GUEST ouvert aux voisins Couche 7 lorsque les tours cellulaires tombent."
+    ] ;
+    sh:property [
+        sh:path col:companionAnimalEvacuationParityGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Les animaux compagnons evacuent et s'abritent aux cotes de leurs humains (parite SPCA de Montreal) afin que personne ne reste derriere durant un grand verglas ou une crue."
+    ] ;
+    sh:property [
+        sh:path col:antiRumorFieldAttestationRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Remplace la panique virale par des faits de terrain horodates et signes materiellement sur place."
+    ] ;
+    sh:property [
+        sh:path col:ostensiveWeaponsUniformsAndPanopticonBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:martialLawOrCivicRightsSuspensionBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:shockVerifiedJubileeEligible ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---

@@ -189,6 +189,60 @@
 }
 ```
 
+### 3.3 Montage 3 : `RefugeGridDownMutualAidAndClimateShockMontageV50` (***Refuge*** — `LENS-UPSILON-REFUGE`, `/l6/upsilon/refuge`, `RefugeGridDownMutualAidIntent`)
+Éveille l'entraide de voisinage hors ligne sur LoRa `915 MHz` (*ISDE Canada*) / DTN / E-Ink `0 mW` lors des chocs climatiques et pannes majeures au Québec (**Grand Verglas de janvier 1998**, pannes hivernales `-25 °C` d'Hydro-Québec, inondations printanières du Saint-Laurent / rivière des Prairies, fumées de feux boréaux et dômes de chaleur), unissant **Scénario Upsilon**, **Scénario Bêta** (relais LoRa/DTN, tableau captif sur rue `R0_GUEST` et évacuation accessible en fauteuil roulant ou embarcation), **Scénario Chi** (premiers soins Zéro-LLM, concentrateurs d'oxygène et chaîne du froid `[275 150, 277 150] mK` pour insuline et sérums), **Scénario Gamma** (grands chaudrons de soupe aux pois chaude au bois/solaire et eau potable), **Scénario Zêta** (salles communes `HEPA` chauffées/rafraîchies + lits de débordement volontaires ***Lanterne de Galerie*** avec parité d'évacuation des animaux compagnons alignée sur la *SPCA de Montréal*) et **Scénario Psi** (faits de terrain vérifiés anti-rumeurs et marches conviviales à la lanterne non ostensives en coordination civile avec *Sécurité civile du Québec `MSP`*, sous l'extinction matérielle de 72 heures) :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "targetNodeDid": "col:targetNodeDid",
+    "islandingBreakerTripMaxMs": "col:islandingBreakerTripMaxMs",
+    "welfareSweepDeadlineS": "col:welfareSweepDeadlineS",
+    "emergencyDurationMaxSec": "col:emergencyDurationMaxSec",
+    "openHearthNeighborRefugeFeeUj": "col:openHearthNeighborRefugeFeeUj",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting",
+    "coldChainMinTempMk": "col:coldChainMinTempMk",
+    "coldChainMaxTempMk": "col:coldChainMaxTempMk",
+    "zeroCloudOrCellularDependencyVerified": "col:zeroCloudOrCellularDependencyVerified",
+    "smartphonePermanentStorageForbidden": "col:smartphonePermanentStorageForbidden",
+    "streetSideCaptiveRefugeBoardActive": "col:streetSideCaptiveRefugeBoardActive",
+    "companionAnimalEvacuationParityGuaranteed": "col:companionAnimalEvacuationParityGuaranteed",
+    "antiRumorFieldAttestationRequired": "col:antiRumorFieldAttestationRequired",
+    "ostensiveWeaponsUniformsAndPanopticonBanned": "col:ostensiveWeaponsUniformsAndPanopticonBanned",
+    "martialLawOrCivicRightsSuspensionBanned": "col:martialLawOrCivicRightsSuspensionBanned",
+    "shockVerifiedJubileeEligible": "col:shockVerifiedJubileeEligible",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:4d601017-ae01-4a60-8c11-000100020007",
+  "intentType": ["col:RefugeGridDownMutualAidIntent", "col:RefugeGridDownMutualAidAndClimateShockMontageV50"],
+  "targetNodeDid": "did:col:upsilon:foyer-ouvert-hochelaga-01",
+  "islandingBreakerTripMaxMs": 12,
+  "welfareSweepDeadlineS": 1800,
+  "emergencyDurationMaxSec": 259200,
+  "openHearthNeighborRefugeFeeUj": 0,
+  "domesticCareTokenMinting": 0,
+  "coldChainMinTempMk": 275150,
+  "coldChainMaxTempMk": 277150,
+  "zeroCloudOrCellularDependencyVerified": true,
+  "smartphonePermanentStorageForbidden": true,
+  "streetSideCaptiveRefugeBoardActive": true,
+  "companionAnimalEvacuationParityGuaranteed": true,
+  "antiRumorFieldAttestationRequired": true,
+  "ostensiveWeaponsUniformsAndPanopticonBanned": true,
+  "martialLawOrCivicRightsSuspensionBanned": true,
+  "shockVerifiedJubileeEligible": true,
+  "storageVolumeCm3": 3200000,
+  "transportMassMg": 640000000
+}
+```
+
+> **Relecture déterministe obligatoire de l'Étape 4 (*Refuge*) :** Avant d'activer ou de renouveler une posture d'urgence *Refuge*, la console E-Ink `0 mW` et le téléavertisseur LoRa `915 MHz` relisent : *« Micro-réseau îloté en `<= 16 ms` (`CSA C22.2` / `IEEE 1547`) ; zéro dépendance nuagique ou cellulaire ; tableau captif de refuge `R0_GUEST` ouvert sur la rue à tous les voisins à `0 uJ` / `0 CAD` ; ronde de porte-à-porte `<= 30 min` pour alimentation médicale, aînés, nourrissons et animaux compagnons (*SPCA de Montréal*) ; faits de terrain signés anti-rumeurs uniquement ; zéro arme ni loi martiale ; extinction matérielle monotone de 72 heures (`259 200 s`) armée. »*
+
 ---
 
 ## 4. Intentions de cycle de vie autopoïétique du nœud et de l'ontologie (`v3.3`)

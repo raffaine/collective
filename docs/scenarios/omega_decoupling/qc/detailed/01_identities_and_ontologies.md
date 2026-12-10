@@ -20,6 +20,7 @@ Le Scénario Omega lie chaque identité et classe ontologique sous `https://w3id
 | **`GenesisSeedKitAndDarkFiberIntertieLotV50`** | **Lot physique de stock** (`R2` .. `R6`) | Suit les **Trousses physiques Gênesis Stade 1A** (fraiseuse CNC 3 axes Machine-Mère, skid solaire/batterie `Sodium-ion` `48V CC` grand froid `-20 °C` & purification d'eau, coffre de semences nordiques patrimoniales, trousse analytique de pharmacopée et serveur souverain pré-ancré `fr-CA`), bobines de fibre noire monomode enterrées sous la ligne de gel et émetteurs de diode optique en entiers 64 bits **`storageVolumeCm3`** et **`transportMassMg`**. |
 | **`FiveDomainDecouplingAndCarapaceSunsetMontageV50`** | **Montage trans-scénarios 1** (Les 24 scénarios `Zero`..`Psi` $\leftrightarrow$ `Omega` Domaine A $\leftrightarrow$ `Omicron`, `Phi`, `Kappa`, `Iota`) | Orchestre `12` cycles lunaires consécutifs à $\max_d D_d \le 200\text{–}500\,\mathrm{bp}$ sur les 24 scénarios + dotation `10 000 bp` pour taxes foncières (`FUS` / Réserve naturelle) + exercice îloté de `60 jours` et double supermajorité `8 000 bp` (`SovereignFederationDeclaration`) dans `OmegaFiveDomainDecouplingAndEndowmentNode` $\to$ dissolution volontaire au `REQ`, mise à zéro `< 100 ms` de `col-adversaryd`, dissociation définitive de `l6_l7.sock`, verrouillage ouvert sous verre des contacteurs `Hydro-Québec` (`storageVolumeCm3`, `transportMassMg`), et exécution d'`EstateLiberationIntent` (`Omicron`/`Phi`/`Kappa`/`Iota`) à `<= 900 min/semaine` (`<= 15 h/semaine`). |
 | **`PlanetaryLighthouseAndGenesisSeedKitMontageV50`** | **Montage trans-scénarios 2** (`Zero`, `Iota`, `Chi`, `Alpha`, `Theta`, `Eta`, `Kappa`, `Phi`, `Beta` $\leftrightarrow$ `Omega` Domaine B $\leftrightarrow$ `Tau` nouveaux nœuds en $R_5 / R_6$) | Orchestre les diffusions unidirectionnelles par diode optique $R_6$ (`PlanetaryLighthouseBroadcastIntent`) des percées `Chi`/`Zero`/`Alpha`/`Iota` + demandes aveugles $k \ge 5$ (`AnonymousGenesisSeedRequestAndHorizonLeaseV50`) $\to$ `OmegaPlanetaryLighthouseAndGenesisSeedbedNode` alloue `>= 500 bp` (`>= 5 %`) du surplus (`GenesisSeedbedAllocation`) pour assembler les **Trousses Gênesis Stade 1A** (`storageVolumeCm3`, `transportMassMg`) $\to$ acheminées par fret électrique `Scénario Beta` avec mentors bénévoles `T4` (`Kappa`/`Phi`) pour semer le prochain nœud autonome `Scénario Tau`. |
+| **`HorizonPathSeedKitToLiberatedLandMontageV50`** | **Montage trans-scénarios 3** (`Zero`, `Tau`, `Zeta`, `Epsilon`, `Pi`, `Mu`, `Gamma` $\leftrightarrow$ `Omega` — `LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`) | Guide les cellules ordinaires de 5 amis (`seedPodMinimumFriendCount >= 5`, `activeStewardMinimumCount >= 1`) à travers cinq jalons concrets depuis la colocation (`TIER_1_MINIMAL_SPROUT_5X` via ***La Lentille du Seuil***), les baux partagés sans surprime ***Lanterne de Galerie*** (`subleaseProfitMarkupBcc == 0`, `art. 1870 C.c.Q.`) et les coopératives d'émancipation `Épsilon` (`RLRQ, c. C-67.2`, *Caisse d'économie solidaire Desjardins*) jusqu'au verrouillage foncier en `FUS` (`art. 1270–1298 C.c.Q.`, *Bâtir son quartier / Milton-Parc*, `antiSpeculativeLandLockPerfected == true`) muni de **verrous anti-secte et anti-ploutocratie stricts** (`irrevocableAssetSurrenderOrCultLockInBanned == true`, `financialContributionBuysExtraVotesBanned == true`, `memberStewardshipLoanInterestRateBp == 0`, `cleanExitLoanRepaymentWithoutLandSaleGuaranteed == true`), la fédération horizontale, la dotation taxes `10 000 bp`, la dissolution au `REQ` et le don `>= 500 bp` de Trousses-Graines (`storageVolumeCm3`, `transportMassMg`). |
 
 ---
 
@@ -150,6 +151,126 @@ col:AnonymousGenesisSeedRequestAndHorizonLeaseV50Shape
         sh:path col:requesterIdentityProtectedFromLayer7Retaliation ;
         sh:datatype xsd:boolean ;
         sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+col:HorizonPathTransitionPlaybookShape
+    a sh:NodeShape ;
+    sh:targetClass col:HorizonPathTransitionPlaybookIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:seedPodMinimumFriendCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:activeStewardMinimumCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroPlutocraticBuyInRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:financialContributionBuysExtraVotesBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:irrevocableAssetSurrenderOrCultLockInBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Verrou anti-secte : interdit toute pression visant a faire ceder irrevocablement son epargne personnelle ou a pieger financierement la sortie d'un membre."
+    ] ;
+    sh:property [
+        sh:path col:cleanExitLoanRepaymentWithoutLandSaleGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:memberStewardshipLoanInterestRateBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:subleaseProfitMarkupBcc ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:antiSpeculativeLandLockPerfected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:horizontalFederationBeforeVerticalScaleEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:layer7FreePassPersonalBufferEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:singleExternalBankMaxShareBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 3300 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:halfwayGateDependencyMaxBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 5000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:terminalDecouplingDependencyMaxBp ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:propertyTaxEscrowEndowmentTargetBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:weeklyMaintenanceToilMaxMinutes ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 900 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:genesisSeedbedPayItForwardMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```

@@ -91,6 +91,71 @@ flowchart TD
     MuBiorefinery --> SoilReturn
 ```
 
+### 3.3 Montage 3 : `HumanSpaceSanitationAndCircularHygieneMontageV50` (Désignations bio-hygiéniques `Scénario Chi`, récolte circulaire d'intrants et moteur d'émancipation Couche 7 à forte marge)
+
+```mermaid
+flowchart TD
+    ChiTier["Désignation bio-hygiénique Scénario Chi (INSPQ / MAPAQ)<br/>TIER_1 Espace de vie convivial | TIER_2 Foyer alimentaire >= 82 °C | TIER_3 Clinique aseptique >= 9 990 bp<br/>(toxicChlorineQuatVocMassMg == 0)"]
+    MuChem["Chimie circulaire souveraine Scénario Mu<br/>Huile de cuisson récupérée + Potasse cendre TLUD + Éthanol distillé + Hydrolats Scénario Êta<br/>(circularSoapAndEthanolFeedstockSourcedBp >= 8 000 bp ; eaux grises sûres pour marais filtrants)"]
+    SigmaDignity["Rotation anti-caste et ergonomie Scénario Sigma<br/>(sanitationCasteStratificationBanned == true ; ergonomicDrudgeryAutomationEnabled == true)<br/>+ ÉPI Scénario Kappa (CNESST) et unités vapeur sèche"]
+    CleanWork["Exécution de la salubrité écologique des espaces humains<br/>(Espaces communs internes OU contrats externes L7 résidentiels, commerciaux, après-chantier, cliniques)"]
+    FeedstockHarvest["Récolte circulaire chez le client -> Retour à vélo-cargo Scénario Bêta<br/>Marc de café/organiques, papier chiffon, PEHD/PET, huile de cuisson, chiffons coton/lin -> Bioraffinerie 5 flux Mu<br/>(storageVolumeCm3, transportMassMg ; >= 9 800 bp de détournement)"]
+    EpsilonL7["Carapace coopérative Scénario Epsilon (RLRQ, c. C-67.2, VLAN 40 — Contrats externes L7 seulement)<br/>Capte la marge de 40 à 60 % des franchises commerciales (nodeCommonsLegalLiabilityShielded == true)"]
+    TauR0Wage["Règlement non custodial R0 Scénario Tau<br/>Salaire minimum LNT/CNESST + plancher syndical -> Fonds privé R0 du gardien (collectiveFiduciaryLiabilityZero == true)"]
+    OmegaSub["Interfinancement Scénario Oméga (Phi_t -> 0 CAD)<br/>Dotation fiscale FUS et libération foncière pour scénarios non monétisables (Delta, Phi, Chi, Êta, Lambda)"]
+
+    ChiTier --> CleanWork
+    MuChem --> CleanWork
+    SigmaDignity --> CleanWork
+    CleanWork --> FeedstockHarvest
+    CleanWork --> EpsilonL7
+    EpsilonL7 --> TauR0Wage
+    EpsilonL7 --> OmegaSub
+```
+
+#### BPMN 2.0 XML exécutable — `MuChiEpsilonHumanSpaceSanitationProcess`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  id="Defs_MuChiEpsilonHumanSpaceSanitation"
+                  targetNamespace="https://w3id.org/collective/v1/bpmn/mu_extraction">
+  <bpmn:process id="MuChiEpsilonHumanSpaceSanitationProcess"
+                name="Salubrite ecologique des espaces humains, designation bio-hygienique, recolte circulaire et emancipation Couche 7"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_SanitationIntent" name="Recevoir HumanSpaceSanitationAndFeedstockHarvestIntent"/>
+    <bpmn:serviceTask id="Task_ChiDesignationAndZeroToxinBatch"
+                      name="Lier le palier hygienique Scenario Chi (1/2/3), verifier toxicChlorineQuatVocMassMg == 0 et delivrer la trousse circulaire potasse/ethanol Mu"
+                      col:scenarioSlug="chi_paramedic"/>
+    <bpmn:userTask id="Task_SigmaAntiCasteErgonomicSanitation"
+                   name="Executer la salubrite ecologique ergonomique sous rotation Scenario Sigma (sanitationCasteStratificationBanned == true) et verifier reduction pathogene &gt;= 9900 bp"
+                   col:scenarioSlug="sigma_burnout"/>
+    <bpmn:serviceTask id="Task_BetaClientSiteFeedstockBackhaul"
+                      name="Rapporter par velo-cargo Beta organiques, papier chiffon, polymeres, huile de cuisson et chiffons de coton tries chez le client vers la bioraffinerie Mu (&gt;= 9800 bp)"
+                      col:scenarioSlug="beta_transit"/>
+    <bpmn:exclusiveGateway id="Gw_IsExternalL7Contract" name="Contrat externe d'emancipation en Couche 7 ?"/>
+    <bpmn:serviceTask id="Task_EpsilonCarapaceInvoicing"
+                      name="Facturer la salubrite ecologique a forte marge via la cooperative Scenario Epsilon (RLRQ c. C-67.2, VLAN 40, nodeCommonsLegalLiabilityShielded == true)"
+                      col:scenarioSlug="epsilon_gpo"/>
+    <bpmn:serviceTask id="Task_TauR0WageAndOmegaCrossSubsidy"
+                      name="Verser salaire minimum LNT/CNESST + plancher syndical au Fonds prive R0 du gardien (collectiveFiduciaryLiabilityZero == true) et affecter le surplus vers Phi_t -&gt; 0 / dotation FUS Scenario Omega pour Delta/Phi/Chi/Eta/Lambda"
+                      col:scenarioSlug="tau_genesis"/>
+    <bpmn:endEvent id="End_SanitationClosedLoop" name="Espace humain assaini, intrants circulaires consignes dans Mu et marge d'emancipation reglee"/>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_SanitationIntent" targetRef="Task_ChiDesignationAndZeroToxinBatch"/>
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ChiDesignationAndZeroToxinBatch" targetRef="Task_SigmaAntiCasteErgonomicSanitation"/>
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Task_SigmaAntiCasteErgonomicSanitation" targetRef="Task_BetaClientSiteFeedstockBackhaul"/>
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_BetaClientSiteFeedstockBackhaul" targetRef="Gw_IsExternalL7Contract"/>
+    <bpmn:sequenceFlow id="Flow_5_L7" name="Contrat externe Couche 7" sourceRef="Gw_IsExternalL7Contract" targetRef="Task_EpsilonCarapaceInvoicing"/>
+    <bpmn:sequenceFlow id="Flow_5_Internal" name="Espace commun interne (0 BCC)" sourceRef="Gw_IsExternalL7Contract" targetRef="End_SanitationClosedLoop"/>
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_EpsilonCarapaceInvoicing" targetRef="Task_TauR0WageAndOmegaCrossSubsidy"/>
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_TauR0WageAndOmegaCrossSubsidy" targetRef="End_SanitationClosedLoop"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Flux BPMN du cycle de vie autopoïétique du nœud (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

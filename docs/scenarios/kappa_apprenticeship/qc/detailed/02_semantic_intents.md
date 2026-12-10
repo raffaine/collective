@@ -237,6 +237,63 @@ Synchronise `Scénario Iota` (`N >= 3`), `Scénario Kappa` (`BKT` privé `R_0`) 
 }
 ```
 
+### 2.9 `GuildmarkEmbodiedCertificationIntent` (`LENS-KAPPA-GUILDMARK`, `/l6/kappa/guildmark` — Lentille compagne de *Tuteur Socratique* du `Scénario Iota` dans `SocraticTutorToGuildmarkLearningMontageV50`)
+Pilote la certification `T1` $\to$ `T4` depuis un relais conceptuel sans fuite issu de ***Tuteur Socratique*** jusqu'au `BKT` privé `R_0`, aux simulateurs spécialisés enfichables (passerelle d'outils manquants `Scénario Zero` + recours Couche 7 libre-d'abord, commercial permis au besoin), à la pratique supervisée sous longe BLE et aux jurys 3-sur-3 strictement humains (`aiSoloSafetyCertificationBanned == true`) afin d'émettre des titres `BBS+` non traçables en `< 50 ms` :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "kappa": "https://w3id.org/collective/v1/kappa#",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "kappa:montageType",
+    "lensId": "kappa:lensId",
+    "lensRoute": "kappa:lensRoute",
+    "companionIotaLensId": "kappa:companionIotaLensId",
+    "aiSoloSafetyCertificationBanned": "kappa:aiSoloSafetyCertificationBanned",
+    "surveillanceProctoringAndKeystrokeLoggingBanned": "kappa:surveillanceProctoringAndKeystrokeLoggingBanned",
+    "publicMistakeTelemetryPermitted": "kappa:publicMistakeTelemetryPermitted",
+    "bktReadinessThresholdBp": "kappa:bktReadinessThresholdBp",
+    "omicronKinshipOverlapCount": "kappa:omicronKinshipOverlapCount",
+    "bbsPlusUnlockLatencyMaxMs": "kappa:bbsPlusUnlockLatencyMaxMs",
+    "pluggableDomainSimulationToolingEnabled": "kappa:pluggableDomainSimulationToolingEnabled",
+    "oasisSingleGodToolMythRejected": "kappa:oasisSingleGodToolMythRejected",
+    "scenarioZeroMissingToolCommissionBridgeEnabled": "kappa:scenarioZeroMissingToolCommissionBridgeEnabled",
+    "l7OpenSourceAndFreeToolPreferenceEnforced": "kappa:l7OpenSourceAndFreeToolPreferenceEnforced",
+    "l7CommercialToolFallbackPermittedWhenNeeded": "kappa:l7CommercialToolFallbackPermittedWhenNeeded",
+    "certificationProgressionStages": "kappa:certificationProgressionStages"
+  },
+  "id": "urn:uuid:8b12b123-4411-4111-9111-000000000013",
+  "type": "GuildmarkEmbodiedCertificationIntent",
+  "montageType": "SocraticTutorToGuildmarkLearningMontageV50",
+  "lensId": "LENS-KAPPA-GUILDMARK",
+  "lensRoute": "/l6/kappa/guildmark",
+  "companionIotaLensId": "LENS-IOTA-SOCRATIC-TUTOR",
+  "aiSoloSafetyCertificationBanned": true,
+  "surveillanceProctoringAndKeystrokeLoggingBanned": true,
+  "publicMistakeTelemetryPermitted": false,
+  "bktReadinessThresholdBp": 9620,
+  "omicronKinshipOverlapCount": 0,
+  "bbsPlusUnlockLatencyMaxMs": 32,
+  "pluggableDomainSimulationToolingEnabled": true,
+  "oasisSingleGodToolMythRejected": true,
+  "scenarioZeroMissingToolCommissionBridgeEnabled": true,
+  "l7OpenSourceAndFreeToolPreferenceEnforced": true,
+  "l7CommercialToolFallbackPermittedWhenNeeded": true,
+  "certificationProgressionStages": [
+    "STAGE_1_SOCRATIC_TUTOR_ZERO_LEAKAGE_HANDOFF_AND_R0_BKT",
+    "STAGE_2_PLUGGABLE_DOMAIN_SIMULATOR_REHEARSAL_T1_UNLOCK",
+    "STAGE_3_MENTORED_BENCH_PRACTICE_2000MM_BLE_TETHER",
+    "STAGE_4_HUMAN_3_OF_3_CAPSTONE_AND_UNLINKABLE_BBS_PLUS_MINT"
+  ]
+}
+```
+* **Lecture déterministe Étape 4 (FR-CA) :**
+  > *« Ouverture de ***Sceau de Guilde*** (*Guildmark*, `LENS-KAPPA-GUILDMARK`, `/l6/kappa/guildmark`, `bktReadinessThresholdBp : 9 620 bp >= 9 500 bp`, `omicronKinshipOverlapCount : 0`, `bbsPlusUnlockLatencyMaxMs : 32 ms <= 50 ms`) :*
+  > *• **Autorité de sécurité strictement humaine (`aiSoloSafetyCertificationBanned: true`, `surveillanceProctoringAndKeystrokeLoggingBanned: true`) :** Accepte un relais conceptuel sans fuite de ***Tuteur Socratique*** (`/l6/iota/socratic-tutor`) tout en réservant chaque signature de certification à 3 examinateurs humains indépendants (`0` certification sécurité par IA, `0` télésurveillance par webcam, `0` télémétrie publique des erreurs).*
+  > *• **Outils de répétition enfichables (`oasisSingleGodToolMythRejected: true`) :** Lance le meilleur simulateur local du métier, commande les outils manquants via le `Scénario Zero`, ou se replie proprement vers la Couche 7 (libre/gratuit privilégié d'abord, commercial permis en bac à sable au besoin). »*
+
 ---
 
 ## 3. Cascade déterministe du solveur Couche 4 en 3 niveaux (`SCN-KAPPA-APPRENTICE`)

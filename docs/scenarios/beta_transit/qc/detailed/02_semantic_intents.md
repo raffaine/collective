@@ -383,3 +383,54 @@ $$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot
   }
 }
 ```
+
+---
+
+### 3.9 `WandererLandscapeExplorationIntent` et `WandererLandscapeExplorationMontageV50` (***Arpenteur*** — Explorateur personnel et de groupe des paysages naturels et humains `/l6/beta/wanderer`)
+
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000209",
+  "type": "WandererLandscapeExplorationIntent",
+  "montageType": "WandererLandscapeExplorationMontageV50",
+  "lensId": "LENS-BETA-LAMBDA-ETA-WANDERER",
+  "lensRoute": "/l6/beta/wanderer",
+  "wandererPartyMode": "GROUP_CONVIVIAL_EXCURSION",
+  "landscapeDomainMode": "BLENDED_BIOREGIONAL_TRAVERSE",
+  "partySizeCount": 6,
+  "gpsBreadcrumbTrackingBanned": true,
+  "zeroLocationHistoryCloudTelemetryVerified": true,
+  "smartphonePermanentStorageForbidden": true,
+  "overtourismViralHotspotRankingBanned": true,
+  "motherTreeAndWildlifeSanctuaryRespected": true,
+  "noTransitQuietZonesRespected": true,
+  "offlineVectorAndRagPaperMapReady": true,
+  "stepFreeAccessibleRouteMetadataIncluded": true,
+  "maxTrailSlopeBp": 780,
+  "ambientAcousticMaxCb": 4800,
+  "kAnonymityEcologicalLoadThreshold": 5,
+  "backedNaturalLandscapeLayerEta": {
+    "watershedContourPackCid": "bafybeietawatershedcontoursandfloraofflinev50",
+    "motherTreeSanctuaryPolygonsEnforced": true,
+    "ethicalForagingCapMaxBp": 2500,
+    "potableSpringWaypointsCount": 4,
+    "offlineAlexandriaFieldGuideCid": "bafybeiiotaalexandriabotanyandbirdsguidev50"
+  },
+  "backedHumanLandscapeLayerLambda": {
+    "culturalWalkAndHeritagePackCid": "bafybeilambdaheritagearchitectureandmuralsv50",
+    "jukeboxBioregionalSoundscapePlaylistCid": "bafybeisaraubioregionalvalleysoundscapev50",
+    "elderAndMigrantOralHistoryAudioCount": 12,
+    "convivialHearthAndBathhouseWaypointsCount": 5
+  },
+  "linkedConvivialExcursionMontageId": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000207",
+  "storageVolumeCm3": 210000,
+  "transportMassMg": 52500000
+}
+```
+
+* **Lecture déterministe Étape 4 (`fr-CA`) :**
+  > *« Ouverture d'***Arpenteur*** (`/l6/beta/wanderer`, `LENS-BETA-LAMBDA-ETA-WANDERER`) en mode `GROUP_CONVIVIAL_EXCURSION` pour `6` explorateurs le long d'une traversée `BLENDED_BIOREGIONAL_TRAVERSE` reliant le Mont-Royal, les ruelles vertes de Verdun et les berges du Canal de Lachine (`maxTrailSlopeBp: 780` <= `833 bp` accessible sans marche selon `CSA B651` ; `ambientAcousticMaxCb: 48,0 dBA`) :*
+  > *• **Paysage naturel (`Scénario Êta`) :** Courbes topographiques hors ligne du bassin du Saint-Laurent et des sentiers de raquette/ski de fond, `4` points d'eau potable, guide de botanique et d'ornithologie boréale (`Scénario Iota`), jauges de cueillette éthique `<= 25 %` et corridors calmes des `Polygones sanctuaires des Arbres-Mères`.*
+  > *• **Paysage humain (`Scénario Lambda`) :** Repères d'architecture vernaculaire de triplex et murales de quartier, `12` récits oraux multilingues d'aînés et de nouveaux arrivants montréalais, `5` foyers ouverts / bains publics et paysage sonore biorégional `Jukebox`/`Sarau`.*
+  > *• **Zéro surveillance et anti-surtourisme :** `0` trace GPS (`gpsBreadcrumbTrackingBanned: true`), `0` écriture flash sur cellulaire (`smartphonePermanentStorageForbidden: true`, RAM volatile / clé portée `LocalFirstR0PersonalPocketDriveV50` + fiche de sentier imprimable sur papier chiffon), et `0` classement viral de points chauds (`overtourismViralHotspotRankingBanned: true`). »*

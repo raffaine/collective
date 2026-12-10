@@ -322,3 +322,46 @@
   }
 }
 ```
+
+---
+
+## 5. `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50` — Gravure sur bois, fanzines, plaquettes, lettres d'amour et promotion sous consentement de deuxième couche)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "paperLifespanTier": "col:paperLifespanTier",
+    "printArtsMedium": "col:printArtsMedium",
+    "chlorineBleachMassMg": "col:chlorineBleachMassMg",
+    "plasticLaminationMassMg": "col:plasticLaminationMassMg",
+    "heavyMetalInkMassMg": "col:heavyMetalInkMassMg",
+    "secondLayerConsentAndReviewBeforePromotionRequired": "col:secondLayerConsentAndReviewBeforePromotionRequired",
+    "livingAuthorAndSubjectActiveConsentRequired": "col:livingAuthorAndSubjectActiveConsentRequired",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "cleanCircularPaperReturnToCircleVerified": "col:cleanCircularPaperReturnToCircleVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "id": "urn:uuid:91c92837-654d-4484-ef78-879605142359",
+  "type": "PrintArtsAndMortalBookcraftIntent",
+  "montageType": "ThreeTierPaperLifecycleAndPrintArtsMontageV50",
+  "paperLifespanTier": "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS",
+  "printArtsMedium": "CORDEL_ZINE_AND_MORTAL_CHAPBOOK",
+  "chlorineBleachMassMg": 0,
+  "plasticLaminationMassMg": 0,
+  "heavyMetalInkMassMg": 0,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "livingAuthorAndSubjectActiveConsentRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "cleanCircularPaperReturnToCircleVerified": true,
+  "storageVolumeCm3": 38000,
+  "transportMassMg": 14200000
+}
+```
+* **Lecture déterministe Étape 4 (FR-CA) :**
+  > *« Commande de `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50`, `TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS`, `CORDEL_ZINE_AND_MORTAL_CHAPBOOK`, `storageVolumeCm3 : 38 000 cm^3`, `transportMassMg : 14,20 kg`, `0 mg` de chlore/plastification/encre aux métaux lourds) : imprime des fanzines de quartier montréalais (Saint-Henri, Mile End, *Atelier Circulaire*), plaquettes poétiques, partitions et papier à lettres sans culpabilité créative, en exigeant un consentement actif de deuxième couche de l'auteur vivant et une révision avant tout renouvellement ou promotion sur papier de chiffons 300 ans, et en retournant anonymement les feuilles retirées dans le cercle par l'**Hydropulpeur Aveugle** ou en cendre propre de foyer. »*

@@ -10,7 +10,7 @@ Les couches 1 à 6 du **Scénario Bêta** opèrent intégralement sans monnaie f
 
 ---
 
-## 2. Les sept adaptateurs Couche 7 du Scénario Bêta au Québec
+## 2. Les huit adaptateurs Couche 7 du Scénario Bêta au Québec
 
 1. **`L7-BETA-DOCK-01` (Passerelle de quai périphérique `VLAN 40`)** : Gère les entrées/sorties physiques au quai de transbordement entre transporteurs commerciaux de la métropole et triporteurs Bêta. Coupe toute requête HTTP sortante non signée et traduit les manifestes papier en bacs Euro entiers.
 2. **`L7-BETA-GRID-02` (Adaptateur réseau électrique et aqueduc — Hydro-Québec / Ville de Montréal)** : Supervise le point de démarcation légal entre le conduit `48V CC` / `380V CC` de ruelle verte et le panneau `120V/240V 60 Hz` raccordé à **Hydro-Québec** (`CSA C22` / `IEEE 1547`, basculement îloté `< 16 ms` lors du verglas). Supervise également la vanne anti-retour et le trop-plein vers l'égout pluvial ou le parc éponge municipal selon les normes de la Ville de Montréal.
@@ -21,6 +21,7 @@ Les couches 1 à 6 du **Scénario Bêta** opèrent intégralement sans monnaie f
 7. **`L7-BETA-CIRCULAR-DELIVERY-07` (Coopérative de livraison circulaire en contenants consignés — `Scénario Epsilon`)** : Lorsqu'un restaurant ou une organisation externe sollicite un transporteur Bêta, l'échange est isolé dans l'interface `CircularReturnableL7DeliveryMontageV50` portée par une **coopérative de solidarité** (Scénario Epsilon, RLRQ, c. C-67.2) :
    - Transport exclusif en contenants lavables et consignés (**zéro emballage jetable**).
    - Aucune commission algorithmique : la rétribution horaire respectant ou dépassant le salaire minimum prévu par la *Loi sur les normes du travail* (RLRQ, c. N-1.1) est versée intégralement dans le fonds privé `R0` (`Scénario Tau`) de la personne effectuant la tournée, tandis que le protocole Bêta perçoit `0 CAD`.
+8. **`L7-BETA-WANDERER-MAP-08` (Diode unidirectionnelle de désintoxication de cartes topographiques, hydrographiques et patrimoniales ouvertes pour ***Arpenteur***)** : Extrait périodiquement en lecture seule depuis `VLAN 40` vers le dépôt hors ligne `Scénario Zéro`/`Iota` des données ouvertes libres de droits — **OpenStreetMap (`ODbL`)**, courbes d'élévation **Données Québec / MRNF / BDTQ** et **Ressources naturelles Canada** (Mont-Royal, Parc Jean-Drapeau, Laurentides, bassin du Saint-Laurent), ainsi que les archives patrimoniales publiques de la **Ville de Montréal** et de **BAnQ** — pour alimenter les paquets hors ligne d'***Arpenteur*** (`/l6/beta/wanderer`) sur les paysages naturels (`Scénario Êta`) et humains (`Scénario Lambda`). **Strictement unidirectionnelle en entrée (`gpsBreadcrumbTrackingBanned == true`, `zeroLocationHistoryCloudTelemetryVerified == true`) :** supprime tout SDK propriétaire Google/Apple Maps, traceur publicitaire ou flux viral de notation par étoiles ; aucune position, recherche ou sortie de groupe ne quitte jamais `VLAN 30` (conformité native `Loi 25`, RLRQ, c. P-39.1).
 
 ---
 

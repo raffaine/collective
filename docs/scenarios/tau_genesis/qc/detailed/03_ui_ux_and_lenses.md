@@ -12,7 +12,7 @@ Parce que le Scénario Tau constitue **la porte d'entrée humaine du Collectif**
 2. **Dignité sans écran pour la Voie 4 et les résidents non numériques :** Nul n'est jamais obligé de toucher un écran, posséder un cellulaire ou maîtriser la cryptographie pour manger, dormir au chaud ou recevoir des soins. La Voie 4 (`R0_GUEST`) fonctionne à `100 %` avec une clé physique de laiton et un jeton NFC passif de gamelle thermique en inox.
 3. **Parrainage NFC autour d'un café (`<= 40 mm`) :** Remplace les phrases mnémoniques de 24 mots et formulaires intrusifs par un contact NFC calme en personne de 60 secondes avec deux voisins.
 4. **Profils d'accessibilité strictement locaux en $R_0$ (`r0:local_only`) :** L'`AccessibilityAndSensoryManifest` vit uniquement sur la carte NFC ou l'appareil personnel en $R_0$ ; toucher n'importe quelle ardoise de cuisine, d'atelier ou d'agora applique les préférences en RAM volatile puis les efface dès le départ.
-5. **Foncteur de localisation SI à la bordure (`CCI-1`) :** Les messages réseau utilisent exclusivement des entiers SI 64 bits (`43 200 000 000 000 uJ`, `9 600 000 mW`, `5 500 cB`, `18 mm`), traduits côté interface en unités familières (`43,2 MJ / 12,0 kWh par jour`, `9,6 kW panneau général`, `55,0 dBA jour / 38,0 dBA nuit`, `1,8 cm contact NFC`).
+5. **Foncteur de localisation SI à la bordure (`CCI-1`) :** Les messages réseau utilisent exclusivement des entiers SI 64 bits (`43 200 000 000 000 uJ`, `9 600 000 mW`, `550 cB`, `18 mm`), traduits côté interface en unités familières (`43,2 MJ / 12,0 kWh par jour`, `9,6 kW panneau général`, `55,0 dBA jour / 38,0 dBA nuit`, `1,8 cm contact NFC`).
 
 ---
 
@@ -36,7 +36,7 @@ Lorsqu'un triplex ou foyer fondateur (`Lot 402` à Rosemont ou Pointe-Saint-Char
 |  ( ) Voie 4 : Sanctuaire de crise à porte ouverte (Délivrer clé laiton sur-le-champ)|
 +-----------------------------------------------------------------------------------+
 | ÉTAPE 1 : GARANTIE INCONDITIONNELLE DE SURVIE ET PARITÉ CIVIQUE (VERROUILLÉE 100%)|
-|  • Plancher quotidien (B_baseline) : 100,00 % (43,2 MJ/j nourriture, chaleur 20°C)|
+|  • Plancher quotidien (B_baseline) : 100,00 % (43 200 000 000 000 uJ/j)             |
 |  • Socle civique universel (B) :     10 000 bp (1,00 vote plein dès aujourd'hui)  |
 |  • Réputation initiale (R_init) :         0 bp (Zéro hiérarchie héritée)          |
 |  • Aides techniques permanentes :    100 % titre personnel R0 (Jamais saisissable)|

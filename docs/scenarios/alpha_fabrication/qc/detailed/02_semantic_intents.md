@@ -18,6 +18,7 @@ Chaque intention traverse la frontière Couche 6 (`col-gatewayd` $\to$ `col-comm
 | **`NodeDecommissionIntent`** | Double domaine | Exécute la fermeture en 6 portes zéro déchet électronique (`GRACEFUL_SUNSET` ou `CELLULAR_NODE_MERGER`). |
 | **`OntologyLifecycleIntent`** | Double domaine / Bibliothèques | Propose, localise au Québec, valide dans Oasis, ratifie sous $V_i(t) = 1 + R_i(t)$ + veto éthique, ou décompile un arrêt dur Niveau 3 en **Diff sémantique Couche 6**. |
 | **`ArtifactFabricationIntent`** | Domaine A (`AlphaFabShopNode`) | Instancie un plan paramétrique récursif (`MaterialStockLotV50`, stockage `cm³`, masse `mg` pour `Scénario Bêta`). |
+| **`GlassCeramicAndBioFiberFabricationIntent`** | Domaine A (`AlphaFabShopNode`) | Commande la modalité 6 verrerie/céramique (`leadCadmiumLeachateUg == 0`, `borosilicateThermalShockDeltaMk >= 150000`), les fibres vivantes `Gamma`/`Êta`/`Nu` et le retour matériel `Alpha` $\to$ `Zéro` (`AlphaZeroAutopoieticFabricationCircleMontageV50`). |
 | **`LifecycleRepairIntent`** | Domaine A + Domaine B (`R0_GUEST`) | Diagnostique et répare des biens ou aides à la mobilité d'urgence (`AnonymousRepairSanctuaryTicketV50`) et met à jour `collective:thermodynamicProof`. |
 | **`ToolCustodyLeaseIntent`** & **`PersonalSlotIntent`** | Domaine B et créneaux $R_0$ | Emprunt `BBS+` sous commodat gratuit (`C.c.Q.`) ou créneau créatif hors pointe avec `ZERO_ARTIFACT_TELEMETRY_R0`. |
 
@@ -546,3 +547,82 @@ $$\mathcal{F}_{\mathrm{alpha}} = \frac{2500 \cdot S_{\mathrm{tol}} + 2000 \cdot 
   }
 }
 ```
+
+---
+
+### 3.6 `GlassCeramicAndBioFiberFabricationIntent` et `AlphaZeroAutopoieticFabricationCircleMontageV50` (Modalité 6 Verre et céramique pour `Chi`/`Gamma`/`Zêta`/`Xi`, fibres vivantes `Gamma` et cercle autopoïétique `Zéro` $\leftrightarrow$ `Alpha`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "alpha:montageType",
+    "fabricationMaterialModality": "alpha:fabricationMaterialModality",
+    "leadCadmiumLeachateUg": "alpha:leadCadmiumLeachateUg",
+    "borosilicateThermalShockDeltaMk": "alpha:borosilicateThermalShockDeltaMk",
+    "gammaAnimalOrVegetableFiberSourcedVerified": "alpha:gammaAnimalOrVegetableFiberSourcedVerified",
+    "zeroToAlphaDigitalGenesisVerified": "alpha:zeroToAlphaDigitalGenesisVerified",
+    "alphaToZeroSubstrateReturnVerified": "alpha:alphaToZeroSubstrateReturnVerified",
+    "openSpiralBeyondDigitalClosureVerified": "alpha:openSpiralBeyondDigitalClosureVerified",
+    "materialTargets": "alpha:materialTargets",
+    "scenarioSlug": "alpha:scenarioSlug",
+    "fabricatedOutputs": "alpha:fabricatedOutputs",
+    "upstreamFeedstockSource": "alpha:upstreamFeedstockSource",
+    "storageVolumeCm3": "alpha:storageVolumeCm3",
+    "transportMassMg": "alpha:transportMassMg"
+  },
+  "id": "urn:uuid:7a11b201-4410-4c9a-9b01-000000000114",
+  "type": "GlassCeramicAndBioFiberFabricationIntent",
+  "montageType": "AlphaZeroAutopoieticFabricationCircleMontageV50",
+  "fabricationMaterialModality": "ALPHA_ZERO_AUTOPOIETIC_SUBSTRATE_CIRCLE",
+  "leadCadmiumLeachateUg": 0,
+  "borosilicateThermalShockDeltaMk": 165000,
+  "gammaAnimalOrVegetableFiberSourcedVerified": true,
+  "zeroToAlphaDigitalGenesisVerified": true,
+  "alphaToZeroSubstrateReturnVerified": true,
+  "openSpiralBeyondDigitalClosureVerified": true,
+  "storageVolumeCm3": 94000,
+  "transportMassMg": 31200000,
+  "materialTargets": [
+    {
+      "scenarioSlug": "chi_paramedic",
+      "upstreamFeedstockSource": "THETA_BOROSILICATE_33_AND_STONEWARE_CLAY",
+      "fabricatedOutputs": [
+        "BOROSILICATE_33_DISTILLATION_COILS_AND_HPLC_RESERVOIRS",
+        "AUTOCLAVABLE_CERAMIC_MORTAR_PESTLE_AND_FILTER_CANDLES"
+      ]
+    },
+    {
+      "scenarioSlug": "gamma_kitchen",
+      "upstreamFeedstockSource": "MU_CLEAN_CULLET_THETA_CLAY_AND_GAMMA_WOOL_FLAX_HEMP_BEESWAX",
+      "fabricatedOutputs": [
+        "WATER_SEAL_STONEWARE_FERMENTATION_CROCKS_AND_SOURDOUGH_CLOCHES",
+        "RETURNABLE_GLASS_JARS_AND_GAMMA_FIBER_FELTED_INSULATORS"
+      ]
+    },
+    {
+      "scenarioSlug": "zeta_lodging",
+      "upstreamFeedstockSource": "XI_TIMBER_AND_THETA_ARCHITECTURAL_GLAZING_AND_TILES",
+      "fabricatedOutputs": [
+        "GLAZED_BATHHOUSE_CERAMIC_TILES_AND_DOUBLE_PANE_INSULATED_GLASS"
+      ]
+    },
+    {
+      "scenarioSlug": "zero_software",
+      "upstreamFeedstockSource": "ZERO_CAD_SHACL_OASIS_CAM_RETURNING_VIA_ALPHA_6_MODALITIES",
+      "fabricatedOutputs": [
+        "OPEN_RISCV_CARRIER_PCBS_COPPER_COLD_PLATES_AND_SEED_KIT_CHASSIS",
+        "LOCAL_FIRST_R0_POCKET_DRIVE_HOUSINGS_AND_OPTICAL_GLASS_LENSES"
+      ]
+    }
+  ]
+}
+```
+* **Relecture déterministe de Stade 4 (`FR-CA`) :**
+  > *« Exécution de `AlphaZeroAutopoieticFabricationCircleMontageV50` (`storageVolumeCm3 : 94 000 cm³`, `transportMassMg : 31,20 kg`, `leadCadmiumLeachateUg : 0 ug`, `borosilicateThermalShockDeltaMk : 165,0 K`) :*
+  > *• **Modalité 6 Verre et céramique (`Thêta`/`Mu` $\to$ `Alpha`) :** Soufflage et recuisson de serpentins de distillation en borosilicate 3.3, réservoirs `HPLC` et bougies filtrantes céramiques pour le **`Scénario Chi`** ; cruches de lactofermentation en grès à joint d'eau, cloches à levain et bocaux consignés en verre pour le **`Scénario Gamma`** ; carreaux émaillés de bains publics et vitrages doubles isolants pour le **`Scénario Zêta` via le `Scénario Xi`**.*
+  > *• **Fibres vivantes bidirectionnelles du `Scénario Gamma` (`gammaAnimalOrVegetableFiberSourcedVerified : true`) :** Réception de laine de pâturage québécoise, cire d'abeille, lanoline, chanvre, lin et fibres végétales libériennes depuis `Scénario Gamma`/`Êta`/`Nu` pour les jaquettes thermiques feutrées, toiles cirées et biocomposites.*
+  > *• **Le Cercle `Zéro` $\leftrightarrow$ `Alpha` (`zeroToAlphaDigitalGenesisVerified : true`, `alphaToZeroSubstrateReturnVerified : true`, `openSpiralBeyondDigitalClosureVerified : true`) :** Amorcé dans l'univers CAO/`SHACL`/`Oasis`/`CAM` du `Scénario Zéro` et retournant cartes `PCB` ouvertes, plaques froides en cuivre CNC, lentilles optiques en verre et boîtiers de Trousse-Graine vers le `Scénario Zéro` — tout en demeurant une spirale ouverte ascendante au service des écosystèmes vivants, du métier humain et de la culture. »*

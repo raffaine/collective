@@ -74,6 +74,53 @@ flowchart TD
     SalonNonMediatise --> ConsentementEtBail --> ZeroEtIota --> TourneeBeta
 ```
 
+### 3.3 Montage 3 : `ThreeTierPaperLifecycleAndPrintArtsMontageV50` (`LambdaPrintArtsAndMortalBookcraftProcess` — Gravure sur bois, fanzines, plaquettes, lettres d'amour et porte de consentement de deuxième couche)
+
+Flux BPMN 2.0 exécutable unissant l'estampe, les plaquettes populaires, les fanzines, les carnets de croquis et les partitions du `Scénario Lambda` (en écho à l'artisanat d'estampe montréalais de l'*Atelier Circulaire*) au Moulin à papier en trois niveaux du `Scénario Iota`, en appliquant le consentement actif de deuxième couche de l'auteur et des personnes concernées avant tout renouvellement de Niveau 2 ou promotion sur papier de chiffons de Niveau 3, et en retournant les feuilles retirées ou privées dans le cercle via l'**Hydropulpeur Aveugle** non observé :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_LambdaPrintArtsAndMortalBookcraftV50"
+                  targetNamespace="https://w3id.org/collective/v1/lambda">
+
+  <bpmn:process id="LambdaPrintArtsAndMortalBookcraftProcess"
+                name="Arts imprimés, fanzines, plaquettes et livres mortels avec consentement de deuxième couche et retour à l'Hydropulpeur Aveugle"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_PrintArtsCommission" name="Recevoir PrintArtsAndMortalBookcraftIntent (0 mg chlore, 0 mg plastification, 0 mg encre aux métaux lourds)" />
+
+    <bpmn:serviceTask id="Task_DrawMatchedPaperTierFromIotaMill" name="Tirer le niveau de papier adapté au Moulin du Scénario Iota (Niveau 1 cahiers de rêverie paille/chanvre, Niveau 2 livres/lettres mortels ou Niveau 3 chiffons 300 ans)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_LP01" sourceRef="Start_PrintArtsCommission" targetRef="Task_DrawMatchedPaperTierFromIotaMill" />
+
+    <bpmn:serviceTask id="Task_PrintAndBindWithBotanicalOrLampblackInks" name="Exécuter gravure sur bois/linogravure, livrets populaires, fanzines, carnets d'artiste ou partitions (encres botaniques lavables ou noir de fumée)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_LP02" sourceRef="Task_DrawMatchedPaperTierFromIotaMill" targetRef="Task_PrintAndBindWithBotanicalOrLampblackInks" />
+
+    <bpmn:exclusiveGateway id="Gateway_EndOfCycleConsentOrReturn" name="Consentement de deuxième couche et révision vivante validés pour reconduction Niveau 2 ou promotion Niveau 3 ?" />
+    <bpmn:sequenceFlow id="Flow_LP03" sourceRef="Task_PrintAndBindWithBotanicalOrLampblackInks" targetRef="Gateway_EndOfCycleConsentOrReturn" />
+
+    <bpmn:serviceTask id="Task_PromoteOrRenewWithExplicitConsent" name="Oui : Vérifier livingAuthorAndSubjectActiveConsentRequired == true et imprimer un nouveau tirage Niveau 2 ou une édition canonique 300 ans Niveau 3"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_LP04_Yes" sourceRef="Gateway_EndOfCycleConsentOrReturn" targetRef="Task_PromoteOrRenewWithExplicitConsent" />
+
+    <bpmn:serviceTask id="Task_ReturnToCircleBlindHydropulper" name="Non / Élimination privée : Retourner anonymement par l'Hydropulpeur Aveugle non observé &lt;60 s (0 caméra, 0 NFC) ou en cendre propre de foyer vers le sol"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_LP04_No" sourceRef="Gateway_EndOfCycleConsentOrReturn" targetRef="Task_ReturnToCircleBlindHydropulper" />
+
+    <bpmn:exclusiveGateway id="Gateway_JoinPrintCircle" name="Converger la poursuite consentie ou le retour circulaire des fibres" />
+    <bpmn:sequenceFlow id="Flow_LP05_A" sourceRef="Task_PromoteOrRenewWithExplicitConsent" targetRef="Gateway_JoinPrintCircle" />
+    <bpmn:sequenceFlow id="Flow_LP05_B" sourceRef="Task_ReturnToCircleBlindHydropulper" targetRef="Gateway_JoinPrintCircle" />
+
+    <bpmn:endEvent id="End_PrintArtsCycleComplete" name="Cycle ThreeTierPaperLifecycleAndPrintArtsMontageV50 achevé (storageVolumeCm3 == 38000, transportMassMg == 14200000)" />
+    <bpmn:sequenceFlow id="Flow_LP06" sourceRef="Gateway_JoinPrintCircle" targetRef="End_PrintArtsCycleComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Flux BPMN du cycle de vie autopoïétique du nœud (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

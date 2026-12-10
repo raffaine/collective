@@ -13,14 +13,14 @@ Le Scénario Tau sépare rigoureusement **le droit humain inconditionnel à la s
 
 | Voie d'accueil / Entité | Méthode d'identité et jeton physique | Voix Jour 0 $V_i(0)$ et plancher de survie | Portée de confidentialité, récupération sociale et règle d'effacement |
 | :--- | :--- | :--- | :--- |
-| **0. Nœud de maison-graine / ruelle verte (`Lot 402`)** | `did:peer:4z6MkTauHearthNode...` ancré dans TPM / ATECC608B local (`col-kmsd`) | Héberge le bail local `EnvelopingBoundaryLeaseV50` (`5 500 cB` / `9 600 000 mW` / `293 150 mK`) | Ensemencé depuis une forge `Scénario Zéro` ou une balise HTML5 à usage unique ; sert tout accueil ultérieur **100 % localement sur VLAN 30**. Effacé en `< 100 ms` à la Porte 6 de `TauNodeDecommissionIntent`. |
+| **0. Nœud de maison-graine / ruelle verte (`Lot 402`)** | `did:peer:4z6MkTauHearthNode...` ancré dans TPM / ATECC608B local (`col-kmsd`) | Héberge le bail local `EnvelopingBoundaryLeaseV50` (`550 cB` / `9 600 000 mW` / `293 150 mK`) | Ensemencé depuis une forge `Scénario Zéro` ou une balise HTML5 à usage unique ; sert tout accueil ultérieur **100 % localement sur VLAN 30**. Effacé en `< 100 ms` à la Porte 6 de `TauNodeDecommissionIntent`. |
 | **1. Voie 1 — Voisin hybride de quartier** | `did:peer:2.Ez6LS...` sur cellulaire ou jeton NFC passif + `AppCapabilityTokenV32` | $B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ (casier à gamelles du vestibule et outils) ; rejoint $N_s$ ($B=1, R_i(0)=0$) s'il assume un mandat actif | Conserve son logement et son emploi/rente Couche 7. Parrainé sur place par toucher NFC 1-de-1 ou 2-de-2 (`<= 40 mm`). **Aucune liste de membres** ne franchit `l6_l7.sock` (*Charte québécoise art. 3 & 5*, *Loi 25*). |
 | **2. Voie 2 — Co-gardien résident plein (`FUS` / *Milton-Parc*)** | `did:peer:2.Ez6LS...` sur carte intelligente NFC + **Récupération sociale Shamir 3-de-5** sur $\mathrm{GF}(2^8)$ | $V_i(0) = B + R_i(0) = 1 + 0 = 1$ (`10 000 bp`) + $B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ | Parrainé en personne par **2-de-3 gardiens de logements distincts**. L'entropie maîtresse est scindée en 5 parts Shamir confiées à 5 amis choisis (`Scénario Omicron`) ; 3 amis touchant leurs cartes NFC en `60 000 ms` restaurent une clé perdue sans liste de 24 mots. |
 | **3. Voie 3 — Artisan visiteur / échange de savoirs** | **Preuve de compétence BBS+ à divulgation nulle** (`KappaEquivalenceClaim`) + bail `did:peer` temporaire | Hospitalité pleine $B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ (`Scénario Zeta`) + déverrouillage Pilier II (`T1`–`T3`) | Prouve une maîtrise fédérée ($R_2\text{–}R_4$) sans révéler d'historique nominatif ni d'identité civile ; accélère l'évaluation pratique au `Scénario Kappa`. |
 | **4. Voie 4 — Hôte en sanctuaire de crise sans cellulaire (`R0_GUEST`)** | **Clé physique de laiton et jeton NFC passif non numéroté de gamelle** (`urn:collective:r0:guest:ephemeral`) | Plancher inconditionnel $B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ (chambre chauffée, repas chauds, bains, soins) | **Zéro DID, zéro biométrie, zéro question nominative et zéro écran requis.** Délivré en `< 500 ms` au vestibule (avec sortie sécuritaire appuyée par *art. 1974.1 C.c.Q.*). Lorsque l'hôte part ou passe à la Voie 2, le compteur éphémère s'efface sans trace. |
 | **5. Compagnon non humain domestiqué (`NonHumanCompanionGenesisAndDignityIntent`)** | Lien familial sensible $R_0/R_1$ (*art. 898.1 C.c.Q.*) + médaille passive optionnelle (zéro GPS) + gardien suppléant `Omicron` | Plancher inconditionnel $B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ en nourriture adaptée (`Gamma`), soins vétérinaires (`Chi`) et co-résidence (`companionAnimalSeveranceOrPetRentBanned == true`) | Reconnu comme être doué de sensibilité et membre de la maisonnée en $R_0/R_1$, jamais comme bien meuble saisissable (`nonHumanCompanionSentientKinshipStandingVerified == true`). Co-accueilli sur les 4 voies (y compris en refuge `R0_GUEST`) et relié au `Scénario Sigma` pour la co-régulation somatique et la relève de promenade. |
 | **6. Fonds fiduciaire privé souverain en $R_0$, outil personnel non custodial et coffre des permis (`R0PersonalFiatVaultAndStatutoryComplianceIntent` / `R0StatutoryLicenseAndUnionVaultV50`)** | Enclave locale chiffrée en $R_0$ (`r0:local_only`, `r0PersonalFiatCustodyByCollectiveForbidden == true`) + preuve sélective `StatutoryLicenseAndUnionComplianceProof` (`Kappa`/`Epsilon`) | Propriété à `100 %` de la personne et responsabilité fiduciaire nulle du Collectif (`collectiveFiduciaryLiabilityZero == true`) + **Réserve « Passe-Libre » Couche 7** (`layer7FreePassPersonalBufferEnabled == true`, `indenturedServitudeAndFinancialLockInBanned == true`) | Agit comme logiciel personnel de gestion appliquant les règles fixées par l'individu pour la paie conforme *LNT*/syndicale (`statutoryMinimumWageAndUnionFloorCompliant == true`), les retenues `RRQ`/`RQAP`/`Revenu Québec` et le partage volontaire `Phi_t`, tout en gardant ordres (`OIQ`, `OAQ`, `CMQ`, `OIIQ`, `Barreau`, cartes `CCQ`) en $R_0$ (`r0CivilLicensePublicGraphExposureCount == 0`). |
-| **7. Lentille facultative « L'Œil Intérieur » à 5 piliers et clé de poche *local-first* (`InnerEyePersonalStewardshipManifestIntent` / `FivePillarPersonalStewardshipModelV50` / `LocalFirstR0PersonalPocketDriveV50`)** | Filtre en lecture seule `100 %` facultatif et local en $R_0$ (`r0:local_only`, `innerEyeUsageStrictlyOptional == true`, `modelIsReadOnlyProjectionFilter == true`, `r0PersonalLifeModelPublicExposureCount == 0`) + clé USB-C/NFC (`localFirstPersonalDrivePrimaryCustodyVerified == true`) | **Modèle de mode de vie (`PersonalLifestyleAmbitionModelV50`)** projetant **Vitalité** (`Chi`/`Sigma`/`Gamma`), **Équilibre** (`Chi`/`Sigma`/`Lambda`/`Eta`), **Résonance** (`Omicron`/`Delta`/`Phi`/`Lambda`/`Psi`), **Éveil** (`Iota`/`Kappa`/`Lambda`/`Ni`) et **Souveraineté** (`Tau`/`Zeta`/`Alpha`/`Eta`/`Omega`) | Nul n'est tenu d'utiliser *L'Œil Intérieur*. Les examens remis sur clé physique au `Scénario Chi` restent sous garde directe du patient, qui choisit librement de les intégrer à son graphe $R_0$ (`selectiveR0AssetIntegrationUserControlled == true`), de répliquer des fragments au `Scénario Zéro` ou de détruire ses données (`rightToDestroyPersonalDataGuaranteed == true`). La **Souveraineté** mesure l'indépendance face à la Couche 7 (`10 000 - D_t`, `trueSovereigntyMeasuresLayer7Independence == true`). |
+| **7. Lentille facultative « L'Œil Intérieur » à 5 piliers et clé de poche *local-first* (`InnerEyePersonalStewardshipManifestIntent` / `FivePillarPersonalStewardshipModelV50` / `LocalFirstR0PersonalPocketDriveV50`)** | Filtre en lecture seule `100 %` facultatif et local en $R_0$ (`r0:local_only`, `innerEyeUsageStrictlyOptional == true`, `modelIsReadOnlyProjectionFilter == true`, `r0PersonalLifeModelPublicExposureCount == 0`) + clé USB-C/NFC (`localFirstPersonalDrivePrimaryCustodyVerified == true`) | **Modèle de mode de vie (`PersonalLifestyleAmbitionModelV50`)** projetant **Vitalité** (`Chi`/`Sigma`/`Gamma`), **Équilibre** (`Chi`/`Sigma`/`Lambda`/`Eta`), **Résonance** (`Omicron`/`Delta`/`Phi`/`Lambda`/`Psi`), **Éveil** (`Iota`/`Kappa`/`Lambda`/`Nu`) et **Souveraineté** (`Tau`/`Zeta`/`Alpha`/`Eta`/`Omega`) | Nul n'est tenu d'utiliser *L'Œil Intérieur*. Les examens remis sur clé physique au `Scénario Chi` restent sous garde directe du patient, qui choisit librement de les intégrer à son graphe $R_0$ (`selectiveR0AssetIntegrationUserControlled == true`), de répliquer des fragments au `Scénario Zéro` ou de détruire ses données (`rightToDestroyPersonalDataGuaranteed == true`). La **Souveraineté** mesure l'indépendance face à la Couche 7 (`10 000 - D_t`, `trueSovereigntyMeasuresLayer7Independence == true`). |
 
 ---
 
@@ -49,7 +49,7 @@ stateDiagram-v2
 ```
 
 ### Invariants sociotechniques clés du Scénario Tau
-1. **Graphes nommés pluralistes sans surveillance médicale :** Dans la Couche 7 héritée, obtenir un accommodement exige de remettre des diagnostics médicaux (`CIM-10` / `DSM-5`) à des administrations. Ici, `AccessibilityAndSensoryManifest` vit **100 % localement en $R_0$** et ne projette sur l'ardoise touchée que des paramètres physiques entiers de 64 bits (`a11y:wcagContrastRatioBp: 70000`, `a11y:switchScanDwellMs: 1200`, `a11y:maxSensoryAcousticCb: 3800`) sans jamais consigner *pourquoi* la personne préfère le braille ou le silence.
+1. **Graphes nommés pluralistes sans surveillance médicale :** Dans la Couche 7 héritée, obtenir un accommodement exige de remettre des diagnostics médicaux (`CIM-10` / `DSM-5`) à des administrations. Ici, `AccessibilityAndSensoryManifest` vit **100 % localement en $R_0$** et ne projette sur l'ardoise touchée que des paramètres physiques entiers de 64 bits (`a11y:wcagContrastRatioBp: 70000`, `a11y:switchScanDwellMs: 1200`, `a11y:maxSensoryAcousticCb: 380`) sans jamais consigner *pourquoi* la personne préfère le braille ou le silence.
 2. **Réveil ascendant par Diff sémantique pour les rétrofits Stade I $\to$ Stade II et aides techniques ouvertes (`D6`, `D7`) :** Comme le foyer démarre sur **électroménagers récupérés Stade I** munis de pinces et sondes Couche 2 non invasives, passer à une carte PID RISC-V Stade II ou brancher un afficheur braille ouvert (`Alpha`) déclenche une carte **Diff sémantique en Couche 6** ratifiable d'un toucher.
 
 ---
@@ -82,6 +82,9 @@ stateDiagram-v2
     "PersonalStewardshipEventIntent": "tau:PersonalStewardshipEventIntent",
     "R0PersonalPocketDriveReplicationAndSovereigntyIntent": "tau:R0PersonalPocketDriveReplicationAndSovereigntyIntent",
     "LocalFirstR0PersonalPocketDriveV50": "tau:LocalFirstR0PersonalPocketDriveV50",
+    "SovereignMigrationAndSanctuaryAnchorIntent": "tau:SovereignMigrationAndSanctuaryAnchorIntent",
+    "R0MigrationAndIdentityPortabilityVaultV50": "tau:R0MigrationAndIdentityPortabilityVaultV50",
+    "SovereignMigrationAndCulturalCrossingMontageV50": "tau:SovereignMigrationAndCulturalCrossingMontageV50",
     "AccessibilityAndSensoryManifest": "a11y:AccessibilityAndSensoryManifest",
     "TauNodeEvolutionIntent": "tau:TauNodeEvolutionIntent",
     "TauNodeDecommissionIntent": "tau:TauNodeDecommissionIntent",
@@ -140,7 +143,12 @@ stateDiagram-v2
     "eventClassification": { "@id": "tau:eventClassification", "@type": "xsd:string" },
     "localFirstPersonalDrivePrimaryCustodyVerified": { "@id": "tau:localFirstPersonalDrivePrimaryCustodyVerified", "@type": "xsd:boolean" },
     "selectiveR0AssetIntegrationUserControlled": { "@id": "tau:selectiveR0AssetIntegrationUserControlled", "@type": "xsd:boolean" },
-    "rightToDestroyPersonalDataGuaranteed": { "@id": "tau:rightToDestroyPersonalDataGuaranteed", "@type": "xsd:boolean" }
+    "rightToDestroyPersonalDataGuaranteed": { "@id": "tau:rightToDestroyPersonalDataGuaranteed", "@type": "xsd:boolean" },
+    "immigrationStatusBlindBaselineVerified": { "@id": "tau:immigrationStatusBlindBaselineVerified", "@type": "xsd:boolean" },
+    "immigrationStatusPublicGraphExposureCount": { "@id": "tau:immigrationStatusPublicGraphExposureCount", "@type": "xsd:long" },
+    "portableOriginToDestinationRelocationVerified": { "@id": "tau:portableOriginToDestinationRelocationVerified", "@type": "xsd:boolean" },
+    "visaSponsorEmployerCoercionBanned": { "@id": "tau:visaSponsorEmployerCoercionBanned", "@type": "xsd:boolean" },
+    "forcedCulturalAssimilationBanned": { "@id": "tau:forcedCulturalAssimilationBanned", "@type": "xsd:boolean" }
   }
 }
 ```
@@ -332,6 +340,51 @@ stateDiagram-v2
           "sh:path": "tau:rightToDestroyPersonalDataGuaranteed",
           "sh:hasValue": true,
           "sh:message": "Droit unilatéral de détruire ses données médicales ou personnelles en R0."
+        }
+      ]
+    },
+    {
+      "@id": "tau:SovereignMigrationAndSanctuaryAnchorShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "tau:SovereignMigrationAndSanctuaryAnchorIntent",
+      "sh:property": [
+        {
+          "sh:path": "tau:baselineCoverageBp",
+          "sh:hasValue": 10000,
+          "sh:message": "Personnes migrantes, nouvelles arrivantes et réfugiées reçoivent le même plancher inconditionnel B_baseline de 10 000 bp (100 %) sans égard à la citoyenneté ou au statut légal."
+        },
+        {
+          "sh:path": "tau:immigrationStatusBlindBaselineVerified",
+          "sh:hasValue": true,
+          "sh:message": "La parité civique interne (B = 1) et l'accès à la survie DOIVENT être à 100 % aveugles au passeport, au visa ou au statut migratoire."
+        },
+        {
+          "sh:path": "tau:immigrationStatusPublicGraphExposureCount",
+          "sh:hasValue": 0,
+          "sh:message": "Passeports, visas, CSQ, permis d'études ou de travail et dossiers d'asile DOIVENT demeurer strictement sur la clé de poche R0 local-first (R0MigrationAndIdentityPortabilityVaultV50) avec 0 exposition dans le commun ou sur VLAN 40."
+        },
+        {
+          "sh:path": "tau:portableOriginToDestinationRelocationVerified",
+          "sh:hasValue": true,
+          "sh:message": "Les clés de poche R0, parts Shamir, graphe L'Œil Intérieur, traces L'Almanach et preuves de métier BBS+ non reliables voyagent librement entre nœuds d'origine et de destination."
+        },
+        {
+          "sh:path": "tau:visaSponsorEmployerCoercionBanned",
+          "sh:hasValue": true,
+          "sh:message": "La mobilité légale transfrontalière via le Scénario Epsilon NE DOIT JAMAIS lier le droit de séjour à une servitude patronale ni extraire de pouvoir de gouvernance."
+        },
+        {
+          "sh:path": "tau:forcedCulturalAssimilationBanned",
+          "sh:hasValue": true,
+          "sh:message": "Le croisement matériel des langues, cultures et communautés entre Lambda, Kappa et Pi (SovereignMigrationAndCulturalCrossingMontageV50) protège les langues maternelles et patrimoines sur un pied d'égalité."
+        },
+        {
+          "sh:path": "tau:layer7FreePassPersonalBufferEnabled",
+          "sh:hasValue": true
+        },
+        {
+          "sh:path": "tau:r0PersonalFiatCustodyByCollectiveForbidden",
+          "sh:hasValue": true
         }
       ]
     }

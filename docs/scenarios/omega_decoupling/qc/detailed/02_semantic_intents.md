@@ -243,6 +243,64 @@
 }
 ```
 
+### 2.3 Montage 3 : `HorizonPathSeedKitToLiberatedLandMontageV50` (***Sentier de l'Horizon*** / *Horizon Path* — `LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`, `HorizonPathTransitionPlaybookIntent`)
+Guide une cellule ordinaire de 5 amis (**Trousse-Graine du Collectif** `TIER_1_MINIMAL_SPROUT_5X`) à travers cinq jalons concrets — depuis la vie en appartement loué, en passant par les baux partagés sans surprime ***Lanterne de Galerie*** (`Scénario Zêta`, `art. 1870 C.c.Q.`) et les moteurs coopératifs d'émancipation du `Scénario Épsilon` (*Loi sur les coopératives, RLRQ, c. C-67.2*, *Caisse d'économie solidaire Desjardins*), jusqu'à la terre antispéculative en **Fiducie d'utilité sociale (`FUS`, art. 1270–1298 C.c.Q.**, modèle *Bâtir son quartier / Milton-Parc*) soutenue par des prêts de gérance remboursables sans intérêt et sans voix supplémentaires (`irrevocableAssetSurrenderOrCultLockInBanned: true`, `financialContributionBuysExtraVotesBanned: true`, `cleanExitLoanRepaymentWithoutLandSaleGuaranteed: true`), la fédération horizontale (`Scénario Pi`), la Porte médiane ($D_t \le 5\,000\,\mathrm{bp}$), la dotation perpétuelle `10 000 bp` pour taxes foncières, la dissolution volontaire au `REQ` (`art. 181, RLRQ, c. C-67.2`) et le don `>= 500 bp` de Trousses-Graines aux 5 amis suivants :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "nodeClass": "col:nodeClass",
+    "seedPodMinimumFriendCount": "col:seedPodMinimumFriendCount",
+    "activeStewardMinimumCount": "col:activeStewardMinimumCount",
+    "zeroPlutocraticBuyInRequired": "col:zeroPlutocraticBuyInRequired",
+    "financialContributionBuysExtraVotesBanned": "col:financialContributionBuysExtraVotesBanned",
+    "irrevocableAssetSurrenderOrCultLockInBanned": "col:irrevocableAssetSurrenderOrCultLockInBanned",
+    "cleanExitLoanRepaymentWithoutLandSaleGuaranteed": "col:cleanExitLoanRepaymentWithoutLandSaleGuaranteed",
+    "memberStewardshipLoanInterestRateBp": "col:memberStewardshipLoanInterestRateBp",
+    "subleaseProfitMarkupBcc": "col:subleaseProfitMarkupBcc",
+    "antiSpeculativeLandLockPerfected": "col:antiSpeculativeLandLockPerfected",
+    "horizontalFederationBeforeVerticalScaleEnforced": "col:horizontalFederationBeforeVerticalScaleEnforced",
+    "layer7FreePassPersonalBufferEnabled": "col:layer7FreePassPersonalBufferEnabled",
+    "singleExternalBankMaxShareBp": "col:singleExternalBankMaxShareBp",
+    "halfwayGateDependencyMaxBp": "col:halfwayGateDependencyMaxBp",
+    "terminalDecouplingDependencyMaxBp": "col:terminalDecouplingDependencyMaxBp",
+    "propertyTaxEscrowEndowmentTargetBp": "col:propertyTaxEscrowEndowmentTargetBp",
+    "weeklyMaintenanceToilMaxMinutes": "col:weeklyMaintenanceToilMaxMinutes",
+    "genesisSeedbedPayItForwardMinBp": "col:genesisSeedbedPayItForwardMinBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:c5e6f709-2345-4456-be56-556677889909",
+  "intentType": ["col:HorizonPathTransitionPlaybookIntent", "col:HorizonPathSeedKitToLiberatedLandMontageV50"],
+  "nodeClass": "OmegaFiveDomainDecouplingAndEndowmentNode",
+  "seedPodMinimumFriendCount": 5,
+  "activeStewardMinimumCount": 1,
+  "zeroPlutocraticBuyInRequired": true,
+  "financialContributionBuysExtraVotesBanned": true,
+  "irrevocableAssetSurrenderOrCultLockInBanned": true,
+  "cleanExitLoanRepaymentWithoutLandSaleGuaranteed": true,
+  "memberStewardshipLoanInterestRateBp": 0,
+  "subleaseProfitMarkupBcc": 0,
+  "antiSpeculativeLandLockPerfected": true,
+  "horizontalFederationBeforeVerticalScaleEnforced": true,
+  "layer7FreePassPersonalBufferEnabled": true,
+  "singleExternalBankMaxShareBp": 3300,
+  "halfwayGateDependencyMaxBp": 5000,
+  "terminalDecouplingDependencyMaxBp": 500,
+  "propertyTaxEscrowEndowmentTargetBp": 10000,
+  "weeklyMaintenanceToilMaxMinutes": 900,
+  "genesisSeedbedPayItForwardMinBp": 500,
+  "storageVolumeCm3": 480000,
+  "transportMassMg": 65000000
+}
+```
+
+> **Relecture déterministe obligatoire de l'Étape 4 (*Sentier de l'Horizon*) :** Avant qu'un ami fondateur ne signe un prêt de gérance volontaire ou un jalon de verrouillage foncier en `FUS`, son ardoise locale relit : *« Zéro droit d'entrée ploutocratique ; les apports financiers n'achètent zéro voix supplémentaire (plancher civique égal `B = 1`) ; zéro cession irrévocable de patrimoine ni piège sectaire de sortie ; vos économies Passe-Libre `$R_0$` non dépositaires demeurent 100 % les vôtres ; le capital du prêt remboursable sans intérêt vous revient proprement à votre départ sans jamais forcer la vente de la terre en `FUS` (`art. 1270–1298 C.c.Q.`) ; `>= 500 bp` du surplus post-abondance offre des Trousses-Graines de Niveau 1 aux 5 amis suivants. »*
+
 ---
 
 ## 3. Intentions du cycle de vie autopoïétique des nœuds (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)

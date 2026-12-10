@@ -65,3 +65,53 @@ sequenceDiagram
     XiAlphaNu->>PhiB: 5. Fournir linceul de lin non blanchi Scenario Nu (0 mg formaldehyde, storageVolumeCm3, transportMassMg)
     PhiB->>EtaIotaOmega: 6. Terramation isolee (>= 328 150 mK) au Boise Memoriel d'erables Eta + memoire Iota & Wisdom_Anchor Omega
 ```
+
+---
+
+## 4. *Pierre de Foyer* (*Hearthstone*) : Directives anticipées, consentement d'histoire orale de deuxième couche et Cocon de Deuil de 40 jours (`PhiHearthstoneLivingWillAndBereavementProcess`)
+
+Flux BPMN 2.0 exécutable pour ***Pierre de Foyer*** (*Hearthstone*, `LENS-PHI-HEARTHSTONE`, `/l6/phi/hearthstone`, `HearthstoneLivingWillBereavementAndMemorialMontageV50`) : gère les **Directives médicales anticipées (`RLRQ, c. S-32.0001`)**, le **Mandat de protection (`art. 2166 C.c.Q.`)**, les mandataires de parenté choisie (`Omicron`), la succession des animaux de compagnie, les histoires orales sous consentement de deuxième couche, le droit posthume à la destruction (effacement clé de poche $R_0$ + Pulpeur Aveugle non observé `< 60 s`) et le **Cocon de Deuil de 40 jours** en une signature (`0` jeton, `0` dette funéraire via `Coopérative funéraire du Grand Montréal` / `FCFQ`, `0 mg` de formaldéhyde) :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_PhiHearthstoneLivingWillAndBereavementV50"
+                  targetNamespace="https://w3id.org/collective/v1/phi">
+
+  <bpmn:process id="PhiHearthstoneLivingWillAndBereavementProcess"
+                name="Pierre de Foyer (Hearthstone) : Mandat de protection, Directives anticipees, consentement d'histoire orale de deuxieme couche, Cocon de Deuil de 40 jours et Boise Memoriel"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_HearthstoneLivingWillOrPassing" name="Recevoir HearthstoneLivingWillAndBereavementCocoonIntent (/l6/phi/hearthstone, predatoryFuneralDebtBanned == true)" />
+
+    <bpmn:serviceTask id="Task_VerifyOmicronProxiesAndCompanionSuccession" name="Verifier mandataires de parente choisie Omicron, Mandat de protection (art. 2166 C.c.Q.), Directives medicales anticipees (RLRQ, c. S-32.0001) et succession des animaux de compagnie (companionAnimalSuccessionDesignatedVerified == true)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_HS01" sourceRef="Start_HearthstoneLivingWillOrPassing" targetRef="Task_VerifyOmicronProxiesAndCompanionSuccession" />
+
+    <bpmn:parallelGateway id="Gateway_ForkBereavementAndPosthumousBranches" name="Bifurquer Cocon de Deuil de 40 jours, droit posthume a la destruction, consentement d'histoire orale et Boise Memoriel ecologique" />
+    <bpmn:sequenceFlow id="Flow_HS02" sourceRef="Task_VerifyOmicronProxiesAndCompanionSuccession" targetRef="Gateway_ForkBereavementAndPosthumousBranches" />
+
+    <bpmn:serviceTask id="Task_Activate40DayBereavementCocoon" name="Branche A (Cocon de Deuil de 40 jours = 3456000 s, 0 jeton) : Activer conge de deuil a double gel Scenario Sigma, repas reconfortants sur le porche Gamma et corvee d'entraide menagere/animaux"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HS02_A" sourceRef="Gateway_ForkBereavementAndPosthumousBranches" targetRef="Task_Activate40DayBereavementCocoon" />
+
+    <bpmn:serviceTask id="Task_HonorPosthumousDestroyAndSecondLayerConsent" name="Branche B (Volontes donnees et papier) : Executer effacement cle de poche R0 et Pulpeur Aveugle non observe &lt;60 s pour carnets prives ; filtrer histoires orales par consentement de deuxieme couche (Lambda/Iota)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_HS02_B" sourceRef="Gateway_ForkBereavementAndPosthumousBranches" targetRef="Task_HonorPosthumousDestroyAndSecondLayerConsent" />
+
+    <bpmn:serviceTask id="Task_UnmediatedVigilAndZeroFormaldehydeTerramation" name="Branche C (Retour digne FCFQ / Cooperative funeraire) : Tenir veille acoustique non mediatisee Lambda, preparer linceul de lin Nu et executer terramation ou inhumation ecologique 0 mg formaldehyde Mu/Eta plantant un arbre indigene memoriel"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HS02_C" sourceRef="Gateway_ForkBereavementAndPosthumousBranches" targetRef="Task_UnmediatedVigilAndZeroFormaldehydeTerramation" />
+
+    <bpmn:parallelGateway id="Gateway_JoinHearthstoneMontage" name="Converger soin du deuil, consentement posthume et continuite du Boise Memoriel ecologique" />
+    <bpmn:sequenceFlow id="Flow_HS03_A" sourceRef="Task_Activate40DayBereavementCocoon" targetRef="Gateway_JoinHearthstoneMontage" />
+    <bpmn:sequenceFlow id="Flow_HS03_B" sourceRef="Task_HonorPosthumousDestroyAndSecondLayerConsent" targetRef="Gateway_JoinHearthstoneMontage" />
+    <bpmn:sequenceFlow id="Flow_HS03_C" sourceRef="Task_UnmediatedVigilAndZeroFormaldehydeTerramation" targetRef="Gateway_JoinHearthstoneMontage" />
+
+    <bpmn:endEvent id="End_HearthstoneMemorialComplete" name="HearthstoneLivingWillBereavementAndMemorialMontageV50 acheve (0 dette funeraire FCFQ, animal en securite, arbre memoriel enracine)" />
+    <bpmn:sequenceFlow id="Flow_HS04" sourceRef="Gateway_JoinHearthstoneMontage" targetRef="End_HearthstoneMemorialComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

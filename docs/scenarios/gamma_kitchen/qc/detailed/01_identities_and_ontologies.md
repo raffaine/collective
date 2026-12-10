@@ -555,6 +555,86 @@ Dans les chaînes industrielles, l'agriculteur sème à l'aveugle pour des gross
           "sh:message": "Le son tamisé issu de la mouture sur pierre doit être acheminé sans perte vers les bûches à champignons (Scénario Êta) ou bacs BSFL."
         }
       ]
+    },
+    {
+      "@id": "agro:HumaneNoseToTailAndBiomeFishHarvestShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:HumaneNoseToTailAndBiomeFishHarvestIntent",
+      "sh:closed": true,
+      "sh:ignoredProperties": [ "rdf:type" ],
+      "sh:property": [
+        {
+          "sh:path": "agro:biomeProteinArchetype",
+          "sh:datatype": "xsd:string",
+          "sh:in": [
+            "NOSE_TO_TAIL_FEIJOADA_SILVOPASTURE",
+            "RIVER_BIOME_PIRARUCU_TAMBAQUI_PIRAO",
+            "MARITIME_BIOME_MOQUECA_BIVALVE_LIONFISH",
+            "PASTORAL_GOAT_SHEEP_RABBIT_FOWL"
+          ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:cafoFactoryConfinementBanned",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:humanEdibleGrainFedMg",
+          "sh:datatype": "xsd:long",
+          "sh:hasValue": 0,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:companionAnimalFoodOrHideUseBanned",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:zeroLiveHaulSlaughterhouseTransportVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:mobileOnPastureAbattoirUsed",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:antiTraumaSeasonalRotationVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:wholeAnimalNoseToTailUtilizationBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 9500,
+          "sh:maxInclusive": 10000,
+          "sh:minCount": 1,
+          "sh:maxCount": 1,
+          "sh:message": "Les récoltes éthiques conformes MAPAQ doivent atteindre >= 9 500 bp (95 %) de valorisation culinaire du museau à la queue et du cinquième quartier."
+        },
+        {
+          "sh:path": "agro:dietaryPluralismSeparateTrackVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1,
+          "sh:message": "Les lentilles Le Garde-Manger et Le Foyer doivent imposer une séparation opt-in des pistes alimentaires et des bacs GN 1/1 isolés (p. ex. Feijoada et ragoût véganes parallèles aux plats du museau à la queue)."
+        },
+        {
+          "sh:path": "agro:fifthQuarterZeroWasteRoutedVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        }
+      ]
     }
   ]
 }

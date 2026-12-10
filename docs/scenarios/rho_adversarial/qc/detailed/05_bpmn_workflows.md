@@ -67,3 +67,26 @@ sequenceDiagram
     RhoB->>TauOmicronChi: 5. Prouver layer7StoredMemberDidAndBallotCount == 0 (Bouclier Loi 25 / Charte pour Tau, Omicron & Chi)
     RhoB->>ZeroEpsilon: 6. Executer < 60 s CarapaceFailoverIntent sur caisses cooperatives secondaires (singleExternalBankMaxShareBp <= 3300)
 ```
+
+---
+
+## 4. Flux XML BPMN 2.0 exécutable du Montage 3 : ***Bouclier Vivant*** (*Living Shield*) — Immunité non violente, contrôles anti-profiteurs et garde-fous anti-État policier (`RhoLivingShieldNonViolentImmunityProcess`)
+
+Compile `LivingShieldAdversarialImmunityIntent` (`LivingShieldAntiCaptureAndNonViolentImmunityMontageV50`, `LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`) à travers le **Scénario Rho**, le **Scénario Psi**, le **Scénario Pi**, le **Scénario Épsilon**, le **Scénario Sigma** et le **Scénario Omicron** — rejetant explicitement la prémisse faussée de la violence mimétique tout en neutralisant profiteurs, cliques charismatiques, paranoïa provocatrice et sièges de Couche 7 (`Loi 25 (RLRQ, c. P-39.1)`, `Charte (RLRQ, c. C-12)`, `art. 51–56 C.p.c.`, `art. 1974.1 C.c.Q.`) sans jamais devenir un État policier :
+
+```xml
+<bpmn:process id="RhoLivingShieldNonViolentImmunityProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_LivingShieldTrigger" name="Anomalie adversariale, capture par profiteur, menace physique aigue ou siege Couche 7 declenche (LivingShieldAdversarialImmunityIntent)"/>
+  <bpmn:serviceTask id="Task_EnforceAntiViolenceAndAntiPoliceFloor" name="Rho : Imposer mimeticViolencePremiseRejected == true, lethalCounterViolenceAndMilitiaEscalationBanned == true, internalSecretPoliceAndSnitchChannelsBanned == true et r0SurvivalBaselineSevered == false"/>
+  <bpmn:exclusiveGateway id="Gate_ThreatVector" name="Classifier le vecteur de menace sans escalade mimetique"/>
+  <bpmn:serviceTask id="Task_AcuteNonViolentSeparation" name="Omicron, Beta et Psi : Executer separation Havre sur &lt; 500 ms (art. 1974.1 C.c.Q.), refuge deconcentre et presence temoin non ostensive (zero milice / zero cage)"/>
+  <bpmn:serviceTask id="Task_FaultBeforeMaliceAndBoundaryLadder" name="Rho, Pi, Sigma et Psi : Lancer verification Defaillance avant malice, audit anti-clique FROST/VRF, pause de portee (B_baseline intact), Foyer de Paix non enregistre ou dissociation digne non violente"/>
+  <bpmn:serviceTask id="Task_EpsilonSubpoenaAndBankFailover" name="Rho et Epsilon : Verifier layer7StoredMemberDidAndBallotCount == 0 (Loi 25 / Charte RLRQ c. C-12), bloquer snitch-jacketing et executer basculement multi-caisses / anti-SLAPP (art. 51-56 C.p.c.) &lt; 60 s (singleExternalBankMaxShareBp &lt;= 3300)"/>
+  <bpmn:serviceTask id="Task_Enforce72hSecuritySunset" name="Rho : Armer extinction materielle monotone de 259 200 s (72 h) et archiver preuve trousse d'audit (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:endEvent id="End_LivingShieldResolved" name="Communaute immunisee sans violence, surveillance ni caste securitaire permanente"/>
+</bpmn:process>
+```

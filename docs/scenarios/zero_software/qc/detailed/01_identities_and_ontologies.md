@@ -20,7 +20,7 @@ Un nœud du Scénario Zéro traverse des postures cryptographiques distinctes à
 | **5. Justificatif de capacité et d'appétence à divulgation nulle** | **Signature aveugle non corrélable BBS+** (`AppCapabilityTokenV32` / `AnonymousFrictionReportLeaseV50`) | **Appairage de lentilles et retours $N_p$** (`col-commonsd` + `col-gatewayd`) | Prouve qu'un résident ou apprenti détient le niveau requis du Pilier II (`collective:WorkCapabilityMatrix`, ex. `forge:detox` ou `gov:ratify`) ou permet à un usager $N_p$ d'envoyer un rapport de friction sans pistage nominatif. |
 | **6. Identité externe du studio coopératif en carapace** | `urn:collective:carapace:studio:coop-qc` + clé PGP/minisign | **Sortie Couche 7 (`l6_l7.sock`)** (`col-adversaryd` enclave `VLAN 40`) | Signe les miroirs publics vers GitHub/Codeberg, les dépôts Steam/itch.io ou *Software Heritage* après suppression de tous les graphes `did:peer` internes par le **Filtre de camouflage sémantique ordinaire**. |
 | **7. Identité du coffre souverain de stockage numérique (`PaaS` au repos)** | `did:peer:4z6MkZeroStoragePool...` + `ErasureCodedStorageLeaseV50` (scelleur Reed-Solomon `k-de-n` dans `col-storaged`) | **Tous scénarios (`Tau`..`Omega`) et canaux stockage L7** (`col-storaged` + `col-kmsd`) | Régit le stockage au repos adressé par contenu (`CID`) et chiffré à la source (`XChaCha20-Poly1305`, `clientSideCiphertextVerified == true`) sur NVMe/SSD/disques froids, en déléguant tout transport en mouvement au `Scénario Beta` (`dataTransferDelegatedToScenarioBeta == true`). Impose le chiffrement aveugle sur le repli L7 entrant et la préemption du commun (`commonsStoragePreemptionGuaranteed == true`) sur le `PaaS` sortant. |
-| **8. Identité d'exécuteur de calcul spécialisé et de compilation (`SaaS`)** | `did:peer:4z6MkZeroComputeRunner...` + `DeterministicComputeBatchLeaseV50` (bac à sable `col-execd` + `col-swarmd`) | **Solveurs internes multi-scénarios et canaux calcul L7** (`col-execd` + `VLAN 40` `WASM`/`KVM`) | Exécute la **Compilation-como-service (`COMPILATION_AS_A_SERVICE`)**, les canaris **Oasis (`0x01`)** de `10 000 ticks` et calculs `FEA` en entiers (`Xi`), les parcours CAO/FAO (`Alpha`) et essais (`Iota`/`Chi`). Impose la vérification bit à bit des reçus (`reproducibleReceiptVerificationRequired == true`) en calcul L7 entrant et zéro paquet d'évasion (`l7TenantSandboxEscapePacketsCount == 0`) pour les clients externes. |
+| **8. Identité d'exécuteur de calcul spécialisé et de compilation (`SaaS`)** | `did:peer:4z6MkZeroComputeRunner...` + `DeterministicComputeBatchLeaseV50` (bac à sable `col-execd` + `col-swarmd`) | **Solveurs internes multi-scénarios et canaux calcul L7** (`col-execd` + `VLAN 40` `WASM`/`KVM`) | Exécute la **Compilation-comme-service (`COMPILATION_AS_A_SERVICE`)**, les canaris **Oasis (`0x01`)** de `10 000 ticks` et calculs `FEA` en entiers (`Xi`), les parcours CAO/FAO (`Alpha`) et essais (`Iota`/`Chi`). Impose la vérification bit à bit des reçus (`reproducibleReceiptVerificationRequired == true`) en calcul L7 entrant et zéro paquet d'évasion (`l7TenantSandboxEscapePacketsCount == 0`) pour les clients externes. |
 
 ---
 
@@ -106,6 +106,8 @@ Voici le paquet `@context` hors ligne gouverné (`https://w3id.org/collective/v1
     "LocalFirstR0PersonalPocketDriveV50": "forge:LocalFirstR0PersonalPocketDriveV50",
     "SpecializedComputeAndCompilationServiceIntent": "forge:SpecializedComputeAndCompilationServiceIntent",
     "DeterministicComputeBatchLeaseV50": "forge:DeterministicComputeBatchLeaseV50",
+    "ThresholdHomeLensPortalIntent": "forge:ThresholdHomeLensPortalIntent",
+    "CollectiveSeedKitDeploymentIntent": "forge:CollectiveSeedKitDeploymentIntent",
 
     "genesisMode": { "@id": "life:genesisMode", "@type": "xsd:string" },
     "beaconOriginDid": { "@id": "life:beaconOriginDid", "@type": "@id" },
@@ -162,7 +164,28 @@ Voici le paquet `@context` hors ligne gouverné (`https://w3id.org/collective/v1
     "deterministicOutputCid": { "@id": "forge:deterministicOutputCid", "@type": "xsd:string" },
     "reproducibleReceiptVerificationRequired": { "@id": "forge:reproducibleReceiptVerificationRequired", "@type": "xsd:boolean" },
     "l7TenantSandboxEscapePacketsCount": { "@id": "forge:l7TenantSandboxEscapePacketsCount", "@type": "xsd:long" },
-    "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "forge:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" }
+    "statutoryMinimumWageAndUnionFloorCompliant": { "@id": "forge:statutoryMinimumWageAndUnionFloorCompliant", "@type": "xsd:boolean" },
+
+    "smartphonePermanentStorageForbidden": { "@id": "forge:smartphonePermanentStorageForbidden", "@type": "xsd:boolean" },
+    "zeroClientFlashPersistenceVerified": { "@id": "forge:zeroClientFlashPersistenceVerified", "@type": "xsd:boolean" },
+    "volatileRamSessionZeroizedOnExit": { "@id": "forge:volatileRamSessionZeroizedOnExit", "@type": "xsd:boolean" },
+    "collectiveMeshNavigationEnabled": { "@id": "forge:collectiveMeshNavigationEnabled", "@type": "xsd:boolean" },
+    "betaDtnPocketDriveNavigationEnabled": { "@id": "forge:betaDtnPocketDriveNavigationEnabled", "@type": "xsd:boolean" },
+    "l7ManagedDataLinksCompartmentalized": { "@id": "forge:l7ManagedDataLinksCompartmentalized", "@type": "xsd:boolean" },
+    "memberAndCompanionAnimalCreationEnabled": { "@id": "forge:memberAndCompanionAnimalCreationEnabled", "@type": "xsd:boolean" },
+
+    "seedKitScalingTier": { "@id": "forge:seedKitScalingTier", "@type": "xsd:string" },
+    "seedKitPackUnitCount": { "@id": "forge:seedKitPackUnitCount", "@type": "xsd:long" },
+    "activeStewardsMinCount": { "@id": "forge:activeStewardsMinCount", "@type": "xsd:long" },
+    "passiveFriendAnchorsSupported": { "@id": "forge:passiveFriendAnchorsSupported", "@type": "xsd:boolean" },
+    "peopleCapacityMaxCount": { "@id": "forge:peopleCapacityMaxCount", "@type": "xsd:long" },
+    "supportingNodesMaxCount": { "@id": "forge:supportingNodesMaxCount", "@type": "xsd:long" },
+    "r0R1R2BottomUpWithR6PlanetaryMeshEnabled": { "@id": "forge:r0R1R2BottomUpWithR6PlanetaryMeshEnabled", "@type": "xsd:boolean" },
+    "coolingChamberQuickDisconnectReady": { "@id": "forge:coolingChamberQuickDisconnectReady", "@type": "xsd:boolean" },
+    "ecologicalThermalCeilingMaxMw": { "@id": "forge:ecologicalThermalCeilingMaxMw", "@type": "xsd:long" },
+    "horizontalFederationBeforeVerticalScaleEnforced": { "@id": "forge:horizontalFederationBeforeVerticalScaleEnforced", "@type": "xsd:boolean" },
+    "evaporativeCoolingTowersBanned": { "@id": "forge:evaporativeCoolingTowersBanned", "@type": "xsd:boolean" },
+    "thermalCascadeStagesCount": { "@id": "forge:thermalCascadeStagesCount", "@type": "xsd:long" }
   }
 }
 ```
@@ -337,6 +360,118 @@ Ces formes sont inspectées directement par les lentilles HTML5 de la Couche 6 p
           "sh:path": "forge:l7TenantSandboxEscapePacketsCount",
           "sh:hasValue": 0,
           "sh:message": "Isolation SaaS sortante : les tâches externes s'exécutent dans des bacs à sable matériels VLAN 40 / WASM / KVM avec 0 paquet d'évasion."
+        }
+      ]
+    },
+    {
+      "@id": "forge:ThresholdHomeLensSessionShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "forge:ThresholdHomeLensPortalIntent",
+      "sh:property": [
+        {
+          "sh:path": "forge:smartphonePermanentStorageForbidden",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:message": "Invariant de La Lentille du Seuil : les actifs numériques du Sanctuaire R0 ne doivent jamais être persistés sur la mémoire flash permanente d'un téléphone intelligent (mémoire vive volatile uniquement)."
+        },
+        {
+          "sh:path": "forge:zeroClientFlashPersistenceVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:volatileRamSessionZeroizedOnExit",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:collectiveMeshNavigationEnabled",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:betaDtnPocketDriveNavigationEnabled",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:l7ManagedDataLinksCompartmentalized",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:memberAndCompanionAnimalCreationEnabled",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        }
+      ]
+    },
+    {
+      "@id": "forge:CollectiveSeedKitDeploymentShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "forge:CollectiveSeedKitDeploymentIntent",
+      "sh:property": [
+        {
+          "sh:path": "forge:seedKitScalingTier",
+          "sh:in": [ "TIER_1_MINIMAL_SPROUT_5X", "TIER_2_COOLING_CHAMBER_5X_OR_7X", "TIER_3_ECOLOGICAL_CEILING_CASCADE" ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "forge:seedKitPackUnitCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 5,
+          "sh:minCount": 1,
+          "sh:message": "Plancher de résilience pour 5 amis (CollectiveSeedKitMontageV50) : les Trousses-Graines sont livrées par lots d'au moins 5 unités (correspondant 1:1 à la récupération sociale Shamir 3-de-5 et au codage Reed-Solomon 3-de-5)."
+        },
+        {
+          "sh:path": "forge:activeStewardsMinCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 1,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:passiveFriendAnchorsSupported",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:peopleCapacityMaxCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 5,
+          "sh:maxInclusive": 5000,
+          "sh:minCount": 1,
+          "sh:message": "Plafond d'échelle humaine : un seul site physique ou une seule ancre thermique ne dépasse jamais 5 000 personnes ; la croissance au-delà de l'échelle humaine doit se fédérer horizontalement."
+        },
+        {
+          "sh:path": "forge:supportingNodesMaxCount",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 5,
+          "sh:maxInclusive": 500,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:r0R1R2BottomUpWithR6PlanetaryMeshEnabled",
+          "sh:hasValue": true,
+          "sh:minCount": 1
+        },
+        {
+          "sh:path": "forge:ecologicalThermalCeilingMaxMw",
+          "sh:datatype": "xsd:long",
+          "sh:maxInclusive": 100000000,
+          "sh:minCount": 1,
+          "sh:message": "Plafond thermique écologique : aucune structure physique de calcul ne peut dépasser 100 000 000 mW (100 kW) ; au-delà, relier une nouvelle ancre fédérée à une autre piscine, un autre immeuble ou un autre bain public."
+        },
+        {
+          "sh:path": "forge:horizontalFederationBeforeVerticalScaleEnforced",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:message": "Ne jamais monter en hauteur avant d'essaimer en largeur : la centralisation verticale hyperscale est constitutionnellement bannie ; fédérer horizontalement au-delà du plafond humain/écologique."
+        },
+        {
+          "sh:path": "forge:evaporativeCoolingTowersBanned",
+          "sh:hasValue": true,
+          "sh:minCount": 1
         }
       ]
     }

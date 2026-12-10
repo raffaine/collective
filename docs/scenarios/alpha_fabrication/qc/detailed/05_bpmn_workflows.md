@@ -157,7 +157,7 @@ flowchart TD
     <sequenceFlow id="Flow_E01" sourceRef="Start_AlphaEvolution" targetRef="Task_RunOasis10kCanary" />
     <serviceTask id="Task_ComputeFivePillarFitness" name="Calculer F_alpha sur 5 piliers (bp) et variation D_t" collective:daemon="col-councild" />
     <sequenceFlow id="Flow_E02" sourceRef="Task_RunOasis10kCanary" targetRef="Task_ComputeFivePillarFitness" />
-    <exclusiveGateway id="Gateway_CheckFitnessAndQuorum" name="F_alpha améliorée et quorum >= 6667 bp?" />
+    <exclusiveGateway id="Gateway_CheckFitnessAndQuorum" name="F_alpha améliorée et quorum &gt;= 6667 bp?" />
     <sequenceFlow id="Flow_E03" sourceRef="Task_ComputeFivePillarFitness" targetRef="Gateway_CheckFitnessAndQuorum" />
     <serviceTask id="Task_ExecuteStage2RetrofitAndMintProof" name="Installer rétrofit RISC-V GRBL/LinuxCNC, valider harmoniques &amp; émettre ProofOfStewardshipRetrofitRecordV50" collective:daemon="col-commonsd" />
     <sequenceFlow id="Flow_E04_Pass" sourceRef="Gateway_CheckFitnessAndQuorum" targetRef="Task_ExecuteStage2RetrofitAndMintProof">
@@ -241,11 +241,11 @@ flowchart TD
       <collective:invariants floatAllowed="false" glueMassMg="0" potableWaterGalvanicIsolation="true" maxShowerAntiScaldTempMk="321150" minLegionellaPasteurizationTempMk="333150" nocturnalQuietVetoPriorityFloor="980" maxPredatorMeshApertureUm="12700" maxDawnFlockAcousticCb="520" maxHopperLidInterlockCutoffMs="10" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
     </extensionElements>
     <startEvent id="Start_SixFlagships" name="Déclencher fabrication d'un plan phare 1 à 6" />
-    <serviceTask id="Task_BP12_RestLoop" name="Plans 1 &amp; 2 : Lit Kigumi érable/merisier (<=300 s, TPU <=2200 cB) + Matelas sans colle (384 ressorts Thêta + laine QC Nu, 61300000 mg)" collective:daemon="col-execd" />
+    <serviceTask id="Task_BP12_RestLoop" name="Plans 1 &amp; 2 : Lit Kigumi érable/merisier (&lt;=300 s, TPU &lt;=2200 cB) + Matelas sans colle (384 ressorts Thêta + laine QC Nu, 61300000 mg)" collective:daemon="col-execd" />
     <serviceTask id="Task_BP3_HerbPlanter" name="Plan 3 : Jardinière roulante SIP 18000 mL sur 4 roulettes avec cloche anti-gel (14200000 mg)" collective:daemon="col-execd" />
-    <serviceTask id="Task_BP4_HydronicCold" name="Plan 4 : Collecteur hydronique cuivre/inox 316L grand froid (TMV <=321150 mK, arch.hot_water_tank_ssr >=333150 mK, Priorité 999 > 980 > Compute-Follows-Heat)" collective:daemon="col-execd" />
-    <serviceTask id="Task_BP5_CoopCold" name="Plan 5 : Poulailler mobile sans béton (grillage 12700 um, <=520 cB, auget BSFL, porte solaire Sodium-ion -20 C avec loquet gravitaire)" collective:daemon="col-execd" />
-    <serviceTask id="Task_BP6_BakeryKit" name="Plan 6 : Trousse boulangerie/pâtes GN 1/1 (acier 6000 um, filières bronze sans plomb, coupure trémie <=10 ms, moulin pierre <=313150 mK)" collective:daemon="col-execd" />
+    <serviceTask id="Task_BP4_HydronicCold" name="Plan 4 : Collecteur hydronique cuivre/inox 316L grand froid (TMV &lt;=321150 mK, arch.hot_water_tank_ssr &gt;=333150 mK, Priorité 999 &gt; 980 &gt; Compute-Follows-Heat)" collective:daemon="col-execd" />
+    <serviceTask id="Task_BP5_CoopCold" name="Plan 5 : Poulailler mobile sans béton (grillage 12700 um, &lt;=520 cB, auget BSFL, porte solaire Sodium-ion -20 C avec loquet gravitaire)" collective:daemon="col-execd" />
+    <serviceTask id="Task_BP6_BakeryKit" name="Plan 6 : Trousse boulangerie/pâtes GN 1/1 (acier 6000 um, filières bronze sans plomb, coupure trémie &lt;=10 ms, moulin pierre &lt;=313150 mK)" collective:daemon="col-execd" />
     <serviceTask id="Task_TelemetryWitness" name="Témoin L1 : Essai hydrostatique 600 kPa, test anti-pincement &amp; étalonnage PID/capteurs" collective:daemon="col-telemetryd" />
     <serviceTask id="Task_BetaHandoff" name="Expédition par remorque ou triporteur clouté Scénario Bêta" collective:daemon="col-orchestratord" />
     <endEvent id="End_SixFlagships" name="Plans phares prêts pour la communauté" />
@@ -259,4 +259,354 @@ flowchart TD
     <sequenceFlow id="F_8" sourceRef="Task_BetaHandoff" targetRef="End_SixFlagships" />
   </process>
 </definitions>
+```
+
+---
+
+### 2.4 Plans jumelés de la Boucle de repos : Lit démontable *Kigumi* en bois du Québec et Matelas modulaire sans colle à ressorts (`AlphaRestLoopBedAndMattressCompositeProcess`)
+
+Pour soutenir la **Boucle de repos et récupération** dans la simulation Oasis (`Couche 1b`) et dans les chambres domestiques/sanctuaires montréalaises (`Scénario Zêta`, `Scénario Sigma` et les piliers *Vitalité* & *Équilibre* de **L'Œil Intérieur** du `Scénario Tau`), `col-orchestratord` exécute le flux BPMN fédéré ci-dessous (`Êta` bois sec `CSA O86` + `Mu` acier à ressorts `SAE 1070` et TPU 95A recyclé + `Thêta` 384 ressorts hélicoïdaux trempés + `Nu` pochettes chanvre/coton, laine de mouton du Québec et coutil en lin zippé 360° + `Alpha` usinage/assemblage) avant remise au `Scénario Bêta` (`61,30 kg`) :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             id="Definitions_AlphaRestLoopBedAndMattress_v33"
+             targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
+
+  <process id="AlphaRestLoopBedAndMattressCompositeProcess" name="Plans jumelés Boucle de repos : Lit démontable Kigumi en bois &amp; Matelas modulaire sans colle à ressorts" isExecutable="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" glueMassMg="0" maxToolFreeDisassemblyTimeS="300" restLoopActuation="true" />
+    </extensionElements>
+
+    <startEvent id="Start_RestLoopPairBuild" name="Recevoir les ArtifactFabricationIntents jumelés Lit Kigumi &amp; Matelas à ressorts" />
+
+    <parallelGateway id="Gateway_ForkBedAndMattress" name="Lancer en parallèle les flux Lit Kigumi &amp; Matelas fédéré à ressorts" />
+    <sequenceFlow id="Flow_RL01" sourceRef="Start_RestLoopPairBuild" targetRef="Gateway_ForkBedAndMattress" />
+
+    <serviceTask id="Task_BedFrame_MillKigumiRailsAndSlats" name="Flux Lit (cell-cnc-gantry-01) : Court-circuiter le délignage avec rails pré-coupés érable/merisier CSA O86 (2080 mm) &amp; 14 lattes bombées + répertorier 900 g de chutes pour cales"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_BedWood" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_BedFrame_MillKigumiRailsAndSlats" />
+
+    <serviceTask id="Task_BedFrame_3DPrintTpuAcousticDampers" name="Flux Lit (cell-3dprint-voron-01) : Extruder 800000 mg de TPU 95A recyclé Scénario Mu en 4 patins de plancher &amp; 28 amortisseurs de lattes (&lt;= 2200 cB)"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_BedTpu" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_BedFrame_3DPrintTpuAcousticDampers" />
+
+    <serviceTask id="Task_Mattress_ReceiveThetaTemperedSprings" name="Flux Matelas (Scénario Mu -&gt; Scénario Thêta) : Réceptionner 384 ressorts hélicoïdaux 3 zones SAE 1070 trempés (fil 2000 um, 13400000 mg, 42000 cm3)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL02_MatSprings" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_ReceiveThetaTemperedSprings" />
+
+    <serviceTask id="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" name="Flux Matelas (Scénario Nu) : Réceptionner pochettes chanvre cousues, surmatelas laine de mouton du Québec 40 mm + fibre de coco &amp; coutil lin zippé 360 degrés (11200000 mg, 96000 cm3)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL02_MatTextiles" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" />
+
+    <serviceTask id="Task_Mattress_3DPrintGyroidEdgeBolsters" name="Flux Matelas (cell-3dprint-voron-01) : Extruder 2200000 mg de TPU 95A recyclé Scénario Mu en bordures périmétriques gyroïdes respirantes"
+                 collective:daemon="col-plcd" />
+    <sequenceFlow id="Flow_RL02_MatTpu" sourceRef="Gateway_ForkBedAndMattress" targetRef="Task_Mattress_3DPrintGyroidEdgeBolsters" />
+
+    <parallelGateway id="Gateway_JoinBedAndMattressStreams" name="Converger les sous-composantes du lit &amp; du matelas" />
+    <sequenceFlow id="Flow_RL03_B1" sourceRef="Task_BedFrame_MillKigumiRailsAndSlats" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_B2" sourceRef="Task_BedFrame_3DPrintTpuAcousticDampers" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M1" sourceRef="Task_Mattress_ReceiveThetaTemperedSprings" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M2" sourceRef="Task_Mattress_ReceiveNuPocketSleevesAndWoolTicking" targetRef="Gateway_JoinBedAndMattressStreams" />
+    <sequenceFlow id="Flow_RL03_M3" sourceRef="Task_Mattress_3DPrintGyroidEdgeBolsters" targetRef="Gateway_JoinBedAndMattressStreams" />
+
+    <serviceTask id="Task_AssembleGlueFreeMattressAndFlatPackBed" name="Assembler matrice à ressorts ensachés sans colle (glueMassMg == 0, fermeture 360 degrés) sur cell-textile-walkingfoot-03 &amp; emballer à plat le lit Kigumi (démontage 240 s)"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_RL04" sourceRef="Gateway_JoinBedAndMattressStreams" targetRef="Task_AssembleGlueFreeMattressAndFlatPackBed" />
+
+    <serviceTask id="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" name="Planifier livraison unique Scénario Bêta ARTICULATED_TRIKE_TRAILER_180KG (61300000 mg, 274000 cm3) &amp; inscrire l'actif Boucle de repos pour Zêta/Sigma/L'Œil Intérieur Tau"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_RL05" sourceRef="Task_AssembleGlueFreeMattressAndFlatPackBed" targetRef="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" />
+
+    <endEvent id="End_RestLoopBedAndMattressDelivered" name="Lit Kigumi &amp; Matelas modulaire à ressorts prêts pour la Boucle de repos Oasis et réelle" />
+    <sequenceFlow id="Flow_RL06" sourceRef="Task_QueueScenarioBetaSingleTrikeDeliveryAndBindRestLoop" targetRef="End_RestLoopBedAndMattressDelivered" />
+  </process>
+</definitions>
+```
+
+---
+
+### 2.5 Plan-comme-flux : Jardinière mobile sur roulettes à capillarité 4 saisons (`AlphaWheeledYearRoundHerbPlanterBlueprintProcess`)
+
+Pour outiller la lentille du `Scénario Gamma` (`/l6/gamma/homestead`) d'une guilde vivante de fines herbes pouvant rouler en 30 secondes entre la galerie ensoleillée, la table du Foyer en `Zone 0` et l'abri hors-gel avant les froids d'octobre à Montréal, `col-execd` orchestre le flux BPMN multimodal à 4 branches ci-dessous :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaWheeledHerbPlanter_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
+
+  <bpmn:process id="AlphaWheeledYearRoundHerbPlanterBlueprintProcess" name="Plan 3 : Jardinière mobile sur roulettes à capillarité 4 saisons pour les zones permacoles Scénario Gamma" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" minCasterSwivelWheels="4" minLockingBrakes="2" minSubIrrigatedReservoirMl="15000" dynamicZoneMobility="true" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_WheeledHerbPlanterBuild" name="Recevoir ArtifactFabricationIntent WheeledYearRoundHerbPlanterBlueprintV50" />
+
+    <bpmn:parallelGateway id="Gateway_ForkHerbPlanterBranches" name="Lancer 4 branches multimodales en parallèle" />
+    <bpmn:sequenceFlow id="Flow_HP01" sourceRef="Start_WheeledHerbPlanterBuild" targetRef="Gateway_ForkHerbPlanterBranches" />
+
+    <bpmn:serviceTask id="Task_HerbPlanter_MillKigumiBoxAndBase" name="Branche 1 (cell-cnc-gantry-01) : Court-circuiter le délignage avec lames pré-coupées de cèdre blanc/mélèze (9400000 mg), fraiser queues d'aronde &amp; répertorier 350 g de chutes en tuteurs"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP02_Wood" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_MillKigumiBoxAndBase" />
+
+    <bpmn:serviceTask id="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" name="Branche 2 (cell-3dprint-voron-01) : Extruder 2600000 mg de PETG alimentaire recyclé Scénario Mu (réservoir SIP 18000 mL + tube-jauge) &amp; 4 bandes de roulement TPU 95A"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP02_Polymer" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" />
+
+    <bpmn:serviceTask id="Task_HerbPlanter_FabricateLockingSwivelCasters" name="Branche 3 (cell-lathe-mill-02) : Assembler 4 fourches pivotantes inox 304 Scénario Thêta (2 freins doubles, roulements ISO 6204-2RS, charge 120 kg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP02_Metal" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_FabricateLockingSwivelCasters" />
+
+    <bpmn:serviceTask id="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" name="Branche 4 (cell-textile-walkingfoot-03) : Poser doublure capillaire en chanvre aiguilleté Scénario Nu &amp; cloche anti-gel hivernale translucide amovible (600000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP02_Textile" sourceRef="Gateway_ForkHerbPlanterBranches" targetRef="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" />
+
+    <bpmn:parallelGateway id="Gateway_JoinHerbPlanterBranches" name="Converger caisson bois, bassin SIP 18 L, 4 roulettes à frein &amp; cloche anti-gel" />
+    <bpmn:sequenceFlow id="Flow_HP03_1" sourceRef="Task_HerbPlanter_MillKigumiBoxAndBase" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <bpmn:sequenceFlow id="Flow_HP03_2" sourceRef="Task_HerbPlanter_Print18LSipReservoirAndTpuTreads" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <bpmn:sequenceFlow id="Flow_HP03_3" sourceRef="Task_HerbPlanter_FabricateLockingSwivelCasters" targetRef="Gateway_JoinHerbPlanterBranches" />
+    <bpmn:sequenceFlow id="Flow_HP03_4" sourceRef="Task_HerbPlanter_SewHempWickingMatAndFrostCloche" targetRef="Gateway_JoinHerbPlanterBranches" />
+
+    <bpmn:serviceTask id="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" name="Vérifier effort de roulement &lt;35 N, étiqueter FINISHED_DURABLE_ARTIFACT (14200000 mg, 84000 cm3) &amp; planifier livraison Scénario Bêta vers Scénario Gamma"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HP04" sourceRef="Gateway_JoinHerbPlanterBranches" targetRef="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" />
+
+    <bpmn:endEvent id="End_WheeledHerbPlanterReady" name="Jardinière roulante 4 saisons prête pour relocalisation dynamique des zones permacoles" />
+    <bpmn:sequenceFlow id="Flow_HP05" sourceRef="Task_VerifyCasterRollAndBindScenarioBetaEuroTote" targetRef="End_WheeledHerbPlanterReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+### 2.6 Plan-comme-flux : Collecteur hydronique modulaire grand froid de capture de chaleur serveurs et cheminées (`AlphaScaledHydronicHeatCaptureBlueprintProcess`)
+
+Pour capter les rejets thermiques des serveurs `Scénario Zéro` (et des fours à pain `Scénario Gamma`) par `-25 °C` au Québec et livrer de l'eau chaude sanitaire aux douches réparatrices `Scénario Sigma`, aux serres hivernales `Scénario Gamma` et aux artères `PEX-a` enterrées (`>= 1,5 m`) du `Scénario Bêta`, `col-execd` (`L4`) orchestre l'assemblage avec impulsions fail-closed `&lt; 60 s` sous autorisation matérielle `0x02` (`QUALITY_HARDWARE_ROOT`), vanne mécanique passive `TMV` anti-brûlure (`&lt;= 321 150 mK` / `48,0 °C`), pasteurisation solaire hebdomadaire `arch.hot_water_tank_ssr` (`&gt;= 333 150 mK`) et arbitrage strict `Priorité 999 Sécurité &gt; Priorité 980 Calme nocturne &gt; Compute-Follows-Heat` :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaScaledHydronicHeatCapture_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
+
+  <bpmn:process id="AlphaScaledHydronicHeatCaptureBlueprintProcess" name="Plan 4 : Système hydronique modulaire grand froid de capture de chaleur serveurs et cheminées" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" potableWaterGalvanicIsolation="true" minThermalCaptureEfficiencyBp="8500" maxShowerAntiScaldTempMk="321150" minLegionellaPasteurizationTempMk="333150" stage1SolarSsrPasteurizationPaired="true" nocturnalQuietVetoPriorityFloor="980" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_ScaledHydronicBuild" name="Recevoir ArtifactFabricationIntent ScaledHydronicHeatCaptureManifoldBlueprintV50" />
+
+    <bpmn:parallelGateway id="Gateway_ForkHydronicBranches" name="Lancer 3 branches multimodales en parallèle" />
+    <bpmn:sequenceFlow id="Flow_HC01" sourceRef="Start_ScaledHydronicBuild" targetRef="Gateway_ForkHydronicBranches" />
+
+    <bpmn:serviceTask id="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" name="Branche 1 (cell-lathe-mill-02) : Usiner plaques froides cuivre C110 &amp; collecteurs modulaires 6 ports couplés à l'échangeur double paroi inox 316L Scénario Thêta (11800000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HC02_Metal" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" />
+
+    <bpmn:serviceTask id="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" name="Branche 2 (cell-retrofit-bench-01) : Assembler automate RISC-V 4 zones (8x PT100, débit mL/ms, relais 0x02, impulsions fail-closed &lt;60 s, vanne TMV mécanique &lt;=321150 mK, Stade 1 arch.hot_water_tank_ssr &gt;=333150 mK, Priorité 999 &gt; Priorité 980 &gt; Compute-Follows-Heat)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HC02_Mechatronics" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" />
+
+    <bpmn:serviceTask id="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" name="Branche 3 (cell-cnc-gantry-01) : Court-circuiter le délignage avec longerons bois pré-coupés &amp; poser jaquette zippée 60 mm en laine de mouton du Québec Scénario Nu (6300000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HC02_SkidAndWool" sourceRef="Gateway_ForkHydronicBranches" targetRef="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" />
+
+    <bpmn:parallelGateway id="Gateway_JoinHydronicBranches" name="Converger plaques froides/BPHE, automate RISC-V 4 zones &amp; châssis isolé laine" />
+    <bpmn:sequenceFlow id="Flow_HC03_1" sourceRef="Task_Hydronic_MachineCopperColdPlatesAnd316LHeaders" targetRef="Gateway_JoinHydronicBranches" />
+    <bpmn:sequenceFlow id="Flow_HC03_2" sourceRef="Task_Hydronic_AssembleRiscVPlcAndAntiScaldValves" targetRef="Gateway_JoinHydronicBranches" />
+    <bpmn:sequenceFlow id="Flow_HC03_3" sourceRef="Task_Hydronic_MillPreCutSkidAndFitNuWoolJacket" targetRef="Gateway_JoinHydronicBranches" />
+
+    <bpmn:serviceTask id="Task_Hydronic_TelemetryHydrostaticWitness" name="Témoin L1 : Essai hydrostatique 600 kPa double paroi en lecture seule (potableWaterGalvanicIsolationVerified == true) &amp; étalonnage PT100/mL-par-ms"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_HC04_Witness" sourceRef="Gateway_JoinHydronicBranches" targetRef="Task_Hydronic_TelemetryHydrostaticWitness" />
+
+    <bpmn:serviceTask id="Task_HydrostaticIsolationTestAndBindScenarioBeta" name="Étiqueter FINISHED_DURABLE_ARTIFACT (20500000 mg, 68000 cm3) &amp; lier boucle Zéro/Tau (arch.hot_water_tank_ssr)/Sigma/Gamma/Bêta sous isolement 0x02 &amp; Priorité 999 &gt; Priorité 980 &gt; Compute-Follows-Heat"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HC04_Bind" sourceRef="Task_Hydronic_TelemetryHydrostaticWitness" targetRef="Task_HydrostaticIsolationTestAndBindScenarioBeta" />
+
+    <bpmn:endEvent id="End_ScaledHydronicSystemReady" name="Système hydronique modulaire serveurs-vers-douches/serres/piscines prêt (Stade 1 -&gt; Stade 2 -&gt; Stade 3)" />
+    <bpmn:sequenceFlow id="Flow_HC05" sourceRef="Task_HydrostaticIsolationTestAndBindScenarioBeta" targetRef="End_ScaledHydronicSystemReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+### 2.7 Plan-comme-flux : Poulailler mobile modulaire hivernisable et sylvopastoral (`AlphaMobileChickenTractorBlueprintProcess`)
+
+Pour équiper tant les cours de triplex montréalais (`STAGE_1_SINGLE_HOUSEHOLD_BACKYARD_TRACTOR_3_TO_6_HENS`, équipement mobile sans fondation à `<= 520 cB` sans coq) que les corridors verts unifiés et vergers sylvopastoraux `Scénario Êta` (`STAGE_2`/`STAGE_3` tractés par triporteur `Scénario Bêta`), avec porte solaire anti-pincement alimentée par **batterie Sodium-ion grand froid (`-20 °C`)** :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaMobileChickenTractor_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
+
+  <bpmn:process id="AlphaMobileChickenTractorBlueprintProcess" name="Plan 5 : Poulailler mobile modulaire hivernisable et chariot à œufs sylvopastoral" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" maxPredatorMeshApertureUm="12700" maxDawnFlockAcousticCb="520" nonStructuralMovableImplement="true" bsflSelfHarvestTroughIntegrated="true" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_MobileChickenTractorBuild" name="Recevoir ArtifactFabricationIntent MobileChickenTractorAndEggMobileBlueprintV50" />
+
+    <bpmn:parallelGateway id="Gateway_ForkChickenTractorBranches" name="Lancer 4 branches multimodales en parallèle" />
+    <bpmn:sequenceFlow id="Flow_CT01" sourceRef="Start_MobileChickenTractorBuild" targetRef="Gateway_ForkChickenTractorBranches" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_MillKigumiRoostCore" name="Branche 1 (cell-cnc-gantry-01) : Court-circuiter le délignage avec montants pré-coupés cèdre/épinette CSA O86 (25400000 mg), fraiser noyau perchoirs/pondoirs Kigumi &amp; répertorier 600 g de chutes"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Wood" sourceRef="Gateway_ForkChickenTractorBranches" targetRef="Task_ChickenTractor_MillKigumiRoostCore" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_FabricatePredatorMeshAndTowAxle" name="Branche 2 (cell-lathe-mill-02) : Poser grillage soudé anti-prédateurs 12700 um, jupe rabattable anti-fouissement, fourches de roues à levier &amp; attelage triporteur Scénario Bêta (11200000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Metal" sourceRef="Gateway_ForkChickenTractorBranches" targetRef="Task_ChickenTractor_FabricatePredatorMeshAndTowAxle" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_AssembleBsflTroughAndSolarPopDoor" name="Branche 3 (cell-retrofit-bench-01) : Imprimer auget alimentaire PETG BSFL, abreuvoir gravitaire 20000 mL, bandes TPU &amp; porte solaire RISC-V 0x02 sur Sodium-ion -20 C (&lt;60 s fail-closed + loquet manuel)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_PolymerElec" sourceRef="Gateway_ForkChickenTractorBranches" targetRef="Task_ChickenTractor_AssembleBsflTroughAndSolarPopDoor" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_SewWaxedHempCurtainsAndNestPads" name="Branche 4 (cell-textile-walkingfoot-03) : Poser rideaux respirants chanvre ciré anti-vent/pluie &amp; tapis de pondoir lavables en feutre de laine du Québec Scénario Nu (2800000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT02_Textile" sourceRef="Gateway_ForkChickenTractorBranches" targetRef="Task_ChickenTractor_SewWaxedHempCurtainsAndNestPads" />
+
+    <bpmn:parallelGateway id="Gateway_JoinChickenTractorBranches" name="Converger noyau Kigumi, grillage/attelage, auget BSFL/porte solaire &amp; rideaux chanvre" />
+    <bpmn:sequenceFlow id="Flow_CT03_1" sourceRef="Task_ChickenTractor_MillKigumiRoostCore" targetRef="Gateway_JoinChickenTractorBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_2" sourceRef="Task_ChickenTractor_FabricatePredatorMeshAndTowAxle" targetRef="Gateway_JoinChickenTractorBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_3" sourceRef="Task_ChickenTractor_AssembleBsflTroughAndSolarPopDoor" targetRef="Gateway_JoinChickenTractorBranches" />
+    <bpmn:sequenceFlow id="Flow_CT03_4" sourceRef="Task_ChickenTractor_SewWaxedHempCurtainsAndNestPads" targetRef="Gateway_JoinChickenTractorBranches" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_TelemetryAntiPinchAndRollWitness" name="Témoin L1 : Essai anti-pincement en lecture seule de la porte solaire, vérification maille 12700 um &amp; effort de levage par une personne"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_CT04_Witness" sourceRef="Gateway_JoinChickenTractorBranches" targetRef="Task_ChickenTractor_TelemetryAntiPinchAndRollWitness" />
+
+    <bpmn:serviceTask id="Task_ChickenTractor_StageFlatPackForScenarioBetaAndHomestead" name="Étiqueter FINISHED_DURABLE_ARTIFACT (44000000 mg, 148000 cm3) &amp; lier livraison Scénario Bêta vers Scénario Gamma (Stade 1 cour -&gt; Stades 2/3 sylvopasture)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_CT04_Bind" sourceRef="Task_ChickenTractor_TelemetryAntiPinchAndRollWitness" targetRef="Task_ChickenTractor_StageFlatPackForScenarioBetaAndHomestead" />
+
+    <bpmn:endEvent id="End_MobileChickenTractorReady" name="Poulailler mobile hivernisable &amp; chariot à œufs prêt pour rotation Oasis et réelle" />
+    <bpmn:sequenceFlow id="Flow_CT05" sourceRef="Task_ChickenTractor_StageFlatPackForScenarioBetaAndHomestead" targetRef="End_MobileChickenTractorReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+### 2.8 Plan-comme-flux : Trousse modulaire de boulangerie artisanale, pâtes et pizza (`AlphaBakeryAndPastaToolsetBlueprintProcess`)
+
+Pour doter la boulangerie-pastificio à double boucle du `Scénario Gamma` d'une trousse alimentaire complète (`304/316L` inox, bronze au silicium sans plomb, zéro PTFE, zéro colle, compatible `GN 1/1`, conforme aux exigences d'hygiène `MAPAQ`) évolutive du Stade 1 (`18,50 kg`, `52 000 cm³`) au Stade 3 :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_AlphaBakeryAndPastaToolset_v33"
+                  targetNamespace="https://w3id.org/collective/v1/alpha/bpmn">
+
+  <bpmn:process id="AlphaBakeryAndPastaToolsetBlueprintProcess" name="Plan 6 : Trousse modulaire de boulangerie artisanale, pizza &amp; pâtes (Stade 1 -&gt; Stade 2 -&gt; Stade 3)" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" minBakeryToolsetModulesCount="6" minBakingSteelThicknessUm="6000" minPastaRollerGapUm="600" maxProofingTempAccuracyMk="500" maxFreshMilledFlourTempMk="313150" brassExtrusionDiesIncluded="true" gn11StandardCompatible="true" foodContactSurfaceStandardVerified="true" maxHopperLidInterlockCutoffMs="10" hardwareRootRelayQualityHex="0x02" maxActuatorPulseMs="60000" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_BakeryToolsetBuild" name="Recevoir ArtifactFabricationIntent ModularArtisanBakeryAndPastaToolsetBlueprintV50" />
+
+    <bpmn:parallelGateway id="Gateway_ForkBakeryBranches" name="Lancer 4 branches multimodales de trousse boulangerie" />
+    <bpmn:sequenceFlow id="Flow_BK01" sourceRef="Start_BakeryToolsetBuild" targetRef="Gateway_ForkBakeryBranches" />
+
+    <bpmn:serviceTask id="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" name="Branche 1 (cell-lathe-mill-02) : Usiner acier de cuisson GN 1/1 6000 um, lèchefrite fonte vapeur, laminoirs 304 (&gt;=600 um) &amp; filières pâtes bronze au silicium sans plomb (12400000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Metal" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" />
+
+    <bpmn:serviceTask id="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" name="Branche 2 (cell-cnc-gantry-01) : Court-circuiter le délignage sur bois franc pré-coupé Scénario Êta pour pelle à pizza biseautée, claies GN 1/1 empilables &amp; planches à gnocchis issues de chutes (4200000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Wood" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" />
+
+    <bpmn:serviceTask id="Task_Bakery_BuildDriveCouplerInterlockAndPid" name="Branche 3 (cell-retrofit-bench-01) : Imprimer trémies PETG alimentaires (manchon dédié sans gluten) &amp; assembler coupleur 24V CC 0x02 fail-closed (&lt;60 s), coupure couvercle &lt;=10 ms &amp; PID de pousse +/-500 mK (1100000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Mechatronics" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_BuildDriveCouplerInterlockAndPid" />
+
+    <bpmn:serviceTask id="Task_Bakery_SewLinenCouchesAndHempMesh" name="Branche 4 (cell-textile-walkfoot-01) : Confectionner couches de pousse en lin écru &amp; toiles de séchage alimentaires en chanvre Scénario Nu (800000 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK02_Textile" sourceRef="Gateway_ForkBakeryBranches" targetRef="Task_Bakery_SewLinenCouchesAndHempMesh" />
+
+    <bpmn:parallelGateway id="Gateway_JoinBakeryBranches" name="Converger acier/laminoirs/filières bronze, pelle/claies Kigumi, PID/interverrouillage &amp; couches lin" />
+    <bpmn:sequenceFlow id="Flow_BK03_1" sourceRef="Task_Bakery_MachineBakingSteelRollersAndBronzeDies" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_2" sourceRef="Task_Bakery_MillKigumiPeelAndGn11DryingRacks" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_3" sourceRef="Task_Bakery_BuildDriveCouplerInterlockAndPid" targetRef="Gateway_JoinBakeryBranches" />
+    <bpmn:sequenceFlow id="Flow_BK03_4" sourceRef="Task_Bakery_SewLinenCouchesAndHempMesh" targetRef="Gateway_JoinBakeryBranches" />
+
+    <bpmn:serviceTask id="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" name="Témoin L1 : Vérifier passivation inox 304/bronze sans plomb, coupure couvercle trémie &lt;=10 ms, concentricité laminoirs &amp; étalonnage PID pousse +/-500 mK"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_BK04_Witness" sourceRef="Gateway_JoinBakeryBranches" targetRef="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" />
+
+    <bpmn:serviceTask id="Task_Bakery_PackEuroToteAndBindGammaBakery" name="Étiqueter FINISHED_DURABLE_ARTIFACT (18500000 mg, 52000 cm3, CARGO_BIKE_EURO_TOTE_45KG) &amp; expédier via Scénario Bêta vers la Boulangerie double boucle Scénario Gamma"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_BK04_Bind" sourceRef="Task_Bakery_TelemetryFoodSafeAndInterlockWitness" targetRef="Task_Bakery_PackEuroToteAndBindGammaBakery" />
+
+    <bpmn:endEvent id="End_BakeryToolsetReady" name="Trousse modulaire de boulangerie artisanale, pizza &amp; pâtes prête (Stade 1 -&gt; Stade 2 -&gt; Stade 3)" />
+    <bpmn:sequenceFlow id="Flow_BK05" sourceRef="Task_Bakery_PackEuroToteAndBindGammaBakery" targetRef="End_BakeryToolsetReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+### 2.9 Modalité 6 Verre et céramique (`Chi`/`Gamma`/`Zêta`/`Xi`), fibres vivantes `Gamma` et Cercle autopoïétique `Zéro` $\leftrightarrow$ `Alpha` (`AlphaZeroGlassCeramicBioFiberProcess`)
+
+Flux BPMN 2.0 exécutable reliant la genèse numérique CAO/`SHACL`/`Oasis` du `Scénario Zéro` aux six modalités artisanales physiques du `Scénario Alpha` — incluant la **Modalité 6 (`GLASS_AND_CERAMIC_CRAFT`)** alimentée par les fours primaires borosilicate 3.3 / argile à grès du `Scénario Thêta` et le calcin propre du `Scénario Mu`, la **Modalité 5 bidirectionnelle de fibres animales et végétales du `Scénario Gamma`** (laine de pâturage québécoise, lanoline, cire d'abeille, chanvre, lin, ortie, tige de bananier), et l'**arête matérielle de retour** (`PCB` ouverts, plaques froides cuivre CNC, lentilles optiques en verre, coques `LocalFirstR0PersonalPocketDriveV50` et châssis `CollectiveSeedKitMontageV50`) qui maintient le cercle `Zéro` $\leftrightarrow$ `Alpha` comme une **spirale ouverte ascendante** (`openSpiralBeyondDigitalClosureVerified == true`) :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_AlphaZeroGlassCeramicBioFiberV50"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+
+  <bpmn:process id="AlphaZeroGlassCeramicBioFiberProcess"
+                name="Modalité 6 Verre &amp; Céramique, Fibres vivantes Gamma &amp; Cercle autopoïétique de fabrication Zéro-Alpha"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_ZeroDigitalGenesis" name="Genèse numérique Scénario Zéro : CAO paramétrique, ontologie SHACL zéro-flottant, répétition Oasis 10k ticks &amp; parcours CAM (zeroToAlphaDigitalGenesisVerified == true)" />
+
+    <bpmn:serviceTask id="Task_ValidateStockCribAndFeedstocks" name="Préparer intrants : Borosilicate 3.3 &amp; argile à grès Thêta, calcin propre Mu, fibres animales &amp; végétales Gamma/Êta/Nu (storageVolumeCm3 == 94000, transportMassMg == 31200000)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_GC01" sourceRef="Start_ZeroDigitalGenesis" targetRef="Task_ValidateStockCribAndFeedstocks" />
+
+    <bpmn:parallelGateway id="Gateway_ForkMaterialModalities" name="Lancer Modalité 6 Verre/Céramique, Modalité 5 Fibres vivantes Gamma &amp; Retour de substrat Zéro" />
+    <bpmn:sequenceFlow id="Flow_GC02" sourceRef="Task_ValidateStockCribAndFeedstocks" targetRef="Gateway_ForkMaterialModalities" />
+
+    <bpmn:serviceTask id="Task_Modality6_ChiClinicalGlassAndCeramic" name="Modalité 6A (Scénario Chi) : Souffler au chalumeau &amp; recuire serpentins de distillation borosilicate 3.3, réservoirs HPLC &amp; bougies filtrantes céramiques microporeuses (borosilicateThermalShockDeltaMk &gt;= 150000)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Chi" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality6_ChiClinicalGlassAndCeramic" />
+
+    <bpmn:serviceTask id="Task_Modality6_GammaAndZetaGlassCeramic" name="Modalité 6B (Scénario Gamma &amp; Zêta/Xi) : Façonner cruches de fermentation en grès à joint d'eau, cloches au levain, bocaux consignés en verre, carreaux émaillés de bains &amp; vitrages doubles"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_GammaZeta" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality6_GammaAndZetaGlassCeramic" />
+
+    <bpmn:serviceTask id="Task_Modality5_GammaAnimalVegetableFibers" name="Modalité 5 (Bidirectionnel Gamma &lt;-&gt; Alpha &lt;-&gt; Nu) : Transformer laine de pâturage, lanoline, cire d'abeille, chanvre, lin &amp; fibres libériennes en jaquettes thermiques, toiles cirées &amp; biocomposites"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Fiber" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_Modality5_GammaAnimalVegetableFibers" />
+
+    <bpmn:serviceTask id="Task_ReturnHardwareToZeroUniverse" name="Retour de substrat (Alpha -&gt; Zéro) : Fabriquer PCB RISC-V ouverts, plaques froides cuivre, lentilles optiques en verre, coques de clé de poche &amp; châssis de Trousse-Graine (alphaToZeroSubstrateReturnVerified == true)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GC02_Zero" sourceRef="Gateway_ForkMaterialModalities" targetRef="Task_ReturnHardwareToZeroUniverse" />
+
+    <bpmn:parallelGateway id="Gateway_JoinMaterialModalities" name="Converger Modalité 6 Verre/Céramique, Fibres vivantes Gamma &amp; Retour matériel Zéro" />
+    <bpmn:sequenceFlow id="Flow_GC03_1" sourceRef="Task_Modality6_ChiClinicalGlassAndCeramic" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_2" sourceRef="Task_Modality6_GammaAndZetaGlassCeramic" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_3" sourceRef="Task_Modality5_GammaAnimalVegetableFibers" targetRef="Gateway_JoinMaterialModalities" />
+    <bpmn:sequenceFlow id="Flow_GC03_4" sourceRef="Task_ReturnHardwareToZeroUniverse" targetRef="Gateway_JoinMaterialModalities" />
+
+    <bpmn:serviceTask id="Task_TelemetryLeachateThermalShockAndSpiralWitness" name="Témoin L1 : Vérifier leadCadmiumLeachateUg == 0, borosilicateThermalShockDeltaMk == 165000 (&gt;= 150000), provenance fibres Gamma &amp; ancrage de spirale ouverte ascendante au Grand Livre"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_GC04" sourceRef="Gateway_JoinMaterialModalities" targetRef="Task_TelemetryLeachateThermalShockAndSpiralWitness" />
+
+    <bpmn:endEvent id="End_AutopoieticSpiralComplete" name="AlphaZeroAutopoieticFabricationCircleMontageV50 engagé (Spirale ouverte ascendante vers Gamma/Êta, Kappa/Phi, Lambda &amp; Iota/Pi)" />
+    <bpmn:sequenceFlow id="Flow_GC05" sourceRef="Task_TelemetryLeachateThermalShockAndSpiralWitness" targetRef="End_AutopoieticSpiralComplete" />
+  </bpmn:process>
+</bpmn:definitions>
 ```

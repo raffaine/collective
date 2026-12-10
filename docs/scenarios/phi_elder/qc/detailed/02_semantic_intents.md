@@ -217,6 +217,62 @@
 }
 ```
 
+### 2.3 Montage 3 : `HearthstoneLivingWillBereavementAndMemorialMontageV50` et `HearthstoneLivingWillAndBereavementCocoonIntent` (*`LENS-PHI-HEARTHSTONE` Pierre de Foyer : Mandat de protection, Directives anticipées, succession animale, consentement d'histoire orale de deuxième couche, Cocon de Deuil de 40 jours et Boisé Mémoriel*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "lensId": "col:lensId",
+    "lensRoute": "col:lensRoute",
+    "bereavementCocoonDurationS": "col:bereavementCocoonDurationS",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting",
+    "predatoryFuneralDebtBanned": "col:predatoryFuneralDebtBanned",
+    "formaldehydeAndToxicEmbalmingMg": "col:formaldehydeAndToxicEmbalmingMg",
+    "companionAnimalSuccessionDesignatedVerified": "col:companionAnimalSuccessionDesignatedVerified",
+    "posthumousRightToDestroyDataAndPaperHonored": "col:posthumousRightToDestroyDataAndPaperHonored",
+    "secondLayerConsentAndReviewBeforePromotionRequired": "col:secondLayerConsentAndReviewBeforePromotionRequired",
+    "livingAuthorAndSubjectActiveConsentRequired": "col:livingAuthorAndSubjectActiveConsentRequired",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "unmediatedRemembranceVigilGuaranteed": "col:unmediatedRemembranceVigilGuaranteed",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "posthumousDispositionManifest": "col:posthumousDispositionManifest"
+  },
+  "id": "urn:uuid:f92a3b4c-3546-4567-f289-990011223309",
+  "type": "HearthstoneLivingWillAndBereavementCocoonIntent",
+  "montageType": "HearthstoneLivingWillBereavementAndMemorialMontageV50",
+  "lensId": "LENS-PHI-HEARTHSTONE",
+  "lensRoute": "/l6/phi/hearthstone",
+  "bereavementCocoonDurationS": 3456000,
+  "domesticCareTokenMinting": 0,
+  "predatoryFuneralDebtBanned": true,
+  "formaldehydeAndToxicEmbalmingMg": 0,
+  "companionAnimalSuccessionDesignatedVerified": true,
+  "posthumousRightToDestroyDataAndPaperHonored": true,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "livingAuthorAndSubjectActiveConsentRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "unmediatedRemembranceVigilGuaranteed": true,
+  "storageVolumeCm3": 980000,
+  "transportMassMg": 340000000,
+  "posthumousDispositionManifest": [
+    "OMICRON_CHOSEN_KIN_MEDICAL_PROXY_AND_COMPANION_ANIMAL_SUCCESSION",
+    "IOTA_MU_BLIND_HYDROPULPER_AND_R0_POCKET_DRIVE_ZEROIZATION_FOR_PRIVATE_PAPERS",
+    "LAMBDA_IOTA_SECOND_LAYER_CONSENTED_ORAL_HISTORY_AND_TIER_2_FAMILY_CHAPBOOK",
+    "SIGMA_40_DAY_DUAL_FREEZE_BEREAVEMENT_COCOON_AND_ETA_MEMORIAL_COPPICE_TREE"
+  ]
+}
+```
+* **Relecture déterministe Étape 4 (`fr-ca`) :**
+  > *« Exécution de `HearthstoneLivingWillBereavementAndMemorialMontageV50` via ***Pierre de Foyer*** (*Hearthstone*, `LENS-PHI-HEARTHSTONE`, `/l6/phi/hearthstone`, `bereavementCocoonDurationS : 3 456 000 s` / `40 jours`, `domesticCareTokenMinting : 0`, `predatoryFuneralDebtBanned : true`, `formaldehydeAndToxicEmbalmingMg : 0`) :*
+  > *• **Mandat de protection (`art. 2166 C.c.Q.`), Directives anticipées (`RLRQ, c. S-32.0001`) et animaux de compagnie :** Respect des mandataires de parenté choisie (`Scénario Omicron`), de la garde pré-désignée des animaux de compagnie (`companionAnimalSuccessionDesignatedVerified : true`) et du droit posthume à la destruction des clés de poche $R_0$ et carnets/lettres privées de Palier 2 au Pulpeur Aveugle non observé en `< 60 s` (`zeroInspectionPrivatePaperPulpingVerified : true`).*
+  > *• **Histoire orale et Cocon de Deuil de 40 jours :** Application du consentement vivant de deuxième couche à chaque histoire orale avant promotion `Lambda`/`Iota`, activation des 40 jours de congé à double gel `Sigma` et repas `Gamma` sur le porche, tenue d'une veille commémorative acoustique non médiatisée `Lambda` et retour coopératif sans dette (`Coopérative funéraire du Grand Montréal` / `FCFQ`) plantant un arbre indigène vivant au Boisé Mémoriel `Scénario Eta`. »*
+
 ---
 
 ## 3. Intentions du cycle de vie autopoïétique des nœuds (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)

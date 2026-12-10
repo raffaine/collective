@@ -13,7 +13,7 @@
 flowchart TD
     Start(["1. Réception TauNodeGenesisIntent\n(Forge Scénario Zéro appariée ou balise HTML5 unique)"]) --> G1["2. Vérifier gabarit NodeFacilityBlueprint (D5)\n& épingler 3 Bibliothèques sur VLAN 30"]
     G1 --> G2["3. Étalonner capteurs L2 non invasifs Stade I (D7)\n(Pince 9 600 000 mW, thermocouples frigo/congélateur)"]
-    G2 --> G3["4. Activer EnvelopingBoundaryLeaseV50\n(5 500 cB jour / 3 800 cB nuit / plancher 293 150 mK)"]
+    G2 --> G3["4. Activer EnvelopingBoundaryLeaseV50\n(550 cB jour / 380 cB nuit / plancher 293 150 mK)"]
     G3 --> G4["5. Cérémonie NFC fondatrice :\nÉmettre B = 10 000 bp, R_i(0) = 0 bp, VoixFiat = 0 bp"]
     G4 --> Active(["Foyer Tau ACTIF\n(Accueil local 100 % autonome déverrouillé)"])
 
@@ -52,7 +52,7 @@ flowchart TD
       <bpmn:outgoing>Flow_ToEnvelope</bpmn:outgoing>
     </bpmn:serviceTask>
 
-    <bpmn:serviceTask id="Task_ActivateHouseEnvelope" name="Activer EnvelopingBoundaryLeaseV50 (5500 cB jour, 3800 cB nuit, plancher thermique 293150 mK)"
+    <bpmn:serviceTask id="Task_ActivateHouseEnvelope" name="Activer EnvelopingBoundaryLeaseV50 (550 cB jour, 380 cB nuit, plancher 43200000000000 uJ/jour et 293150 mK)"
                       col:wasmModule="cid:sha256:wasm_tau_envelope_lease_v32">
       <bpmn:incoming>Flow_ToEnvelope</bpmn:incoming>
       <bpmn:outgoing>Flow_ToFoundingKeys</bpmn:outgoing>
@@ -96,7 +96,7 @@ flowchart TD
 ### 2.2 Cascade L4 à 3 niveaux dans le Scénario Tau (`D5`, `D7`)
 * **Niveau 1 (Mise à l'échelle paramétrique SI) :** Ajuste les lots quotidiens de soupe et repas (`Scénario Gamma`), la réserve thermique d'eau chaude et de chauffage (`mK`, `ms`) et les seuils de délestage du panneau électrique (`mW`) selon l'effectif total ($N_s + N_p$).
 * **Niveau 2 (Macro-substitution approuvée) :** Lorsqu'un appareil **Stade I** tombe en panne ou reçoit un **kit de rétrofit ouvert RISC-V Stade II**, `col-execd` remplace l'échantillonnage de pince ampèremétrique par la boucle PID fermée sans couper les services essentiels (ni interrompre le verrouillage de charge `LiFePO4` sous `0 °C`).
-* **Niveau 3 (Blocage dur $\to$ Diff sémantique L6) :** Bloque toute expansion qui abaisserait l'apport quotidien sous `43,2 MJ/jour/personne` ($F_{\mathrm{baseline}} < 10\,000\,\mathrm{bp}$), ferait chuter le chauffage hivernal sous `293 150 mK` ou entamerait la réserve `>= 500 bp` de la Voie 4.
+* **Niveau 3 (Blocage dur $\to$ Diff sémantique L6) :** Bloque toute expansion qui abaisserait l'apport quotidien sous `43 200 000 000 000 uJ/jour` (`43,2 MJ/jour`) par personne ($F_{\mathrm{baseline}} < 10\,000\,\mathrm{bp}$), ferait chuter le chauffage hivernal sous `293 150 mK` ou entamerait la réserve `>= 500 bp` de la Voie 4.
 
 ---
 

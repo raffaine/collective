@@ -118,6 +118,47 @@ flowchart TD
 </bpmn:definitions>
 ```
 
+### 3.4 Montage 4 : `SovereignMigrationAndCulturalCrossingMontageV50` (Ancrage `Tau` + Voie légale principale `Épsilon` pour circuler sur Terre + Croisement matériel des langues, cultures et peuples `Lambda`/`Kappa`/`Pi`)
+
+```mermaid
+flowchart TD
+    TauAnchor["Ancrage Scenario Tau (SovereignMigrationAndSanctuaryAnchorIntent)\nB_baseline 10 000 bp aveugle au statut migratoire | Coffre cle de poche R0 (0 exposition publique)\nFonds fiduciaire prive non custodial R0 portable et souverainete des transferts familiaux"]
+    EpsilonLegal["Voie legale principale Scenario Epsilon (CrossBorderCooperativeMobilityAndVisaCarapaceIntent)\nParrainage inter-cooperatif (Quebec/Canada MIFI-IMP-CSQ-PEQ & noeuds soeurs internationaux)\n0 servitude visa d'employeur | Aide juridique pro bono GPO & traductions OTTIAQ | Isole VLAN 40"]
+    LambdaCulture["Croisement culturel materiel Scenario Lambda (TransCulturalAndLinguisticCrossingIntent)\nVitalite des langues maternelles | Musique Jukebox/Sarau, theatre & sports sans assimilation forcee"]
+    KappaCraft["Immersion linguistique incarnee & anti-effacement de diplomes Scenario Kappa\nApprentissage reciproque francais quebecois / langue maternelle sur l'etabli & Almanach (0 faute publique) + Capstone accelere"]
+    PiWeave["Morphogenese transfrontaliere Scenario Pi (PolycentricTransBorderMobilityTreatyIntent)\nTraites noeuds soeurs origine <-> Montreal | Agora ontologique multilingue | Corvee d'accueil auto-dissolvante"]
+
+    TauAnchor --> EpsilonLegal
+    TauAnchor --> LambdaCulture
+    TauAnchor --> KappaCraft
+    TauAnchor --> PiWeave
+    EpsilonLegal --> PiWeave
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_TauEpsilonLambdaKappaPiMigration_v33"
+                  targetNamespace="https://w3id.org/collective/v1/epsilon/bpmn">
+  <bpmn:process id="TauEpsilonLambdaKappaPiMigrationProcess" name="Montage 4 : Ancrage migratoire souverain, voie légale coopérative transfrontalière &amp; croisement transculturel matériel" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" baselineCoverageBp="10000" immigrationStatusBlindBaselineVerified="true" immigrationStatusPublicGraphExposureCount="0" visaSponsorEmployerCoercionBanned="true" nodeCommonsLegalLiabilityShielded="true" statutoryMinimumWageAndUnionFloorCompliant="true" forcedCulturalAssimilationBanned="true" migrantSkillErasureBlocked="true" multilingualOntologyDialectBridgeVerified="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_MigrationArrivalOrRelocation" name="Recevoir SovereignMigrationAndSanctuaryAnchorIntent au nœud d'origine ou de destination (Montréal / QC)" />
+    <bpmn:serviceTask id="Task_Tau_AnchorBaselineAndR0Vault" name="Scénario Tau : Provisionner B_baseline 10 000 bp aveugle au statut &amp; sceller les dossiers civils/visa sur clé de poche locale R0 (0 exposition publique)" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_Epsilon_CrossBorderLegalCarapace" name="Carapace VLAN 40 Scénario Épsilon : Coordonner parrainage inter-coopératif MIFI/CSQ/PEQ/IMP, aide juridique pro bono &amp; paie statutaire LNT égale vers Tau R0 (0 servitude de visa)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_LambdaKappaPi_MaterialCulturalCrossing" name="Lambda + Kappa + Pi : Activer corvée d'accueil auto-dissolvante, croisement culturel en langue maternelle, immersion sur l'établi, Capstone anti-effacement de compétences &amp; Agora multilingue" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_MigrantRootedSovereign" name="Nouvel arrivant enraciné en pleine égalité civique (B=1), mobilité légale, zéro servitude &amp; socle culturel vivant" />
+
+    <bpmn:sequenceFlow id="mg1" sourceRef="Start_MigrationArrivalOrRelocation" targetRef="Task_Tau_AnchorBaselineAndR0Vault" />
+    <bpmn:sequenceFlow id="mg2" sourceRef="Task_Tau_AnchorBaselineAndR0Vault" targetRef="Task_Epsilon_CrossBorderLegalCarapace" />
+    <bpmn:sequenceFlow id="mg3" sourceRef="Task_Epsilon_CrossBorderLegalCarapace" targetRef="Task_LambdaKappaPi_MaterialCulturalCrossing" />
+    <bpmn:sequenceFlow id="mg4" sourceRef="Task_LambdaKappaPi_MaterialCulturalCrossing" targetRef="End_MigrantRootedSovereign" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Flux BPMN du cycle de vie autopoïétique du nœud (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

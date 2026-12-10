@@ -39,8 +39,8 @@ Lorsqu'un foyer fondateur (`Lot 402` de ruelle verte à Rosemont, $N_s = 1$ à `
   "env:requestedBoundaryLease": {
     "@type": "env:EnvelopingBoundaryLeaseV50",
     "env:envelopingParentNodeDid": "did:peer:4z6MkLot402TriplexEnvelope01",
-    "env:acousticCeilingCb": 5500,
-    "env:nightQuietCeilingCb": 3800,
+    "env:acousticCeilingCb": 550,
+    "env:nightQuietCeilingCb": 380,
     "env:electricalPowerCeilingMw": 9600000,
     "env:thermalComfortFloorMk": 293150,
     "env:spatialFootprintPolygonMm": [ 12000, 18000, 6500 ],
@@ -56,8 +56,8 @@ Lorsqu'un foyer fondateur (`Lot 402` de ruelle verte à Rosemont, $N_s = 1$ à `
 > * **Source d'ensemencement :** Forge locale Scénario Zéro appariée (`did:peer:4z6MkLocalZeroNode01...`) — `0` appel Internet commercial.
 > * **Ménage fondateur ($N_s = 2$) :** Les deux cofondateurs débutent avec le socle civique universel $B = 1$ (`10 000 bp`) et la réputation Jour 0 $R_i(0) = 0$ (`0 bp`), assurant une voix rigoureusement égale de `50 % / 50 %`.
 > * **Vérification anti-ploutocratie :** L'apport volontaire de `20 000 CAD` (`2 000 000 cents`) en outils/solaire ($\Phi_0$) émet **`0 bp` de poids de vote** et **`0 bp` de richesse réputationnelle**.
-> * **Plancher inconditionnel de survie :** Verrouillé à `10 000 bp` (`100 %`, `43,2 MJ/jour` par personne, chauffage garanti `>= 20,0 °C` en hiver) avec `1 000 bp` (`10 %`) d'hébergement réservé à l'accueil d'urgence Voie 4.
-> * **Interfaces non invasives Stade I actives (`4` appareils) :** Panneau électrique (`9 600 000 mW` `120V/240V 60 Hz`), réfrigérateur, congélateur coffre et chauffe-eau dotés de pinces `CT-clamp` et thermocouples sous l'enveloppe (`5 500 cB` jour / `3 800 cB` nuit).
+> * **Plancher inconditionnel de survie :** Verrouillé à `10 000 bp` (`100 %`, `43 200 000 000 000 uJ/jour` / `43,2 MJ/jour` par personne, chauffage garanti `>= 20,0 °C` en hiver) avec `1 000 bp` (`10 %`) d'hébergement réservé à l'accueil d'urgence Voie 4.
+> * **Interfaces non invasives Stade I actives (`4` appareils) :** Panneau électrique (`9 600 000 mW` `120V/240V 60 Hz`), réfrigérateur, congélateur coffre et chauffe-eau dotés de pinces `CT-clamp` et thermocouples sous l'enveloppe (`550 cB` jour / `380 cB` nuit).
 
 ---
 
@@ -120,7 +120,7 @@ Une fois le nœud actif, tout arrivant des Voies 1, 2 ou 3 est accueilli **100 %
 $$\mathcal{F}_{\mathrm{tau}} = \frac{3000 \cdot F_{\mathrm{baseline}} + 2000 \cdot F_{\mathrm{ceremonie}} + 2000 \cdot F_{\mathrm{acces}} + 1500 \cdot F_{\mathrm{materiel}} + 1500 \cdot F_{\mathrm{calme}}}{10\,000}$$
 
 où :
-* $F_{\mathrm{baseline}} == 10\,000\,\mathrm{bp}$ (invariant constitutionnel strict) : respect à `100 %` du plancher de `43,2 MJ/jour` par personne et du chauffage hivernal, plus `>= 500 bp` réservés à l'accueil d'urgence Voie 4 ;
+* $F_{\mathrm{baseline}} == 10\,000\,\mathrm{bp}$ (invariant constitutionnel strict) : respect à `100 %` du plancher de `43 200 000 000 000 uJ/jour` (`43,2 MJ/jour`) par personne et du chauffage hivernal, plus `>= 500 bp` réservés à l'accueil d'urgence Voie 4 ;
 * $F_{\mathrm{ceremonie}}$ : part des cérémonies NFC et récupérations Shamir 3-de-5 achevées en `<= 60 000 ms` avec zéro blocage ;
 * $F_{\mathrm{acces}}$ : **score WCAG v2.2 AAA et permanence $R_0$ des aides techniques** (`100 %` d'application locale des profils braille, TTS, contacteur et contraste) ;
 * $F_{\mathrm{materiel}}$ : part des appareils vitaux passés du **Stade I récupéré** aux **kits de rétrofit Droit à la réparation Stade II** et à la **flotte ouverte Stade III** (incluant gestion thermique Sodium-ion `-20 °C`) ;
@@ -244,3 +244,36 @@ Strictement dans l'enclave privée $R_0$ (`r0:local_only`, `r0PersonalLifeModelP
 > * **Vraie souveraineté vs illusion financière :** Votre pilier **Souveraineté** (`9 800 bp`) reflète votre indépendance réelle face à la Couche 7 (`10 000 - D_t`) et votre enracinement dans la vie collective (`B_baseline = 10 000 bp`, logement hors-marché en `FUS`, outils partagés), traitant la réserve monétaire « Passe-Libre » comme un simple pont transitoire.
 > * **Double vecteur État ($S_k$) vs Fidélité matérielle ($F_k$) :** État `9 100 bp` (marche matinale en ruelle enneigée avec chien compagnon + bol de soupe aux pois `Gamma`), Fidélité `9 750 bp` (mesurée il y a `4,0 heures` ; les actifs non réévalués passent en brouillard visuel `[BRUME !]` jusqu'à réancrage réel).
 > * **Confidentialité absolue en $R_0$ :** `0` octet de cette projection ne quitte jamais votre appareil personnel (`r0PersonalLifeModelPublicExposureCount == 0`).
+
+---
+
+## 6. Intention 6 : `SovereignMigrationAndSanctuaryAnchorIntent` (`SovereignMigrationAndCulturalCrossingMontageV50` — Ancrer la mobilité mondiale et le croisement trans-culturel)
+
+Ancre une personne immigrante, un gardien transfrontalier ou une personne réfugiée se déplaçant entre nœuds (p. ex. São Paulo / Salvador $\leftrightarrow$ Montréal, ou arrivées au Québec depuis Haïti, l'Amérique latine, l'Afrique francophone ou le Moyen-Orient) sur un plancher $B_{\mathrm{baseline}}$ de `10 000 bp` aveugle au statut migratoire tout en gardant tous les papiers civils, visas et `CSQ` strictement à l'intérieur de `R0MigrationAndIdentityPortabilityVaultV50`, et en coordonnant le **`Scénario Epsilon`** (carapace coopérative légale de permis de travail et régularisation `MIFI`/`IMP`) ainsi que les **`Scénarios Lambda` / `Kappa` / `Pi`** (croisement matériel des langues, métiers et traditions culturelles) :
+
+```json
+{
+  "@context": [
+    "https://w3id.org/collective/v1/",
+    "https://w3id.org/collective/v1/genesis#"
+  ],
+  "@id": "urn:cid:sha256:6f7a8192a3b4c5d6e7f8091a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d56",
+  "@type": [
+    "tau:SovereignMigrationAndSanctuaryAnchorIntent",
+    "tau:R0MigrationAndIdentityPortabilityVaultV50",
+    "tau:SovereignMigrationAndCulturalCrossingMontageV50"
+  ],
+  "tau:baselineCoverageBp": 10000,
+  "tau:initialReputationBp": 0,
+  "tau:immigrationStatusBlindBaselineVerified": true,
+  "tau:immigrationStatusPublicGraphExposureCount": 0,
+  "tau:portableOriginToDestinationRelocationVerified": true,
+  "tau:visaSponsorEmployerCoercionBanned": true,
+  "tau:forcedCulturalAssimilationBanned": true,
+  "tau:layer7FreePassPersonalBufferEnabled": true,
+  "tau:r0PersonalFiatCustodyByCollectiveForbidden": true,
+  "tau:collectiveFiduciaryLiabilityZero": true,
+  "tau:rightToDestroyPersonalDataGuaranteed": true,
+  "col:hlcTimestampMs": 1804700000000
+}
+```

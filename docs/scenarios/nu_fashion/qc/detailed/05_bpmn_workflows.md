@@ -83,6 +83,58 @@ flowchart TD
     LastAndBolts --> NuAtelier --> PurgeHandoff --> SashikoLoop
 ```
 
+### 3.3 Montage 3 : `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` (`NuEthicalLeatherAndBioParityProcess` — Cuir éthique de sous-produits et peaux de poisson + Parité bio-cuirs végétaux/mycéliens sans plastique)
+
+Flux BPMN 2.0 exécutable validant la règle constitutionnelle en 4 paliers zéro-abattage-pour-le-cuir (`slaughterSolelyForHideBanned == true`, `companionAnimalFoodOrHideUseBanned == true`), exécutant en parallèle le tannage végétal aux écorces de pruche/chêne/épinette et les pistes de bio-cuirs sans plastique (mycélium, marc de pomme, liège, lin/chanvre — `plantAndMycelialLeatherParityGuaranteed == true`, `dietaryPluralismSeparateTrackVerified == true`), et acheminant zéro déchet colle de peau, suif et os/corne (`fifthQuarterZeroWasteRoutedVerified == true`) :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_NuEthicalLeatherAndBioParityV50"
+                  targetNamespace="https://w3id.org/collective/v1/nu">
+
+  <bpmn:process id="NuEthicalLeatherAndBioParityProcess"
+                name="Cuir ethique de sous-produits et peaux de poisson + Parite bio-cuirs vegetaux et myceliens sans plastique"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_EthicalLeatherIntake" name="Recevoir EthicalByproductAndBioLeatherSourcingIntent (slaughterSolelyForHideBanned == true, companionAnimalFoodOrHideUseBanned == true)" />
+
+    <bpmn:serviceTask id="Task_AuditProvenanceAndCompanionWall" name="Verifier provenance en 4 paliers (Sous-produits paturage Quebec/Gamma et peaux de poisson, Prelevement encadre cervides/javali Eta, Cuir recupere Mu, ou Sauvetage producteur) et Mur animaux de compagnie"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_NL01" sourceRef="Start_EthicalLeatherIntake" targetRef="Task_AuditProvenanceAndCompanionWall" />
+
+    <bpmn:parallelGateway id="Gateway_ForkPluralisticLeatherTracks" name="Bifurquer piste tannerie ethique de sous-produits/peaux de poisson et piste parite bio-cuirs vegetaux/myceliens sans plastique" />
+    <bpmn:sequenceFlow id="Flow_NL02" sourceRef="Task_AuditProvenanceAndCompanionWall" targetRef="Gateway_ForkPluralisticLeatherTracks" />
+
+    <bpmn:serviceTask id="Task_VegBarkAndFatLiquorTanning" name="Piste A (Sous-produits porc/boeuf/cervide du Quebec et peaux d'esturgeon/saumon/pirarucu/tambaqui/tilapia) : Tanner strictement aux tanins d'ecorce de pruche, chene et epinette Eta ou graisse/fumee (Cr(VI) == 0 mg, PFAS == 0 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_A" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_VegBarkAndFatLiquorTanning" />
+
+    <bpmn:serviceTask id="Task_PlantMycelialBioLeatherParity" name="Piste B (Parite vegane/vegetarienne/jaine) : Former nattes de mycelium, bio-cuir de marc de pomme, feuilles de liege et toiles cirees chanvre/lin sans plastique (0 PU/PVC)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_B" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_PlantMycelialBioLeatherParity" />
+
+    <bpmn:serviceTask id="Task_RouteFifthQuarterZeroWaste" name="Acheminer cascade du cinquieme quartier : Retailles de peau -&gt; Colle de peau Lambda/Alpha, Suif -&gt; Graisse a bottes/Savon Chi-Mu, Os/Corne -&gt; Boutons et sillets Alpha/Nu/Lambda"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_C" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_RouteFifthQuarterZeroWaste" />
+
+    <bpmn:parallelGateway id="Gateway_JoinLeatherParityTracks" name="Converger peaux de sous-produits tannees, feuilles bio-cuir paritaires et sorties cinquieme quartier" />
+    <bpmn:sequenceFlow id="Flow_NL03_A" sourceRef="Task_VegBarkAndFatLiquorTanning" targetRef="Gateway_JoinLeatherParityTracks" />
+    <bpmn:sequenceFlow id="Flow_NL03_B" sourceRef="Task_PlantMycelialBioLeatherParity" targetRef="Gateway_JoinLeatherParityTracks" />
+    <bpmn:sequenceFlow id="Flow_NL03_C" sourceRef="Task_RouteFifthQuarterZeroWaste" targetRef="Gateway_JoinLeatherParityTracks" />
+
+    <bpmn:serviceTask id="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" name="Temoin C1 : Verifier Cr(VI) == 0 mg, PFAS == 0 mg, pistes opt-in separees dans La Lentille de l'Atelier et pH d'effluent phytoremedie [6800, 7200] mpH"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_NL04" sourceRef="Gateway_JoinLeatherParityTracks" targetRef="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" />
+
+    <bpmn:endEvent id="End_EthicalLeatherAndBioParityReady" name="Stocks de cuir ethique de sous-produits et bio-cuir sans plastique prets pour bottes ressemelables et EPI T3 (storageVolumeCm3 == 148000, transportMassMg == 42500000)" />
+    <bpmn:sequenceFlow id="Flow_NL05" sourceRef="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" targetRef="End_EthicalLeatherAndBioParityReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Flux BPMN du cycle de vie autopoïétique du nœud (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

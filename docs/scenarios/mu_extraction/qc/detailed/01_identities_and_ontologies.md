@@ -13,7 +13,7 @@ Le Scénario Mu sépare l'extraction urbaine physique et la déconstruction du c
 | Classe ontologique / Identité | Domaine et portée d'anneau | Responsabilités constitutionnelles et physiques principales |
 | :--- | :--- | :--- |
 | **`MuSurgicalUnbuildingAndSalvageNode`** | **Domaine A** (`R1_STEWARD` .. `R4_BIOREGION`) | Coordonne la déconstruction urbaine chirurgicale en cinq flux ($\ge 9\,800\,\mathrm{bp}$ de détournement), le triage spectrométrique portatif `NIR` polymères et `XRF` métaux lourds, le déclouage et reclassement `CSA O86`/`NLGA` des poutres de pruche et pin blanc d'époque (`Scénario Xi` et `Scénario Alpha`), le lavage/regranulation des thermoplastiques, la distillation fermée des solvants botaniques/cliniques (`Scénario Chi`/`Êta`), la récupération électronique (`Scénario Zéro`) et la quarantaine cryptographique immuable (`taintStatus: "TAINTED_HEAVY_METAL_ASH"` acheminée uniquement vers `Scénario Thêta`). |
-| **`MuBiorefineryAndTerraPretaNode`** | **Domaine B** (`R1_STEWARD` .. `R4_BIOREGION`) | Exploite les baies isolées de compostage thermophile Classe A (`BNQ 0413-200` / `EPA 503` : `>= 328150 mK` / `55,0 °C` continus sur `>= 259200 s` / `72 h` avec remise à zéro automatique sur baisse thermique), les réacteurs de cristallisation de struvite ($\mathrm{MgNH_4PO_4 \cdot 6H_2O}$) à partir d'urine séparée (`>= 9000 bp` P dans `[8500, 9200] mpH`), les cornues `TLUD` sans fumée (`[673150, 823150] mK` avec capture à `100 %` de la chaleur de gaz de synthèse vers `Bêta`/`Zêta`), et la synthèse de ***Terre Noire boréale* (*Terra Preta*)** pour `Scénario Gamma` Domaine B et `Scénario Êta`. |
+| **`MuBiorefineryAndTerraPretaNode`** | **Domaine B** (`R1_STEWARD` .. `R4_BIOREGION`) | Exploite les baies isolées de compostage thermophile Classe A (`BNQ 0413-200` / `MELCCFP` : `>= 328150 mK` / `55,0 °C` continus sur `>= 259200 s` / `72 h` avec remise à zéro automatique sur baisse thermique), les réacteurs de cristallisation de struvite ($\mathrm{MgNH_4PO_4 \cdot 6H_2O}$) à partir d'urine séparée (`>= 9000 bp` P dans `[8500, 9200] mpH`), les cornues `TLUD` sans fumée (`[673150, 823150] mK` avec capture à `100 %` de la chaleur de gaz de synthèse vers `Bêta`/`Zêta`), et la synthèse de ***Terre Noire boréale* (*Terra Preta*)** pour `Scénario Gamma` Domaine B et `Scénario Êta`. |
 | **`AnonymousCatadorAndSoilSanctuaryPassV50`** | **Sanctuaire Voie 4** (`R0_GUEST`, zéro surveillance) | Accorde aux **valoristes** de Montréal, récupérateurs autonomes et jardiniers communautaires dès le tick zéro un accès anonyme immédiat : (a) analyse `XRF` non destructive gratuite des sols de ruelles vertes ou bois récupéré (détection plomb / arsenic `CCA` en `2 s`), (b) échange équitable sans fiche nominative de matières propres triées et (c) retrait gratuit de substrat *Terre Noire* Classe A (`AnonymousAppetiteLeaseV50`, `CCI-2`). |
 | **`SalvagedMaterialAndTerraPretaStockLotV50`** | **Lot physique de stock** (`R1` .. `R4`) | Suit chaque poutre cataloguée, lingot ou benne métallique, baril de granulés polymères, fût de cendre en quarantaine, lot de struvite et volume de *Terre Noire* avec entiers explicites 64 bits **`storageVolumeCm3`**, **`transportMassMg`**, **`taintStatus`** et crédit **Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)** en Couche 3. |
 | **`UrineDivertingDryCompostToiletBlueprintV50`** | **Plan d'équipement inter-scénarios** (`Alpha` $\leftrightarrow$ `Mu` $\leftrightarrow$ `Sigma` $\leftrightarrow$ `Êta`) | Plan ouvert paramétrique fabriqué dans le `Scénario Alpha` (`RecursiveManufacturedProductBlueprintV50`) en deux formats : **`PORTABLE_CABIN_AND_CAMP_UDDT`** (unité portative pour logements, chalets et excursions hivernales `Scénario Bêta`) et **`COMMUNAL_KIOSK_PORTA_POTTY_UDDT`** (kiosque communautaire *Kigumi* isolé et accessible aux fauteuils roulants pour places, vergers et chantiers). Intègre **`PhysiognomicUrineDiverterBowlV50`** (cuvette sculptée pour l'anatomie masculine et féminine assurant $\ge 9\,800\,\mathrm{bp}$ de séparation Coanda sans eau ni égout), un doseur mécanique de litière carbonée (sciure non traitée `Alpha`, copeaux de pin/cèdre `Êta`, ou sciure urbaine gratuite Couche 7 vérifiée `XRF` + `5` à `10 %` fines de biocharbon `TLUD`) et des cassettes auto-obturantes rapides (`UrineStruviteFeedstockCassetteV50` et `DryBiosolidCompostCassetteV50`) gérées sans contact via `Scénario Sigma`. |
@@ -177,12 +177,102 @@ col:UrineDivertingDryCompostToiletBlueprintShape
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:HumanSpaceSanitationAndFeedstockHarvestShape a sh:NodeShape ;
+    sh:targetClass col:HumanSpaceSanitationAndFeedstockHarvestIntent ;
+    sh:property [
+        sh:path col:chiHygieneDesignationTier ;
+        sh:datatype xsd:string ;
+        sh:in ( "TIER_1_CONVIVIAL_LIVING_SPACE" "TIER_2_FOOD_GRADE_HEARTH_AND_VESSEL" "TIER_3_CLINICAL_ASEPTIC_AND_BIOHAZARD" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:toxicChlorineQuatVocMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitationPathogenReductionMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9900 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:circularSoapAndEthanolFeedstockSourcedBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:clientSiteCircularFeedstockHarvestedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitationCasteStratificationBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:ergonomicDrudgeryAutomationEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nodeCommonsLegalLiabilityShielded ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:statutoryMinimumWageAndUnionFloorCompliant ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0PersonalFiatCustodyByCollectiveForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:collectiveFiduciaryLiabilityZero ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:layer7FreePassPersonalBufferEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Invariants constitutionnels transversaux `SHACL-SPARQL`
 1. **Invariant de quarantaine immuable (`ERR_TAINT_LINEAGE_VIOLATION`) :** Tout lot où `xrfLeadPpmBp > 9000` (`> 90 ppm` plomb de surface) ou `xrfArsenicPpmBp > 200` (`> 2 ppm` arsenic `CCA`) ou issu de phytominage de terrain contaminé DOIT porter `taintStatus = "TAINTED_HEAVY_METAL_ASH"` et `streamCategory = "QUARANTINED_HAZARDOUS_OR_PHYTOMINING_ASH"`, et ne peut nommer qu'un nœud fermé de vitrification ou fusion `Scénario Thêta` comme destinataire.
 2. **Porte Classe A thermophile continue de `72 heures` (`ERR_UNSANITIZED_BIOSOLID_RELEASE`) :** Tout lot de `STREAM_5_CLASS_A_COMPOST_STRUVITE_AND_TERRA_PRETA` ne peut passer de `UNSANITIZED_BIOSOLIDS` à `CLEAN_VERIFIED` sans `compostThermophilicTempMinMk >= 328150` (`55,0 °C`) ET `compostHoldDurationMinS >= 259200` (`72 heures` ininterrompues).
 3. **Pacte constitutionnel zéro déversement (`ERR_HAZARDOUS_EXPORT_PROHIBITED`) :** `hazardousExternalExportPermitted` est figé à `false` dans le matériel et `SHACL` ; toute tentative d'expédier `TAINTED_HEAVY_METAL_ASH` vers un site d'enfouissement ou courtier externe avorte immédiatement.
+4. **Invariant de salubrité zéro-toxine, anti-caste et salaire statutaire en $R_0$ (`ERR_SANITATION_TOXIN_OR_CASTE_VIOLATION`) :** Toute intention `HumanSpaceSanitationAndFeedstockHarvestIntent` DOIT appliquer `toxicChlorineQuatVocMassMg == 0` (prohibant eau de Javel/chlore, ammoniums quaternaires, PFAS et COV synthétiques nuisibles aux poumons des gardiens et aux marais filtrants `Scénario Bêta`/`Êta`), `sanitationCasteStratificationBanned == true` (parité de rotation des corvées et limites ergonomiques `Scénario Sigma`), et — lors de contrats externes Couche 7 — `nodeCommonsLegalLiabilityShielded == true` au sein de la coopérative `Scénario Epsilon` (`RLRQ, c. C-67.2`) avec salaire minimum `CNESST / LNT` + plancher syndical versé directement dans les fonds privés `R0` non custodiaux des gardiens (`Scénario Tau`, `collectiveFiduciaryLiabilityZero == true`).
 
 ---
 

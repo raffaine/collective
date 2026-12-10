@@ -76,6 +76,102 @@ flowchart TD
     MatiereChiffons --> ReliureIota --> SneakernetBeta --> TriadeEnquete
 ```
 
+### 3.3 Montage 4 : `SocraticTutorToGuildmarkLearningMontageV50` (`IotaSocraticTutorInquiryProcess` — Enquête socratique multilingue, simulateurs enfichables et relais vers `Sceau de Guilde`)
+
+Flux BPMN 2.0 exécutable pour ***Tuteur Socratique*** (`/l6/iota/socratic-tutor`) : garde les transcriptions de curiosité $100\,\%$ privées en $R_0$ (`0` écriture flash sur cellulaire), provoque l'enquête avec citations exactes au paragraphe d'Alexandrie (`socraticInquiryOverDirectAnswersEnforced == true`, `aiTeachingOrMentorReplacementForbidden == true`), résout les outils de simulation spécialisés via logiciels libres locaux $\to$ commande d'outil manquant dans le `Scénario Zero` $\to$ recours Couche 7 libre-d'abord (commercial en bac à sable permis au besoin, `oasisSingleGodToolMythRejected == true`), et émet un relais sans fuite vers ***Sceau de Guilde*** (*Guildmark*) du **`Scénario Kappa`** :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_IotaSocraticTutorInquiryV50"
+                  targetNamespace="https://w3id.org/collective/v1/iota">
+
+  <bpmn:process id="IotaSocraticTutorInquiryProcess"
+                name="Enquête numérique multilingue Tuteur Socratique, simulateurs enfichables et relais sans fuite vers Sceau de Guilde"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_SocraticCuriositySession" name="Ouvrir Tuteur Socratique (/l6/iota/socratic-tutor) en RAM volatile R0 / clé personnelle (studentQueryR0PrivateVerified == true, smartphonePermanentStorageForbidden == true)" />
+
+    <bpmn:serviceTask id="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" name="Ancrer la requête multilingue dans les citations exactes au paragraphe d'Alexandrie hors ligne et formuler des questions d'enquête socratique (socraticInquiryOverDirectAnswersEnforced == true, aiTeachingOrMentorReplacementForbidden == true)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_ST01" sourceRef="Start_SocraticCuriositySession" targetRef="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" />
+
+    <bpmn:exclusiveGateway id="Gateway_ResolveDomainSimulationTool" name="Un simulateur de domaine souverain local existe-t-il ? (Oasis est un outil parmi d'autres, jamais un outil-dieu)" />
+    <bpmn:sequenceFlow id="Flow_ST02" sourceRef="Task_RetrieveAlexandriaCitationsAndFormulateInquiry" targetRef="Gateway_ResolveDomainSimulationTool" />
+
+    <bpmn:serviceTask id="Task_LaunchLocalDomainSimulator" name="Palier 1 : Lancer le simulateur local adapté au domaine (SPICE/KiCad, vérificateur CNC, labo chimie, acoustique ou Oasis pour la répétition spatiale)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_ST02_Local" sourceRef="Gateway_ResolveDomainSimulationTool" targetRef="Task_LaunchLocalDomainSimulator" />
+
+    <bpmn:serviceTask id="Task_CommissionZeroAndL7FallbackTool" name="Palier 2/3 : Commander l'outil manquant dans le Scénario Zero et recourir à la Couche 7 en privilégiant les modèles et outils libres/gratuits d'abord (commercial permis en bac à sable au besoin)"
+                      col:daemon="col-gatewayd" />
+    <bpmn:sequenceFlow id="Flow_ST02_Bridge" sourceRef="Gateway_ResolveDomainSimulationTool" targetRef="Task_CommissionZeroAndL7FallbackTool" />
+
+    <bpmn:exclusiveGateway id="Gateway_JoinExplorationAndMentorInvite" name="Converger l'exploration et proposer un mentor humain ou un Cercle d'investigation" />
+    <bpmn:sequenceFlow id="Flow_ST03_Local" sourceRef="Task_LaunchLocalDomainSimulator" targetRef="Gateway_JoinExplorationAndMentorInvite" />
+    <bpmn:sequenceFlow id="Flow_ST03_Bridge" sourceRef="Task_CommissionZeroAndL7FallbackTool" targetRef="Gateway_JoinExplorationAndMentorInvite" />
+
+    <bpmn:serviceTask id="Task_EmitZeroLeakageGuildmarkHandoff" name="Émettre un relais de maturité conceptuelle sans fuite vers Sceau de Guilde du Scénario Kappa (/l6/kappa/guildmark) et garder toutes les transcriptions Q&amp;R strictement locales en R0"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_ST04" sourceRef="Gateway_JoinExplorationAndMentorInvite" targetRef="Task_EmitZeroLeakageGuildmarkHandoff" />
+
+    <bpmn:endEvent id="End_SocraticSessionComplete" name="Exploration Tuteur Socratique terminée (0 transcription persistée sur le nœud, mentorat humain et Sceau de Guilde prêts)" />
+    <bpmn:sequenceFlow id="Flow_ST05" sourceRef="Task_EmitZeroLeakageGuildmarkHandoff" targetRef="End_SocraticSessionComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+### 3.4 Montage 5 : `ThreeTierPaperLifecycleAndPrintArtsMontageV50` (`IotaThreeTierPaperLifecycleAndBlindPulperProcess` — Trois niveaux de papier, porte de consentement/révision de deuxième couche & Hydropulpeur Aveugle non observé)
+
+Flux BPMN 2.0 exécutable régissant le cercle physique complet du papier : fabrication du papier de rêverie de Niveau 1 (`0–2 ans`), des livres vivants/lettres d'amour/dossiers privés mortels de Niveau 2 (`5–40 ans`) et des canons de chiffons 300 ans de Niveau 3 (`0 mg` de chlore/plastique/encre aux métaux lourds), verrouillage de tout renouvellement ou promotion d'archive derrière une **Deuxième couche active de consentement et de révision**, et retour anonyme des feuilles écartées ou privées dans le cercle via l'**Hydropulpeur Aveugle** non observé (`< 60 s`), la cendre propre de foyer/`TLUD` ou le compost :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_IotaThreeTierPaperLifecycleV50"
+                  targetNamespace="https://w3id.org/collective/v1/iota">
+
+  <bpmn:process id="IotaThreeTierPaperLifecycleAndBlindPulperProcess"
+                name="Cycle de vie du papier en trois niveaux, porte de consentement et révision de deuxième couche et Hydropulpeur Aveugle non observé"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_PaperLifecycleRequest" name="Recevoir ThreeTierPaperLifecycleAndDisposalIntent (chlorineBleachMassMg == 0, plasticLaminationMassMg == 0, heavyMetalInkMassMg == 0)" />
+
+    <bpmn:exclusiveGateway id="Gateway_SelectPaperTierOrDisposal" name="Acheminer par niveau de durée de vie (Niveau 1 Rêverie, Niveau 2 Livre/Lettre mortel, Niveau 3 Chiffons 300 ans) ou retour circulaire" />
+    <bpmn:sequenceFlow id="Flow_PL01" sourceRef="Start_PaperLifecycleRequest" targetRef="Gateway_SelectPaperTierOrDisposal" />
+
+    <bpmn:serviceTask id="Task_MillTier1DreamingPaper" name="Niveau 1 (0-2 ans) : Fabriquer du papier de rêverie abondant en paille/chanvre/pâte recyclée pour les enfants Delta, croquis Alfa et brouillons Lambda (jusqu'à 7 cycles de repulpage)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_PL02_T1" sourceRef="Gateway_SelectPaperTierOrDisposal" targetRef="Task_MillTier1DreamingPaper" />
+
+    <bpmn:serviceTask id="Task_BindTier2MortalBookAndSecondLayerConsentGate" name="Niveau 2 (5-40 ans) : Relier livres/carnets/lettres mortels et appliquer la porte de consentement et révision de deuxième couche avant tout renouvellement ou promotion au Niveau 3 (livingAuthorAndSubjectActiveConsentRequired == true)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_PL02_T2" sourceRef="Gateway_SelectPaperTierOrDisposal" targetRef="Task_BindTier2MortalBookAndSecondLayerConsentGate" />
+
+    <bpmn:serviceTask id="Task_BindTier3Archival300YrCanon" name="Niveau 3 (&gt;=300 ans) : Imprimer et coudre Smyth les canons consentis et révisés sur chiffons 100 % lin/coton Nu tamponnés à pH 7500-8500 mpH (normes BAnQ)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_PL02_T3" sourceRef="Gateway_SelectPaperTierOrDisposal" targetRef="Task_BindTier3Archival300YrCanon" />
+
+    <bpmn:serviceTask id="Task_BlindHydropulperOrCleanAshCompostReturn" name="Retour circulaire dans le cercle : Exécuter l'Hydropulpeur Aveugle non observé &lt;60 s (0 caméra, 0 NFC -&gt; pâte fraîche Niveau 1), cendre propre de poêle/TLUD ou compost Mu/Gamma"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_PL02_Dispose" sourceRef="Gateway_SelectPaperTierOrDisposal" targetRef="Task_BlindHydropulperOrCleanAshCompostReturn" />
+
+    <bpmn:exclusiveGateway id="Gateway_JoinPaperCircle" name="Converger la production en trois niveaux et le témoin de retour circulaire" />
+    <bpmn:sequenceFlow id="Flow_PL03_1" sourceRef="Task_MillTier1DreamingPaper" targetRef="Gateway_JoinPaperCircle" />
+    <bpmn:sequenceFlow id="Flow_PL03_2" sourceRef="Task_BindTier2MortalBookAndSecondLayerConsentGate" targetRef="Gateway_JoinPaperCircle" />
+    <bpmn:sequenceFlow id="Flow_PL03_3" sourceRef="Task_BindTier3Archival300YrCanon" targetRef="Gateway_JoinPaperCircle" />
+    <bpmn:sequenceFlow id="Flow_PL03_4" sourceRef="Task_BlindHydropulperOrCleanAshCompostReturn" targetRef="Gateway_JoinPaperCircle" />
+
+    <bpmn:endEvent id="End_PaperCircleClosed" name="ThreeTierPaperLifecycleAndPrintArtsMontageV50 validé (storageVolumeCm3 == 165000, transportMassMg == 58000000, 0 élimination surveillée)" />
+    <bpmn:sequenceFlow id="Flow_PL04" sourceRef="Gateway_JoinPaperCircle" targetRef="End_PaperCircleClosed" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Flux BPMN du cycle de vie autopoïétique du nœud (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

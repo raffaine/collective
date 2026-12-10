@@ -229,6 +229,120 @@ col:AnonymousClinicalAndEmergencySanctuaryPassV50Shape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
         sh:description "Jeton R0_GUEST Voie 4 garantissant soins d'urgence, soins primaires/dentaires/sage-femme, medicaments essentiels et repit non carceral sans inscription ni facturation."
     ] .
+
+col:SubstanceUseHarmReductionAndSanctuaryIntentShape a sh:NodeShape ;
+    sh:targetClass col:SubstanceUseHarmReductionAndSanctuaryIntent ;
+    sh:closed true ;
+    sh:property [
+        sh:path col:overdoseDispatchAlertMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Plafond de latence deterministe Zero-LLM (<= 500 ms) pour l'alerte de secours surdose (naloxone, oxygene et degagement des voies respiratoires)."
+    ] ;
+    sh:property [
+        sh:path col:bedsideArrivalElapsedSec ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 180 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:carceralPoliceDispatchBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Interdiction constitutionnelle d'appel policier arme ou de repartition carcerale lors d'une surdose, d'une crise ou d'une analyse de substances (Loi sur les bons samaritains L.C. 2017, ch. 4)."
+    ] ;
+    sh:property [
+        sh:path col:forcedDetentionOrInvoluntaryInternmentBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garantie anti-asilaire (art. 10-11 C.c.Q. et ressources alternatives RRASMQ) : sevrage medical, TAO et suites de repit communautaire deverrouilles et strictement volontaires."
+    ] ;
+    sh:property [
+        sh:path col:abstinenceConditionedSurvivalBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Plancher inconditionnel B_baseline = 10 000 bp (alimentation, hebergement, hygiene et soins RAMQ/CLSC) independamment d'une consommation active ou d'une rechute."
+    ] ;
+    sh:property [
+        sh:path col:harmReductionDrugCheckingEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Depistage anonyme HPLC/GC-MS/FTIR des adulterants de rue (fentanyl, nitazenes, xylazine, levamisole ; modele CACTUS Montreal / Dopamine) avec alertes communautaires aveugles k >= 5."
+    ] ;
+    sh:property [
+        sh:path col:zeroCriminalOrPublicAddictionRecordVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Anonymat zero signalement conforme a la Loi 25 (RLRQ, c. P-39.1) : aucun dossier criminel ni registre public de dependance."
+    ] ;
+    sh:property [
+        sh:path col:relapsePunishmentOrShamingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:coerciveOrUnpaidRehabLaborBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Interdiction constitutionnelle du travail coercitif ou non remunere en centre de readaptation ; tout artisanat therapeutique est strictement volontaire et autorythme."
+    ] ;
+    sh:property [
+        sh:path col:therapeuticLaborStrictlyVoluntaryVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:objectiveHazardousMachinerySafetyGateEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Verrou objectif non moralisateur du Scenario Kappa : redirige calmement toute alteration psychoactive aigue loin des scies, fours ou vehicules vers des travaux manuels ou sensoriels sans danger."
+    ] ;
+    sh:property [
+        sh:path col:moralisticPathologizingDogmaBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:zeroIndividualRecoveryTrackingVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:kAnonymityBatchMinMembers ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:baselineCoverageBp ;
+        sh:datatype xsd:long ;
+        sh:hasValue 10000 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1
+    ] .
 ```
 
 ---

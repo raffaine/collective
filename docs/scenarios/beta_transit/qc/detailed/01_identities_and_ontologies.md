@@ -101,7 +101,23 @@ flowchart TD
     "HydroTransferIntent": "beta:HydroTransferIntent",
     "NeighborhoodWifiMeshAndCooperativeIspIntent": "beta:NeighborhoodWifiMeshAndCooperativeIspIntent",
     "SharedBackhaulAndSqmQosLeaseV50": "beta:SharedBackhaulAndSqmQosLeaseV50",
+    "WandererLandscapeExplorationIntent": "beta:WandererLandscapeExplorationIntent",
+    "WandererLandscapeWaypointV50": "beta:WandererLandscapeWaypointV50",
+    "WandererLandscapeExplorationMontageV50": "beta:WandererLandscapeExplorationMontageV50",
     "NoTransitPolygonAmendment": "beta:NoTransitPolygonAmendment",
+    "wandererPartyMode": { "@id": "beta:wandererPartyMode", "@type": "xsd:string" },
+    "landscapeDomainMode": { "@id": "beta:landscapeDomainMode", "@type": "xsd:string" },
+    "gpsBreadcrumbTrackingBanned": { "@id": "beta:gpsBreadcrumbTrackingBanned", "@type": "xsd:boolean" },
+    "zeroLocationHistoryCloudTelemetryVerified": { "@id": "beta:zeroLocationHistoryCloudTelemetryVerified", "@type": "xsd:boolean" },
+    "smartphonePermanentStorageForbidden": { "@id": "beta:smartphonePermanentStorageForbidden", "@type": "xsd:boolean" },
+    "overtourismViralHotspotRankingBanned": { "@id": "beta:overtourismViralHotspotRankingBanned", "@type": "xsd:boolean" },
+    "motherTreeAndWildlifeSanctuaryRespected": { "@id": "beta:motherTreeAndWildlifeSanctuaryRespected", "@type": "xsd:boolean" },
+    "noTransitQuietZonesRespected": { "@id": "beta:noTransitQuietZonesRespected", "@type": "xsd:boolean" },
+    "offlineVectorAndRagPaperMapReady": { "@id": "beta:offlineVectorAndRagPaperMapReady", "@type": "xsd:boolean" },
+    "stepFreeAccessibleRouteMetadataIncluded": { "@id": "beta:stepFreeAccessibleRouteMetadataIncluded", "@type": "xsd:boolean" },
+    "maxTrailSlopeBp": { "@id": "beta:maxTrailSlopeBp", "@type": "xsd:long" },
+    "ambientAcousticMaxCb": { "@id": "beta:ambientAcousticMaxCb", "@type": "xsd:long" },
+    "kAnonymityEcologicalLoadThreshold": { "@id": "beta:kAnonymityEcologicalLoadThreshold", "@type": "xsd:long" },
     "cooperativeIspRegulatoryStage": { "@id": "beta:cooperativeIspRegulatoryStage", "@type": "xsd:string" },
     "pooledUpstreamWanLinksCount": { "@id": "beta:pooledUpstreamWanLinksCount", "@type": "xsd:long" },
     "aggregateSymmetricBandwidthMbps": { "@id": "beta:aggregateSymmetricBandwidthMbps", "@type": "xsd:long" },
@@ -328,5 +344,84 @@ beta:NeighborhoodWifiMeshAndCooperativeIspIntentShape a sh:NodeShape ;
         sh:datatype xsd:boolean ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
+    ] .
+
+beta:WandererLandscapeExplorationIntentShape a sh:NodeShape ;
+    sh:targetClass beta:WandererLandscapeExplorationIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:wandererPartyMode ;
+        sh:datatype xsd:string ;
+        sh:in ( "SOLO_CONTEMPLATIVE_ROAM" "GROUP_CONVIVIAL_EXCURSION" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:landscapeDomainMode ;
+        sh:datatype xsd:string ;
+        sh:in ( "NATURAL_LANDSCAPE_ETA" "HUMAN_LANDSCAPE_LAMBDA" "BLENDED_BIOREGIONAL_TRAVERSE" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:gpsBreadcrumbTrackingBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Invariant Arpenteur : zéro enregistrement de trace GPS et zéro surveillance à distance des déplacements."
+    ] ;
+    sh:property [
+        sh:path beta:zeroLocationHistoryCloudTelemetryVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:smartphonePermanentStorageForbidden ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:overtourismViralHotspotRankingBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Invariant anti-surtourisme : les classements viraux par étoiles, géotags d'influenceurs et effets d'essaim sont interdits."
+    ] ;
+    sh:property [
+        sh:path beta:motherTreeAndWildlifeSanctuaryRespected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:noTransitQuietZonesRespected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:offlineVectorAndRagPaperMapReady ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:stepFreeAccessibleRouteMetadataIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:maxTrailSlopeBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ; sh:maxInclusive 4500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path beta:kAnonymityEcologicalLoadThreshold ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```

@@ -62,6 +62,8 @@ sequenceDiagram
 
 ## 3. Flux 3 : Longe BLE `<= 2 000 mm`, Jury 3-sur-3 anti-népotisme & Déverrouillage LOTO `BBS+ < 50 ms` (`KappaCapstoneAndToolSovereigntyProcess`)
 
+Applique `CapstoneAndToolSovereigntyMontageV50` à travers le `Scénario Kappa`, le `Scénario Omicron` (zéro chevauchement de parenté), les `Scénarios Phi` / `Tau` (examinateurs aînés et itinérants) et les `Scénarios Alpha` / `Theta` / `Chi` (déverrouillage LOTO `< 50 ms` conforme `CNESST / CSA Z460`) :
+
 ```mermaid
 flowchart TD
     Ready(["Candidat atteint localBktMasteryBp >= 9 500 bp en R0<br/>Fabrique pièce d'épreuve (storageVolumeCm3, transportMassMg)"])
@@ -84,7 +86,7 @@ flowchart TD
 
 ### Fragment BPMN 2.0 exécutable (`KappaCapstoneAndToolSovereigntyProcess`)
 ```xml
-<bpmn:process id="KappaCapstoneAndToolSovereigntyProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="KappaCapstoneAndToolSovereigntyProcess" isExecutable="true">
   <bpmn:startEvent id="Start_CapstoneRequest" name="Candidat prouve localBktMasteryBp &gt;= 9500 en R0"/>
   <bpmn:serviceTask id="Task_VerifyOmicronZeroKinOverlap" name="Scénario Omicron : Vérifier omicronKinshipOverlapCount == 0 parmi 3 examinateurs &amp; candidat"/>
   <bpmn:serviceTask id="Task_VerifyTestPieceMetrology" name="Scénario Alpha : Contrôler tolérances pièce d'épreuve (storageVolumeCm3, transportMassMg)"/>
@@ -150,6 +152,46 @@ flowchart TD
     <bpmn:sequenceFlow id="cb4" sourceRef="Task_MintDiscountedProvisionalToken" targetRef="Task_TelemetryWitnessRealizedWork" />
     <bpmn:sequenceFlow id="cb5" sourceRef="Task_TelemetryWitnessRealizedWork" targetRef="Task_EmpiricalGraduationToNativeTrust" />
     <bpmn:sequenceFlow id="cb6" sourceRef="Task_EmpiricalGraduationToNativeTrust" targetRef="End_NativeCollectiveVerified" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+---
+
+## 5. Flux de certification incarnée *Sceau de Guilde* (*Guildmark*, `KappaGuildmarkCertificationProcess` — Jumelé à *Tuteur Socratique* du `Scénario Iota` dans `SocraticTutorToGuildmarkLearningMontageV50`)
+
+Flux BPMN 2.0 exécutable pilotant ***Sceau de Guilde*** (`/l6/kappa/guildmark`) : reçoit un relais de maturité conceptuelle sans fuite de ***Tuteur Socratique***, exécute le `BKT` privé `R_0` (`>= 9 500 bp`, `0` erreur publique), résout les outils de répétition spécialisés enfichables (pont `Scénario Zero` pour outils manquants + recours Couche 7 libre-d'abord et commercial-permis ; rejetant `Oasis` comme outil-dieu unique), supervise la pratique à l'établi sous longe BLE `<= 2 000 mm` et impose des jurys 3-sur-3 strictement humains (`aiSoloSafetyCertificationBanned == true`, `omicronKinshipOverlapCount == 0`) pour émettre des titres `BBS+` non traçables en `< 50 ms` :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_KappaGuildmarkCertification_qc_v33"
+                  targetNamespace="https://w3id.org/collective/v1/kappa/bpmn">
+  <bpmn:process id="KappaGuildmarkCertificationProcess"
+                name="Certification incarnée Sceau de Guilde jumelée à Tuteur Socratique et aux simulateurs enfichables"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" aiSoloSafetyCertificationBanned="true" surveillanceProctoringAndKeystrokeLoggingBanned="true" publicMistakeTelemetryPermitted="false" oasisSingleGodToolMythRejected="true" minBktReadinessBp="9500" maxBbsPlusUnlockMs="50" />
+    </bpmn:extensionElements>
+
+    <bpmn:startEvent id="Start_GuildmarkEnrollment" name="Recevoir GuildmarkEmbodiedCertificationIntent et le relais sans fuite de Tuteur Socratique (/l6/iota/socratic-tutor)" />
+
+    <bpmn:serviceTask id="Task_UpdateR0PrivateBktAndResolveSimulator" name="Stade 1/2 : Mettre à jour BKT privé R0 (&gt;=9500 bp, 0 erreur publique) et lancer un simulateur adapté au métier (Outil libre local -&gt; Commande Scénario Zero -&gt; Couche 7 libre-d'abord / commercial permis)" col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="gm1" sourceRef="Start_GuildmarkEnrollment" targetRef="Task_UpdateR0PrivateBktAndResolveSimulator" />
+
+    <bpmn:serviceTask id="Task_MentoredBenchPracticeBleTether" name="Stade 3 : Déverrouiller la pratique d'établi T1 supervisée sous longe BLE mentor humain &lt;=2000 mm (gel de congé Sigma actif)" col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="gm2" sourceRef="Task_UpdateR0PrivateBktAndResolveSimulator" targetRef="Task_MentoredBenchPracticeBleTether" />
+
+    <bpmn:serviceTask id="Task_VerifyHuman3of3CapstonePanel" name="Stade 4A : Vérifier le jury 3-sur-3 strictement humain (aiSoloSafetyCertificationBanned == true, omicronKinshipOverlapCount == 0) et les tolérances de la pièce d'épreuve" col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="gm3" sourceRef="Task_MentoredBenchPracticeBleTether" targetRef="Task_VerifyHuman3of3CapstonePanel" />
+
+    <bpmn:serviceTask id="Task_MintUnlinkableBbsPlusToPocketDrive" name="Stade 4B : Émettre le titre BBS+ non traçable (&lt;=50 ms déverrouillage LOTO) sur la clé personnelle R0 (0 persistance flash sur cellulaire)" col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="gm4" sourceRef="Task_VerifyHuman3of3CapstonePanel" targetRef="Task_MintUnlinkableBbsPlusToPocketDrive" />
+
+    <bpmn:endEvent id="End_GuildmarkCredentialIssued" name="Titre BBS+ non traçable T2-T4 Sceau de Guilde émis et synchronisé en option avec Almanac" />
+    <bpmn:sequenceFlow id="gm5" sourceRef="Task_MintUnlinkableBbsPlusToPocketDrive" targetRef="End_GuildmarkCredentialIssued" />
   </bpmn:process>
 </bpmn:definitions>
 ```

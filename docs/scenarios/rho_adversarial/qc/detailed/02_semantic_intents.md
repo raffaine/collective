@@ -205,6 +205,66 @@
 }
 ```
 
+### 2.3 Montage 3 : `LivingShieldAntiCaptureAndNonViolentImmunityMontageV50` (***Bouclier Vivant*** / *Living Shield* — `LENS-RHO-LIVING-SHIELD`, `/l6/rho/living-shield`, `LivingShieldAdversarialImmunityIntent`)
+Démantèle directement la prémisse faussée de la violence mimétique (*« seule la violence peut protéger contre la violence »*) tout en immunisant la collectivité contre les profiteurs charmeurs, les cliques charismatiques, le siphonage commercial délibéré, le *snitch-jacketing* provocateur et les sièges hostiles de Couche 7 (poursuites-bâillons `SLAPP` `art. 51–56 C.p.c.`, raids réglementaires, gels bancaires) à travers le **Scénario Rho**, le **Scénario Psi**, le **Scénario Pi**, le **Scénario Épsilon**, le **Scénario Sigma** et le **Scénario Omicron** (`Loi 25 (RLRQ, c. P-39.1)`, `Charte des droits et libertés de la personne (RLRQ, c. C-12)`, `art. 1974.1 C.c.Q.`) :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "@type",
+    "nodeClass": "col:nodeClass",
+    "mimeticViolencePremiseRejected": "col:mimeticViolencePremiseRejected",
+    "lethalCounterViolenceAndMilitiaEscalationBanned": "col:lethalCounterViolenceAndMilitiaEscalationBanned",
+    "centralizedSeizableTargetEliminated": "col:centralizedSeizableTargetEliminated",
+    "r0SurvivalBaselineSevered": "col:r0SurvivalBaselineSevered",
+    "faultBeforeMaliceDiagnosticVerified": "col:faultBeforeMaliceDiagnosticVerified",
+    "highValueCommonsThresholdFrostRequired": "col:highValueCommonsThresholdFrostRequired",
+    "vrfSortitionAuditPanelsRequired": "col:vrfSortitionAuditPanelsRequired",
+    "commercialResaleOfCommonsBanned": "col:commercialResaleOfCommonsBanned",
+    "dignifiedNonViolentDissociationCeilingVerified": "col:dignifiedNonViolentDissociationCeilingVerified",
+    "internalSecretPoliceAndSnitchChannelsBanned": "col:internalSecretPoliceAndSnitchChannelsBanned",
+    "biometricAndCctvResidentSurveillanceBanned": "col:biometricAndCctvResidentSurveillanceBanned",
+    "snitchJacketingUnverifiedAccusationsBlocked": "col:snitchJacketingUnverifiedAccusationsBlocked",
+    "publicShamingPilloryAndSocialCreditBanned": "col:publicShamingPilloryAndSocialCreditBanned",
+    "layer7StoredMemberDidAndBallotCount": "col:layer7StoredMemberDidAndBallotCount",
+    "singleExternalBankMaxShareBp": "col:singleExternalBankMaxShareBp",
+    "carapaceFailoverMaxSec": "col:carapaceFailoverMaxSec",
+    "safeHarborSeparationMaxMs": "col:safeHarborSeparationMaxMs",
+    "securityAlertSunsetMaxSec": "col:securityAlertSunsetMaxSec",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:b5e6f709-1234-4345-ce56-556677889909",
+  "intentType": ["col:LivingShieldAdversarialImmunityIntent", "col:LivingShieldAntiCaptureAndNonViolentImmunityMontageV50"],
+  "nodeClass": "RhoFaultBeforeMaliceAndAntiAutoimmuneNode",
+  "mimeticViolencePremiseRejected": true,
+  "lethalCounterViolenceAndMilitiaEscalationBanned": true,
+  "centralizedSeizableTargetEliminated": true,
+  "r0SurvivalBaselineSevered": false,
+  "faultBeforeMaliceDiagnosticVerified": true,
+  "highValueCommonsThresholdFrostRequired": true,
+  "vrfSortitionAuditPanelsRequired": true,
+  "commercialResaleOfCommonsBanned": true,
+  "dignifiedNonViolentDissociationCeilingVerified": true,
+  "internalSecretPoliceAndSnitchChannelsBanned": true,
+  "biometricAndCctvResidentSurveillanceBanned": true,
+  "snitchJacketingUnverifiedAccusationsBlocked": true,
+  "publicShamingPilloryAndSocialCreditBanned": true,
+  "layer7StoredMemberDidAndBallotCount": 0,
+  "singleExternalBankMaxShareBp": 3300,
+  "carapaceFailoverMaxSec": 60,
+  "safeHarborSeparationMaxMs": 500,
+  "securityAlertSunsetMaxSec": 259200,
+  "storageVolumeCm3": 120000,
+  "transportMassMg": 18500000
+}
+```
+
+> **Relecture déterministe obligatoire de l'Étape 4 (*Bouclier Vivant*) :** Avant de ratifier toute escalade de frontière, pause de portée de capacité ou défense contre un siège de Couche 7, l'ardoise locale de chaque gardien relit : *« Prémisse faussée de la violence mimétique rejetée ; zéro milice armée, police secrète, caméra biométrique ni snitch-jacketing ; vérification Défaillance avant malice d'abord ; socle de survie `$R_0$` (`B_baseline = 10 000 bp`) intact ; contrôles `FROST`/`VRF` actifs ; séparation Havre sûr `< 500 ms` (`art. 1974.1 C.c.Q.`) disponible ; stérilité `Loi 25` et basculement multi-caisses `< 60 s` prêts ; extinction matérielle monotone de 72 heures (`259 200 s`) armée. »*
+
 ---
 
 ## 3. Intentions du cycle de vie autopoïétique des nœuds (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)

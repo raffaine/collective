@@ -128,7 +128,7 @@ Lorsqu'une coopérative ferme une artère ou restitue un local loué, l'extincti
   <process id="BetaSixGateDecommissionProcess" name="Déclassement à six portes Scénario Bêta" isExecutable="true">
     <startEvent id="Start_Decom" name="Vote de fermeture artère (N_s > R_i + 2)" />
     <serviceTask id="Gate1_HTLC" name="Porte 1 : Clôturer tous les HTLC ouverts et revenir en R0_GUEST" />
-    <userTask id="Gate2_RedLever" name="Porte 2 : Tirer Leviers rouges (< 5 ms) et rétablir 10 000 bp de débit rivière" />
+    <userTask id="Gate2_RedLever" name="Porte 2 : Tirer Leviers rouges (&lt; 5 ms) et rétablir 10 000 bp de débit rivière" />
     <serviceTask id="Gate3_EndowFUS" name="Porte 3 : Transférer flotte et bacs Euro à la FUS (art. 1270 C.c.Q.)" />
     <serviceTask id="Gate4_FlushDTN" name="Porte 4 : Vidanger paquets DTN vers voisins et effacer NVMe local" />
     <serviceTask id="Gate5_ReleaseLease" name="Porte 5 : Confirmer BCC = 0 et résilier bail du quai sans pénalité" />
@@ -160,8 +160,8 @@ Arbitre l'appétit de déplacement local entre le partage entre pairs sans GPS (
     <exclusiveGateway id="Gate_Mode" name="Type d'appétit émis ?" />
     <serviceTask id="Task_SharedCustody" name="Traiter SharedMobilityCustodyIntent (vérifier gpsTrackingHardware == false)" />
     <serviceTask id="Task_AccessOverride" name="Activer PassengerMobilityIntent : priorité fauteuil / aîné (0 BCC)" />
-    <serviceTask id="Task_DiodeGTFS" name="Lire flux GTFS-RT STM/REM/exo via diode unidirectionnelle (marge >= 420 s)" />
-    <userTask id="Task_RampBoard" name="Vérifier écart <= 15 000 um et pente <= 1 000 bp avant embarquement" />
+    <serviceTask id="Task_DiodeGTFS" name="Lire flux GTFS-RT STM/REM/exo via diode unidirectionnelle (marge &gt;= 420 s)" />
+    <userTask id="Task_RampBoard" name="Vérifier écart &lt;= 15 000 um et pente &lt;= 1 000 bp avant embarquement" />
     <endEvent id="End_TransitSync" name="Correspondance assurée sans journalisation GPS" />
     <sequenceFlow id="P1" sourceRef="Start_Mob" targetRef="Gate_Mode" />
     <sequenceFlow id="P2_Share" name="Partage véhicule" sourceRef="Gate_Mode" targetRef="Task_SharedCustody" />
@@ -196,6 +196,78 @@ Assemble de manière éphémère (`72 h` / `259 200 s`) un convoi inter-scénari
     <sequenceFlow id="R3" sourceRef="Task_OpenFaraday" targetRef="Task_ColdRangeCheck" />
     <sequenceFlow id="R4" sourceRef="Task_ColdRangeCheck" targetRef="Task_ReturnPurge" />
     <sequenceFlow id="R5" sourceRef="Task_ReturnPurge" targetRef="End_RoamDone" />
+  </process>
+</definitions>
+```
+
+---
+
+## 7. Processus 6 : Explorateur ***Arpenteur*** (*Wanderer*) des paysages naturels et humains (`BetaLambdaEtaWandererExplorationProcess`)
+
+Orchestre l'exploration hors ligne en solo ou en groupe des paysages naturels québécois (`Scénario Êta` : Mont-Royal, Parc Jean-Drapeau, Fleuve Saint-Laurent, sentiers hivernaux en raquettes et ski de fond des Laurentides) et des paysages humains (`Scénario Lambda` : ruelles vertes de Rosemont et Verdun, Canal de Lachine, murales, récits oraux et ambiances sonores `Jukebox`/`Sarau`), avec zéro trace GPS, zéro écriture permanente sur cellulaire et zéro surtourisme :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             xmlns:col="https://w3id.org/collective/v1/"
+             id="Definitions_BetaWanderer_v33"
+             targetNamespace="https://schema.collective.org/v5/beta/bpmn">
+
+  <process id="BetaLambdaEtaWandererExplorationProcess"
+           name="Arpenteur (Wanderer) Explorateur personnel et de groupe des paysages naturels et humains (Beta + Lambda + Eta)"
+           isExecutable="true"
+           col:zeroFloatVerified="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" gpsBreadcrumbTrackingBanned="true" overtourismViralHotspotRankingBanned="true" smartphonePermanentStorageForbidden="true" />
+    </extensionElements>
+
+    <startEvent id="Start_WandererIntent" name="Ouvrir la lentille Arpenteur (/l6/beta/wanderer) avec WandererLandscapeExplorationIntent" />
+
+    <parallelGateway id="Gw_LoadLandscapeLayers" name="Charger les couches hors ligne naturelle (Eta) et humaine (Lambda) en RAM volatile / cle de poche R0" />
+    <sequenceFlow id="Flow_W01" sourceRef="Start_WandererIntent" targetRef="Gw_LoadLandscapeLayers" />
+
+    <serviceTask id="Task_EtaLoadNaturalLandscape"
+                 name="Scenario Eta : Charger courbes topographiques (Mont-Royal, Laurentides, Saint-Laurent), guides flore/faune, sources potables, jauges cueillette &lt;= 2500 bp et tampons Arbres-Meres"
+                 collective:daemon="col-librariand" />
+    <sequenceFlow id="Flow_W02_Eta" sourceRef="Gw_LoadLandscapeLayers" targetRef="Task_EtaLoadNaturalLandscape" />
+
+    <serviceTask id="Task_LambdaLoadHumanLandscape"
+                 name="Scenario Lambda : Charger marches patrimoniales (ruelles vertes Rosemont/Verdun, Canal de Lachine), murales, recits oraux aines/migrants, foyers ouverts et paysages sonores Jukebox/Sarau"
+                 collective:daemon="col-librariand" />
+    <sequenceFlow id="Flow_W02_Lambda" sourceRef="Gw_LoadLandscapeLayers" targetRef="Task_LambdaLoadHumanLandscape" />
+
+    <serviceTask id="Task_BetaVerifyAccessibilityAndQuietZones"
+                 name="Scenario Beta : Joindre metadonnees SI d'accessibilite CSA B651 (maxTrailSlopeBp, deneigement, Piper TTS fr-CA/Braille), zones calmes No-Transit et signaux de charge ecologique k &gt;= 5"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_W02_Beta" sourceRef="Gw_LoadLandscapeLayers" targetRef="Task_BetaVerifyAccessibilityAndQuietZones" />
+
+    <parallelGateway id="Gw_JoinLandscapeLayers" name="Assembler le paquet paysager hors ligne" />
+    <sequenceFlow id="Flow_W03_Eta" sourceRef="Task_EtaLoadNaturalLandscape" targetRef="Gw_JoinLandscapeLayers" />
+    <sequenceFlow id="Flow_W03_Lambda" sourceRef="Task_LambdaLoadHumanLandscape" targetRef="Gw_JoinLandscapeLayers" />
+    <sequenceFlow id="Flow_W03_Beta" sourceRef="Task_BetaVerifyAccessibilityAndQuietZones" targetRef="Gw_JoinLandscapeLayers" />
+
+    <exclusiveGateway id="Gw_SoloOrGroupExcursion" name="Marche contemplative solo ou sortie conviviale de groupe ?" />
+    <sequenceFlow id="Flow_W04" sourceRef="Gw_JoinLandscapeLayers" targetRef="Gw_SoloOrGroupExcursion" />
+
+    <serviceTask id="Task_ComposeGroupExcursionMontage"
+                 name="Mode Groupe : Composer ConvivialExcursionMontageV50 (Flotte sans GPS Beta + equipement camping/raquettes Alpha + vivres Gamma)"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_W05_Group" name="GROUP_CONVIVIAL_EXCURSION" sourceRef="Gw_SoloOrGroupExcursion" targetRef="Task_ComposeGroupExcursionMontage" />
+
+    <userTask id="Task_RoamLandscapeZeroSurveillance"
+              name="Explorer les paysages naturels et humains avec zero trace GPS (carnet facultatif sur cle R0 ou carte imprimee sur papier chiffon Iota)"
+              collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_W05_Solo" name="SOLO_CONTEMPLATIVE_ROAM" sourceRef="Gw_SoloOrGroupExcursion" targetRef="Task_RoamLandscapeZeroSurveillance" />
+    <sequenceFlow id="Flow_W06" sourceRef="Task_ComposeGroupExcursionMontage" targetRef="Task_RoamLandscapeZeroSurveillance" />
+
+    <serviceTask id="Task_ZeroizeRamSession"
+                 name="Effacer la session RAM mobile volatile et preserver zero historique de localisation infonuagique"
+                 collective:daemon="col-kmsd" />
+    <sequenceFlow id="Flow_W07" sourceRef="Task_RoamLandscapeZeroSurveillance" targetRef="Task_ZeroizeRamSession" />
+
+    <endEvent id="End_WandererComplete" name="Exploration paysagere achevee avec zero surveillance et zero surtourisme" />
+    <sequenceFlow id="Flow_W08" sourceRef="Task_ZeroizeRamSession" targetRef="End_WandererComplete" />
   </process>
 </definitions>
 ```

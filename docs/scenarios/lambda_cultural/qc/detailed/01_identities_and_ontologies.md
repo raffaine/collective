@@ -297,6 +297,87 @@ col:JukeboxListeningAndCatalogShape a sh:NodeShape ;
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1
     ] .
+
+col:PrintArtsAndMortalBookcraftShape a sh:NodeShape ;
+    sh:targetClass col:PrintArtsAndMortalBookcraftIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:paperLifespanTier ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "TIER_1_EPHEMERAL_DREAMING_PAPER"
+            "TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS"
+            "TIER_3_ARCHIVAL_300YR_RAG_PAPER"
+        ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:printArtsMedium ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "CHARCOAL_SKETCH_AND_WOODBLOCK_PULLS"
+            "CORDEL_ZINE_AND_MORTAL_CHAPBOOK"
+            "LOVE_LETTER_AND_PRIVATE_JOURNAL"
+            "HANDWRITTEN_OR_PRINTED_SHEET_MUSIC"
+            "ARCHIVAL_CANON_EDITION"
+        ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:chlorineBleachMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:plasticLaminationMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:heavyMetalInkMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:secondLayerConsentAndReviewBeforePromotionRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:livingAuthorAndSubjectActiveConsentRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroInspectionPrivatePaperPulpingVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:cleanCircularPaperReturnToCircleVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ---

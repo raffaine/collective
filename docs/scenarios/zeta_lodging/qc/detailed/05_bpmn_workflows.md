@@ -77,7 +77,7 @@ flowchart TD
 
 ### Fragment XML BPMN 2.0 exécutable (`ZetaThermodynamicBathhouseProcess`)
 ```xml
-<bpmn:process id="ZetaThermodynamicBathhouseProcess" isExecutable="true">
+<bpmn:process id="ZetaThermodynamicBathhouseProcess" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" isExecutable="true">
   <bpmn:startEvent id="Start_BathhouseCycle" name="BathhouseAndLaundrySlotIntent ou tournee technique hebdomadaire 15 min"/>
   <bpmn:serviceTask id="Task_CaptureWasteHeatAndDwhr" name="Domaine B : Capter chaleur residuelle et verifier DWHR cuivre (dwhrEfficiencyMinBp &gt;= 5500)"/>
   <bpmn:serviceTask id="Task_MaintainHydrotherapyPools" name="Domaine B et Sigma : Maintenir bassins a 313 150 mK et serviettes Scenario Nu (internalRentBcc == 0)"/>
@@ -86,5 +86,32 @@ flowchart TD
   <bpmn:serviceTask id="Task_NegativePressureBiocharVault" name="Domaine B, Beta et Mu : Maintenir caveau &lt;= -25 Pa et exporter lot (storageVolumeCm3, transportMassMg)"/>
   <bpmn:parallelGateway id="Join_SanitationLoops" name="Cycle thermodynamique et nutriments en boucle fermee verifie"/>
   <bpmn:endEvent id="End_BathhouseCycleComplete" name="Recuperation somatique et retour ecologique des nutriments completes"/>
+</bpmn:process>
+```
+
+---
+
+## 4. Flux 4 : ***Lanterne de Galerie*** (*Porchlight*) — Échange volontaire de logements multi-ménages, hospitalité réciproque anti-Airbnb et bouclier de colocation sans surprime de Stade 1 (`ZetaPorchlightDwellingSwapAndHospitalityProcess`)
+
+Compile `PorchlightDwellingSwapAndHospitalityIntent` (`PorchlightDwellingSwapAndConvivialHospitalityMontageV50`, `LENS-ZETA-PORCHLIGHT`, `/l6/zeta/porchlight`) à travers le **Scénario Zêta**, le **Scénario Xi**, le **Scénario Omicron**, le **Scénario Psi**, le **Scénario Bêta** et le **Scénario Sigma** — garantissant zéro pouvoir de propriétaire (`FUS` / `FECHIMM` / `art. 1870 C.c.Q.`), zéro économie de notation à 5 étoiles, interrupteur souverain d'hôte, zéro réduction forcée d'espace, transitions de colocataires sans faute et contournement Havre sûr en `< 500 ms` (`art. 1974.1 C.c.Q.`) :
+
+### Fragment XML BPMN 2.0 exécutable (`ZetaPorchlightDwellingSwapAndHospitalityProcess`)
+```xml
+<bpmn:process id="ZetaPorchlightDwellingSwapAndHospitalityProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_PorchlightIntent" name="PorchlightDwellingSwapAndHospitalityIntent signe via /l6/zeta/porchlight"/>
+  <bpmn:serviceTask id="Task_VerifyAntiLandlordAndR0Dark" name="Zeta : Verifier internalRentBcc == 0, subleaseProfitMarkupBcc == 0 (art. 1870 C.c.Q.), r0InteriorSensorsPermitted == false et landlordEvictionAndUnannouncedEntryBanned == true"/>
+  <bpmn:exclusiveGateway id="Gate_SafetyOverride" name="Menace a la securite domestique ?"/>
+  <bpmn:serviceTask id="Task_OmicronSafeHarborBypass" name="Omicron et Zeta : Executer SafeHarborSeveranceIntent &lt; 500 ms (art. 1974.1 C.c.Q.) et rotation discrete des serrures de refuge"/>
+  <bpmn:serviceTask id="Task_MatchPorchRhythmAndSwapRing" name="Zeta, Omicron et Psi : Apparier Rythme de Galerie avec animaux compagnons et anneau volontaire d'echange a N menages (forcedDownsizingOrEmptyNesterEvictionBanned == true)"/>
+  <bpmn:serviceTask id="Task_CheckAntiAirbnbAndHostToggle" name="Zeta et Sigma : Appliquer starRatingAndHostReviewEconomyBanned == true, commercialShortTermRentalFlipBanned == true et hostVoluntaryPorchlightToggleSovereign == true"/>
+  <bpmn:parallelGateway id="Fork_PhysicalAndConvivialExecution" name="Executer reconfiguration Kigumi, corvee de demenagement et garde anti-Karen"/>
+  <bpmn:serviceTask id="Task_XiKigumiAndBetaMovingBee" name="Xi et Beta : Reconfigurer cloisons accordeon Kigumi Voie 2 (track2InteriorInfillTelemetryEnabled == false) et depecher corvee de demenagement velo-cargo (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:serviceTask id="Task_PsiNoFaultAndSigmaWorkBee" name="Psi et Sigma : Lier GentleAmbientNormNudgeIntent anti-Karen, garantie de transfert sans faute et corvees domestiques a 0 jeton"/>
+  <bpmn:parallelGateway id="Join_PhysicalAndConvivialExecution" name="Transition Lanterne de Galerie verifiee"/>
+  <bpmn:endEvent id="End_PorchlightSettled" name="Echange de logements demarchandise, accueil reciproque ou bail partage sans surprime de Stade 1 actif"/>
 </bpmn:process>
 ```

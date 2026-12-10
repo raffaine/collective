@@ -82,3 +82,27 @@ flowchart LR
     D["NodeDecommissionIntent (Terminaison propre 6 portes)\n1. Relais refuge & rondes | 2. Zero pouvoir d'urgence residuel\n3. Dotation batteries/HEPA/vivres | 4. Bibliotheques & BBS+ | 5. C3=0 | 6. <100ms KMS"]
     G --> E --> D
 ```
+
+---
+
+## 5. Flux XML BPMN 2.0 exécutable du Montage 3 : ***Refuge*** — Entraide hors réseau, parité d'évacuation des animaux compagnons et coordination de terrain anti-rumeurs (`UpsilonRefugeGridDownMutualAidProcess`)
+
+Compile `RefugeGridDownMutualAidIntent` (`RefugeGridDownMutualAidAndClimateShockMontageV50`, `LENS-UPSILON-REFUGE`, `/l6/upsilon/refuge`) à travers le **Scénario Upsilon**, le **Scénario Bêta**, le **Scénario Chi**, le **Scénario Gamma**, le **Scénario Zêta** et le **Scénario Psi** — résistant aux pannes hivernales `-25 °C` d'Hydro-Québec, au grand verglas (mémoire du **Grand Verglas de janvier 1998**), aux inondations printanières du Saint-Laurent / rivière des Prairies, aux fumées boréales et aux dômes de chaleur sans réseau cellulaire ni nuage et sous extinction matérielle monotone de 72 heures :
+
+```xml
+<bpmn:process id="UpsilonRefugeGridDownMutualAidProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_RefugeShockDetected" name="Panne Hydro-Quebec -25 C, grand verglas, crue Saint-Laurent/riviere des Prairies, fumee boreale ou dome de chaleur detecte (RefugeGridDownMutualAidIntent)"/>
+  <bpmn:serviceTask id="Task_Sub16msIslandAndWakeRefuge" name="Upsilon Domaine A : Ouvrir disjoncteur d'ilotage CSA C22.2 / IEEE 1547 (&lt;= 16 ms), verrouiller Niveaux 1/2 et eveiller E-Ink 0 mW + LoRa Reticulum 915 MHz ISDE (zeroCloudOrCellularDependencyVerified == true)"/>
+  <bpmn:parallelGateway id="Fork_GridDownMutualAid" name="Lancer tableau captif sur rue, ronde 30 min et entraide Foyer Ouvert"/>
+  <bpmn:serviceTask id="Task_BetaStreetCaptiveBoardAndDtn" name="Beta et Upsilon : Diffuser tableau captif de refuge R0_GUEST sur rue (0 uJ) et activer relais DTN velo-cargo/embarcation (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:serviceTask id="Task_30MinMedicalElderAnimalSweep" name="Chi, Beta, Phi et Delta : Achever ronde &lt;= 1 800 s pour oxygene/chaine du froid insuline (275 150..277 150 mK), aines, nourrissons et parite d'evacuation animaux compagnons (SPCA de Montreal)"/>
+  <bpmn:serviceTask id="Task_GammaSoupZetaRefugeAndPsiFacts" name="Gamma, Zeta et Psi : Servir soupe aux pois gratuite, ouvrir salles HEPA + lits Lanterne de Galerie volontaires, epingler faits signes anti-rumeurs et mener marches a la lanterne non ostensives"/>
+  <bpmn:parallelGateway id="Join_GridDownMutualAid" name="Toutes les boucles d'entraide hors reseau actives"/>
+  <bpmn:serviceTask id="Task_Enforce72hHardwareSunsetAndJubilee" name="Upsilon Domaine B : Imposer extinction materielle monotone 259 200 s / 72 h (martialLawOrCivicRightsSuspensionBanned == true) et declencher ShockVerifiedJubileeRatification"/>
+  <bpmn:endEvent id="End_PeacetimeRestored" name="Gouvernance de temps de paix retablie et deficits BCC des noeuds soeurs sinistres remis a 0 uJ"/>
+</bpmn:process>
+```

@@ -25,7 +25,7 @@ flowchart TD
     B1 --> B2["2. Épingler 3 Bibliothèques & compiler\nimage locale reproductible (Nix/Guix)"]
     B2 --> B3["3. Établir tunnel WireGuard / Reticulum\nvers matériel cible sur VLAN 30"]
     B3 --> B4["4. Répliquer graphe Merkle-CRDT & bibliothèques\nsur col-storaged local (vérifier CID racine)"]
-    B4 --> B5["5. Activer EnvelopingBoundaryLeaseV50 local\n(4 200 cB / 150 000 mW / +1 200 mK)"]
+    B4 --> B5["5. Activer EnvelopingBoundaryLeaseV50 local\n(420 cB / 150 000 mW / +1 200 mK)"]
     B5 --> B6["6. Rétrograder balise L7 via l6_l7.sock :\nEffacer KMS nuage (<100ms) & passer en mandataire sans état"]
     B6 --> Ready(["Nœud souverain local ACTIF\n(Mode autopoïétique déverrouillé)"])
 
@@ -64,7 +64,7 @@ flowchart TD
       <bpmn:outgoing>Flow_ToVerifyLocalSync</bpmn:outgoing>
     </bpmn:serviceTask>
 
-    <bpmn:serviceTask id="Task_VerifyMerkleSync" name="Verifier racine Merkle col-storaged locale et bail enveloppant (4200 cB, 150000 mW)"
+    <bpmn:serviceTask id="Task_VerifyMerkleSync" name="Verifier racine Merkle col-storaged locale et bail enveloppant (420 cB, 150000 mW)"
                       col:wasmModule="cid:sha256:wasm_verify_merkle_lease_v32">
       <bpmn:incoming>Flow_ToVerifyLocalSync</bpmn:incoming>
       <bpmn:outgoing>Flow_ToDemoteBeacon</bpmn:outgoing>
@@ -135,7 +135,7 @@ flowchart TD
 Lorsque `wf_zero_node_evolution_v32.bpmn` adapte une charge logicielle à du matériel local réusiné :
 * **Niveau 1 (Mise à l'échelle paramétrique SI) :** Ajuste automatiquement le parallélisme de compilation (`-j`), la taille des lots et la fenêtre hors pointe ou solaire selon la RAM réelle (`MiB`) et le plafond électrique (`mW`) du bail.
 * **Niveau 2 (Macro-substitution approuvée) :** Remplace les étapes x86 exclusives par des recettes croisées RISC-V/ARM64 ou substitue de l'inférence quantifiée locale sur CPU aux appels GPU externes.
-* **Niveau 3 (Blocage dur $\to$ Diff sémantique L6 ascendant) :** Si l'évolution dépasse `512 MiB` de RAM, enfreint le silence nocturne de `3 800 cB` ou fait chuter $\mathcal{F}_{\mathrm{node}} < 7\,000\,\mathrm{bp}$, `col-execd` bloque l'opération et décompile le conflit exact en carte de Diff sémantique en Couche 6.
+* **Niveau 3 (Blocage dur $\to$ Diff sémantique L6 ascendant) :** Si l'évolution dépasse `512 MiB` de RAM, enfreint le silence nocturne de `380 cB` ou fait chuter $\mathcal{F}_{\mathrm{node}} < 7\,000\,\mathrm{bp}$, `col-execd` bloque l'opération et décompile le conflit exact en carte de Diff sémantique en Couche 6.
 
 ---
 
@@ -219,4 +219,70 @@ flowchart LR
     P4 --> P5["Phase 5 : Exploitation et Équilibre dormant\n('Asymptote du TeX' : Incidents -> 0, R_i -> 0)"]
     P5 -->|"Dérive de substrat\n(Révision matérielle L2)"| Wake["Blocage L4 décompilé vers L6\nen carte de Diff sémantique"]
     Wake -->|"Le gardien rédige adaptateur\n(Reçoit Delta R_i neuf)"| P3
+```
+
+---
+
+## 6. Flux 5 : Montage de la Trousse-Graine du Collectif autonome et session éphémère de ***La Lentille du Seuil*** (`CollectiveSeedKitMontageV50` / `ZeroTauCollectiveSeedKitAndThresholdProcess`)
+
+```mermaid
+flowchart TD
+    Ship5["1. Expédier Trousse-Graine Pousse minimale 5 unités (TIER_1_MINIMAL_SPROUT_5X)\n5 amis : >=1 Gardien actif + jusqu'à 4 Ancres passives (Shamir & Reed-Solomon 3-de-5)\nSoutient P = 5..50 personnes + animaux de compagnie | N = 5..25 nœuds"]
+    Threshold["2. Ouvrir La Lentille du Seuil (/l6/zero/home)\nCréer nœuds & membres (Humains + Animaux) | Accéder actifs R0 + liens L7 cloisonnés\nZéro persistance flash cellulaire (RAM volatile + Maillage + Clé de poche Bêta DTN)"]
+    R6Mesh["3. Frontières ascendantes R0 -> R1 -> R2 maillées à l'environnement planétaire R6\nRelie Tau, Kappa, Omicron, Phi, Chi, Pi, Bêta, Alpha"]
+    ScaleGate{"Croissance communautaire\nP > 50 ou N > 25 ?"}
+    Tier2["4. Brancher Trousse Palier 2 Chambre de refroidissement (5x ou 7x unités)\nP = 50..500 personnes | N = 25..120 nœuds | 1,5..10,5 kW\nRaccord rapide au Plan 4 Alpha -> Douches Sigma, cuisines Gamma & serres hivernales"]
+    EcoGate{"Site près du plafond écologique ?\n(P -> 5 000 ou Thermique -> 100 kW)"}
+    Tier3["5. Ancre thermique Palier 3 au plafond écologique (15..100 kW, P <= 5 000)\nCascade 3 étages : 55-65 C ECS immeubles -> 35-45 C planchers radiants -> 26-32 C piscines\n(Zéro tour de refroidissement évaporative, zéro refroidisseur)"]
+    GoWide["6. NE JAMAIS MONTER EN HAUTEUR AVANT D'ESSAIMER EN LARGEUR !\nRefuser l'hyperscale -> Fédérer horizontalement vers prochaine piscine/immeuble/bain"]
+
+    Ship5 --> Threshold --> R6Mesh --> ScaleGate
+    ScaleGate -->|"Non (Rester minimal)"| R6Mesh
+    ScaleGate -->|"Oui"| Tier2 --> EcoGate
+    EcoGate -->|"Sur puits piscine/immeuble"| Tier3 --> GoWide
+    EcoGate -->|"Plafond atteint"| GoWide
+```
+
+#### XML BPMN 2.0 exécutable — `ZeroTauCollectiveSeedKitAndThresholdProcess`
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  id="Defs_ZeroTauCollectiveSeedKitAndThreshold"
+                  targetNamespace="https://w3id.org/collective/v1/bpmn/zero_software">
+  <bpmn:process id="ZeroTauCollectiveSeedKitAndThresholdProcess"
+                name="Trousse-Graine du Collectif autonome à 3 paliers, La Lentille du Seuil &amp; Cascade écologique sans centralisation verticale"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_SeedKitGenesis" name="Déballer Trousse-Graine du Collectif 5 unités (TIER_1_MINIMAL_SPROUT_5X)"/>
+    <bpmn:serviceTask id="Task_BindFiveFriendQuorum"
+                      name="Apparier les 5 boîtiers d'amis (1+ Gardien actif, 4 Ancres passives) en quorum Shamir/Reed-Solomon 3-de-5 &amp; joindre le maillage planétaire R6"
+                      col:scenarioSlug="zero_software"/>
+    <bpmn:userTask id="Task_ServeThresholdHomeLens"
+                   name="Servir La Lentille du Seuil (/l6/zero/home) : Créer nœuds &amp; membres (Humains + Animaux via Tau/Omicron/Chi), monter actifs R0 &amp; liens L7 cloisonnés avec zéro écriture flash cellulaire (Maillage + Clé de poche Bêta DTN)"
+                   col:scenarioSlug="tau_genesis"/>
+    <bpmn:exclusiveGateway id="Gw_ScaleOrFederate" name="Évaluer échelle humaine &amp; puits thermique (P, N, mW)"/>
+    <bpmn:serviceTask id="Task_AttachTier2CoolingChamber"
+                      name="Déployer Trousse Palier 2 Chambre de refroidissement (5x ou 7x unités, P=50..500, N=25..120) reliée au Plan 4 hydronique Alpha (&gt;= 8500 bp capture)"
+                      col:scenarioSlug="alpha_fabrication"/>
+    <bpmn:serviceTask id="Task_DeployTier3EcologicalThermalAnchor"
+                      name="Déployer Ancre thermique Palier 3 au plafond écologique (&lt;= 100000000 mW / &lt;= 5000 personnes, zéro tour évaporative) en cascade 3 étages (ECS immeubles -&gt; Planchers radiants -&gt; Piscines communautaires)"
+                      col:scenarioSlug="beta_transit"/>
+    <bpmn:serviceTask id="Task_EnforceHorizontalFederationWide"
+                      name="Appliquer Ne jamais monter en hauteur avant d'essaimer en largeur (horizontalFederationBeforeVerticalScaleEnforced == true) : Lancer une ancre sœur fédérée sur la prochaine piscine, immeuble ou bain public"
+                      col:scenarioSlug="pi_guild"/>
+    <bpmn:endEvent id="End_HumanScaleMeshActive" name="Maillage souverain à échelle humaine actif de R0..R2 jusqu'à R6 planétaire"/>
+
+    <bpmn:sequenceFlow id="Flow_SK1" sourceRef="Start_SeedKitGenesis" targetRef="Task_BindFiveFriendQuorum"/>
+    <bpmn:sequenceFlow id="Flow_SK2" sourceRef="Task_BindFiveFriendQuorum" targetRef="Task_ServeThresholdHomeLens"/>
+    <bpmn:sequenceFlow id="Flow_SK3" sourceRef="Task_ServeThresholdHomeLens" targetRef="Gw_ScaleOrFederate"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T1" name="Palier 1 Pousse (P &lt;= 50)" sourceRef="Gw_ScaleOrFederate" targetRef="End_HumanScaleMeshActive"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T2" name="Palier 2 Chambre de refroidissement (P 50..500)" sourceRef="Gw_ScaleOrFederate" targetRef="Task_AttachTier2CoolingChamber"/>
+    <bpmn:sequenceFlow id="Flow_SK4_T3" name="Palier 3 Ancre thermique écologique (P 500..5000, &lt;= 100 kW)" sourceRef="Gw_ScaleOrFederate" targetRef="Task_DeployTier3EcologicalThermalAnchor"/>
+    <bpmn:sequenceFlow id="Flow_SK5" sourceRef="Task_AttachTier2CoolingChamber" targetRef="End_HumanScaleMeshActive"/>
+    <bpmn:sequenceFlow id="Flow_SK6" sourceRef="Task_DeployTier3EcologicalThermalAnchor" targetRef="Task_EnforceHorizontalFederationWide"/>
+    <bpmn:sequenceFlow id="Flow_SK7" sourceRef="Task_EnforceHorizontalFederationWide" targetRef="End_HumanScaleMeshActive"/>
+  </bpmn:process>
+</bpmn:definitions>
 ```

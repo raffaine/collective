@@ -161,6 +161,38 @@ Permet à un voyageur, musicien (`Scénario Lambda`) ou artisan (`Scénario Kapp
 }
 ```
 
+### 2.5 `PorchlightDwellingSwapAndHospitalityIntent` (Montage 3 — ***Lanterne de Galerie*** : échange volontaire de logements multi-ménages, hospitalité anti-Airbnb et bouclier de colocation sans surprime de Stade 1)
+Exécute `PorchlightDwellingSwapAndConvivialHospitalityMontageV50` via ***Lanterne de Galerie*** (*Porchlight*, `LENS-ZETA-PORCHLIGHT`, `/l6/zeta/porchlight`), coordonnant un anneau volontaire d'échange de logements à 3 ménages dans un même îlot de plex (`swapRingHouseholdCount: 3`, `forcedDownsizingOrEmptyNesterEvictionBanned: true`), des cloisons accordéon *Kigumi* Voie 2 de Habraken (`Scénario Xi`, `track2InteriorInfillTelemetryEnabled: false`), l'hospitalité réciproque anti-Airbnb (`starRatingAndHostReviewEconomyBanned: true`, `hostVoluntaryPorchlightToggleSovereign: true`, `voluntaryGuestStayTargetDays: 14`), l'appariement de Rythme de Galerie incluant les animaux compagnons (`Scénario Omicron`/`Psi`, `noFaultGracefulMoveOutGuaranteed: true`, `karenBusybodyEscalationSuppressed: true`), les corvées de déménagement à vélo-cargo du `Scénario Bêta` (`storageVolumeCm3: 2400000`, `transportMassMg: 480000000`) et la comptabilité sans surprime d'un bail partagé de Stade 1 alignée sur `art. 1870 C.c.Q.` et le `TAL` (`subleaseProfitMarkupBcc: 0`, `l7PassThroughCostAuditTransparent: true`, `landlordEvictionAndUnannouncedEntryBanned: true`).
+
+```json
+{
+  "@context": "urn:cid:bafkreizeta33contextv50",
+  "id": "urn:uuid:2e01a009-4400-4000-8000-000000000009",
+  "type": ["PorchlightDwellingSwapAndHospitalityIntent", "PorchlightDwellingSwapAndConvivialHospitalityMontageV50"],
+  "internalRentBcc": 0,
+  "subleaseProfitMarkupBcc": 0,
+  "l7PassThroughCostAuditTransparent": true,
+  "commercialShortTermRentalFlipBanned": true,
+  "starRatingAndHostReviewEconomyBanned": true,
+  "forcedDownsizingOrEmptyNesterEvictionBanned": true,
+  "landlordEvictionAndUnannouncedEntryBanned": true,
+  "noFaultGracefulMoveOutGuaranteed": true,
+  "hostVoluntaryPorchlightToggleSovereign": true,
+  "companionAnimalInclusiveDwellingSupported": true,
+  "r0InteriorSensorsPermitted": false,
+  "track2InteriorInfillTelemetryEnabled": false,
+  "domesticCareTokenMinting": 0,
+  "karenBusybodyEscalationSuppressed": true,
+  "safeHarborOverrideMaxMs": 500,
+  "swapRingHouseholdCount": 3,
+  "voluntaryGuestStayTargetDays": 14,
+  "storageVolumeCm3": 2400000,
+  "transportMassMg": 480000000
+}
+```
+
+> **Relecture déterministe obligatoire de l'Étape 4 (*Lanterne de Galerie*) :** Avant de cosigner tout échange volontaire de logements multi-ménages, toute invitation réciproque ou tout pacte de bail partagé sans surprime de Stade 1 (`art. 1870 C.c.Q.`), l'ardoise locale de chaque participant relit : *« Zéro loyer interne (`0 BCC`), zéro surprime de sous-location (`0 BCC`), zéro réduction forcée d'espace, zéro note à 5 étoiles d'hôte ou d'invité, zéro télémétrie intérieure `$R_0$` ou Voie 2, extinction souveraine de la Lanterne de Galerie en tout temps, déménagement gracieux sans faute garanti et contournement unilatéral de Havre sûr `< 500 ms` (`art. 1974.1 C.c.Q.`) actif. »*
+
 ---
 
 ## 3. Cascade déterministe du solveur en Couche 4 à 3 paliers (`SCN-ZETA-LODGE`)
