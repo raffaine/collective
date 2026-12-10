@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-SIG
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 4 (`BIOME-08` × `NBIOME-03`/`04`): WBGT Dawn/Dusk Outdoor Shift Inversion (`WbgtDawnDuskShiftInversionIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 4 surface extension `WbgtDawnDuskShiftInversionIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), enforcing pre-dawn/dusk outdoor shift inversion and zero-penalty shaded midday *siesta* whenever WBGT exceeds `301,150 mK` (`28 °C`).
+
+---
+
 ## `v3.3` (2026-11-21) — Autopoietic Homeostatic Lifecycle Philosophy & Detailed Artifact Suite (`detailed/` & `bra/detailed/`)
 * **What Changed:**
   1. Added **Section 7: Autopoietic Node & Ontological Lifecycle Philosophy (Genesis, Evolution, Decommission & Meaning)** to the conceptual presentations in [README.md](./README.md) and [bra/README.md](./bra/README.md).

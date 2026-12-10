@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-THE
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 3 (`BIOME-07` × `NBIOME-12`): Marine Bronze Metallurgy & Salt-Corrosion Hardware (`MarineBronzeAndSaltCorrosionHardwareIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 3 surface extension `MarineBronzeAndSaltCorrosionHardwareIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying cast `C65500` silicon bronze/`316L` marine hardware, sacrificial anodes, and conformal-coated salt-spray repair kits.
+## `v3.4` (2026-12-10) — Biome Surface Sprints 3 & 4 (`BIOME-07` & `BIOME-08`): Marine Bronze (`MarineBronzeAndSaltCorrosionHardwareIntent`) & Concentrated-Solar Metallurgy/Quartz (`ConcentratedSolarMetallurgyAndQuartzIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `MarineBronzeAndSaltCorrosionHardwareIntent` (`BIOME-07` × `NBIOME-12` cast `C65500`/`316L` salt-resistant hardware) and `ConcentratedSolarMetallurgyAndQuartzIntent` (`BIOME-08` × `NBIOME-03`/`04` midday parabolic solar crucibles & open quartz/silica refining) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

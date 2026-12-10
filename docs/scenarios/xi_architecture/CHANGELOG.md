@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-XI-
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprints 1 & 3 (`BIOME-02` & `BIOME-07`): Elevated *Laje* Pergola (`LajeSolarShadeCanopyIntent`) & Amphibious *Palafita*/Pontoon *Kigumi* (`AmphibiousPalafitaAndPontoonKigumiIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `LajeSolarShadeCanopyIntent` (`BIOME-02` `600–900 mm` air-gap solar-shade pergolas dropping slab heat `4–6 °C`) and `AmphibiousPalafitaAndPontoonKigumiIntent` (`BIOME-07` `3–12 m` seasonal flood-pulse elevated stilt & pontoon *Kigumi* decks) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
+## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3 & 4 (`BIOME-02`, `BIOME-07`, `BIOME-08`): Elevated *Laje* Pergola, Amphibious *Palafita*/Pontoon & Earth-Mass *Badgir* Cooling
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `LajeSolarShadeCanopyIntent` (`BIOME-02`), `AmphibiousPalafitaAndPontoonKigumiIntent` (`BIOME-07`), and `EarthMassPassiveCoolingAndBadgirIntent` (`BIOME-08` × `NBIOME-03`/`04`/`05` high-thermal-mass `CEB`/adobe & wind-catcher *badgirs* damping `20 °C` desert swings) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

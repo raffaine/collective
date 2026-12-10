@@ -304,3 +304,10 @@ inline bool regler_calcul_et_recuperation_hydronique(
 | **2. Lentille primaire Couche 6 et décompilateur sociétal (`CCI-1`, `CCI-3`)** | ***Lentille Studio Forge Souveraine*** servie localement par `col-commonsd` + `col-gatewayd` en français québécois (*Loi 101*). Gère les diff RFC, l'inspection des étiquettes nutritionnelles de capacité et les **cartes de réveil par dérive de substrat** lorsque la Couche 4 se fige proprement et décompile vers la Couche 6 (`L4 -> L5 -> L6`). |
 | **3. Bail de l'hyperviseur spatial du nœud enveloppant (`CCI-4`)** | Le placard serveur / bâti de compilation fonctionne comme nœud enfant dans l'**hyperviseur spatial du triplex ou du tiers-lieu** : plafond acoustique `<= 4 200 cB` (`42,0 dBA` le jour, réduit à `<= 3 800 cB` / `38,0 dBA` la nuit), puissance électrique `<= 450 000 mW` (`450,0 W` en suivi de production solaire / heures creuses Hydro-Québec), et rejet thermique hydronique `+2 000 mK` avec capture `>= 8 000 bp` vers les serres hivernales (`Gamma`) et bains (`Zeta`). |
 | **4. Cycle Khronos en 5 phases, cascade L4 et progression matérielle (`CCI-5`, `CCI-6`)** | Exécute le **cycle BPMN en 5 phases** avec une empreinte thermo-électrique légère dans **Oasis (`Couche 1b`, `0x01`)** sans émulation binaire interne, et co-maintient les micrologiciels des **ensembles de rétrofit hybrides Droit à la réparation Stade II** (cartes RISC-V/ESP32 sauvant les appareils récupérés). |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-08` × `NBIOME-04` (Semi-aride et déserts hyper-arides) — Nœuds de calcul passifs étanches `IP65` sans ventilateur (`Ip65DustSealedPassiveComputeIntent`) :** Adapte le matériel `CollectiveSeedKitMontageV50` aux tempêtes de poussière siliceuse et aux pointes `ambientDesignTempMaxMk >= 318150` (`>= 45 °C`) grâce à des boîtiers à ailettes étanches `IP65` sans ventilateur (`marineCorrosionOrIp65SealingRequired == true`) couplés à des puits thermiques souterrains empêchant l'abrasion et l'étranglement thermique.

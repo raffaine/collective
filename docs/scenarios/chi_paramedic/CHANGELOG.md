@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-CHI
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12` × `NBIOME-01`): Solar *UBS Fluvial* Clinic-Boat & Ancestral Healing Parity (`FluvialTropicalClinicAndAncestralParityIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `FluvialTropicalClinicAndAncestralParityIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying solar-electric river clinic modules with phase-change `2–8 °C` antivenom/malaria cold-chains operating in non-hierarchical parity alongside *pajés*, *parteiras*, and traditional healers.
+## `v3.4` (2026-12-10) — Biome Surface Sprints 2 & 4 (`BIOME-12` & `BIOME-08`): Solar *UBS Fluvial* (`FluvialTropicalClinicAndAncestralParityIntent`) & `40 °C+` Extreme-Heat Cold-Chain (`DrylandExtremeHeatClinicalColdChainIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `FluvialTropicalClinicAndAncestralParityIntent` (`BIOME-12` × `NBIOME-01` solar river clinics in parity with ancestral healers) and `DrylandExtremeHeatClinicalColdChainIntent` (`BIOME-08` × `NBIOME-03`/`04` evaporative-jacketed `2–8 °C` cold-chains at `>= 45 °C` ambient & heatstroke cooling baths) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

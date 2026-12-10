@@ -176,3 +176,10 @@ Operando sobre o motor ontológico de 6 etapas do Cenário Zero, o Cenário Sigm
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** + ***A Lente da Despensa*** (**Libertação Zero-Stat** & UX de triagem calma com zero telemetria de ansiedade). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Escudo de Silêncio do Santuário Pessoal** (teto de `3.800 cB`, zero notificações não-emergenciais quando o ferrolho de madeira está fechado). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Demonstra a **Libertação Zero-Stat (`D1`, `D7`)**: evoluir dos bloqueios cegos de Estágio I para trocas preditivas de 5 minutos nos Estágios II/III elimina o *burnout* dos fundadores. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-08` × `NBIOME-03`/`NBIOME-04` (Semiárido, Sertão, Caatinga & Desertos Hiperáridos) — Inversão de Turnos Externos por IBUTG/WBGT ao Amanhecer e Anoitecer (`WbgtDawnDuskShiftInversionIntent`):** Impõe `wbgtOutdoorShiftInversionRequired == true` sempre que o índice IBUTG/WBGT ultrapassa `301.150 mK` (`28 °C`), invertendo automaticamente trabalhos externos agrícolas, de alvenaria e logística para janelas de madrugada (`04:30–09:30`) e entardecer/noite, garantindo descanso obrigatório à sombra ao meio-dia (*sesta*) sem qualquer penalidade ao piso $B=1$ ou à reputação $R_i(t)$.

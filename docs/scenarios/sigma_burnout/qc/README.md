@@ -251,3 +251,10 @@ inline bool evaluer_disjoncteur_anti_martyre(DetecteurAntiMartyre& d, BouclierCo
 | **Lentille primaire Couche 6 et capture des besoins** | ***La Lentille de l'Atelier*** + ***La Lentille du Garde-Manger*** (**Libération Zéro-Stat** et ergonomie calme sans télémétrie d'anxiété). |
 | **Bail de l'hyperviseur spatial (`cB`, `mW`, `mK`, `mm`)** | **Bouclier de silence du sanctuaire personnel** (plafond `3 800 cB` / cible intérieure `300 cB`, zéro alerte non urgente quand le loquet de bois et laiton est fermé). |
 | **Cascade L4 à 3 niveaux et archétype matériel Stade I$\to$III** | Démontre la **Libération Zéro-Stat (`D1`, `D7`)** : passer des pannes aveugles Stade I aux remplacements préventifs de 5 minutes Stades II/III élimine l'épuisement des fondatrices et fondateurs. |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-08` × `NBIOME-03`/`NBIOME-04` (Semi-aride *Sertão*, *Caatinga* et déserts hyper-arides) — Inversion horaire WBGT aube/crépuscule (`WbgtDawnDuskShiftInversionIntent`) :** Impose `wbgtOutdoorShiftInversionRequired == true` dès que la température au thermomètre-globe mouillé dépasse `301 150 mK` (`28 °C WBGT`), basculant automatiquement les travaux extérieurs agricoles, de maçonnerie et de logistique sur les créneaux d'aube (`04 h 30–09 h 30`) et de soirée, tout en protégeant une sieste ombragée obligatoire à la mi-journée sans pénalité sur le plancher $B=1$ ni la réputation $R_i(t)$.

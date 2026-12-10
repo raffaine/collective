@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-NU-
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12` × `NBIOME-01`): Anti-Mold Botanical Fibers & Conformal-Sealed Passive Hardware (`HumidTropicBotanicalFiberAndHardwareIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `HumidTropicBotanicalFiberAndHardwareIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), pairing fast-drying tropical botanical fibers (*tucum*, *buriti*, *curauá*, ramie, kapok) with conformal-coated, silica-desiccant `Scenario Zero` passive enclosures (`marineCorrosionOrIp65SealingRequired == true`).
+## `v3.4` (2026-12-10) — Biome Surface Sprints 2 & 4 (`BIOME-12` & `BIOME-08`): Humid-Tropic Anti-Mold Fibers (`HumidTropicBotanicalFiberAndHardwareIntent`) & *Caroá*/*Sisal* Dryland Fiber Mills (`DrylandCaroaAndSisalFiberMillIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `HumidTropicBotanicalFiberAndHardwareIntent` (`BIOME-12` × `NBIOME-01`) and `DrylandCaroaAndSisalFiberMillIntent` (`BIOME-08` × `NBIOME-03` low-water `<= 500 mL/kg` *caroá*/*sisal*/*palma* dryland fiber decorticators) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

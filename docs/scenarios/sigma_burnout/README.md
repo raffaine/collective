@@ -175,3 +175,10 @@ Operating on Scenario Zero's 6-stage ontological engine, Scenario Sigma stewards
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** + ***The Pantry Lens*** (**Zero-Stat Liberation** & calm triage UX with zero anxiety telemetry). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Personal Sanctuary Quiet Shield** (`3,800 cB` ceiling, zero non-hazard notifications when the wooden sanctuary latch is closed). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Demonstrates **Zero-Stat Liberation (`D1`, `D7`)**: upgrading from Stage I blind hard-blocks to Stage II/III predictive 5-minute swaps eliminates founder burnout. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-08` × `NBIOME-03`/`NBIOME-04` (Semi-Arid *Sertão*, *Caatinga* & Hyper-Arid Deserts) — WBGT Dawn/Dusk Outdoor Shift Inversion (`WbgtDawnDuskShiftInversionIntent`):** Enforces `wbgtOutdoorShiftInversionRequired == true` whenever local Wet-Bulb Globe Temperature crosses `301,150 mK` (`28 °C WBGT`), automatically inverting outdoor agricultural, masonry, and transit work into pre-dawn (`04:30–09:30`) and dusk/night windows while guaranteeing mandatory midday shaded *siesta* rest with zero penalty to $B=1$ civic baselines or reputation $R_i(t)$.
