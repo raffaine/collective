@@ -76,7 +76,7 @@ flowchart TD
 
 ### Executable BPMN 2.0 XML Fragment (`ZetaThermodynamicBathhouseProcess`)
 ```xml
-<bpmn:process id="ZetaThermodynamicBathhouseProcess" isExecutable="true">
+<bpmn:process id="ZetaThermodynamicBathhouseProcess" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" isExecutable="true">
   <bpmn:startEvent id="Start_BathhouseCycle" name="BathhouseAndLaundrySlotIntent or 15-Min Weekly Utility Walk Triggered"/>
   <bpmn:serviceTask id="Task_CaptureWasteHeatAndDwhr" name="Domain B: Capture Compute/Oven Waste Heat &amp; Verify Copper DWHR (dwhrEfficiencyMinBp &gt;= 5500)"/>
   <bpmn:serviceTask id="Task_MaintainHydrotherapyPools" name="Domain B &amp; Scenario Sigma: Maintain 313,150 mK Soaking Pools &amp; Stock Scenario Nu Towels (internalRentBcc == 0)"/>
@@ -85,5 +85,32 @@ flowchart TD
   <bpmn:serviceTask id="Task_NegativePressureBiocharVault" name="Domain B, Beta &amp; Mu: Maintain Vault &lt;= -25 Pa &amp; Export Cured Biochar Lot (storageVolumeCm3, transportMassMg)"/>
   <bpmn:parallelGateway id="Join_SanitationLoops" name="Closed-Loop Thermodynamic &amp; Nutrient Cycle Verified"/>
   <bpmn:endEvent id="End_BathhouseCycleComplete" name="Somatic Recovery &amp; Ecological Nutrient Return Complete"/>
+</bpmn:process>
+```
+
+---
+
+## 4. Workflow 4: *Porchlight* Voluntary Multi-Way Room-Swapping, Anti-Airbnb Reciprocal Hospitality & Stage 1 Shared-Lease Zero-Markup Shield (`ZetaPorchlightDwellingSwapAndHospitalityProcess`)
+
+Compiles `PorchlightDwellingSwapAndHospitalityIntent` (`PorchlightDwellingSwapAndConvivialHospitalityMontageV50`, `LENS-ZETA-PORCHLIGHT`, `/l6/zeta/porchlight`) across **Scenario Zeta**, **Scenario Xi**, **Scenario Omicron**, **Scenario Psi**, **Scenario Beta**, and **Scenario Sigma**—guaranteeing zero landlordism, zero 5-star rating economies, sovereign host toggle, zero forced downsizing, no-fault housemate transitions, and `< 500 ms` Safe-Harbor override:
+
+### Executable BPMN 2.0 XML Fragment (`ZetaPorchlightDwellingSwapAndHospitalityProcess`)
+```xml
+<bpmn:process id="ZetaPorchlightDwellingSwapAndHospitalityProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_PorchlightIntent" name="PorchlightDwellingSwapAndHospitalityIntent Signed via /l6/zeta/porchlight"/>
+  <bpmn:serviceTask id="Task_VerifyAntiLandlordAndR0Dark" name="Zeta: Verify internalRentBcc == 0, subleaseProfitMarkupBcc == 0, r0InteriorSensorsPermitted == false &amp; landlordEvictionAndUnannouncedEntryBanned == true"/>
+  <bpmn:exclusiveGateway id="Gate_SafetyOverride" name="Any Domestic Safety Threat?"/>
+  <bpmn:serviceTask id="Task_OmicronSafeHarborBypass" name="Omicron &amp; Zeta: Execute &lt; 500 ms SafeHarborSeveranceIntent &amp; Non-Gossiped Refuge Lock Rotation"/>
+  <bpmn:serviceTask id="Task_MatchPorchRhythmAndSwapRing" name="Zeta, Omicron &amp; Psi: Match Companion-Animal Inclusive Porch Rhythm &amp; Voluntary N-Way Swap Ring (forcedDownsizingOrEmptyNesterEvictionBanned == true)"/>
+  <bpmn:serviceTask id="Task_CheckAntiAirbnbAndHostToggle" name="Zeta &amp; Sigma: Enforce starRatingAndHostReviewEconomyBanned == true, commercialShortTermRentalFlipBanned == true &amp; hostVoluntaryPorchlightToggleSovereign == true"/>
+  <bpmn:parallelGateway id="Fork_PhysicalAndConvivialExecution" name="Execute Kigumi Reconfiguration, Moving Bee &amp; Anti-Karen Co-Living Guard"/>
+  <bpmn:serviceTask id="Task_XiKigumiAndBetaMovingBee" name="Xi &amp; Beta: Reconfigure Track-2 Accordion Kigumi Lock-Offs (track2InteriorInfillTelemetryEnabled == false) &amp; Dispatch Cargo-Bike Moving Bee (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:serviceTask id="Task_PsiNoFaultAndSigmaWorkBee" name="Psi &amp; Sigma: Bind Anti-Karen GentleAmbientNormNudgeIntent, No-Fault Suite Transfer Guarantee &amp; 0-Token Domestic Work-Bees"/>
+  <bpmn:parallelGateway id="Join_PhysicalAndConvivialExecution" name="Porchlight Transition Verified"/>
+  <bpmn:endEvent id="End_PorchlightSettled" name="Decommodified Dwelling Swap, Reciprocal Hosting or Stage 1 Zero-Markup Shared Lease Active"/>
 </bpmn:process>
 ```

@@ -76,7 +76,7 @@ flowchart TD
 
 ### Fragmento XML Executável BPMN 2.0 (`ZetaThermodynamicBathhouseProcess`)
 ```xml
-<bpmn:process id="ZetaThermodynamicBathhouseProcess" isExecutable="true">
+<bpmn:process id="ZetaThermodynamicBathhouseProcess" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" isExecutable="true">
   <bpmn:startEvent id="Start_BathhouseCycle" name="BathhouseAndLaundrySlotIntent ou Ronda Semanal de 15 Min Acionada"/>
   <bpmn:serviceTask id="Task_CaptureWasteHeatAndDwhr" name="Dominio B: Capturar Calor Residual &amp; Verificar Serpentina DWHR (dwhrEfficiencyMinBp &gt;= 5500)"/>
   <bpmn:serviceTask id="Task_MaintainHydrotherapyPools" name="Dominio B &amp; Scenario Sigma: Manter Piscinas a 313.150 mK &amp; Toalhas Scenario Nu (internalRentBcc == 0)"/>
@@ -85,5 +85,32 @@ flowchart TD
   <bpmn:serviceTask id="Task_NegativePressureBiocharVault" name="Dominio B, Beta &amp; Mu: Manter Camara &lt;= -25 Pa &amp; Exportar Lote de Biocarvao (storageVolumeCm3, transportMassMg)"/>
   <bpmn:parallelGateway id="Join_SanitationLoops" name="Ciclo Termodinamico &amp; de Nutrientes Fechado Verificado"/>
   <bpmn:endEvent id="End_BathhouseCycleComplete" name="Recuperacao Somatica &amp; Retorno Ecologico de Nutrientes Concluidos"/>
+</bpmn:process>
+```
+
+---
+
+## 4. Fluxo 4: *Luz de Varanda* (*Porchlight*) — Permuta Voluntária em $N$ Vias, Hospitalidade Anti-Airbnb & Escudo Sem Ágio Estágio 1 (`ZetaPorchlightDwellingSwapAndHospitalityProcess`)
+
+Compila `PorchlightDwellingSwapAndHospitalityIntent` (`PorchlightDwellingSwapAndConvivialHospitalityMontageV50`, `LENS-ZETA-PORCHLIGHT`, `/l6/zeta/porchlight`) através do **Cenário Zeta**, **Cenário Xi**, **Cenário Omicron**, **Cenário Psi**, **Cenário Beta** e **Cenário Sigma** — garantindo zero senhorio, zero economia de 5 estrelas, interruptor soberano do anfitrião, zero redução forçada de moradia, transições sem culpa entre co-moradores e sobreposição de Porto Seguro em `< 500 ms`:
+
+### Fragmento XML Executável BPMN 2.0 (`ZetaPorchlightDwellingSwapAndHospitalityProcess`)
+```xml
+<bpmn:process id="ZetaPorchlightDwellingSwapAndHospitalityProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_PorchlightIntent" name="PorchlightDwellingSwapAndHospitalityIntent Assinado via /l6/zeta/porchlight"/>
+  <bpmn:serviceTask id="Task_VerifyAntiLandlordAndR0Dark" name="Zeta: Verificar internalRentBcc == 0 no Livro-Contabil, subleaseProfitMarkupBcc == 0, r0InteriorSensorsPermitted == false &amp; landlordEvictionAndUnannouncedEntryBanned == true"/>
+  <bpmn:exclusiveGateway id="Gate_SafetyOverride" name="Ha Ameaca de Seguranca Domestica?"/>
+  <bpmn:serviceTask id="Task_OmicronSafeHarborBypass" name="Omicron &amp; Zeta: Executar SafeHarborSeveranceIntent &lt; 500 ms &amp; Rotacao de Chaves de Refugio Sem Fofoca"/>
+  <bpmn:serviceTask id="Task_MatchPorchRhythmAndSwapRing" name="Zeta, Omicron &amp; Psi: Aproximar Ritmo de Varanda com Animais Companheiros &amp; Anel Voluntario de Permuta N-Vias (forcedDownsizingOrEmptyNesterEvictionBanned == true)"/>
+  <bpmn:serviceTask id="Task_CheckAntiAirbnbAndHostToggle" name="Zeta &amp; Sigma: Impor starRatingAndHostReviewEconomyBanned == true, commercialShortTermRentalFlipBanned == true &amp; hostVoluntaryPorchlightToggleSovereign == true"/>
+  <bpmn:parallelGateway id="Fork_PhysicalAndConvivialExecution" name="Executar Reconfiguracao Kigumi, Mutirao de Mudanca &amp; Guarda Anti-Fiscalizacao"/>
+  <bpmn:serviceTask id="Task_XiKigumiAndBetaMovingBee" name="Xi &amp; Beta: Reconfigurar Divisorias Sanfona Kigumi Trilha 2 (track2InteriorInfillTelemetryEnabled == false) &amp; Despachar Mutirao de Triciclo (storageVolumeCm3, transportMassMg)"/>
+  <bpmn:serviceTask id="Task_PsiNoFaultAndSigmaWorkBee" name="Psi &amp; Sigma: Vincular GentleAmbientNormNudgeIntent Anti-Fiscalizacao, Transferencia Voluntaria Sem Culpa &amp; Mutiroes Domesticos 0-Token"/>
+  <bpmn:parallelGateway id="Join_PhysicalAndConvivialExecution" name="Transicao Luz de Varanda Verificada"/>
+  <bpmn:endEvent id="End_PorchlightSettled" name="Permuta Desmercantilizada, Hospitalidade Reciproca ou Aluguel Compartilhado Estagio 1 Sem Agio Ativo"/>
 </bpmn:process>
 ```

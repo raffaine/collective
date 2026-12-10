@@ -160,6 +160,38 @@ Allows a visiting traveler, musician (`Scenario Lambda`), or craftsperson (`Scen
 }
 ```
 
+### 2.5 `PorchlightDwellingSwapAndHospitalityIntent` (Montage 3 — *Porchlight* Voluntary Multi-Way Room-Swapping, Anti-Airbnb Hospitality & Stage 1 Shared-Lease Zero-Markup Shield)
+Executes `PorchlightDwellingSwapAndConvivialHospitalityMontageV50` via ***Porchlight*** (`LENS-ZETA-PORCHLIGHT`, `/l6/zeta/porchlight`), coordinating a voluntary 3-household same-block life-stage swap ring (`swapRingHouseholdCount: 3`, `forcedDownsizingOrEmptyNesterEvictionBanned: true`), Habraken Track-2 accordion *Kigumi* lock-offs (`Scenario Xi`, `track2InteriorInfillTelemetryEnabled: false`), anti-Airbnb reciprocal hosting (`starRatingAndHostReviewEconomyBanned: true`, `hostVoluntaryPorchlightToggleSovereign: true`, `voluntaryGuestStayTargetDays: 14`), companion-animal inclusive Porch Rhythm matching (`Scenario Omicron`/`Psi`, `noFaultGracefulMoveOutGuaranteed: true`, `karenBusybodyEscalationSuppressed: true`), `Scenario Beta` cargo-bike moving bees (`storageVolumeCm3: 2400000`, `transportMassMg: 480000000`), and Stage 1 legacy shared-lease zero-markup accounting (`subleaseProfitMarkupBcc: 0`, `l7PassThroughCostAuditTransparent: true`, `landlordEvictionAndUnannouncedEntryBanned: true`).
+
+```json
+{
+  "@context": "urn:cid:bafkreizeta33contextv50",
+  "id": "urn:uuid:2e01a009-4400-4000-8000-000000000009",
+  "type": ["PorchlightDwellingSwapAndHospitalityIntent", "PorchlightDwellingSwapAndConvivialHospitalityMontageV50"],
+  "internalRentBcc": 0,
+  "subleaseProfitMarkupBcc": 0,
+  "l7PassThroughCostAuditTransparent": true,
+  "commercialShortTermRentalFlipBanned": true,
+  "starRatingAndHostReviewEconomyBanned": true,
+  "forcedDownsizingOrEmptyNesterEvictionBanned": true,
+  "landlordEvictionAndUnannouncedEntryBanned": true,
+  "noFaultGracefulMoveOutGuaranteed": true,
+  "hostVoluntaryPorchlightToggleSovereign": true,
+  "companionAnimalInclusiveDwellingSupported": true,
+  "r0InteriorSensorsPermitted": false,
+  "track2InteriorInfillTelemetryEnabled": false,
+  "domesticCareTokenMinting": 0,
+  "karenBusybodyEscalationSuppressed": true,
+  "safeHarborOverrideMaxMs": 500,
+  "swapRingHouseholdCount": 3,
+  "voluntaryGuestStayTargetDays": 14,
+  "storageVolumeCm3": 2400000,
+  "transportMassMg": 480000000
+}
+```
+
+> **Mandatory Stage 4 Deterministic Read-Back (*Porchlight*):** Before co-signing any multi-way room swap, reciprocal guest invitation, or Stage 1 shared-lease zero-markup pact, each participant's local slate reads back: *"Zero internal rent (`0 BCC`), zero sublease markup (`0 BCC`), zero forced downsizing, zero 5-star host/guest scores, zero `$R_0$` interior or Track-2 layout telemetry, sovereign Porchlight off-toggle at any moment, no-fault graceful move-out guaranteed, and `< 500 ms` unilateral Safe-Harbor override active."*
+
 ---
 
 ## 3. Deterministic 3-Tier Layer 4 Solver Cascade (`SCN-ZETA-LODGE`)

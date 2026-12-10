@@ -48,6 +48,8 @@ Scenario Zeta enforces the **Architectural Boundary of Non-Representation (`R0_I
      * **`Scenario Beta`, `Scenario Gamma` & `Scenario Lambda` (Convivial Move-In & Cultural Hospitality):** Dispatches `Scenario Beta` cargo-trikes for furniture moves (`storageVolumeCm3`, `transportMassMg`), delivers warm `Scenario Gamma` housewarming tiffins, and hosts optional fireside concerts or talks (`SkillOfferingBarterIntent`) by visiting `Scenario Lambda`/`Iota` peers.
 3. **Montage 2 — The Thermodynamic Waste-Heat Cascade, Somatic Bathhouse & Closed-Loop Nutrient Montage (`zeta:ThermodynamicBathhouseAndNutrientMontageV50`):**
    * Chains **`Scenario Zero` / `Epsilon` / `Gamma` / `Theta`** ($55\text{–}65^\circ\mathrm{C}$ compute, oven, and foundry waste heat) $\to$ **`Scenario Zeta` Domain B Bathhouse & Copper `DWHR` ($\ge 5{,}500\,\mathrm{bp}$)** ($313{,}150\,\mathrm{mK}$ / $40.0^\circ\mathrm{C}$ hydrotherapy pools, $358{,}150\,\mathrm{mK}$ / $85.0^\circ\mathrm{C}$ cedar saunas, and ozone laundry for `Scenario Sigma` somatic recovery) $\to$ **`Scenario Nu`** (organic cotton towels/robes) $\to$ **72-Hour Constructed Wetlands (`wetlandHrtMinS >= 259200`) & $\le -25\,\mathrm{Pa}$ Biochar Vaults** $\to$ **`Scenario Beta` / `Mu` / `Eta`** (transporting cured biochar-struvite nutrient lots tracked by `storageVolumeCm3` and `transportMassMg` to biorefineries and syntropic orchards).
+4. **Montage 3 — The *Porchlight* Voluntary Dwelling-Swap, Anti-Airbnb Hospitality & Stage 1 Shared-Lease Shield Montage (`zeta:PorchlightDwellingSwapAndConvivialHospitalityMontageV50` — `LENS-ZETA-PORCHLIGHT`, `/l6/zeta/porchlight`):**
+   * Operationalizes everyday living across **`Scenario Zeta`** (zero-rent `CLT`/`TTC` stewardship, sovereign Porchlight hosting toggle, anti-landlord lock `landlordEvictionAndUnannouncedEntryBanned == true`, and Stage 1 legacy shared-lease zero-markup shield `subleaseProfitMarkupBcc == 0`), **`Scenario Xi`** (Habraken Track-2 accordion *Kigumi* partition walls & lock-off studios with `track2InteriorInfillTelemetryEnabled == false`), **`Scenario Omicron`** (chosen-kin household transitions, companion-animal inclusive dwellings `companionAnimalInclusiveDwellingSupported == true`, and `< 500 ms` `SafeHarborSeveranceIntent` override), **`Scenario Psi`** (Porch Rhythm matching, anti-Karen `GentleAmbientNormNudgeIntent` with `karenBusybodyEscalationSuppressed == true`, and `noFaultGracefulMoveOutGuaranteed == true`), **`Scenario Beta`** (*Wanderer* reciprocal guest stays & cargo-bike moving bees tracked by `storageVolumeCm3` and `transportMassMg`), and **`Scenario Sigma`** (rotational domestic Work-Bees with `domesticCareTokenMinting == 0` and guilt-free host rest).
 
 ---
 
@@ -88,6 +90,7 @@ flowchart TD
     "ZetaRegenerativeBathhouseNode": "zeta:ZetaRegenerativeBathhouseNode",
     "AdaptiveShelterAndHospitalityMontageV50": "zeta:AdaptiveShelterAndHospitalityMontageV50",
     "ThermodynamicBathhouseAndNutrientMontageV50": "zeta:ThermodynamicBathhouseAndNutrientMontageV50",
+    "PorchlightDwellingSwapAndConvivialHospitalityMontageV50": "zeta:PorchlightDwellingSwapAndConvivialHospitalityMontageV50",
     "EnvelopingBoundaryLeaseV50": "collective:EnvelopingBoundaryLeaseV50",
     "AnonymousShelterAndBathhouseSanctuaryPassV50": "zeta:AnonymousShelterAndBathhouseSanctuaryPassV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
@@ -99,7 +102,9 @@ flowchart TD
     "LodgingIntent": "zeta:LodgingIntent",
     "BathhouseAndLaundrySlotIntent": "zeta:BathhouseAndLaundrySlotIntent",
     "SkillOfferingBarterIntent": "zeta:SkillOfferingBarterIntent",
+    "PorchlightDwellingSwapAndHospitalityIntent": "zeta:PorchlightDwellingSwapAndHospitalityIntent",
     "internalRentBcc": { "@id": "zeta:internalRentBcc", "@type": "xsd:long" },
+    "subleaseProfitMarkupBcc": { "@id": "zeta:subleaseProfitMarkupBcc", "@type": "xsd:long" },
     "dailyUtilityBaselineMj": { "@id": "zeta:dailyUtilityBaselineMj", "@type": "xsd:long" },
     "standingRefugeReserveMinBp": { "@id": "zeta:standingRefugeReserveMinBp", "@type": "xsd:long" },
     "dwhrEfficiencyMinBp": { "@id": "zeta:dwhrEfficiencyMinBp", "@type": "xsd:long" },
@@ -107,7 +112,21 @@ flowchart TD
     "compostVaultMaxPressurePa": { "@id": "zeta:compostVaultMaxPressurePa", "@type": "xsd:long" },
     "bathhousePoolTempMk": { "@id": "zeta:bathhousePoolTempMk", "@type": "xsd:long" },
     "nightQuietCeilingCb": { "@id": "zeta:nightQuietCeilingCb", "@type": "xsd:long" },
+    "swapRingHouseholdCount": { "@id": "zeta:swapRingHouseholdCount", "@type": "xsd:long" },
+    "voluntaryGuestStayTargetDays": { "@id": "zeta:voluntaryGuestStayTargetDays", "@type": "xsd:long" },
+    "domesticCareTokenMinting": { "@id": "zeta:domesticCareTokenMinting", "@type": "xsd:long" },
+    "safeHarborOverrideMaxMs": { "@id": "zeta:safeHarborOverrideMaxMs", "@type": "xsd:long" },
     "r0InteriorSensorsPermitted": { "@id": "zeta:r0InteriorSensorsPermitted", "@type": "xsd:boolean" },
+    "track2InteriorInfillTelemetryEnabled": { "@id": "zeta:track2InteriorInfillTelemetryEnabled", "@type": "xsd:boolean" },
+    "l7PassThroughCostAuditTransparent": { "@id": "zeta:l7PassThroughCostAuditTransparent", "@type": "xsd:boolean" },
+    "commercialShortTermRentalFlipBanned": { "@id": "zeta:commercialShortTermRentalFlipBanned", "@type": "xsd:boolean" },
+    "starRatingAndHostReviewEconomyBanned": { "@id": "zeta:starRatingAndHostReviewEconomyBanned", "@type": "xsd:boolean" },
+    "forcedDownsizingOrEmptyNesterEvictionBanned": { "@id": "zeta:forcedDownsizingOrEmptyNesterEvictionBanned", "@type": "xsd:boolean" },
+    "landlordEvictionAndUnannouncedEntryBanned": { "@id": "zeta:landlordEvictionAndUnannouncedEntryBanned", "@type": "xsd:boolean" },
+    "noFaultGracefulMoveOutGuaranteed": { "@id": "zeta:noFaultGracefulMoveOutGuaranteed", "@type": "xsd:boolean" },
+    "hostVoluntaryPorchlightToggleSovereign": { "@id": "zeta:hostVoluntaryPorchlightToggleSovereign", "@type": "xsd:boolean" },
+    "companionAnimalInclusiveDwellingSupported": { "@id": "zeta:companionAnimalInclusiveDwellingSupported", "@type": "xsd:boolean" },
+    "karenBusybodyEscalationSuppressed": { "@id": "zeta:karenBusybodyEscalationSuppressed", "@type": "xsd:boolean" },
     "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
     "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" }
   }
@@ -177,5 +196,147 @@ zeta:BathhouseAndSanitationShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "Biochar composting vault pressure must be <= -25 Pa (negative pressure for 100% odor-free sanitation)."
+    ] .
+
+zeta:PorchlightDwellingSwapAndHospitalityShape a sh:NodeShape ;
+    sh:targetClass zeta:PorchlightDwellingSwapAndHospitalityIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path zeta:internalRentBcc ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Porchlight Anti-Landlord Invariant: internalRentBcc MUST equal 0."
+    ] ;
+    sh:property [
+        sh:path zeta:subleaseProfitMarkupBcc ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Stage 1 Shared-Lease Zero-Markup Shield: subleaseProfitMarkupBcc MUST equal 0."
+    ] ;
+    sh:property [
+        sh:path zeta:l7PassThroughCostAuditTransparent ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "External legacy lease/mortgage pass-through costs must remain 100% transparent to all housemates."
+    ] ;
+    sh:property [
+        sh:path zeta:commercialShortTermRentalFlipBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Anti-Airbnbification Invariant: Flipping community dwellings into commercial short-term rentals is strictly prohibited."
+    ] ;
+    sh:property [
+        sh:path zeta:starRatingAndHostReviewEconomyBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Convivial Hospitality Invariant: 5-star host/guest rating scores and chore-extortion are strictly prohibited."
+    ] ;
+    sh:property [
+        sh:path zeta:forcedDownsizingOrEmptyNesterEvictionBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Voluntary Swap Ring Invariant: Forced downsizing or empty-nester eviction is strictly prohibited."
+    ] ;
+    sh:property [
+        sh:path zeta:landlordEvictionAndUnannouncedEntryBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Anti-Landlord Invariant: Unilateral landlord eviction and unannounced R0 entry are constitutionally banned."
+    ] ;
+    sh:property [
+        sh:path zeta:noFaultGracefulMoveOutGuaranteed ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Co-Living Dignity Invariant: Irreconcilable housemate incompatibility must resolve via no-fault voluntary suite transfer."
+    ] ;
+    sh:property [
+        sh:path zeta:hostVoluntaryPorchlightToggleSovereign ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Host Sovereignty Invariant: Any household may toggle Porchlight hosting off at any moment with zero penalty."
+    ] ;
+    sh:property [
+        sh:path zeta:companionAnimalInclusiveDwellingSupported ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Porch Rhythm profiles must explicitly support companion-animal inclusive dwellings."
+    ] ;
+    sh:property [
+        sh:path zeta:r0InteriorSensorsPermitted ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "R0_INTERIOR_DARK Invariant: Interior dwelling sensors remain strictly prohibited."
+    ] ;
+    sh:property [
+        sh:path zeta:track2InteriorInfillTelemetryEnabled ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Habraken Track-2 Privacy Invariant: Demountable Kigumi partition layouts remain 100% local and unsurveilled."
+    ] ;
+    sh:property [
+        sh:path zeta:domesticCareTokenMinting ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Domestic Work-Bee Invariant: domesticCareTokenMinting MUST equal 0."
+    ] ;
+    sh:property [
+        sh:path zeta:karenBusybodyEscalationSuppressed ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Anti-Karen Invariant: Everyday hallway/kitchen micro-friction routes through Scenario Psi blame-free nudges."
+    ] ;
+    sh:property [
+        sh:path zeta:safeHarborOverrideMaxMs ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 500 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Safe-Harbor Override Invariant: Any safety threat must bypass to Scenario Omicron Safe-Harbor exit in <= 500 ms."
+    ] ;
+    sh:property [
+        sh:path zeta:swapRingHouseholdCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 2 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Voluntary room-swap rings require >= 2 mutually consenting households."
+    ] ;
+    sh:property [
+        sh:path zeta:voluntaryGuestStayTargetDays ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 90 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Reciprocal guest stay target window must be between 1 and 90 days (renewable by mutual host consent)."
     ] .
 ```

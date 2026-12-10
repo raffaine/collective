@@ -160,6 +160,38 @@ Permite que um viajante, músico (`Scenario Lambda`) ou artesão (`Scenario Kapp
 }
 ```
 
+### 2.5 `PorchlightDwellingSwapAndHospitalityIntent` (Montagem 3 — *Luz de Varanda*: Permuta Voluntária em $N$ Vias, Hospitalidade Anti-Airbnb & Escudo Sem Ágio Estágio 1)
+Executa `PorchlightDwellingSwapAndConvivialHospitalityMontageV50` via ***Luz de Varanda*** (*Porchlight* — `LENS-ZETA-PORCHLIGHT`, `/l6/zeta/porchlight`), coordenando um anel voluntário de permuta de 3 lares na mesma quadra (`swapRingHouseholdCount: 3`, `forcedDownsizingOrEmptyNesterEvictionBanned: true`), estúdios sanfona *Kigumi* Trilha 2 (`Scenario Xi`, `track2InteriorInfillTelemetryEnabled: false`), hospitalidade recíproca anti-Airbnb (`starRatingAndHostReviewEconomyBanned: true`, `hostVoluntaryPorchlightToggleSovereign: true`, `voluntaryGuestStayTargetDays: 14`), afinidade de Ritmo de Varanda com animais companheiros (`Scenario Omicron`/`Psi`, `noFaultGracefulMoveOutGuaranteed: true`, `karenBusybodyEscalationSuppressed: true`), mutirões de mudança em triciclos de carga do `Scenario Beta` (`storageVolumeCm3: 2400000`, `transportMassMg: 480000000`) e auditoria transparente sem ágio em aluguel compartilhado Estágio 1 (`subleaseProfitMarkupBcc: 0` no Livro-Contábil, `l7PassThroughCostAuditTransparent: true`, `landlordEvictionAndUnannouncedEntryBanned: true`).
+
+```json
+{
+  "@context": "urn:cid:bafkreizeta33contextv50",
+  "id": "urn:uuid:2e01a009-4400-4000-8000-000000000009",
+  "type": ["PorchlightDwellingSwapAndHospitalityIntent", "PorchlightDwellingSwapAndConvivialHospitalityMontageV50"],
+  "internalRentBcc": 0,
+  "subleaseProfitMarkupBcc": 0,
+  "l7PassThroughCostAuditTransparent": true,
+  "commercialShortTermRentalFlipBanned": true,
+  "starRatingAndHostReviewEconomyBanned": true,
+  "forcedDownsizingOrEmptyNesterEvictionBanned": true,
+  "landlordEvictionAndUnannouncedEntryBanned": true,
+  "noFaultGracefulMoveOutGuaranteed": true,
+  "hostVoluntaryPorchlightToggleSovereign": true,
+  "companionAnimalInclusiveDwellingSupported": true,
+  "r0InteriorSensorsPermitted": false,
+  "track2InteriorInfillTelemetryEnabled": false,
+  "domesticCareTokenMinting": 0,
+  "karenBusybodyEscalationSuppressed": true,
+  "safeHarborOverrideMaxMs": 500,
+  "swapRingHouseholdCount": 3,
+  "voluntaryGuestStayTargetDays": 14,
+  "storageVolumeCm3": 2400000,
+  "transportMassMg": 480000000
+}
+```
+
+> **Leitura Determinística Obrigatória Estágio 4 (*Luz de Varanda*):** Antes de co-assinar qualquer permuta em $N$ vias, convite de hospedagem recíproca ou pacto sem ágio de aluguel compartilhado Estágio 1, a lousa local de cada participante exibe: *"Zero aluguel interno (`0 BCC` no Livro-Contábil), zero ágio de sublocação (`0 BCC`), zero redução forçada de moradia, zero notas de 5 estrelas, zero telemetria interna `$R_0$` ou de layout Trilha 2, desligamento soberano da Luz de Varanda a qualquer momento, transferência voluntária sem culpa garantida e sobreposição unilateral de Porto Seguro em `< 500 ms` ativa."*
+
 ---
 
 ## 3. Cascata Determinística de 3 Níveis do Solver da Camada 4 (`SCN-ZETA-LODGE`)
