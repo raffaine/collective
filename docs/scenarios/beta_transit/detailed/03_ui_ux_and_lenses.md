@@ -99,6 +99,29 @@ Scenario Beta projects its Layer 6 human surface across two specialized lenses a
 +----------------------------------------------------------------------------------------------------+
 ```
 
+### 2.5 ***Wanderer*** — Personal & Group Natural/Human Landscape Explorer Lens (`<beta-wanderer-landscape-lens>`, `/l6/beta/wanderer`)
+```text
++----------------------------------------------------------------------------------------------------+
+| [COLLECTIVE L6] WANDERER — NATURAL & HUMAN LANDSCAPE EXPLORER              [/l6/beta/wanderer]    |
+| Mode: [ ( ) Solo Roam | (•) Group Excursion (6) ]  |  GPS Breadcrumbs: BANNED | Flash Write: 0 B   |
+| Landscape Layers: [x] Natural (Scenario Eta)  [x] Human/Cultural (Scenario Lambda)  [x] Quiet Zones|
++-------------------------------------------------+--------------------------------------------------+
+| OFFLINE BIOREGIONAL TOPOGRAPHIC & CULTURAL MAP  | WAYPOINT & ACCESSIBILITY FIELD CARD              |
+|                                                 |                                                  |
+|   /\  North Ridge Old-Growth (Mother-Tree [Q])  | [1] Creekside Kigumi Bridge & Mural (Human/Lam)  |
+|  /  \~~~ Potable Spring #2 ~~~[Forage <=25%]    |     • Slope: 420 bp (Step-Free OK) | 44.0 dBA    |
+|  |  * Old Mill Hearth & Bakery (Gamma)          |     • Oral History: Elder & Migrant Audio (3m)   |
+|  |  o Acoustic Plaza & Jukebox Soundscape (Lam) |     • Jukebox Valley Track: "Choro da Serra"     |
+|  \______ Valley Trail (Max Slope 780 bp OK) ___ |                                                  |
+|                                                 | [2] Cedar Grove & Wild Chanterelle Loop (Eta)    |
+|  Ecological Carrying Capacity (k >= 5): CALM    |     • Foraging Gauge: 1,400 / 2,500 bp [OPEN]    |
+|  (Zero Star Ratings | Zero Viral Hotspots)      |     • Mother-Tree Nesting Corridor: 80m Buffer   |
++-------------------------------------------------+--------------------------------------------------+
+| [ Compose Beta/Alpha/Gamma Group Pack ] [ Save Sketch to R0 Pocket Drive ] [ Print Rag-Paper Card ]|
+| [ Offline Piper TTS Audio Wayfinding ]  [ Zeroize Volatile RAM Session on Exit ]                   |
++----------------------------------------------------------------------------------------------------+
+```
+
 ---
 
 ## 3. Custom WebComponents Catalog
@@ -108,6 +131,7 @@ Scenario Beta projects its Layer 6 human surface across two specialized lenses a
 | **`<beta-artery-genesis-wizard>`** | `NodeGenesisIntent` | Walks founders through Pathway A (`LOCAL_MESH_SEED`) or Pathway B (`LEGACY_BEACON_BOOTSTRAP`), binding the Street Lane & Charging Depot `EnvelopingBoundaryLeaseV50`, calibrating the $\ge 8{,}000\,\mathrm{bp}$ river weir interlock, provisioning Domain C kneeling shuttles and GPS-free *bakfiets*/wheelchairs, and enabling Pathway 4 `R0_GUEST` mobility/delivery sanctuary passes. |
 | **`<beta-passenger-mobility-lens>`** | `PassengerMobilityIntent` & `SharedMobilityCustodyIntent` | Renders real-time kneeling passenger shuttle and solar ferry arrivals, wheelchair ramp (`<= 833 bp`) and sensory-calm cabin (`<= 5,500 cB`) availability, perimeter commuter-rail `GTFS-RT` transfer buffers, one-tap **Human Dignity Single-Rider Priority Dispatch** (`accessibilityPriorityOverride: true`, `0 BCC`), and GPS-free shared *bakfiets*/e-bike/wheelchair crib status (`gpsTrackingHardwareInstalled: false`). |
 | **`<beta-roaming-montage-composer>`** | `VehicleCustodyLeaseIntent` & `ConvivialExcursionMontageV50` | Composes open-horizon free-roaming vehicle and trail-bike leases (`ELECTRIC_FAMILY_TRAIL_WAGON` + `HITCH_4_BIKE_TRAIL_RACK`) with `Scenario Alpha` camping gear (`ToolCustodyLeaseIntent`), `Scenario Gamma` trail provisions (`TrailProvisionPackIntent`), and `Scenario Eta` offline topographic maps; verifies trunk packing (`storageVolumeCm3`, `transportMassMg`) and hardware `PHYSICALLY_OPEN_CIRCUIT` Faraday GNSS privacy (`ROAM_FREE_ZERO_GPS_TELEMETRY_R0`). |
+| **`<beta-wanderer-landscape-lens>`** | `WandererLandscapeExplorationIntent` & `WandererLandscapeExplorationMontageV50` | Personal (`SOLO_CONTEMPLATIVE_ROAM`) or group (`GROUP_CONVIVIAL_EXCURSION`) offline explorer for natural (`Scenario Eta`) and human (`Scenario Lambda`) landscapes: combines contour maps, flora/fauna guides, Mother-Tree sanctuaries, architectural/mural walks, `Jukebox`/`Sarau` soundscapes, elder/migrant oral histories, `ADA`/`NBR 9050` terrain slopes, and printable `Iota` rag-paper cards with `gpsBreadcrumbTrackingBanned == true`, `smartphonePermanentStorageForbidden == true`, and `overtourismViralHotspotRankingBanned == true`. |
 | **`<beta-cvrp-volumetric-packer>`** | `FreightCourierIntent` & `CargoManifestLotV50` | Visualizes 3D Euro-tote and trailer loading across `storageVolumeCm3`, `boundingBoxXUm/YUm/ZUm`, and `transportMassMg`—combining Scenario Alpha `RAW_FEEDSTOCK` spools, `DEVELOPED_INTERMEDIATE` pre-cut wood blanks, and `FINISHED_DURABLE_ARTIFACT` composite assemblies with Scenario Gamma cold/hot tiffins at $\eta_{\mathrm{route}} \ge 6{,}000\,\mathrm{bp}$. |
 | **`<beta-no-transit-polygon-editor>`** | `NoTransitPolygonAmendment` | Lets constituent neighborhood assemblies ($N_p$) draw and ratify quiet sanctuary polygons around childcare pods (`Delta`), rest suites (`Sigma`), and wildlife corridors (`Eta`), previewing alternate cargo-trike paths and emergency ambulance / wheelchair-shuttle override gates. |
 | **`<beta-red-lever-intertie-panel>`** | `ExergyIntertieIntent` & `HydroTransferIntent` | Displays real-time $48\,\mathrm{V}/380\,\mathrm{V}$ DC sharing, $R_0$ survival battery floor (`>= 3,000 bp`), $\ge 8{,}000\,\mathrm{bp}$ river instream flow preservation, and `< 5 ms` Mechanical Red-Lever physical islanding verification. |

@@ -419,3 +419,52 @@ $$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot
   > *• **Agrupamento Multi-WAN & Colapso de 86,50% no Custo Mensal:** Agrupando `3` links simétricos de fibra/satélite (`3.000 Mbps` / `3,0 Gbps` de banda agregada) entre `24` domicílios do bairro sobre uma malha `OpenWRT` / `B.A.T.M.A.N.-adv` (`802.11s`) Wi-Fi 6E/7 e `60 GHz` (`802.11ay`)—derrubando a conta mensal de internet por família em `86,50%` (`8.650 bp` >= piso de `8.000 bp`).*
   > *• **Latência Ultrabaixa Determinística `CAKE` Anti-Bufferbloat (`<= 5 ms`) & Cache LAN Local do `Cenário Zero`:** O escalonador `CAKE` (`triple-isolate` com justiça estrita por domicílio) mantém a variação de latência no percentil 99 sob saturação máxima em `+4 ms` (`6 ms` em repouso -> `10 ms` sob carga máxima), enquanto o cache LAN local endereçado por conteúdo de `16,0 TB` atende `64,00%` (`6.400 bp`) das transferências de dados/pacotes do `Cenário Zero` (`PaaS`/`SaaS`) e acervos do `Cenário Iota` localmente a `10 Gbps` (`< 1 ms` de latência LAN, `dataTransferForScenarioZeroEnabled: true`).*
   > *• **Isolamento Físico Dual-VLAN & Blindagem WireGuard contra DPI:** `0` vazamento de pacotes entre redes (`vlanCrossLeakagePacketsCount: 0`) separando a `VLAN 30` (Intranet Soberana dos Comuns $100\%$ isolada) da `VLAN 40` (DMZ de Saída Compartilhada para a Internet + Wi-Fi aberto de calçada para o santuário `R0_GUEST`), com todo o tráfego externo roteado por túneis multi-salto `WireGuard` + `DoH` (`ispDeepPacketInspectionBlinded: true`)."*
+
+---
+
+### 3.9 `WandererLandscapeExplorationIntent` & `WandererLandscapeExplorationMontageV50` (***Wanderer*** — Explorador Pessoal e em Grupo de Paisagens Naturais e Humanas `/l6/beta/wanderer`)
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000209",
+  "type": "WandererLandscapeExplorationIntent",
+  "montageType": "WandererLandscapeExplorationMontageV50",
+  "lensId": "LENS-BETA-LAMBDA-ETA-WANDERER",
+  "lensRoute": "/l6/beta/wanderer",
+  "wandererPartyMode": "GROUP_CONVIVIAL_EXCURSION",
+  "landscapeDomainMode": "BLENDED_BIOREGIONAL_TRAVERSE",
+  "partySizeCount": 6,
+  "gpsBreadcrumbTrackingBanned": true,
+  "zeroLocationHistoryCloudTelemetryVerified": true,
+  "smartphonePermanentStorageForbidden": true,
+  "overtourismViralHotspotRankingBanned": true,
+  "motherTreeAndWildlifeSanctuaryRespected": true,
+  "noTransitQuietZonesRespected": true,
+  "offlineVectorAndRagPaperMapReady": true,
+  "stepFreeAccessibleRouteMetadataIncluded": true,
+  "maxTrailSlopeBp": 780,
+  "ambientAcousticMaxCb": 4800,
+  "kAnonymityEcologicalLoadThreshold": 5,
+  "backedNaturalLandscapeLayerEta": {
+    "watershedContourPackCid": "bafybeietawatershedcontoursandfloraofflinev50",
+    "motherTreeSanctuaryPolygonsEnforced": true,
+    "ethicalForagingCapMaxBp": 2500,
+    "potableSpringWaypointsCount": 4,
+    "offlineAlexandriaFieldGuideCid": "bafybeiiotaalexandriabotanyandbirdsguidev50"
+  },
+  "backedHumanLandscapeLayerLambda": {
+    "culturalWalkAndHeritagePackCid": "bafybeilambdaheritagearchitectureandmuralsv50",
+    "jukeboxBioregionalSoundscapePlaylistCid": "bafybeisaraubioregionalvalleysoundscapev50",
+    "elderAndMigrantOralHistoryAudioCount": 12,
+    "convivialHearthAndBathhouseWaypointsCount": 5
+  },
+  "linkedConvivialExcursionMontageId": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000207",
+  "storageVolumeCm3": 210000,
+  "transportMassMg": 52500000
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Abrindo ***Wanderer*** (`/l6/beta/wanderer`, `LENS-BETA-LAMBDA-ETA-WANDERER`) em modo `GROUP_CONVIVIAL_EXCURSION` para `6` exploradores em uma `BLENDED_BIOREGIONAL_TRAVERSE` (`maxTrailSlopeBp: 780` <= `833 bp` acessível `ABNT NBR 9050`; `ambientAcousticMaxCb: 48,0 dBA`):*
+  > *• **Paisagem Natural (`Cenário Eta`):** Carregadas curvas de nível da bacia, `4` nascentes potáveis, guia offline de botânica e aves do `Cenário Iota`, medidores éticos de coleta `<= 25%` e corredores silenciosos de `Santuário da Árvore-Mãe`.*
+  > *• **Paisagem Humana (`Cenário Lambda`):** Carregados pontos de arquitetura vernácula e murais, `12` histórias orais multilíngues de idosos e migrantes, `5` cozinhas/casas de banho abertas e a paisagem sonora biorregional do `Jukebox`/`Sarau`.*
+  > *• **Zero Vigilância & Anti-Superturismo:** `0` rastro GPS (`gpsBreadcrumbTrackingBanned: true`), `0` gravação flash em smartphone (`smartphonePermanentStorageForbidden: true`, RAM volátil / drive de bolso `LocalFirstR0PersonalPocketDriveV50` + cartão de trilha em papel de trapo) e `0` rankings virais de superturismo (`overtourismViralHotspotRankingBanned: true`)."*

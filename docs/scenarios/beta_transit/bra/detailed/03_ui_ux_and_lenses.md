@@ -99,6 +99,29 @@ O Cenário Beta projeta sua superfície humana da Camada 6 em duas lentes especi
 +----------------------------------------------------------------------------------------------------+
 ```
 
+### 2.5 ***Wanderer*** — Lente Exploradora Pessoal e em Grupo de Paisagens Naturais e Humanas (`<beta-wanderer-landscape-lens>`, `/l6/beta/wanderer`)
+```text
++----------------------------------------------------------------------------------------------------+
+| [O COLETIVO L6] WANDERER — EXPLORADOR DE PAISAGENS NATURAIS E HUMANAS      [/l6/beta/wanderer]    |
+| Modo: [ ( ) Solo Contemplativo | (•) Grupo (6) ]  |  Rastro GPS: PROIBIDO | Flash Celular: 0 B     |
+| Camadas: [x] Natural (Cenario Eta)  [x] Humana/Cultural (Cenario Lambda)  [x] Zonas Silenciosas    |
++-------------------------------------------------+--------------------------------------------------+
+| MAPA TOPOGRAFICO & CULTURAL BIORREGIONAL OFFLINE| CARTAO DE CAMPO & ACESSIBILIDADE                 |
+|                                                 |                                                  |
+|   /\  Serra Norte Mata Primaria (Arvore-Mae [Q])| [1] Ponte Kigumi do Riacho & Mural (Humana/Lam)  |
+|  /  \~~~ Nascente Potavel #2 ~~~[Coleta <=25%]  |     • Rampa: 420 bp (NBR 9050 OK) | 44,0 dBA     |
+|  |  * Moinho Antigo & Padaria (Gama)            |     • Historia Oral: Anciaos & Migrantes (3m)    |
+|  |  o Praca Acustica & Trilha Jukebox (Lambda)  |     • Faixa Jukebox do Vale: "Choro da Serra"    |
+|  \______ Trilha do Vale (Max 780 bp OK) _______ |                                                  |
+|                                                 | [2] Bosque de Araucarias & Nascentes (Eta)       |
+|  Capacidade de Carga Ecologica (k >= 5): CALMA  |     • Coleta Silvestre: 1.400 / 2.500 bp [ABERTA]|
+|  (Zero Estrelas | Zero Pontos Virais)           |     • Corredor de Nidificacao: Margem de 80 m    |
++-------------------------------------------------+--------------------------------------------------+
+| [ Montar Pacote Beta/Alfa/Gama ]  [ Salvar Caderno no Drive R0 ]  [ Imprimir Cartao Papel Trapo ]  |
+| [ Orientacao por Voz Offline Piper TTS ]  [ Zerar RAM Volatil ao Encerrar ]                        |
++----------------------------------------------------------------------------------------------------+
+```
+
 ---
 
 ## 3. Catálogo de WebComponents Customizados
@@ -108,6 +131,7 @@ O Cenário Beta projeta sua superfície humana da Camada 6 em duas lentes especi
 | **`<beta-artery-genesis-wizard>`** | `NodeGenesisIntent` | Guia os fundadores pela Via A (`LOCAL_MESH_SEED`) ou Via B (`LEGACY_BEACON_BOOTSTRAP`), vinculando a concessão `EnvelopingBoundaryLeaseV50` de Via Pública & Pátio de Recarga, calibrando o intertravamento de $\ge 8.000\,\mathrm{bp}$ do vertedouro do rio, provisionando micro-vans ajoelháveis e *bakfiets*/cadeiras de rodas sem GPS do Domínio C e ativando os passes de santuário Via 4 (`R0_GUEST`). |
 | **`<beta-passenger-mobility-lens>`** | `PassengerMobilityIntent` & `SharedMobilityCustodyIntent` | Exibe chegadas em tempo real de micro-vans ajoelháveis e barcos solares, disponibilidade de rampa (`<= 833 bp` conforme `ABNT NBR 9050`) e cabine sensorialmente calma (`<= 5.500 cB`), margem de conexão com trem regional via diodo `GTFS-RT`, acionamento em um toque de **Despacho Prioritário para Passageiro Único** (`accessibilityPriorityOverride: true`, `0 BCC`) e status do bicicletário sem GPS (`gpsTrackingHardwareInstalled: false`). |
 | **`<beta-roaming-montage-composer>`** | `VehicleCustodyLeaseIntent` & `ConvivialExcursionMontageV50` | Compõe concessões em comodato de veículos e bicicletas de trilha para livre vagar (`ELECTRIC_FAMILY_TRAIL_WAGON` + `HITCH_4_BIKE_TRAIL_RACK`) com equipamentos de camping do `Cenário Alfa` (`ToolCustodyLeaseIntent`), provisões de trilha do `Cenário Gama` (`TrailProvisionPackIntent`) e mapas topográficos offline do `Cenário Eta`; verifica o volume do porta-malas (`storageVolumeCm3`, `transportMassMg`) e a chave física Faraday `PHYSICALLY_OPEN_CIRCUIT` (`ROAM_FREE_ZERO_GPS_TELEMETRY_R0`). |
+| **`<beta-wanderer-landscape-lens>`** | `WandererLandscapeExplorationIntent` & `WandererLandscapeExplorationMontageV50` | Explorador offline pessoal (`SOLO_CONTEMPLATIVE_ROAM`) ou em grupo (`GROUP_CONVIVIAL_EXCURSION`) para paisagens naturais (`Cenário Eta`) e humanas (`Cenário Lambda`): une mapas topográficos, guias de flora/fauna, Santuários da Árvore-Mãe, percursos arquitetônicos/murais, paisagens sonoras `Jukebox`/`Sarau`, histórias orais de idosos/migrantes, declividades `ABNT NBR 9050` e cartões impressos em papel de trapo (`Iota`) com `gpsBreadcrumbTrackingBanned == true`, `smartphonePermanentStorageForbidden == true` e `overtourismViralHotspotRankingBanned == true`. |
 | **`<beta-cvrp-volumetric-packer>`** | `FreightCourierIntent` & `CargoManifestLotV50` | Visualiza o carregamento 3D de caixas Euro-tote e reboques combinando `storageVolumeCm3`, `boundingBoxXUm/YUm/ZUm` e `transportMassMg`—integrando carretéis `RAW_FEEDSTOCK`, blocos de madeira já pré-cortados `DEVELOPED_INTERMEDIATE` e montagens compostas `FINISHED_DURABLE_ARTIFACT` do Cenário Alfa com as marmitas frias/quentes do Cenário Gama a $\eta_{\mathrm{route}} \ge 6.000\,\mathrm{bp}$. |
 | **`<beta-no-transit-polygon-editor>`** | `NoTransitPolygonAmendment` | Permite às assembleias de quadra constituintes ($N_p$) desenhar e ratificar polígonos silenciosos de santuário ao redor de cirandas infantis (`Delta`), quartos de descanso (`Sigma`) e corredores de fauna (`Eta`), simulando rotas alternativas de carga e portões de emergência para ambulâncias e micro-vans acessíveis. |
 | **`<beta-red-lever-intertie-panel>`** | `ExergyIntertieIntent` & `HydroTransferIntent` | Exibe em tempo real a partilha CC $48\,\mathrm{V}/380\,\mathrm{V}$, o piso de bateria de sobrevivência em $R_0$ (`>= 3.000 bp`), a preservação de $\ge 8.000\,\mathrm{bp}$ da vazão do rio e a verificação de ilhamento físico `< 5 ms` da Alavanca Vermelha Mecânica. |

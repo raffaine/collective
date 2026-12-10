@@ -419,3 +419,52 @@ $$\mathcal{F}_{\mathrm{beta}} = \frac{2500 \cdot S_{\mathrm{route}} + 2000 \cdot
   > *• **Multi-WAN Pooling & 86.50% Cost Collapse:** Pooling `3` symmetric fiber/LEO uplinks (`3,000 Mbps` / `3.0 Gbps` aggregate bandwidth) across `24` neighborhood households over an `OpenWRT` / `B.A.T.M.A.N.-adv` (`802.11s`) Wi-Fi 6E/7 & `60 GHz` (`802.11ay`) mesh—slashing per-household monthly internet bills by `86.50%` (`8,650 bp` >= `8,000 bp` floor).*
   > *• **Deterministic `CAKE` Anti-Bufferbloat Low Latency (`<= 5 ms`) & Local `Scenario Zero` CID Cache:** `CAKE` (`triple-isolate` per-host fair queueing) holds 99th-percentile loaded latency jitter to `+4 ms` (`6 ms` unloaded -> `10 ms` under full saturation), while the local `16.0 TB` content-addressed LAN cache serves `64.00%` (`6,400 bp`) of `Scenario Zero` (`PaaS`/`SaaS`) software/data transfers and `Scenario Iota` media locally at `10 Gbps` (`< 1 ms` LAN latency, `dataTransferForScenarioZeroEnabled: true`).*
   > *• **Hardware Dual-VLAN Air-Gap & WireGuard DPI Shielding:** `0` packet cross-leakage (`vlanCrossLeakagePacketsCount: 0`) between `VLAN 30` (100% air-gapped Sovereign Commons Intranet) and `VLAN 40` (Shared Internet Egress DMZ + free `R0_GUEST` street sanctuary Wi-Fi), with all external traffic routed through multi-hop cooperative `WireGuard` + `DoH` tunnels (`ispDeepPacketInspectionBlinded: true`)."*
+
+---
+
+### 3.9 `WandererLandscapeExplorationIntent` & `WandererLandscapeExplorationMontageV50` (***Wanderer*** — Personal & Group Natural/Human Landscape Explorer `/l6/beta/wanderer`)
+```json
+{
+  "@context": "urn:cid:bafkreibeta33contextv50",
+  "id": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000209",
+  "type": "WandererLandscapeExplorationIntent",
+  "montageType": "WandererLandscapeExplorationMontageV50",
+  "lensId": "LENS-BETA-LAMBDA-ETA-WANDERER",
+  "lensRoute": "/l6/beta/wanderer",
+  "wandererPartyMode": "GROUP_CONVIVIAL_EXCURSION",
+  "landscapeDomainMode": "BLENDED_BIOREGIONAL_TRAVERSE",
+  "partySizeCount": 6,
+  "gpsBreadcrumbTrackingBanned": true,
+  "zeroLocationHistoryCloudTelemetryVerified": true,
+  "smartphonePermanentStorageForbidden": true,
+  "overtourismViralHotspotRankingBanned": true,
+  "motherTreeAndWildlifeSanctuaryRespected": true,
+  "noTransitQuietZonesRespected": true,
+  "offlineVectorAndRagPaperMapReady": true,
+  "stepFreeAccessibleRouteMetadataIncluded": true,
+  "maxTrailSlopeBp": 780,
+  "ambientAcousticMaxCb": 4800,
+  "kAnonymityEcologicalLoadThreshold": 5,
+  "backedNaturalLandscapeLayerEta": {
+    "watershedContourPackCid": "bafybeietawatershedcontoursandfloraofflinev50",
+    "motherTreeSanctuaryPolygonsEnforced": true,
+    "ethicalForagingCapMaxBp": 2500,
+    "potableSpringWaypointsCount": 4,
+    "offlineAlexandriaFieldGuideCid": "bafybeiiotaalexandriabotanyandbirdsguidev50"
+  },
+  "backedHumanLandscapeLayerLambda": {
+    "culturalWalkAndHeritagePackCid": "bafybeilambdaheritagearchitectureandmuralsv50",
+    "jukeboxBioregionalSoundscapePlaylistCid": "bafybeisaraubioregionalvalleysoundscapev50",
+    "elderAndMigrantOralHistoryAudioCount": 12,
+    "convivialHearthAndBathhouseWaypointsCount": 5
+  },
+  "linkedConvivialExcursionMontageId": "urn:uuid:8b22c301-5520-4d8a-9c02-000000000207",
+  "storageVolumeCm3": 210000,
+  "transportMassMg": 52500000
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Launching ***Wanderer*** (`/l6/beta/wanderer`, `LENS-BETA-LAMBDA-ETA-WANDERER`) in `GROUP_CONVIVIAL_EXCURSION` mode for `6` explorers along a `BLENDED_BIOREGIONAL_TRAVERSE` (`maxTrailSlopeBp: 780` <= `833 bp` ADA/NBR 9050 step-free accessible; `ambientAcousticMaxCb: 48.0 dBA`):*
+  > *• **Natural Landscape (`Scenario Eta`):** Loaded offline watershed contours, `4` potable springs, `Scenario Iota` botany/bird field guide, `<= 25%` ethical foraging gauges, and `Mother-Tree Sanctuary` quiet corridors.*
+  > *• **Human Landscape (`Scenario Lambda`):** Loaded vernacular architecture & mural waypoints, `12` multilingual elder/migrant oral histories, `5` open hearth/bathhouse stops, and the valley's `Jukebox`/`Sarau` bioregional soundscape.*
+  > *• **Zero Surveillance & Anti-Overtourism:** `0` GPS breadcrumbs (`gpsBreadcrumbTrackingBanned: true`), `0` smartphone flash writes (`smartphonePermanentStorageForbidden: true`, ephemeral RAM / carried `LocalFirstR0PersonalPocketDriveV50` + printable rag-paper trail card), and `0` viral hotspot rankings (`overtourismViralHotspotRankingBanned: true`)."*

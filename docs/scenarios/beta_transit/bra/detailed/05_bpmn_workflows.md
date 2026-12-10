@@ -380,3 +380,72 @@ flowchart TD
   </process>
 </definitions>
 ```
+
+---
+
+### 2.6 Fluxo da Lente ***Wanderer*** — Explorador Pessoal e em Grupo de Paisagens Naturais e Humanas (`BetaLambdaEtaWandererExplorationProcess`)
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
+             xmlns:collective="https://schema.collective.org/v5/bpmn"
+             xmlns:col="https://w3id.org/collective/v1/"
+             id="Definitions_BetaWanderer_v33"
+             targetNamespace="https://schema.collective.org/v5/beta/bpmn">
+
+  <process id="BetaLambdaEtaWandererExplorationProcess"
+           name="Wanderer Explorador Pessoal e em Grupo de Paisagens Naturais e Humanas (Beta + Lambda + Eta)"
+           isExecutable="true"
+           col:zeroFloatVerified="true">
+    <extensionElements>
+      <collective:invariants floatAllowed="false" gpsBreadcrumbTrackingBanned="true" overtourismViralHotspotRankingBanned="true" smartphonePermanentStorageForbidden="true" />
+    </extensionElements>
+
+    <startEvent id="Start_WandererIntent" name="Abrir Lente Wanderer (/l6/beta/wanderer) com WandererLandscapeExplorationIntent" />
+
+    <parallelGateway id="Gw_LoadLandscapeLayers" name="Carregar Camadas Offline Natural (Eta) &amp; Humana (Lambda) em RAM Volátil / Drive de Bolso" />
+    <sequenceFlow id="Flow_W01" sourceRef="Start_WandererIntent" targetRef="Gw_LoadLandscapeLayers" />
+
+    <serviceTask id="Task_EtaLoadNaturalLandscape"
+                 name="Cenário Eta: Carregar Curvas Topográficas da Bacia, Guias de Flora/Fauna, Nascentes Potáveis, Medidores de Coleta &lt;= 2500 bp &amp; Santuários da Árvore-Mãe"
+                 collective:daemon="col-librariand" />
+    <sequenceFlow id="Flow_W02_Eta" sourceRef="Gw_LoadLandscapeLayers" targetRef="Task_EtaLoadNaturalLandscape" />
+
+    <serviceTask id="Task_LambdaLoadHumanLandscape"
+                 name="Cenário Lambda: Carregar Percursos de Patrimônio &amp; Murais, Histórias Orais de Anciãos/Migrantes, Lareiras Abertas &amp; Paisagens Sonoras Jukebox/Sarau"
+                 collective:daemon="col-librariand" />
+    <sequenceFlow id="Flow_W02_Lambda" sourceRef="Gw_LoadLandscapeLayers" targetRef="Task_LambdaLoadHumanLandscape" />
+
+    <serviceTask id="Task_BetaVerifyAccessibilityAndQuietZones"
+                 name="Cenário Beta: Anexar Metadados SI de Acessibilidade (maxTrailSlopeBp NBR 9050, Piso, Piper TTS/Braille), Zonas Silenciosas No-Transit &amp; Sinais de Carga Ecológica k &gt;= 5"
+                 collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_W02_Beta" sourceRef="Gw_LoadLandscapeLayers" targetRef="Task_BetaVerifyAccessibilityAndQuietZones" />
+
+    <parallelGateway id="Gw_JoinLandscapeLayers" name="Unir Pacote Offline de Paisagem" />
+    <sequenceFlow id="Flow_W03_Eta" sourceRef="Task_EtaLoadNaturalLandscape" targetRef="Gw_JoinLandscapeLayers" />
+    <sequenceFlow id="Flow_W03_Lambda" sourceRef="Task_LambdaLoadHumanLandscape" targetRef="Gw_JoinLandscapeLayers" />
+    <sequenceFlow id="Flow_W03_Beta" sourceRef="Task_BetaVerifyAccessibilityAndQuietZones" targetRef="Gw_JoinLandscapeLayers" />
+
+    <exclusiveGateway id="Gw_SoloOrGroupExcursion" name="Modo Solo Contemplativo ou Excursão Convivial em Grupo?" />
+    <sequenceFlow id="Flow_W04" sourceRef="Gw_JoinLandscapeLayers" targetRef="Gw_SoloOrGroupExcursion" />
+
+    <serviceTask id="Task_ComposeGroupExcursionMontage"
+                 name="Modo Grupo: Compor ConvivialExcursionMontageV50 (Frota Sem GPS Beta + Equipamentos Alfa + Provisões Gama)"
+                 collective:daemon="col-orchestratord" />
+    <sequenceFlow id="Flow_W05_Group" name="GROUP_CONVIVIAL_EXCURSION" sourceRef="Gw_SoloOrGroupExcursion" targetRef="Task_ComposeGroupExcursionMontage" />
+
+    <userTask id="Task_RoamLandscapeZeroSurveillance"
+              name="Explorar Paisagens Naturais &amp; Humanas com Zero Rastro GPS (Caderno Opcional no Drive de Bolso R0 ou Cartão Impresso em Papel de Trapo Iota)"
+              collective:daemon="col-commonsd" />
+    <sequenceFlow id="Flow_W05_Solo" name="SOLO_CONTEMPLATIVE_ROAM" sourceRef="Gw_SoloOrGroupExcursion" targetRef="Task_RoamLandscapeZeroSurveillance" />
+    <sequenceFlow id="Flow_W06" sourceRef="Task_ComposeGroupExcursionMontage" targetRef="Task_RoamLandscapeZeroSurveillance" />
+
+    <serviceTask id="Task_ZeroizeRamSession"
+                 name="Zerar Sessão Efêmera em RAM Móvel &amp; Preservar Zero Histórico de Localização na Nuvem"
+                 collective:daemon="col-kmsd" />
+    <sequenceFlow id="Flow_W07" sourceRef="Task_RoamLandscapeZeroSurveillance" targetRef="Task_ZeroizeRamSession" />
+
+    <endEvent id="End_WandererComplete" name="Exploração de Paisagem Concluída no Livro-Contábil com Zero Vigilância &amp; Zero Superturismo" />
+    <sequenceFlow id="Flow_W08" sourceRef="Task_ZeroizeRamSession" targetRef="End_WandererComplete" />
+  </process>
+</definitions>
+```
