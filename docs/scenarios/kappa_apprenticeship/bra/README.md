@@ -164,3 +164,10 @@ Quando uma baia sazonal de treinamento ou guilda de ofício funde-se em um campu
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** (tarefas iniciais não-supervisionadas Tier-0 & tarefas de chave dupla co-assinadas pelo mentor Tier-1 do Pilar II). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope da Baia de Treinamento** (`7.500 cB`, concessão de potência com intertravamento `mW`, coleira BLE de mentor $\le 2.000\,\mathrm{mm}$). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Vitrine canônica do **Pilar II (`collective:WorkCapabilityMatrix`)**: resolve o paradoxo de partida a frio $R_i=0$ via tarefas de **Retrofit de Direito ao Reparo (Estágio II)** co-assinadas por mentor. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-07` × `NBIOME-12` (Litorâneo, Insular & Oceânico) — Trilha de Guilda em Navegação Oceânica, Marinharia & Carpintaria Naval (`MaritimeNavigationAndSeamanshipGuildIntent`):** Estende o ***Marca de Guilda*** (`/l6/kappa/guildmark`) com aprendizagens marítimas validadas por pares em navegação costeira/astronômica, leitura de marés, rizo de tempestade, carpintaria naval/calafetagem e salvamento marítimo sem GPS (`gpsTrackingHardwareInstalled == false`), integradas às regatas comunitárias do `Cenário Lambda`.

@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-THE
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 3 (`BIOME-07` × `NBIOME-12`): Marine Bronze Metallurgy & Salt-Corrosion Hardware (`MarineBronzeAndSaltCorrosionHardwareIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 3 surface extension `MarineBronzeAndSaltCorrosionHardwareIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying cast `C65500` silicon bronze/`316L` marine hardware, sacrificial anodes, and conformal-coated salt-spray repair kits.
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy, Dual-Domain Foundry & Glass/Chlor-Alkali Architecture, and Cross-Scenario Solar Crucible & Reagent Montages
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering Horizon Council v3.2 bindings to Section 8) and authored the complete 14-file bilingual Detailed Engineering Suite in [detailed/](./detailed/README.md) and [bra/detailed/](./bra/detailed/README.md).
 * **Key Architectural Bindings Recorded in `v3.3`:**

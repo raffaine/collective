@@ -128,3 +128,10 @@ To guarantee that secondary scrap metallurgy, the **Three-Tier Material Sourcing
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** (induction furnace lining wear, crucible cycles, M6/M8 ISO die library & $\lambda_{\mathrm{ERC}}$ alloy routing). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Heavy Foundry Envelope** (`9,200 cB`, megawatt `mW` solar-locked induction leases, flue scrubber `ug` interlocks). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Tier 3 True-Constraint Hard-Block temperature enforcement (`mK`); casts and machines the frames for **Stage III Native Open-Spec Collective Fleet** tools (`D7`). |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-07` × `NBIOME-12` (Coastal, Estuarine & Pelagic Marine) — Marine Bronze Metallurgy & Salt-Corrosion Hardware (`MarineBronzeAndSaltCorrosionHardwareIntent`):** Replaces mild-steel structural fasteners and unsealed enclosures (`marineCorrosionOrIp65SealingRequired == true`) with foundry-cast `C65500` silicon bronze and `316L` marine alloys, sacrificial zinc/aluminum anodes, and `Scenario Alpha` / `Scenario Zero` conformal-coated repair kits built for continuous salt-spray exposure across coastal and island workshops.

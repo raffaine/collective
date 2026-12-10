@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-KAP
 
 ---
 
+## `v3.4` (2026-12-10) — Biome Surface Sprint 3 (`BIOME-07` × `NBIOME-12`): Oceanic Navigation, Seamanship & Boatbuilding Guild Track (`MaritimeNavigationAndSeamanshipGuildIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 3 surface extension `MaritimeNavigationAndSeamanshipGuildIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), extending ***Guildmark*** with peer-verified maritime piloting, tidal reading, boatbuilding, and zero-GPS marine rescue.
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Dual-Domain Apprenticeship & Safety Interlock Engineering Suite (`detailed/` & `bra/detailed/`)
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering the Horizon Council v3.2 binding table to Section 8) and created the 7-document Detailed Engineering Suite in both English ([detailed/README.md](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/detailed/README.md](./bra/detailed/README.md)).
 * **Key Architectural Additions Recorded in `v3.3`:**

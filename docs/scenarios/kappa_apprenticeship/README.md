@@ -163,3 +163,10 @@ When a seasonal training bay or specialized craft guild merges into a larger pol
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** (Pillar II Tier-0 unsupervised starter tasks & Tier-1 mentor co-signed dual-key tasks). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Training Bay Envelope** (`7,500 cB`, hardware interlock power lease `mW`, $\le 2,000\,\mathrm{mm}$ BLE mentor tether). |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Canonical showcase of **Pillar II (`collective:WorkCapabilityMatrix`)**: solves the cold-start $R_i=0$ onboarding paradox via mentor co-signed **Stage II Right-to-Repair** retrofit tasks. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-07` × `NBIOME-12` (Coastal, Island & Pelagic Marine) — Oceanic Navigation, Seamanship & Boatbuilding Guild Track (`MaritimeNavigationAndSeamanshipGuildIntent`):** Extends ***Guildmark*** (`/l6/kappa/guildmark`) with peer-verified maritime apprenticeships covering celestial/coastal piloting, tidal-current reading, storm reefing, wooden boatbuilding/caulking, and zero-GPS marine rescue (`gpsTrackingHardwareInstalled == false`), paired with `Scenario Lambda` community sail festivals (*regatas* / *voiles communautaires*).

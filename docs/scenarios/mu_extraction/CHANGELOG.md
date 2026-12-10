@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-MU-
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-01`): Vertical Tower Sealed Bio-Riser & Basement `BSFL`/Bokashi Loop (`VerticalTowerBioRiserIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `VerticalTowerBioRiserIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying negative-pressure carbon-filtered organic/greywater risers, floor Bokashi caddies (`<= 150,000,000 mg/m²`), and ventilated basement `BSFL`/bioreactors for 50–400-unit vertical towers.
+## `v3.4` (2026-12-10) — Biome Surface Sprints 1 & 3 (`BIOME-01` & `BIOME-07`): Vertical Tower Bio-Riser (`VerticalTowerBioRiserIntent`) & Floating Dry UDDT/Estuarine Bio-Filters (`FloatingDryUddtAndEstuarineFilterIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `VerticalTowerBioRiserIntent` (`BIOME-01` negative-pressure organic/greywater risers & basement `BSFL`/Bokashi loops) and `FloatingDryUddtAndEstuarineFilterIntent` (`BIOME-07` buoyant zero-sewage dry UDDTs & biochar-reed estuarine filters) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

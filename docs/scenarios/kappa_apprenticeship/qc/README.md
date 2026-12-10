@@ -165,3 +165,10 @@ Testée sur `10 000 ticks` dans **Oasis (`Couche 1b`, `0x01`)** :
 | **5. Spécialiste du domaine sécurité & formation** | Pédagogue de guilde & ingénieure ergonome (`CNESST`) | Matrice `T0`-`T4` universelle, réflexe d'arrêt d'urgence `<= 1 500 ms` (`< 10 ms` sur rupture longe), jurys 3-sur-3 anti-népotisme, conformité `CSA Z460` / `CNESST`, passerelles `RAC` / `CCQ` / `OIQ` privées en `R_0` et secours froid escompté graduant par l'œuvre réelle. |
 
 **Déclaration de ratification :** *Consensus unanime atteint* à travers *Les Cinq Perspectives* — nul ne doit s'endetter ni subir de surveillance intrusive pour apprendre un métier, et nulle machine dangereuse ne doit être libérée sur la foi d'un papier sans préparation humaine vérifiée.
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-07` × `NBIOME-12` (Côtier, insulaire et pélagique) — Parcours de guilde en navigation océanique, matelotage et charpenterie navale (`MaritimeNavigationAndSeamanshipGuildIntent`) :** Étend ***Marque de Guilde*** (`/l6/kappa/guildmark`) par un compagnonnage maritime validé par les pairs couvrant pilotage côtier/astronomique, lecture des marées, prise de ris par tempête, charpenterie navale/calfatage et sauvetage marin sans GPS (`gpsTrackingHardwareInstalled == false`), jumelé aux voiles communautaires du `Scénario Lambda`.

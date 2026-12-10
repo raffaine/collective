@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-ETA
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-02`): Hillside Vetiver/Bamboo Slope Stabilization & Alley Flash-Flood Detention (`UrbanSlopeStabilizationIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `UrbanSlopeStabilizationIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), pairing deep-root vetiver contour hedges, bamboo check-dams, and permeable stairway detention basins inside ***Stillwater*** (`/l6/eta/stillwater`) to prevent hillside mudslides and urban *enxurradas*.
+## `v3.4` (2026-12-10) — Biome Surface Sprints 1 & 3 (`BIOME-02` & `BIOME-07`): Hillside Vetiver Stabilization (`UrbanSlopeStabilizationIntent`) & Coastal Kelp/Bivalve/Mangrove Reefs (`CoastalMangroveAndKelpReefRestorationIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `UrbanSlopeStabilizationIntent` (`BIOME-02` vetiver/bamboo landslide containment & alley flash-flood detention) and `CoastalMangroveAndKelpReefRestorationIntent` (`BIOME-07` × `NBIOME-12` zero-feed kelp, bivalve reefs, mangrove storm nurseries & `>= 3,000 bp` spawning sanctuaries) inside ***Stillwater*** across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-BET
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-02`): Truck-Less Alley & Stairway Micro-Logistics (`NarrowAlleyMicroLogisticsIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `NarrowAlleyMicroLogisticsIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), specifying `< 750 mm` electric stair-climbing hand-carts, removable inclined cable micro-hoists, and step-landing DTN relay lockers for dense *becos*/*ruelles*/*escadarias*.
+## `v3.4` (2026-12-10) — Biome Surface Sprints 1 & 3 (`BIOME-02` & `BIOME-07`): Alley Micro-Logistics (`NarrowAlleyMicroLogisticsIntent`) & Wind-Electric Maritime/Brackish Desalination (`WindElectricMaritimeAndBrackishDesalinationIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `NarrowAlleyMicroLogisticsIntent` (`BIOME-02` `< 750 mm` stair hand-carts & inclined micro-hoists) and `WindElectricMaritimeAndBrackishDesalinationIntent` (`BIOME-07` × `NBIOME-12` zero-bunker wind-electric catamarans, river barges with `>= 500 bp` culinary ballast, and *Wellspring* brackish solar stills) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

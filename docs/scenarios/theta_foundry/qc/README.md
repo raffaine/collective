@@ -129,3 +129,10 @@ Pour garantir que la métallurgie secondaire de ferraille, la **hiérarchie des 
 | **Lentille primaire de Couche 6 et mode de saisie des besoins** | ***La Lentille de l'Atelier*** (usure du réfractaire du four à induction, cycles de creuset, bibliothèque de matrices ISO M6/M8 et routage d'alliages $\lambda_{\mathrm{ERC}}$). |
 | **Bail d'enveloppe de nœud englobant (`cB`, `mW`, `mK`, `mm`)** | **Enveloppe de fonderie lourde** (`9 200 cB`, baux d'induction en `mW` asservis aux surplus solaires/hydriques et hors pointe hivernale, interverrouillages d'émissions en `ug`). |
 | **Cascade L4 à 3 niveaux et archétype de rétrofit matériel Stade I$\to$III** | Verrouillage dur de contrainte réelle (Niveau 3) sur les températures (`mK`) ; coule et prépare les bâtis lourds des machines de la **Flotte collective ouverte native de Stade III** (`D7`). |
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-07` × `NBIOME-12` (Côtier, estuarien et marin pélagique) — Métallurgie bronze marin et matériel anti-corrosion saline (`MarineBronzeAndSaltCorrosionHardwareIntent`) :** Remplace la boulonnerie en acier doux et les boîtiers non scellés (`marineCorrosionOrIp65SealingRequired == true`) par du bronze au silicium `C65500` coulé et des alliages marins `316L`, des anodes sacrificielles zinc/aluminium et des trousses de réparation à revêtement conforme (`Scénario Alpha` / `Scénario Zéro`) conçues pour l'embrun salin continu du Saint-Laurent maritime et des îles.

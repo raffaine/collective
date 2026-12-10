@@ -129,3 +129,10 @@ Para assegurar que a metalurgia secundária de sucata, a **Hierarquia de Materia
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** (desgaste de refratário de forno de indução, ciclos de cadinho, biblioteca de matrizes ISO M6/M8 & roteamento $\lambda_{\mathrm{ERC}}$). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Envelope da Fundição Pesada** (`9.200 cB`, concessões de indução na escala de megawatts `mW` travadas ao pico solar, intertravamento de filtros `ug`). |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Aplicação de Bloqueio Duro de Restrição Verdadeira (Nível 3) em temperatura (`mK`); funde e usina os barramentos das máquinas da **Frota Coletiva Nativa Open-Spec de Estágio III** (`D7`). |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`BIOME-07` × `NBIOME-12` (Litorâneo, Estuarino & Oceânico) — Metalurgia em Bronze Marinho & Hardware Anticorrosão Salina (`MarineBronzeAndSaltCorrosionHardwareIntent`):** Substitui fixadores em aço carbono comum e invólucros abertos (`marineCorrosionOrIp65SealingRequired == true`) por bronze silício `C65500` fundido e ligas marítimas `316L`, ânodos de sacrifício de zinco/alumínio e kits de reparo com revestimento conformal do `Cenário Alfa` / `Cenário Zero` resistentes à maresia contínua em oficinas costeiras e insulares.
