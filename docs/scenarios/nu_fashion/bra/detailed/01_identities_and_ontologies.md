@@ -140,6 +140,81 @@ col:AnonymousSartorialStyleResonanceLeaseV50Shape
         sh:hasValue true ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:EthicalByproductAndBioLeatherSourcingShape
+    a sh:NodeShape ;
+    sh:targetClass col:EthicalByproductAndBioLeatherSourcingIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:leatherSourcingTier ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "TIER_1_GAMMA_HUMANE_BYPRODUCT_AND_FISH_SKIN"
+            "TIER_2_ETA_INVASIVE_CULL_AND_SALVAGE"
+            "TIER_3_MU_RECLAIMED_LEGACY_LEATHER"
+            "TIER_4_TRANSITIONAL_SMALLHOLDER_HIDE_RESCUE"
+            "PLANT_AND_MYCELIAL_BIO_LEATHER_PARITY"
+        ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:slaughterSolelyForHideBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Proibicao constitucional de criar ou abater qualquer animal apenas para couro ou pele."
+    ] ;
+    sh:property [
+        sh:path col:companionAnimalFoodOrHideUseBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Barreira inviolavel separando animais companheiros das cadeias agropastoris de alimento ou couro."
+    ] ;
+    sh:property [
+        sh:path col:hexavalentChromiumMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:pfasMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:plantAndMycelialLeatherParityGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Garante paridade de bio-couros livres de plastico (micelio, cortica, canhamo/linho encerado, bananeira/abacaxi/cacto) para moradores veganos, vegetarianos e jainistas."
+    ] ;
+    sh:property [
+        sh:path col:dietaryPluralismSeparateTrackVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:fifthQuarterZeroWasteRoutedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Invariantes Constitucionais Entre Propriedades (`SHACL-SPARQL`)

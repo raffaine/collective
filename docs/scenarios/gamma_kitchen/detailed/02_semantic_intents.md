@@ -608,3 +608,84 @@ This intent binds the Dual-Loop Bakery's 90-day ingredient bill of materials to 
   "col:hlcTimestampMs": 1805800000000
 }
 ```
+
+---
+
+## 5. Humane Nose-to-Tail (*Feijoada Completa* + Parallel Vegan *Feijoada*) & River/Maritime Biome Fish Harvest Intent (`HumaneNoseToTailAndBiomeFishHarvestIntent` / `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "agro": "https://w3id.org/collective/v1/agro#",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "agro:montageType",
+    "biomeProteinArchetype": "agro:biomeProteinArchetype",
+    "cafoFactoryConfinementBanned": "agro:cafoFactoryConfinementBanned",
+    "humanEdibleGrainFedMg": "agro:humanEdibleGrainFedMg",
+    "companionAnimalFoodOrHideUseBanned": "agro:companionAnimalFoodOrHideUseBanned",
+    "zeroLiveHaulSlaughterhouseTransportVerified": "agro:zeroLiveHaulSlaughterhouseTransportVerified",
+    "mobileOnPastureAbattoirUsed": "agro:mobileOnPastureAbattoirUsed",
+    "antiTraumaSeasonalRotationVerified": "agro:antiTraumaSeasonalRotationVerified",
+    "wholeAnimalNoseToTailUtilizationBp": "agro:wholeAnimalNoseToTailUtilizationBp",
+    "dietaryPluralismSeparateTrackVerified": "agro:dietaryPluralismSeparateTrackVerified",
+    "fifthQuarterZeroWasteRoutedVerified": "agro:fifthQuarterZeroWasteRoutedVerified",
+    "domesticCareTokenMinting": "agro:domesticCareTokenMinting",
+    "storageVolumeCm3": "agro:storageVolumeCm3",
+    "transportMassMg": "agro:transportMassMg",
+    "culinaryAndBiomeOutputs": "agro:culinaryAndBiomeOutputs",
+    "biomeTag": "agro:biomeTag",
+    "preparations": "agro:preparations",
+    "byproductHandoffs": "agro:byproductHandoffs"
+  },
+  "id": "urn:uuid:c8a91032-d4e5-4567-ef78-768594031207",
+  "type": "HumaneNoseToTailAndBiomeFishHarvestIntent",
+  "montageType": "HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50",
+  "biomeProteinArchetype": "NOSE_TO_TAIL_FEIJOADA_SILVOPASTURE",
+  "cafoFactoryConfinementBanned": true,
+  "humanEdibleGrainFedMg": 0,
+  "companionAnimalFoodOrHideUseBanned": true,
+  "zeroLiveHaulSlaughterhouseTransportVerified": true,
+  "mobileOnPastureAbattoirUsed": true,
+  "antiTraumaSeasonalRotationVerified": true,
+  "wholeAnimalNoseToTailUtilizationBp": 9800,
+  "dietaryPluralismSeparateTrackVerified": true,
+  "fifthQuarterZeroWasteRoutedVerified": true,
+  "domesticCareTokenMinting": 0,
+  "storageVolumeCm3": 210000,
+  "transportMassMg": 96000000,
+  "culinaryAndBiomeOutputs": [
+    {
+      "biomeTag": "SILVOPASTURE_HEARTH_FEIJOADA_AND_FIFTH_QUARTER",
+      "preparations": [
+        "BRAZILIAN_NOSE_TO_TAIL_FEIJOADA_COMPLETA_WITH_COUVE_ORANGE_FAROFA",
+        "PARALLEL_SEPARATE_GN11_VEGAN_MUSHROOM_AND_SMOKED_ROOT_FEIJOADA",
+        "SLOW_HEARTH_RABADA_OSSOBUCO_MOCOTO_AND_ZERO_NITRITE_COPA"
+      ],
+      "byproductHandoffs": [
+        "NU_VEGETABLE_BARK_TANNERY_HIDES",
+        "LAMBDA_ALPHA_REVERSIBLE_HIDE_GLUE_AND_HORN_BONE_CRAFT",
+        "MU_CHI_CALCINED_BONE_ASH_AND_TALLOW_SOAP_DUBBIN"
+      ]
+    },
+    {
+      "biomeTag": "OASIS_RIVER_AND_MARITIME_BIOMES",
+      "preparations": [
+        "RIVER_TAMBAQUI_NA_BRASA_PIRARUCU_DE_CASACA_AND_FISH_HEAD_PIRAO",
+        "MARITIME_MOQUECA_BAIANA_CAPIXABA_BOBO_AND_CALDEIRADA",
+        "RESTORATIVE_ZERO_FEED_OYSTERS_MUSSELS_SURURU_AND_INVASIVE_LIONFISH"
+      ],
+      "byproductHandoffs": [
+        "NU_PIRARUCU_TAMBAQUI_TILAPIA_SALMON_FISH_LEATHER_SKINS",
+        "GAMMA_MU_FISH_EMULSION_AND_SHELL_CALCIUM_SOIL_MINERALIZER"
+      ]
+    }
+  ]
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` (`wholeAnimalNoseToTailUtilizationBp: 9,800 bp` / `98.0%`, `domesticCareTokenMinting: 0`, `storageVolumeCm3: 210,000 cm^3`, `transportMassMg: 96.00 kg`):*
+  > *• **Humane & Anti-Trauma Gates:** Verified `cafoFactoryConfinementBanned: true`, `humanEdibleGrainFedMg: 0`, `companionAnimalFoodOrHideUseBanned: true`, on-pasture mobile abattoir (`zeroLiveHaulSlaughterhouseTransportVerified: true`), `Scenario Chi` veterinary hygiene sign-off, and voluntary seasonal `Scenario Sigma` anti-trauma rotation.*
+  > *• **Nose-to-Tail & Oasis River/Maritime Biomes:** Staging Brazilian **Feijoada Completa** (ears, trotters, tail, cheek, tongue, shoulder + *couve*, orange, *farofa*) alongside a **separate `GN 1/1` Vegan Mushroom & Smoked-Root Feijoada** (`dietaryPluralismSeparateTrackVerified: true`), plus river/maritime biome dishes (*pirarucu de casaca*, *tambaqui na brasa*, *moqueca*, zero-waste *pirão*, restorative oysters/mussels/*sururu*, invasive *lionfish*).*
+  > *• **Zero-Waste Fifth-Quarter Handoff:** Routing 100% of hides and fish skins to `Scenario Nu` (`0 mg Cr(VI)`/`PFAS`), hide glue/horn/bone to `Lambda`/`Alpha`, and bone-ash/tallow/shell calcium to `Gamma`/`Chi`/`Mu`."*

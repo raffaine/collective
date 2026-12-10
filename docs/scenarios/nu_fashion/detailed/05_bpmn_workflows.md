@@ -82,6 +82,58 @@ flowchart TD
     LastAndBolts --> NuAtelier --> PurgeHandoff --> SashikoLoop
 ```
 
+### 3.3 Montage 3: `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` (`NuEthicalLeatherAndBioParityProcess` — Ethical Byproduct & Fish-Skin Leather + Plastic-Free Bio-Leather Parity)
+
+Executable BPMN 2.0 workflow validating the 4-tier zero-kill-for-leather covenant (`slaughterSolelyForHideBanned == true`, `companionAnimalFoodOrHideUseBanned == true`), running parallel chrome-free vegetable-bark/fish-skin tanning and plastic-free plant/mycelial bio-leather parity tracks (`plantAndMycelialLeatherParityGuaranteed == true`, `dietaryPluralismSeparateTrackVerified == true`), and routing fifth-quarter hide glue, tallow, and bone/horn zero-waste (`fifthQuarterZeroWasteRoutedVerified == true`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_NuEthicalLeatherAndBioParityV50"
+                  targetNamespace="https://w3id.org/collective/v1/nu">
+
+  <bpmn:process id="NuEthicalLeatherAndBioParityProcess"
+                name="Ethical Byproduct &amp; Fish-Skin Leather + Plastic-Free Plant/Mycelial Bio-Leather Parity"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_EthicalLeatherIntake" name="Receive EthicalByproductAndBioLeatherSourcingIntent (slaughterSolelyForHideBanned == true, companionAnimalFoodOrHideUseBanned == true)" />
+
+    <bpmn:serviceTask id="Task_AuditProvenanceAndCompanionWall" name="Verify 4-Tier Provenance (Gamma Silvopasture &amp; Fish Skins, Eta Invasive Javali Cull, Mu Reclaimed Leather, or Smallholder Rescue) &amp; Zero Companion-Animal Wall"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_NL01" sourceRef="Start_EthicalLeatherIntake" targetRef="Task_AuditProvenanceAndCompanionWall" />
+
+    <bpmn:parallelGateway id="Gateway_ForkPluralisticLeatherTracks" name="Fork Separate Ethical Byproduct/Fish-Skin Tannery Track &amp; Plastic-Free Plant/Mycelial Bio-Leather Parity Track" />
+    <bpmn:sequenceFlow id="Flow_NL02" sourceRef="Task_AuditProvenanceAndCompanionWall" targetRef="Gateway_ForkPluralisticLeatherTracks" />
+
+    <bpmn:serviceTask id="Task_VegBarkAndFatLiquorTanning" name="Track A (Byproduct &amp; Pirarucu/Tambaqui/Tilapia Fish Skins): Tan Strictly in Eta Oak/Mimosa/Barbatimao Bark Tannins or Fat-Liquor/Smoke (Cr(VI) == 0 mg, PFAS == 0 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_A" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_VegBarkAndFatLiquorTanning" />
+
+    <bpmn:serviceTask id="Task_PlantMycelialBioLeatherParity" name="Track B (Vegan/Vegetarian/Jain Parity): Form Plastic-Free Mycelium Mats, Cork Sheets, Waxed Hemp/Linen &amp; Banana/Pineapple Bast Bio-Leathers (0 PU/PVC)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_B" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_PlantMycelialBioLeatherParity" />
+
+    <bpmn:serviceTask id="Task_RouteFifthQuarterZeroWaste" name="Route Fifth-Quarter Cascade: Hide Trimmings -&gt; Lambda/Alpha Hide Glue, Tallow -&gt; Boot Dubbin/Chi-Mu Soap, Bone/Horn -&gt; Alpha/Nu/Lambda Buttons &amp; Guitar Nuts"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_C" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_RouteFifthQuarterZeroWaste" />
+
+    <bpmn:parallelGateway id="Gateway_JoinLeatherParityTracks" name="Converge Tanned Byproduct Hides, Bio-Leather Parity Sheets &amp; Fifth-Quarter Outputs" />
+    <bpmn:sequenceFlow id="Flow_NL03_A" sourceRef="Task_VegBarkAndFatLiquorTanning" targetRef="Gateway_JoinLeatherParityTracks" />
+    <bpmn:sequenceFlow id="Flow_NL03_B" sourceRef="Task_PlantMycelialBioLeatherParity" targetRef="Gateway_JoinLeatherParityTracks" />
+    <bpmn:sequenceFlow id="Flow_NL03_C" sourceRef="Task_RouteFifthQuarterZeroWaste" targetRef="Gateway_JoinLeatherParityTracks" />
+
+    <bpmn:serviceTask id="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" name="L1 Witness: Verify Cr(VI) == 0 mg, PFAS == 0 mg, Separate Opt-In Atelier Lens Tracks &amp; Phytoremediated Effluent pH [6800, 7200] mpH"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_NL04" sourceRef="Gateway_JoinLeatherParityTracks" targetRef="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" />
+
+    <bpmn:endEvent id="End_EthicalLeatherAndBioParityReady" name="Ethical Byproduct Leather &amp; Plastic-Free Bio-Leather Stock Ready for Resoable Boots &amp; T3 PPE (storageVolumeCm3 == 148000, transportMassMg == 42500000)" />
+    <bpmn:sequenceFlow id="Flow_NL05" sourceRef="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" targetRef="End_EthicalLeatherAndBioParityReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Autopoietic Node Lifecycle BPMN Workflow (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

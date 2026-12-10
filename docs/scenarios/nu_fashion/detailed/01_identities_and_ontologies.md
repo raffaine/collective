@@ -156,6 +156,81 @@ col:AnonymousSartorialStyleResonanceLeaseV50Shape
         sh:minInclusive 0 ; sh:maxInclusive 10000 ;
         sh:minCount 1 ; sh:maxCount 1
     ] .
+
+col:EthicalByproductAndBioLeatherSourcingShape
+    a sh:NodeShape ;
+    sh:targetClass col:EthicalByproductAndBioLeatherSourcingIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:leatherSourcingTier ;
+        sh:datatype xsd:string ;
+        sh:in (
+            "TIER_1_GAMMA_HUMANE_BYPRODUCT_AND_FISH_SKIN"
+            "TIER_2_ETA_INVASIVE_CULL_AND_SALVAGE"
+            "TIER_3_MU_RECLAIMED_LEGACY_LEATHER"
+            "TIER_4_TRANSITIONAL_SMALLHOLDER_HIDE_RESCUE"
+            "PLANT_AND_MYCELIAL_BIO_LEATHER_PARITY"
+        ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:slaughterSolelyForHideBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Constitutional ban on raising or killing any animal solely for leather, pelt, or fur."
+    ] ;
+    sh:property [
+        sh:path col:companionAnimalFoodOrHideUseBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Unbreakable wall separating non-human companion animals from agro-pastoral food or leather streams."
+    ] ;
+    sh:property [
+        sh:path col:hexavalentChromiumMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:pfasMassMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:plantAndMycelialLeatherParityGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Guarantees plastic-free mycelium, cork, waxed hemp/linen, and banana/pineapple/cactus bio-leather parity for vegan, vegetarian, and Jain residents."
+    ] ;
+    sh:property [
+        sh:path col:dietaryPluralismSeparateTrackVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:fifthQuarterZeroWasteRoutedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Constitutional Cross-Property `SHACL-SPARQL` Invariants

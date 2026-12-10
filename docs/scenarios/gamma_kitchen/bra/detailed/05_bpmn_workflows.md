@@ -87,3 +87,62 @@ flowchart TD
 ```
 
 *(A definição XML BPMN 2.0 executável completa `wf_gamma_french_bread_and_soup_pairing_v33.bpmn` com as tarefas `Task_FermentSweetPoolishAndShapeFluffyRolls`, `Task_BakeSteamBurstDeckOven`, `Task_BakeTier2CastIronSteamTrayOrLiddedGn11` e `Task_PackLinenBagsAndStageTiffinLocker` encontra-se na [Seção 4 da especificação em inglês](../../detailed/05_bpmn_workflows.md)).*
+
+---
+
+## 5. Fluxo 5: Manejo Humanitário Integral (*Feijoada Completa* + *Feijoada Vegana* Paralela), Peixes de Biomas Fluviais/Marítimos & Cascata Zero-Desperdício do Quinto Quarto (`GammaHumaneNoseToTailAndBiomeFishProcess`)
+
+Fluxo executável BPMN 2.0 impondo abate humanitário em abatedouro móvel no pasto sem CAFO nem grãos (laudo veterinário do `Cenário Qui` + rodízio sazonal antitrauma do `Cenário Sigma`), executando trilhas culinárias pluralistas separadas (*Feijoada Completa* lado a lado com *Feijoada Vegana* de cogumelos e raízes defumadas em cubas `GN 1/1` isoladas, mais pratos de biomas fluviais e marítimos no Oasis) e destinando $100\%$ das peles, couros de peixe, cola animal, sebo e ossos com zero desperdício no Livro-Contábil (`HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_GammaHumaneNoseToTailAndBiomeFishV50_PTBR"
+                  targetNamespace="https://w3id.org/collective/v1/gamma">
+
+  <bpmn:process id="GammaHumaneNoseToTailAndBiomeFishProcess"
+                name="Manejo Silvipastoril Integral (Feijoada + Paralela Vegana), Peixes Fluviais/Marítimos &amp; Cascata do Quinto Quarto"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_SeasonalHumaneHarvest" name="Receber HumaneNoseToTailAndBiomeFishHarvestIntent (cafoFactoryConfinementBanned == true, humanEdibleGrainFedMg == 0, companionAnimalFoodOrHideUseBanned == true)" />
+
+    <bpmn:serviceTask id="Task_VetAssayMobileAbattoirAndSigmaRotation" name="Verificar Laudo Veterinário do Cenário Qui, Abatedouro Móvel Silencioso no Pasto (0 Estresse de Transporte) &amp; Rodízio Sazonal Antitrauma do Cenário Sigma"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_GH01" sourceRef="Start_SeasonalHumaneHarvest" targetRef="Task_VetAssayMobileAbattoirAndSigmaRotation" />
+
+    <bpmn:parallelGateway id="Gateway_ForkPluralisticCulinaryAndByproducts" name="Ramificar Feijoada Completa, Feijoada Vegana Isolada GN 1/1, Peixes Fluviais/Marítimos &amp; Entrega do Quinto Quarto" />
+    <bpmn:sequenceFlow id="Flow_GH02" sourceRef="Task_VetAssayMobileAbattoirAndSigmaRotation" targetRef="Gateway_ForkPluralisticCulinaryAndByproducts" />
+
+    <bpmn:serviceTask id="Task_CookFeijoadaCompletaAndOffal" name="Trilha A (Aproveitamento Integral): Cozinhar Feijoada Completa Brasileira (Orelha, Pé, Rabo, Bochecha, Língua, Paleta), Rabada/Mocotó &amp; Charcutaria Sem Nitritos (Bigelow F_0 &gt;= 347150 mK)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_A" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_CookFeijoadaCompletaAndOffal" />
+
+    <bpmn:serviceTask id="Task_CookParallelVeganFeijoadaGn11" name="Trilha B (Isolamento Pluralista Vegano/Vegetariano/Halal/Kosher/Jainista): Cozinhar Feijoada Vegana de Cogumelos e Raízes Defumadas em Cubas GN 1/1 Dedicadas (dietaryPluralismSeparateTrackVerified == true)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_B" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_CookParallelVeganFeijoadaGn11" />
+
+    <bpmn:serviceTask id="Task_PrepareRiverAndMaritimeBiomeFish" name="Trilha C (Biomas Fluviais &amp; Marítimos no Oasis): Preparar Tambaqui na Brasa, Pirarucu de Casaca, Moqueca, Pirão de Cabeça de Peixe, Ostras/Sururu Filtradores &amp; Peixe-Leão Invasor"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_C" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_PrepareRiverAndMaritimeBiomeFish" />
+
+    <bpmn:serviceTask id="Task_DispatchFifthQuarterHidesAndFishSkins" name="Trilha D (Quinto Quarto Zero-Desperdício &gt;= 9500 bp): Enviar Peles &amp; Couros de Pirarucu/Tambaqui/Tilápia ao Cenário Ni, Cola Animal/Osso/Chifre a Lambda/Alfa &amp; Cinza de Osso/Sebo a Mi/Qui"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_D" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_DispatchFifthQuarterHidesAndFishSkins" />
+
+    <bpmn:parallelGateway id="Gateway_JoinFeastAndByproductCascade" name="Convergir Banquete Comunitário Pluralista &amp; Cascata Zero-Desperdício do Quinto Quarto" />
+    <bpmn:sequenceFlow id="Flow_GH03_A" sourceRef="Task_CookFeijoadaCompletaAndOffal" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_B" sourceRef="Task_CookParallelVeganFeijoadaGn11" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_C" sourceRef="Task_PrepareRiverAndMaritimeBiomeFish" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_D" sourceRef="Task_DispatchFifthQuarterHidesAndFishSkins" targetRef="Gateway_JoinFeastAndByproductCascade" />
+
+    <bpmn:serviceTask id="Task_DispenseZkTiffinsAndSigmaDecompression" name="Testemunho L1: Verificar Máscaras Zero-Knowledge BBS+ de Exclusão Dietética, wholeAnimalNoseToTailUtilizationBp &gt;= 9500, 0 Tokens no Livro-Contábil &amp; Descompressão do Cenário Sigma"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_GH04" sourceRef="Gateway_JoinFeastAndByproductCascade" targetRef="Task_DispenseZkTiffinsAndSigmaDecompression" />
+
+    <bpmn:endEvent id="End_HumaneNoseToTailFeastComplete" name="HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50 Registrada no Livro-Contábil (storageVolumeCm3 == 210000, transportMassMg == 96000000)" />
+    <bpmn:sequenceFlow id="Flow_GH05" sourceRef="Task_DispenseZkTiffinsAndSigmaDecompression" targetRef="End_HumaneNoseToTailFeastComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

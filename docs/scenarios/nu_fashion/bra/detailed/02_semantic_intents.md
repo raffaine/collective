@@ -266,6 +266,82 @@ Toda intenção emitida por `NuFiberShedTanneryAndLoomNode` (Domínio A) ou `NuE
 }
 ```
 
+### 2.3 Montagem 3: `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` & `EthicalByproductAndBioLeatherSourcingIntent` (*Couro Ético de Subproduto & Peles de Peixe Fluvial/Marítimo, Paridade de Bio-Couros Vegetais/Micélio Sem Plástico & Cascata do Quinto Quarto*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "anchorNodeClass": "col:anchorNodeClass",
+    "leatherSourcingTier": "col:leatherSourcingTier",
+    "slaughterSolelyForHideBanned": "col:slaughterSolelyForHideBanned",
+    "companionAnimalFoodOrHideUseBanned": "col:companionAnimalFoodOrHideUseBanned",
+    "hexavalentChromiumMg": "col:hexavalentChromiumMg",
+    "pfasMassMg": "col:pfasMassMg",
+    "plantAndMycelialLeatherParityGuaranteed": "col:plantAndMycelialLeatherParityGuaranteed",
+    "dietaryPluralismSeparateTrackVerified": "col:dietaryPluralismSeparateTrackVerified",
+    "fifthQuarterZeroWasteRoutedVerified": "col:fifthQuarterZeroWasteRoutedVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "parallelMaterialTracks": "col:parallelMaterialTracks",
+    "trackId": "col:trackId",
+    "feedstockOrigins": "col:feedstockOrigins",
+    "downstreamUses": "col:downstreamUses"
+  },
+  "id": "urn:uuid:b7f80921-c3d4-4456-df67-657483920106",
+  "type": "EthicalByproductAndBioLeatherSourcingIntent",
+  "montageType": "HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50",
+  "anchorNodeClass": "NuFiberShedTanneryAndLoomNode",
+  "leatherSourcingTier": "TIER_1_GAMMA_HUMANE_BYPRODUCT_AND_FISH_SKIN",
+  "slaughterSolelyForHideBanned": true,
+  "companionAnimalFoodOrHideUseBanned": true,
+  "hexavalentChromiumMg": 0,
+  "pfasMassMg": 0,
+  "plantAndMycelialLeatherParityGuaranteed": true,
+  "dietaryPluralismSeparateTrackVerified": true,
+  "fifthQuarterZeroWasteRoutedVerified": true,
+  "storageVolumeCm3": 148000,
+  "transportMassMg": 42500000,
+  "parallelMaterialTracks": [
+    {
+      "trackId": "BYPRODUCT_VEGETABLE_AND_FISH_SKIN_TANNERY",
+      "feedstockOrigins": [
+        "GAMMA_SILVOPASTURE_FEIJOADA_AND_RUMINANT_HIDES",
+        "GAMMA_RIVER_MARITIME_PIRARUCU_TAMBAQUI_TILAPIA_SKINS",
+        "ETA_INVASIVE_JAVALI_CULL_AND_ACACIA_OAK_BARK_TANNINS",
+        "MU_URBAN_UNBUILDING_RECLAIMED_FULL_GRAIN_LEATHER"
+      ],
+      "downstreamUses": [
+        "NU_GOODYEAR_WELT_BOOTS_AND_T3_FOUNDRY_PPE",
+        "LAMBDA_REVERSIBLE_HIDE_GLUE_AND_BONE_GUITAR_NUTS",
+        "ALPHA_JOINERY_GLUE_AND_HORN_TOOL_HANDLES",
+        "CHI_MU_TALLOW_BOOT_DUBBIN_AND_SOVEREIGN_SOAP"
+      ]
+    },
+    {
+      "trackId": "PLASTIC_FREE_PLANT_AND_MYCELIAL_BIO_LEATHER_PARITY",
+      "feedstockOrigins": [
+        "ETA_XI_BARK_TANNED_GANODERMA_MYCELIUM_MATS",
+        "ETA_RENEWABLE_CORK_BARK_SHEETS",
+        "GAMMA_NU_WAXED_HEMP_LINEN_AND_BANANA_PINEAPPLE_BAST"
+      ],
+      "downstreamUses": [
+        "NU_VEGAN_GOODYEAR_WELT_BOOTS_BELTS_AND_PPE_PARITY"
+      ]
+    }
+  ]
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Executando `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` (`storageVolumeCm3: 148.000 cm^3`, `transportMassMg: 42,50 kg`, `hexavalentChromiumMg: 0 mg`, `pfasMassMg: 0 mg`, registrada no Livro-Contábil):*
+  > *• **Pacto Sem Abate por Couro & Barreira de Animais Companheiros (`slaughterSolelyForHideBanned: true`, `companionAnimalFoodOrHideUseBanned: true`):** Curtindo subprodutos silvipastoris do `Cenário Gama` e peles de peixes fluviais/marítimos (*pirarucu*, *tambaqui*, *tilápia*), peles de manejo censitário de *javali* do `Cenário Eta` e couro recuperado do `Cenário Mi` estritamente em taninos de casca de angico/acácia/barbatimão e banhos de gordura natural.*
+  > *• **Paridade de Bio-Couro Vegetal/Micélio Sem Plástico (`plantAndMycelialLeatherParityGuaranteed: true`, `dietaryPluralismSeparateTrackVerified: true`):** Operando em paralelo trilhas de micélio curtido ao tanino, cortiça, lona encerada de cânhamo/linho e fibras de bananeira/abacaxi (`0` plástico `PU`/`PVC`) com lentes separadas por padrão no Ateliê para moradores veganos, vegetarianos e jainistas.*
+  > *• **Quinto Quarto com Zero Desperdício (`fifthQuarterZeroWasteRoutedVerified: true`):** Direcionando aparas de pele para cola animal reversível de luthieria/marcenaria (`Lambda`/`Alfa`), sebo para graxa de botas/sabão (`Ni`/`Qui`/`Mi`) e ossos/chifres para botões e pestanas de violão (`Alfa`/`Ni`/`Lambda`)."*
+
 ---
 
 ## 3. Intenções Autopoiéticas do Ciclo de Vida do Nó & das Ontologias (`v3.3`)

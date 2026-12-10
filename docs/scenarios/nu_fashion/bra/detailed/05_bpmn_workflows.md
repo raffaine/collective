@@ -82,6 +82,58 @@ flowchart TD
     LastAndBolts --> NuAtelier --> PurgeHandoff --> SashikoLoop
 ```
 
+### 3.3 Montagem 3: `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` (`NuEthicalLeatherAndBioParityProcess` — Couro Ético de Subproduto & Peixe + Paridade de Bio-Couros Vegetais/Micélio Sem Plástico)
+
+Fluxo executável BPMN 2.0 validando o pacto de 4 níveis sem abate dedicado a couro (`slaughterSolelyForHideBanned == true`, `companionAnimalFoodOrHideUseBanned == true`), executando em paralelo o curtume vegetal livre de cromo para subprodutos e peles de peixe e as trilhas de bio-couros vegetais/fúngicos livres de plástico (`plantAndMycelialLeatherParityGuaranteed == true`, `dietaryPluralismSeparateTrackVerified == true`), e destinando integralmente o quinto quarto no Livro-Contábil (`fifthQuarterZeroWasteRoutedVerified == true`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_NuEthicalLeatherAndBioParityV50_PTBR"
+                  targetNamespace="https://w3id.org/collective/v1/nu">
+
+  <bpmn:process id="NuEthicalLeatherAndBioParityProcess"
+                name="Couro Ético de Subproduto &amp; Peixe + Paridade de Bio-Couros Vegetais e Micélio Sem Plástico"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_EthicalLeatherIntake" name="Receber EthicalByproductAndBioLeatherSourcingIntent (slaughterSolelyForHideBanned == true, companionAnimalFoodOrHideUseBanned == true)" />
+
+    <bpmn:serviceTask id="Task_AuditProvenanceAndCompanionWall" name="Verificar Procedência em 4 Níveis (Subproduto Silvipastoril &amp; Peles de Peixe Gama, Manejo de Javali Eta, Couro Resgatado Mi ou Pequeno Produtor) &amp; Barreira de Animais Companheiros"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_NL01" sourceRef="Start_EthicalLeatherIntake" targetRef="Task_AuditProvenanceAndCompanionWall" />
+
+    <bpmn:parallelGateway id="Gateway_ForkPluralisticLeatherTracks" name="Ramificar Trilha de Curtume Vegetal de Subproduto/Peixe &amp; Trilha de Paridade de Bio-Couros Vegetais/Micélio Sem Plástico" />
+    <bpmn:sequenceFlow id="Flow_NL02" sourceRef="Task_AuditProvenanceAndCompanionWall" targetRef="Gateway_ForkPluralisticLeatherTracks" />
+
+    <bpmn:serviceTask id="Task_VegBarkAndFatLiquorTanning" name="Trilha A (Subproduto &amp; Peles de Pirarucu/Tambaqui/Tilápia): Curtir Estritamente em Taninos de Angico/Acácia/Barbatimão do Eta ou Óleo/Fumaça (Cr(VI) == 0 mg, PFAS == 0 mg)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_A" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_VegBarkAndFatLiquorTanning" />
+
+    <bpmn:serviceTask id="Task_PlantMycelialBioLeatherParity" name="Trilha B (Paridade Vegana/Vegetariana/Jainista): Produzir Couro de Micélio, Cortiça, Lona Encerada de Cânhamo/Linho &amp; Fibras de Bananeira/Abacaxi (0 PU/PVC)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_B" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_PlantMycelialBioLeatherParity" />
+
+    <bpmn:serviceTask id="Task_RouteFifthQuarterZeroWaste" name="Destinar Cascata do Quinto Quarto: Aparas -&gt; Cola Animal Lambda/Alfa, Sebo -&gt; Graxa de Botas/Sabão Qui-Mi, Osso/Chifre -&gt; Botões &amp; Pestanas de Violão Alfa/Ni/Lambda"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_NL02_C" sourceRef="Gateway_ForkPluralisticLeatherTracks" targetRef="Task_RouteFifthQuarterZeroWaste" />
+
+    <bpmn:parallelGateway id="Gateway_JoinLeatherParityTracks" name="Convergir Couros Vegetais, Bio-Couros de Paridade &amp; Destinos do Quinto Quarto" />
+    <bpmn:sequenceFlow id="Flow_NL03_A" sourceRef="Task_VegBarkAndFatLiquorTanning" targetRef="Gateway_JoinLeatherParityTracks" />
+    <bpmn:sequenceFlow id="Flow_NL03_B" sourceRef="Task_PlantMycelialBioLeatherParity" targetRef="Gateway_JoinLeatherParityTracks" />
+    <bpmn:sequenceFlow id="Flow_NL03_C" sourceRef="Task_RouteFifthQuarterZeroWaste" targetRef="Gateway_JoinLeatherParityTracks" />
+
+    <bpmn:serviceTask id="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" name="Testemunho L1: Verificar Cr(VI) == 0 mg, PFAS == 0 mg, Trilhas Separadas Opt-In no Ateliê &amp; Efluente Fitorremediado pH [6800, 7200] mpH"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_NL04" sourceRef="Gateway_JoinLeatherParityTracks" targetRef="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" />
+
+    <bpmn:endEvent id="End_EthicalLeatherAndBioParityReady" name="Estoque de Couro Ético &amp; Bio-Couros Sem Plástico Pronto no Livro-Contábil para Botas Ressoláveis &amp; EPIs T3 (storageVolumeCm3 == 148000, transportMassMg == 42500000)" />
+    <bpmn:sequenceFlow id="Flow_NL05" sourceRef="Task_VerifyZeroCrPfasAndSeparateAtelierTrack" targetRef="End_EthicalLeatherAndBioParityReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
 ---
 
 ## 4. Fluxo BPMN do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent` $\to$ `NodeEvolutionIntent` $\to$ `NodeDecommissionIntent`)

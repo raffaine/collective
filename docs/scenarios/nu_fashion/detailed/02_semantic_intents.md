@@ -258,6 +258,82 @@ Every intent emitted by `NuFiberShedTanneryAndLoomNode` (Domain A) or `NuEphemer
 }
 ```
 
+### 2.3 Montage 3: `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` & `EthicalByproductAndBioLeatherSourcingIntent` (*Zero-Kill-For-Leather Byproduct & River/Maritime Fish Skins, Plastic-Free Plant/Mycelial Bio-Leather Parity & Fifth-Quarter Cascade*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "anchorNodeClass": "col:anchorNodeClass",
+    "leatherSourcingTier": "col:leatherSourcingTier",
+    "slaughterSolelyForHideBanned": "col:slaughterSolelyForHideBanned",
+    "companionAnimalFoodOrHideUseBanned": "col:companionAnimalFoodOrHideUseBanned",
+    "hexavalentChromiumMg": "col:hexavalentChromiumMg",
+    "pfasMassMg": "col:pfasMassMg",
+    "plantAndMycelialLeatherParityGuaranteed": "col:plantAndMycelialLeatherParityGuaranteed",
+    "dietaryPluralismSeparateTrackVerified": "col:dietaryPluralismSeparateTrackVerified",
+    "fifthQuarterZeroWasteRoutedVerified": "col:fifthQuarterZeroWasteRoutedVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "parallelMaterialTracks": "col:parallelMaterialTracks",
+    "trackId": "col:trackId",
+    "feedstockOrigins": "col:feedstockOrigins",
+    "downstreamUses": "col:downstreamUses"
+  },
+  "id": "urn:uuid:b7f80921-c3d4-4456-df67-657483920106",
+  "type": "EthicalByproductAndBioLeatherSourcingIntent",
+  "montageType": "HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50",
+  "anchorNodeClass": "NuFiberShedTanneryAndLoomNode",
+  "leatherSourcingTier": "TIER_1_GAMMA_HUMANE_BYPRODUCT_AND_FISH_SKIN",
+  "slaughterSolelyForHideBanned": true,
+  "companionAnimalFoodOrHideUseBanned": true,
+  "hexavalentChromiumMg": 0,
+  "pfasMassMg": 0,
+  "plantAndMycelialLeatherParityGuaranteed": true,
+  "dietaryPluralismSeparateTrackVerified": true,
+  "fifthQuarterZeroWasteRoutedVerified": true,
+  "storageVolumeCm3": 148000,
+  "transportMassMg": 42500000,
+  "parallelMaterialTracks": [
+    {
+      "trackId": "BYPRODUCT_VEGETABLE_AND_FISH_SKIN_TANNERY",
+      "feedstockOrigins": [
+        "GAMMA_SILVOPASTURE_FEIJOADA_AND_RUMINANT_HIDES",
+        "GAMMA_RIVER_MARITIME_PIRARUCU_TAMBAQUI_TILAPIA_SKINS",
+        "ETA_INVASIVE_JAVALI_CULL_AND_ACACIA_OAK_BARK_TANNINS",
+        "MU_URBAN_UNBUILDING_RECLAIMED_FULL_GRAIN_LEATHER"
+      ],
+      "downstreamUses": [
+        "NU_GOODYEAR_WELT_BOOTS_AND_T3_FOUNDRY_PPE",
+        "LAMBDA_REVERSIBLE_HIDE_GLUE_AND_BONE_GUITAR_NUTS",
+        "ALPHA_JOINERY_GLUE_AND_HORN_TOOL_HANDLES",
+        "CHI_MU_TALLOW_BOOT_DUBBIN_AND_SOVEREIGN_SOAP"
+      ]
+    },
+    {
+      "trackId": "PLASTIC_FREE_PLANT_AND_MYCELIAL_BIO_LEATHER_PARITY",
+      "feedstockOrigins": [
+        "ETA_XI_BARK_TANNED_GANODERMA_MYCELIUM_MATS",
+        "ETA_RENEWABLE_CORK_BARK_SHEETS",
+        "GAMMA_NU_WAXED_HEMP_LINEN_AND_BANANA_PINEAPPLE_BAST"
+      ],
+      "downstreamUses": [
+        "NU_VEGAN_GOODYEAR_WELT_BOOTS_BELTS_AND_PPE_PARITY"
+      ]
+    }
+  ]
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50` (`storageVolumeCm3: 148,000 cm^3`, `transportMassMg: 42.50 kg`, `hexavalentChromiumMg: 0 mg`, `pfasMassMg: 0 mg`):*
+  > *• **Zero-Kill-For-Leather & Companion Wall (`slaughterSolelyForHideBanned: true`, `companionAnimalFoodOrHideUseBanned: true`):** Tanning `Scenario Gamma` silvopasture byproducts and river/maritime fish skins (*pirarucu*, *tambaqui*, *tilapia*), `Scenario Eta` census-capped invasive *javali* hides, and `Scenario Mu` reclaimed full-grain leather strictly in `Scenario Eta` vegetable bark tannins & fat-liquor baths.*
+  > *• **Plastic-Free Plant/Mycelial Parity (`plantAndMycelialLeatherParityGuaranteed: true`, `dietaryPluralismSeparateTrackVerified: true`):** Running parallel bark-tanned mycelium, cork, waxed hemp/linen, and banana/pineapple bio-leather tracks (`0` PU/PVC plastic) with default separate Atelier lenses for vegan/vegetarian/Jain residents.*
+  > *• **Fifth-Quarter Zero-Waste (`fifthQuarterZeroWasteRoutedVerified: true`):** Routing hide trimmings to reversible luthiery/joinery hide glue (`Lambda`/`Alpha`), tallow to boot dubbin/soap (`Nu`/`Chi`/`Mu`), and bone/horn to buttons & guitar nuts (`Alpha`/`Nu`/`Lambda`)."*
+
 ---
 
 ## 3. Autopoietic Node & Ontology Lifecycle Intents (`v3.3`)

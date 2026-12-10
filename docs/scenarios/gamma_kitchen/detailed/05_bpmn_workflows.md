@@ -299,3 +299,62 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. Workflow 5: Humane Silvopasture Nose-to-Tail (*Feijoada Completa* + Parallel Vegan *Feijoada*), River/Maritime Biome Fish & Zero-Waste Fifth-Quarter Handoff (`GammaHumaneNoseToTailAndBiomeFishProcess`)
+
+Executable BPMN 2.0 workflow enforcing zero-CAFO, zero-grain, on-pasture mobile abattoir harvest (`Scenario Chi` vet assay + `Scenario Sigma` anti-trauma seasonal rotation), running separate pluralistic culinary tracks (*Feijoada Completa* alongside isolated `GN 1/1` Vegan Mushroom/Smoked-Root *Feijoada*, plus Oasis river & maritime fish/bivalve preparations), and routing 100% of hides, fish skins, hide glue, tallow, and bones zero-waste (`HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_GammaHumaneNoseToTailAndBiomeFishV50"
+                  targetNamespace="https://w3id.org/collective/v1/gamma">
+
+  <bpmn:process id="GammaHumaneNoseToTailAndBiomeFishProcess"
+                name="Humane Silvopasture Nose-to-Tail (Feijoada + Vegan Parallel), River/Maritime Fish &amp; Fifth-Quarter Cascade"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_SeasonalHumaneHarvest" name="Receive HumaneNoseToTailAndBiomeFishHarvestIntent (cafoFactoryConfinementBanned == true, humanEdibleGrainFedMg == 0, companionAnimalFoodOrHideUseBanned == true)" />
+
+    <bpmn:serviceTask id="Task_VetAssayMobileAbattoirAndSigmaRotation" name="Verify Scenario Chi Ante/Post-Mortem Vet Assay, Quiet Mobile On-Pasture Abattoir (0 Live-Haul Stress) &amp; Scenario Sigma Anti-Trauma Seasonal Rotation"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_GH01" sourceRef="Start_SeasonalHumaneHarvest" targetRef="Task_VetAssayMobileAbattoirAndSigmaRotation" />
+
+    <bpmn:parallelGateway id="Gateway_ForkPluralisticCulinaryAndByproducts" name="Fork Nose-to-Tail Feijoada, Isolated GN 1/1 Vegan Feijoada, River/Maritime Fish &amp; Fifth-Quarter Handoff" />
+    <bpmn:sequenceFlow id="Flow_GH02" sourceRef="Task_VetAssayMobileAbattoirAndSigmaRotation" targetRef="Gateway_ForkPluralisticCulinaryAndByproducts" />
+
+    <bpmn:serviceTask id="Task_CookFeijoadaCompletaAndOffal" name="Track A (Nose-to-Tail Hearth): Simmer Brazilian Feijoada Completa (Ears, Trotters, Tail, Cheek, Tongue, Shoulder), Rabada/Mocoto &amp; Zero-Nitrite Curing (Bigelow F_0 &gt;= 347150 mK)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_A" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_CookFeijoadaCompletaAndOffal" />
+
+    <bpmn:serviceTask id="Task_CookParallelVeganFeijoadaGn11" name="Track B (Pluralistic Vegan/Vegetarian/Halal/Kosher/Jain Isolation): Cook Parallel Smoked-Root &amp; Mushroom Feijoada in Dedicated GN 1/1 Vessels (dietaryPluralismSeparateTrackVerified == true)"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_B" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_CookParallelVeganFeijoadaGn11" />
+
+    <bpmn:serviceTask id="Task_PrepareRiverAndMaritimeBiomeFish" name="Track C (Oasis River &amp; Maritime Biomes): Prepare Tambaqui na Brasa, Pirarucu de Casaca, Moqueca, Zero-Waste Fish-Head Pirao, Restorative Oysters/Sururu &amp; Invasive Lionfish"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_C" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_PrepareRiverAndMaritimeBiomeFish" />
+
+    <bpmn:serviceTask id="Task_DispatchFifthQuarterHidesAndFishSkins" name="Track D (Fifth-Quarter Zero-Waste &gt;= 9500 bp): Dispatch Hides &amp; Pirarucu/Tambaqui/Tilapia Skins to Scenario Nu, Hide Glue/Bone/Horn to Lambda/Alpha &amp; Bone-Ash/Tallow to Mu/Chi"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_GH02_D" sourceRef="Gateway_ForkPluralisticCulinaryAndByproducts" targetRef="Task_DispatchFifthQuarterHidesAndFishSkins" />
+
+    <bpmn:parallelGateway id="Gateway_JoinFeastAndByproductCascade" name="Converge Pluralistic Community Feast &amp; Zero-Waste Fifth-Quarter Handoffs" />
+    <bpmn:sequenceFlow id="Flow_GH03_A" sourceRef="Task_CookFeijoadaCompletaAndOffal" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_B" sourceRef="Task_CookParallelVeganFeijoadaGn11" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_C" sourceRef="Task_PrepareRiverAndMaritimeBiomeFish" targetRef="Gateway_JoinFeastAndByproductCascade" />
+    <bpmn:sequenceFlow id="Flow_GH03_D" sourceRef="Task_DispatchFifthQuarterHidesAndFishSkins" targetRef="Gateway_JoinFeastAndByproductCascade" />
+
+    <bpmn:serviceTask id="Task_DispenseZkTiffinsAndSigmaDecompression" name="L1 Witness: Verify BBS+ Zero-Knowledge Dietary Exclusion Masks, wholeAnimalNoseToTailUtilizationBp &gt;= 9500, 0 Tokens &amp; Trigger Scenario Sigma Harvest Decompression"
+                      col:daemon="col-telemetryd" />
+    <bpmn:sequenceFlow id="Flow_GH04" sourceRef="Gateway_JoinFeastAndByproductCascade" targetRef="Task_DispenseZkTiffinsAndSigmaDecompression" />
+
+    <bpmn:endEvent id="End_HumaneNoseToTailFeastComplete" name="HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50 Committed (storageVolumeCm3 == 210000, transportMassMg == 96000000)" />
+    <bpmn:sequenceFlow id="Flow_GH05" sourceRef="Task_DispenseZkTiffinsAndSigmaDecompression" targetRef="End_HumaneNoseToTailFeastComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

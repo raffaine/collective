@@ -555,6 +555,86 @@ In legacy food chains, farmers plant blind commodity monocultures while restaura
           "sh:message": "Sifted bran from fresh high-extraction milling must route zero-waste to Scenario Eta mushroom substrate or BSFL/compost."
         }
       ]
+    },
+    {
+      "@id": "agro:HumaneNoseToTailAndBiomeFishHarvestShape",
+      "@type": "sh:NodeShape",
+      "sh:targetClass": "agro:HumaneNoseToTailAndBiomeFishHarvestIntent",
+      "sh:closed": true,
+      "sh:ignoredProperties": [ "rdf:type" ],
+      "sh:property": [
+        {
+          "sh:path": "agro:biomeProteinArchetype",
+          "sh:datatype": "xsd:string",
+          "sh:in": [
+            "NOSE_TO_TAIL_FEIJOADA_SILVOPASTURE",
+            "RIVER_BIOME_PIRARUCU_TAMBAQUI_PIRAO",
+            "MARITIME_BIOME_MOQUECA_BIVALVE_LIONFISH",
+            "PASTORAL_GOAT_SHEEP_RABBIT_FOWL"
+          ],
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:cafoFactoryConfinementBanned",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:humanEdibleGrainFedMg",
+          "sh:datatype": "xsd:long",
+          "sh:hasValue": 0,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:companionAnimalFoodOrHideUseBanned",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:zeroLiveHaulSlaughterhouseTransportVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:mobileOnPastureAbattoirUsed",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:antiTraumaSeasonalRotationVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        },
+        {
+          "sh:path": "agro:wholeAnimalNoseToTailUtilizationBp",
+          "sh:datatype": "xsd:long",
+          "sh:minInclusive": 9500,
+          "sh:maxInclusive": 10000,
+          "sh:minCount": 1,
+          "sh:maxCount": 1,
+          "sh:message": "Humane harvests must achieve >= 9,500 bp (95%) nose-to-tail culinary and fifth-quarter craft utilization."
+        },
+        {
+          "sh:path": "agro:dietaryPluralismSeparateTrackVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1,
+          "sh:message": "Pantry and Hearth lenses must enforce default opt-in dietary track separation and isolated GN 1/1 vessels (e.g., parallel vegan Feijoada alongside nose-to-tail Feijoada Completa)."
+        },
+        {
+          "sh:path": "agro:fifthQuarterZeroWasteRoutedVerified",
+          "sh:hasValue": true,
+          "sh:minCount": 1,
+          "sh:maxCount": 1
+        }
+      ]
     }
   ]
 }
