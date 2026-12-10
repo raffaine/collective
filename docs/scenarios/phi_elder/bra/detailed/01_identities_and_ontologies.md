@@ -144,6 +144,85 @@ col:AnonymousElderCareAndMobilityAppetiteLeaseV50Shape
         sh:hasValue false ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:HearthstoneLivingWillAndBereavementCocoonShape
+    a sh:NodeShape ;
+    sh:targetClass col:HearthstoneLivingWillAndBereavementCocoonIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:bereavementCocoonDurationS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1209600 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:description "Casulo de Luto minimo de 14 dias (exemplar 40 dias = 3.456.000 s) protegendo a familia enlutada com Licenca-Cuidado de Congelamento Duplo e refeicoes discretas."
+    ] ;
+    sh:property [
+        sh:path col:domesticCareTokenMinting ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:predatoryFuneralDebtBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:formaldehydeAndToxicEmbalmingMg ;
+        sh:datatype xsd:long ;
+        sh:hasValue 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:companionAnimalSuccessionDesignatedVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:posthumousRightToDestroyDataAndPaperHonored ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:secondLayerConsentAndReviewBeforePromotionRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:livingAuthorAndSubjectActiveConsentRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroInspectionPrivatePaperPulpingVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:unmediatedRemembranceVigilGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Invariantes Constitucionais Entre Propriedades (`SHACL-SPARQL`)

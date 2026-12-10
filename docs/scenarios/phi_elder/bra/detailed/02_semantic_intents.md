@@ -216,6 +216,62 @@
 }
 ```
 
+### 2.3 Montagem 3: `HearthstoneLivingWillBereavementAndMemorialMontageV50` & `HearthstoneLivingWillAndBereavementCocoonIntent` (*`LENS-PHI-HEARTHSTONE` Testamento Vital, Sucessão de Animais Companheiros, Memória Oral sob Segunda Camada de Consentimento, Casulo de Luto de 40 Dias & Bosque Memorial*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "lensId": "col:lensId",
+    "lensRoute": "col:lensRoute",
+    "bereavementCocoonDurationS": "col:bereavementCocoonDurationS",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting",
+    "predatoryFuneralDebtBanned": "col:predatoryFuneralDebtBanned",
+    "formaldehydeAndToxicEmbalmingMg": "col:formaldehydeAndToxicEmbalmingMg",
+    "companionAnimalSuccessionDesignatedVerified": "col:companionAnimalSuccessionDesignatedVerified",
+    "posthumousRightToDestroyDataAndPaperHonored": "col:posthumousRightToDestroyDataAndPaperHonored",
+    "secondLayerConsentAndReviewBeforePromotionRequired": "col:secondLayerConsentAndReviewBeforePromotionRequired",
+    "livingAuthorAndSubjectActiveConsentRequired": "col:livingAuthorAndSubjectActiveConsentRequired",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "unmediatedRemembranceVigilGuaranteed": "col:unmediatedRemembranceVigilGuaranteed",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "posthumousDispositionManifest": "col:posthumousDispositionManifest"
+  },
+  "id": "urn:uuid:f92a3b4c-3546-4567-f289-990011223309",
+  "type": "HearthstoneLivingWillAndBereavementCocoonIntent",
+  "montageType": "HearthstoneLivingWillBereavementAndMemorialMontageV50",
+  "lensId": "LENS-PHI-HEARTHSTONE",
+  "lensRoute": "/l6/phi/hearthstone",
+  "bereavementCocoonDurationS": 3456000,
+  "domesticCareTokenMinting": 0,
+  "predatoryFuneralDebtBanned": true,
+  "formaldehydeAndToxicEmbalmingMg": 0,
+  "companionAnimalSuccessionDesignatedVerified": true,
+  "posthumousRightToDestroyDataAndPaperHonored": true,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "livingAuthorAndSubjectActiveConsentRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "unmediatedRemembranceVigilGuaranteed": true,
+  "storageVolumeCm3": 980000,
+  "transportMassMg": 340000000,
+  "posthumousDispositionManifest": [
+    "OMICRON_CHOSEN_KIN_MEDICAL_PROXY_AND_COMPANION_ANIMAL_SUCCESSION",
+    "IOTA_MU_BLIND_HYDROPULPER_AND_R0_POCKET_DRIVE_ZEROIZATION_FOR_PRIVATE_PAPERS",
+    "LAMBDA_IOTA_SECOND_LAYER_CONSENTED_ORAL_HISTORY_AND_TIER_2_FAMILY_CHAPBOOK",
+    "SIGMA_40_DAY_DUAL_FREEZE_BEREAVEMENT_COCOON_AND_ETA_MEMORIAL_COPPICE_TREE"
+  ]
+}
+```
+* **Leitura Determinística de Estágio 4 (PT-BR):**
+  > *"Executando `HearthstoneLivingWillBereavementAndMemorialMontageV50` via ***Hearthstone*** (`LENS-PHI-HEARTHSTONE`, `/l6/phi/hearthstone`, `bereavementCocoonDurationS: 3.456.000 s` / `40 dias`, `domesticCareTokenMinting: 0` no Livro-Contábil, `predatoryFuneralDebtBanned: true`, `formaldehydeAndToxicEmbalmingMg: 0`):*
+  > *• **Testamento Vital & Animais Companheiros:** Honrando procuradores de parentesco escolhido (`Cenário Ômicron`), guarda pré-designada de animais companheiros (`companionAnimalSuccessionDesignatedVerified: true`) e direito póstumo de destruição para drives $R_0$ e diários/cartas de amor Nível 2 no Hidropolpador Cego de `< 60 s` (`zeroInspectionPrivatePaperPulpingVerified: true`).*
+  > *• **Memória Oral & Casulo de Luto de 40 Dias:** Aplicando segunda camada de consentimento vivo a toda história oral antes da publicação em `Lambda`/`Iota`, envolvendo enlutados em 40 dias de Licença-Luto `Sigma` + marmitas `Gama`, realizando vigília acústica não-mediada `Lambda` e plantando árvore nativa viva no Bosque Memorial do `Cenário Eta`."*
+
 ---
 
 ## 3. Intenções do Ciclo de Vida Autopoiético do Nó (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)

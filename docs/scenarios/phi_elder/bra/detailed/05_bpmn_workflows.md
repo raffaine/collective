@@ -64,3 +64,53 @@ sequenceDiagram
     XiAlphaNu->>PhiB: 5. Fornece mortalha de linho cru do Cenário Ni (0 mg formol, storageVolumeCm3, transportMassMg)
     PhiB->>EtaIotaOmega: 6. Redução Orgânica Natural (Terramação >= 328.150 mK) no Bosque Memorial de Ipês Eta + livro de 300 anos Iota & Wisdom_Anchor Ômega
 ```
+
+---
+
+## 3. *Hearthstone* — Testamento Vital, Memória Oral sob Segunda Camada de Consentimento & Casulo de Luto de 40 Dias (`PhiHearthstoneLivingWillAndBereavementProcess`)
+
+Fluxo executável BPMN 2.0 do ***Hearthstone*** (`LENS-PHI-HEARTHSTONE`, `/l6/phi/hearthstone`, `HearthstoneLivingWillBereavementAndMemorialMontageV50`): gerencia testamentos vitais, procuradores `Ômicron`, sucessão de animais companheiros, histórias orais sob segunda camada de consentimento, direito póstumo de destruição (zeroização do drive $R_0$ + Hidropolpador Cego) e o **Casulo de Luto de 40 Dias** em 1 assinatura (`0` tokens no Livro-Contábil, `0` dívida funerária, `0 mg` formol):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_PhiHearthstoneLivingWillAndBereavementV50_PTBR"
+                  targetNamespace="https://w3id.org/collective/v1/phi">
+
+  <bpmn:process id="PhiHearthstoneLivingWillAndBereavementProcess"
+                name="Hearthstone Testamento Vital, Memória Oral com Segunda Camada de Consentimento, Casulo de Luto 40 Dias &amp; Bosque Memorial"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+
+    <bpmn:startEvent id="Start_HearthstoneLivingWillOrPassing" name="Receber HearthstoneLivingWillAndBereavementCocoonIntent (/l6/phi/hearthstone, predatoryFuneralDebtBanned == true)" />
+
+    <bpmn:serviceTask id="Task_VerifyOmicronProxiesAndCompanionSuccession" name="Verificar Procuradores Escolhidos Ômicron, Diretivas CFM/POLST &amp; Guarda Suplente de Animais Companheiros (companionAnimalSuccessionDesignatedVerified == true)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_HS01" sourceRef="Start_HearthstoneLivingWillOrPassing" targetRef="Task_VerifyOmicronProxiesAndCompanionSuccession" />
+
+    <bpmn:parallelGateway id="Gateway_ForkBereavementAndPosthumousBranches" name="Ramificar Casulo de Luto 40 Dias, Direito Póstumo de Destruição, Consentimento Oral &amp; Bosque Memorial" />
+    <bpmn:sequenceFlow id="Flow_HS02" sourceRef="Task_VerifyOmicronProxiesAndCompanionSuccession" targetRef="Gateway_ForkBereavementAndPosthumousBranches" />
+
+    <bpmn:serviceTask id="Task_Activate40DayBereavementCocoon" name="Ramo A (Casulo de Luto 40 Dias = 3456000 s, 0 Tokens): Ativar Licença-Luto Sigma com Congelamento Duplo, Marmitas Gama &amp; Apoio Doméstico/Pet"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HS02_A" sourceRef="Gateway_ForkBereavementAndPosthumousBranches" targetRef="Task_Activate40DayBereavementCocoon" />
+
+    <bpmn:serviceTask id="Task_HonorPosthumousDestroyAndSecondLayerConsent" name="Ramo B (Vontades de Dados &amp; Papel): Executar Zeroização do Drive R0 &amp; Hidropolpador Cego &lt;60 s para Papéis Privados; Filtrar Memórias Orais por Segunda Camada de Consentimento (Lambda/Iota)"
+                      col:daemon="col-commonsd" />
+    <bpmn:sequenceFlow id="Flow_HS02_B" sourceRef="Gateway_ForkBereavementAndPosthumousBranches" targetRef="Task_HonorPosthumousDestroyAndSecondLayerConsent" />
+
+    <bpmn:serviceTask id="Task_UnmediatedVigilAndZeroFormaldehydeTerramation" name="Ramo C (Retorno Digno): Realizar Vigília Acústica Não-Mediada Lambda, Mortalha de Linho Ni &amp; Terramação ou Sepultamento Zero-Formol Mi/Eta Plantando Árvore Nativa Memorial"
+                      col:daemon="col-execd" />
+    <bpmn:sequenceFlow id="Flow_HS02_C" sourceRef="Gateway_ForkBereavementAndPosthumousBranches" targetRef="Task_UnmediatedVigilAndZeroFormaldehydeTerramation" />
+
+    <bpmn:parallelGateway id="Gateway_JoinHearthstoneMontage" name="Convergir Cuidado ao Luto, Consentimento Póstumo &amp; Continuidade do Bosque Memorial" />
+    <bpmn:sequenceFlow id="Flow_HS03_A" sourceRef="Task_Activate40DayBereavementCocoon" targetRef="Gateway_JoinHearthstoneMontage" />
+    <bpmn:sequenceFlow id="Flow_HS03_B" sourceRef="Task_HonorPosthumousDestroyAndSecondLayerConsent" targetRef="Gateway_JoinHearthstoneMontage" />
+    <bpmn:sequenceFlow id="Flow_HS03_C" sourceRef="Task_UnmediatedVigilAndZeroFormaldehydeTerramation" targetRef="Gateway_JoinHearthstoneMontage" />
+
+    <bpmn:endEvent id="End_HearthstoneMemorialComplete" name="HearthstoneLivingWillBereavementAndMemorialMontageV50 Concluída no Livro-Contábil (0 Dívida Funerária, Companheiro Animal Amparado, Árvore Memorial Plantada)" />
+    <bpmn:sequenceFlow id="Flow_HS04" sourceRef="Gateway_JoinHearthstoneMontage" targetRef="End_HearthstoneMemorialComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

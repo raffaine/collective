@@ -216,6 +216,62 @@
 }
 ```
 
+### 2.3 Montage 3: `HearthstoneLivingWillBereavementAndMemorialMontageV50` & `HearthstoneLivingWillAndBereavementCocoonIntent` (*`LENS-PHI-HEARTHSTONE` Living Will, Companion Succession, Second-Layer Oral-History Consent, 40-Day Bereavement Cocoon & Ecological Memorial Grove*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "lensId": "col:lensId",
+    "lensRoute": "col:lensRoute",
+    "bereavementCocoonDurationS": "col:bereavementCocoonDurationS",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting",
+    "predatoryFuneralDebtBanned": "col:predatoryFuneralDebtBanned",
+    "formaldehydeAndToxicEmbalmingMg": "col:formaldehydeAndToxicEmbalmingMg",
+    "companionAnimalSuccessionDesignatedVerified": "col:companionAnimalSuccessionDesignatedVerified",
+    "posthumousRightToDestroyDataAndPaperHonored": "col:posthumousRightToDestroyDataAndPaperHonored",
+    "secondLayerConsentAndReviewBeforePromotionRequired": "col:secondLayerConsentAndReviewBeforePromotionRequired",
+    "livingAuthorAndSubjectActiveConsentRequired": "col:livingAuthorAndSubjectActiveConsentRequired",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "unmediatedRemembranceVigilGuaranteed": "col:unmediatedRemembranceVigilGuaranteed",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg",
+    "posthumousDispositionManifest": "col:posthumousDispositionManifest"
+  },
+  "id": "urn:uuid:f92a3b4c-3546-4567-f289-990011223309",
+  "type": "HearthstoneLivingWillAndBereavementCocoonIntent",
+  "montageType": "HearthstoneLivingWillBereavementAndMemorialMontageV50",
+  "lensId": "LENS-PHI-HEARTHSTONE",
+  "lensRoute": "/l6/phi/hearthstone",
+  "bereavementCocoonDurationS": 3456000,
+  "domesticCareTokenMinting": 0,
+  "predatoryFuneralDebtBanned": true,
+  "formaldehydeAndToxicEmbalmingMg": 0,
+  "companionAnimalSuccessionDesignatedVerified": true,
+  "posthumousRightToDestroyDataAndPaperHonored": true,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "livingAuthorAndSubjectActiveConsentRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "unmediatedRemembranceVigilGuaranteed": true,
+  "storageVolumeCm3": 980000,
+  "transportMassMg": 340000000,
+  "posthumousDispositionManifest": [
+    "OMICRON_CHOSEN_KIN_MEDICAL_PROXY_AND_COMPANION_ANIMAL_SUCCESSION",
+    "IOTA_MU_BLIND_HYDROPULPER_AND_R0_POCKET_DRIVE_ZEROIZATION_FOR_PRIVATE_PAPERS",
+    "LAMBDA_IOTA_SECOND_LAYER_CONSENTED_ORAL_HISTORY_AND_TIER_2_FAMILY_CHAPBOOK",
+    "SIGMA_40_DAY_DUAL_FREEZE_BEREAVEMENT_COCOON_AND_ETA_MEMORIAL_COPPICE_TREE"
+  ]
+}
+```
+* **Stage 4 Deterministic Read-Back (EN):**
+  > *"Executing `HearthstoneLivingWillBereavementAndMemorialMontageV50` via ***Hearthstone*** (`LENS-PHI-HEARTHSTONE`, `/l6/phi/hearthstone`, `bereavementCocoonDurationS: 3,456,000 s` / `40 days`, `domesticCareTokenMinting: 0`, `predatoryFuneralDebtBanned: true`, `formaldehydeAndToxicEmbalmingMg: 0`):*
+  > *• **Living Will & Companion Care:** Honoring `Scenario Omicron` chosen-kin proxies, pre-designated companion-animal guardianship (`companionAnimalSuccessionDesignatedVerified: true`), and posthumous right-to-destroy for private `$R_0$ pocket drives` and Tier 2 diaries/love letters via the unobserved `< 60 s` Blind Hydropulper (`zeroInspectionPrivatePaperPulpingVerified: true`).*
+  > *• **Oral History & 40-Day Bereavement Cocoon:** Applying second-layer living consent to every oral history before `Lambda`/`Iota` publication, wrapping grieving kin in 40 days of `Sigma` Dual-Freeze leave + `Gamma` porch meals, holding an unmediated `Lambda` acoustic vigil, and planting a living native memorial tree in `Scenario Eta`."*
+
 ---
 
 ## 3. Autopoietic Node Lifecycle Intents (`NodeGenesisIntent`, `NodeEvolutionIntent`, `NodeDecommissionIntent`)
