@@ -331,3 +331,35 @@ When a household or interior designer voluntarily shares a functional interior l
   }
 }
 ```
+
+---
+
+## 5. ***Kintsugi*** — Legacy Shell Retrofit, Renter-Safe Upgrades & Right-to-Repair Resurrection (`KintsugiLegacyShellRetrofitIntent`, `LENS-XI-KINTSUGI`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/"
+  },
+  "@id": "urn:collective:intent:xi-kintsugi-retrofit:0001",
+  "@type": [
+    "col:KintsugiLegacyShellRetrofitIntent",
+    "col:LegacyShellRetrofitAndRightToRepairMontageV50"
+  ],
+  "col:retrofitTargetClass": "RENTER_APARTMENT_SHELL",
+  "col:renterSafeNonDestructiveRetrofitVerified": true,
+  "col:landlordRenovictionShieldActive": true,
+  "col:thermalEnvelopeGainMinBp": 3200,
+  "col:plannedObsolescenceDrmStripped": true,
+  "col:hardwareServiceLifeExtensionMinYears": 12,
+  "col:legacyMobilityElectrificationVerified": true,
+  "col:fastFashionLandfillDiversionVerified": true,
+  "col:zeroLandfillSalvagePriorityVerified": true,
+  "col:track2InteriorInfillTelemetryEnabled": false
+}
+```
+
+> **Stage 4 Deterministic Read-Back (`EN-US` — *Kintsugi* Lens `/l6/xi/kintsugi`):**
+> * **Renter-Safe Thermal Gain:** Magnetic storm-window inserts & portable exterior shade screens yield `3,200 bp` (`32% >= 25%`) thermal gain with zero permanent damage (`renterSafeNonDestructiveRetrofitVerified == true`, `landlordRenovictionShieldActive == true`, `track2InteriorInfillTelemetryEnabled == false`).
+> * **Right-to-Repair Resurrection:** Appliance/laptop DRM stripped (`+12 yr` service life via `Alpha`/`Zero`/`Theta`), legacy bike/pack electrified (`Beta`), and fast-fashion textiles visibly mended & upcycled (`Nu`/`Mu`).

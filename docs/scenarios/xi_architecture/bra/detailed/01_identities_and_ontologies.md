@@ -172,6 +172,71 @@ col:AnonymizedTrack2InfillPatternShape
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:KintsugiLegacyShellRetrofitShape a sh:NodeShape ;
+    sh:targetClass col:KintsugiLegacyShellRetrofitIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:retrofitTargetClass ;
+        sh:in ( "RENTER_APARTMENT_SHELL" "OWNED_OR_COOP_BUILDING" "APPLIANCE_OR_ELECTRONICS" "LEGACY_VEHICLE_OR_BIKE" "FAST_FASHION_TEXTILE" ) ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:renterSafeNonDestructiveRetrofitVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:landlordRenovictionShieldActive ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:thermalEnvelopeGainMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 2500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:plannedObsolescenceDrmStripped ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:hardwareServiceLifeExtensionMinYears ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 10 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:legacyMobilityElectrificationVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:fastFashionLandfillDiversionVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroLandfillSalvagePriorityVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:track2InteriorInfillTelemetryEnabled ;
+        sh:hasValue false ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ### Invariantes Constitucionais Entre Propriedades (`SHACL-SPARQL`)

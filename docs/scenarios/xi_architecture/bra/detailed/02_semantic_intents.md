@@ -331,3 +331,35 @@ Quando uma família ou designer de interiores compartilha voluntariamente um lay
   }
 }
 ```
+
+---
+
+## 5. ***Kintsugi*** — Retrofit da Casca Legada, Melhorias Portáteis para Inquilinos & Direito ao Reparo (`KintsugiLegacyShellRetrofitIntent`, `LENS-XI-KINTSUGI`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/"
+  },
+  "@id": "urn:collective:intent:xi-kintsugi-retrofit:0001",
+  "@type": [
+    "col:KintsugiLegacyShellRetrofitIntent",
+    "col:LegacyShellRetrofitAndRightToRepairMontageV50"
+  ],
+  "col:retrofitTargetClass": "RENTER_APARTMENT_SHELL",
+  "col:renterSafeNonDestructiveRetrofitVerified": true,
+  "col:landlordRenovictionShieldActive": true,
+  "col:thermalEnvelopeGainMinBp": 3200,
+  "col:plannedObsolescenceDrmStripped": true,
+  "col:hardwareServiceLifeExtensionMinYears": 12,
+  "col:legacyMobilityElectrificationVerified": true,
+  "col:fastFashionLandfillDiversionVerified": true,
+  "col:zeroLandfillSalvagePriorityVerified": true,
+  "col:track2InteriorInfillTelemetryEnabled": false
+}
+```
+
+> **Leitura Determinística Estágio 4 (`PT-BR` — Lente *Kintsugi* `/l6/xi/kintsugi`):**
+> * **Ganho Térmico Seguro para Inquilinos:** Brises removíveis, vedação magnética e painéis acústicos entregam `3.200 bp` (`32% >= 25%`) de ganho térmico sem dano ao imóvel (`Lei 8.245/1991`, `renterSafeNonDestructiveRetrofitVerified == true`, `track2InteriorInfillTelemetryEnabled == false`).
+> * **Ressurreição Direito-ao-Reparo:** DRM de eletrodomésticos/notebooks removido (`+12 anos` via `Alfa`/`Zero`/`Teta`), bicicletas/baterias eletrificadas (`Beta`) e *fast fashion* remendado com *sashiko* (`Ni`/`Mi`).

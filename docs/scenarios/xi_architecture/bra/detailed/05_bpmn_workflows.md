@@ -85,3 +85,29 @@ flowchart LR
     D["NodeDecommissionIntent (Terminação Limpa em 6 Portões)\n1. Desmonte Reversível Kigumi (0 Entulho) | 2. Auditoria de 0 Plantas Via-2\n3. Doação de Vigas/BTC | 4. FEA/ART/RRT & Exportação BBS+ | 5. L3=0 & Fronteira | 6. KMS <100ms"]
     G --> E --> D
 ```
+
+---
+
+## 4. ***Kintsugi*** — Retrofit da Casca Legada &amp; Ressurreição Direito-ao-Reparo (`XiKintsugiLegacyShellRetrofitAndRepairProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/" id="Defs_XiKintsugi" targetNamespace="https://w3id.org/collective/v1/xi/kintsugi">
+  <bpmn:process id="XiKintsugiLegacyShellRetrofitAndRepairProcess" name="Kintsugi: Retrofit Portatil para Inquilinos, Destravamento DRM &amp; Upcycling Textil" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Kintsugi" name="KintsugiLegacyShellRetrofitIntent Assinado (LENS-XI-KINTSUGI)"/>
+    <bpmn:serviceTask id="Task_AuditRepairBeforeExtraction" name="Impor zeroLandfillSalvagePriorityVerified==true &amp; track2InteriorInfillTelemetryEnabled==false"/>
+    <bpmn:exclusiveGateway id="Gw_KintsugiTrack" name="Rotear Trilha: Imovel Alugado, Eletrodomestico/DRM, Mobilidade ou Fast Fashion?"/>
+    <bpmn:serviceTask id="Task_RenterSafeEnvelopeUpgrade" name="Instalar Brises Remotiveis, Vedacao Magnetica &amp; Solar de Sacada (&gt;= 2500 bp Ganho, Escudo Anti-Despejo Ativo)"/>
+    <bpmn:serviceTask id="Task_ApplianceDrmAndMobilityResurrection" name="Remover DRM em Nuvem (Alfa + Zero + Teta, &gt;= 10 anos) &amp; Eletrificar Bicicletas/Baterias/Utilitarios (Beta)"/>
+    <bpmn:serviceTask id="Task_FastFashionSashikoUpcycling" name="Desviar Fast Fashion via Remendo Visivel Sashiko, Retingimento Botanico &amp; Filtro de Microfibras (Ni + Mi)"/>
+    <bpmn:endEvent id="End_KintsugiComplete" name="Casca Legada Reparada com Dignidade e Zero Aterro"/>
+    <bpmn:sequenceFlow id="Flow_KN_1" sourceRef="Start_Kintsugi" targetRef="Task_AuditRepairBeforeExtraction"/>
+    <bpmn:sequenceFlow id="Flow_KN_2" sourceRef="Task_AuditRepairBeforeExtraction" targetRef="Gw_KintsugiTrack"/>
+    <bpmn:sequenceFlow id="Flow_KN_3a" sourceRef="Gw_KintsugiTrack" targetRef="Task_RenterSafeEnvelopeUpgrade"/>
+    <bpmn:sequenceFlow id="Flow_KN_3b" sourceRef="Gw_KintsugiTrack" targetRef="Task_ApplianceDrmAndMobilityResurrection"/>
+    <bpmn:sequenceFlow id="Flow_KN_3c" sourceRef="Gw_KintsugiTrack" targetRef="Task_FastFashionSashikoUpcycling"/>
+    <bpmn:sequenceFlow id="Flow_KN_4a" sourceRef="Task_RenterSafeEnvelopeUpgrade" targetRef="End_KintsugiComplete"/>
+    <bpmn:sequenceFlow id="Flow_KN_4b" sourceRef="Task_ApplianceDrmAndMobilityResurrection" targetRef="End_KintsugiComplete"/>
+    <bpmn:sequenceFlow id="Flow_KN_4c" sourceRef="Task_FastFashionSashikoUpcycling" targetRef="End_KintsugiComplete"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

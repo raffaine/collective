@@ -332,3 +332,35 @@ Lorsqu'un foyer ou designer d'intérieur partage volontairement un aménagement 
   }
 }
 ```
+
+---
+
+## 5. ***Kintsugi*** — Rénovation douce de l'enveloppe héritée & Droit à la réparation (`KintsugiLegacyShellRetrofitIntent`, `LENS-XI-KINTSUGI`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/"
+  },
+  "@id": "urn:collective:intent:xi-kintsugi-retrofit:0001",
+  "@type": [
+    "col:KintsugiLegacyShellRetrofitIntent",
+    "col:LegacyShellRetrofitAndRightToRepairMontageV50"
+  ],
+  "col:retrofitTargetClass": "RENTER_APARTMENT_SHELL",
+  "col:renterSafeNonDestructiveRetrofitVerified": true,
+  "col:landlordRenovictionShieldActive": true,
+  "col:thermalEnvelopeGainMinBp": 3200,
+  "col:plannedObsolescenceDrmStripped": true,
+  "col:hardwareServiceLifeExtensionMinYears": 12,
+  "col:legacyMobilityElectrificationVerified": true,
+  "col:fastFashionLandfillDiversionVerified": true,
+  "col:zeroLandfillSalvagePriorityVerified": true,
+  "col:track2InteriorInfillTelemetryEnabled": false
+}
+```
+
+> **Lecture déterministe Stade 4 (`FR-CA` — Lentille *Kintsugi* `/l6/xi/kintsugi`) :**
+> * **Gain thermique sans dommage pour locataires :** Contre-fenêtres magnétiques `-25 °C` et panneaux amovibles offrent `3 200 bp` (`32 % >= 25 %`) de gain sans aucun trou ni perte de bail (`TAL` / `C.c.Q. art. 1922–1935`, `track2InteriorInfillTelemetryEnabled == false`).
+> * **Résurrection Droit à la réparation :** DRM retiré (`Loi 29`, `+12 ans` via `Alpha`/`Zéro`/`Thêta`), vélos/batteries électrifiés (`Bêta`) et textiles *fast fashion* raccommodés en *sashiko* (`Nu`/`Mu`).
