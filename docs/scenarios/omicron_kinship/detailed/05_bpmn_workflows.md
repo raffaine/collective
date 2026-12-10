@@ -79,7 +79,7 @@ flowchart TD
 
 ### Executable BPMN 2.0 XML Fragment (`OmicronSafeHarborSeveranceProcess`)
 ```xml
-<bpmn:process id="OmicronSafeHarborSeveranceProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="OmicronSafeHarborSeveranceProcess" isExecutable="true">
   <bpmn:startEvent id="Start_UnilateralSafeExit" name="SafeHarborSeveranceIntent or Pathway 4 AnonymousSafeHarborRefugePassV50 Triggered (exitConsentQuorumRequired == 1)"/>
   <bpmn:parallelGateway id="Fork_6ScenarioSafeHarborMontage" name="Execute SafeHarborSeveranceMontageV50 in &lt;= 500 ms"/>
 
@@ -92,4 +92,29 @@ flowchart TD
   <bpmn:parallelGateway id="Join_SafeHarborComplete" name="6-Scenario Safe-Harbor Montage Complete (&lt;= 500 ms)"/>
   <bpmn:endEvent id="End_SafeHarborActive" name="Survivor Sheltered with Full Autonomy &amp; Zero Location Leakage"/>
 </bpmn:process>
+```
+
+---
+
+## 4. ***Wildkin*** — More-Than-Human Commons, Community Vet Care, Legacy Exotics & Dangerous-Animal Safety (`OmicronChiWildkinMoreThanHumanCommonsProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_OmicronWildkin" targetNamespace="https://schema.collective.org/v5/omicron/wildkin">
+  <bpmn:process id="OmicronChiWildkinMoreThanHumanCommonsProcess" name="Wildkin More-Than-Human Commons, Community Vet Care, Anti-Poaching Exotics &amp; Safety Containment" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Wildkin" name="WildkinMoreThanHumanCareAndCoexistenceIntent Signed (LENS-OMICRON-WILDKIN)"/>
+    <bpmn:serviceTask id="Task_LockSentientKinAndAntiPoaching" name="Enforce sentientNonHumanKinRecognized==true, economicEuthanasiaBanned==true &amp; wildPoachingAndExoticPetTradeBanned==true"/>
+    <bpmn:exclusiveGateway id="Gw_ExoticOrDangerousScreen" name="Pre-Existing Legacy Exotic, Venomous/Apex Predator, or High-Risk Animal Safety Assessment?"/>
+    <bpmn:serviceTask id="Task_LegacyExoticAndSafetyContainment" name="Route Venomous/Apex Wild Predators to Accredited Sanctuary; Grandfather Non-Breeding Legacy Exotics (Zero Wild Release); Enforce dangerousAnimalObjectiveSafetyContainmentEnforced==true (Double-Gate, Delta Separation &amp; Neighbor Consent)"/>
+    <bpmn:serviceTask id="Task_ActivateVetCareRingAndTnr" name="Bind Debt-Free Chi Community Vet Care, Shared Omicron Backup Ring, Humane TNR &amp; Eta Wildlife Corridors (0 BCC)"/>
+    <bpmn:serviceTask id="Task_BindHearthstoneAndRefugeParity" name="Link Companion Evacuation Parity (Upsilon Refuge) &amp; Zero-Formaldehyde Pet Grief Memorials (Phi Hearthstone)"/>
+    <bpmn:endEvent id="End_WildkinActive" name="Dignified More-Than-Human Coexistence &amp; Community Safety Active"/>
+    <bpmn:sequenceFlow id="Flow_WK_1" sourceRef="Start_Wildkin" targetRef="Task_LockSentientKinAndAntiPoaching"/>
+    <bpmn:sequenceFlow id="Flow_WK_2" sourceRef="Task_LockSentientKinAndAntiPoaching" targetRef="Gw_ExoticOrDangerousScreen"/>
+    <bpmn:sequenceFlow id="Flow_WK_3a" sourceRef="Gw_ExoticOrDangerousScreen" targetRef="Task_LegacyExoticAndSafetyContainment"/>
+    <bpmn:sequenceFlow id="Flow_WK_3b" sourceRef="Task_LegacyExoticAndSafetyContainment" targetRef="Task_ActivateVetCareRingAndTnr"/>
+    <bpmn:sequenceFlow id="Flow_WK_4" sourceRef="Gw_ExoticOrDangerousScreen" targetRef="Task_ActivateVetCareRingAndTnr"/>
+    <bpmn:sequenceFlow id="Flow_WK_5" sourceRef="Task_ActivateVetCareRingAndTnr" targetRef="Task_BindHearthstoneAndRefugeParity"/>
+    <bpmn:sequenceFlow id="Flow_WK_6" sourceRef="Task_BindHearthstoneAndRefugeParity" targetRef="End_WildkinActive"/>
+  </bpmn:process>
+</bpmn:definitions>
 ```

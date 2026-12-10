@@ -79,7 +79,7 @@ flowchart TD
 
 ### Fragment BPMN 2.0 exécutable (`OmicronSafeHarborSeveranceProcess`)
 ```xml
-<bpmn:process id="OmicronSafeHarborSeveranceProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="OmicronSafeHarborSeveranceProcess" isExecutable="true">
   <bpmn:startEvent id="Start_UnilateralSafeExit" name="SafeHarborSeveranceIntent ou Voie 4 AnonymousSafeHarborRefugePassV50 activé (exitConsentQuorumRequired == 1)"/>
   <bpmn:parallelGateway id="Fork_6ScenarioSafeHarborMontage" name="Exécuter SafeHarborSeveranceMontageV50 en &lt;= 500 ms"/>
 
@@ -92,4 +92,29 @@ flowchart TD
   <bpmn:parallelGateway id="Join_SafeHarborComplete" name="Montage de sortie sécuritaire achevé (&lt;= 500 ms)"/>
   <bpmn:endEvent id="End_SafeHarborActive" name="Personne abritée en pleine autonomie avec zéro fuite de localisation"/>
 </bpmn:process>
+```
+
+---
+
+## 4. ***Faune & Foyer*** (*Wildkin*) — Commun plus-qu'humain, clinique vétérinaire & balises de sécurité (`OmicronChiWildkinMoreThanHumanCommonsProcess`)
+
+```xml
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="Defs_OmicronWildkin" targetNamespace="https://schema.collective.org/v5/omicron/wildkin">
+  <bpmn:process id="OmicronChiWildkinMoreThanHumanCommonsProcess" name="Faune et Foyer (Wildkin) : Clinique vétérinaire, exotiques hérités &amp; sécurité communautaire" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Wildkin" name="WildkinMoreThanHumanCareAndCoexistenceIntent signé (LENS-OMICRON-WILDKIN)"/>
+    <bpmn:serviceTask id="Task_LockSentientKinAndAntiPoaching" name="Imposer sentientNonHumanKinRecognized==true, economicEuthanasiaBanned==true &amp; wildPoachingAndExoticPetTradeBanned==true"/>
+    <bpmn:exclusiveGateway id="Gw_ExoticOrDangerousScreen" name="Évaluation d'exotique hérité, venimeux/prédateur sauvage ou compagnon à risque ?"/>
+    <bpmn:serviceTask id="Task_LegacyExoticAndSafetyContainment" name="Transférer venimeux/prédateurs en sanctuaire accrédité ; clause grand-père sans reproduction pour exotiques hérités (zéro relâchement) ; imposer dangerousAnimalObjectiveSafetyContainmentEnforced==true (double sas, séparation Delta &amp; consentement voisins)"/>
+    <bpmn:serviceTask id="Task_ActivateVetCareRingAndTnr" name="Lier clinique vétérinaire sans dette Chi, anneau Omicron, CSRM hivernal &amp; corridors Êta (0 BCC)"/>
+    <bpmn:serviceTask id="Task_BindHearthstoneAndRefugeParity" name="Lier parité d'évacuation (Upsilon Refuge) &amp; mémoires zéro-formaldéhyde (Phi Pierre de Foyer)"/>
+    <bpmn:endEvent id="End_WildkinActive" name="Coexistence plus-qu'humaine digne &amp; sécurité de voisinage actives"/>
+    <bpmn:sequenceFlow id="Flow_WK_1" sourceRef="Start_Wildkin" targetRef="Task_LockSentientKinAndAntiPoaching"/>
+    <bpmn:sequenceFlow id="Flow_WK_2" sourceRef="Task_LockSentientKinAndAntiPoaching" targetRef="Gw_ExoticOrDangerousScreen"/>
+    <bpmn:sequenceFlow id="Flow_WK_3a" sourceRef="Gw_ExoticOrDangerousScreen" targetRef="Task_LegacyExoticAndSafetyContainment"/>
+    <bpmn:sequenceFlow id="Flow_WK_3b" sourceRef="Task_LegacyExoticAndSafetyContainment" targetRef="Task_ActivateVetCareRingAndTnr"/>
+    <bpmn:sequenceFlow id="Flow_WK_4" sourceRef="Gw_ExoticOrDangerousScreen" targetRef="Task_ActivateVetCareRingAndTnr"/>
+    <bpmn:sequenceFlow id="Flow_WK_5" sourceRef="Task_ActivateVetCareRingAndTnr" targetRef="Task_BindHearthstoneAndRefugeParity"/>
+    <bpmn:sequenceFlow id="Flow_WK_6" sourceRef="Task_BindHearthstoneAndRefugeParity" targetRef="End_WildkinActive"/>
+  </bpmn:process>
+</bpmn:definitions>
 ```

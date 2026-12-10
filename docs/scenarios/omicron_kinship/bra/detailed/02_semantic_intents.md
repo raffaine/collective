@@ -158,6 +158,39 @@ Vincula pertences pessoais e relíquias afetivas de $R_0$ (instrumentos musicais
 }
 ```
 
+### 2.6 `WildkinMoreThanHumanCareAndCoexistenceIntent` (`LENS-OMICRON-WILDKIN`, `/l6/omicron/wildkin` — `MoreThanHumanCommonsAndCommunityVetMontageV50`)
+Coordena anéis de cuidado compartilhado de animais companheiros sencientes (`Lei 14.064/2020`), veterinária comunitária sem dívida (`Cenário Qui`, `economicEuthanasiaBanned: true`), `CED` comunitário e corredores de fauna (`Eta`/`Ípsilon`), combate ao tráfico de fauna (`IBAMA`/`CETAS`, `Lei 9.605/1998`) com acolhimento vitalício não reprodutivo para exóticos legados, contenção objetiva para animais perigosos (`venomousOrApexWildPredatorInResidenceBanned: true`, `dangerousAnimalObjectiveSafetyContainmentEnforced: true`) e memoriais *Hearthstone* (`Fi`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://schema.collective.org/v5/omicron/"
+  },
+  "@id": "urn:collective:intent:omicron-wildkin:0001",
+  "@type": [
+    "omicron:WildkinMoreThanHumanCareAndCoexistenceIntent",
+    "omicron:MoreThanHumanCommonsAndCommunityVetMontageV50"
+  ],
+  "omicron:sentientNonHumanKinRecognized": true,
+  "omicron:economicEuthanasiaBanned": true,
+  "omicron:sharedCompanionCareRingActive": true,
+  "omicron:companionAnimalSuccessionDesignatedVerified": true,
+  "omicron:humaneTnrAndZeroKillShelterVerified": true,
+  "omicron:urbanWildlifeAndPollinatorCorridorProtected": true,
+  "omicron:wildPoachingAndExoticPetTradeBanned": true,
+  "omicron:legacyExoticPetSanctuaryGrandfatheringVerified": true,
+  "omicron:venomousOrApexWildPredatorInResidenceBanned": true,
+  "omicron:dangerousAnimalObjectiveSafetyContainmentEnforced": true,
+  "omicron:companionAnimalHearthstoneMemorialIncluded": true,
+  "omicron:domesticCareTokenMinting": 0
+}
+```
+
+> **Leitura Determinística Estágio 4 (`PT-BR` — Lente *Bichos & Vizinhos* `/l6/omicron/wildkin`):**
+> * **Parentesco Senciente & Zero Eutanásia Econômica:** Animais companheiros acolhidos como seres sencientes (`0` tokens no Livro-Contábil) com veterinária comunitária `Qui`, anéis de cuidado `Ômicron` e luto/memoriais *Hearthstone*.
+> * **Anti-Tráfico & Segurança Comunitária:** Zero aquisição/reprodução de silvestres ou exóticos (exóticos pré-existentes acolhidos sem reprodução ou encaminhados a `CETAS`/santuários, proibida soltura); zero peçonhentos/predadores silvestres em moradias; contenção objetiva e consentimento dos vizinhos para cães de alto risco.
+
 ---
 
 ## 3. Cascata Determinística de 3 Níveis do Solver da Camada 4 (`SCN-OMICRON-KIN`)

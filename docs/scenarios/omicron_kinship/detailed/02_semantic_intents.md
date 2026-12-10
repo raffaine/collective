@@ -158,6 +158,39 @@ Binds a resident's personal $R_0$ heirlooms (handcrafted musical instruments, jo
 }
 ```
 
+### 2.6 `WildkinMoreThanHumanCareAndCoexistenceIntent` (`LENS-OMICRON-WILDKIN`, `/l6/omicron/wildkin` — `MoreThanHumanCommonsAndCommunityVetMontageV50`)
+Coordinates sentient non-human companion backup care rings, debt-free `Scenario Chi` community vet commons (`economicEuthanasiaBanned: true`), humane stray TNR & urban wildlife corridors (`Eta`/`Upsilon`), strict anti-poaching with compassionate non-breeding grandfathering/sanctuary handoff for pre-existing legacy exotic pets (`wildPoachingAndExoticPetTradeBanned: true`, `legacyExoticPetSanctuaryGrandfatheringVerified: true`), objective community safety containment for dangerous animals (`venomousOrApexWildPredatorInResidenceBanned: true`, `dangerousAnimalObjectiveSafetyContainmentEnforced: true`), and *Hearthstone* pet memorials (`Phi`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://schema.collective.org/v5/omicron/"
+  },
+  "@id": "urn:collective:intent:omicron-wildkin:0001",
+  "@type": [
+    "omicron:WildkinMoreThanHumanCareAndCoexistenceIntent",
+    "omicron:MoreThanHumanCommonsAndCommunityVetMontageV50"
+  ],
+  "omicron:sentientNonHumanKinRecognized": true,
+  "omicron:economicEuthanasiaBanned": true,
+  "omicron:sharedCompanionCareRingActive": true,
+  "omicron:companionAnimalSuccessionDesignatedVerified": true,
+  "omicron:humaneTnrAndZeroKillShelterVerified": true,
+  "omicron:urbanWildlifeAndPollinatorCorridorProtected": true,
+  "omicron:wildPoachingAndExoticPetTradeBanned": true,
+  "omicron:legacyExoticPetSanctuaryGrandfatheringVerified": true,
+  "omicron:venomousOrApexWildPredatorInResidenceBanned": true,
+  "omicron:dangerousAnimalObjectiveSafetyContainmentEnforced": true,
+  "omicron:companionAnimalHearthstoneMemorialIncluded": true,
+  "omicron:domesticCareTokenMinting": 0
+}
+```
+
+> **Stage 4 Deterministic Read-Back (`EN-US` — *Wildkin* Lens `/l6/omicron/wildkin`):**
+> * **Sentient Kin & Zero Economic Euthanasia:** Companion animals held as sentient kin (`0` care tokens) with `Scenario Chi` debt-free community vet care, backup `Omicron` care rings, and *Hearthstone* memorials.
+> * **Anti-Poaching & Community Safety:** Zero acquisition/breeding of wild exotic pets (pre-existing legacy exotics grandfathered non-breeding or transferred to accredited sanctuaries with zero wild release); zero venomous/apex wild predators in residences; objective non-cruel containment & neighbor safety consent for high-risk companion animals.
+
 ---
 
 ## 3. Deterministic 3-Tier Layer 4 Solver Cascade (`SCN-OMICRON-KIN`)

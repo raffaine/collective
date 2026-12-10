@@ -158,6 +158,39 @@ Lie les effets sentimentaux `R_0` (lutherie, carnets, outils, vêtements tissés
 }
 ```
 
+### 2.6 `WildkinMoreThanHumanCareAndCoexistenceIntent` (`LENS-OMICRON-WILDKIN`, `/l6/omicron/wildkin` — `MoreThanHumanCommonsAndCommunityVetMontageV50`)
+Coordonne les anneaux de garde partagée des animaux doués de sensibilité (`art. 898.1 C.c.Q.`), la clinique vétérinaire communautaire sans dette (`Scénario Chi`, `economicEuthanasiaBanned: true`), les programmes `CSRM` et corridors fauniques (`Êta`/`Upsilon`), l'anti-braconnage (`MELCCFP`/`WAPPRIITA`/`CITES`) avec clause grand-père bienveillante sans reproduction pour les exotiques préexistants, les balises objectives pour animaux dangereux (`venomousOrApexWildPredatorInResidenceBanned: true`, `dangerousAnimalObjectiveSafetyContainmentEnforced: true`) et les mémoires *Pierre de Foyer* (`Phi`).
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://schema.collective.org/v5/omicron/"
+  },
+  "@id": "urn:collective:intent:omicron-wildkin:0001",
+  "@type": [
+    "omicron:WildkinMoreThanHumanCareAndCoexistenceIntent",
+    "omicron:MoreThanHumanCommonsAndCommunityVetMontageV50"
+  ],
+  "omicron:sentientNonHumanKinRecognized": true,
+  "omicron:economicEuthanasiaBanned": true,
+  "omicron:sharedCompanionCareRingActive": true,
+  "omicron:companionAnimalSuccessionDesignatedVerified": true,
+  "omicron:humaneTnrAndZeroKillShelterVerified": true,
+  "omicron:urbanWildlifeAndPollinatorCorridorProtected": true,
+  "omicron:wildPoachingAndExoticPetTradeBanned": true,
+  "omicron:legacyExoticPetSanctuaryGrandfatheringVerified": true,
+  "omicron:venomousOrApexWildPredatorInResidenceBanned": true,
+  "omicron:dangerousAnimalObjectiveSafetyContainmentEnforced": true,
+  "omicron:companionAnimalHearthstoneMemorialIncluded": true,
+  "omicron:domesticCareTokenMinting": 0
+}
+```
+
+> **Lecture déterministe Stade 4 (`FR-CA` — Lentille *Faune & Foyer* `/l6/omicron/wildkin`) :**
+> * **Êtres sensibles & zéro euthanasie économique :** Compagnons reconnus sous `art. 898.1 C.c.Q.` (`0` jeton dans le Grand Livre Thermodynamique) avec clinique vétérinaire `Chi`, garde partagée `Omicron` et mémoires *Pierre de Foyer*.
+> * **Anti-braconnage & sécurité de voisinage :** Zéro acquisition/reproduction d'animaux sauvages exotiques (exotiques hérités soignés sans reproduction ou confiés à un sanctuaire accrédité, zéro relâchement sauvage) ; zéro animal venimeux/prédateur en logement ; balises objectives et consentement des voisins pour compagnons à risque.
+
 ---
 
 ## 3. Cascade déterministe du solveur Couche 4 en 3 niveaux (`SCN-OMICRON-KIN`)

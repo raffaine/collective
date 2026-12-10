@@ -173,4 +173,83 @@ omicron:SovereignKinshipCovenantShape a sh:NodeShape ;
         sh:maxCount 1 ;
         sh:message "SCHEMA_VIOLATION_MORALISTIC_OVERREACH : Toute réglementation par l'assemblée de la vie intime adulte consentante ou de la géométrie relationnelle dans R0 est constitutionnellement interdite."
     ] .
+
+omicron:WildkinMoreThanHumanCommonsShape a sh:NodeShape ;
+    sh:targetClass omicron:WildkinMoreThanHumanCareAndCoexistenceIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path omicron:sentientNonHumanKinRecognized ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:economicEuthanasiaBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:sharedCompanionCareRingActive ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:companionAnimalSuccessionDesignatedVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:humaneTnrAndZeroKillShelterVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:urbanWildlifeAndPollinatorCorridorProtected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:wildPoachingAndExoticPetTradeBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Le braconnage, la reproduction ou l'acquisition de nouveaux animaux exotiques sauvages sont strictement interdits."
+    ] ;
+    sh:property [
+        sh:path omicron:legacyExoticPetSanctuaryGrandfatheringVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:venomousOrApexWildPredatorInResidenceBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Reptiles venimeux et prédateurs sauvages NE PEUVENT PAS vivre en logement R0/R1 ; transférer humainement vers un sanctuaire accrédité."
+    ] ;
+    sh:property [
+        sh:path omicron:dangerousAnimalObjectiveSafetyContainmentEnforced ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:companionAnimalHearthstoneMemorialIncluded ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path omicron:domesticCareTokenMinting ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
