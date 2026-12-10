@@ -365,3 +365,50 @@
 ```
 * **Lecture déterministe Étape 4 (FR-CA) :**
   > *« Commande de `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50`, `TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS`, `CORDEL_ZINE_AND_MORTAL_CHAPBOOK`, `storageVolumeCm3 : 38 000 cm^3`, `transportMassMg : 14,20 kg`, `0 mg` de chlore/plastification/encre aux métaux lourds) : imprime des fanzines de quartier montréalais (Saint-Henri, Mile End, *Atelier Circulaire*), plaquettes poétiques, partitions et papier à lettres sans culpabilité créative, en exigeant un consentement actif de deuxième couche de l'auteur vivant et une révision avant tout renouvellement ou promotion sur papier de chiffons 300 ans, et en retournant anonymement les feuilles retirées dans le cercle par l'**Hydropulpeur Aveugle** ou en cendre propre de foyer. »*
+
+---
+
+## 6. `RevelJoyPlayAndFestivalCommonsIntent` (`LENS-LAMBDA-REVEL`, `/l6/lambda/revel` — `RevelJoyPlayFestivalsAndAntiProductivityMontageV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "playAsConstitutionalEndInItself": "col:playAsConstitutionalEndInItself",
+    "joyOptimizationAndMonetizationBanned": "col:joyOptimizationAndMonetizationBanned",
+    "leisureReputationFarmingBanned": "col:leisureReputationFarmingBanned",
+    "adultChildishJoyShamingBanned": "col:adultChildishJoyShamingBanned",
+    "amateurPlayWithoutMasteryProtected": "col:amateurPlayWithoutMasteryProtected",
+    "collaborativeRpgAndStorytellingPlayCommonsEnabled": "col:collaborativeRpgAndStorytellingPlayCommonsEnabled",
+    "nonHazardousPlayEquipmentVerified": "col:nonHazardousPlayEquipmentVerified",
+    "seasonalFestivalAndFeastCommonsEnabled": "col:seasonalFestivalAndFeastCommonsEnabled",
+    "carFreePlayStreetActivationSupported": "col:carFreePlayStreetActivationSupported",
+    "sensoryInclusiveFestivalSanctuaryVerified": "col:sensoryInclusiveFestivalSanctuaryVerified",
+    "performativeSocialMediaFilmingBanned": "col:performativeSocialMediaFilmingBanned",
+    "unscheduledIdlenessAndWonderProtected": "col:unscheduledIdlenessAndWonderProtected",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "id": "urn:collective:intent:lambda-revel:0001",
+  "type": "RevelJoyPlayAndFestivalCommonsIntent",
+  "montageType": "RevelJoyPlayFestivalsAndAntiProductivityMontageV50",
+  "playAsConstitutionalEndInItself": true,
+  "joyOptimizationAndMonetizationBanned": true,
+  "leisureReputationFarmingBanned": true,
+  "adultChildishJoyShamingBanned": true,
+  "amateurPlayWithoutMasteryProtected": true,
+  "collaborativeRpgAndStorytellingPlayCommonsEnabled": true,
+  "nonHazardousPlayEquipmentVerified": true,
+  "seasonalFestivalAndFeastCommonsEnabled": true,
+  "carFreePlayStreetActivationSupported": true,
+  "sensoryInclusiveFestivalSanctuaryVerified": true,
+  "performativeSocialMediaFilmingBanned": true,
+  "unscheduledIdlenessAndWonderProtected": true,
+  "domesticCareTokenMinting": 0
+}
+```
+* **Lecture déterministe Étape 4 (`FR-CA` — Lentille *Liesse* `/l6/lambda/revel`) :**
+  > *« Ouverture de `RevelJoyPlayAndFestivalCommonsIntent` (`0` jeton au Grand Livre, `0` point `R_i`, `0` tournage performatif) : consacre la joie comme fin ultime d'une vie humaine, efface la barrière `Delta`/`Lambda` pour que les adultes fassent voler des cerfs-volants sûrs et jouent sans honte, garnit les tables de jeux de rôle sur table (`Iota`/`Alpha`), et ouvre ruelles ludiques sans auto (`Bêta`), tablées festives (`Gamma`), clairières à hamacs (`Êta`) et alcôve calme `<= 300 cB`. »*

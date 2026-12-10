@@ -377,6 +377,92 @@ col:PrintArtsAndMortalBookcraftShape a sh:NodeShape ;
         sh:minInclusive 1 ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
+
+col:RevelJoyPlayAndAntiProductivityShape a sh:NodeShape ;
+    sh:targetClass col:RevelJoyPlayAndFestivalCommonsIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path col:playAsConstitutionalEndInItself ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Alegria e brincar sao fins constitucionais em si mesmos; jamais tratar a alegria como inutil ou instrumento."
+    ] ;
+    sh:property [
+        sh:path col:joyOptimizationAndMonetizationBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:leisureReputationFarmingBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:adultChildishJoyShamingBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Borrando fronteiras Delta/Lambda: envergonhar adultos por alegrias infantis (pipas seguras, jogos, brincadeiras) e proibido."
+    ] ;
+    sh:property [
+        sh:path col:amateurPlayWithoutMasteryProtected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:collaborativeRpgAndStorytellingPlayCommonsEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:nonHazardousPlayEquipmentVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "Equipamentos de brincar DEVEM permanecer seguros (ex.: linha de algodao pura em pipas, zero cerol ou linha chilena)."
+    ] ;
+    sh:property [
+        sh:path col:seasonalFestivalAndFeastCommonsEnabled ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:carFreePlayStreetActivationSupported ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sensoryInclusiveFestivalSanctuaryVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:performativeSocialMediaFilmingBanned ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:unscheduledIdlenessAndWonderProtected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:domesticCareTokenMinting ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
 ```
 
 ---

@@ -131,3 +131,30 @@ flowchart LR
     D["NodeDecommissionIntent (Descomissionamento Limpo de 6 Portões)\n1. Sincronização >=3 Nós de Alexandria | 2. 0 Logs de Áudio Não-Consentidos\n3. Dotação Zero-Desperdício de Instrumentos/Madeiras | 4. Exportação BBS+ | 5. L3=0 | 6. KMS <100ms"]
     G --> E --> D
 ```
+
+---
+
+## 5. ***Folia*** (*Revel*) — Alegria como Fim em Si Mesma, Brincar Intergeracional, RPG de Mesa & Festas (`LambdaRevelJoyPlayAndFestivalCommonsProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_LambdaRevelJoyPlayV50_PTBR"
+                  targetNamespace="https://w3id.org/collective/v1/lambda/revel">
+  <bpmn:process id="LambdaRevelJoyPlayAndFestivalCommonsProcess"
+                name="Folia (Revel): Alegria, Brincar Intergeracional, RPG de Mesa, Festas &amp; Trava Antiprodutivista"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Revel" name="RevelJoyPlayAndFestivalCommonsIntent Aberta (LENS-LAMBDA-REVEL, 0 BCC no Livro-Contabil)" />
+    <bpmn:serviceTask id="Task_LockAntiProductivityAndIdleness" name="Impor playAsConstitutionalEndInItself==true, joyOptimizationAndMonetizationBanned==true, leisureReputationFarmingBanned==true &amp; unscheduledIdlenessAndWonderProtected==true" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_OpenPlayRpgAndSafeGear" name="Borrar Fronteiras Delta/Lambda (adultChildishJoyShamingBanned==true), Verificar nonHazardousPlayEquipmentVerified==true (Pipas Sem Cerol) &amp; Mesas Abertas de RPG de Mesa (collaborativeRpgAndStorytellingPlayCommonsEnabled==true)" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_ActivateStreetFestivalFeastAndQuietAlcove" name="Ativar Rua de Brincar Beta Sem Carros, Caldeirao Festivo Gama, Clareira de Rede Eta, Sala Calma &lt;= 300 cB &amp; Chave Nao-Mediada (performativeSocialMediaFilmingBanned==true)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_RevelComplete" name="Alegria Humana Sem Medicao, Brincar &amp; Encanto Protegidos com Zero Metricas Produtivistas" />
+    <bpmn:sequenceFlow id="Flow_RV_1" sourceRef="Start_Revel" targetRef="Task_LockAntiProductivityAndIdleness" />
+    <bpmn:sequenceFlow id="Flow_RV_2" sourceRef="Task_LockAntiProductivityAndIdleness" targetRef="Task_OpenPlayRpgAndSafeGear" />
+    <bpmn:sequenceFlow id="Flow_RV_3" sourceRef="Task_OpenPlayRpgAndSafeGear" targetRef="Task_ActivateStreetFestivalFeastAndQuietAlcove" />
+    <bpmn:sequenceFlow id="Flow_RV_4" sourceRef="Task_ActivateStreetFestivalFeastAndQuietAlcove" targetRef="End_RevelComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

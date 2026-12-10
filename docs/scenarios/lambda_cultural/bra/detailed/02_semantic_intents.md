@@ -364,3 +364,50 @@
 ```
 * **Leitura Determinística de Estágio 4 (PT-BR):**
   > *"Encomendando `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50`, `TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS`, `CORDEL_ZINE_AND_MORTAL_CHAPBOOK`, `storageVolumeCm3: 38.000 cm^3`, `transportMassMg: 14,20 kg`, `0 mg` cloro/plástico/tintas com metais pesados, registrada no Livro-Contábil): imprime zines de bairro, folhetos de *cordel*, partituras e papelaria de cartas de amor sem culpa criativa, exigindo segunda camada ativa de consentimento de autores/retratados vivos e revisão antes de qualquer renovação ou promoção ao trapo de 300 anos, devolvendo folhas aposentadas anonimamente ao círculo via Hidropolpador Cego ou cinzas limpas de lareira."*
+
+---
+
+## 5. `RevelJoyPlayAndFestivalCommonsIntent` (`LENS-LAMBDA-REVEL`, `/l6/lambda/revel` — `RevelJoyPlayFestivalsAndAntiProductivityMontageV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "playAsConstitutionalEndInItself": "col:playAsConstitutionalEndInItself",
+    "joyOptimizationAndMonetizationBanned": "col:joyOptimizationAndMonetizationBanned",
+    "leisureReputationFarmingBanned": "col:leisureReputationFarmingBanned",
+    "adultChildishJoyShamingBanned": "col:adultChildishJoyShamingBanned",
+    "amateurPlayWithoutMasteryProtected": "col:amateurPlayWithoutMasteryProtected",
+    "collaborativeRpgAndStorytellingPlayCommonsEnabled": "col:collaborativeRpgAndStorytellingPlayCommonsEnabled",
+    "nonHazardousPlayEquipmentVerified": "col:nonHazardousPlayEquipmentVerified",
+    "seasonalFestivalAndFeastCommonsEnabled": "col:seasonalFestivalAndFeastCommonsEnabled",
+    "carFreePlayStreetActivationSupported": "col:carFreePlayStreetActivationSupported",
+    "sensoryInclusiveFestivalSanctuaryVerified": "col:sensoryInclusiveFestivalSanctuaryVerified",
+    "performativeSocialMediaFilmingBanned": "col:performativeSocialMediaFilmingBanned",
+    "unscheduledIdlenessAndWonderProtected": "col:unscheduledIdlenessAndWonderProtected",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "id": "urn:collective:intent:lambda-revel:0001",
+  "type": "RevelJoyPlayAndFestivalCommonsIntent",
+  "montageType": "RevelJoyPlayFestivalsAndAntiProductivityMontageV50",
+  "playAsConstitutionalEndInItself": true,
+  "joyOptimizationAndMonetizationBanned": true,
+  "leisureReputationFarmingBanned": true,
+  "adultChildishJoyShamingBanned": true,
+  "amateurPlayWithoutMasteryProtected": true,
+  "collaborativeRpgAndStorytellingPlayCommonsEnabled": true,
+  "nonHazardousPlayEquipmentVerified": true,
+  "seasonalFestivalAndFeastCommonsEnabled": true,
+  "carFreePlayStreetActivationSupported": true,
+  "sensoryInclusiveFestivalSanctuaryVerified": true,
+  "performativeSocialMediaFilmingBanned": true,
+  "unscheduledIdlenessAndWonderProtected": true,
+  "domesticCareTokenMinting": 0
+}
+```
+* **Leitura Determinística de Estágio 4 (`PT-BR` — Lente *Folia* `/l6/lambda/revel`):**
+  > *"Abrindo `RevelJoyPlayAndFestivalCommonsIntent` (`0` tokens no Livro-Contábil, `0` pontos de `R_i`, `0` filmagem performática): afirma a alegria como o fim mais válido da vida humana, borra a fronteira `Delta`/`Lambda` para adultos empinarem pipa sem cerol e brincarem sem vergonha, abastece mesas comunitárias de RPG de mesa (`Iota`/`Alfa`), e ativa ruas de brincar sem carros (`Beta`), festas juninas/populares (`Gama`), clareiras de rede (`Eta`) e uma sala silenciosa `<= 300 cB` ao lado."*

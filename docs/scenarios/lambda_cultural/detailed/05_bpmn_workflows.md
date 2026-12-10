@@ -131,3 +131,30 @@ flowchart LR
     D["NodeDecommissionIntent (6-Gate Clean Termination)\n1. >=3-Node Alexandria Score/Audio Sync | 2. 0 Unconsented Audio Logs\n3. Zero-Waste Instrument/Tonewood Endowment | 4. BBS+ Export | 5. L3=0 | 6. <100ms KMS"]
     G --> E --> D
 ```
+
+---
+
+## 5. ***Revel*** — Joy as the End in Itself, Intergenerational Play, Tabletop RPGs & Festivals (`LambdaRevelJoyPlayAndFestivalCommonsProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  id="Defs_LambdaRevelJoyPlayV50"
+                  targetNamespace="https://w3id.org/collective/v1/lambda/revel">
+  <bpmn:process id="LambdaRevelJoyPlayAndFestivalCommonsProcess"
+                name="Revel Joy, Intergenerational Play, Tabletop RPGs, Festivals &amp; Anti-Productivity Lock"
+                isExecutable="true"
+                col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_Revel" name="RevelJoyPlayAndFestivalCommonsIntent Opened (LENS-LAMBDA-REVEL, 0 BCC)" />
+    <bpmn:serviceTask id="Task_LockAntiProductivityAndIdleness" name="Enforce playAsConstitutionalEndInItself==true, joyOptimizationAndMonetizationBanned==true, leisureReputationFarmingBanned==true &amp; unscheduledIdlenessAndWonderProtected==true" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_OpenPlayRpgAndSafeGear" name="Blur Delta/Lambda Play Lines (adultChildishJoyShamingBanned==true), Verify nonHazardousPlayEquipmentVerified==true (Cotton Kite Lines) &amp; Stock Open Tabletop RPG/Storytelling Tables (collaborativeRpgAndStorytellingPlayCommonsEnabled==true)" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_ActivateStreetFestivalFeastAndQuietAlcove" name="Activate Car-Free Beta Play Street, Gamma Feast Hearth, Eta Hammock/Stargazing Clearing, &lt;= 300 cB Quiet Sanctuary &amp; Hardware Unmediated Switch (performativeSocialMediaFilmingBanned==true)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_RevelComplete" name="Unmeasured Human Joy, Play &amp; Wonder Protected with Zero Productivity Metrics" />
+    <bpmn:sequenceFlow id="Flow_RV_1" sourceRef="Start_Revel" targetRef="Task_LockAntiProductivityAndIdleness" />
+    <bpmn:sequenceFlow id="Flow_RV_2" sourceRef="Task_LockAntiProductivityAndIdleness" targetRef="Task_OpenPlayRpgAndSafeGear" />
+    <bpmn:sequenceFlow id="Flow_RV_3" sourceRef="Task_OpenPlayRpgAndSafeGear" targetRef="Task_ActivateStreetFestivalFeastAndQuietAlcove" />
+    <bpmn:sequenceFlow id="Flow_RV_4" sourceRef="Task_ActivateStreetFestivalFeastAndQuietAlcove" targetRef="End_RevelComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

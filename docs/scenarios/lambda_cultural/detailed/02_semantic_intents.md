@@ -364,3 +364,50 @@
 ```
 * **Stage 4 Deterministic Read-Back (EN):**
   > *"Commissioning `PrintArtsAndMortalBookcraftIntent` (`ThreeTierPaperLifecycleAndPrintArtsMontageV50`, `TIER_2_MORTAL_LIVING_BOOKS_AND_JOURNALS`, `CORDEL_ZINE_AND_MORTAL_CHAPBOOK`, `storageVolumeCm3: 38,000 cm^3`, `transportMassMg: 14.20 kg`, `0 mg` chlorine/plastic/heavy-metal ink): prints mortal neighborhood zines, *cordel* chapbooks, sheet music, and love-letter stationery with zero creative guilt, requiring explicit second-layer living-author consent & review before any renewal or 300-year rag promotion, and returning retired sheets anonymously to the circle via the Blind Hydropulper or clean hearth ash."*
+
+---
+
+## 5. `RevelJoyPlayAndFestivalCommonsIntent` (`LENS-LAMBDA-REVEL`, `/l6/lambda/revel` — `RevelJoyPlayFestivalsAndAntiProductivityMontageV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "id": "@id",
+    "type": "@type",
+    "montageType": "col:montageType",
+    "playAsConstitutionalEndInItself": "col:playAsConstitutionalEndInItself",
+    "joyOptimizationAndMonetizationBanned": "col:joyOptimizationAndMonetizationBanned",
+    "leisureReputationFarmingBanned": "col:leisureReputationFarmingBanned",
+    "adultChildishJoyShamingBanned": "col:adultChildishJoyShamingBanned",
+    "amateurPlayWithoutMasteryProtected": "col:amateurPlayWithoutMasteryProtected",
+    "collaborativeRpgAndStorytellingPlayCommonsEnabled": "col:collaborativeRpgAndStorytellingPlayCommonsEnabled",
+    "nonHazardousPlayEquipmentVerified": "col:nonHazardousPlayEquipmentVerified",
+    "seasonalFestivalAndFeastCommonsEnabled": "col:seasonalFestivalAndFeastCommonsEnabled",
+    "carFreePlayStreetActivationSupported": "col:carFreePlayStreetActivationSupported",
+    "sensoryInclusiveFestivalSanctuaryVerified": "col:sensoryInclusiveFestivalSanctuaryVerified",
+    "performativeSocialMediaFilmingBanned": "col:performativeSocialMediaFilmingBanned",
+    "unscheduledIdlenessAndWonderProtected": "col:unscheduledIdlenessAndWonderProtected",
+    "domesticCareTokenMinting": "col:domesticCareTokenMinting"
+  },
+  "id": "urn:collective:intent:lambda-revel:0001",
+  "type": "RevelJoyPlayAndFestivalCommonsIntent",
+  "montageType": "RevelJoyPlayFestivalsAndAntiProductivityMontageV50",
+  "playAsConstitutionalEndInItself": true,
+  "joyOptimizationAndMonetizationBanned": true,
+  "leisureReputationFarmingBanned": true,
+  "adultChildishJoyShamingBanned": true,
+  "amateurPlayWithoutMasteryProtected": true,
+  "collaborativeRpgAndStorytellingPlayCommonsEnabled": true,
+  "nonHazardousPlayEquipmentVerified": true,
+  "seasonalFestivalAndFeastCommonsEnabled": true,
+  "carFreePlayStreetActivationSupported": true,
+  "sensoryInclusiveFestivalSanctuaryVerified": true,
+  "performativeSocialMediaFilmingBanned": true,
+  "unscheduledIdlenessAndWonderProtected": true,
+  "domesticCareTokenMinting": 0
+}
+```
+* **Stage 4 Deterministic Read-Back (`EN-US` — *Revel* Lens `/l6/lambda/revel`):**
+  > *"Opening `RevelJoyPlayAndFestivalCommonsIntent` (`0` tokens, `0` `R_i` points, `0` filming): affirms joy as the ultimate valid pursuit of a human life, blurs the `Delta`/`Lambda` line so adults freely enjoy safe cotton-line kite flying, forts, and amateur silliness without shame, stocks open tabletop RPG & storytelling tables (`Iota`/`Alpha`), and activates car-free play streets (`Beta`), seasonal feast hearths (`Gamma`), hammock/stargazing meadows (`Eta`), and a nearby `<= 300 cB` sensory-calm room."*
