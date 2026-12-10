@@ -204,6 +204,40 @@ Orchestre la graduation vers la pleine souveraineté à l'âge adulte (`STAGE_4_
 }
 ```
 
+### 2.7 `YouthAgencyAndGraduatedSovereigntyIntent` (Domaine B + `Kappa` + `Iota` + `Lambda` + `Beta` + `Omicron` + `Psi` + `Sigma` + `Zero` — Lentille ***Éclaireur*** / *Wayfinder*)
+Bâtit la passerelle des **7 à 18 ans** (`YouthAgencyAndGraduatedSovereigntyMontageV50`, `LENS-DELTA-WAYFINDER`, `/l6/delta/wayfinder`) pour briser la spirale stress-autoritarisme de la Couche 7. Fait de l'apprentissage une occasion choisie par le jeune (`youthCoAuthoredGrowthPlanVerified: true`), instaure des ententes domestiques participatives et apaisées (`participatoryHouseholdStewardshipCovenantVerified: true`), interdit le retrait punitif d'accès ainsi que l'escalade verbale/psychologique (`coerciveAccessRevocationForbidden: true`, `punitiveShamingOrYellingEscalationRejected: true`), branche une **Pause adulte** en un geste (`Sigma`/`Delta`) et un canal confidentiel jeunesse (`Omicron`/`Psi`), et protège la vie privée `R0` développementale sans pistage GPS continu ni pointage disciplinaire dans le Grand Livre Thermodynamique.
+
+```json
+{
+  "@context": "urn:cid:bafkreidelta33contextqc50",
+  "id": "urn:uuid:d401a011-1100-4000-8000-000000000011",
+  "type": ["YouthAgencyAndGraduatedSovereigntyIntent", "YouthAgencyAndGraduatedSovereigntyMontageV50"],
+  "youthAutonomyRing": "RING_2_CURIOSITY_AND_R0_PRIVACY_12_14",
+  "youthAgeYears": 13,
+  "youthCoAuthoredGrowthPlanVerified": true,
+  "participatoryHouseholdStewardshipCovenantVerified": true,
+  "coerciveAccessRevocationForbidden": true,
+  "punitiveShamingOrYellingEscalationRejected": true,
+  "childBehaviorPointScoringForbidden": true,
+  "parentDecompressionReliefValveActive": true,
+  "youthSafeConfidantChannelActive": true,
+  "developmentalR0PrivacyBoundaryActive": true,
+  "antiDopamineOfflineFirstTechVerified": true,
+  "gpsContinuousAnkleTrackingForbidden": true,
+  "youthBindingCivicVoiceOnYouthCommonsVerified": true,
+  "childExploitationWeeklyWorkCeilingS": 18000,
+  "defensiveSchoolingPortfolioOnlyVerified": true,
+  "ephemeralChildhoodHistoryZeroizedOnMajority": true,
+  "domesticCareTokenMinting": 0
+}
+```
+
+> **Lecture déterministe Stade 4 (`FR-CA` — Lentille *Éclaireur* `/l6/delta/wayfinder`) :**
+> * **Anneau d'autonomie & âge :** Anneau 2 (`13` ans — Guildes de curiosité & Vie privée `R0` développementale).
+> * **Quêtes coécrites & entente domestique :** Les parcours (*Tuteur Socratique* / *Sceau de Guilde* / *Arpenteur*) sont choisis par le jeune, et les responsabilités de maisonnée sont coconstruites calmement (`0` point disciplinaire, `0` jeton de soin dans le Grand Livre Thermodynamique).
+> * **Verrous anti-autoritaires & non-violence :** Le retrait punitif d'accès aux arts, amis, appareils ou communs est désactivé ; les parents à bout de souffle disposent d'une Pause adulte (`Sigma`/`Delta`) avant que la pression ne vire en cris, et le jeune dispose d'un confident `Omicron`/`Psi` contre toute violence verbale ou psychologique (`art. 39 Charte québécoise`).
+> * **Vie privée & plafond anti-exploitation :** Journal `R0` et questions au *Tuteur Socratique* inaccessibles à la surveillance parentale ; zéro pistage GPS continu ; plafond volontaire `18 000 s/sem` (`5 h/sem <= 8 h/sem`) ; zéroïsation *Tabula Rasa* en `< 100 ms` à la majorité.
+
 ---
 
 ## 3. Cascade déterministe du solveur Couche 4 en 3 niveaux (`SCN-DELTA-CHILD`)

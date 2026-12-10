@@ -204,6 +204,40 @@ Orquestra a montagem evolutiva de 4 estágios entre cenários (`ChildSovereignty
 }
 ```
 
+### 2.7 `YouthAgencyAndGraduatedSovereigntyIntent` (Domínio B + `Capa` + `Iota` + `Lambda` + `Beta` + `Ômicron` + `Psi` + `Sigma` + `Zero` — Lente ***Desbravador*** / *Wayfinder*)
+Constrói a ponte dos **7 aos 18 anos** (`YouthAgencyAndGraduatedSovereigntyMontageV50`, `LENS-DELTA-WAYFINDER`, `/l6/delta/wayfinder`) para romper a espiral estresse-autoritarismo da Camada 7. Trata educação e aprimoramento como oportunidades escolhidas pelo próprio jovem (`youthCoAuthoredGrowthPlanVerified: true`), estabelece pactos domésticos participativos e calmos (`participatoryHouseholdStewardshipCovenantVerified: true`), proíbe bloqueios punitivos de acesso e escaladas verbais/psicológicas (`coerciveAccessRevocationForbidden: true`, `punitiveShamingOrYellingEscalationRejected: true`), conecta uma válvula discreta de **Pausa Adulta** (`Sigma`/`Delta`) e um canal confidencial juvenil (`Ômicron`/`Psi`), e protege a privacidade `R0` desenvolvimental sem rastreamento GPS contínuo nem placares comportamentais no Livro-Contábil.
+
+```json
+{
+  "@context": "urn:cid:bafkreidelta33contextv50",
+  "id": "urn:uuid:d401a011-1100-4000-8000-000000000011",
+  "type": ["YouthAgencyAndGraduatedSovereigntyIntent", "YouthAgencyAndGraduatedSovereigntyMontageV50"],
+  "youthAutonomyRing": "RING_2_CURIOSITY_AND_R0_PRIVACY_12_14",
+  "youthAgeYears": 13,
+  "youthCoAuthoredGrowthPlanVerified": true,
+  "participatoryHouseholdStewardshipCovenantVerified": true,
+  "coerciveAccessRevocationForbidden": true,
+  "punitiveShamingOrYellingEscalationRejected": true,
+  "childBehaviorPointScoringForbidden": true,
+  "parentDecompressionReliefValveActive": true,
+  "youthSafeConfidantChannelActive": true,
+  "developmentalR0PrivacyBoundaryActive": true,
+  "antiDopamineOfflineFirstTechVerified": true,
+  "gpsContinuousAnkleTrackingForbidden": true,
+  "youthBindingCivicVoiceOnYouthCommonsVerified": true,
+  "childExploitationWeeklyWorkCeilingS": 18000,
+  "defensiveSchoolingPortfolioOnlyVerified": true,
+  "ephemeralChildhoodHistoryZeroizedOnMajority": true,
+  "domesticCareTokenMinting": 0
+}
+```
+
+> **Leitura Determinística Estágio 4 (`PT-BR` — Lente *Desbravador* `/l6/delta/wayfinder`):**
+> * **Anel de Autonomia & Idade:** Anel 2 (`13` anos — Guildas de Curiosidade & Privacidade `R0` Desenvolvimental).
+> * **Crescimento Coautorado & Pacto da Casa:** Trilhas de aprendizado (*Tutor Socrático* / *Selo de Guilda* / *Andarilho*) são oportunidades escolhidas pelo jovem, e tarefas da casa são pactuadas juntos em roda calma (`0` pontos comportamentais, `0` tokens de cuidado no Livro-Contábil).
+> * **Travas Antiautoritárias & Não-Violência:** Bloqueio punitivo de acesso a artes, amizades, dispositivos ou comuns é estruturalmente desabilitado; adultos sobrecarregados dispõem de Pausa Adulta (`Sigma`/`Delta`) antes que a tensão vire gritos, e o jovem dispõe de confidente seguro `Ômicron`/`Psi` contra violência verbal ou psicológica (`ECA / Lei 13.010/2014`).
+> * **Privacidade & Teto Anti-Exploração:** Diário íntimo `R0` e perguntas ao *Tutor Socrático* permanecem ilegíveis como vigilância parental; zero tornozeleira GPS contínua; teto voluntário de ofício `18.000 s/sem` (`5 h/sem <= 8 h/sem`); zeragem *Tabula Rasa* em `< 100 ms` na maioridade.
+
 ---
 
 ## 3. Cascata Determinística de 3 Níveis do Solver da Camada 4 (`SCN-DELTA-CHILD`)

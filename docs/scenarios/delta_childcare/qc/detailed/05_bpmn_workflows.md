@@ -61,7 +61,7 @@ sequenceDiagram
 
 ### Fragment BPMN 2.0 exécutable (`DeltaPerinatalCocoonMontageProcess`)
 ```xml
-<bpmn:process id="DeltaPerinatalCocoonMontageProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="DeltaPerinatalCocoonMontageProcess" isExecutable="true">
   <bpmn:startEvent id="Start_OneSignCocoon" name="PostpartumCocoonIntent ou Voie 4 R0_GUEST signé"/>
   <bpmn:parallelGateway id="Fork_5ScenarioMontage" name="Déploiement PostpartumCocoonMontageV50"/>
 
@@ -143,12 +143,37 @@ flowchart TD
 
 ### Fragment BPMN 2.0 exécutable (`DeltaChildSovereigntyGraduationAndSpontaneousCareProcess`)
 ```xml
-<bpmn:process id="DeltaChildSovereigntyGraduationAndSpontaneousCareProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="DeltaChildSovereigntyGraduationAndSpontaneousCareProcess" isExecutable="true">
   <bpmn:startEvent id="Start_ChildMilestoneOrSpontaneousCare" name="SpontaneousCareLiberationIntent ou ChildAutonomyGraduationIntent signé"/>
   <bpmn:serviceTask id="Task_VerifyTwoAdultSpontaneousCare" name="TrustedCareRovingPodV50 : Déployer TWILIGHT_POD_HEARTH ou TWO_STEWARD_HOME_VISIT (N_adults &gt;= 2, 0 BCC)"/>
   <bpmn:serviceTask id="Task_Stage2OmicronKinExpansion" name="Stade II (Scénario Omicron) : Élargir l'anneau de parenté de libre passage"/>
   <bpmn:serviceTask id="Task_Stage3KappaCuriosityGuild" name="Stade III (Scénario Kappa) : Lier guildes de curiosité &amp; portefeuille BBS+"/>
   <bpmn:serviceTask id="Task_Stage4TauTabulaRasaGraduation" name="Stade IV (Scénario Tau) : Zéroïser jetons d'enfance (ephemeralChildhoodHistoryZeroized == true) &amp; émettre DID souverain"/>
   <bpmn:endEvent id="End_SovereignCommunityAgent" name="Agent communautaire souverain gradué (V_i(t) = 1 + R_i(t))"/>
+</bpmn:process>
+```
+
+---
+
+## 5. *Éclaireur* (*Wayfinder*) : Agence jeunesse, pacte domestique anti-autoritaire &amp; souveraineté graduée (`DeltaWayfinderYouthAgencyAndGraduatedSovereigntyProcess`)
+
+```xml
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://schema.collective.org/v5/" id="DeltaWayfinderYouthAgencyAndGraduatedSovereigntyProcess" name="Éclaireur (Wayfinder) : Agence jeunesse, entente domestique participative &amp; souveraineté graduée (7-18 ans)" isExecutable="true" col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_WayfinderYouthAgency" name="YouthAgencyAndGraduatedSovereigntyIntent signé dans Éclaireur (LENS-DELTA-WAYFINDER)"/>
+  <bpmn:serviceTask id="Task_EnforceAntiPunitiveLocks" name="Imposer coerciveAccessRevocationForbidden==true, childBehaviorPointScoringForbidden==true, gpsContinuousAnkleTrackingForbidden==true &amp; antiDopamineOfflineFirstTechVerified==true"/>
+  <bpmn:serviceTask id="Task_CoAuthorGrowthAndHouseholdCovenant" name="Coécrire quêtes jeunesse (Iota Tuteur Socratique + Kappa Sceau de Guilde + Beta Arpenteur) &amp; entente domestique participative (Omicron + Gamma + Alpha, 0 BCC)"/>
+  <bpmn:exclusiveGateway id="Gw_HouseholdStressOrFriction" name="Signal de friction domestique, épuisement parental ou violence verbale/psychologique ?"/>
+  <bpmn:serviceTask id="Task_ParentPauseAndYouthConfidant" name="Activer soupape Pause adulte Sigma/Delta OU canal confidentiel jeunesse Omicron/Psi &amp; cercle réparateur familial (Zéro cri ni punition)"/>
+  <bpmn:serviceTask id="Task_EnforceGraduatedAutonomyAndPortfolio" name="Garantir vie privée R0 développementale (12-17 ans), voix civique jeunesse, plafond &lt;= 28800 s/sem &amp; portefeuille scolaire défensif minimal (LIP/DEM)"/>
+  <bpmn:serviceTask id="Task_TabulaRasaMajorityZeroization" name="Exécuter zéroïsation Tabula Rasa &lt; 100 ms des jetons d'enfance à la majorité &amp; graduer vers agent souverain Scénario Tau"/>
+  <bpmn:endEvent id="End_WayfinderYouthAgency" name="Agence jeunesse digne &amp; harmonie familiale anti-autoritaire actives"/>
+  <bpmn:sequenceFlow id="Flow_WF_1" sourceRef="Start_WayfinderYouthAgency" targetRef="Task_EnforceAntiPunitiveLocks"/>
+  <bpmn:sequenceFlow id="Flow_WF_2" sourceRef="Task_EnforceAntiPunitiveLocks" targetRef="Task_CoAuthorGrowthAndHouseholdCovenant"/>
+  <bpmn:sequenceFlow id="Flow_WF_3" sourceRef="Task_CoAuthorGrowthAndHouseholdCovenant" targetRef="Gw_HouseholdStressOrFriction"/>
+  <bpmn:sequenceFlow id="Flow_WF_4a" sourceRef="Gw_HouseholdStressOrFriction" targetRef="Task_ParentPauseAndYouthConfidant"/>
+  <bpmn:sequenceFlow id="Flow_WF_4b" sourceRef="Task_ParentPauseAndYouthConfidant" targetRef="Task_EnforceGraduatedAutonomyAndPortfolio"/>
+  <bpmn:sequenceFlow id="Flow_WF_5" sourceRef="Gw_HouseholdStressOrFriction" targetRef="Task_EnforceGraduatedAutonomyAndPortfolio"/>
+  <bpmn:sequenceFlow id="Flow_WF_6" sourceRef="Task_EnforceGraduatedAutonomyAndPortfolio" targetRef="Task_TabulaRasaMajorityZeroization"/>
+  <bpmn:sequenceFlow id="Flow_WF_7" sourceRef="Task_TabulaRasaMajorityZeroization" targetRef="End_WayfinderYouthAgency"/>
 </bpmn:process>
 ```

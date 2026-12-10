@@ -204,6 +204,40 @@ Orchestrates the 4-stage cross-scenario developmental montage (`ChildSovereignty
 }
 ```
 
+### 2.7 `YouthAgencyAndGraduatedSovereigntyIntent` (Domain B + `Kappa` + `Iota` + `Lambda` + `Beta` + `Omicron` + `Psi` + `Sigma` + `Zero` — ***Wayfinder*** Lens)
+Bridges ages **7–18** (`YouthAgencyAndGraduatedSovereigntyMontageV50`, `LENS-DELTA-WAYFINDER`, `/l6/delta/wayfinder`) to break the Layer 7 stress-to-authoritarianism spiral. Treats learning and skill mastery as youth-chosen opportunities (`youthCoAuthoredGrowthPlanVerified: true`), establishes calm participatory household stewardship covenants (`participatoryHouseholdStewardshipCovenantVerified: true`), hard-bans punitive access revocation and verbal/psychological escalation (`coerciveAccessRevocationForbidden: true`, `punitiveShamingOrYellingEscalationRejected: true`), wires a quiet one-tap **Parent Pause** relief valve (`Sigma`/`Delta`) and confidential youth confidant channel (`Omicron`/`Psi`), and protects developmental `R0` privacy without GPS ankle-tracking or behavioral point scoring.
+
+```json
+{
+  "@context": "urn:cid:bafkreidelta33contextv50",
+  "id": "urn:uuid:d401a011-1100-4000-8000-000000000011",
+  "type": ["YouthAgencyAndGraduatedSovereigntyIntent", "YouthAgencyAndGraduatedSovereigntyMontageV50"],
+  "youthAutonomyRing": "RING_2_CURIOSITY_AND_R0_PRIVACY_12_14",
+  "youthAgeYears": 13,
+  "youthCoAuthoredGrowthPlanVerified": true,
+  "participatoryHouseholdStewardshipCovenantVerified": true,
+  "coerciveAccessRevocationForbidden": true,
+  "punitiveShamingOrYellingEscalationRejected": true,
+  "childBehaviorPointScoringForbidden": true,
+  "parentDecompressionReliefValveActive": true,
+  "youthSafeConfidantChannelActive": true,
+  "developmentalR0PrivacyBoundaryActive": true,
+  "antiDopamineOfflineFirstTechVerified": true,
+  "gpsContinuousAnkleTrackingForbidden": true,
+  "youthBindingCivicVoiceOnYouthCommonsVerified": true,
+  "childExploitationWeeklyWorkCeilingS": 18000,
+  "defensiveSchoolingPortfolioOnlyVerified": true,
+  "ephemeralChildhoodHistoryZeroizedOnMajority": true,
+  "domesticCareTokenMinting": 0
+}
+```
+
+> **Stage 4 Deterministic Read-Back (`EN-US` — *Wayfinder* Lens `/l6/delta/wayfinder`):**
+> * **Autonomy Ring & Age:** Ring 2 (`13` years — Curiosity Guilds & Developmental `R0` Privacy).
+> * **Self-Authored Growth & Household Covenant:** Learning quests (*Socratic Tutor* / *Guildmark* / *Wanderer*) are youth-chosen opportunities, and household stewardship roles are co-authored calmly together (`0` behavior points, `0` care tokens).
+> * **Anti-Authoritarian & Non-Violence Locks:** Punitive revocation of arts, friends, devices, or commons is disabled in hardware/schema; overwhelmed adults have a one-tap `Sigma`/`Delta` Parent Pause valve before stress escalates to yelling, and youth hold a confidential `Omicron`/`Psi` confidant channel.
+> * **Privacy & Exploitation Cap:** Private `R0` journal & *Socratic Tutor* questions remain unreadable as parental surveillance; zero continuous GPS ankle-tracking; voluntary craft cap `18,000 s/wk` (`5 h/wk <= 8 h/wk` ceiling); `< 100 ms` Tabula Rasa zeroization at majority.
+
 ---
 
 ## 3. Deterministic 3-Tier Layer 4Solver Cascade (`SCN-DELTA-CHILD`)

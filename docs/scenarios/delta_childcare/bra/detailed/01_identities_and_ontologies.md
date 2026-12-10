@@ -96,6 +96,7 @@ flowchart TD
     "PostpartumCocoonMontageV50": "delta:PostpartumCocoonMontageV50",
     "TrustedCareRovingPodV50": "delta:TrustedCareRovingPodV50",
     "ChildSovereigntyGraduationMontageV50": "delta:ChildSovereigntyGraduationMontageV50",
+    "YouthAgencyAndGraduatedSovereigntyMontageV50": "delta:YouthAgencyAndGraduatedSovereigntyMontageV50",
     "AnonymousPerinatalSanctuaryPassV50": "delta:AnonymousPerinatalSanctuaryPassV50",
     "ProofOfStewardshipRetrofitRecordV50": "alpha:ProofOfStewardshipRetrofitRecordV50",
     "NodeGenesisIntent": "collective:NodeGenesisIntent",
@@ -106,6 +107,7 @@ flowchart TD
     "CarePodSessionIntent": "delta:CarePodSessionIntent",
     "SpontaneousCareLiberationIntent": "delta:SpontaneousCareLiberationIntent",
     "ChildAutonomyGraduationIntent": "delta:ChildAutonomyGraduationIntent",
+    "YouthAgencyAndGraduatedSovereigntyIntent": "delta:YouthAgencyAndGraduatedSovereigntyIntent",
     "HumanMilkAndInfantNutritionAttestation": "delta:HumanMilkAndInfantNutritionAttestation",
     "EmergencyCareFlare": "delta:EmergencyCareFlare",
     "cocoonDurationS": { "@id": "delta:cocoonDurationS", "@type": "xsd:long" },
@@ -127,7 +129,23 @@ flowchart TD
     "domesticCareTokenMinting": { "@id": "delta:domesticCareTokenMinting", "@type": "xsd:long" },
     "opticalAndAudioSensorsPermitted": { "@id": "delta:opticalAndAudioSensorsPermitted", "@type": "xsd:boolean" },
     "storageVolumeCm3": { "@id": "alpha:storageVolumeCm3", "@type": "xsd:long" },
-    "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" }
+    "transportMassMg": { "@id": "alpha:transportMassMg", "@type": "xsd:long" },
+    "youthAutonomyRing": { "@id": "delta:youthAutonomyRing", "@type": "xsd:string" },
+    "youthAgeYears": { "@id": "delta:youthAgeYears", "@type": "xsd:long" },
+    "youthCoAuthoredGrowthPlanVerified": { "@id": "delta:youthCoAuthoredGrowthPlanVerified", "@type": "xsd:boolean" },
+    "participatoryHouseholdStewardshipCovenantVerified": { "@id": "delta:participatoryHouseholdStewardshipCovenantVerified", "@type": "xsd:boolean" },
+    "coerciveAccessRevocationForbidden": { "@id": "delta:coerciveAccessRevocationForbidden", "@type": "xsd:boolean" },
+    "punitiveShamingOrYellingEscalationRejected": { "@id": "delta:punitiveShamingOrYellingEscalationRejected", "@type": "xsd:boolean" },
+    "childBehaviorPointScoringForbidden": { "@id": "delta:childBehaviorPointScoringForbidden", "@type": "xsd:boolean" },
+    "parentDecompressionReliefValveActive": { "@id": "delta:parentDecompressionReliefValveActive", "@type": "xsd:boolean" },
+    "youthSafeConfidantChannelActive": { "@id": "delta:youthSafeConfidantChannelActive", "@type": "xsd:boolean" },
+    "developmentalR0PrivacyBoundaryActive": { "@id": "delta:developmentalR0PrivacyBoundaryActive", "@type": "xsd:boolean" },
+    "antiDopamineOfflineFirstTechVerified": { "@id": "delta:antiDopamineOfflineFirstTechVerified", "@type": "xsd:boolean" },
+    "gpsContinuousAnkleTrackingForbidden": { "@id": "delta:gpsContinuousAnkleTrackingForbidden", "@type": "xsd:boolean" },
+    "youthBindingCivicVoiceOnYouthCommonsVerified": { "@id": "delta:youthBindingCivicVoiceOnYouthCommonsVerified", "@type": "xsd:boolean" },
+    "childExploitationWeeklyWorkCeilingS": { "@id": "delta:childExploitationWeeklyWorkCeilingS", "@type": "xsd:long" },
+    "defensiveSchoolingPortfolioOnlyVerified": { "@id": "delta:defensiveSchoolingPortfolioOnlyVerified", "@type": "xsd:boolean" },
+    "ephemeralChildhoodHistoryZeroizedOnMajority": { "@id": "delta:ephemeralChildhoodHistoryZeroizedOnMajority", "@type": "xsd:boolean" }
   }
 }
 ```
@@ -227,6 +245,136 @@ delta:ChildAutonomyGraduationShape a sh:NodeShape ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:message "As pulseiras efemeras da infancia devem ser zeradas na graduacao Estagio IV para agencia soberana no Scenario Tau."
+    ] ;
+    sh:property [
+        sh:path delta:domesticCareTokenMinting ;
+        sh:hasValue 0 ;
+        sh:datatype xsd:long ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] .
+
+delta:YouthAgencyAndGraduatedSovereigntyShape a sh:NodeShape ;
+    sh:targetClass delta:YouthAgencyAndGraduatedSovereigntyIntent ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path delta:youthAutonomyRing ;
+        sh:in ( "RING_1_ROAMING_7_11" "RING_2_CURIOSITY_AND_R0_PRIVACY_12_14" "RING_3_CIVIC_VOICE_AND_PASSAGE_15_17" "RING_4_TABULA_RASA_ADULTHOOD" ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:youthAgeYears ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7 ;
+        sh:maxInclusive 18 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:youthCoAuthoredGrowthPlanVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O aprendizado via Desbravador DEVE ser coautorado pelo jovem como oportunidade, jamais imposto como obrigacao coercitiva."
+    ] ;
+    sh:property [
+        sh:path delta:participatoryHouseholdStewardshipCovenantVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "As tarefas domesticas e de vizinhanca DEVEM ser codesenhadas em pactos participativos calmos, jamais por ordens autoritarias."
+    ] ;
+    sh:property [
+        sh:path delta:coerciveAccessRevocationForbidden ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O Desbravador JAMAIS pode servir como interruptor punitivo parental para bloquear acesso a artes, amizades, Tutor Socratico ou ferramentas."
+    ] ;
+    sh:property [
+        sh:path delta:punitiveShamingOrYellingEscalationRejected ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "Gritos, ofensas verbais e violencia psicologica sao constitucionalmente rejeitados; adultos sobrecarregados acionam a valvula de Pausa Sigma/Delta."
+    ] ;
+    sh:property [
+        sh:path delta:childBehaviorPointScoringForbidden ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:parentDecompressionReliefValveActive ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:youthSafeConfidantChannelActive ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:developmentalR0PrivacyBoundaryActive ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:antiDopamineOfflineFirstTechVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:gpsContinuousAnkleTrackingForbidden ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:youthBindingCivicVoiceOnYouthCommonsVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:childExploitationWeeklyWorkCeilingS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 28800 ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:message "O teto semanal voluntario de aprendizagem juvenil NAO PODE exceder 28.800 segundos (8 horas); trabalho infantil e estritamente proibido."
+    ] ;
+    sh:property [
+        sh:path delta:defensiveSchoolingPortfolioOnlyVerified ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path delta:ephemeralChildhoodHistoryZeroizedOnMajority ;
+        sh:hasValue true ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path delta:domesticCareTokenMinting ;
