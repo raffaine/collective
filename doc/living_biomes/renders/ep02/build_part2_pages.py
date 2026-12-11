@@ -19,8 +19,24 @@ ARTIFACT_DIR = Path(
 )
 
 
-def run_all(wireframe: bool = False) -> None:
+def parse_pages_arg(spec: str | None) -> set[int] | None:
+    if not spec:
+        return None
+    selected: set[int] = set()
+    for part in spec.split(","):
+        part = part.strip()
+        if "-" in part:
+            start, end = part.split("-", 1)
+            selected.update(range(int(start), int(end) + 1))
+        elif part:
+            selected.add(int(part))
+    return selected
+
+
+def run_all(wireframe: bool = False, pages: set[int] | None = None) -> None:
     def emit(page_num: int, bg: str, panels, overlays) -> None:
+        if pages is not None and page_num not in pages:
+            return
         build_page(
             page_num, bg, panels, overlays,
             shots_dir=SHOTS, pages_dir=PAGES,
@@ -32,7 +48,7 @@ def run_all(wireframe: bool = False) -> None:
         19, WARM_PAPER,
         [("shot_049.jpg", *W1_B2[0], "center"), ("shot_050.jpg", *W1_B2[1], "center"), ("shot_051.jpg", *W1_B2[2], "center")],
         stamp_cmds("FIRST HILL, SEATTLE // ALDERCREST CO-OP LAUNCH", 74, 78, 52, 15)
-        + balloon_cmds("Outside clients pay our co-op shell in dollars. Inside this building, soup and babysitting never touch cash.", 1030, 1345, 985, 1495, 22, 15),
+        + balloon_cmds("Outside clients pay our co-op shell in dollars. Inside this building, soup and babysitting never touch cash.", 1030, 1315, 1025, 1445, 23, 15),
     )
 
     # Page 20 (T3, WARM_PAPER)
@@ -76,7 +92,7 @@ def run_all(wireframe: bool = False) -> None:
         24, WARM_PAPER,
         [("shot_063.jpg", *T3[0], "center"), ("shot_064.jpg", *T3[1], "center"), ("shot_065.jpg", *T3[2], "center")],
         sfx_cmds("THUNK", 1045, 585, 22, 354)
-        + balloon_cmds("Calories from Skagit, motors from SoDo, alley gardens south, warm showers here. Everybody stops paying rent to live.", 995, 865, 765, 935, 26, 17)
+        + balloon_cmds("Calories from Skagit, motors from SoDo, alley gardens south, warm showers here. Everybody stops paying rent to live.", 1030, 845, 575, 900, 25, 17)
         + stamp_cmds("R3 DUWAMISH – SKAGIT EXCHANGE LOOP", 74, 1422, 42, 15),
     )
 
@@ -85,7 +101,7 @@ def run_all(wireframe: bool = False) -> None:
         25, WARM_PAPER,
         [("shot_066.jpg", *T3[0], "center"), ("shot_067.jpg", *T3[1], "center"), ("shot_068.jpg", *T3[2], "center")],
         stamp_cmds("FLOOR 8 NEWCOMER // WEEK 6", 74, 70, 34, 15)
-        + balloon_cmds("Look, I logged sixty-two hours fixing hall switches this week. Doesn't my floor vote count triple?", 1015, 175, 795, 245, 25, 18)
+        + balloon_cmds("Look, I logged sixty-two hours fixing hall switches this week. Doesn't my floor vote count triple?", 1140, 170, 710, 215, 22, 16)
         + balloon_cmds("Careful, man. Put in sixty hours and the brass rest latch locks your toolbox shut for your own sleep.", 1005, 865, 785, 935, 25, 18)
         + balloon_cmds("Nobody wins a crown for exhausting themselves, Garrett. Eat your soup and let somebody else wash Tuesday pans.", 1005, 1555, 785, 1615, 25, 17),
     )
@@ -104,7 +120,7 @@ def run_all(wireframe: bool = False) -> None:
         [("shot_071.jpg", *T3[0], "center"), ("shot_072.jpg", *T3[1], "center"), ("shot_073.jpg", *T3[2], "center")],
         sfx_cmds("SWISH", 145, 585, 22, 355)
         + balloon_cmds("Unpermitted tenant wiring through structural fire breaks, Inspector. I have violation notices ready right here.", 325, 175, 520, 245, 25, 17)
-        + balloon_cmds("Licensed seals, working emergency elevator backup, seventy-two-hour water pressure. Passes city code cleanly.", 1005, 1555, 785, 1615, 25, 17),
+        + balloon_cmds("Licensed seals, working emergency elevator backup, seventy-two-hour water pressure. Passes city code cleanly.", 885, 1480, 655, 1575, 25, 17),
     )
 
     # Page 28 (T3, WARM_PAPER)
@@ -119,7 +135,7 @@ def run_all(wireframe: bool = False) -> None:
     # Page 29 (T3, WARM_PAPER)
     emit(
         29, WARM_PAPER,
-        [("shot_077.jpg", *T3[0], "center"), ("shot_078.jpg", *T3[1], "center"), ("shot_079.jpg", *T3[2], "center")],
+        [("shot_077.jpg", *T3[0], "center"), ("shot_078.jpg", *T3[1], "center"), ("shot_079.jpg", *T3[2], "north")],
         sfx_cmds("SCREAK-POP", 125, 585, 22, 354)
         + balloon_cmds("Think we can trade that dome to SoDo for five stainless soup lids?", 995, 170, 775, 245, 23, 18)
         + sfx_cmds("POP-POP", 995, 1265, 22, 355),
@@ -129,7 +145,7 @@ def run_all(wireframe: bool = False) -> None:
     emit(
         30, WARM_PAPER,
         [("shot_080.jpg", *S2[0], "center"), ("shot_081.jpg", *S2[1], "center")],
-        balloon_cmds("Dropped below three percent dependence this week. One clean push left.", 1005, 1185, 795, 1295, 24, 18),
+        balloon_cmds("Dropped below three percent dependence this week. One clean push left.", 1020, 1165, 895, 1220, 24, 18),
     )
 
     # Page 31 (T3, WARM_PAPER)
@@ -152,7 +168,7 @@ def run_all(wireframe: bool = False) -> None:
         33, WARM_PAPER,
         [("shot_088.jpg", *S2[0], "center"), ("shot_089.jpg", *S2[1], "center")],
         sfx_cmds("SCRATCH-TAP", 145, 845, 22, 354)
-        + balloon_cmds("Zero cheating, Marcus. Keep those squash crates dry!", 1005, 235, 785, 345, 23, 18),
+        + balloon_cmds("Zero cheating, Marcus. Keep those squash crates dry!", 255, 195, 435, 240, 23, 18),
     )
 
     # Page 34 (S2, WARM_PAPER)
@@ -180,4 +196,6 @@ def run_all(wireframe: bool = False) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--wireframe", action="store_true")
-    run_all(wireframe=ap.parse_args().wireframe)
+    ap.add_argument("--pages", default=None, help="Comma-separated page numbers or ranges, e.g. 19-24")
+    args = ap.parse_args()
+    run_all(wireframe=args.wireframe, pages=parse_pages_arg(args.pages))
