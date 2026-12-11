@@ -135,3 +135,10 @@ Cette spécification culminante adaptée pour Montréal et le Québec a été ra
 | **Spécialiste du découplage & droit civil québécois** | Juriste civiliste & spécialiste transition | **Carapace terminale `C.c.Q.` & dissolution au `REQ` :** Mobilise la **Fiducie d'utilité sociale (`FUS`, art. 1270 C.c.Q.)**, les Réserves naturelles reconnues (RLRQ, c. C-61.01), la dotation perpétuelle pour taxes foncières (`10 000 bp`), la libération successorale sans liquidation et la dissolution volontaire (art. 181, RLRQ, c. C-67.2). |
 
 **Consensus unanime atteint :** Le Conseil ratifie sans réserve la version `qc` du Scénario Omega comme spécification canonique de l'horizon de découplage terminal, de la post-abondance durable et du Phare planétaire à Montréal et au Québec.
+
+
+---
+
+## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`NBIOME-09` et `NBIOME-11` (Tourbières boréales et cryosphère polaire) — Verrou planétaire de réhumidification des tourbières et méthane du pergélisol (`BorealPeatlandAndCryosphereBoundaryLockIntent`) :** Applique un veto constitutionnel de limite planétaire (`peatlandDrainageAndPermafrostDisturbanceBanned == true`) reliant `Scénario Oméga` et `Scénario Eta` (*Eau Calme*), priorisant le blocage des fossés de drainage et la réhumidification des tourbières boréales québécoises et nordiques afin de garder gigatonnes de carbone et méthane scellés dans le sol.

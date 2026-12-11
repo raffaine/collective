@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-KAP
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 3 (`BIOME-07` × `NBIOME-12`): Oceanic Navigation, Seamanship & Boatbuilding Guild Track (`MaritimeNavigationAndSeamanshipGuildIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 3 surface extension `MaritimeNavigationAndSeamanshipGuildIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), extending ***Guildmark*** with peer-verified maritime piloting, tidal reading, boatbuilding, and zero-GPS marine rescue.
+## `v3.4` (2026-12-10) — Biome Surface Sprints 3 & 5 (`BIOME-07` & `BIOME-11`): Oceanic Navigation (`MaritimeNavigationAndSeamanshipGuildIntent`) & Ex-Logger Silviculture Retraining (`ExLoggerRestorativeSilvicultureTrackIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `MaritimeNavigationAndSeamanshipGuildIntent` (`BIOME-07` × `NBIOME-12`) and `ExLoggerRestorativeSilvicultureTrackIntent` (`BIOME-11` × `NBIOME-08`/`09` zero-shame ***Guildmark*** transition for ex-loggers/millhands/miners into selective coppice & *Kigumi* sawmilling) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

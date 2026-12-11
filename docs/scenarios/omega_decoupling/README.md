@@ -115,3 +115,10 @@ Scenario Omega is the civilizational convergence of ***The Architecture of Bound
 | **Primary Layer 6 Lens & Need-Capture Mode** | All 5 Layer 6 Application Lenses (***The Pantry Lens***, ***The Workshop Lens***, ***The Bakery Lens***, ***Scenario Zero Forge Studio Lens***, and ***The Enveloping Node Hypervisor Lens***) running concurrently over `col-commonsd` ($\le 15\text{ h/week}$ post-scarcity toil). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | Complete 3-tier fractal **Enveloping Node Hypervisor (`EnvelopingBoundaryLeaseV50`)** (*Room/Building $\to$ Street/Microgrid $\to$ Bioregional Watershed*) operating under **Two-Speed Jurisprudence (`D4`)**. |
 | **L4 3-Tier Cascade, Cross-Scenario Montages & Stage I$\to$III Hardware Liberation** | Full **Stage III Native Open-Spec Closure (`D7`)** across `FiveDomainDecouplingAndCarapaceSunsetMontageV50`, `PlanetaryLighthouseAndGenesisSeedKitMontageV50`, and `HorizonPathSeedKitToLiberatedLandMontageV50` (`LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`, `storageVolumeCm3`, `transportMassMg`): zero Layer 7 tribute ($\Phi_t = 0$, $D_t \le 200\,\mathrm{bp} \to 0\,\mathrm{bp}$) and **Zero-Stat Liberation**. |
+
+
+---
+
+## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`NBIOME-09` & `NBIOME-11` (Boreal Peatlands & Polar Cryosphere) — Boreal Peatland Re-Wetting & Permafrost Methane Planetary Boundary Lock (`BorealPeatlandAndCryosphereBoundaryLockIntent`):** Enforces a hard planetary-boundary veto (`peatlandDrainageAndPermafrostDisturbanceBanned == true`) bridging `Scenario Omega` and `Scenario Eta` (*Stillwater*), prioritizing ditch-blocking peatland re-wetting across boreal muskegs and bogs (Québec *tourbières*, Northern Eurasia) so gigatons of peat carbon and permafrost methane remain permanently locked underground.

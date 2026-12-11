@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-IOT
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12` × `NBIOME-01`/`02`): Air-Gapped Anti-Biopiracy `Prior Art` & `SISGEN` Vault (`AncestralBiopiracyAirGapVaultIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `AncestralBiopiracyAirGapVaultIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), keeping ancestral botanical/oral lineages inside air-gapped community Shamir `R0` vaults emitting solely zero-knowledge `Prior Art` / `SISGEN` defensive timestamps.
+## `v3.4` (2026-12-10) — Biome Surface Sprints 2 & 5 (`BIOME-12`, `NBIOME-11`/`10`): Air-Gapped Anti-Biopiracy Vault (`AncestralBiopiracyAirGapVaultIntent`) & Cryosphere Sovereignty / Montane Seed Arks (`CryosphereSovereigntyAndMontaneSeedArkIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `AncestralBiopiracyAirGapVaultIntent` (`BIOME-12` × `NBIOME-01`/`02` air-gapped Shamir `Prior Art`/`SISGEN` vaults) and `CryosphereSovereigntyAndMontaneSeedArkIntent` (`NBIOME-11`/`10` Inuit/Sámi/First Nations `FPIC` cryosphere stewardship & high-altitude heirloom seed arks) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

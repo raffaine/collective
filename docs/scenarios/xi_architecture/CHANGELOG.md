@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-XI-
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3 & 4 (`BIOME-02`, `BIOME-07`, `BIOME-08`): Elevated *Laje* Pergola, Amphibious *Palafita*/Pontoon & Earth-Mass *Badgir* Cooling
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `LajeSolarShadeCanopyIntent` (`BIOME-02`), `AmphibiousPalafitaAndPontoonKigumiIntent` (`BIOME-07`), and `EarthMassPassiveCoolingAndBadgirIntent` (`BIOME-08` × `NBIOME-03`/`04`/`05` high-thermal-mass `CEB`/adobe & wind-catcher *badgirs* damping `20 °C` desert swings) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
+## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3, 4 & 5 (`BIOME-02`, `BIOME-07`, `BIOME-08`, `NBIOME-11`): *Laje* Pergola, Amphibious *Palafita*, Earth-Mass *Badgir* & Permafrost *Kigumi* Hulls
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `LajeSolarShadeCanopyIntent` (`BIOME-02`), `AmphibiousPalafitaAndPontoonKigumiIntent` (`BIOME-07`), `EarthMassPassiveCoolingAndBadgirIntent` (`BIOME-08`), and `PermafrostElevatedKigumiHullIntent` (`NBIOME-11` thermosyphon-cooled elevated super-insulated *Kigumi* hulls preventing permafrost thaw) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

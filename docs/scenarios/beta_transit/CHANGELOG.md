@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-BET
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3 & 4 (`BIOME-02`, `BIOME-07`, `BIOME-08`): Alley Micro-Logistics, Wind-Electric Maritime & Fog-Net / Buried Cisterns
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `NarrowAlleyMicroLogisticsIntent` (`BIOME-02`), `WindElectricMaritimeAndBrackishDesalinationIntent` (`BIOME-07` × `NBIOME-12`), and `FogNetHarvestAndSubsurfaceCisternIntent` (`BIOME-08` × `NBIOME-03`/`04` Raschel fog-nets, *barraginhas*/*cisternas de placa*, and buried zero-evaporation storage inside ***Wellspring***) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
+## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3, 4 & 5 (`BIOME-02`, `BIOME-07`, `BIOME-08`, `NBIOME-10`/`11`): Alley Micro-Logistics, Wind-Electric Maritime, Fog-Nets & Polar Wind / Montane Cableways
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `NarrowAlleyMicroLogisticsIntent` (`BIOME-02`), `WindElectricMaritimeAndBrackishDesalinationIntent` (`BIOME-07` × `NBIOME-12`), `FogNetHarvestAndSubsurfaceCisternIntent` (`BIOME-08` × `NBIOME-03`/`04`), and `PolarWindThermalAndMontaneCablewayIntent` (`NBIOME-11` `-50 °C` polar-night wind/thermal banks & `NBIOME-10` `50–65%` gravity-regen aerial cableways) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

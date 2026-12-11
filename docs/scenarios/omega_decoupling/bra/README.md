@@ -118,3 +118,10 @@ O Cenário Ômega é a convergência civilizacional d'***A Arquitetura do Tempo 
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | Todas as 5 Lentes de Aplicação da Camada 6 (***A Lente da Despensa***, ***A Lente da Oficina***, ***A Lente da Padaria***, ***Lente do Estúdio de Forja do Cenário Zero*** e ***A Lente do Hipervisor de Nó Envolvente***) operando simultaneamente sobre o `col-commonsd` ($\le 15\text{ h/semana}$ de trabalho de manutenção). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Hipervisor Fractal de Nó Envolvente em 3 Níveis (`EnvelopingBoundaryLeaseV50`)** completo (*Cômodo/Edifício $\to$ Rua/Microrrede $\to$ Bacia Hidrográfica Biorregional*) operando sob a **Jurisprudência de Duas Velocidades (`D4`)**. |
 | **Cascata L4 de 3 Níveis, Montagens Trans-Cenários & Libertação de Hardware Estágio I$\to$III** | **Fechamento Nativo Open-Spec de Estágio III (`D7`)** completo através de `FiveDomainDecouplingAndCarapaceSunsetMontageV50`, `PlanetaryLighthouseAndGenesisSeedKitMontageV50` e `HorizonPathSeedKitToLiberatedLandMontageV50` (`LENS-OMEGA-HORIZON-PATH`, `/l6/omega/horizon-path`, `storageVolumeCm3`, `transportMassMg`): tributo zero à Camada 7 ($\Phi_t = \text{R\$ } 0{,}00$, $D_t \le 200\,\mathrm{bp} \to 0\,\mathrm{bp}$) e **Libertação Zero-Stat**. |
+
+
+---
+
+## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
+
+* **`NBIOME-09` & `NBIOME-11` (Turfeiras Boreais & Criosfera Polar) — Trava Planetária de Reumidificação de Turfeiras & Metano do Permafrost (`BorealPeatlandAndCryosphereBoundaryLockIntent`):** Impõe um veto constitucional de limite planetário (`peatlandDrainageAndPermafrostDisturbanceBanned == true`) ligando `Cenário Ômega` e `Cenário Eta` (*Águas Calmas*), priorizando o bloqueio de valas e reumidificação de turfeiras boreais para manter gigatoneladas de carbono e metano do permafrost bloqueados permanentemente no subsolo.

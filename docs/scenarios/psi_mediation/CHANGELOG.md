@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-PSI
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprint 1 (`BIOME-02`): Dual-Threat Non-Ostensive Neighborhood Safety Shield (`DualThreatNonOstensiveShieldIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 1 surface extension `DualThreatNonOstensiveShieldIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), extending ***Living Shield*** (`/l6/psi/living-shield`) with silent zero-roster witness cascades, `R0` encrypted bystander testimony preservation, and strict `Rho` Mundane Semantic Camouflage against both abusive policing and armed extortion without armed confrontation.
+## `v3.4` (2026-12-10) — Biome Surface Sprints 1 & 5 (`BIOME-02` & `BIOME-11`): Dual-Threat Safety Shield (`DualThreatNonOstensiveShieldIntent`) & Ex-Logger vs. Conservationist Peace-Hearth Mediation (`ForestTownExtractiveToStewardMediationIntent`)
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `DualThreatNonOstensiveShieldIntent` (`BIOME-02`) and `ForestTownExtractiveToStewardMediationIntent` (`BIOME-11` × `NBIOME-08`/`09` unrecorded Peace-Hearth circles uniting forestry workers, Indigenous land defenders, and conservationists) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

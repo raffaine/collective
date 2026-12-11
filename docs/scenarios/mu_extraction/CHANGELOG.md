@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-MU-
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3 & 4 (`BIOME-01`, `BIOME-07`, `BIOME-08`): Vertical Bio-Riser, Floating UDDT & `95%` Desert Water / Crown-Fire Biochar Breaks
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `VerticalTowerBioRiserIntent` (`BIOME-01`), `FloatingDryUddtAndEstuarineFilterIntent` (`BIOME-07`), and `ClosedLoopDesertWaterAndFirebreakBiocharIntent` (`BIOME-08` × `NBIOME-04`/`05` `>= 9,500 bp` closed-loop desert process water & Mediterranean mobile-kiln firebreak biochar) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
+## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3, 4 & 5 (`BIOME-01`, `BIOME-07`, `BIOME-08`, `NBIOME-11`): Vertical Bio-Riser, Floating UDDT, `95%` Desert Water/Firebreak Biochar & Polar Heated UDDTs
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `VerticalTowerBioRiserIntent` (`BIOME-01`), `FloatingDryUddtAndEstuarineFilterIntent` (`BIOME-07`), `ClosedLoopDesertWaterAndFirebreakBiocharIntent` (`BIOME-08` × `NBIOME-04`/`05`), and `HeatedZeroDischargePolarUddtIntent` (`NBIOME-11` waste-heat-jacketed zero-discharge permafrost UDDTs & solar summer pasteurization) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 

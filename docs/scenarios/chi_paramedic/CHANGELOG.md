@@ -4,8 +4,8 @@ This log records why architectural changes were made across versions of `SCN-CHI
 
 ---
 
-## `v3.4` (2026-12-10) — Biome Surface Sprints 2 & 4 (`BIOME-12` & `BIOME-08`): Solar *UBS Fluvial* (`FluvialTropicalClinicAndAncestralParityIntent`) & `40 °C+` Extreme-Heat Cold-Chain (`DrylandExtremeHeatClinicalColdChainIntent`)
-* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `FluvialTropicalClinicAndAncestralParityIntent` (`BIOME-12` × `NBIOME-01` solar river clinics in parity with ancestral healers) and `DrylandExtremeHeatClinicalColdChainIntent` (`BIOME-08` × `NBIOME-03`/`04` evaporative-jacketed `2–8 °C` cold-chains at `>= 45 °C` ambient & heatstroke cooling baths) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
+## `v3.4` (2026-12-10) — Biome Surface Sprints 2, 4 & 5 (`BIOME-12`, `BIOME-08`, `NBIOME-10`/`11`): *UBS Fluvial*, `40 °C+` Cold-Chain & High-Altitude/Polar Clinical Specs
+* **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `FluvialTropicalClinicAndAncestralParityIntent` (`BIOME-12` × `NBIOME-01`), `DrylandExtremeHeatClinicalColdChainIntent` (`BIOME-08` × `NBIOME-03`/`04`), and `HighAltitudeHypoxiaAndColdClinicalIntent` (`NBIOME-10`/`11` solar oxygen concentrators, Gamow bags, frostbite rewarming & `-40 °C` freeze-protected vaccine packs) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 
 ---
 
