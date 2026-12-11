@@ -3,7 +3,8 @@
 
 * **Apresentadores:** **Theo** (*O Vizinho Pé-no-Chão & Cético Pragmático*) & **Maya** (*A Guardiã de Sistemas, Luthier & Contadora de Histórias*)
 * **Formato de Produção:** Google NotebookLM Audio Overview (`Português (Brasil)` · `Padrão` · `~18–25 minutos` por gravação)
-* **Álbum da Trilha Sonora:** *O Anel no Fogo (26 Canções da Pilha Viva — `01.music.m4a` a `26.music.m4a`, 1 música-tema compartilhada entre as 3 partes de cada cenário)*
+* **Álbum da Trilha Sonora:** *O Anel no Fogo (26 Canções da Pilha Viva — `01.music.m4a` a `26.music.m4a`, + Faixa de Encerramento Trilíngue `27.music.m4a`)*
+* **Rotação Trilíngue na Edição de Vídeo (`Ep. 02`–`26`):** A **Parte 1 (`XX.1`)** abre sempre com a canção em **Português (`PT-BR`)**; as **Partes 2 e 3 (`XX.2`, `XX.3`)** alternam episódio a episódio entre **Inglês (`EN`)** e **Francês (`FR`)** (episódios pares `02, 04, ..., 26`: Pt 2 `EN` / Pt 3 `FR`; episódios ímpares `03, 05, ..., 25`: Pt 2 `FR` / Pt 3 `EN`). No grand finale de **`26.3`**, todos os canais encerram juntos com o hino coral-sinfônico **trilíngue original** ***"Uma Terra Comum / One Common Earth / Une Terre en Commun"*** (`27.music.m4a` — letra completa e prompts em [`episodes/26.3.source.pack.md`](./episodes/26.3.source.pack.md)).
 * **Plano Mestre Trilíngue:** [`../README.md`](../README.md)
 
 ---

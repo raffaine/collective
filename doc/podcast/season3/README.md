@@ -45,7 +45,15 @@ Every scenario (`S03E02` through `S03E26`) is recorded as **three separate, casu
   * Overture: `01.source.pack.md` (EN) · `01a.source.pack.md` & `01b.source.pack.md` (PT-BR / FR)
   * Scenarios `02`–`26`: `XX.1.source.pack.md` (Seed), `XX.2.source.pack.md` (Bridge), `XX.3.source.pack.md` (Horizon)
 * **Recordings:** `01.m4a` (or `01a.m4a`/`01b.m4a`) and `XX.1.m4a`, `XX.2.m4a`, `XX.3.m4a`
-* **Original Theme Songs (26 Songs per Language — Option E2):** One bespoke song per Episode number (`01.music.m4a` through `26.music.m4a`), used as the signature intro & outro across all 3 parts of that Scenario!
+* **Original Theme Songs (26 Songs per Language + 1 Shared Trilingual Curtain Call):**
+  * **Episodes `01`–`26`:** One bespoke song per Episode number (`01.music.m4a` through `26.music.m4a`) in each language (`EN`, `PT-BR`, `FR`) across 26 distinct genres.
+  * **Cross-Language Video Soundtrack Rotation (Episodes `02`–`26`):** When assembling the YouTube videos for each feed, every scenario showcases all three languages of the Collective's music:
+    * **Part 1 (`XX.1` — *The Seed*):** Always opens with the **matching language** song (`EN` -> `EN`, `PT-BR` -> `PT-BR`, `FR` -> `FR`).
+    * **Part 2 (`XX.2` — *The Bridge*) & Part 3 (`XX.3` — *The Horizon*):** Alternate episode-by-episode between the **other two languages**!
+      * **PT-BR video feed:** Even episodes (`02, 04, ..., 26`): Pt 2 opens with `EN`, Pt 3 with `FR`. Odd episodes (`03, 05, ..., 25`): Pt 2 opens with `FR`, Pt 3 with `EN`.
+      * **EN video feed:** Even episodes (`02, 04, ..., 26`): Pt 2 opens with `PT-BR`, Pt 3 with `FR`. Odd episodes (`03, 05, ..., 25`): Pt 2 opens with `FR`, Pt 3 with `PT-BR`.
+      * **FR video feed:** Even episodes (`02, 04, ..., 26`): Pt 2 opens with `EN`, Pt 3 with `PT-BR`. Odd episodes (`03, 05, ..., 25`): Pt 2 opens with `PT-BR`, Pt 3 with `EN`.
+  * **Grand Season 3 Curtain Call (`27.music.m4a` — Closing Anthem of `26.3` across ALL 3 Feeds):** A single shared **100% original trilingual choral-symphonic anthem**, ***"One Common Earth / Une Terre en Commun / Uma Terra Comum"*** (inspired by the classic international workers' anthem tradition — Verse 1 in French, Verse 2 in English, Verse 3 in Portuguese, culminating in a unified trilingual final chorus after casting the Ring into the fire!). Full lyrics and Suno/Gemini prompts are in `26.3.source.pack.md` (all 3 languages).
 
 ---
 

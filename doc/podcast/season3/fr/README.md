@@ -3,7 +3,8 @@
 
 * **Animateurs :** **Théo** (*Le Voisin Pragmatique & Sceptique Bienveillant*) & **Maya** (*La Gardienne des Systèmes, Luthière & Conteuse*)
 * **Format de Production :** Google NotebookLM Audio Overview (`Français` · `Par défaut` · `~18–25 minutes` par enregistrement)
-* **Album de la Bande Originale :** *L'Anneau dans le Feu (26 Chansons de la Pile Vivante — `01.music.m4a` à `26.music.m4a`, 1 chanson-thème partagée entre les 3 parties de chaque scénario)*
+* **Album de la Bande Originale :** *L'Anneau dans le Feu (26 Chansons de la Pile Vivante — `01.music.m4a` à `26.music.m4a`, + Hymne Final Trilingue `27.music.m4a`)*
+* **Rotation Trilingue au Montage Vidéo (`Ép. 02`–`26`) :** La **Partie 1 (`XX.1`)** ouvre toujours avec la chanson en **Français (`FR`)** ; les **Parties 2 et 3 (`XX.2`, `XX.3`)** alternent d'un épisode à l'autre entre **Anglais (`EN`)** et **Portugais (`PT-BR`)** (épisodes pairs `02, 04, ..., 26` : Pt 2 `EN` / Pt 3 `PT-BR` ; épisodes impairs `03, 05, ..., 25` : Pt 2 `PT-BR` / Pt 3 `EN`). À la toute fin de **`26.3`**, les trois chaînes concluent ensemble sur l'hymne choral-symphonique **trilingue original** ***« Une Terre en Commun / One Common Earth / Uma Terra Comum »*** (`27.music.m4a` — paroles complètes et prompts dans [`episodes/26.3.source.pack.md`](./episodes/26.3.source.pack.md)).
 * **Bible Maîtresse Trilingue :** [`../README.md`](../README.md)
 
 ---
