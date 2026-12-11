@@ -351,3 +351,80 @@
   "transportMassMg": 105000000
 }
 ```
+
+
+---
+
+## 4. Four-Band Triage & 64-Bit Integer Envy-Free Fission Intents (`v3.5`)
+
+### 4.1 `ConflictTriageRoutingIntent` (`ConflictTriageAndDissociationLadderV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "conflictSeverityBand": "col:conflictSeverityBand",
+    "safeHarborAbuseBypassMaxMs": "col:safeHarborAbuseBypassMaxMs",
+    "circleBypassedOnSafetyThreat": "col:circleBypassedOnSafetyThreat",
+    "coolingOffMinSec": "col:coolingOffMinSec",
+    "omicronKinshipOverlapCount": "col:omicronKinshipOverlapCount",
+    "audioOrVideoTranscriptBytes": "col:audioOrVideoTranscriptBytes",
+    "retributiveVengeanceOrCagesCount": "col:retributiveVengeanceOrCagesCount",
+    "armedVigilantismAndRetaliationBanned": "col:armedVigilantismAndRetaliationBanned",
+    "r0PersonalPossessionsReturnedOnDissociation": "col:r0PersonalPossessionsReturnedOnDissociation",
+    "sigmaFaultBeforeMaliceCheckCompleted": "col:sigmaFaultBeforeMaliceCheckCompleted"
+  },
+  "intentId": "urn:uuid:75100000-psi0-4000-trg0-000000000035",
+  "intentType": "ConflictTriageRoutingIntent",
+  "conflictSeverityBand": "BAND_1_INTERPERSONAL_HEARTH",
+  "safeHarborAbuseBypassMaxMs": 500,
+  "circleBypassedOnSafetyThreat": false,
+  "coolingOffMinSec": 86400,
+  "omicronKinshipOverlapCount": 0,
+  "audioOrVideoTranscriptBytes": 0,
+  "retributiveVengeanceOrCagesCount": 0,
+  "armedVigilantismAndRetaliationBanned": true,
+  "r0PersonalPossessionsReturnedOnDissociation": true,
+  "sigmaFaultBeforeMaliceCheckCompleted": true
+}
+```
+
+### 4.2 `EnvyFreeFissionComputationIntent` (`EnvyFreeGracefulFissionPartitionV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "subCommunityAMemberCount": "col:subCommunityAMemberCount",
+    "subCommunityBMemberCount": "col:subCommunityBMemberCount",
+    "targetShareABp": "col:targetShareABp",
+    "targetShareBBp": "col:targetShareBBp",
+    "achievedUtilityABp": "col:achievedUtilityABp",
+    "achievedUtilityBBp": "col:achievedUtilityBBp",
+    "envyFreeIntegerRatioVerified": "col:envyFreeIntegerRatioVerified",
+    "zeroSpeculativeLandLiquidation": "col:zeroSpeculativeLandLiquidation",
+    "boundaryIndivisibleAssetId": "col:boundaryIndivisibleAssetId",
+    "indivisibleAssetCoUseLeaseMaxDays": "col:indivisibleAssetCoUseLeaseMaxDays",
+    "alphaReplacementCommissioned": "col:alphaReplacementCommissioned"
+  },
+  "intentId": "urn:uuid:75100000-psi0-4000-fis0-000000000035",
+  "intentType": "EnvyFreeFissionComputationIntent",
+  "subCommunityAMemberCount": 25,
+  "subCommunityBMemberCount": 15,
+  "targetShareABp": 6250,
+  "targetShareBBp": 3750,
+  "achievedUtilityABp": 7400,
+  "achievedUtilityBBp": 6900,
+  "envyFreeIntegerRatioVerified": true,
+  "zeroSpeculativeLandLiquidation": true,
+  "boundaryIndivisibleAssetId": "urn:col:alpha:cnc_mill_01",
+  "indivisibleAssetCoUseLeaseMaxDays": 365,
+  "alphaReplacementCommissioned": true
+}
+```

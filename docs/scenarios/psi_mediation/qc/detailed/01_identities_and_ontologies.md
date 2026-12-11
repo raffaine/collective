@@ -214,3 +214,29 @@ flowchart LR
 4. **Étape 4 — Ratification du groupe de travail sous $V_i(t) = 1 + R_i(t)$ & Ancrage hors ligne `Context_CID` :** Le groupe de travail en justice transformatrice et `PRD` ratifie le schéma sous $V_i(t) = 1 + R_i(t)$ ($N_s > R_i(t) + 2$), ancrant le `Context_CID` immuable dans les **Trois Bibliothèques Souveraines**.
 5. **Étape 5 — Compilation descendante, Équilibre dormant (« L'Asymptote $\TeX$ ») & Décompilation ascendante (`D4`) :** Le Scénario Psi est le moteur de **décompilation ascendante de la dérive de substrat (`D4`)** : dès que des blocages physiques récurrents en Couche 4 (`cB`, `mW`, `mK`, `mm`) apparaissent, `col-curationd` décompile le journal vers la Couche 6 sous forme de **Proposition de Diff sémantique**, revenant à l'**Équilibre dormant (« L'Asymptote $\TeX$ »)** après ratification.
 6. **Étape 6 — Classement thermodynamique stigmergique & Alias `@context` sans rupture :** Les gabarits de pactes réparateurs et correctifs structurels qui éliminent durablement les frictions montent dans le catalogue des Bibliothèques Souveraines, tout en préservant les alias `@context` existants.
+
+
+---
+
+## 4. Ontologies du triage en 4 bandes et de la fission gracieuse sans envie en entiers 64 bits (`v3.5`)
+
+1. **`ConflictTriageAndDissociationLadderV50` (`psi:TriageAndFissionShape`) :** Classificateur déterministe en 4 bandes (`BAND_0_MICRO_FRICTION` .. `BAND_3_IMMINENT_SAFE_HARBOR_BYPASS`) imposant `safeHarborAbuseBypassMaxMs <= 500`, `coolingOffMinSec >= 43200` (`12 h` en Bande 1), `audioOrVideoTranscriptBytes == 0`, `retributiveVengeanceOrCagesCount == 0`, `armedVigilantismAndRetaliationBanned == true` et `r0PersonalPossessionsReturnedOnDissociation == true`.
+2. **`EnvyFreeGracefulFissionPartitionV50` :** Contrat entier 64 bits *Adjusted-Winner* sur bulletins secrets de `10 000 bp` garantissant `envyFreeIntegerRatioVerified == true`, `zeroSpeculativeLandLiquidation == true` et `indivisibleAssetCoUseLeaseMaxDays <= 365` pour la machine indivisible frontière.
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix psi: <https://w3id.org/collective/psi/> .
+
+psi:TriageAndFissionShape a sh:NodeShape ;
+    sh:targetClass col:EnvyFreeGracefulFissionPartitionV50 ;
+    sh:property [ sh:path col:safeHarborAbuseBypassMaxMs ; sh:datatype xsd:long ; sh:maxInclusive 500 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:coolingOffMinSec ; sh:datatype xsd:long ; sh:minInclusive 43200 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:audioOrVideoTranscriptBytes ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:retributiveVengeanceOrCagesCount ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:armedVigilantismAndRetaliationBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:envyFreeIntegerRatioVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:zeroSpeculativeLandLiquidation ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:indivisibleAssetCoUseLeaseMaxDays ; sh:datatype xsd:long ; sh:maxInclusive 365 ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

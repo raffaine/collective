@@ -4,6 +4,15 @@ This log records why architectural changes were made across versions of `SCN-PSI
 
 ---
 
+## `v3.5` (2026-12-10) — Transformative Peacemaking Engineering Deep Dive: 4-Band Conflict Triage, 64-Bit Integer Envy-Free Fission, Peace Hearth Hardware BOM & 6 Conflict Runbooks
+* **What Changed:** Elevated `Scenario Psi` across all 24 tri-locale files (`README.md`, `bra/README.md`, `qc/README.md`, and all 7 `detailed/`, `bra/detailed/`, and `qc/detailed/` modules) to deliver full deterministic engineering rigor for non-carceral conflict triage, envy-free community fission, and dual-threat urban witnessing.
+* **Key Architectural Upgrades Recorded in `v3.5`:**
+  1. **4-Band Deterministic Conflict Triage & Non-Carceral Dissociation Ladder (`ConflictTriageAndDissociationLadderV50`, `ConflictTriageRoutingIntent`):** Separates *Band 0* micro-friction (Anti-"Karen" `0` person-tagging, `<= 2,000 bp` cap), *Band 1* interpersonal tension (`12–48 h` cooling-off + unrecorded `3-of-3` Peace Hearth with `VRF` `R2` mediator), *Band 2* chronic boundary refusal (`Sigma`/`Chi` care check $\to$ `T1_Supervised` $\to$ dignified non-violent dissociation preserving `100%` of `Tau` $R_0$ possessions & `0` cages), and *Band 3* imminent threat/abuse (`< 500 ms` unilateral Safe-Harbor bypass).
+  2. **64-Bit Integer Adjusted-Winner Envy-Free Graceful Fission (`EnvyFreeGracefulFissionPartitionV50`, `EnvyFreeFissionComputationIntent`):** Zero-float `int64` cross-multiplication ratio algorithm over `10,000 bp` valuation vectors guaranteeing proportional envy-free asset division, `zeroSpeculativeLandLiquidation == true`, and a `<= 365`-day Dual-Node Co-Use Lease for single boundary indivisible machines while `Alpha`/`Epsilon` fabricates a duplicate.
+  3. **Unified Triage, Fission & Witness Slate (`/l6/psi/triage-fission`), Executable BPMN 2.0 XML (`PsiFourBandTriageAndEnvyFreeFissionProcess`, `col:zeroFloatVerified="true"`), Stage I BOM & 6 Runbooks:** Documented `< $12` double-pole brass mic/camera kill-switches, `< $35` air-gapped `ATECC608A` NFC pedestals, `2,200 K` amber lanterns, silent LoRa witness fobs, Québec `PRD`/`Équijustice`/`art. 622 C.p.c.` carapaces, and 6 hard-conflict stress-test runbooks.
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprints 1 & 5 (`BIOME-02` & `BIOME-11`): Dual-Threat Safety Shield (`DualThreatNonOstensiveShieldIntent`) & Ex-Logger vs. Conservationist Peace-Hearth Mediation (`ForestTownExtractiveToStewardMediationIntent`)
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `DualThreatNonOstensiveShieldIntent` (`BIOME-02`) and `ForestTownExtractiveToStewardMediationIntent` (`BIOME-11` × `NBIOME-08`/`09` unrecorded Peace-Hearth circles uniting forestry workers, Indigenous land defenders, and conservationists) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 

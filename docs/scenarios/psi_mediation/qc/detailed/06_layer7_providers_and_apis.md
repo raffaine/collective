@@ -42,3 +42,29 @@ Toutes les transitions matérielles sont éprouvées durant **`10 000` ticks dan
 | **Québec (`fr-ca` — `C.p.c.` & `C.c.Q.`)** | ***Code de procédure civile du Québec* (`C.p.c.`, RLRQ, c. C-25.01, art. 1–7 et Livre VII, art. 605–655)** : obligation de considérer les modes privés `PRD`, **confidentialité stricte de médiation (art. 606 C.p.c.)** et **arbitrage conventionnel à compétence exclusive / renvoi déclinatoire (art. 620–655 et art. 622 C.p.c. ; art. 2638–2643 C.c.Q.)** ; ***Loi sur les coopératives* (RLRQ, c. C-67.2)** encadrant la scission ou le partage proportionnel équitable lors d'une fission gracieuse ; **Résiliation immédiate du bail en cas de violence ou d'agression (art. 1974.1 C.c.Q.)** soutenant le contournement `< 500 ms` ; **Charte québécoise (RLRQ, c. C-12, art. 1 et 5)** sur l'intégrité physique et la vie privée. |
 | **Canada (Fédéral)** | **Charte canadienne des droits et libertés (`art. 2d`, liberté d'association & `art. 7`, sécurité de la personne)** garantissant la participation volontaire aux processus réparateurs communautaires sans contrainte étatique ; **Dispositions de justice réparatrice & mesures de rechange (`Code criminel`, art. 717)** lorsqu'un citoyen choisit volontairement une voie réparatrice communautaire hors circuit carcéral. |
 | **Montréal & Biorégion (Réseau communautaire / `Équijustice`)** | **Partenariat d'approche avec *Équijustice* (justice réparatrice et médiation citoyenne au Québec)** pour la formation des pairs `T3_Mediator` en désescalade non violente ; **Programmes de ruelles vertes & éclairage ambré convivial (`2 200 K`)** assurant des parcours piétons sécuritaires sans vidéosurveillance policière privée ni vigiles armés. |
+
+
+---
+
+## 4. BOM Stade I du Foyer de Paix et sécurité non ostensive (`v3.5`)
+
+| Unité matérielle | Spécification Stade I sur étagère | Coût / Puissance | Rôle constitutionnel |
+| :--- | :--- | :--- | :--- |
+| **Interrupteur-couteau bipolaire en laiton** | Interrupteur visible sur porcelaine coupant physiquement l'alimentation `5V/12V` des micros/caméras | `< 12 $` · `0 mW` | Garantit `audioOrVideoTranscriptBytes == 0` par preuve visuelle directe. |
+| **Socle de signature NFC `3-sur-3` `ATECC608A`** | Ardoise E-Ink hors réseau + lecteur `PN532` + puce `ATECC608A` sur table circulaire basse | `< 35 $` · `< 500 mW` | Ratifie le `RestorativeCompact` tourné vers l'avenir sans enregistrer les échanges. |
+| **Lanternes ambre et porte-clés LoRa silencieux** | Lanternes solaires `2 200 K` + boutons haptiques silencieux LoRa `915 MHz` | `< 25 $` / unité | Soutient la présence conviviale nocturne et les cascades silencieuses de témoins `BIOME-02` (`0` arme/CCTV). |
+
+* **Carapace statutaire québécoise de médiation (`qc/`) :** Ancre les pactes du Foyer de Paix dans le **`Code de procédure civile`** (`art. 1–7` et `art. 605–615` *Modes privés de prévention et de règlement des différends* `PRD`, privilège de confidentialité), l'**`art. 622 C.p.c.`** (renvoi à l'arbitrage contre les poursuites commerciales hostiles), l'esprit *Équijustice*, l'**`art. 810 C.cr.`** (engagement de ne pas troubler l'ordre public au choix souverain de la survivante) et la défense *anti-SLAPP* (`art. 51–54 C.p.c.`) via ***Égide*** (`Scénario Épsilon`).
+
+---
+
+## 5. Six manuels de résistance aux conflits extrêmes
+
+| Scénario de défaillance réel | Protocole automatisé et humain immédiat | Invariant vérifié |
+| :--- | :--- | :--- |
+| **1. Agresseur charismatique / haut $R_i$ manipulant un cercle** | La survivante active le contournement Havre sûr `< 500 ms` (annule le cercle) ; tout médiateur est tiré par `VRF` dans `R2` avec `omicronKinshipOverlapCount == 0`. | `circleBypassedOnSafetyThreat == true`. |
+| **2. Consensus instrumentalisé / harcèlement procédural** | Le filtre anti-ingérence interdit de nommer une personne (`targetPersonIdProhibitedInMicroComplaint == true`) et plafonne un émetteur unique à `<= 2 000 bp`. | `karenBusybodyEscalationSuppressed == true`. |
+| **3. Scission idéologique 51 % c. 49 %** | Déclenche `EnvyFreeFissionComputationIntent` (entiers *Adjusted-Winner* sur `10 000 bp` + bail co-usage `<= 365 j` machine frontière + terre `FUS` intacte) créant deux nœuds sœurs fédérés. | `envyFreeIntegerRatioVerified == true`. |
+| **4. Refus persistant des limites de sécurité / vol chronique** | Vérification `Sigma`/`Chi` d'abord $\to$ retrait `T1_Supervised` (plancher `B=1` intact) $\to$ dissociation digne non violente restituant `100 %` des biens `Tau` $R_0$ (`0` prison). | `retributiveVengeanceOrCagesCount == 0`. |
+| **5. Double menace urbaine (`BIOME-02` raid abusif / extorsion armée)** | Active `DualThreatNonOstensiveShieldIntent` en cascade silencieuse sans registre, scelle les preuves sur `R0`, applique le Camouflage `Rho` + défense `Égide` `SHELL-07` sans escalade armée. | `armedVigilantismAndRetaliationBanned == true`. |
+| **6. Ex-membre hostile portant un pacte devant un tribunal commercial** | ***Égide*** invoque l'`art. 622 C.p.c.` et la confidentialité `PRD` tandis que l'interrupteur matériel garantit `0` enregistrement saisissable. | `audioOrVideoTranscriptBytes == 0`. |

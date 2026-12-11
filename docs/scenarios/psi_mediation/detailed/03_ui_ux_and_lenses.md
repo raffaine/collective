@@ -54,3 +54,33 @@ Before the three participants tap their `ATECC608A` hardware tokens on the Peace
 | [ TAP 3-OF-3 ATECC608A NFC KEYS (PARTY A + PARTY B + VRF MEDIATOR) WITHIN 60s]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Lens 6: 4-Band Triage, Envy-Free Fission Preview & Dual-Threat Non-Ostensive Witness Slate (`/l6/psi/triage-fission`, `v3.5`)
+
+Unifying ***Porchlight*** and ***Living Shield*** (`/l6/psi/living-shield`), this calm slate enforces immediate `< 500 ms` survivor routing on Band 3, displays envy-free proportional fission math without speculative land sales, and activates silent zero-roster neighborhood witnessing (`BIOME-02` dual-threat protection, `armedVigilantismAndRetaliationBanned == true`):
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-PSI-MEDIATION] 4-BAND TRIAGE, FISSION & LIVING SHIELD WITNESS   [v3.5]  |
++------------------------------------------------------------------------------+
+| [ EMERGENCY: I DO NOT FEEL PHYSICALLY SAFE -> <500ms SAFE-HARBOR BYPASS ]    |
++------------------------------------------------------------------------------+
+| 1. 4-BAND ROUTER:                                                            |
+|    • Band 0 Micro-Friction  -> Anonymous Spatial Fix (0 Person Tags)         |
+|    • Band 1 Interpersonal   -> 24h Cooling-Off + Unrecorded 3-of-3 Hearth    |
+|    • Band 2 Chronic Refusal -> Sigma Care Check -> T1 -> Dignified Exit      |
+|    • Band 3 Threat / Abuse  -> Instant Omicron Refuge + Beta No-Transit      |
++------------------------------------------------------------------------------+
+| 2. GRACEFUL FISSION PREVIEW (Adjusted-Winner Integer Allocation — 25 vs 15): |
+|    • Pod A Target: 6,250 bp -> Achieved: 7,400 bp (Envy-Free: PASS)          |
+|    • Pod B Target: 3,750 bp -> Achieved: 6,900 bp (Envy-Free: PASS)          |
+|    • Boundary Machine (CNC Mill #1): 365-Day Co-Use Lease + Alpha Duplicate  |
+|    • CLT/TTC/FUS Land Lock: INTACT (0 Speculative Liquidation)               |
++------------------------------------------------------------------------------+
+| 3. DUAL-THREAT NON-OSTENSIVE WITNESS (BIOME-02 | 0 Armed Escalation):        |
+|    [ Silent Witness Alert (0 Roster) ]  [ Seal Bystander Testimony to R0 ]   |
++------------------------------------------------------------------------------+
+```

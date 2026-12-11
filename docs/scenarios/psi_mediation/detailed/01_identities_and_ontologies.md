@@ -213,3 +213,29 @@ flowchart LR
 4. **Stage 4 — Working-Group Ratification Under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional transformative-justice and jurisprudence working group ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` into the **Three Sovereign Libraries** for $100\%$ offline verification.
 5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward *Substrate Drift* Decompilation:** Ratified ontologies compile downward into Layer 4 `col-execd` boundary guards, Layer 3 `BCC` restitution clearing rules, and Layer 2 Peace Hearth hardware interlocks. Scenario Psi is the engine of **Upward Substrate Drift Decompilation (`D4`)**: whenever recurring physical boundary friction (`cB`, `mW`, `mK`, `mm`) triggers Layer 4 blocks, `col-curationd` decompiles the friction log back up to Layer 6 as a visual **Semantic Diff Proposal**, returning to **Dormant Equilibrium ("The $\TeX$ Asymptote")** once ratified.
 6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Restorative compact templates and systemic root-cause fixes that permanently eliminate recurring friction rise stigmergically across the Sovereign Libraries catalog, while legacy field names remain resolvable via non-breaking `@context` aliases.
+
+
+---
+
+## 4. Four-Band Conflict Triage & 64-Bit Integer Envy-Free Graceful Fission Ontologies (`v3.5`)
+
+1. **`ConflictTriageAndDissociationLadderV50` (`psi:TriageAndFissionShape`):** Deterministic 4-band classifier (`BAND_0_MICRO_FRICTION`, `BAND_1_INTERPERSONAL_HEARTH`, `BAND_2_CHRONIC_BOUNDARY_STEPDOWN`, `BAND_3_IMMINENT_SAFE_HARBOR_BYPASS`) enforcing `safeHarborAbuseBypassMaxMs <= 500`, `coolingOffMinSec >= 43200` (`12 h` for Band 1), `audioOrVideoTranscriptBytes == 0`, `retributiveVengeanceOrCagesCount == 0`, `armedVigilantismAndRetaliationBanned == true`, and `r0PersonalPossessionsReturnedOnDissociation == true`.
+2. **`EnvyFreeGracefulFissionPartitionV50`:** 64-bit integer Adjusted-Winner partition contract over `10,000 bp` secret sub-community valuation vectors guaranteeing `envyFreeIntegerRatioVerified == true`, `zeroSpeculativeLandLiquidation == true`, and `indivisibleAssetCoUseLeaseMaxDays <= 365` while `Scenario Alpha`/`Epsilon` fabricates or procures a duplicate of the single boundary machine.
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix psi: <https://w3id.org/collective/psi/> .
+
+psi:TriageAndFissionShape a sh:NodeShape ;
+    sh:targetClass col:EnvyFreeGracefulFissionPartitionV50 ;
+    sh:property [ sh:path col:safeHarborAbuseBypassMaxMs ; sh:datatype xsd:long ; sh:maxInclusive 500 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:coolingOffMinSec ; sh:datatype xsd:long ; sh:minInclusive 43200 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:audioOrVideoTranscriptBytes ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:retributiveVengeanceOrCagesCount ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:armedVigilantismAndRetaliationBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:envyFreeIntegerRatioVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:zeroSpeculativeLandLiquidation ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:indivisibleAssetCoUseLeaseMaxDays ; sh:datatype xsd:long ; sh:maxInclusive 365 ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

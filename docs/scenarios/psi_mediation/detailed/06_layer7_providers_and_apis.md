@@ -41,3 +41,29 @@ All hardware transitions are rehearsed across **10,000 ticks in Oasis (`Layer 1b
 | **United States** | **Federal Arbitration Act (`9 U.S.C. §§ 2–3`) & Uniform Arbitration Act (`UAA`)** (defensive stay/dismissal of hostile civil court suits in favor of cooperative restorative compacts); **Uniform Mediation Act (`UMA`)** (statutory mediation privilege & inadmissibility); **Subchapter T / Housing Cooperative Bylaws** (binding Graceful Fission partition formulas). |
 | **Brazil (`PT-BR`)** | **`Lei de Arbitragem` (Lei nº 9.307/1996, Arts. 18 e 31) & `Código de Processo Civil` (Art. 485, VII)** (cláusula compromissória cheia extinguindo ações judiciais externas sem resolução de mérito); **`Lei de Mediação` (Lei nº 13.140/2015, Art. 30 — Regra da Confidencialidade)**; **`Resolução CNJ nº 225/2016` (Política Nacional de Justiça Restaurativa)**; **`Lei Maria da Penha` (Lei nº 11.340/2006)** (soberania estrita da sobrevivente sobre medidas protetivas de urgência, pareada com o Porto Seguro `< 500 ms` do `Cenário Ômicron`). |
 | **European Union & Portugal (`PT-PT`)** | **`Lei da Arbitragem Voluntária` (Lei n.º 63/2011 — Portugal) & `Lei da Mediação` (Lei n.º 29/2013, Art. 5.º — Princípio da Confidencialidade)**; **EU Directive 2008/52/EC on Mediation in Civil and Commercial Matters**; **Istanbul Convention & EU Victims' Rights Directive (2012/29/EU)** (survivor-centered safety and non-coerced mediation protections). |
+
+
+---
+
+## 4. Stage I Peace Hearth & Non-Ostensive Safety Hardware BOM (`v3.5`)
+
+| Hardware Unit | Stage I Off-the-Shelf Spec | Cost / Power | Constitutional Role |
+| :--- | :--- | :--- | :--- |
+| **Double-Pole Brass Mic/Camera Kill-Switch** | Visible porcelain-base brass knife-switch physically severing room mic/camera `5V/12V` power bus | `< $12` · `0 mW` | Guarantees `audioOrVideoTranscriptBytes == 0` with unmistakable visual proof. |
+| **3-of-3 `ATECC608A` NFC Signing Pedestal** | Air-gapped E-Ink slate + `PN532` NFC reader + `ATECC608A` secure element on low circular timber table | `< $35` · `< 500 mW` | Ratifies forward-looking `RestorativeCompact` without recording spoken testimony. |
+| **Non-Ostensive Safety Lanterns & Silent LoRa Fobs** | `2,200 K` warm-amber solar pathway lanterns + silent haptic `915/868 MHz` LoRa witness buttons | `< $25` / unit | Guides calm "eyes-on-the-street" tea hearths and silent `BIOME-02` bystander witness cascades (`0` weapons/CCTV). |
+
+* **Québec / Canada Statutory Mediation Carapace (`qc/`):** Grounds Peace Hearth compacts in **`Code de procédure civile`** (`art. 1–7` & `art. 605–615` *Modes privés de prévention et de règlement des différends* `PRD`, confidentiality privilege), **`art. 622 C.p.c.`** (binding arbitration dismissal of hostile commercial suits), *Équijustice* restorative practices, **`art. 810 C.cr.`** (survivor-sovereign peace bond), and **`art. 51–54 C.p.c.`** *anti-SLAPP* shield via `Scenario Epsilon` ***Aegis***.
+
+---
+
+## 5. Six Real-World Hard-Conflict Stress-Test Runbooks
+
+| Real-World Failure Mode | Immediate Automated & Human Protocol | Invariant Verified |
+| :--- | :--- | :--- |
+| **1. Charismatic / High-$R_i$ Abuser Gaslighting a Mediation Circle** | Survivor taps Band 3 `< 500 ms` Safe-Harbor Bypass (cancels circle immediately); any Band 1/2 mediator is drawn via `VRF` from `R2` with `omicronKinshipOverlapCount == 0` so local friends cannot shield a founder. | `circleBypassedOnSafetyThreat == true`. |
+| **2. Weaponized Consensus / Chronic Busybody Harassment** | Anti-"Karen" filter strips person tags (`targetPersonIdProhibitedInMicroComplaint == true`) and caps single-sender micro-complaints at `<= 2,000 bp`; unsubstantiated repeat pestering cannot stall working groups. | `karenBusybodyEscalationSuppressed == true`. |
+| **3. 51%-vs.-49% Ideological Split Threatening Factional Civil War** | Invokes `EnvyFreeFissionComputationIntent` (integer Adjusted-Winner over `10,000 bp` valuations + `<= 365`-day boundary machine co-use lease + intact `CLT`/`TTC`/`FUS` land lock) so both groups fork as federated sister nodes. | `envyFreeIntegerRatioVerified == true`. |
+| **4. Persistent Refusal of Safety Boundaries / Chronic Theft** | Runs `Sigma`/`Chi` care check first $\to$ `T1_Supervised` tool step-down (preserving `B=1` survival) $\to$ if persistently refused, executes dignified non-violent dissociation returning `100%` of `Tau` $R_0$ possessions (`0` cages). | `retributiveVengeanceOrCagesCount == 0`. |
+| **5. Dual Predatory Threat (`BIOME-02` Abusive Police Raid / Armed Extortion)** | Triggers `DualThreatNonOstensiveShieldIntent` silent witness cascade, seals encrypted bystander evidence on `R0` pocket drives, enforces `Rho` Mundane Camouflage + `Epsilon` `SHELL-07` counsel, and bans armed retaliation. | `armedVigilantismAndRetaliationBanned == true`. |
+| **6. Hostile Ex-Member Dragging Internal Compact Into Commercial Court** | `Epsilon` ***Aegis*** files statutory arbitration stay (`FAA`/`Lei 9.307/1996`/`art. 622 C.p.c.`) while hardware kill-switch guarantees `0` audio transcripts exist to subpoena. | `audioOrVideoTranscriptBytes == 0`. |

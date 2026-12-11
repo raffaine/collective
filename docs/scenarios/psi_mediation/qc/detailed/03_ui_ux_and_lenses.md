@@ -55,3 +55,33 @@ Avant que les trois participantes et participants ne posent leurs jetons matéri
 | [ TOUCHER 3-SUR-3 CLES NFC ATECC608A (PARTIE A + PARTIE B + MEDIATEUR) <60s ]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Lentille 6 : Ardoise de triage en 4 bandes, fission sans envie et témoignage ***Bouclier Vivant*** (`/l6/psi/triage-fission`, `v3.5`)
+
+Réunissant ***Lumière du Porche*** et ***Bouclier Vivant*** (`/l6/psi/living-shield`), cette ardoise garantit le contournement `< 500 ms` en Bande 3, affiche la partition sans envie sans vente foncière et déclenche les cascades silencieuses de témoins sans registre (`BIOME-02`, `armedVigilantismAndRetaliationBanned == true`) :
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-PSI-MEDIATION] TRIAGE 4 BANDES, FISSION & BOUCLIER VIVANT       [v3.5]  |
++------------------------------------------------------------------------------+
+| [ URGENCE : JE NE ME SENS PAS EN SÉCURITÉ -> HAVRE SÛR (<500 ms) ]           |
++------------------------------------------------------------------------------+
+| 1. ROUTEUR EN 4 BANDES :                                                     |
+|    • Bande 0 Micro-friction -> Correctif spatial anonyme (0 nom cité)        |
+|    • Bande 1 Interpersonnel -> 24 h d'apaisement + Foyer 3-sur-3 non gravé   |
+|    • Bande 2 Refus chronique-> Vérif. Sigma -> T1 -> Départ digne (0 prison) |
+|    • Bande 3 Menace / Abus  -> Refuge Omicron + Polygone No-Transit Beta     |
++------------------------------------------------------------------------------+
+| 2. APERÇU DE FISSION GRACIEUSE (Entiers Adjusted-Winner — 25 c. 15 membres) :|
+|    • Pôle A Cible : 6 250 bp -> Obtenu : 7 400 bp (Sans envie : PASS)        |
+|    • Pôle B Cible : 3 750 bp -> Obtenu : 6 900 bp (Sans envie : PASS)        |
+|    • Machine frontière (CNC #1) : Bail co-usage 365 j + Duplication Alpha    |
+|    • Terre FUS / Coop : INTACTE (0 liquidation spéculative)                  |
++------------------------------------------------------------------------------+
+| 3. TÉMOIGNAGE NON OSTENSIF DOUBLE MENACE (BIOME-02 | 0 escalade armée) :     |
+|    [ Alerte témoin silencieuse (0 registre) ] [ Sceller preuve en R0 ]       |
++------------------------------------------------------------------------------+
+```

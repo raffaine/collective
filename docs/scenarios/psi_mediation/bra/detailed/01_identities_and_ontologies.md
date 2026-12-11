@@ -213,3 +213,29 @@ flowchart LR
 4. **Estágio 4 — Ratificação pelo Grupo de Trabalho sob $V_i(t) = 1 + R_i(t)$ & Fixação Offline de `Context_CID`:** O grupo de trabalho biorregional de justiça transformativa e jurisprudência ratifica o esquema sob $V_i(t) = 1 + R_i(t)$ (impondo $N_s > R_i(t) + 2$), fixando o `Context_CID` imutável nas **Três Bibliotecas Soberanas** para verificação $100\%$ offline.
 5. **Estágio 5 — Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") & Descompilação Ascendente de *Substrate Drift*:** Ontologias ratificadas compilam descendentemente para guardas de fronteira do `col-execd` na Camada 4, regras de compensação `BCC` no Livro-Contábil da Camada 3 e intertravamentos físicos da Lareira de Paz na Camada 2. O Cenário Psi é o motor da **Descompilação Ascendente de Deriva de Substrato (`D4`)**: sempre que um atrito físico recorrente (`cB`, `mW`, `mK`, `mm`) dispara bloqueios na Camada 4, o `col-curationd` descompila o log de atrito de volta à Camada 6 como uma **Proposta Visual de Diferencial Semântico (*Semantic Diff*)**, retornando ao **Equilíbrio Dormente ("A Assíntota $\TeX$")** após a ratificação.
 6. **Estágio 6 — Ranqueamento Termodinâmico Estigmérgico & Apelidos `@context` Sem Quebra:** Modelos de pacto restaurativo e correções de causa-raiz sistêmica que eliminam permanentemente atritos recorrentes sobem estigmergicamente no catálogo das Bibliotecas Soberanas, enquanto nomes legados permanecem solucionáveis via apelidos `@context` sem quebra.
+
+
+---
+
+## 4. Ontologias da Triagem em 4 Faixas & Fissão Graciosa Sem Inveja em Inteiros de 64 Bits (`v3.5`)
+
+1. **`ConflictTriageAndDissociationLadderV50` (`psi:TriageAndFissionShape`):** Classificador determinístico em 4 faixas (`BAND_0_MICRO_FRICTION` .. `BAND_3_IMMINENT_SAFE_HARBOR_BYPASS`) impondo `safeHarborAbuseBypassMaxMs <= 500`, `coolingOffMinSec >= 43200` (`12 h` na Faixa 1), `audioOrVideoTranscriptBytes == 0`, `retributiveVengeanceOrCagesCount == 0`, `armedVigilantismAndRetaliationBanned == true` e `r0PersonalPossessionsReturnedOnDissociation == true`.
+2. **`EnvyFreeGracefulFissionPartitionV50`:** Contrato inteiro de 64 bits *Adjusted-Winner* sobre vetores secretos de valoração em `10.000 bp` garantindo `envyFreeIntegerRatioVerified == true`, `zeroSpeculativeLandLiquidation == true` e `indivisibleAssetCoUseLeaseMaxDays <= 365` para a máquina indivisível de fronteira.
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix psi: <https://w3id.org/collective/psi/> .
+
+psi:TriageAndFissionShape a sh:NodeShape ;
+    sh:targetClass col:EnvyFreeGracefulFissionPartitionV50 ;
+    sh:property [ sh:path col:safeHarborAbuseBypassMaxMs ; sh:datatype xsd:long ; sh:maxInclusive 500 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:coolingOffMinSec ; sh:datatype xsd:long ; sh:minInclusive 43200 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:audioOrVideoTranscriptBytes ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:retributiveVengeanceOrCagesCount ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:armedVigilantismAndRetaliationBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:envyFreeIntegerRatioVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:zeroSpeculativeLandLiquidation ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:indivisibleAssetCoUseLeaseMaxDays ; sh:datatype xsd:long ; sh:maxInclusive 365 ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

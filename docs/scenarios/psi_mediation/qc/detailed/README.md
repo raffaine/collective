@@ -24,3 +24,12 @@ Ce répertoire décompose le Scénario Psi (`SCN-PSI-MEDIATION`) en six modules 
    Illustre la machine à états couplée des Domaines A/B (incluant le contournement Havre sûr `< 500 ms`, la pause somatique 24 h, la ratification NFC 3-sur-3, l'émission de `SystemicRootCauseIntent` et la fission gracieuse sans envie), la cascade BPMN à 3 niveaux et les diagrammes de séquence des montages.
 6. **[Module 06 — Portée transitoire & défensive en Couche 7, Libération matérielle Stades I$\to$III & Carapaces juridiques québécoises](./06_layer7_providers_and_apis.md)**
    Trace la réduction de dépendance ($D_t : 7\,600\,\mathrm{bp} \to 1\,800\,\mathrm{bp} \to 0\,\mathrm{bp}$) des tribunaux adversariaux vers les pactes défensifs de modes privés `PRD` et d'arbitrage (art. 1–7 & art. 605–655 C.p.c., art. 2638 C.c.Q.), l'approche *Équijustice*, la souveraineté exclusive de la survivante (art. 1974.1 C.c.Q.) et l'inexistence matérielle des transcriptions (`0` octet).
+
+
+---
+
+## Élévation d'ingénierie `v3.5` : triage en 4 bandes, fission sans envie en entiers, témoignage non ostensif et manuels de conflit
+
+* **Modules `01` et `02` :** Enregistrent `ConflictTriageAndDissociationLadderV50`, `EnvyFreeGracefulFissionPartitionV50`, la forme SHACL `psi:TriageAndFissionShape` et les intentions JSON-LD `@vocab: null` (`ConflictTriageRoutingIntent`, `EnvyFreeFissionComputationIntent`).
+* **Modules `03` et `04` :** Ajoutent l'**Ardoise de triage, fission et témoignage non ostensif** (`/l6/psi/triage-fission`) et l'**Algorithme entier *Adjusted-Winner* de fission sans envie**.
+* **Modules `05` et `06` :** Ajoutent le BPMN 2.0 XML exécutable (`PsiFourBandTriageAndEnvyFreeFissionProcess`, `col:zeroFloatVerified="true"`), la BOM Stade I du Foyer de Paix, la carapace québécoise `PRD`/`Équijustice` et 6 manuels de conflits extrêmes.

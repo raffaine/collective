@@ -23,3 +23,12 @@ Este diretório decompõe o Cenário Psi (`SCN-PSI-MEDIATION`) em seis módulos 
    Ilustra a máquina de estado acoplada dos Domínios A e B (incluindo bypass de abuso de Porto Seguro em `< 500 ms`, pausa de esfriamento de 24h, ratificação de pacto restaurativo NFC 3-de-3, despacho de Causa-Raiz Sistêmica e Fissão Graciosa livre de inveja), a cascata de adaptação BPMN de 3 níveis da Camada 4 e os diagramas de sequência das montagens trans-cenários.
 6. **[Módulo 06 — Alcance Transitório & Defensivo na Camada 7, Libertação de Hardware Estágio I$\to$III & Carapaças Jurisdicionais](./06_layer7_providers_and_apis.md)**
    Mapeia a trajetória de redução de dependência ($D_t: 7.600\,\mathrm{bp} \to 1.800\,\mathrm{bp} \to 0\,\mathrm{bp}$) desde o litígio judicial adversarial externo até os Pactos Defensivos de Arbitragem Restaurativa (`Lei 9.307/1996`, `Lei 13.140/2015`, `Resolução CNJ 225/2016`, `9 U.S.C. § 3` FAA), a soberania estrita da sobrevivente na `Lei Maria da Penha` e a inexistência física de transcrições de mediação.
+
+
+---
+
+## Elevação de Engenharia `v3.5`: Triagem em 4 Faixas, Fissão Sem Inveja em Inteiros, Testemunho Silencioso & Manuais de Conflito
+
+* **Módulos `01` & `02`:** Registram `ConflictTriageAndDissociationLadderV50`, `EnvyFreeGracefulFissionPartitionV50`, a forma SHACL `psi:TriageAndFissionShape` e intenções JSON-LD `@vocab: null` (`ConflictTriageRoutingIntent`, `EnvyFreeFissionComputationIntent`).
+* **Módulos `03` & `04`:** Adicionam a **Lousa de Triagem, Fissão & Testemunho Silencioso** (`/l6/psi/triage-fission`) e o **Algoritmo Inteiro *Adjusted-Winner* de Fissão Sem Inveja**.
+* **Módulos `05` & `06`:** Adicionam BPMN 2.0 XML executável (`PsiFourBandTriageAndEnvyFreeFissionProcess`, `col:zeroFloatVerified="true"`), BOM Estágio I da Lareira da Paz e 6 manuais de estresse contra conflitos extremos.

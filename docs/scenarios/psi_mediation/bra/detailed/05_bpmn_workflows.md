@@ -67,3 +67,51 @@ sequenceDiagram
     PsiB->>AlphaXiEta: 4. Encomenda correção permanente ergonômica/acústica/de escala & ratifica precedente Semantic Diff L6 de Via Lenta
     PsiB->>PiTauIota: 5. Se divergência de boa-fé irreconciliável: executa GracefulFissionProposal livre de inveja -> planta nó irmão federado
 ```
+
+
+---
+
+## 4. Fluxo BPMN 2.0 da Triagem em 4 Faixas & Fissão Graciosa Sem Inveja em Inteiros (`v3.5`)
+
+```mermaid
+flowchart TD
+    Intake["Triagem (/l6/psi/triage-fission)\nPrimeira Tela: Você Se Sente Fisicamente Seguro(a)?"]
+    Band3{"Faixa 3 Ameaça / Abuso?"}
+    Bypass["Desvio Porto Seguro < 500 ms\nRefúgio Ômicron + Polígono No-Transit Beta\nProteção Égide Soberana (0 Círculo Forçado)"]
+    Band0{"Faixa 0 Micro-Atrito?"}
+    Nudge["Filtro Anti-Karen (0 Marcação | Teto <= 2.000 bp)\nk>=3 -> Ajuste Espacial Sem Culpa / Micro-Tarefa Sigma"]
+    Hearth["Faixa 1/2 Lareira da Paz Sem Gravação\n12-48h Esfriamento + Mediador VRF R2 (0 Parentesco)\nChave Latão ABERTA (0 Bytes) -> NFC 3-de-3"]
+    Fission{"Divergência Irreconciliável?\nAcionar Fissão Graciosa"}
+    Partition["Partilha Inteira Adjusted-Winner (Zero Floats)\nVetores 10.000 bp | Co-Uso 365 Dias na Fronteira\nTerra TTC/CLT Intacta -> Novo Nó Irmão"]
+
+    Intake --> Band3
+    Band3 -->|Sim| Bypass
+    Band3 -->|Não| Band0
+    Band0 -->|Sim| Nudge
+    Band0 -->|Não| Hearth --> Fission
+    Fission -->|Sim| Partition
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_PsiFourBandTriageAndEnvyFreeFission_v35_BR"
+                  targetNamespace="https://w3id.org/collective/v1/psi/bpmn">
+  <bpmn:process id="PsiFourBandTriageAndEnvyFreeFissionProcess" name="Triagem em 4 Faixas, Desvio Porto Seguro &lt;500 ms &amp; Fissao Sem Inveja em Inteiros de 64 Bits" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" safeHarborAbuseBypassMaxMs="500" circleBypassedOnSafetyThreat="true" coolingOffMinSec="43200" audioOrVideoTranscriptBytes="0" retributiveVengeanceOrCagesCount="0" armedVigilantismAndRetaliationBanned="true" envyFreeIntegerRatioVerified="true" zeroSpeculativeLandLiquidation="true" indivisibleAssetCoUseLeaseMaxDays="365" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_PsiTriageIntake" name="Receber ConflictTriageRoutingIntent ou EnvyFreeFissionComputationIntent" />
+    <bpmn:serviceTask id="Task_Band3_SafeHarborPreemption" name="Guarda Rapida &lt;500 ms: Desviar Mediacao sob Ameaca -> Refugio Omicron &amp; Poligono No-Transit Beta" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Band0To2_RestorativeAndStepDown" name="Executar Filtro Anti-Karen (Faixa 0), Lareira da Paz Sem Gravacao (Faixa 1) ou Dissociacao Digna Nao-Carceraria (Faixa 2)" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_Compute_IntegerEnvyFreeFission" name="Arquiteto de Fissao: Calcular Partilha int64 Adjusted-Winner &amp; Cessao Compartilhada 365 Dias (0 Liquidacao de Terra)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_PeaceOrSisterNodeSeeded" name="Pacto Restaurativo Ratificado, Dissociacao Digna Concluida ou No Irmao Semeado Sem Rancor" />
+
+    <bpmn:sequenceFlow id="ps1" sourceRef="Start_PsiTriageIntake" targetRef="Task_Band3_SafeHarborPreemption" />
+    <bpmn:sequenceFlow id="ps2" sourceRef="Task_Band3_SafeHarborPreemption" targetRef="Task_Band0To2_RestorativeAndStepDown" />
+    <bpmn:sequenceFlow id="ps3" sourceRef="Task_Band0To2_RestorativeAndStepDown" targetRef="Task_Compute_IntegerEnvyFreeFission" />
+    <bpmn:sequenceFlow id="ps4" sourceRef="Task_Compute_IntegerEnvyFreeFission" targetRef="End_PeaceOrSisterNodeSeeded" />
+  </bpmn:process>
+</bpmn:definitions>
+```

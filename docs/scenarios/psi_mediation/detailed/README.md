@@ -23,3 +23,12 @@ This directory decomposes Scenario Psi (`SCN-PSI-MEDIATION`) into six operationa
    Illustrates the coupled Domain A/B state machine (including `< 500 ms` Safe-Harbor abuse bypass, 24h cooling-off hold, 3-of-3 NFC restorative compact ratification, Systemic Root-Cause dispatch, and envy-free Graceful Fission), the 3-Tier Layer 4 BPMN adaptation cascade, and the cross-scenario montage sequence diagrams.
 6. **[Module 06 — Layer 7 Transitional & Defensive Reach, Stage I$\to$III Hardware Liberation & Jurisdiction Carapaces](./06_layer7_providers_and_apis.md)**
    Maps the dependency reduction trajectory ($D_t: 7{,}600\,\mathrm{bp} \to 1{,}800\,\mathrm{bp} \to 0\,\mathrm{bp}$) from external adversarial litigation to defensive statutory Arbitration Compacts (`9 U.S.C. § 3` FAA / `Lei 9.307/1996` / `Resolução CNJ 225/2016`), survivor-only protective order sovereignty (`Lei Maria da Penha`), and physical zero-existence of mediation transcripts.
+
+
+---
+
+## `v3.5` Engineering Elevation: 4-Band Conflict Triage, Integer Envy-Free Fission, Dual-Threat Witnessing & Conflict Runbooks
+
+* **Modules `01` & `02`:** Register `ConflictTriageAndDissociationLadderV50`, `EnvyFreeGracefulFissionPartitionV50`, SHACL guard `psi:TriageAndFissionShape`, and closed-world `@vocab: null` JSON-LD intents (`ConflictTriageRoutingIntent`, `EnvyFreeFissionComputationIntent`).
+* **Modules `03` & `04`:** Add the **4-Band Triage, Fission Preview & Dual-Threat Witness Slate** (`/l6/psi/triage-fission`) wireframe plus the exact **64-bit integer Adjusted-Winner Envy-Free Fission Algorithm** and **4-Band Escalation Rules**.
+* **Modules `05` & `06`:** Add executable BPMN 2.0 XML (`PsiFourBandTriageAndEnvyFreeFissionProcess`, `col:zeroFloatVerified="true"`), Stage I Peace Hearth hardware BOM (`< $12` brass kill-switch, `< $35` NFC pedestal, `2,200 K` amber lanterns), Québec `PRD`/`Équijustice` statutory shield, and 6 real-world hard-conflict stress-test runbooks.

@@ -54,3 +54,33 @@ Antes que os três participantes encostem suas chaves físicas `ATECC608A` no pe
 | [ ENCOSTE 3-DE-3 CHAVES NFC ATECC608A (PARTE A + PARTE B + MEDIADOR) EM 60s ]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Lente 6: Lousa de Triagem em 4 Faixas, Fissão Sem Inveja & Testemunho Silencioso ***Escudo Vivo*** (`/l6/psi/triage-fission`, `v3.5`)
+
+Unificando ***Luz da Varanda*** e ***Escudo Vivo*** (`/l6/psi/living-shield`), esta lousa garante desvio unilateral `< 500 ms` na Faixa 3, exibe partilha proporcional sem inveja sem liquidação fundiária e aciona testemunho comunitário silencioso sem listas (`BIOME-02`, `armedVigilantismAndRetaliationBanned == true`):
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-PSI-MEDIATION] TRIAGEM 4 FAIXAS, FISSÃO & ESCUDO VIVO           [v3.5]  |
++------------------------------------------------------------------------------+
+| [ EMERGÊNCIA: NÃO ME SINTO SEGURO(A) -> PORTO SEGURO IMEDIATO (<500 ms) ]    |
++------------------------------------------------------------------------------+
+| 1. ROTEADOR EM 4 FAIXAS:                                                     |
+|    • Faixa 0 Micro-Atrito  -> Ajuste Espacial Anônimo (0 Marcação Pessoal)   |
+|    • Faixa 1 Interpessoal  -> 24h Esfriamento + Lareira 3-de-3 Sem Gravação  |
+|    • Faixa 2 Recusa Crônica-> Checagem Sigma -> T1 -> Saída Digna (0 Jaulas) |
+|    • Faixa 3 Ameaça/Abuso  -> Refúgio Ômicron + Polígono No-Transit Beta     |
++------------------------------------------------------------------------------+
+| 2. PRÉVIA DE FISSÃO GRACIOSA (Inteiros Adjusted-Winner — 25 vs 15 Membros):  |
+|    • Núcleo A Meta: 6.250 bp -> Alcançado: 7.400 bp (Sem Inveja: PASS)       |
+|    • Núcleo B Meta: 3.750 bp -> Alcançado: 6.900 bp (Sem Inveja: PASS)       |
+|    • Máquina de Fronteira (CNC #1): Co-Uso 365 Dias + Duplicação Alfa        |
+|    • Terra TTC/CLT: INTACTA (0 Liquidação Especulativa)                      |
++------------------------------------------------------------------------------+
+| 3. TESTEMUNHO SILENCIOSO CONTRA DUPLA AMEAÇA (BIOME-02 | 0 Escalada Armada): |
+|    [ Alerta Silencioso (0 Listas) ]  [ Lacrar Registro de Testemunha em R0 ] |
++------------------------------------------------------------------------------+
+```

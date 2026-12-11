@@ -101,3 +101,24 @@ Si un Foyer de Paix ou nœud de jurisprudence fusionne avec un nœud voisin (`CE
 4. **Porte 4 — Règlement à zéro des canaux `BCC` de restitution :** Tous les canaux bilatéraux de réparation matérielle soldent à `0`.
 5. **Porte 5 — Libération du bail d'enveloppe :** Restitution des allocations acoustiques et spatiales `EnvelopingBoundaryLeaseV50`.
 6. **Porte 6 — Clôture des avis d'arbitrage Couche 7 (`Phi_t = 0 CAD`) & Effacement `col-kmsd` en `< 100 ms` :** Finit les ententes externes `PRD` à `0 CAD` et efface matériellement les clés locales du nœud en `< 100 ms`.
+
+
+---
+
+## 5. Matrice de triage en 4 bandes et algorithme entier 64 bits de fission sans envie (`v3.5`)
+
+### 5.1 Matrice déterministe de triage en 4 bandes (`ConflictTriageAndDissociationLadderV50`)
+
+| Bande | Portée du déclencheur | Protocole obligatoire et garde-fous |
+| :--- | :--- | :--- |
+| **`BAND_0_MICRO_FRICTION`** | Petits irritants quotidiens (désordre, outil déplacé, bruit léger) | Zéro désignation nominative (`targetPersonIdProhibitedInMicroComplaint == true`), plafond `<= 2 000 bp` par émetteur ; $k \ge 3$ signaux déclenchent un correctif spatial sans blâme ou une micro-tâche `Sigma`. |
+| **`BAND_1_INTERPERSONAL_HEARTH`** | Conflit direct, engagement rompu, malentendu de limite | Apaisement obligatoire `12–48 h` (`coolingOffMinSec >= 43200`) $\to$ faits neutres Couche 2 $\to$ Foyer de Paix `3-sur-3` non enregistré (`audioOrVideoTranscriptBytes == 0`) avec médiateur `VRF` `R2` (`omicronKinshipOverlapCount == 0`). |
+| **`BAND_2_CHRONIC_BOUNDARY_STEPDOWN`** | Refus persistant de sécurité, vol ou harcèlement après médiation | Vérification `Sigma`/`Chi` avant présomption de malice $\to$ retrait temporaire `T1_Supervised` (préservant `100 %` du plancher `B=1`) $\to$ sinon **Dissociation digne non violente** restituant `100 %` des biens `Tau` $R_0$ (`retributiveVengeanceOrCagesCount == 0`). |
+| **`BAND_3_IMMINENT_SAFE_HARBOR_BYPASS`** | Violence physique, harcèlement criminel, abus, coercition armée | **Contournement `< 500 ms` (`circleBypassedOnSafetyThreat == true`)** $\to$ refuge `Omicron` + polygone `No-Transit` `Beta` + choix souverain de la survivante (`art. 810 C.cr.` via ***Égide***, `0` appel policier autonome du nœud). |
+
+### 5.2 Algorithme entier 64 bits *Adjusted-Winner* pour la fission gracieuse (`EnvyFreeGracefulFissionPartitionV50`)
+Lorsqu'une communauté de $N = N_A + N_B$ gardiens invoque la Fission gracieuse vers les nœuds sœurs $A$ et $B$ :
+1. **Verrou foncier permanent (`zeroSpeculativeLandLiquidation == true`) :** La terre en `FUS`/coopérative n'est jamais vendue sur le marché spéculatif ; elle bascule en double bail d'usage ou transfert solidaire via `Oméga`/`Épsilon`.
+2. **Bulletins secrets sur `10 000 bp` :** $A$ et $B$ répartissent `10 000` points de base entiers sur les outils, machines et semences ($\sum_j a_j = \sum_j b_j = 10\,000$).
+3. **Transfert par ratio entier (zéro flottant) :** Calcule les parts cibles $p_A = \lfloor 10000 \cdot N_A / N \rfloor$ et $p_B = 10000 - p_A$, trie les biens par multiplication croisée exacte `int64` ($a_j \cdot b_k \le a_k \cdot b_j$) et équilibre jusqu'à vérifier l'absence d'envie ($U_A(S_A)/p_A \ge U_A(S_B)/p_B$ et $U_B(S_B)/p_B \ge U_B(S_A)/p_A$).
+4. **Machine indivisible frontière :** La machine limite entre en **bail de co-usage `<= 365` jours** le temps qu'`Alpha`/`Épsilon` fabriquent ou acquièrent un doublon (`envyFreeIntegerRatioVerified == true`).

@@ -68,3 +68,24 @@ If a Peace Hearth or jurisprudence node merges with a neighboring settlement nod
 4. **Gate 4 — Layer 3 `BCC` Restitution Channel Settlement to Zero:** All bilateral material-restitution clearing channels settle cleanly to `0`.
 5. **Gate 5 — Enveloping Node Boundary Lease Release:** Releases the `EnvelopingBoundaryLeaseV50` acoustic and spatial allocations back to the settlement hypervisor.
 6. **Gate 6 — Layer 7 Arbitration Notice Teardown ($\Phi_t = 0$) & `< 100 ms` `col-kmsd` Key Zeroization:** Closes external statutory arbitration interface notices at $\Phi_t = 0$ and hardware-zeroizes local node cryptographic keys in `< 100 ms`.
+
+
+---
+
+## 5. Deterministic 4-Band Triage & 64-Bit Integer Envy-Free Fission Algorithm (`v3.5`)
+
+### 5.1 Four-Band Conflict Triage Matrix (`ConflictTriageAndDissociationLadderV50`)
+
+| Band | Trigger Scope | Mandatory Protocol & Hard Guardrails |
+| :--- | :--- | :--- |
+| **`BAND_0_MICRO_FRICTION`** | Everyday shared-space irritants (mess, misplaced tools, minor noise) | Zero person-tagging (`targetPersonIdProhibitedInMicroComplaint == true`), `<= 2,000 bp` single-sender cap; $k \ge 3$ independent nudges dispatch a blame-free environmental fix or 10-min `Sigma` chore. |
+| **`BAND_1_INTERPERSONAL_HEARTH`** | Direct conflict, broken commitments, boundary misunderstandings | Mandatory `12–48 h` cooling-off (`coolingOffMinSec >= 43200`) $\to$ neutral Layer 2 fact check $\to$ unrecorded `3-of-3` Peace Hearth (`audioOrVideoTranscriptBytes == 0`) with `VRF`-drawn `R2` `T3_Mediator` (`omicronKinshipOverlapCount == 0`). |
+| **`BAND_2_CHRONIC_BOUNDARY_STEPDOWN`** | Persistent refusal of safety rules, theft, or harassment after mediation | `Sigma`/`Chi` fault-before-malice health/burnout check $\to$ temporary tool/role step-down (`T1_Supervised`, preserving `100%` `B=1` food & shelter) $\to$ if persistently refused, **Dignified Non-Violent Dissociation** returning `100%` of `Tau` $R_0$ belongings & Free-Pass (`retributiveVengeanceOrCagesCount == 0`). |
+| **`BAND_3_IMMINENT_SAFE_HARBOR_BYPASS`** | Physical violence, stalking, domestic abuse, armed coercion | **Instant `< 500 ms` Hard Bypass (`circleBypassedOnSafetyThreat == true`)** $\to$ `Omicron` Safe-Harbor refuge + `Beta` `No-Transit` separation polygon + survivor-sovereign external legal protection via `Epsilon` ***Aegis*** (`0` autonomous police calls by the node). |
+
+### 5.2 Exact 64-Bit Integer Envy-Free Fission Algorithm (`EnvyFreeGracefulFissionPartitionV50`)
+When a community of $N = N_A + N_B$ stewards invokes Graceful Fission into Sister Nodes $A$ and $B$:
+1. **Permanent Land Lock (`zeroSpeculativeLandLiquidation == true`):** `CLT`/`TTC`/`FUS` land is **never** sold onto the speculative market; it transitions either into a twin-lease boundary partition (`EnvelopingBoundaryLeaseV50`) or a non-speculative fair-use replacement transfer via `Scenario Omega`/`Epsilon`.
+2. **Secret `10,000 bp` Valuation Vectors:** Sub-communities $A$ and $B$ independently allocate `10,000` integer basis points across shared movable tools, workshop machines, and seed stocks ($\sum_j a_j = \sum_j b_j = 10{,}000$).
+3. **Proportional Target & Integer Ratio Transfer (Adjusted-Winner):** Compute integer proportional targets $p_A = \lfloor 10000 \cdot N_A / N \rfloor$ and $p_B = 10000 - p_A$. Assign each item $j$ initially to the side with higher scaled value ($a_j \cdot p_B \ge b_j \cdot p_A$). If side $A$ exceeds its share, sort $A$'s items by ascending integer cross-ratio $a_j / b_j$ (compared via exact `int64` cross-multiplication $a_j \cdot b_k \le a_k \cdot b_j$, **zero floats!**) and transfer items to $B$ until proportionality and envy-freeness ($U_A(S_A)/p_A \ge U_A(S_B)/p_B$ and $U_B(S_B)/p_B \ge U_B(S_A)/p_A$) hold.
+4. **Boundary Indivisible Machine Resolution:** The single boundary machine (e.g., 1 CNC mill) is never hacked in half: it enters a **`<= 365`-day Dual-Node Co-Use Lease** while `Scenario Alpha` / `Epsilon` fabricates or procures a duplicate (`envyFreeIntegerRatioVerified == true`).

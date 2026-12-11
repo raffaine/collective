@@ -68,3 +68,24 @@ Se um nó da Lareira de Paz ou de jurisprudência fundir-se a um nó vizinho (`C
 4. **Portão 4 — Liquidação a Zero dos Canais `BCC` de Restituição no Livro-Contábil da Camada 3:** Todos os canais bilaterais de restituição material são liquidados limpamente para `0`.
 5. **Portão 5 — Liberação da Concessão de Fronteira do Nó Envolvente:** Devolve as alocações acústicas e espaciais do `EnvelopingBoundaryLeaseV50` ao hipervisor do assentamento.
 6. **Portão 6 — Encerramento de Avisos de Arbitragem na Camada 7 ($\Phi_t = 0$) & Zeroização de Chaves `col-kmsd` em `< 100 ms`:** Encerra avisos de interface arbitral externa em $\Phi_t = 0$ e zeroiza em hardware as chaves criptográficas locais do nó em `< 100 ms`.
+
+
+---
+
+## 5. Matriz de Triagem em 4 Faixas & Algoritmo Inteiro de 64 Bits de Fissão Sem Inveja (`v3.5`)
+
+### 5.1 Matriz Determinística de Triagem em 4 Faixas (`ConflictTriageAndDissociationLadderV50`)
+
+| Faixa | Escopo do Gatilho | Protocolo Obrigatório & Guardas Rígidas |
+| :--- | :--- | :--- |
+| **`BAND_0_MICRO_FRICTION`** | Pequenos atritos cotidianos (bagunça, ferramenta fora do lugar, ruído leve) | Zero marcação pessoal (`targetPersonIdProhibitedInMicroComplaint == true`), teto `<= 2.000 bp` por remetente; $k \ge 3$ sinais disparam ajuste espacial sem culpa ou micro-tarefa `Sigma` de 10 min. |
+| **`BAND_1_INTERPERSONAL_HEARTH`** | Conflito direto, acordos quebrados, mal-entendidos de fronteira | Esfriamento obrigatório `12–48 h` (`coolingOffMinSec >= 43200`) $\to$ fatos neutros Camada 2 $\to$ Lareira da Paz `3-de-3` sem gravação (`audioOrVideoTranscriptBytes == 0`) com mediador `VRF` do anel `R2` (`omicronKinshipOverlapCount == 0`). |
+| **`BAND_2_CHRONIC_BOUNDARY_STEPDOWN`** | Recusa persistente de segurança, furto ou assédio após mediação | Checagem `Sigma`/`Qui` de saúde/burnout antes de má-fé $\to$ recuo temporário `T1_Supervised` (preservando `100%` de comida/abrigo `B=1`) $\to$ se recusado, **Dissociação Digna Não Violenta** devolvendo `100%` dos bens `Tau` $R_0$ (`retributiveVengeanceOrCagesCount == 0`). |
+| **`BAND_3_IMMINENT_SAFE_HARBOR_BYPASS`** | Violência física, perseguição, abuso doméstico, coerção armada | **Desvio Rígido `< 500 ms` (`circleBypassedOnSafetyThreat == true`)** $\to$ refúgio `Ômicron` + polígono `No-Transit` `Beta` + proteção legal soberana da sobrevivente (`Lei Maria da Penha` via ***Égide***, `0` acionamento policial autônomo pelo nó). |
+
+### 5.2 Algoritmo Inteiro de 64 Bits *Adjusted-Winner* para Fissão Graciosa (`EnvyFreeGracefulFissionPartitionV50`)
+Quando uma comunidade de $N = N_A + N_B$ guardiões aciona a Fissão Graciosa entre Nós Irmãos $A$ e $B$:
+1. **Trava Fundiária Permanente (`zeroSpeculativeLandLiquidation == true`):** A terra em `TTC`/`CLT` jamais é liquidada no mercado especulativo; transita para duplo usufruto ou reposição solidária via `Ômega`/`Épsilon`.
+2. **Vetores Secretos de `10.000 bp`:** $A$ e $B$ distribuem `10.000` pontos-base inteiros sobre ferramentas, máquinas e sementes ($\sum_j a_j = \sum_j b_j = 10.000$).
+3. **Transferência por Razão Inteira (Zero Floats):** Calcula metas $p_A = \lfloor 10000 \cdot N_A / N \rfloor$ e $p_B = 10000 - p_A$, ordena itens por multiplicação cruzada exata `int64` ($a_j \cdot b_k \le a_k \cdot b_j$) e equilibra até provar ausência de inveja ($U_A(S_A)/p_A \ge U_A(S_B)/p_B$ e $U_B(S_B)/p_B \ge U_B(S_A)/p_A$).
+4. **Máquina Indivisível de Fronteira:** A única máquina limítrofe entra em **Cessão Compartilhada `<= 365` dias** enquanto `Alfa`/`Épsilon` fabricam ou adquirem uma segunda unidade (`envyFreeIntegerRatioVerified == true`).
