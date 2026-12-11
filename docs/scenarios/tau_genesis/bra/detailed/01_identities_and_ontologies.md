@@ -34,3 +34,30 @@ Sobre os invariantes matemáticos demonstrados no **Volume Companheiro da Camada
 4. **Etapa 6 — Aliasing Retrocompatível Permanente:** Novos pacotes `Context_CID` preservam morfismos declarativos para que manifestos de acessibilidade e atestados antigos jamais sofram obsolescência semântica.
 
 *(O pacote completo `context_tau_genesis_v32.jsonld` e as formas declarativas `shacl_tau_genesis_v32.jsonld` — incluindo `tau:SovereignMigrationAndSanctuaryAnchorShape`, `R0MigrationAndIdentityPortabilityVaultV50` e `SovereignMigrationAndCulturalCrossingMontageV50` com `immigrationStatusBlindBaselineVerified == true` e `immigrationStatusPublicGraphExposureCount == 0` — encontram-se na [Seção 3 da especificação em inglês](../../detailed/01_identities_and_ontologies.md)).*
+
+
+---
+
+## 3. Ontologias do Íntimo Soberano ($R_0$), Válvula de Consentimento & Continuidade do Parentesco Escolhido (`v3.5`)
+
+1. **`R0IntimateSovereigntyCharterV50` (`tau:R0IntimateSanctuaryShape`):** Codifica os **Sete Domínios Invioláveis do Íntimo** estritamente fora da propriedade comum e de votações da Camada 5 (`intimateSphereOutsideCommonsVoteVerified == true`, `unanimousVoteCannotPierceR0Sanctuary == true`, `r0PersonalPossessionsConfiscationBanned == true`, `zeroCommonsIndexingOfR0VaultVerified == true`, `soloLivingDignityParityVerified == true`, `conscienceAndBeliefTelemetryForbidden == true`, `r0DataUnilateralRightToDestroyVerified == true`).
+2. **`R0ShareGrantV50` (Membrana $R_0 \to R_1$ Fechada por Padrão):** Todo compartilhamento de $R_0$ para $R_1$ parte de `defaultR0ToR1ValveState == "CLOSED_PRIVATE"`, suporta expiração mortal (`autoExpireR0ShareEpochSec`) e garante `unilateralR0ShareRevocationGuaranteed == true`.
+3. **`R0ChosenKinContinuityDirectiveV50`:** Diretiva criptografada local no drive de bolso `R0` (com espelho estatutário opcional na ***Égide*** do `Cenário Épsilon`) indicando amigos, madrinhas ou parentes escolhidos para guarda de animais (`Ômicron` *Bicho-Irmão*) e destino de cartas/lembranças em caso de internação ou falecimento (`chosenKinHeritageErasureBlocked == true`).
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix tau: <https://w3id.org/collective/tau/> .
+
+tau:R0IntimateSanctuaryShape a sh:NodeShape ;
+    sh:targetClass col:R0IntimateSovereigntyCharterV50 ;
+    sh:property [ sh:path col:intimateSphereOutsideCommonsVoteVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:unanimousVoteCannotPierceR0Sanctuary ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:r0PersonalPossessionsConfiscationBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:zeroCommonsIndexingOfR0VaultVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:soloLivingDignityParityVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:conscienceAndBeliefTelemetryForbidden ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:unilateralR0ShareRevocationGuaranteed ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:chosenKinHeritageErasureBlocked ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

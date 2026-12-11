@@ -167,3 +167,47 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 4. Flux BPMN 2.0 de la valve intime ($R_0$) et continuité des proches choisis (`v3.5`)
+
+```mermaid
+flowchart TD
+    R0["Sanctuaire intime R0 (Défaut : CLOSED_PRIVATE)\nLecteur de poche + Clé mécanique en laiton + Intérieur Voie 2\n0 indexation commune | Même un vote unanime ne perce pas R0"]
+    Valve{"Partage explicite R0 -> R1 ?\n(R0ToR1IntimateMembraneIntent)"}
+    Share["Partage granulaire révocable (R0ShareGrantV50)\nExpiration optionnelle | Tout rappeler en 1 geste"]
+    Cont{"Hospitalisation / Décès ?\n(Quorum 3-sur-5 amis + Témoin Phi)"}
+    Seal["Ouvrir R0ChosenKinContinuityDirectiveV50\nHonorer proches choisis, garde des animaux et souvenirs\nTestament/Mandat de protection via Épsilon Égide"]
+    Private["Reste 100 % privé en R0\nZéro justification | Pleine parité B=1"]
+
+    R0 --> Valve
+    Valve -->|Oui| Share
+    Valve -->|Non| Private
+    R0 -.->|Événement de continuité| Cont -->|Quorum vérifié| Seal
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_TauR0IntimateMembraneAndContinuity_v35_QC"
+                  targetNamespace="https://w3id.org/collective/v1/tau/bpmn">
+  <bpmn:process id="TauR0IntimateMembraneAndContinuityProcess" name="Valve fermee de l'intime souverain (R0), frontiere de la democratie et continuite des proches choisis" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" defaultR0ToR1ValveState="CLOSED_PRIVATE" intimateSphereOutsideCommonsVoteVerified="true" unanimousVoteCannotPierceR0Sanctuary="true" r0PersonalPossessionsConfiscationBanned="true" zeroCommonsIndexingOfR0VaultVerified="true" soloLivingDignityParityVerified="true" unilateralR0ShareRevocationGuaranteed="true" chosenKinHeritageErasureBlocked="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_R0IntimateBoundary" name="Monter le lecteur de poche R0 en RAM volatile dans Oeil Interieur (/l6/tau/hearth-r0)" />
+    <bpmn:serviceTask id="Task_Enforce_ClosedByDefaultR0Valve" name="col-kmsd : Imposer CLOSED_PRIVATE, bloquer tout vote ou indexation sur R0 et permettre rappel en 1 geste" col:daemon="col-kmsd" />
+    <bpmn:serviceTask id="Task_Process_OptionalR0ToR1Share" name="col-commonsd : Emettre R0ShareGrantV50 granulaire et expirable sur geste explicite uniquement (0 fuite)" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_Seal_ChosenKinContinuity" name="Tau + Phi + Epsilon Egide : Sceller R0ChosenKinContinuityDirectiveV50 (animaux, lettres, testament/mandat)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_IntimateSovereigntyPreserved" name="Sanctuaire intime R0 inviolable avec parite B=1 et zero effacement des proches choisis" />
+
+    <bpmn:sequenceFlow id="tr1" sourceRef="Start_R0IntimateBoundary" targetRef="Task_Enforce_ClosedByDefaultR0Valve" />
+    <bpmn:sequenceFlow id="tr2" sourceRef="Task_Enforce_ClosedByDefaultR0Valve" targetRef="Task_Process_OptionalR0ToR1Share" />
+    <bpmn:sequenceFlow id="tr3" sourceRef="Task_Process_OptionalR0ToR1Share" targetRef="Task_Seal_ChosenKinContinuity" />
+    <bpmn:sequenceFlow id="tr4" sourceRef="Task_Seal_ChosenKinContinuity" targetRef="End_IntimateSovereigntyPreserved" />
+  </bpmn:process>
+</bpmn:definitions>
+```

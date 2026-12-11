@@ -391,3 +391,30 @@ stateDiagram-v2
   ]
 }
 ```
+
+
+---
+
+## 4. Ontologies de l'Intime souverain ($R_0$), valve de consentement et continuité des proches choisis (`v3.5`)
+
+1. **`R0IntimateSovereigntyCharterV50` (`tau:R0IntimateSanctuaryShape`) :** Codifie les **Sept Domaines inviolables de l'intime** strictement hors propriété commune et hors scrutin de Couche 5 (`intimateSphereOutsideCommonsVoteVerified == true`, `unanimousVoteCannotPierceR0Sanctuary == true`, `r0PersonalPossessionsConfiscationBanned == true`, `zeroCommonsIndexingOfR0VaultVerified == true`, `soloLivingDignityParityVerified == true`, `conscienceAndBeliefTelemetryForbidden == true`, `r0DataUnilateralRightToDestroyVerified == true`).
+2. **`R0ShareGrantV50` (Membrane $R_0 \to R_1$ fermée par défaut) :** Tout partage sortant de $R_0$ vers $R_1$ démarre à `defaultR0ToR1ValveState == "CLOSED_PRIVATE"`, accepte une échéance mortelle (`autoExpireR0ShareEpochSec`) et garantit `unilateralR0ShareRevocationGuaranteed == true`.
+3. **`R0ChosenKinContinuityDirectiveV50` :** Directive locale chiffrée sur le lecteur de poche `R0` (appuyée au besoin par testament/mandat de protection via ***Égide*** `Scénario Épsilon`) désignant amis ou proches choisis pour la garde des animaux (`Omicron` *Faune*) et la transmission des souvenirs/lettres lors d'une hospitalisation ou d'un décès (`chosenKinHeritageErasureBlocked == true`).
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix tau: <https://w3id.org/collective/tau/> .
+
+tau:R0IntimateSanctuaryShape a sh:NodeShape ;
+    sh:targetClass col:R0IntimateSovereigntyCharterV50 ;
+    sh:property [ sh:path col:intimateSphereOutsideCommonsVoteVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:unanimousVoteCannotPierceR0Sanctuary ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:r0PersonalPossessionsConfiscationBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:zeroCommonsIndexingOfR0VaultVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:soloLivingDignityParityVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:conscienceAndBeliefTelemetryForbidden ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:unilateralR0ShareRevocationGuaranteed ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:chosenKinHeritageErasureBlocked ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

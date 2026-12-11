@@ -277,3 +277,79 @@ Ancre une personne immigrante, un gardien transfrontalier ou une personne réfug
   "col:hlcTimestampMs": 1804700000000
 }
 ```
+
+
+---
+
+## 7. Intentions de la valve intime ($R_0$) et sceau de continuité des proches choisis (`v3.5`)
+
+### 7.1 `R0ToR1IntimateMembraneIntent` (`R0ShareGrantV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "defaultR0ToR1ValveState": "col:defaultR0ToR1ValveState",
+    "intimateSphereOutsideCommonsVoteVerified": "col:intimateSphereOutsideCommonsVoteVerified",
+    "unanimousVoteCannotPierceR0Sanctuary": "col:unanimousVoteCannotPierceR0Sanctuary",
+    "r0PersonalPossessionsConfiscationBanned": "col:r0PersonalPossessionsConfiscationBanned",
+    "zeroCommonsIndexingOfR0VaultVerified": "col:zeroCommonsIndexingOfR0VaultVerified",
+    "soloLivingDignityParityVerified": "col:soloLivingDignityParityVerified",
+    "conscienceAndBeliefTelemetryForbidden": "col:conscienceAndBeliefTelemetryForbidden",
+    "unilateralR0ShareRevocationGuaranteed": "col:unilateralR0ShareRevocationGuaranteed",
+    "activeShareGrant": "col:activeShareGrant",
+    "grantScopeClass": "col:grantScopeClass",
+    "autoExpireR0ShareEpochSec": "col:autoExpireR0ShareEpochSec",
+    "revocableInOneGesture": "col:revocableInOneGesture"
+  },
+  "intentId": "urn:uuid:7a000000-tau0-4000-r0v1-000000000035",
+  "intentType": "R0ToR1IntimateMembraneIntent",
+  "defaultR0ToR1ValveState": "CLOSED_PRIVATE",
+  "intimateSphereOutsideCommonsVoteVerified": true,
+  "unanimousVoteCannotPierceR0Sanctuary": true,
+  "r0PersonalPossessionsConfiscationBanned": true,
+  "zeroCommonsIndexingOfR0VaultVerified": true,
+  "soloLivingDignityParityVerified": true,
+  "conscienceAndBeliefTelemetryForbidden": true,
+  "unilateralR0ShareRevocationGuaranteed": true,
+  "activeShareGrant": {
+    "grantScopeClass": "TEMPORARY_PERSONAL_INSTRUMENT_LOAN_TO_SARAU",
+    "autoExpireR0ShareEpochSec": 1802044800,
+    "revocableInOneGesture": true
+  }
+}
+```
+
+### 7.2 `R0ChosenKinContinuitySealIntent` (`R0ChosenKinContinuityDirectiveV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "directiveCustodyLocation": "col:directiveCustodyLocation",
+    "chosenKinHeritageErasureBlocked": "col:chosenKinHeritageErasureBlocked",
+    "companionAnimalCustodyCount": "col:companionAnimalCustodyCount",
+    "shamirUnlockQuorumCount": "col:shamirUnlockQuorumCount",
+    "epsilonAegisStatutoryWillMirrored": "col:epsilonAegisStatutoryWillMirrored",
+    "phiHearthstoneWitnessEnabled": "col:phiHearthstoneWitnessEnabled",
+    "r0DataUnilateralRightToDestroyVerified": "col:r0DataUnilateralRightToDestroyVerified",
+    "commonsAuditOfR0InteriorForbidden": "col:commonsAuditOfR0InteriorForbidden"
+  },
+  "intentId": "urn:uuid:7a000000-tau0-4000-kin0-000000000035",
+  "intentType": "R0ChosenKinContinuitySealIntent",
+  "directiveCustodyLocation": "LOCAL_FIRST_R0_POCKET_DRIVE",
+  "chosenKinHeritageErasureBlocked": true,
+  "companionAnimalCustodyCount": 2,
+  "shamirUnlockQuorumCount": 3,
+  "epsilonAegisStatutoryWillMirrored": true,
+  "phiHearthstoneWitnessEnabled": true,
+  "r0DataUnilateralRightToDestroyVerified": true,
+  "commonsAuditOfR0InteriorForbidden": true
+}
+```

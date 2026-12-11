@@ -36,3 +36,18 @@ Dans le Scénario Tau, le logement fondateur (`Lot 402`) institue l'**Enveloppe 
 * **Enveloppe physique SI :** Plafond acoustique de jour `<= 550 cB` (`55,0 dBA`), plafond nocturne calme `<= 380 cB` (`38,0 dBA`, abaissé à `<= 300 cB` lorsque le loquet de repos en laiton `Scénario Sigma` est fermé), disjoncteur principal `9 600 000 mW` (`9,6 kW` / `40 A` à `240 V 60 Hz`), et **plancher de confort thermique hivernal `293 150 mK` (`20,0 °C`)** maintenu face aux pointes de `-25 °C` (`248 150 mK`) avec verrouillage de charge `LiFePO4` sous `0,0 °C` et appoint **Sodium-ion** jusqu'à `-20 °C`.
 * **Voie rapide — Préemption Couche 2 (`priority: 999`) :** Si l'appel de courant approche `9 600 000 mW` alors qu'une cuisinière, une thermopompe grand froid et un concentrateur d'oxygène ou fauteuil motorisé rechargent en même temps, la pince ampèremétrique Couche 2 déleste en quelques millisecondes les charges non vitales (chauffe-eau) pour que les appareils d'assistance médicale et le chauffage critique ne disjonctent jamais.
 * **Voie lente — Compilation de précédent par Diff sémantique :** Si des retraits tardifs de gamelles par les voisins Voie 1 après `21 h 00` dérangent un résident sensible au bruit, `col-execd` propose un précédent compilé : `+ Rediriger les retraits Voie 1 après 21 h 00 vers le caisson isolé du tambour d'entrée côté ruelle (<= 350 cB)`.
+
+
+---
+
+## 4. L'Architecture constitutionnelle de l'intime ($R_0$) et le Théorème de la frontière stricte de la démocratie (`v3.5`)
+
+Tout collectif sain repose sur un **sanctuaire intérieur inviolable appartenant strictement à la personne**. Le `Scénario Tau` protège l'intime ($R_0$) contre l'autoritarisme communautaire, la surveillance et le conformisme idéologique grâce à trois théorèmes constitutionnels :
+
+1. **Théorème de la frontière stricte de la démocratie (`unanimousVoteCannotPierceR0Sanctuary == true`) :**
+   * Même un **vote unanime à `100 %`** des $N_s$ membres sous $V_i(t) = 1 + R_i(t)$ ne détient **`0` autorité cryptographique, légale ou sociale** pour franchir une porte privée $R_0$, confisquer des effets personnels (`r0PersonalPossessionsConfiscationBanned == true`), indexer un lecteur de poche `R0` (`zeroCommonsIndexingOfR0VaultVerified == true`), scruter la réserve `Passe-Libre` ou juger solitude, sexualité, conscience ou loisirs privés.
+   * **Unique exception physique étroite :** Seule une **urgence vitale de Couche 2 (`priority: 999` — incendie, fuite de gaz, effondrement, détresse médicale aiguë ou Havre sûr `< 500 ms` `Omicron`/`Psi`)** peut franchir une porte verrouillée — jamais la curiosité ni le contrôle moral.
+2. **Parité pleine pour la vie en solo, asexuelle et calme (`soloLivingDignityParityVerified == true`) :**
+   * Vivre seul, décliner les relations conjugales/sexuelles, manger au calme chez soi ou consacrer sa fin de semaine aux romans et jeux de rôle confère une **pleine égalité civique $B=1$** sans obligation de sociabilité permanente.
+3. **Parité de départ volontaire propre :**
+   * Toute personne qui quitte un nœud emporte **`100 %` de son lecteur `R0`, de ses souvenirs, de son matériel d'assistance, de ses animaux compagnons et de son fonds Passe-Libre**, sans pénalité ni mise au ban (`Scénario Psi`/`Oméga`).

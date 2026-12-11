@@ -169,3 +169,33 @@ Para abandonar o som tecnocrático de sistema operacional de *"LifeOS"*, esta le
 |   [ Abrir Almanac (/l6/almanac) ]  [ Lentes Nativas ]  [ Trocar Filtro Modelo ]   |
 +-----------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 6. Lente 5: Visão do Santuário Íntimo $R_0$ & Válvula de Consentimento no ***Olho Interior*** (`/l6/tau/hearth-r0`, `v3.5`)
+
+Desbloqueada estritamente em RAM volátil pelo cartão NFC pessoal ou drive de bolso `LocalFirstR0PersonalPocketDriveV50` (`0` bytes gravados em flash de celular; `0` visibilidade para qualquer nó, guardião ou administrador):
+
+```text
++-----------------------------------------------------------------------------------+
+| [OLHO INTERIOR — /l6/tau/hearth-r0]  MEU SANTUÁRIO ÍNTIMO SOBERANO (R0)     [v3.5]|
+| Drive de Bolso: MONTADO (Só RAM) | Visibilidade no Comum: ZERO (0 Bytes Indexados)|
++-----------------------------------------------------------------------------------+
+| 1. VÁLVULA DE CONSENTIMENTO R0 -> R1 (Padrão: CLOSED_PRIVATE):                    |
+|    • Partilha Ativa #1: Violão Pessoal -> Sarau de Sábado (Expira Domingo)        |
+|    • Partilha Ativa #2: Planta Trilho-2 Anonimizada -> Comum Ksi                  |
+|    [ 1 Toque: Recolher Item ]         [ FECHAR VÁLVULA: REVOGAR TUDO R0->R1 ]     |
++-----------------------------------------------------------------------------------+
+| 2. PASSE-LIVRE PESSOAL, BENEFÍCIOS & TÍTULO ASSISTIVO (100% Não-Custodial R0):    |
+|    • Reserva "Passe-Livre" Camada 7     : PRIVADA (Visível Apenas Para Você)      |
+|    • Equipamentos Assistivos / Médicos  : TÍTULO PERMANENTE EM R0                 |
++-----------------------------------------------------------------------------------+
+| 3. SELO DE CONTINUIDADE DE PARENTESCO ESCOLHIDO & ANIMAIS (Anti-Apagamento):      |
+|    • Diretiva de Continuidade : LACRADA (3-de-5 Amigos | Testamento Égide Épsilon)|
+|    • Animais Companheiros (2) : Guarda Nomeada -> Amiga B & Madrinha C            |
+|    • Diários / Cartas / Cadernos de RPG : Estritamente Local R0 (Direito Apagar)  |
++-----------------------------------------------------------------------------------+
+| [ Editar Selo ]       [ Destruir Arquivo Local ]       [ Trancar e Limpar RAM ]   |
++-----------------------------------------------------------------------------------+
+```

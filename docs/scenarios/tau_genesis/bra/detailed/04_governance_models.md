@@ -33,3 +33,18 @@ sujeito a três invariantes constitucionais fundacionais do Cenário Tau:
 ## 3. Hipervisor do Nó Envolvente de Lote/Casa & Jurisprudência de Duas Velocidades (`D4`)
 
 No Cenário Tau, a casa-semente (`Lote 402`) opera o **Envelope Gênesis de Lote / Casa** (`EnvelopingBoundaryLeaseV50`: teto acústico diurno $\le 550\,\mathrm{cB}$, noturno $\le 380\,\mathrm{cB}$, disjuntor geral $9.600.000\,\mathrm{mW}$ e piso térmico $293.150\,\mathrm{mK}$), executando **Preempção de Perigo na Camada 2 de Via Rápida** (desligando cargas secundárias em milissegundos no quadro geral para nunca derrubar concentradores de oxigênio ou equipamentos assistivos) e **Compilação de Precedentes via *Semantic Diff* de Via Lenta** (ajustando horários noturnos do armário externo de marmitas na calçada).
+
+
+---
+
+## 4. A Arquitetura Constitucional do Íntimo ($R_0$) & O Teorema do Limite Rígido da Democracia (`v3.5`)
+
+Todo coletivo saudável depende de um **santuário interior inviolável que pertence estritamente ao indivíduo**. O `Cenário Tau` protege o íntimo ($R_0$) contra autoritarismo comunitário, vigilância e conformismo ideológico por meio de três teoremas constitucionais:
+
+1. **Teorema do Limite Rígido da Democracia (`unanimousVoteCannotPierceR0Sanctuary == true`):**
+   * Mesmo uma **votação unânime de `100%`** de todos os $N_s$ membros sob $V_i(t) = 1 + R_i(t)$ detém **`0` autoridade criptográfica, jurídica ou social** para invadir um quarto privativo $R_0$, confiscar bens afetivos (`r0PersonalPossessionsConfiscationBanned == true`), indexar o drive de bolso `R0` (`zeroCommonsIndexingOfR0VaultVerified == true`), auditar a reserva `Passe-Livre` ou policiar solidão, afetos, crenças ou tempo livre.
+   * **Única Exceção Física Estrita:** Apenas uma **Emergência Vital de Camada 2 (`priority: 999` — incêndio, vazamento de gás, colapso estrutural, socorro clínico agudo ou Porto Seguro `< 500 ms` contra abuso em `Ômicron`/`Psi`)** pode cruzar uma porta trancada — jamais curiosidade ou fiscalização moral.
+2. **Paridade Plena para Vidas Solo, Assexuais & Quietas (`soloLivingDignityParityVerified == true`):**
+   * Viver sozinho, não buscar relacionamentos sexuais/românticos, jantar em silêncio no próprio quarto ou passar fins de semana lendo ou jogando RPG garante **plena igualdade cívica $B=1$**, sem obrigação de socialização constante.
+3. **Paridade de Saída Voluntária Limpa:**
+   * Quem decide sair do nó leva **`100%` do seu drive `R0`, lembranças pessoais, equipamentos assistivos, animais companheiros e fundo Passe-Livre**, com `0` multa de saída e zero ostracismo (`Cenário Psi`/`Ômega`).

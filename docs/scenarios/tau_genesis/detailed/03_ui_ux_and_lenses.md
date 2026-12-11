@@ -199,3 +199,33 @@ To strip away the cold, operating-system sound of *"LifeOS"*, this $100\%$ $R_0$
 |   [ Open Almanac (/l6/almanac) ]  [ Open Native Lenses ]  [ Switch Model Filter ] |
 +-----------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 6. Lens 5: Personal $R_0$ Intimate Sanctuary & Consent-Valve View inside ***Inner Eye*** (`/l6/tau/hearth-r0`, `v3.5`)
+
+Unlocked strictly in volatile RAM by tapping the member's personal NFC token or mounting their carried `LocalFirstR0PersonalPocketDriveV50` (`0` bytes ever written to smartphone flash; `0` visibility to any commons node, steward, or administrator):
+
+```text
++-----------------------------------------------------------------------------------+
+| [INNER EYE — /l6/tau/hearth-r0]  MY SOVEREIGN INTIMATE SANCTUARY (R0 ONLY)  [v3.5]|
+| Pocket Drive: MOUNTED (RAM-Only) | Commons Visibility: ZERO (0 Bytes Indexed)     |
++-----------------------------------------------------------------------------------+
+| 1. R0 -> R1 INTIMATE CONSENT VALVE (Default: CLOSED_PRIVATE):                     |
+|    • Active Outward Share #1: Acoustic Guitar -> Saturday Sarau (Auto-Expires Sun)|
+|    • Active Outward Share #2: Anonymized Track-2 Shelf Pattern -> Xi Commons      |
+|    [ 1-Tap: Recall One Share ]        [ CLOSE VALVE: RECALL ALL R0->R1 GRANTS ]   |
++-----------------------------------------------------------------------------------+
+| 2. PERSONAL FREE-PASS, BENEFITS & ASSISTIVE TITLE (100% Non-Custodial R0):        |
+|    • Layer 7 "Free-Pass" Mobility Buffer : PRIVATE (Visible Strictly To You)      |
+|    • Assistive & Medical Gear Title      : LOCKED TO YOU (Permanent R0 Title)     |
++-----------------------------------------------------------------------------------+
+| 3. CHOSEN-KIN & COMPANION-ANIMAL CONTINUITY SEAL (Anti-Heritage-Erasure):         |
+|    • Continuity Directive : SEALED (3-of-5 Trusted Friends | Epsilon Aegis Will)  |
+|    • Companion Animals (2): Guardianship Named -> Friend B & Godmother C          |
+|    • Private Journals / Letters / RPG Notes: Strictly Local R0 (Right to Destroy) |
++-----------------------------------------------------------------------------------+
+| [ Edit Continuity Seal ]   [ Shred Selected Local File ]   [ Lock & Wipe RAM ]    |
++-----------------------------------------------------------------------------------+
+```

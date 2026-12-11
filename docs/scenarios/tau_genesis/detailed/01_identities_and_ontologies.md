@@ -384,3 +384,30 @@ stateDiagram-v2
   ]
 }
 ```
+
+
+---
+
+## 4. Sovereign Intimate ($R_0$) Charter, Consent-Valve & Chosen-Kin Continuity Ontologies (`v3.5`)
+
+1. **`R0IntimateSovereigntyCharterV50` (`tau:R0IntimateSanctuaryShape`):** Codifies the **Seven Inviolable Intimate Realms** strictly outside commons ownership and outside Layer 5 voting (`intimateSphereOutsideCommonsVoteVerified == true`, `unanimousVoteCannotPierceR0Sanctuary == true`, `r0PersonalPossessionsConfiscationBanned == true`, `zeroCommonsIndexingOfR0VaultVerified == true`, `soloLivingDignityParityVerified == true`, `conscienceAndBeliefTelemetryForbidden == true`, `r0DataUnilateralRightToDestroyVerified == true`).
+2. **`R0ShareGrantV50` (Closed-by-Default $R_0 \to R_1$ Membrane):** Every outward share from $R_0$ into $R_1$ commons (a lent guitar, a dinner invite, an anonymized room layout, or a temporary clinical handover) defaults to `defaultR0ToR1ValveState == "CLOSED_PRIVATE"`, carries an optional mortal expiration (`autoExpireR0ShareEpochSec`), and guarantees `unilateralR0ShareRevocationGuaranteed == true`.
+3. **`R0ChosenKinContinuityDirectiveV50`:** Local-first encrypted directive sealed on the person's `R0` pocket drive (optionally mirrored into `Scenario Epsilon` *Aegis* statutory wills/mandates) specifying chosen friends, godparents, or companions trusted with companion-animal guardianship (`Scenario Omicron` *Wildkin*) and personal keepsakes/letters during hospitalization or death (`chosenKinHeritageErasureBlocked == true`).
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix tau: <https://w3id.org/collective/tau/> .
+
+tau:R0IntimateSanctuaryShape a sh:NodeShape ;
+    sh:targetClass col:R0IntimateSovereigntyCharterV50 ;
+    sh:property [ sh:path col:intimateSphereOutsideCommonsVoteVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:unanimousVoteCannotPierceR0Sanctuary ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:r0PersonalPossessionsConfiscationBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:zeroCommonsIndexingOfR0VaultVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:soloLivingDignityParityVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:conscienceAndBeliefTelemetryForbidden ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:unilateralR0ShareRevocationGuaranteed ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:chosenKinHeritageErasureBlocked ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

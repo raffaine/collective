@@ -187,3 +187,33 @@ Afin d'écarter le vocabulaire froid de type « système d'exploitation de vie �
 |   [ Ouvrir L'Almanach (/l6/almanac) ]  [ Lentilles natives ]  [ Changer modèle ]  |
 +-----------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 6. Lentille 5 : Vue Sanctuaire intime $R_0$ et valve de consentement dans ***Œil Intérieur*** (`/l6/tau/hearth-r0`, `v3.5`)
+
+Déverrouillée strictement en RAM volatile par la carte NFC personnelle ou le lecteur de poche `LocalFirstR0PersonalPocketDriveV50` (`0` octet sur la mémoire flash mobile ; `0` visibilité pour tout nœud, gardien ou administrateur) :
+
+```text
++-----------------------------------------------------------------------------------+
+| [ŒIL INTÉRIEUR — /l6/tau/hearth-r0]  MON SANCTUAIRE INTIME SOUVERAIN (R0)   [v3.5]|
+| Lecteur de poche : MONTÉ (RAM seule) | Visibilité commune : ZÉRO (0 octet indexé) |
++-----------------------------------------------------------------------------------+
+| 1. VALVE DE CONSENTEMENT R0 -> R1 (Défaut : CLOSED_PRIVATE) :                     |
+|    • Partage actif #1 : Guitare personnelle -> Sarau samedi (Expire dimanche)     |
+|    • Partage actif #2 : Plan Voie-2 anonymisé -> Commun Xi                        |
+|    [ 1 geste : Rappeler un prêt ]     [ FERMER LA VALVE : TOUT RÉVOQUER R0->R1 ]  |
++-----------------------------------------------------------------------------------+
+| 2. PASSE-LIBRE PERSONNEL, PRESTATIONS ET MATÉRIEL D'ASSISTANCE (100 % R0) :       |
+|    • Réserve « Passe-Libre » Couche 7   : PRIVÉE (Visible par vous seul)          |
+|    • Matériel d'assistance / médical    : TITRE PERMANENT EN R0                   |
++-----------------------------------------------------------------------------------+
+| 3. SCEAU DE CONTINUITÉ DES PROCHES CHOISIS ET ANIMAUX (Anti-effacement) :         |
+|    • Directive scellée : VERROUILLÉE (3-sur-5 amis | Testament/Mandat Égide)      |
+|    • Animaux compagnons (2) : Garde confiée -> Amie B et Marraine C               |
+|    • Journaux / Lettres / Notes JDR : Strictement local R0 (Droit de détruire)    |
++-----------------------------------------------------------------------------------+
+| [ Modifier le sceau ]   [ Détruire un fichier local ]   [ Verrouiller & purger ]  |
++-----------------------------------------------------------------------------------+
+```

@@ -36,3 +36,18 @@ In Scenario Tau, the founding house or welcoming hearth (`Lot 402`) establishes 
 * **Physical SI Lease Envelope:** Daytime acoustic ceiling $\le 550\,\mathrm{cB}$ ($55.0\,\mathrm{dBA}$), night sanctuary quiet ceiling $\le 380\,\mathrm{cB}$ ($38.0\,\mathrm{dBA}$, dropping to $\le 300\,\mathrm{cB}$ when a resident slides their `Scenario Sigma` wooden bedroom latch or configures a neurodivergent sensory-quiet threshold), electrical main-breaker ceiling $9{,}600{,}000\,\mathrm{mW}$ ($9.6\,\mathrm{kW}$ / $40\,\mathrm{A}$ at $240\,\mathrm{V}$), and minimum winter thermal comfort floor $293{,}150\,\mathrm{mK}$ ($20.0^\circ\mathrm{C}$).
 * **Fast-Path Layer 2 Preemption (`priority: 999`):** If the household's `9,600,000 mW` main breaker approaches overload while an induction stove, EV charger, and assistive medical concentrator are running simultaneously, the Layer 2 CT-clamp shim immediately sheds non-essential EV/water-heater loads in milliseconds so life-support and assistive devices never trip the breaker.
 * **Slow-Path Semantic Diff Precedent Compilation:** If porch tiffin pickups by Pathway 1 neighbors after `21:00` cause acoustic friction near a light-sleeping housemate's window, `col-execd` emits a **Layer 6 Semantic Diff** proposing a compiled precedent: `+ Shift evening Pathway 1 tiffin locker pickups after 21:00 to the street-side insulated vestibule box (<= 350 cB)`.
+
+
+---
+
+## 4. The Constitutional Architecture of the Intimate ($R_0$) & The Hard Boundary of Democracy Theorem (`v3.5`)
+
+Every healthy collective depends on an **inviolable inner sanctuary that belongs strictly to the individual**. `Scenario Tau` protects the intimate ($R_0$) against commune authoritarianism, surveillance creep, and ideological conformity via three hard constitutional theorems:
+
+1. **The Hard Boundary of Democracy Theorem (`unanimousVoteCannotPierceR0Sanctuary == true`):**
+   * Even a **`100%` unanimous vote** of all $N_s$ node members under $V_i(t) = 1 + R_i(t)$ holds **`0` cryptographic, legal, or social authority** to enter a private $R_0$ room, inspect or confiscate personal possessions (`r0PersonalPossessionsConfiscationBanned == true`), index a resident's `R0` pocket drive (`zeroCommonsIndexingOfR0VaultVerified == true`), audit their personal `Free-Pass` savings, or police their solitude, sexuality, friendships, spiritual conscience, or idle joy.
+   * **Single Narrow Physical Exception:** Only an imminent **Layer 2 Life-Safety Hazard (`priority: 999` — fire, gas leak, structural collapse, acute medical collapse, or `< 500 ms` `Omicron`/`Psi` coercion/abuse safe-harbor)** may cross a locked physical door—never curiosity, neatness policing, or committee inspection.
+2. **Equal Dignity for Solo, Asexual & Quiet Lives (`soloLivingDignityParityVerified == true`):**
+   * Choosing to live alone, decline romantic/sexual partnerships, eat quietly in your own room, or spend weekends playing tabletop RPGs or reading novels carries **full $B=1$ civic equality** with zero expectation of mandatory group socializing.
+3. **Zero-Penalty Voluntary Exit Parity:**
+   * A person who decides to leave a node—whether moving to another sister settlement or returning fully to Layer 7—takes **`100%` of their `R0` pocket drive, personal heirlooms, assistive equipment, companion animals, and non-custodial Free-Pass buffer**, with `0` exit fines, `0` forfeiture of refundable stewardship loans, and zero collective shunning (`Scenario Psi`/`Omega`).

@@ -60,3 +60,79 @@ Estritamente dentro do enclave privado $R_0$ do guardião (`r0:local_only`, `r0P
 * **Soberania** (`pillarSovereigntyHealthBp: 9800`, `trueSovereigntyMeasuresLayer7Independence: true`): Conduzida pelos `Cenários Tau`, `Zeta`, `Alfa`, `Eta` e `Ômega` ($10.000 - D_t$) — reconhecendo que **a soberania financeira é uma ilusão que nos leva ao caminho errado**, e que a verdadeira soberania e liberdade residem na experiência de vida coletiva com outros humanos e com o planeta. O **Modelo de Estilo de Vida e Ambição** (`PersonalLifestyleAmbitionModelV50`, `normativeProductivityTyrannyBanned: true`, ex.: `MINIMALIST_CONTEMPLATIVE_AND_POLYMATH_ARTISAN`) lê o estado desses ativos atualizados por **Eventos Planejados de Atuação (`PLANNED_ACTUATION_EVENT`)** ou **Eventos/Choques Não-Planejados (`UNPLANNED_LIFE_SHOCK_EVENT`)** e projeta os 5 indicadores para guiar o dia a dia da pessoa.
 * **Drive de Bolso Pessoal $R_0$ *Local-First*, Replicação Reed-Solomon & Direito de Integrar ou Destruir Dados (`R0PersonalPocketDriveReplicationAndSovereigntyIntent`, `LocalFirstR0PersonalPocketDriveV50`):** Quando um exame ou consulta no `Cenário Qui` gera novos dados clínicos e Ativos aferidos (`NonCustodialClinicalPocketDriveHandoverIntent`), eles são gravados diretamente no drive físico do paciente (`localFirstPersonalDrivePrimaryCustodyVerified: true`), que decide se deseja integrá-los ao seu grafo $R_0$ (`selectiveR0AssetIntegrationUserControlled: true`), replicar fragmentos criptografados no `Cenário Zero` para disponibilidade, ou destruir definitivamente seus próprios dados médicos (`rightToDestroyPersonalDataGuaranteed: true`).
 * **Âncora Soberana de Migração, Portabilidade de Santuário & Cruzamento Transcultural (`SovereignMigrationAndSanctuaryAnchorIntent`, `R0MigrationAndIdentityPortabilityVaultV50`, `SovereignMigrationAndCulturalCrossingMontageV50`):** Garante a imigrantes, migrantes transfronteiriços e refugiados (seja na diáspora brasileira em Montreal/EUA/Europa ou na massa de imigrantes no Brasil) o piso incondicional $B_{\mathrm{baseline}} = 10.000\,\mathrm{bp}$ cego a passaporte ou status documental (`immigrationStatusBlindBaselineVerified: true`), guarda estritamente local no drive de bolso $R_0$ de passaportes, `CRNM`/`RNM`, protocolos de refúgio e `CSQ` (`immigrationStatusPublicGraphExposureCount: 0`), portabilidade soberana entre nós de origem e destino (`portableOriginToDestinationRelocationVerified: true`) e articulação direta com a carapaça jurídica migratória do `Cenário Épsilon` (`visaSponsorEmployerCoercionBanned: true`) e o cruzamento material de línguas, culturas e etnias em `Lambda`, `Capa` e `Pi` (`forcedCulturalAssimilationBanned: true`).
+
+
+---
+
+## 6. Intenções da Válvula do Íntimo ($R_0$) & Selo de Continuidade de Parentesco Escolhido (`v3.5`)
+
+### 6.1 `R0ToR1IntimateMembraneIntent` (`R0ShareGrantV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "defaultR0ToR1ValveState": "col:defaultR0ToR1ValveState",
+    "intimateSphereOutsideCommonsVoteVerified": "col:intimateSphereOutsideCommonsVoteVerified",
+    "unanimousVoteCannotPierceR0Sanctuary": "col:unanimousVoteCannotPierceR0Sanctuary",
+    "r0PersonalPossessionsConfiscationBanned": "col:r0PersonalPossessionsConfiscationBanned",
+    "zeroCommonsIndexingOfR0VaultVerified": "col:zeroCommonsIndexingOfR0VaultVerified",
+    "soloLivingDignityParityVerified": "col:soloLivingDignityParityVerified",
+    "conscienceAndBeliefTelemetryForbidden": "col:conscienceAndBeliefTelemetryForbidden",
+    "unilateralR0ShareRevocationGuaranteed": "col:unilateralR0ShareRevocationGuaranteed",
+    "activeShareGrant": "col:activeShareGrant",
+    "grantScopeClass": "col:grantScopeClass",
+    "autoExpireR0ShareEpochSec": "col:autoExpireR0ShareEpochSec",
+    "revocableInOneGesture": "col:revocableInOneGesture"
+  },
+  "intentId": "urn:uuid:7a000000-tau0-4000-r0v1-000000000035",
+  "intentType": "R0ToR1IntimateMembraneIntent",
+  "defaultR0ToR1ValveState": "CLOSED_PRIVATE",
+  "intimateSphereOutsideCommonsVoteVerified": true,
+  "unanimousVoteCannotPierceR0Sanctuary": true,
+  "r0PersonalPossessionsConfiscationBanned": true,
+  "zeroCommonsIndexingOfR0VaultVerified": true,
+  "soloLivingDignityParityVerified": true,
+  "conscienceAndBeliefTelemetryForbidden": true,
+  "unilateralR0ShareRevocationGuaranteed": true,
+  "activeShareGrant": {
+    "grantScopeClass": "TEMPORARY_PERSONAL_INSTRUMENT_LOAN_TO_SARAU",
+    "autoExpireR0ShareEpochSec": 1802044800,
+    "revocableInOneGesture": true
+  }
+}
+```
+
+### 6.2 `R0ChosenKinContinuitySealIntent` (`R0ChosenKinContinuityDirectiveV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "directiveCustodyLocation": "col:directiveCustodyLocation",
+    "chosenKinHeritageErasureBlocked": "col:chosenKinHeritageErasureBlocked",
+    "companionAnimalCustodyCount": "col:companionAnimalCustodyCount",
+    "shamirUnlockQuorumCount": "col:shamirUnlockQuorumCount",
+    "epsilonAegisStatutoryWillMirrored": "col:epsilonAegisStatutoryWillMirrored",
+    "phiHearthstoneWitnessEnabled": "col:phiHearthstoneWitnessEnabled",
+    "r0DataUnilateralRightToDestroyVerified": "col:r0DataUnilateralRightToDestroyVerified",
+    "commonsAuditOfR0InteriorForbidden": "col:commonsAuditOfR0InteriorForbidden"
+  },
+  "intentId": "urn:uuid:7a000000-tau0-4000-kin0-000000000035",
+  "intentType": "R0ChosenKinContinuitySealIntent",
+  "directiveCustodyLocation": "LOCAL_FIRST_R0_POCKET_DRIVE",
+  "chosenKinHeritageErasureBlocked": true,
+  "companionAnimalCustodyCount": 2,
+  "shamirUnlockQuorumCount": 3,
+  "epsilonAegisStatutoryWillMirrored": true,
+  "phiHearthstoneWitnessEnabled": true,
+  "r0DataUnilateralRightToDestroyVerified": true,
+  "commonsAuditOfR0InteriorForbidden": true
+}
+```

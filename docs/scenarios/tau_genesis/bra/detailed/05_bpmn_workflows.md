@@ -49,3 +49,47 @@ Executa em sequência estrita no `col-execd`:
 4. `Gate4_ReleaseLeaseAndDeShim` (libera a concessão `EnvelopingBoundaryLeaseV50` e desacopla os *shims* da Camada 2 dos aparelhos de Estágio I);
 5. `Gate5_TeardownL7AndVerifyZeroRoster` (encerra contas de concessionárias via `l6_l7.sock` com custo recorrente $\text{R\$ } 0{,}00$ e emite prova criptográfica de inexistência de lista de associados);
 6. `Gate6_ZeroizeHearthKms` (destruição física em `< 100 ms` das chaves locais no `col-kmsd`).
+
+
+---
+
+## 4. Fluxo BPMN 2.0 da Válvula do Íntimo ($R_0$) & Continuidade de Parentesco Escolhido (`v3.5`)
+
+```mermaid
+flowchart TD
+    R0["Santuário Íntimo R0 (Padrão: CLOSED_PRIVATE)\nDrive de Bolso + Chave Mecânica de Latão + Interior Trilho 2\n0 Indexação no Comum | Nem Voto Unânime Perfura R0"]
+    Valve{"Concessão Explícita R0 -> R1?\n(R0ToR1IntimateMembraneIntent)"}
+    Share["Partilha Granular Revogável (R0ShareGrantV50)\nExpiração Opcional | Revogar Tudo em 1 Toque"]
+    Cont{"Gatilho de Internação / Falecimento?\n(Quórum 3-de-5 Amigos + Testemunha Phi)"}
+    Seal["Abrir R0ChosenKinContinuityDirectiveV50\nHonrar Parentes Escolhidos, Guarda de Animais & Cartas\nTestamento Estatutário Espelhado via Épsilon Égide"]
+    Private["Permanece 100% Privado em R0\nZero Justificativa | Paridade Plena B=1"]
+
+    R0 --> Valve
+    Valve -->|Sim| Share
+    Valve -->|Não| Private
+    R0 -.->|Evento de Continuidade| Cont -->|Quórum Verificado| Seal
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_TauR0IntimateMembraneAndContinuity_v35_BR"
+                  targetNamespace="https://w3id.org/collective/v1/tau/bpmn">
+  <bpmn:process id="TauR0IntimateMembraneAndContinuityProcess" name="Valvula Fechada do Intimo Soberano (R0), Limite Rigido da Democracia &amp; Continuidade de Parentesco Escolhido" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" defaultR0ToR1ValveState="CLOSED_PRIVATE" intimateSphereOutsideCommonsVoteVerified="true" unanimousVoteCannotPierceR0Sanctuary="true" r0PersonalPossessionsConfiscationBanned="true" zeroCommonsIndexingOfR0VaultVerified="true" soloLivingDignityParityVerified="true" unilateralR0ShareRevocationGuaranteed="true" chosenKinHeritageErasureBlocked="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_R0IntimateBoundary" name="Montar Drive de Bolso R0 em RAM Volatil no Olho Interior (/l6/tau/hearth-r0)" />
+    <bpmn:serviceTask id="Task_Enforce_ClosedByDefaultR0Valve" name="col-kmsd: Impor Padrao CLOSED_PRIVATE, Bloquear Qualquer Voto/Indice sobre R0 &amp; Garantir Revogacao em 1 Toque" col:daemon="col-kmsd" />
+    <bpmn:serviceTask id="Task_Process_OptionalR0ToR1Share" name="col-commonsd: Emitir R0ShareGrantV50 Granular e Expiravel Apenas por Gesto Explicito (0 Vazamentos)" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_Seal_ChosenKinContinuity" name="Tau + Phi + Epsilon Egide: Lacrar R0ChosenKinContinuityDirectiveV50 (Animais, Cartas, Testamento de Parentesco Escolhido)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_IntimateSovereigntyPreserved" name="Santuario Intimo R0 Inviolado com Paridade B=1 &amp; Zero Apagamento de Heranca" />
+
+    <bpmn:sequenceFlow id="tr1" sourceRef="Start_R0IntimateBoundary" targetRef="Task_Enforce_ClosedByDefaultR0Valve" />
+    <bpmn:sequenceFlow id="tr2" sourceRef="Task_Enforce_ClosedByDefaultR0Valve" targetRef="Task_Process_OptionalR0ToR1Share" />
+    <bpmn:sequenceFlow id="tr3" sourceRef="Task_Process_OptionalR0ToR1Share" targetRef="Task_Seal_ChosenKinContinuity" />
+    <bpmn:sequenceFlow id="tr4" sourceRef="Task_Seal_ChosenKinContinuity" targetRef="End_IntimateSovereigntyPreserved" />
+  </bpmn:process>
+</bpmn:definitions>
+```

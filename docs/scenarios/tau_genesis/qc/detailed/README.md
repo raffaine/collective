@@ -31,3 +31,12 @@ Ce répertoire `qc/detailed/` rassemble les artefacts d'ingénierie complets des
 | **[04_governance_models.md](./04_governance_models.md)** | Modèles de gouvernance multi-échelle ($N=1 \to N=2 \to N \gg 2$) | • Parité Jour 0 $V_i(t) = 1 + R_i(t)$ (`R_i(0)=0, B=1`) et théorème anti-ploutocratie ($\Phi_0$ donne `0 bp` de vote)<br>• Parrainages décentralisés 2-de-3 et bouclier des chambres privées $R_0$ de l'hôte<br>• Hyperviseur spatial Lot/Duplex (`550 cB` jour / `380 cB` nuit, `9 600 000 mW`, `293 150 mK` hiver) |
 | **[05_bpmn_workflows.md](./05_bpmn_workflows.md)** | Flux déterministes BPMN 2.0 en Couche 4 (`col-execd`) | • `wf_tau_node_genesis_v32.bpmn` (gabarit clé en main $\to$ étalonnage Stade I $\to$ cérémonie NFC fondatrice)<br>• `wf_tau_node_evolution_v32.bpmn` (aptitude $\mathcal{F}_{\mathrm{tau}}$ vs $D_t$ et canari grand froid Oasis 10 000 ticks)<br>• `wf_tau_node_decommission_v32.bpmn` (terminaison en 6 portes à priorité humaine) |
 | **[06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md)** | Interfaces Couche 7, adaptateurs Stade I et carapace civiliste québécoise | • Protocoles d'adaptation Stade I (`CT-Clamp`, thermocouples, compteur Hydro-Québec `IEC 62056-21` / `OpenADR`)<br>• Achats `GPO` d'aides techniques et intégration `OPHQ`/`RAMQ`/`CLSC`/`MakersMakingChange`<br>• Protection du Fonds $R_0$ (`LNT`, `RRQ`, `RQAP`, *RLRQ, c. A-13.1.1*), sortie art. 1974.1 C.c.Q., FUS art. 1270 C.c.Q., Loi 25 et `MAPAQ`/`RCCQ` |
+
+
+---
+
+## 3. Élévation d'ingénierie `v3.5` : L'Intime souverain ($R_0$ — *« La part du Collectif qui n'appartient qu'à vous »*)
+
+* **Modules `01` et `02` :** Enregistrent `R0IntimateSovereigntyCharterV50` (7 domaines inviolables de l'intime), `R0ShareGrantV50`, `R0ChosenKinContinuityDirectiveV50`, la forme SHACL `tau:R0IntimateSanctuaryShape` et les intentions JSON-LD `@vocab: null` (`R0ToR1IntimateMembraneIntent`, `R0ChosenKinContinuitySealIntent`).
+* **Modules `03` et `04` :** Ajoutent la vue **Sanctuaire intime $R_0$ et valve de consentement dans *Œil Intérieur*** (`/l6/tau/hearth-r0`) et le **Théorème de la frontière stricte de la démocratie** (`unanimousVoteCannotPierceR0Sanctuary == true`).
+* **Modules `05` et `06` :** Ajoutent le BPMN 2.0 XML exécutable (`TauR0IntimateMembraneAndContinuityProcess`, `col:zeroFloatVerified="true"`), la BOM matérielle `R0` Stade I, les garanties québécoises (`Charte` art. 5/7, `Loi 25`, `RRQ`/`RAMQ`) et 6 manuels de frontières intimes.

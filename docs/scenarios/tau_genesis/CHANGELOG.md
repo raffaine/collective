@@ -4,6 +4,15 @@ This log records why architectural changes were made across versions of `SCN-TAU
 
 ---
 
+## `v3.5` (2026-12-10) — Wave A Sovereign Intimate ($R_0$) Architecture (*"The Part of The Collective That Belongs Strictly to You"*): Seven Inviolable Realms, Closed-by-Default Consent Valve & Chosen-Kin Continuity Seal
+* **What Changed:** Elevated `Scenario Tau` across all 24 tri-locale files (`README.md`, `bra/README.md`, `qc/README.md`, and all 7 `detailed/`, `bra/detailed/`, and `qc/detailed/` modules) to formally establish **the Sovereign Intimate ($R_0$)** alongside Day-0 Genesis, completing **100% of Wave A (`Zero` + `Sigma` + `Tau`) at `v3.5` engineering depth**.
+* **Key Architectural Upgrades Recorded in `v3.5`:**
+  1. **The Seven Inviolable Intimate Realms (`R0IntimateSovereigntyCharterV50`, `tau:R0IntimateSanctuaryShape`):** Codified everything strictly outside commons ownership, productivity telemetry, and Layer 5 voting (`intimateSphereOutsideCommonsVoteVerified == true`, `unanimousVoteCannotPierceR0Sanctuary == true`, `r0PersonalPossessionsConfiscationBanned == true`, `zeroCommonsIndexingOfR0VaultVerified == true`, `soloLivingDignityParityVerified == true`, `conscienceAndBeliefTelemetryForbidden == true`).
+  2. **Closed-by-Default $R_0 \longleftrightarrow R_1$ Intimate Consent Valve (`R0ToR1IntimateMembraneIntent`, `R0ShareGrantV50`, `/l6/tau/hearth-r0` inside ***Inner Eye***):** Enforced `defaultR0ToR1ValveState == "CLOSED_PRIVATE"` with granular, auto-expiring (*mortal media*) outward shares and 1-tap **"Close Valve / Recall All"** revocation.
+  3. **Anti-Heritage-Erasure $R_0$ Continuity Seal (`R0ChosenKinContinuityDirectiveV50`, `TauR0IntimateMembraneAndContinuityProcess`, `col:zeroFloatVerified="true"`):** Sealed encrypted chosen-kin, companion-animal, and personal-keepsake continuity directives mirrored via `Scenario Epsilon` ***Aegis*** statutory wills/mandates (*testamento* / *mandat de protection*) and `Scenario Phi` (*Hearthstone*), paired with a Stage I $R_0$ hardware BOM, Québec `Charte`/`Loi 25` bindings, and 6 intimate-boundary crisis runbooks.
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12`): `FPIC` Non-Imposition Customary Governance Lock (`FpicAncestralOptInGovernanceIntent`)
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `FpicAncestralOptInGovernanceIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), binding `governanceAuthorityMode: "FPIC_ANCESTRAL_OPT_IN_ONLY"` (`ILO 169` / `UNDRIP`) so Collective ballots or Seed Kits can never override customary ancestral governance or elder councils.
 
