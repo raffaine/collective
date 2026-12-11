@@ -377,3 +377,114 @@ Toute intention émise par `EpsilonThirdPlacePortalAndComputeNode` (Domaine A) o
   }
 }
 ```
+
+
+---
+
+## 4. Intentions ***Égide*** d'amorçage universel de carapaces, d'audit et de pare-feu juridique (`v3.5` — Montage 5)
+
+Toutes les charges utiles ci-dessous respectent `@vocab: null`, les entiers SI 64 bits (`floats == []`), `generalLensFiatFieldsCount == 0` hors des enclaves `carapace:aegis_counsel`/`carapace:fiduciary` et `legalStewardUnilateralGovernanceOverrideBanned == true`.
+
+### 4.1 `CarapaceBootstrapRequestIntent` et `ActiveStatutoryCarapaceLeaseV50` (Remise sans devises au nœud opérationnel)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "requestingScenarioSlugs": "col:requestingScenarioSlugs",
+    "biomeProfileId": "col:biomeProfileId",
+    "jurisdictionCode": "col:jurisdictionCode",
+    "carapaceBootstrapStage": "col:carapaceBootstrapStage",
+    "carapaceShellArchetype": "col:carapaceShellArchetype",
+    "firewallShellArchetype": "col:firewallShellArchetype",
+    "zeroPrematureIncorporationRule": "col:zeroPrematureIncorporationRule",
+    "legalStewardUnilateralGovernanceOverrideBanned": "col:legalStewardUnilateralGovernanceOverrideBanned",
+    "vrfCommunityCosignThresholdCount": "col:vrfCommunityCosignThresholdCount",
+    "liabilityFirewallContagionCount": "col:liabilityFirewallContagionCount",
+    "clientConfidentialityPrivilegePreserved": "col:clientConfidentialityPrivilegePreserved",
+    "generalLensFiatFieldsCount": "col:generalLensFiatFieldsCount",
+    "didPeerStrippedBeforeL7Socket": "col:didPeerStrippedBeforeL7Socket",
+    "singleBankConcentrationMaxBp": "col:singleBankConcentrationMaxBp",
+    "carapaceFailoverMaxSec": "col:carapaceFailoverMaxSec",
+    "issuedPhysicalGuardrails": "col:issuedPhysicalGuardrails",
+    "sanitationRinseTempMinMk": "col:sanitationRinseTempMinMk",
+    "dayAcousticCeilingCb": "col:dayAcousticCeilingCb",
+    "nightAcousticCeilingCb": "col:nightAcousticCeilingCb",
+    "maxFloorSlabLoadMgPerM2": "col:maxFloorSlabLoadMgPerM2",
+    "nextStatutoryRenewalEpochSec": "col:nextStatutoryRenewalEpochSec"
+  },
+  "intentId": "urn:uuid:50e5f607-1829-43a4-ce15-556677880051",
+  "intentType": "CarapaceBootstrapRequestIntent",
+  "requestingScenarioSlugs": ["gamma_kitchen", "alpha_fabrication", "zeta_lodging"],
+  "biomeProfileId": "BIOME-01",
+  "jurisdictionCode": "CA-QC",
+  "carapaceBootstrapStage": "STAGE_1_FISCAL_SPONSOR_CELL",
+  "carapaceShellArchetype": "CARAPACE_SHELL_02_MULTI_STAKEHOLDER_COOP",
+  "firewallShellArchetype": "CARAPACE_SHELL_07_CONTAINMENT_AND_LITIGATION_FIREWALL",
+  "zeroPrematureIncorporationRule": true,
+  "legalStewardUnilateralGovernanceOverrideBanned": true,
+  "vrfCommunityCosignThresholdCount": 3,
+  "liabilityFirewallContagionCount": 0,
+  "clientConfidentialityPrivilegePreserved": true,
+  "generalLensFiatFieldsCount": 0,
+  "didPeerStrippedBeforeL7Socket": true,
+  "singleBankConcentrationMaxBp": 3200,
+  "carapaceFailoverMaxSec": 45,
+  "issuedPhysicalGuardrails": {
+    "sanitationRinseTempMinMk": 355150,
+    "dayAcousticCeilingCb": 550,
+    "nightAcousticCeilingCb": 350,
+    "maxFloorSlabLoadMgPerM2": 150000000,
+    "nextStatutoryRenewalEpochSec": 1804896000
+  }
+}
+```
+
+### 4.2 `CarapaceComplianceAuditIntent`, `LegalFirewallContainmentIntent` et Montage 5 (`CrossScenarioCarapaceBootstrapMontageV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "montageId": "col:montageId",
+    "montageType": "col:montageType",
+    "aegisLensRoute": "col:aegisLensRoute",
+    "complianceAuditIntent": "col:complianceAuditIntent",
+    "firewallContainmentIntent": "col:firewallContainmentIntent",
+    "orchestrationStages": "col:orchestrationStages"
+  },
+  "montageId": "urn:uuid:50e5f607-1829-43a4-ce15-556677880052",
+  "montageType": "CrossScenarioCarapaceBootstrapMontageV50",
+  "aegisLensRoute": "/l6/epsilon/aegis",
+  "complianceAuditIntent": {
+    "intentType": "CarapaceComplianceAuditIntent",
+    "auditedShellCount": 7,
+    "coveredScenarioCount": 25,
+    "pooledRetainerParticipatingNodeCount": 18,
+    "legalStewardCaseloadLoadFactorBp": 7200,
+    "statutoryMinimumWageAndUnionFloorCompliant": true,
+    "unsettledFiduciaryTaxOrGpoBalanceMinorUnits": 0
+  },
+  "firewallContainmentIntent": {
+    "intentType": "LegalFirewallContainmentIntent",
+    "triggerIncidentClass": "HOSTILE_BANK_DERISKING_OR_SLAPP_NOTICE",
+    "affectedShellId": "CARAPACE_SHELL_02_MULTI_STAKEHOLDER_COOP",
+    "containmentLatencySec": 38,
+    "liabilityFirewallContagionCount": 0,
+    "protectedLandAndHousingLockUntouched": true,
+    "protectedR0PersonalAssetsUntouched": true,
+    "layer7StoredMemberDidAndBallotCount": 0
+  },
+  "orchestrationStages": [
+    { "stageOrder": 1, "scenarioSlug": "gamma_kitchen", "intentDispatched": "CarapaceBootstrapRequestIntent", "generalLensFiatFieldsCount": 0 },
+    { "stageOrder": 2, "scenarioSlug": "epsilon_coworking", "intentDispatched": "ActiveStatutoryCarapaceLeaseV50", "vrfCommunityCosignThresholdCount": 3 },
+    { "stageOrder": 3, "scenarioSlug": "kappa_apprenticeship", "intentDispatched": "StatutoryLicenseAndUnionComplianceProof", "r0CivilLicensePublicGraphExposureCount": 0 },
+    { "stageOrder": 4, "scenarioSlug": "rho_adversarial", "intentDispatched": "LegalFirewallContainmentIntent", "liabilityFirewallContagionCount": 0 },
+    { "stageOrder": 5, "scenarioSlug": "tau_genesis", "intentDispatched": "R0PersonalFiatVaultAndStatutoryComplianceIntent", "collectiveFiduciaryLiabilityZero": true }
+  ]
+}
+```

@@ -50,3 +50,37 @@ Antes que os guardiões fiduciários em rodízio co-assinem um pedido atacadista
 | [ 3-DE-3 GUARDIÕES FIDUCIÁRIOS (SORTIÇÃO VRF): INSERIR CHAVES PARA ASSINAR ] |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. ***Égide*** (*Aegis*, `/l6/epsilon/aegis`, `LENS-EPSILON-AEGIS`) — Lente de Bootstrap de Carapaças para Guardiões Jurídicos e Administrativos (`v3.5`)
+
+A ***Égide*** é a lente dedicada da Camada 6, isolada em `VLAN 40` e restrita aos papéis `carapace:aegis_counsel`/`carapace:fiduciary`, onde advogados cooperativistas (`OAB`), contadores (`CRC`), tabeliães, paralegais e administradores fazem o bootstrap e operam as carapaças estatutárias Camada 7 de **todos os 25 cenários**, blindando padeiros, construtores e paramédicos contra burocracia societária e cifrões.
+
+### 4.1 Quatro Visões Calmas Dentro da ***Égide***
+1. **Triagem de Carapaça & Assistente Antiprematuração:** Recebe requisições `CarapaceBootstrapRequestIntent` sem moeda fiduciária de qualquer cenário (`Alfa`..`Ômega`), impõe `zeroPrematureIncorporationRule == true` (mantendo grupos iniciais de 5 amigos em `Estágio 0` sem CNPJ ou em célula guarda-chuva `Estágio 1` em `< 48 h`) e seleciona o conjunto mínimo de cascos `SHELL-01`..`SHELL-07`.
+2. **Calendário Estatutário & Compilador de Trilhos Físicos:** Controla obrigações da `Receita Federal`, `eSocial`, alvarás `ANVISA`/municipais e apólices guarda-chuva internamente no `col-adversaryd`, enviando ao nó operacional **apenas** um cartão físico simples sem valores em reais (`ActiveStatutoryCarapaceLeaseV50`, `generalLensFiatFieldsCount == 0`).
+3. **Cofre de Sigilo Advocatício (Montado em Drive de Bolso `R0`):** Espaço isolado sob prerrogativa de sigilo profissional (`LegalStewardCredentialAndPrivilegeVaultV50`, `clientConfidentialityPrivilegePreserved == true`) separando peças de defesa, regularização migratória e habilitações `OAB`/`CRC` do Livro-Contábil da `VLAN 30`.
+4. **Console Corta-Fogo `SHELL-07` & Failover Multi-Bancos:** Monitora dispersão bancária (`singleBankConcentrationMaxBp <= 3300`), isolamento do véu societário entre `SHELL-01`..`SHELL-06` e disparo em `< 60 s` de `LegalFirewallContainmentIntent` acoplado ao `Cenário Rô` (*Escudo Vivo*).
+
+### 4.2 Leitura Determinística Obrigatória da ***Égide*** (Wireframe ASCII)
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-EPSILON-COWORK] ÉGIDE (/l6/epsilon/aegis) LEITURA DE PROTOCOLO LEGAL    |
++------------------------------------------------------------------------------+
+| SOLICITANTE: gamma_kitchen + alpha_fabrication + zeta_lodging (BIOME-02)     |
+| CASCOS     : SHELL-02 (Cooperativa Lei 5.764/12.690) + SHELL-07 (Corta-Fogo) |
+| ESTÁGIO    : STAGE_1_FISCAL_SPONSOR_CELL (<48h, 0 Novos CNPJs Prematuros)    |
++------------------------------------------------------------------------------+
+| 1. REGRA ANTIPREMATURAÇÃO      : zeroPrematureIncorporationRule = TRUE       |
+| 2. ANTI-ARISTOCRACIA JURÍDICA  : unilateralLegalOverrideBanned  = TRUE       |
+| 3. CONTÁGIO DE VÉU SOCIETÁRIO  : liabilityFirewallContagionCount = 0         |
+| 4. SIGILO & REMOÇÃO DE DIDs    : privilegePreserved=TRUE | 0 DIDs na L7      |
+| 5. DISPERSÃO BANCÁRIA/FAILOVER : maxBanco=3.200 bp | failover=45 s           |
+| 6. TRILHOS AO NÓ OPERACIONAL   : Enxágue>=355.150 mK | <=550/350 cB | 0 R$   |
++------------------------------------------------------------------------------+
+| [ 1 ADVOGADO/CONTADOR ÉGIDE (PROVA CAPA R0) + COASSINATURA VRF 3-DE-5 ]      |
++------------------------------------------------------------------------------+
+```

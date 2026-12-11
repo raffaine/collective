@@ -273,3 +273,33 @@ flowchart LR
 4. **Étape 4 — Ratification par le groupe de travail sous $V_i(t) = 1 + R_i(t)$ et épinglage hors ligne de `Context_CID` :** Le groupe de travail biorégional du tiers-lieu, du calcul et de la carapace coopérative ratifie le schéma selon $V_i(t) = 1 + R_i(t)$ (en imposant $N_s > R_i(t) + 2$), épinglant l'empreinte immuable `Context_CID` dans les **Trois Bibliothèques Souveraines** pour une vérification $100\,\%$ hors ligne.
 5. **Étape 5 — Compilation descendante, Équilibre dormant (« L'Asymptote $\TeX$ ») et décompilation ascendante par Dérive de substrat :** Les ontologies ratifiées se compilent vers les gardes BPMN en Couche 4, les registres de dépendance $D_t$ en Couche 3 et les verrouillages hydroniques/VLAN en Couche 2. Une fois stabilisée, l'ontologie entre en **Équilibre dormant (« L'Asymptote $\TeX$ »)** sans charge administrative jusqu'à ce qu'une **Dérive de substrat** physique (p. ex. une nouvelle lame RISC-V à refroidissement par immersion atteignant `338 150 mK` ou un nouveau format de remise `TPS/TVQ` de Revenu Québec) déclenche une proposition ascendante de **Diff sémantique** décompilée en Couche 6.
 6. **Étape 6 — Classement thermodynamique stigmergique et alias `@context` non destructifs :** Les gabarits de baux de plancher et recettes d'agrégation `GPO` qui réduisent les frictions acoustiques et maximisent les économies d'approvisionnement remontent par stigmergie dans le catalogue des Bibliothèques Souveraines, tandis que les anciens noms de propriétés restent lisibles de façon permanente par alias `@context`.
+
+
+---
+
+## 4. Ontologies et formes SHACL du moteur universel ***Égide*** d'amorçage de carapaces (`v3.5` — `/l6/epsilon/aegis`)
+
+Afin que les avocats (`Barreau du Québec`), notaires (`CNQ`), `CPA Québec`, parajuristes et administrateurs coopératifs amorcent et gèrent les carapaces statutaires Couche 7 des **25 scénarios** sans contaminer les nœuds opérationnels par des devises ou des risques civils, le Module 01 enregistre deux artefacts ontologiques et la forme `col:AegisCarapaceBootstrapShape` :
+
+1. **`ActiveStatutoryCarapaceLeaseV50` (Sortie au nœud opérationnel) :** Enveloppe de conformité sans devise ni jargon émise par ***Égide*** (`/l6/epsilon/aegis`) vers tout scénario demandeur (`Alpha`..`Oméga`). Contient **zéro montant fiduciaire ni identifiant bancaire** (`generalLensFiatFieldsCount == 0`), traduisant les obligations en garde-fous physiques déterministes (ex. `sanitationRinseTempMk >= 355150` conforme `MAPAQ`, `dayAcousticCeilingCb <= 550`, `maxFloorSlabLoadMgPerM2 <= 150000000`, `externalInvoiceRoutingViaEpsilonVlan40 == true`, date du prochain renouvellement `nextStatutoryRenewalEpochSec`).
+2. **`LegalStewardCredentialAndPrivilegeVaultV50` (Enclave du secret professionnel) :** Stocké uniquement sur le lecteur de poche `R0` du gardien agréé (`Scénario Kappa`) et la partition isolée `VLAN 40` (`clientConfidentialityPrivilegePreserved == true`). N'expose au graphe communautaire qu'une preuve à divulgation nulle d'inscription active (`Barreau du Québec` / `CNQ` / `CPA Québec`) et de charge de dossiers (`<= 8000 bp`, plafond anti-épuisement `Scénario Sigma`), gardant dossiers clients et stratégies hors du Grand Livre Thermodynamique public.
+3. **Sept coques statutaires réutilisables (`col:carapaceShellArchetype`) :** `CARAPACE_SHELL_01_CIVIC_COMMONS` (`OBNL` / `art. 2267 C.c.Q.`), `CARAPACE_SHELL_02_MULTI_STAKEHOLDER_COOP` (`Coopérative de solidarité / travail`, `RLRQ c. C-67.2`), `CARAPACE_SHELL_03_LAND_AND_HOUSING_LOCK` (`FUS art. 1270 C.c.Q.` + `Coopérative d'habitation` + défense copropriété), `CARAPACE_SHELL_04_CLINICAL_AND_CARE_SHIELD` (isolement `CMQ`/`OIIQ`), `CARAPACE_SHELL_05_MOBILITY_AND_ENERGY_UTILITY` (`Hydro-Québec`/micro-réseau/transport), `CARAPACE_SHELL_06_CULTURAL_MOBILITY_AND_IP_COMMONS` (culture, licences libres, parrainage `MIFI`/`IMP` et séquestre `CLPE`), et `CARAPACE_SHELL_07_CONTAINMENT_AND_LITIGATION_FIREWALL` (cloisonnement du voile corporatif, bascule multi-caisses et défense `anti-SLAPP` `art. 51–54 C.p.c.`).
+4. **Quatre stades anti-incorporation prématurée (`col:carapaceBootstrapStage`) :** `STAGE_0_ZERO_ENTITY_SHELTER` $\to$ `STAGE_1_FISCAL_SPONSOR_CELL` $\to$ `STAGE_2_LOCAL_RING_FENCED_SHELL` $\to$ `STAGE_3_SHRINK_TO_ZERO_SUNSET`.
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:AegisCarapaceBootstrapShape a sh:NodeShape ;
+    sh:targetClass col:ActiveStatutoryCarapaceLeaseV50 ;
+    sh:property [ sh:path col:zeroPrematureIncorporationRule ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:legalStewardUnilateralGovernanceOverrideBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:vrfCommunityCosignThresholdCount ; sh:datatype xsd:long ; sh:minInclusive 3 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:liabilityFirewallContagionCount ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:clientConfidentialityPrivilegePreserved ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:generalLensFiatFieldsCount ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:didPeerStrippedBeforeL7Socket ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:singleBankConcentrationMaxBp ; sh:datatype xsd:long ; sh:maxInclusive 3300 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:carapaceFailoverMaxSec ; sh:datatype xsd:long ; sh:maxInclusive 60 ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

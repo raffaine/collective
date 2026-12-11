@@ -56,3 +56,42 @@ Pour éliminer la dépendance aux routeurs gérés dans le nuage propriétaire, 
 1. **Stade I — Matériel récupéré de Couche 7 (`D_t ~ 5 400 bp`) :** Serveurs d'entreprise reconditionnés, commutateurs administrables commerciaux et imprimantes/risographes d'occasion isolés derrière un pare-feu physique OpenWRT/pfSense, exécutant une comptabilité coopérative libre auto-hébergée dans `col-adversaryd` (avec onduleur grand froid et îlotage `< 16 ms` sur bus `48V CC`).
 2. **Stade II — Trousses de mise à niveau hybrides Droit-à-la-réparation (`D_t ~ 1 700 bp`) :** Microgiciels `coreboot`/LibreCMC flashés sur commutateurs et routeurs, plaques froides en cuivre usinées sur CNC (`Scénario Alfa`/`Theta`) montées sur les processeurs des serveurs pour une capture thermique hydronique $\ge 8\,000\,\mathrm{bp}$ sur boucles PEX-a hors gel, et sélecteurs rotatifs mécaniques en laiton `VLAN 40/30` avec diodes optiques matérielles de paquets.
 3. **Stade III — Flotte souveraine native à spécifications ouvertes / Libération Zero-Stat (`D_t -> 0 bp`) :** Lames informatiques ouvertes RISC-V (`Scénario Zero`/`Alfa`) avec collecteurs hydroniques intégrés directement sur puce, afficheurs bistables à encre électronique (`E-Ink`) de $0\,\mathrm{mW}$ sur les bureaux et le portail sur rue, et presses risographiques à encre végétale imprimant sur papier de chiffons (`Scénario Iota`/`Nu`) — éprouvées sur **10 000 ticks dans Oasis (`Couche 1b`, `0x01`)** sans aucune dépendance nuagique externe.
+
+
+---
+
+## 5. Matrice universelle d'amorçage de carapaces : 25 scénarios × 7 coques × 3 juridictions (`v3.5` — ***Égide***)
+
+Plutôt que multiplier 25 personnes morales fragmentées, ***Égide*** (`/l6/epsilon/aegis`) protège **les 25 scénarios** grâce à **7 coques statutaires réutilisables et cloisonnées**, opérées par les avocats (`Barreau du Québec`), notaires (`CNQ`), `CPA Québec` et administrateurs coopératifs :
+
+| Coque statutaire | Scénarios protégés | Cadre Québec / Canada (`FR-CA`) | Cadre Brésil (`PT-BR`) | Cadre global / É.-U. | Garde-fous physiques remis au nœud (`0` CAD) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`SHELL-01` Communs civiques et sanctuaire** | `Tau`, `Delta` (cellule), `Omicron`, `Phi`, `Psi`, `Sigma`, `Iota`, `Lambda` local | `OBNL` (`Loi sur les compagnies`, Partie III ; `art. 2267 C.c.Q.`) | `Associação Civil` (`Art. 5º XVIII CF/88`, CC arts. 53–61) | `UUNAA Section 6` / `501(c)(3)` | Zéro vente commerciale, zéro ID exporté, accueil libre `R0_GUEST` |
+| **`SHELL-02` Coopérative de solidarité / travail et GPO** | `Alpha`, `Gamma`, `Mu`, `Nu`, `Theta`, `Xi`, `Zero` (SaaS/PaaS), `Épsilon` GPO | `Coopérative de solidarité / travail` (`RLRQ c. C-67.2`), `MAPAQ`, `CNESST`/`LNT` | `Lei 5.764/1971` (*Ato Cooperativo*) + `Lei 12.690/2012` + `ANVISA` | `IRC Subchapter T`, `FLSA`/`NLRA` | Rinçage `>= 355 150 mK`, plafonds bruit/poussière, plafond `Phi_t = 0` |
+| **`SHELL-03` Foncier hors marché, habitation et copropriété** | `Zeta`, `Oméga`, `Eta` (terres), `Xi` (Voie 1), tours `BIOME-01` | `FUS` (`art. 1270 C.c.Q.`) + `Coopérative d'habitation` + `C.c.Q. art. 1038–1109` | `TTC` (`Lei 13.465/2017`) + `Cooperativa Habitacional` + CC arts. 1.331–1.358 | `CLT` / Limited-Equity Co-op | Dalle `<= 150 kg/m²`, `<= 550/350 cB`, permanence hors marché |
+| **`SHELL-04` Bouclier clinique, soin et vétérinaire** | `Chi` (clinique, réduction des méfaits, *Wildkin* vét., `UBS Fluvial`), `Delta` périnatal, `Phi` | Isolement responsabilité `CMQ`/`OIIQ`/`OMVQ` (`Kappa R0`) + lien CLSC | Isolement `CRM`/`COREN`/`CRMV`/`ANVISA` + interface `SUS` | `MD`/`RN`/`DVM` malpractice isolation | Chaîne froid `2–8 °C`, dossiers `R0` sur lecteur de poche, soin sans contrainte |
+| **`SHELL-05` Mobilité, micro-réseau et services** | `Beta` (fret, catamarans, *Source Vive*), `Upsilon` (*Refuge*) | `Hydro-Québec` mesurage net / `CSA C22.2`, Transports Canada, `SAAQ` | `ANEEL` (`Lei 14.300/2022`), `Lei 12.690/2012`, Marine | `IEEE 1547` net-metering co-op | Îlotage `< 16 ms`, débit `>= 8 000 bp`, flotte sans GPS |
+| **`SHELL-06` Culture, licences libres, visas et `CLPE`** | `Lambda` (*Jukebox*/*Sarau*), `Zero` (copyleft), `Tau` migration, `Pi`, `BIOME-12` | Licences libres hors `SOCAN`, parrainage `MIFI`/`IMP`/`CSQ`, séquestre `CLPE` | Licences libres, `Lei 13.445/2017`/`CONARE`, `SISGEN`/`Prior Art` `CLPI` | Open-source/CC foundation, fair escrow | Zéro servitude de visa, `fpicAncestralOptInOnlyVerified == true`, `0` crédits carbone |
+| **`SHELL-07` Pare-feu corporatif et défense juridique** | **Les 25 scénarios** (membrane d'isolement + `Rho` *Bouclier Vivant* + `Psi`) | Étanchéité `OBNL`/`Coop`/`FUS`, défense `anti-SLAPP` (`art. 51–54 C.p.c.`), Desjardins | Séparation stricte Associação/Cooperativa/`TTC`, `DPU`/OAB, `BCDs` | Corporate veil isolation, Anti-SLAPP, `>= 3` credit unions | `liabilityFirewallContagionCount == 0`, `<= 3 300 bp`/caisse, bascule `< 60 s` |
+
+---
+
+## 6. Pile logicielle ouverte isolée (Stade I) pour juristes et comptables (`col-adversaryd` sur `VLAN 40`)
+
+Aucun gardien juridique ou `CPA` ne dépend de nuages propriétaires susceptibles de fuiter des registres de membres ou de geler des comptes :
+* **Comptabilité en partie double en texte brut :** `Beancount` / `Ledger` (versionnés sous Git sur `VLAN 40` chiffré, exportant des paquets `CSV`/`OFX` purgés de tout `did:peer` pour `Revenu Québec`/`ARC`).
+* **Compilateur déterministe de règlements et permis :** `Docassemble` + `Typst`/`LaTeX` auto-hébergés produisant règlements `RLRQ c. C-67.2`, actes de `FUS`, dossiers de copropriété et grilles `MAPAQ`.
+* **Coffres documentaires et secret professionnel :** `Nextcloud` auto-hébergé uniquement sur `VLAN 40` + lecteurs de poche `R0` chiffrés `age`/`PGP` (`LegalStewardCredentialAndPrivilegeVaultV50`) pour le secret professionnel du Barreau et de la `CNQ`.
+
+---
+
+## 7. Manuels de résistance bureaucratique et adversariale (Durcissement `SHELL-07`)
+
+| Incident réel | Réponse automatisée et humaine (`< 60 s` à `48 h`) | Garantie structurelle vérifiée |
+| :--- | :--- | :--- |
+| **1. Gel bancaire soudain (« De-Risking »)** | Réserves dispersées `<= 3 300 bp` entre `>= 3` caisses d'économie solidaire/coopératives financières. `LegalFirewallContainmentIntent` bascule paies et `GPO` en `<= 60 s`. | Aucun retard de salaire `LNT` vers `R0` ni d'échéance fiscale. |
+| **2. Vérification fiscale hostile (`Revenu Québec` / `ARC`)** | `col-adversaryd` exporte le grand livre `Beancount` + reçus prouvant la séparation nette entre `SHELL-01` non lucratif et `SHELL-02` commercial ($\Phi_t = 0$), avec `0` `did:peer` sur `VLAN 40`. | Stérilité face aux citations (`layer7StoredMemberDidAndBallotCount == 0`). |
+| **3. Inspection inopinée (`MAPAQ` / Incendie / Municipal)** | Le gardien présente la fiche physique/E-Ink `ActiveStatutoryCarapaceLeaseV50` (rinçage `>= 82 °C`, preuves `cB`, issues) tandis qu'***Égide*** dépêche le binôme juridique en `< 2 h`. | Zéro improvisation, conformité physique vérifiable. |
+| **4. Menace de syndicat de copropriété ou éviction (`BIOME-01`)** | Active le dossier `CondoCarapaceAndBuyoutIntent` (`<= 550/350 cB`, `<= 150 kg/m²`), défense `anti-SLAPP` `SHELL-07` (`art. 51–54 C.p.c.`) et relais logement `Zeta`/`Omicron`. | Zéro éviction arbitraire ; voie coopérative préservée. |
+| **5. Poursuite en responsabilité clinique ou technique (`SHELL-04`)** | La réclamation vise uniquement la police professionnelle du praticien agréé sous `SHELL-04` ; `SHELL-07` isole les logements `FUS` (`SHELL-03`) et les communs `SHELL-01`. | `liabilityFirewallContagionCount == 0`. |
+| **6. Défection ou tentative de capture d'un juriste/fiduciaire** | Les cosignataires VRF `3-sur-5` révoquent aussitôt sa part `FROST` ; le conseil juridique pair (`>= 2` par coque) assure la continuité ; tout transfert unilatéral est cryptographiquement impossible. | `legalStewardUnilateralGovernanceOverrideBanned == true`. |

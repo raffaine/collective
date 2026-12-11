@@ -67,3 +67,22 @@ Lorsqu'un `EpsilonThirdPlacePortalAndComputeNode` ou `EpsilonCooperativeCarapace
 | **Portail 4 : Archivage des précédents de plancher et exportation `BBS+`** | Tous les précédents de frontière ratifiés en voie lente sont épinglés dans les **Trois Bibliothèques Souveraines**, et les membres exportent leurs attestations portables `BBS+` (`Scénario Kappa`). |
 | **Portail 5 : Règlement à zéro du Grand Livre Thermodynamique de Couche 3 et libération du bail** | Tous les soldes `BCC` et $\lambda_{\mathrm{ERC}}$ de Couche 3 sont soldés à `0`, libérant l'`EnvelopingBoundaryLeaseV50` du bâtiment. |
 | **Portail 6 : Fermeture des API bancaires Desjardins / `GPO` Couche 7 et mise à zéro `col-kmsd` en `< 100 ms`** | Toutes les clés et sessions API externes auprès de la Caisse d'économie solidaire Desjardins, des autorités fiscales et des fournisseurs `GPO` sont fermées, et `col-kmsd` efface en matériel les clés d'enclave en `< 100 ms`. |
+
+
+---
+
+## 5. Gouvernance de la guilde juridique et administrative, provisions mutualisées et verrou anti-aristocratie (`v3.5` — ***Égide***)
+
+Des carapaces Couche 7 viables exigent le travail réel d'avocats (`Barreau du Québec`), notaires (`CNQ`), `CPA Québec`, parajuristes et administrateurs — sans jamais laisser une couche technocratique capturer la gouvernance des guildes opérationnelles. Le `Scénario Épsilon` impose quatre règles structurelles :
+
+1. **Provisions juridiques et comptables mutualisées multi-nœuds (économie réelle pour professionnels réels) :**
+   * Plutôt que chaque petit nœud paie un cabinet corporatif hors de prix, $M \in [10, 30]$ nœuds pairs partagent une **Caisse mutualisée de garde juridique et comptable** (`pooledRetainerParticipatingNodeCount >= 10` à maturité, tarif solidaire en `Stade 1`).
+   * Les professionnels agréés reçoivent une **rémunération statutaire et syndicale équitable** versée directement dans leur Fonds fiduciaire privé non custodial $R_0$ (`Scénario Tau`, `r0PersonalFiatCustodyByCollectiveForbidden == true`, `collectiveFiduciaryLiabilityZero == true`), réduisant de `8 500–9 500 bp` (`85–95 %`) les frais par nœud tout en rendant la pratique coopérative viable.
+2. **Verrou constitutionnel anti-aristocratie juridique (`legalStewardUnilateralGovernanceOverrideBanned == true`) :**
+   * Avocats, notaires et `CPA` disposent **uniquement d'un mandat de conseil et d'exécution de dépôts ratifiés**.
+   * En Couche 5, leur voix demeure soumise à $V_i(t) = 1 + R_i(t)$ avec $N_s > R_i(t) + 2$ ; aucun juriste ni dirigeant statutaire ne peut modifier les règlements, contracter une dette, aliéner un bien ou bloquer une assemblée. Tout dépôt externe ou déboursement exige une **cosignature communautaire `>= 3` (`3-sur-5`) par tirage VRF** sur la lecture déterministe ***Égide***.
+3. **Conciliation en deux compartiments entre secret professionnel et transparence communautaire :**
+   * *Compartiment A (Secret professionnel et défense individuelle — Scellé) :* Dossiers `MIFI`/immigration, responsabilité clinique, stratégies de litige et signalements restent strictement isolés dans `LegalStewardCredentialAndPrivilegeVaultV50` (`clientConfidentialityPrivilegePreserved == true`, jamais publiés sur `VLAN 30`).
+   * *Compartiment B (Santé structurelle des carapaces — Télémétrie publique Zéro-DID) :* Validité des coques (`SHELL-01`..`SHELL-07`), échéances d'assurance, dispersion des caisses (`<= 3 300 bp`), solde fiscal nul (`unsettledFiduciaryTaxOrGpoBalanceMinorUnits == 0`) et courbe $D_t$ sont publiés sans exposer aucun `did:peer`.
+4. **Prévention de l'épuisement bureaucratique (`Scénario Sigma`) et redondance des conseils :**
+   * La charge de dossiers est plafonnée à `legalStewardCaseloadLoadFactorBp <= 8000` (`Scénario Sigma`), les formulaires récurrents sont compilés localement dans `col-adversaryd`, chaque coque active repose sur **un binôme juridique (`>= 2`)** afin d'éviter tout point de défaillance unique, et les cosignataires VRF tournent tous les 6 mois.

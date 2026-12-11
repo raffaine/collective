@@ -50,3 +50,37 @@ Before rotating fiduciary stewards co-sign a consolidated multi-guild `GPO` whol
 | [ 3-OF-3 VRF-SORTITION FIDUCIARY STEWARDS: INSERT KEYS TO SIGN GPO ORDER ]   |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. ***Aegis*** (`/l6/epsilon/aegis`, `LENS-EPSILON-AEGIS`) — Legal & Administrative Stewards' Carapace Bootstrapping Lens (`v3.5`)
+
+***Aegis*** is the dedicated, role-gated `VLAN 40`-isolated Layer 6 lens where licensed cooperative lawyers, notaries, CPAs, paralegals, and administrators bootstrap and operate Layer 7 statutory carapaces for **all 25 scenarios** so operational stewards never face raw corporate bureaucracy or fiat paperwork.
+
+### 4.1 Four Calm Operational Views Inside ***Aegis***
+1. **Carapace Intake & Anti-Premature-Incorporation Wizard:** Receives zero-fiat `CarapaceBootstrapRequestIntent` tickets from any scenario (`Alpha`..`Omega`), verifies `zeroPrematureIncorporationRule == true` (keeping 5-friend Day-0 pods in `Stage 0` zero-entity shelter or `< 48 h` `Stage 1` fiscal-sponsor cells rather than drowning them in premature corporate filings), and maps the operational need onto the minimal subset of `SHELL-01`..`SHELL-07`.
+2. **Statutory Calendar & Plain-Language Guardrail Compiler:** Tracks tax filings, municipal sanitary/zoning renewals, umbrella insurance certificates, and labor/union schedules internally inside `col-adversaryd`, while publishing **only** simple, zero-fiat physical checklists (`ActiveStatutoryCarapaceLeaseV50`, `generalLensFiatFieldsCount == 0`) back to the operational node's everyday lens.
+3. **Privileged Counsel Vault (`R0` Pocket-Drive Mounted):** Air-gapped attorney-client privilege workspace (`LegalStewardCredentialAndPrivilegeVaultV50`, `clientConfidentialityPrivilegePreserved == true`) isolating defense briefs, personal immigration/clinical malpractice counsel, and bar/CPA standing proofs from general `VLAN 30` logs.
+4. **`SHELL-07` Firewall & Multi-Bank Failover Console:** Monitors live single-bank concentration (`singleBankConcentrationMaxBp <= 3300`), corporate-veil separation across `SHELL-01`..`SHELL-06`, and one-confirm `< 60 s` `LegalFirewallContainmentIntent` execution paired with `Scenario Rho` (*Living Shield*).
+
+### 4.2 Mandatory Deterministic ***Aegis*** Statutory Filing & Liability-Firewall Read-Back (ASCII Wireframe)
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-EPSILON-COWORK] AEGIS (/l6/epsilon/aegis) STATUTORY FILING READ-BACK    |
++------------------------------------------------------------------------------+
+| REQUESTOR  : gamma_kitchen + alpha_fabrication + zeta_lodging (BIOME-02)     |
+| SHELLS     : SHELL-02 (Multi-Stakeholder Co-op) + SHELL-07 (Firewall Lock)   |
+| STAGE      : STAGE_1_FISCAL_SPONSOR_CELL (<48h Onboarding, 0 New Entities)   |
++------------------------------------------------------------------------------+
+| 1. ANTI-PREMATURE INCORPORATION : zeroPrematureIncorporationRule = TRUE      |
+| 2. ANTI-LAWYER-ARISTOCRACY LOCK : unilateralLegalOverrideBanned  = TRUE      |
+| 3. CORPORATE-VEIL CONTAGION     : liabilityFirewallContagionCount = 0        |
+| 4. PRIVILEGE & IDENTITY STRIP   : privilegePreserved=TRUE | 0 DIDs to L7     |
+| 5. BANK DISPERSION & FAILOVER   : maxSingleBank=3,200 bp | failover=45 s     |
+| 6. GUARDRAILS EMITTED TO NODE   : Rinse>=355,150 mK | <=550/350 cB | 0 Fiat  |
++------------------------------------------------------------------------------+
+| [ 1 LICENSED AEGIS COUNSEL (KAPPA R0 PROOF) + 3-OF-5 VRF COMMUNITY CO-SIGN ] |
++------------------------------------------------------------------------------+
+```

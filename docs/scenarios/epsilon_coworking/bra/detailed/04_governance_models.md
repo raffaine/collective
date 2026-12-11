@@ -66,3 +66,22 @@ Quando um `EpsilonThirdPlacePortalAndComputeNode` ou `EpsilonCooperativeCarapace
 | **Portão 4: Arquivamento de Precedentes de Piso & Exportação Portátil de Credenciais `BBS+`** | Todos os precedentes ratificados de Via Lenta são fixados nas **Três Bibliotecas Soberanas**, e os guardiões exportam credenciais portáteis `BBS+` (`Cenário Capa`). |
 | **Portão 5: Liquidação a Zero no Livro-Contábil Termodinâmico da Camada 3 & Liberação de Fronteira** | Todos os saldos `BCC` e $\lambda_{\mathrm{ERC}}$ no Livro-Contábil da Camada 3 são liquidados a `0`, liberando a concessão `EnvelopingBoundaryLeaseV50`. |
 | **Portão 6: Desativação de APIs Bancárias/GPO da Camada 7 & Zeragem de Chaves no `col-kmsd` em `< 100 ms`** | Todas as credenciais externas bancárias, fiscais e de atacado `GPO` na Camada 7 são encerradas, e o `col-kmsd` executa a zeragem criptográfica em hardware em `< 100 ms`. |
+
+
+---
+
+## 5. Governança da Guilda de Guardiões Jurídicos e Administrativos, Rateio Multi-Nós & Trava Anti-Aristocracia Jurídica (`v3.5` — ***Égide***)
+
+Carapaças reais na Camada 7 exigem trabalho contínuo de advogados (`OAB`), contadores (`CRC`), tabeliães, paralegais e administradores — sem permitir que uma classe burocrática capture a governança ou cobre pedágio das guildas operacionais. O `Cenário Épsilon` estabelece quatro regras estruturais:
+
+1. **Rateio Multi-Nós de Honorários Jurídicos e Contábeis (Economia Real para Profissionais Reais):**
+   * Em vez de cada núcleo contratar um escritório societário isolado e inviável, $M \in [10, 30]$ nós pareados em uma biorregião rateiam um **Fundo Compartilhado de Guardadoria Jurídica e Contábil** do `Épsilon` (`pooledRetainerParticipatingNodeCount >= 10` em federação madura, com solidariedade escalonada no `Estágio 1`).
+   * Profissionais habilitados recebem **remuneração compatível com o piso legal/sindical** direto em seu Fundo Privado não-custodial $R_0$ do `Cenário Tau` (`r0PersonalFiatCustodyByCollectiveForbidden == true`, `collectiveFiduciaryLiabilityZero == true`), reduzindo o custo jurídico/contábil por nó em `8.500–9.500 bp` (`85–95%`) com dignidade profissional.
+2. **Trava Constitucional Anti-Aristocracia Jurídica (`legalStewardUnilateralGovernanceOverrideBanned == true`):**
+   * Advogados e contadores detêm **exclusivamente autoridade consultiva e de execução de protocolos ratificados**.
+   * Na Camada 5, seu peso de voto obedece à mesma fórmula $V_i(t) = 1 + R_i(t)$ com $N_s > R_i(t) + 2$; nenhum advogado, contador ou diretor estatutário pode alterar estatutos, contrair dívidas, alienar bens ou vetar decisões da assembleia. Todo protocolo externo vinculante exige **coassinatura comunitária `>= 3` (`3-de-5`) por sortição VRF** sobre a leitura determinística da ***Égide***.
+3. **Conciliação em Dois Compartimentos entre Sigilo Advocatício & Transparência Comunitária:**
+   * *Compartimento A (Defesa Sigilosa & Atendimento Individual — Lacrado):* Regularização migratória, defesa técnica clínica, estratégias processuais e denúncias permanecem isolados em `LegalStewardCredentialAndPrivilegeVaultV50` (`clientConfidentialityPrivilegePreserved == true`, fora do Livro-Contábil da `VLAN 30`).
+   * *Compartimento B (Saúde Estrutural da Carapaça — Telemetria Pública Zero-DID):* Vigência de cascos (`SHELL-01`..`SHELL-07`), vencimentos de apólices, dispersão bancária (`<= 3.300 bp`), quitação fiscal (`unsettledFiduciaryTaxOrGpoBalanceMinorUnits == 0`) e evolução de $D_t$ são auditáveis por todos os $N_s$ membros sem expor identidades.
+4. **Prevenção de Burnout Burocrático (`Cenário Sigma`) & Eliminação de Ponto Único de Falha:**
+   * A carga de processos tem teto rígido `legalStewardCaseloadLoadFactorBp <= 8000` (`Cenário Sigma`), declarações repetitivas são compiladas por modelos locais no `col-adversaryd`, cada casco ativo mantém **dupla de guardiões jurídicos (`>= 2`)** para impedir dependência de um único profissional, e os coassinantes VRF rotacionam a cada 6 meses.

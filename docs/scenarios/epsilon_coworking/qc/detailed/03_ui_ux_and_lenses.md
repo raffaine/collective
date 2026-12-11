@@ -52,3 +52,37 @@ Avant que les gardiens fiduciaires en rotation cosignent une commande de gros mu
 | [ 3 SUR 3 GARDIENS FIDUCIAIRES (SORTITION VRF) : INSERER CLES POUR SIGNER ]  |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. ***Égide*** (*Aegis*, `/l6/epsilon/aegis`, `LENS-EPSILON-AEGIS`) — Lentille d'amorçage de carapaces pour gardiens juridiques et administratifs (`v3.5`)
+
+***Égide*** est la lentille Couche 6 dédiée, isolée sur `VLAN 40` et réservée aux rôles `carapace:aegis_counsel`/`carapace:fiduciary`, où avocats coopératifs (`Barreau du Québec`), notaires (`CNQ`), `CPA Québec`, parajuristes et administrateurs amorcent et opèrent les carapaces statutaires Couche 7 des **25 scénarios** afin d'épargner toute paperasse corporative ou devise aux nœuds opérationnels.
+
+### 4.1 Quatre vues calmes à l'intérieur d'***Égide***
+1. **Admission et assistant anti-incorporation prématurée :** Reçoit les requêtes `CarapaceBootstrapRequestIntent` sans devises de tout scénario (`Alpha`..`Oméga`), applique `zeroPrematureIncorporationRule == true` (maintenant les cellules initiales de 5 amis en `Stade 0` sans personne morale ou en cellule parapluie `Stade 1` en `< 48 h`) et compose l'ensemble minimal parmi `SHELL-01`..`SHELL-07`.
+2. **Calendrier statutaire et compilateur de garde-fous physiques :** Suit `Revenu Québec`/`ARC`, `TPS/TVQ`, permis `MAPAQ`/`CNESST` et assurances parapluie dans `col-adversaryd`, tout en ne renvoyant au nœud opérationnel qu'une fiche physique claire sans montant en `CAD` (`ActiveStatutoryCarapaceLeaseV50`, `generalLensFiatFieldsCount == 0`).
+3. **Coffre du secret professionnel (monté sur lecteur `R0`) :** Espace isolé sous secret professionnel (`LegalStewardCredentialAndPrivilegeVaultV50`, `clientConfidentialityPrivilegePreserved == true`) protégeant stratégies de défense, dossiers `MIFI`/`IMP` et preuves d'inscription au Barreau/CNQ/CPA hors du Grand Livre Thermodynamique de `VLAN 30`.
+4. **Console pare-feu `SHELL-07` et bascule multi-caisses :** Surveille la dispersion bancaire (`singleBankConcentrationMaxBp <= 3300` entre caisses Desjardins/partenaires), l'étanchéité du voile corporatif entre `SHELL-01`..`SHELL-06` et le déclenchement `< 60 s` de `LegalFirewallContainmentIntent` avec `Scénario Rho` (*Bouclier Vivant*).
+
+### 4.2 Lecture déterministe obligatoire d'***Égide*** (Maquette ASCII)
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-EPSILON-COWORK] ÉGIDE (/l6/epsilon/aegis) LECTURE DE DÉPÔT STATUTAIRE   |
++------------------------------------------------------------------------------+
+| DEMANDEUR  : gamma_kitchen + alpha_fabrication + zeta_lodging (BIOME-01)     |
+| COQUES     : SHELL-02 (Coopérative c. C-67.2) + SHELL-07 (Pare-feu civil)    |
+| STADE      : STAGE_1_FISCAL_SPONSOR_CELL (<48h, 0 Nouvelle Incorporation)    |
++------------------------------------------------------------------------------+
+| 1. ANTI-INCORPORATION PRÉMATURÉE: zeroPrematureIncorporationRule = TRUE      |
+| 2. VERROU ANTI-ARISTOCRATIE     : unilateralLegalOverrideBanned  = TRUE      |
+| 3. CONTAGION VOILE CORPORATIF   : liabilityFirewallContagionCount = 0        |
+| 4. SECRET PRO & RETRAIT DIDs    : privilegePreserved=TRUE | 0 DID vers C7    |
+| 5. DISPERSION CAISSES/BASCULE   : maxInst=3 200 bp | bascule=45 s            |
+| 6. GARDE-FOUS AU NŒUD OPÉRATEUR : Rinçage>=355 150 mK | <=550/350 cB | 0 CAD |
++------------------------------------------------------------------------------+
+| [ 1 CONSEIL ÉGIDE (PREUVE KAPPA R0) + COSIGNATURE COMMUNAUTAIRE VRF 3-SUR-5 ]|
++------------------------------------------------------------------------------+
+```

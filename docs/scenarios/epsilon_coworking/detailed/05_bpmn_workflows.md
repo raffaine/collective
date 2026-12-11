@@ -169,3 +169,48 @@ flowchart LR
     D["NodeDecommissionIntent (6-Gate Clean Termination)\n1. Compute Migration & K-Lease Handover | 2. Tax/GPO Closure to 0\n3. Zero-Waste GPO/Server Endowment | 4. Precedent/BBS+ Export | 5. L3=0 | 6. <100ms KMS Zeroize"]
     G --> E --> D
 ```
+
+
+---
+
+## 5. Montage 5: `CrossScenarioCarapaceBootstrapMontageV50` — *Aegis* 4-Stage Bootstrap & `< 60 s` Legal-Firewall BPMN (`v3.5`)
+
+```mermaid
+flowchart TD
+    Req["Any Scenario (Alpha..Omega)\nCarapaceBootstrapRequestIntent\n(0 Fiat Fields | Plain Need)"]
+    StageCheck["Epsilon Aegis (/l6/epsilon/aegis)\nZero-Premature-Incorporation Gate\nStage 0 Shelter -> Stage 1 <48h Cell -> Stage 2 Local Shell"]
+    ShellBuild["Licensed Counsel + CPA (Kappa R0 Proof)\nAssemble Minimal SHELL-01..06 + SHELL-07 Firewall\nCompile Zero-Fiat ActiveStatutoryCarapaceLeaseV50"]
+    VrfSign["3-of-5 VRF Community Co-Sign\nAnti-Lawyer-Aristocracy Lock\nDeterministic Aegis E-Ink Read-Back"]
+    Operate["Operational Node Receives Physical Guardrails Only\n(Rinse >=82 C | <=550/350 cB | 0 Currency Fields)\nPooled Retainer -> Tau R0 Private Fiat Fund"]
+    Firewall["SHELL-07 Incident Trigger (<60 s)\nBank Freeze / Hostile Audit / SLAPP Notice\nLegalFirewallContainmentIntent -> 0 Contagion to CLT/R0"]
+
+    Req --> StageCheck --> ShellBuild --> VrfSign --> Operate
+    Operate -.->|Incident Alert| Firewall
+    Firewall -.->|Failover & Defense| Operate
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_EpsilonAegisCarapaceBootstrap_v35"
+                  targetNamespace="https://w3id.org/collective/v1/epsilon/bpmn">
+  <bpmn:process id="EpsilonAegisCarapaceBootstrapAndFirewallProcess" name="Montage 5: Aegis Universal 25-Scenario Layer 7 Carapace Bootstrapping &amp; SHELL-07 Legal Firewall" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" zeroPrematureIncorporationRule="true" legalStewardUnilateralGovernanceOverrideBanned="true" vrfCommunityCosignThresholdCount="3" liabilityFirewallContagionCount="0" clientConfidentialityPrivilegePreserved="true" generalLensFiatFieldsCount="0" didPeerStrippedBeforeL7Socket="true" singleBankConcentrationMaxBp="3300" carapaceFailoverMaxSec="60" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_CarapaceBootstrapRequest" name="Receive Zero-Fiat CarapaceBootstrapRequestIntent from Any of the 25 Scenarios" />
+    <bpmn:serviceTask id="Task_Aegis_StageSelectionAndShellAssembly" name="Epsilon Aegis: Apply Zero-Premature-Incorporation Rule (Stage 0-2), Verify Kappa R0 Counsel Standing &amp; Assemble SHELL-01..07" col:daemon="col-adversaryd" />
+    <bpmn:userTask id="Task_Community_VrfReadBackCosign" name="3-of-5 VRF Community Co-Sign over Deterministic Aegis E-Ink Read-Back (Anti-Lawyer-Aristocracy Lock)" />
+    <bpmn:serviceTask id="Task_Emit_ZeroFiatPhysicalGuardrails" name="Emit ActiveStatutoryCarapaceLeaseV50 (Physical Guardrails Only, 0 Fiat) &amp; Route Pooled Retainer to Tau R0" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Shell07_FirewallContainment" name="SHELL-07 + Rho/Psi: Execute &lt;=60 s Multi-Bank Failover &amp; Corporate-Veil Containment (0 Contagion to CLT/R0)" col:daemon="col-adversaryd" />
+    <bpmn:endEvent id="End_CarapaceActiveAndShielded" name="Operational Scenario Shielded with Zero Bureaucracy Leak &amp; Verified SHELL-07 Containment" />
+
+    <bpmn:sequenceFlow id="ae1" sourceRef="Start_CarapaceBootstrapRequest" targetRef="Task_Aegis_StageSelectionAndShellAssembly" />
+    <bpmn:sequenceFlow id="ae2" sourceRef="Task_Aegis_StageSelectionAndShellAssembly" targetRef="Task_Community_VrfReadBackCosign" />
+    <bpmn:sequenceFlow id="ae3" sourceRef="Task_Community_VrfReadBackCosign" targetRef="Task_Emit_ZeroFiatPhysicalGuardrails" />
+    <bpmn:sequenceFlow id="ae4" sourceRef="Task_Emit_ZeroFiatPhysicalGuardrails" targetRef="Task_Shell07_FirewallContainment" />
+    <bpmn:sequenceFlow id="ae5" sourceRef="Task_Shell07_FirewallContainment" targetRef="End_CarapaceActiveAndShielded" />
+  </bpmn:process>
+</bpmn:definitions>
+```

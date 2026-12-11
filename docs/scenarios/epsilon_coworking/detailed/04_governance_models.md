@@ -66,3 +66,22 @@ When an `EpsilonThirdPlacePortalAndComputeNode` or `EpsilonCooperativeCarapaceAn
 | **Gate 4: Floorplate Jurisprudence Precedent Archival & Portable `BBS+` Export** | All ratified Slow-Path floorplate boundary precedents are pinned in the **Three Sovereign Libraries**, and stewards export portable `BBS+` mastery credentials (`Scenario Kappa`). |
 | **Gate 5: Layer 3 Thermodynamic Ledger Settlement to Zero & Boundary Release** | All Layer 3 `BCC` and $\lambda_{\mathrm{ERC}}$ balances settle to `0`, releasing the building's `EnvelopingBoundaryLeaseV50`. |
 | **Gate 6: Layer 7 Banking/GPO API Teardown & `< 100 ms` `col-kmsd` Key Zeroization** | All external Layer 7 banking, tax, and `GPO` API credentials close, and `col-kmsd` zeroizes hardware enclave keys in `< 100 ms`. |
+
+
+---
+
+## 5. Legal & Administrative Steward Guild Governance, Pooled Retainers & Anti-Lawyer-Aristocracy Locks (`v3.5` — ***Aegis***)
+
+Real Layer 7 carapaces require sustained labor by practicing lawyers, notaries, CPAs, bookkeepers, paralegals, and compliance stewards—without allowing a professionalized administrative class to capture governance or extract rent from operational guilds. `Scenario Epsilon` binds four structural rules:
+
+1. **Multi-Node Pooled Legal & Accounting Retainers (Real Economics for Real Professionals):**
+   * Rather than each small neighborhood node hiring an unaffordable solo corporate firm, $M \in [10, 30]$ peered nodes across a bioregion contribute pro-rata shares into a shared `Epsilon` **Legal & Administrative Stewardship Pool** (`pooledRetainerParticipatingNodeCount >= 10` at mature federation, or sliding-scale sister-node solidarity at `Stage 1`).
+   * Licensed stewards receive guaranteed **statutory / union-equivalent compensation** routed directly to their non-custodial `Scenario Tau` $R_0$ Private Fiat Fund (`r0PersonalFiatCustodyByCollectiveForbidden == true`, `collectiveFiduciaryLiabilityZero == true`), cutting per-node legal/accounting overhead by `8,500–9,500 bp` (`85–95%`) while making cooperative legal practice financially dignified.
+2. **Hard Anti-Lawyer-Aristocracy Lock (`legalStewardUnilateralGovernanceOverrideBanned == true`):**
+   * Legal and accounting stewards hold **advisory counsel and ratified-filing execution authority ONLY**.
+   * Inside Layer 5, their voting weight follows the exact same capped equation $V_i(t) = 1 + R_i(t)$ with $N_s > R_i(t) + 2$; no attorney, CPA, or corporate officer can unilaterally alter bylaws, freeze node operations, issue debt, sell assets, or override a community assembly. Every binding external filing, contract, or bank disbursement requires **`>= 3` (`3-of-5`) VRF-sortition community co-signatures** over the deterministic ***Aegis*** read-back.
+3. **Two-Compartment Reconciliation of Attorney-Client Privilege & Radical Auditability:**
+   * *Compartment A (Privileged Defense & Personal Legal Counsel — Sealed):* Individual migrant regularization, clinical malpractice defense, active litigation strategy, and whistleblowing remain strictly air-gapped inside `LegalStewardCredentialAndPrivilegeVaultV50` (`clientConfidentialityPrivilegePreserved == true`, zero publication onto `VLAN 30` Merkle logs).
+   * *Compartment B (Structural Carapace Health — Public Zero-DID Telemetry):* Active shell status (`SHELL-01`..`SHELL-07`), umbrella insurance expiry dates, bank dispersion ratios (`<= 3,300 bp`), zero tax arrears (`unsettledFiduciaryTaxOrGpoBalanceMinorUnits == 0`), and $D_t$ dependency trends publish transparently to all $N_s$ members with zero `did:peer` exposure.
+4. **Bureaucratic Burnout Prevention (`Scenario Sigma` Coupling) & No Single-Point-of-Failure Counsel:**
+   * Legal/admin caseloads are hard-capped at `legalStewardCaseloadLoadFactorBp <= 8000` (`Scenario Sigma`), repetitive statutory forms compile automatically inside air-gapped `col-adversaryd` templates, every active shell maintains **paired counsel (`>= 2` credentialed stewards)** so no single lawyer's illness or exit ever strands a node, and VRF community co-signers rotate every 6 months.

@@ -272,3 +272,68 @@ flowchart LR
 4. **Stage 4 — Working-Group Ratification under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional Third-Place, compute, and cooperative carapace working group ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` across all **Three Sovereign Libraries** for 100% offline verification.
 5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward Substrate Drift Decompilation:** Ratified ontologies compile downward into Layer 4 BPMN floorplate hypervisor guards, Layer 3 $D_t$ dependency ledgers, and Layer 2 hydronic/VLAN interlocks. Once stable, the ontology enters **Dormant Equilibrium ("The $\TeX$ Asymptote")** with zero governance overhead until physical **Substrate Drift** (e.g., a new immersion-cooled RISC-V AI compute blade operating at higher outlet temperatures `338,150 mK` or a new municipal cooperative tax reporting schema) triggers an upward **Semantic Diff Proposal** decompiled back into Layer 6.
 6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Floorplate boundary lease templates and `GPO` aggregation recipes that minimize acoustic friction and maximize wholesale discount savings rise stigmergically in the Sovereign Library catalog, while legacy property names remain permanently resolvable via non-breaking `@context` aliases.
+
+
+---
+
+## 4. *Aegis* Universal 25-Scenario Carapace Bootstrapping Ontologies & SHACL (`v3.5` — `/l6/epsilon/aegis`)
+
+To let licensed lawyers, notaries, CPAs, paralegals, and cooperative administrators bootstrap and operate Layer 7 statutory carapaces for **all 25 scenarios** without leaking fiat accounting or corporate liability into operational nodes, Module 01 registers two new ontological artifacts and the `col:AegisCarapaceBootstrapShape` SHACL guard:
+
+1. **`ActiveStatutoryCarapaceLeaseV50` (Operational Node Output):** The zero-fiat, plain-language compliance envelope issued by ***Aegis*** (`/l6/epsilon/aegis`) back to a requesting sister scenario (`Alpha`..`Omega`). Contains **zero currency amounts or bank credentials** (`generalLensFiatFieldsCount == 0`); instead expresses deterministic physical/operational guardrails (e.g., `sanitationRinseTempMk >= 355150`, `dayAcousticCeilingCb <= 550`, `maxFloorSlabLoadMgPerM2 <= 150000000`, `externalInvoiceRoutingViaEpsilonVlan40 == true`, next calm compliance review epoch `nextStatutoryRenewalEpochSec`).
+2. **`LegalStewardCredentialAndPrivilegeVaultV50` (Attorney-Client Privilege Enclave):** Stored exclusively on the licensed steward's `R0` pocket drive (`Scenario Kappa` `R0StatutoryLicenseAndUnionVaultV50` bridge) and air-gapped `VLAN 40` counsel partition (`clientConfidentialityPrivilegePreserved == true`). Exposes only a zero-knowledge active-standing attestation (`OAB` / `CRC` / `Barreau du Québec` / `CNQ` / `CPA` / State Bar) and caseload load factor (`<= 8000 bp`, `Scenario Sigma` burnout cap) to the community graph while keeping privileged litigation strategies and client documents strictly outside public Merkle logs.
+3. **Seven Reusable Statutory Shell Archetypes (`col:carapaceShellArchetype`):**
+   * `CARAPACE_SHELL_01_CIVIC_COMMONS` (Unincorporated / Civil Association / `OBNL`)
+   * `CARAPACE_SHELL_02_MULTI_STAKEHOLDER_COOP` (Production, Food, Fabrication, Sanitation & GPO Co-op)
+   * `CARAPACE_SHELL_03_LAND_AND_HOUSING_LOCK` (`CLT` / `TTC` / `FUS`, Housing Co-op & Condo Carapace)
+   * `CARAPACE_SHELL_04_CLINICAL_AND_CARE_SHIELD` (Licensed Health, Harm-Reduction, Perinatal & Vet Malpractice Isolation)
+   * `CARAPACE_SHELL_05_MOBILITY_AND_ENERGY_UTILITY` (Microgrid Intertie, Commercial Transit & Maritime Umbrella)
+   * `CARAPACE_SHELL_06_CULTURAL_MOBILITY_AND_IP_COMMONS` (Music/Cultural Distribution, Open-IP, Visa Sponsorship & `FPIC` Export Escrow)
+   * `CARAPACE_SHELL_07_CONTAINMENT_AND_LITIGATION_FIREWALL` (Corporate-Veil Isolation, Multi-Bank Failover & Anti-SLAPP Defense Pool)
+4. **Four Anti-Premature-Incorporation Bootstrap Stages (`col:carapaceBootstrapStage`):**
+   * `STAGE_0_ZERO_ENTITY_SHELTER` $\to$ `STAGE_1_FISCAL_SPONSOR_CELL` $\to$ `STAGE_2_LOCAL_RING_FENCED_SHELL` $\to$ `STAGE_3_SHRINK_TO_ZERO_SUNSET`.
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+
+col:AegisCarapaceBootstrapShape a sh:NodeShape ;
+    sh:targetClass col:ActiveStatutoryCarapaceLeaseV50 ;
+    sh:property [
+        sh:path col:zeroPrematureIncorporationRule ;
+        sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:legalStewardUnilateralGovernanceOverrideBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:vrfCommunityCosignThresholdCount ;
+        sh:datatype xsd:long ; sh:minInclusive 3 ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:liabilityFirewallContagionCount ;
+        sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:clientConfidentialityPrivilegePreserved ;
+        sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:generalLensFiatFieldsCount ;
+        sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:didPeerStrippedBeforeL7Socket ;
+        sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:singleBankConcentrationMaxBp ;
+        sh:datatype xsd:long ; sh:maxInclusive 3300 ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:carapaceFailoverMaxSec ;
+        sh:datatype xsd:long ; sh:maxInclusive 60 ; sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
