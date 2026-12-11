@@ -168,3 +168,95 @@ où (sans aucune télémétrie biométrique) :
   "col:hlcTimestampMs": 1805100000000
 }
 ```
+
+
+---
+
+## 5. Intentions de rythme cognitif/sensoriel, délestage automatique en 5 paliers et verrous `WBGT`/polaire (`v3.5`)
+
+### 5.1 `PodLoadSheddingTransitionIntent` et `CognitiveSensoryPacingIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "activeStewardAvailabilityRatioBp": "col:activeStewardAvailabilityRatioBp",
+    "targetLoadSheddingTier": "col:targetLoadSheddingTier",
+    "commercialExportsShedBeforeCareOrRest": "col:commercialExportsShedBeforeCareOrRest",
+    "baselineSurvivalProtectedDuringShedding": "col:baselineSurvivalProtectedDuringShedding",
+    "suspendedDiscretionaryModules": "col:suspendedDiscretionaryModules",
+    "preservedEssentialModules": "col:preservedEssentialModules",
+    "piReliefSwarmRequested": "col:piReliefSwarmRequested",
+    "cognitiveSensoryPacing": "col:cognitiveSensoryPacing",
+    "maxConcurrentContextSwitchesPerDay": "col:maxConcurrentContextSwitchesPerDay",
+    "asyncDefaultResponseWindowSec": "col:asyncDefaultResponseWindowSec",
+    "quietSensoryWorkZoneCeilingCb": "col:quietSensoryWorkZoneCeilingCb",
+    "lightingFlickerModulationBp": "col:lightingFlickerModulationBp",
+    "invisibleCareMentalLoadCountedInDispersion": "col:invisibleCareMentalLoadCountedInDispersion",
+    "clinicalDiagnosisPublicExposureCount": "col:clinicalDiagnosisPublicExposureCount"
+  },
+  "intentId": "urn:uuid:5160a000-sigm-4000-shed-000000000035",
+  "intentType": "PodLoadSheddingTransitionIntent",
+  "activeStewardAvailabilityRatioBp": 4200,
+  "targetLoadSheddingTier": "LOAD_SHED_TIER_3_ESSENTIAL_HEARTH_ONLY",
+  "commercialExportsShedBeforeCareOrRest": true,
+  "baselineSurvivalProtectedDuringShedding": true,
+  "suspendedDiscretionaryModules": [
+    "epsilon_l7_commercial_invoicing",
+    "xi_new_construction_expansions",
+    "alpha_non_essential_batch_fab",
+    "gamma_multi_course_bakery_menu"
+  ],
+  "preservedEssentialModules": [
+    "gamma_one_pot_hearth_and_pantry_staples",
+    "chi_clinical_and_steady_light_care",
+    "delta_childcare_and_phi_elder_rounds",
+    "upsilon_and_beta_life_safety_utilities"
+  ],
+  "piReliefSwarmRequested": true,
+  "cognitiveSensoryPacing": {
+    "maxConcurrentContextSwitchesPerDay": 2,
+    "asyncDefaultResponseWindowSec": 86400,
+    "quietSensoryWorkZoneCeilingCb": 4000,
+    "lightingFlickerModulationBp": 50,
+    "invisibleCareMentalLoadCountedInDispersion": true,
+    "clinicalDiagnosisPublicExposureCount": 0
+  }
+}
+```
+
+### 5.2 `WbgtAndColdInterlockEventIntent` (`WbgtPhysiologicalInterlockV50` — Exemple grand froid québécois)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "biomeProfileId": "col:biomeProfileId",
+    "measuredWbgtMk": "col:measuredWbgtMk",
+    "measuredWindChillMk": "col:measuredWindChillMk",
+    "wbgtHardStopThresholdMk": "col:wbgtHardStopThresholdMk",
+    "coldHardStopThresholdMk": "col:coldHardStopThresholdMk",
+    "triggeredInterlockAction": "col:triggeredInterlockAction",
+    "layer2PreemptionPriority": "col:layer2PreemptionPriority",
+    "soloSubZeroExposureBanned": "col:soloSubZeroExposureBanned",
+    "civicBaselinePenaltyBp": "col:civicBaselinePenaltyBp"
+  },
+  "intentId": "urn:uuid:5160a000-sigm-4000-wbgt-000000000035",
+  "intentType": "WbgtAndColdInterlockEventIntent",
+  "biomeProfileId": "BIOME-11",
+  "measuredWbgtMk": 241150,
+  "measuredWindChillMk": 232150,
+  "wbgtHardStopThresholdMk": 305150,
+  "coldHardStopThresholdMk": 233150,
+  "triggeredInterlockAction": "LAYER_2_HARD_OUTDOOR_WORK_STOP_AND_WARM_REFUGE",
+  "layer2PreemptionPriority": 995,
+  "soloSubZeroExposureBanned": true,
+  "civicBaselinePenaltyBp": 0
+}
+```

@@ -152,3 +152,48 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 4. 5-Tier Automatic Pod Load-Shedding, Cognitive/Sensory Pacing & `WBGT`/Polar Interlock BPMN (`v3.5`)
+
+```mermaid
+flowchart TD
+    Watch["Continuous Homeostatic Pulse (VLAN 30)\nActive Availability (bp) + WBGT / Wind-Chill (mK)\nVolatile R0 Cognitive Caps (0 Clinical Labels)"]
+    Thermal{"WBGT >= 305,150 mK (32 C)\nOR Wind-Chill <= 233,150 mK (-40 C)?"}
+    L2Stop["Layer 2 Hardware Hard Stop (priority: 995)\nHalt All Outdoor Non-Life-Safety Work\nOpen Upsilon Cooling/Warming Refuge (0 Penalty)"]
+    Drop{"Active Availability < 6,500 bp?"}
+    Shed["Automatic Pod Load-Shedding (Tier 2 -> Tier 4)\nPause L7 Commercial Phi_t & New Builds FIRST\nSwitch Gamma to One-Pot Hearth | Request Pi Relief"]
+    Calm["Steady Homeostasis (Tier 0/1)\n<= 4,000 bp Single-Steward Share (Incl. Invisible Care)\n<= 3 Context Switches/Day | 24h Async Default"]
+
+    Watch --> Thermal
+    Thermal -->|Yes| L2Stop
+    Thermal -->|No| Drop
+    Drop -->|Yes| Shed
+    Drop -->|No| Calm
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_SigmaHomeostaticLoadSheddingAndWbgt_v35"
+                  targetNamespace="https://w3id.org/collective/v1/sigma/bpmn">
+  <bpmn:process id="SigmaHomeostaticLoadSheddingAndWbgtProcess" name="Wave A Homeostatic 5-Tier Pod Load-Shedding, Cognitive/Sensory Pacing &amp; WBGT/Polar Hard Interlock" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" commercialExportsShedBeforeCareOrRest="true" baselineSurvivalProtectedDuringShedding="true" invisibleCareMentalLoadCountedInDispersion="true" clinicalDiagnosisPublicExposureCount="0" maxConcurrentContextSwitchesPerDay="3" asyncDefaultResponseWindowSec="86400" wbgtHardStopThresholdMk="305150" coldHardStopThresholdMk="233150" soloSubZeroExposureBanned="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_HomeostaticTelemetryPulse" name="Receive Pod Availability Ratio (bp) &amp; Local WBGT/Wind-Chill Telemetry (mK)" />
+    <bpmn:serviceTask id="Task_Evaluate_ThermalHardInterlock" name="Layer 2 Guard (priority 995): Enforce WBGT &gt;=305150 mK / Wind-Chill &lt;=233150 mK Outdoor Work Stop &amp; Dawn/Dusk Inversion" col:daemon="col-telemetryd" />
+    <bpmn:serviceTask id="Task_Execute_5TierPodLoadShedding" name="Layer 4 Auto-Contraction: Pause Epsilon L7 Commercial &amp; Discretionary Builds First, Preserve Hearth/Clinic/Care &amp; Request Pi Relief" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Enforce_CognitiveAndInvisibleLoadCaps" name="R0 Volatile Shield: Enforce &lt;=3 Context Switches/Day, 24h Async Window &amp; Count Invisible Care in &lt;=4000 bp Dispersion" col:daemon="col-commonsd" />
+    <bpmn:endEvent id="End_HomeostasisPreserved" name="Human Biological &amp; Cognitive Homeostasis Preserved with Zero Guilt &amp; Zero B=1 Loss" />
+
+    <bpmn:sequenceFlow id="sg1" sourceRef="Start_HomeostaticTelemetryPulse" targetRef="Task_Evaluate_ThermalHardInterlock" />
+    <bpmn:sequenceFlow id="sg2" sourceRef="Task_Evaluate_ThermalHardInterlock" targetRef="Task_Execute_5TierPodLoadShedding" />
+    <bpmn:sequenceFlow id="sg3" sourceRef="Task_Execute_5TierPodLoadShedding" targetRef="Task_Enforce_CognitiveAndInvisibleLoadCaps" />
+    <bpmn:sequenceFlow id="sg4" sourceRef="Task_Enforce_CognitiveAndInvisibleLoadCaps" targetRef="End_HomeostasisPreserved" />
+  </bpmn:process>
+</bpmn:definitions>
+```

@@ -258,3 +258,15 @@ inline bool evaluer_disjoncteur_anti_martyre(DetecteurAntiMartyre& d, BouclierCo
 ## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
 
 * **`BIOME-08` × `NBIOME-03`/`NBIOME-04` (Semi-aride *Sertão*, *Caatinga* et déserts hyper-arides) — Inversion horaire WBGT aube/crépuscule (`WbgtDawnDuskShiftInversionIntent`) :** Impose `wbgtOutdoorShiftInversionRequired == true` dès que la température au thermomètre-globe mouillé dépasse `301 150 mK` (`28 °C WBGT`), basculant automatiquement les travaux extérieurs agricoles, de maçonnerie et de logistique sur les créneaux d'aube (`04 h 30–09 h 30`) et de soirée, tout en protégeant une sieste ombragée obligatoire à la mi-journée sans pénalité sur le plancher $B=1$ ni la réputation $R_i(t)$.
+
+
+---
+
+## 9. Moteur d'ingénierie homéostatique Vague A : rythme cognitif/sensoriel, délestage automatique en 5 paliers et verrous thermiques (`v3.5`)
+
+Parce que l'épuisement chronique, la fragmentation cognitive et l'effondrement des bénévoles-martyrs sont le fléau central de la société Couche 7, le `Scénario Sigma` (`v3.5`) formalise quatre couches d'ingénierie déterministes dans [qc/detailed/](./qc/detailed/README.md) :
+
+1. **Contrats neurodivergents, cognitifs et sensoriels (`CognitiveAndSensoryHomeostasisProfileV50`) :** Stockés uniquement en RAM volatile `R0` (aucun diagnostic clinique exposé), plafonnant les changements de contexte (`maxConcurrentContextSwitchesPerDay <= 3`), imposant un délai asynchrone calme `>= 86 400 s` (`24 h`), des zones calmes sans scintillement (`<= 4 200 cB`) et intégrant la charge mentale invisible de coordination/soin dans le plafond anti-martyre `<= 4 000 bp` (`invisibleCareMentalLoadCountedInDispersion == true`) — reliés à `Chi` (*Lumière Constante*), `Delta` (*Éclaireur*) et `Épsilon` (*Égide*).
+2. **Automate de délestage de charge en 5 paliers (`PodHomeostasisAndLoadSheddingStateMachineV50`) :** Lors d'épidémies hivernales, de crises de soin ou de démarrages solitaires (`Oasis` `SOLO_SPARK_HARD`), le nœud déleste **automatiquement et sans culpabilité** (`TIER_0` $\to$ `TIER_4`) — coupant d'abord les ventes Couche 7 ($\Phi_t$) et les chantiers tout en préservant `100 %` des soins, de la garde et du plancher `B=1`.
+3. **Verrous thermiques déterministes `WBGT` et refroidissement éolien polaire (`WbgtPhysiologicalInterlockV50`) :** Tables entières en millikelvins régissant pauses ombragées (`>= 298 150 mK` / `25 °C`), inversion aube/crépuscule (`>= 301 150 mK` / `28 °C`), arrêt matériel `priority: 995` à `>= 305 150 mK` (`32 °C WBGT`) et miroir grand froid québécois/nordique (binôme obligatoire à `<= 243 150 mK` / `-30 °C`, arrêt extérieur à `<= 233 150 mK` / `-40 °C`).
+4. **BOM Stade I des capteurs et 6 manuels de crise humaine :** Matériel libre abordable (loquet magnétique de sanctuaire, globe noir `WBGT` en cuivre, sonomètre `cB` incapable d'enregistrer la voix) et protocoles contre la spirale du fondateur martyr, les vagues grippales, les surcharges neurodivergentes, les dômes de chaleur humide, la charge invisible et la culpabilisation sociale.

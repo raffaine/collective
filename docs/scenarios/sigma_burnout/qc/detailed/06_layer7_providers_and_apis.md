@@ -48,3 +48,42 @@ Pour les membres hybrides de la Voie 1 et en transition vers la Voie 2 :
 | :--- | :--- | :--- |
 | **Havre juridique des *corvées* rotatives et de l'entraide réciproque** | • **Association non dotée de la personnalité morale (*art. 2186, 2267–2279 C.c.Q.*)** et **OBNL Partie III (*RLRQ, c. C-38*)**<br>• **Coopérative de solidarité (*Loi sur les coopératives*, *RLRQ, c. C-67.2* et *Loi sur l'économie sociale*, *RLRQ, c. E-1.1.1*)**<br>• Modèles éprouvés du **Réseau des Accorderies** (échange horizontal hors marché) et d'**Équijustice** | En imposant `domesticCareTokenMinting == 0` (`0` jeton ni rémunération marchande pour l'entretien domestique ou le soin) et en garantissant le plancher inconditionnel $B_{\mathrm{baseline}} = 10\,000\,\mathrm{bp}$ quel que soit le volume d'heures, les *corvées* de ruelle et de cuisine ne peuvent jamais être requalifiées en travail salarié. |
 | **Quarantaine absolue des données somatiques et de santé (`zeroOutboundSomaticDataVerified`)** | • **`Loi 25` (*RLRQ, c. P-39.1* — renseignements personnels sensibles de santé)**<br>• **Charte québécoise (*RLRQ, c. C-12*, art. 5 vie privée et art. 9 secret professionnel)** | Les ressentis subjectifs en $R_0$ ne quittent jamais la RAM volatile de l'appareil ; les états 1 bit de `RestIntent` et `CareLeaveDeclarationIntent` sont bloqués par le pare-feu de schéma de `l6_l7.sock`. À la **Porte 5**, `col-adversaryd` certifie que zéro donnée somatique ou de repos n'a franchi vers la Couche 7. |
+
+
+---
+
+## 3. BOM Stade I des capteurs homéostatiques (`VLAN 30`, zéro capture vocale) (`v3.5`)
+
+| Unité matérielle | Spécification Stade I sur étagère | Coût / Puissance | Garantie constitutionnelle de vie privée et sécurité |
+| :--- | :--- | :--- | :--- |
+| **Loquet physique de sanctuaire** | Verrou bois/laiton + capteur magnétique reed `NC/NO` sur GPIO filaire (`ESP32-C6`/`STM32`, radio coupée dans la chambre) | `< 15 $` · `0 mW` RF | Émet 1 bit `STEWARD_UNAVAILABLE_RESTING` en `< 50 ms` ; abaisse le bruit de couloir à `<= 3 800 cB`. |
+| **Station `WBGT` globe noir et vent** | Globe cuivre noir mat `150 mm` + `DS18B20` + `SHT45` + anémomètre câblé sur `VLAN 30` | `< 35 $` · `< 500 mW` | Pilote l'inversion aube/crépuscule (`>= 301 150 mK`) et les arrêts matériels `priority: 995` (`>= 305 150 mK` / `<= 233 150 mK`). |
+| **Sonomètre de limite `cB` sans voix** | Intégrateur SPL RMS matériel (`I2S` tronqué en scalaire entier `cB` toutes les `5 s`) | `< 20 $` · `< 300 mW` | Physiquement incapable d'enregistrer ou transmettre une onde vocale (`audioOrVideoTranscriptBytes == 0`). |
+
+---
+
+## 4. Table déterministe des verrous thermiques `WBGT` et grand froid (`mK`) + Congés statutaires québécois (`CNESST`/`RQAP`/`LNT`)
+
+| Plage thermique (`int64_t` `mK`) | Équivalent courant | Action obligatoire Couche 2 / Couche 4 (`0 bp` pénalité) |
+| :--- | :--- | :--- |
+| **`WBGT < 298 150 mK`** | `< 25,0 °C WBGT` | Horaire extérieur nominal (`<= 15 h/sem`). |
+| **`298 150 <= WBGT < 301 150 mK`** | `25,0–28,0 °C WBGT` | Pause obligatoire `15 min` à l'ombre + `>= 750 mL/h` d'hydratation par heure. |
+| **`301 150 <= WBGT < 305 150 mK`** | `28,0–32,0 °C WBGT` | **Inversion aube/crépuscule** (`04 h 30–09 h 30`, `17 h 30–21 h 30`) + sieste ombragée. |
+| **`WBGT >= 305 150 mK`** | `>= 32,0 °C WBGT` | **Arrêt matériel Couche 2 (`priority: 995`)** suspendant tout travail extérieur non vital ; ouvre le refuge frais `Upsilon`. |
+| **`Refroidissement éolien <= 243 150 mK`** | `<= -30,0 °C` | Exposition extérieure en binôme obligatoire limitée à `<= 20 min` (`soloSubZeroExposureBanned == true`). |
+| **`Refroidissement éolien <= 233 150 mK`** | `<= -40,0 °C` | **Arrêt matériel Couche 2 (`priority: 995`)** suspendant toute tâche extérieure non vitale ; ouvre refuge chauffé. |
+
+* **Carapace québécoise des congés statutaires :** Couple le Congé de soin à double gel au **`RQAP`** (*Régime québécois d'assurance parentale*), à la **`CNESST`** (prévention des risques psychosociaux et ergonomiques), aux congés maladie/famille de la **`LNT`** (`RLRQ c. N-1.1`) et aux prestations de maladie/proche aidant de l'`AE` — versés à `100 %` dans le compte personnel `R0` sans aucune fuite somatique de `VLAN 30`.
+
+---
+
+## 5. Six manuels de résistance contre l'épuisement et les crises humaines
+
+| Crise réelle | Protocole automatisé et convivial immédiat | Invariant vérifié |
+| :--- | :--- | :--- |
+| **1. Spirale du fondateur martyr solitaire** *(ex. `Oasis` `SOLO_SPARK_HARD`)* | `Sigma` bloque toute expansion `> 15 h/sem` et coupe les ventes Couche 7 (`TIER_2`/`TIER_3`) avant l'effondrement ; priorise le compagnonnage `Kappa` (`k >= 3`) ou l'hibernation digne (`TIER_4`). | `commercialExportsShedBeforeCareOrRest == true`. |
+| **2. Vague grippale hivernale / crise familiale simultanée** | Disponibilité `< 5 000 bp` $\to$ bascule automatique `TIER_3_ESSENTIAL_HEARTH_ONLY` (mijotés uniques, zéro chantier) + appel sans gêne à l'essaim de relève `Scénario Pi`. | `baselineSurvivalProtectedDuringShedding == true`. |
+| **3. Surcharge sensorielle ou exécutive neurodivergente** | 1 geste sur *Mode sensoriel calme* ou Loquet de sanctuaire coupe `100 %` des alertes, impose `<= 300 cB` et libère les tâches via `UNCLAIM_GUILT_FREE` sans justification ni diagnostic. | `clinicalDiagnosisPublicExposureCount == 0`. |
+| **4. Dôme de chaleur humide (`>= 32 °C`) ou gel `-40 °C`** | Couche 2 `priority: 995` arrête immédiatement le travail extérieur quelles que soient les livraisons ; active les salles tempérées de ***Refuge*** (`Upsilon`). | `wbgtHardStopThresholdMk == 305150` / `233150`. |
+| **5. Dérive de charge mentale invisible (soin / administration)** | Audit mensuel intégrant menus, rondes aînés, médiation `Psi` et dossiers ***Égide*** (`Épsilon`) au même plafond `<= 4 000 bp` que les métiers manuels. | `invisibleCareMentalLoadCountedInDispersion == true`. |
+| **6. Culpabilisation sociale ou retour de la culture de surmenage** | Signal aveugle $k \ge 5$ vers `Scénario Psi` redistribuant structurellement les rôles tout en réaffirmant l'immunité constitutionnelle du repos sans explication. | `civicBaselinePenaltyBp == 0`. |

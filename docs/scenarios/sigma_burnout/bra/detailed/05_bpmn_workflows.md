@@ -48,3 +48,48 @@ Executa em sequência estrita no `col-execd`:
 4. `Gate4_ReleaseSanctuaryLeases` (devolve as concessões de `3.800 cB` / `300 cB` ao Hipervisor do Nó Envolvente e desvincula os pinos GPIO dos ferrolhos de porta);
 5. `Gate5_TeardownL7AndVerifyZeroSomaticLeak` (encerra pedidos `INSS`/`GPO` no `col-adversaryd` via `l6_l7.sock` com custo recorrente $\text{R\$ } 0{,}00$ e emite prova criptográfica de zero vazamento de dados somáticos sob a `LGPD`);
 6. `Gate6_ZeroizeR0AndKms` (destruição física em `< 100 ms` dos buffers voláteis em $R_0$ e das chaves locais no `col-kmsd`).
+
+
+---
+
+## 4. Fluxo BPMN 2.0 de Corte Automático de Carga em 5 Níveis, Escudo Cognitivo & Intertravamento `WBGT`/Polar (`v3.5`)
+
+```mermaid
+flowchart TD
+    Watch["Pulso Homeostático Contínuo (VLAN 30)\nDisponibilidade Ativa (bp) + WBGT / Frio (mK)\nTetos Cognitivos em RAM R0 (0 Diagnósticos)"]
+    Thermal{"WBGT >= 305.150 mK (32 C)\nOU Vento Frio <= 233.150 mK (-40 C)?"}
+    L2Stop["Parada Rígida Camada 2 (priority: 995)\nSuspende Todo Trabalho Externo Não Vital\nAbre Refúgio Térmico Upsilon (0 Penalidade)"]
+    Drop{"Disponibilidade Ativa < 6.500 bp?"}
+    Shed["Corte Automático de Carga (Nível 2 -> Nível 4)\nPausa Comercial L7 Phi_t & Obras PRIMEIRO\nGama em Caldeirão Único | Chama Alívio Pi"]
+    Calm["Homeostase Estável (Nível 0/1)\n<= 4.000 bp por Guardião (Incl. Cuidado Invisível)\n<= 3 Trocas de Contexto/Dia | Janela 24h"]
+
+    Watch --> Thermal
+    Thermal -->|Sim| L2Stop
+    Thermal -->|Não| Drop
+    Drop -->|Sim| Shed
+    Drop -->|Não| Calm
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_SigmaHomeostaticLoadSheddingAndWbgt_v35_BR"
+                  targetNamespace="https://w3id.org/collective/v1/sigma/bpmn">
+  <bpmn:process id="SigmaHomeostaticLoadSheddingAndWbgtProcess" name="Homeostase Onda A: Corte de Carga em 5 Niveis, Ritmo Cognitivo &amp; Intertravamento WBGT/Polar" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" commercialExportsShedBeforeCareOrRest="true" baselineSurvivalProtectedDuringShedding="true" invisibleCareMentalLoadCountedInDispersion="true" clinicalDiagnosisPublicExposureCount="0" maxConcurrentContextSwitchesPerDay="3" asyncDefaultResponseWindowSec="86400" wbgtHardStopThresholdMk="305150" coldHardStopThresholdMk="233150" soloSubZeroExposureBanned="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_HomeostaticTelemetryPulse" name="Receber Disponibilidade Ativa (bp) &amp; Telemetria Local WBGT/Vento Frio (mK)" />
+    <bpmn:serviceTask id="Task_Evaluate_ThermalHardInterlock" name="Guarda Camada 2 (priority 995): Impor Parada Externa WBGT &gt;=305150 mK / Frio &lt;=233150 mK &amp; Inversao de Turnos" col:daemon="col-telemetryd" />
+    <bpmn:serviceTask id="Task_Execute_5TierPodLoadShedding" name="Contracao Automatica L4: Pausar Comercial L7 Epsilon &amp; Obras Primeiro, Preservar Lareira/Clinica &amp; Acionar Alivio Pi" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Enforce_CognitiveAndInvisibleLoadCaps" name="Escudo Volatil R0: Limitar &lt;=3 Trocas/Dia, Janela 24h &amp; Contar Cuidado Invisivel no Teto &lt;=4000 bp" col:daemon="col-commonsd" />
+    <bpmn:endEvent id="End_HomeostasisPreserved" name="Homeostase Biologica e Cognitiva Preservada sem Culpa &amp; sem Perda do Piso B=1" />
+
+    <bpmn:sequenceFlow id="sg1" sourceRef="Start_HomeostaticTelemetryPulse" targetRef="Task_Evaluate_ThermalHardInterlock" />
+    <bpmn:sequenceFlow id="sg2" sourceRef="Task_Evaluate_ThermalHardInterlock" targetRef="Task_Execute_5TierPodLoadShedding" />
+    <bpmn:sequenceFlow id="sg3" sourceRef="Task_Execute_5TierPodLoadShedding" targetRef="Task_Enforce_CognitiveAndInvisibleLoadCaps" />
+    <bpmn:sequenceFlow id="sg4" sourceRef="Task_Enforce_CognitiveAndInvisibleLoadCaps" targetRef="End_HomeostasisPreserved" />
+  </bpmn:process>
+</bpmn:definitions>
+```

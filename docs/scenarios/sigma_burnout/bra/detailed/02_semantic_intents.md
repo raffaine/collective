@@ -43,3 +43,95 @@ onde:
 ## 4. Intenção 4: `SigmaNodeDecommissionIntent` (Transição em 6 Portões Segura contra Burnout)
 
 Impõe via `SHACL` que nenhum núcleo ou instalação possa ser encerrado ou fundido (`CELLULAR_NODE_MERGER`) sem comprovar: (1) `"sigma:activeCareLeavesTransferred": true` (100% das Licenças-Cuidado ativas e entregas de marmitas $B_{\mathrm{baseline}}$ transferidas para `successorNodeDid`); (2) `"sigma:openAutomationQuestsMigrated": true` (missões abertas de automação migradas para a forja regional sem deixar tarefas órfãs); e (3) `"sigma:zeroOutboundSomaticDataVerified": true` (zero vazamento de dados somáticos pelo `l6_l7.sock`), concluindo com a zeroização das chaves locais em `60 ms` ($\le 100\,\mathrm{ms}$).
+
+
+---
+
+## 5. Intenções de Ritmo Cognitivo/Sensorial, Corte de Carga em 5 Níveis & Intertravamento `WBGT`/Polar (`v3.5`)
+
+### 5.1 `PodLoadSheddingTransitionIntent` & `CognitiveSensoryPacingIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "activeStewardAvailabilityRatioBp": "col:activeStewardAvailabilityRatioBp",
+    "targetLoadSheddingTier": "col:targetLoadSheddingTier",
+    "commercialExportsShedBeforeCareOrRest": "col:commercialExportsShedBeforeCareOrRest",
+    "baselineSurvivalProtectedDuringShedding": "col:baselineSurvivalProtectedDuringShedding",
+    "suspendedDiscretionaryModules": "col:suspendedDiscretionaryModules",
+    "preservedEssentialModules": "col:preservedEssentialModules",
+    "piReliefSwarmRequested": "col:piReliefSwarmRequested",
+    "cognitiveSensoryPacing": "col:cognitiveSensoryPacing",
+    "maxConcurrentContextSwitchesPerDay": "col:maxConcurrentContextSwitchesPerDay",
+    "asyncDefaultResponseWindowSec": "col:asyncDefaultResponseWindowSec",
+    "quietSensoryWorkZoneCeilingCb": "col:quietSensoryWorkZoneCeilingCb",
+    "lightingFlickerModulationBp": "col:lightingFlickerModulationBp",
+    "invisibleCareMentalLoadCountedInDispersion": "col:invisibleCareMentalLoadCountedInDispersion",
+    "clinicalDiagnosisPublicExposureCount": "col:clinicalDiagnosisPublicExposureCount"
+  },
+  "intentId": "urn:uuid:5160a000-sigm-4000-shed-000000000035",
+  "intentType": "PodLoadSheddingTransitionIntent",
+  "activeStewardAvailabilityRatioBp": 4200,
+  "targetLoadSheddingTier": "LOAD_SHED_TIER_3_ESSENTIAL_HEARTH_ONLY",
+  "commercialExportsShedBeforeCareOrRest": true,
+  "baselineSurvivalProtectedDuringShedding": true,
+  "suspendedDiscretionaryModules": [
+    "epsilon_l7_commercial_invoicing",
+    "xi_new_construction_expansions",
+    "alpha_non_essential_batch_fab",
+    "gamma_multi_course_bakery_menu"
+  ],
+  "preservedEssentialModules": [
+    "gamma_one_pot_hearth_and_pantry_staples",
+    "chi_clinical_and_steady_light_care",
+    "delta_childcare_and_phi_elder_rounds",
+    "upsilon_and_beta_life_safety_utilities"
+  ],
+  "piReliefSwarmRequested": true,
+  "cognitiveSensoryPacing": {
+    "maxConcurrentContextSwitchesPerDay": 2,
+    "asyncDefaultResponseWindowSec": 86400,
+    "quietSensoryWorkZoneCeilingCb": 4000,
+    "lightingFlickerModulationBp": 50,
+    "invisibleCareMentalLoadCountedInDispersion": true,
+    "clinicalDiagnosisPublicExposureCount": 0
+  }
+}
+```
+
+### 5.2 `WbgtAndColdInterlockEventIntent` (`WbgtPhysiologicalInterlockV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "biomeProfileId": "col:biomeProfileId",
+    "measuredWbgtMk": "col:measuredWbgtMk",
+    "measuredWindChillMk": "col:measuredWindChillMk",
+    "wbgtHardStopThresholdMk": "col:wbgtHardStopThresholdMk",
+    "coldHardStopThresholdMk": "col:coldHardStopThresholdMk",
+    "triggeredInterlockAction": "col:triggeredInterlockAction",
+    "layer2PreemptionPriority": "col:layer2PreemptionPriority",
+    "soloSubZeroExposureBanned": "col:soloSubZeroExposureBanned",
+    "civicBaselinePenaltyBp": "col:civicBaselinePenaltyBp"
+  },
+  "intentId": "urn:uuid:5160a000-sigm-4000-wbgt-000000000035",
+  "intentType": "WbgtAndColdInterlockEventIntent",
+  "biomeProfileId": "BIOME-08",
+  "measuredWbgtMk": 305400,
+  "measuredWindChillMk": 314150,
+  "wbgtHardStopThresholdMk": 305150,
+  "coldHardStopThresholdMk": 233150,
+  "triggeredInterlockAction": "LAYER_2_HARD_OUTDOOR_WORK_STOP_AND_COOLING_REFUGE",
+  "layer2PreemptionPriority": 995,
+  "soloSubZeroExposureBanned": true,
+  "civicBaselinePenaltyBp": 0
+}
+```

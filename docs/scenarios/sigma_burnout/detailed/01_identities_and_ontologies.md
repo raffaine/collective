@@ -190,3 +190,30 @@ In legacy workplaces, if three workers in a row quit or drop a back-breaking cho
   ]
 }
 ```
+
+
+---
+
+## 4. Cognitive/Sensory Pacing, 5-Tier Automatic Load-Shedding & `WBGT`/Polar Interlock Ontologies (`v3.5`)
+
+1. **`CognitiveAndSensoryHomeostasisProfileV50` (Volatile `R0` RAM Only):** Protects neurodivergent, recovering, and everyday stewards against cognitive fragmentation and sensory overload without exposing clinical diagnoses (`clinicalDiagnosisPublicExposureCount == 0`). Enforces `maxConcurrentContextSwitchesPerDay <= 3`, `asyncDefaultResponseWindowSec >= 86400`, `quietSensoryWorkZoneCeilingCb <= 4200`, `lightingFlickerModulationBp <= 100`, and `invisibleCareMentalLoadCountedInDispersion == true`.
+2. **`PodHomeostasisAndLoadSheddingStateMachineV50`:** Defines the 5 automatic pod contraction tiers (`LOAD_SHED_TIER_0_ABUNDANCE`, `LOAD_SHED_TIER_1_STEADY_CRUISE`, `LOAD_SHED_TIER_2_TRIM_DISCRETIONARY`, `LOAD_SHED_TIER_3_ESSENTIAL_HEARTH_ONLY`, `LOAD_SHED_TIER_4_HIBERNATION_AND_PI_RELIEF`) enforcing `commercialExportsShedBeforeCareOrRest == true` and `baselineSurvivalProtectedDuringShedding == true`.
+3. **`WbgtPhysiologicalInterlockV50`:** Deterministic integer millikelvin (`mK`) thermal-physiological envelope: `wbgtShadeBreakThresholdMk == 298150` (`25 °C`), `wbgtShiftInversionThresholdMk == 301150` (`28 °C`), `wbgtHardStopThresholdMk == 305150` (`32 °C`, Layer 2 `priority: 995`), `coldBuddyPairThresholdMk == 243150` (`-30 °C`), and `coldHardStopThresholdMk == 233150` (`-40 °C`).
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix sigma: <https://w3id.org/collective/sigma/> .
+
+sigma:HomeostasisLoadSheddingShape a sh:NodeShape ;
+    sh:targetClass col:PodHomeostasisAndLoadSheddingStateMachineV50 ;
+    sh:property [ sh:path col:commercialExportsShedBeforeCareOrRest ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:baselineSurvivalProtectedDuringShedding ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:invisibleCareMentalLoadCountedInDispersion ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:clinicalDiagnosisPublicExposureCount ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:maxConcurrentContextSwitchesPerDay ; sh:datatype xsd:long ; sh:maxInclusive 3 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:asyncDefaultResponseWindowSec ; sh:datatype xsd:long ; sh:minInclusive 86400 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:wbgtHardStopThresholdMk ; sh:datatype xsd:long ; sh:maxInclusive 305150 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:soloSubZeroExposureBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

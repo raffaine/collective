@@ -31,3 +31,30 @@ Operando sobre o motor ontológico de 6 etapas do Cenário Zero e os invariantes
 3. **Etapa 5 e 5B — Descompilação Ascendente de *Semantic Diff* Convertendo Fadiga em Automação (`D1`, `D6`, `D7`):** Quando uma tarefa atinge `ergonomicDropCounter >= 3` devoluções `UNCLAIM_GUILT_FREE` ou uma máquina de Estágio I sofre paradas cegas repetidas, o `col-execd` **descompila o atrito para cima (`L4` $\to$ `L6`) em um Cartão de Diff Semântico** que já preenche automaticamente uma **`DrudgeryAutomationQuestIntent`** para a oficina do `Cenário Alfa` construir um lavador rotativo de raízes em inox ou instalar um **Kit de Retrofit Híbrido de Estágio II**.
 
 *(O pacote completo `context_sigma_homeostasis_v32.jsonld` e as formas declarativas `shacl_sigma_homeostasis_v32.jsonld` encontram-se na [Seção 3 da especificação em inglês](../../detailed/01_identities_and_ontologies.md)).*
+
+
+---
+
+## 3. Ontologias de Ritmo Cognitivo/Sensorial, Corte de Carga em 5 Níveis & Intertravamento `WBGT`/Polar (`v3.5`)
+
+1. **`CognitiveAndSensoryHomeostasisProfileV50` (Somente RAM Volátil `R0`):** Protege guardiões neurodivergentes, em recuperação e cotidianos contra fragmentação cognitiva e sobrecarga sensorial sem jamais expor diagnósticos clínicos (`clinicalDiagnosisPublicExposureCount == 0`). Impõe `maxConcurrentContextSwitchesPerDay <= 3`, `asyncDefaultResponseWindowSec >= 86400`, `quietSensoryWorkZoneCeilingCb <= 4200`, `lightingFlickerModulationBp <= 100` e `invisibleCareMentalLoadCountedInDispersion == true`.
+2. **`PodHomeostasisAndLoadSheddingStateMachineV50`:** Define os 5 níveis automáticos de contração graciosa (`LOAD_SHED_TIER_0_ABUNDANCE` .. `LOAD_SHED_TIER_4_HIBERNATION_AND_PI_RELIEF`) garantindo `commercialExportsShedBeforeCareOrRest == true` e `baselineSurvivalProtectedDuringShedding == true`.
+3. **`WbgtPhysiologicalInterlockV50`:** Tabela inteira em milikelvins (`mK`): pausa à sombra `298150` (`25 °C`), inversão de turnos `301150` (`28 °C`), parada rígida `305150` (`32 °C`, Camada 2 `priority: 995`), dupla polar `243150` (`-30 °C`) e parada polar `233150` (`-40 °C`).
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix sigma: <https://w3id.org/collective/sigma/> .
+
+sigma:HomeostasisLoadSheddingShape a sh:NodeShape ;
+    sh:targetClass col:PodHomeostasisAndLoadSheddingStateMachineV50 ;
+    sh:property [ sh:path col:commercialExportsShedBeforeCareOrRest ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:baselineSurvivalProtectedDuringShedding ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:invisibleCareMentalLoadCountedInDispersion ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:clinicalDiagnosisPublicExposureCount ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:maxConcurrentContextSwitchesPerDay ; sh:datatype xsd:long ; sh:maxInclusive 3 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:asyncDefaultResponseWindowSec ; sh:datatype xsd:long ; sh:minInclusive 86400 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:wbgtHardStopThresholdMk ; sh:datatype xsd:long ; sh:maxInclusive 305150 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:soloSubZeroExposureBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

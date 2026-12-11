@@ -40,3 +40,23 @@ Scenario Sigma enforces three exact mathematical protections over $V_i(t)$ so th
 In Scenario Sigma, every private bedroom or recovery suite holds a **Personal Sanctuary Quiet Shield** (`EnvelopingBoundaryLeaseV50`) inside the building's **Enveloping Node Hypervisor** (`Scenario Zeta`/`Tau`):
 * **Fast-Path Sanctuary Preemption (`priority: 980`):** When a steward slides their physical wooden-and-brass **Sanctuary Door Latch** closed, the local reed switch signals the building hypervisor to drop the adjacent corridor and party-wall acoustic ceiling to $\le 3{,}800\,\mathrm{cB}$ ($\le 300\,\mathrm{cB}$ interior target) and mutes $100\%$ of non-life-safety notifications. Only a genuine **Layer 2 Life-Safety Hazard (`priority: 999` — fire, smoke, structural flood, or clinical trauma)** can override a closed Sanctuary Latch.
 * **Slow-Path Semantic Diff Precedent Compilation:** If early-morning delivery trikes (`Scenario Beta`) or workshop compressors (`Scenario Alpha`) repeatedly disturb a night-shift paramedic's daytime `RestShield` lease, `col-execd` decompiles a **Layer 6 Semantic Diff** ballot proposing a compiled diurnal routing precedent around the resting steward's wing.
+
+
+---
+
+## 4. Five-Tier Automatic Load-Shedding Authority, Invisible Mental-Load Equity & Zero-Guilt Immunity (`v3.5`)
+
+### 4.1 Deterministic Five-Tier Pod Contraction Ladder (`PodHomeostasisAndLoadSheddingStateMachineV50`)
+When steward availability drops—whether during a winter flu wave, a family care crisis, or a `SOLO_SPARK_HARD` Day-0 start (`Scenario Zero` / `Oasis`)—Layer 4 executes automatic contraction **with zero meeting overhead and zero guilt**:
+
+| Load-Shedding Tier | Active Steward Availability (`bp`) | Automatic Actions (No Ballot Required) | Strictly Protected Baseline |
+| :--- | :---: | :--- | :--- |
+| **`LOAD_SHED_TIER_0_ABUNDANCE`** | `>= 8,500 bp` | Full multi-guild craft, `Lambda` festivals (*Revel*), `D_t` upgrades, capped L7 exports ($\Phi_t$). | `<= 15 hr/wk` routine cap & `<= 4,000 bp` share. |
+| **`LOAD_SHED_TIER_1_STEADY_CRUISE`** | `6,500–8,499 bp` | Normal operations; non-urgent `D_t` expansion quests queue cleanly until staffing returns. | Full hearth, care, clinic, and transit rhythm. |
+| **`LOAD_SHED_TIER_2_TRIM_DISCRETIONARY`** | `5,000–6,499 bp` | **Pauses Layer 7 commercial exports first (`commercialExportsShedBeforeCareOrRest == true`)**, defers new `Xi`/`Alpha` builds. | `100%` of internal node meals, care, and rest shields. |
+| **`LOAD_SHED_TIER_3_ESSENTIAL_HEARTH_ONLY`** | `3,000–4,999 bp` | Switches `Gamma` to one-pot batch stews/pantry staples; dispatches zero-shame `Scenario Pi` relief swarm request; locks `maxConcurrentContextSwitchesPerDay <= 2`. | `Chi` clinic, `Delta` childcare, `Phi` elders, `B=1` food/utilities. |
+| **`LOAD_SHED_TIER_4_HIBERNATION_AND_PI_RELIEF`** | `< 3,000 bp` | Places node in protective hibernation; sister `Pi` nodes cover dependent tiffins, elder rounds, and `Epsilon` statutory deadlines (`SHELL-07` continuity). | Zero orphaned dependents; zero lone-martyr collapse. |
+
+### 4.2 Invisible Mental-Load Accounting & Zero-Guilt Peer-Shaming Immunity
+1. **Invisible Coordination Counts Equally (`invisibleCareMentalLoadCountedInDispersion == true`):** Meal planning, elder check-in scheduling, conflict holding (`Psi`), `Epsilon` *Aegis* legal paperwork, and childcare coordination count toward the exact same `<= 4,000 bp` single-steward concentration ceiling as carpentry or foundry work—preventing quiet burnout of caregivers and organizers.
+2. **Constitutional Immunity Against Guilt-Tripping (`Scenario Psi` Coupling):** Asking a resting steward for medical proof during ordinary `RestIntent`, hinting that they "abandoned the shift," or glorifying 60-hour "heroic founder" martyrdom violates Layer 5 homeostasis—feeding a blinded $k \ge 5$ `Scenario Psi` structural friction signal that triggers automatic role redistribution rather than interpersonal shaming.

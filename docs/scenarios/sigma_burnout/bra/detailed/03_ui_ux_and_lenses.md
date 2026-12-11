@@ -93,3 +93,32 @@ A arquitetura de interfaces do Cenário Sigma obedece a duas leis cardeais ratif
 |   [ Inspecionar Curva Oasis de Dispersão de Carga ]   [ Ratificar Evolução ]      |
 +-----------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 5. Lente 5: Lousa *Luz Constante* & Corte Automático de Carga em 5 Níveis (`/l6/sigma/load-shed`, `v3.5`)
+
+Conectando `Cenário Qui` (*Luz Constante*), `Cenário Épsilon` (*Égide* teto `<= 8.000 bp`) e `Cenário Zero` (`Oasis` `SOLO_SPARK_HARD`), esta lousa E-Ink / HTML5 exibe apenas a **contração estrutural do núcleo — jamais placares de estresse individual**:
+
+```text
++-----------------------------------------------------------------------------------+
+| [COLETIVO L6] SIGMA — LUZ CONSTANTE & CORTE DE CARGA EM 5 NÍVEIS           [v3.5] |
++-----------------------------------------------------------------------------------+
+| POSTURA     : [ NÍVEL 3 — APENAS LAREIRA ESSENCIAL ] (Disponibilidade: 4.200 bp)  |
+| TÉRMICO     : WBGT 299.150 mK (26,0 C) -> Pausa de 15 min à Sombra/Água ATIVA     |
++-----------------------------------------------------------------------------------+
+| PAUSADOS AUTOMATICAMENTE PRIMEIRO (Zero Culpa | Comercial Phi_t Cortado Antes):   |
+|  • Faturamento Comercial L7 Épsilon (Padaria / Entregas / SaaS) [ PAUSADO ]       |
+|  • Obras Novas Ksi & Fabricação Não Essencial Alfa              [ PAUSADO ]       |
+|  • Cardápio Gama -> Caldeirão Único / Despensa Simples          [ ATIVO   ]       |
++-----------------------------------------------------------------------------------+
+| 100% PROTEGIDOS (Piso B=1 Intacto | Enxame de Alívio Pi Acionado):                |
+|  • Comida & Marmitas Gama          | Clínica Qui & Rodas Luz Constante            |
+|  • Infância Delta & Idosos Phi     | Utilidades Vitais Upsilon / Beta             |
++-----------------------------------------------------------------------------------+
+| ESCUDO COGNITIVO R0 (Somente RAM | 0 Diagnósticos Expostos):                      |
+|  Trocas de Contexto Hoje: 1 / 3 Máx | Resposta Assíncrona: 24h | <= 40 dBA        |
+|  [ 1 Toque: Modo Sensorial Calmo ]   [ Pausar Minha Fila (Sem Explicação) ]       |
++-----------------------------------------------------------------------------------+
+```

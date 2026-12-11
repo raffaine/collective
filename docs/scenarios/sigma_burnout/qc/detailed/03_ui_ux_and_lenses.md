@@ -104,3 +104,32 @@ Visualise la **porte de cadence anti-épuisement** simulée sur `10 000 ticks` d
 ## 5. Lentille 4 : La lentille de déclassement sûr en 6 portes (`/l6/sigma/decommission`)
 
 Valide les 6 portes obligatoires avant toute fusion ou fermeture : (1) transfert intact à `100 %` des boucliers de congé-soin à double gel et repas `B_baseline` vers `successorNodeDid` ; (2) migration des quêtes ouvertes `DrudgeryAutomationQuestIntent` vers la forge `Alpha`/`Zéro` sans laisser aucune corvée orpheline sur une dernière personne isolée ; (3) instantané Couche 3 de Preuve de Garde et vérification `domesticCareTokenMinting == 0` ; (4) libération des baux `3 800 cB` / `300 cB` et déliaison GPIO des loquets ; (5) clôture des dossiers `RQAP`/`LNT`/`GPO` (`Phi_t = 0 CAD`) avec preuve cryptographique de **zéro fuite somatique** conforme à la *Loi 25* ; et (6) effacement matériel en `< 100 ms` des tampons volatils $R_0$ et clés `col-kmsd`.
+
+
+---
+
+## 6. Lentille 5 : Ardoise *Lumière Constante* et délestage automatique en 5 paliers (`/l6/sigma/load-shed`, `v3.5`)
+
+Reliant `Scénario Chi` (*Lumière Constante*), `Scénario Épsilon` (*Égide* plafond `<= 8 000 bp`) et `Scénario Zéro` (`Oasis` `SOLO_SPARK_HARD`), cette ardoise E-Ink / HTML5 affiche uniquement la **contraction structurelle du noyau — jamais de jauge de stress individuel** :
+
+```text
++-----------------------------------------------------------------------------------+
+| [COLLECTIF C6] SIGMA — LUMIÈRE CONSTANTE & DÉLESTAGE EN 5 PALIERS          [v3.5] |
++-----------------------------------------------------------------------------------+
+| POSTURE     : [ PALIER 3 — FOYER ESSENTIEL SEULEMENT ] (Disponibilité : 4 200 bp) |
+| THERMIQUE   : Refroidissement éolien 242 150 mK (-31 C) -> Binôme <= 20 min ACTIF |
++-----------------------------------------------------------------------------------+
+| SUSPENDUS AUTOMATIQUEMENT EN PREMIER (Zéro culpabilité | Commercial Phi_t d'abord)|
+|  • Facturation commerciale C7 Épsilon (Boulangerie / Livraison) [ EN PAUSE ]      |
+|  • Chantiers neufs Xi & Fabrication non essentielle Alpha       [ EN PAUSE ]      |
+|  • Menu multiple Gamma -> Soupe/Mijoté unique de garde-manger   [ ACTIF    ]      |
++-----------------------------------------------------------------------------------+
+| 100 % PRÉSERVÉS (Plancher B=1 intact | Essaim de relève Pi sollicité) :           |
+|  • Repas de base Gamma             | Clinique Chi et rondes Lumière Constante     |
+|  • Garde Delta et aînés Phi        | Services vitaux Upsilon / Beta               |
++-----------------------------------------------------------------------------------+
+| BOUCLIER COGNITIF R0 (RAM uniquement | 0 diagnostic exposé) :                     |
+|  Changements de contexte : 1 / 3 max | Délai asynchrone : 24 h | <= 40 dBA        |
+|  [ 1 geste : Mode sensoriel calme ]  [ Mettre ma file en pause (0 justification) ]|
++-----------------------------------------------------------------------------------+
+```

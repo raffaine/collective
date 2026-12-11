@@ -4,6 +4,15 @@ This log records why architectural changes were made across versions of `SCN-SIG
 
 ---
 
+## `v3.5` (2026-12-10) — Wave A Homeostatic Engineering Deep Dive: Cognitive/Sensory Pacing, 5-Tier Automatic Pod Load-Shedding, `WBGT`/Polar Interlocks & Crisis Runbooks
+* **What Changed:** Elevated `Scenario Sigma` across all 24 tri-locale files (`README.md`, `bra/README.md`, `qc/README.md`, and all 7 `detailed/`, `bra/detailed/`, and `qc/detailed/` modules) to address chronic burnout, cognitive/sensory overload, and martyr-volunteer collapse with full Wave A engineering rigor.
+* **Key Architectural Upgrades Recorded in `v3.5`:**
+  1. **Neurodivergent, Cognitive & Sensory Load Contracts (`CognitiveAndSensoryHomeostasisProfileV50`):** Volatile `R0` RAM-only pacing caps (`maxConcurrentContextSwitchesPerDay <= 3`, `asyncDefaultResponseWindowSec >= 86400`, `quietSensoryWorkZoneCeilingCb <= 4200`, `clinicalDiagnosisPublicExposureCount == 0`) plus mandatory accounting of invisible domestic/coordination/legal mental load under the `<= 4,000 bp` anti-martyrdom cap (`invisibleCareMentalLoadCountedInDispersion == true`).
+  2. **5-Tier Automatic Pod Load-Shedding State Machine (`PodHomeostasisAndLoadSheddingStateMachineV50`, `PodLoadSheddingTransitionIntent`, `/l6/sigma/load-shed`):** Automatic zero-guilt contraction (`TIER_0_ABUNDANCE` $\to$ `TIER_4_HIBERNATION_AND_PI_RELIEF`) shedding Layer 7 commercial exports ($\Phi_t$) and discretionary construction *first* (`commercialExportsShedBeforeCareOrRest == true`) while preserving `100%` of hearth staples, clinical care, child/elder rounds, and `B=1` baselines.
+  3. **Deterministic `WBGT` Heat & Polar Wind-Chill Interlocks (`WbgtPhysiologicalInterlockV50`, `SigmaHomeostaticLoadSheddingAndWbgtProcess`, `col:zeroFloatVerified="true"`):** Integer millikelvin Layer 2/4 lookup tables (`25 °C` hourly shade breaks, `28 °C` dawn/dusk shift inversion, `32 °C` `priority: 995` hard outdoor stop; mirrored by `-30 °C` buddy caps & `-40 °C` hard stops), Stage I sensor BOM (`< $15` door latch, `< $35` copper-globe `WBGT`, speech-incapable `cB` monitor), Québec `CNESST`/`RQAP`/`LNT` leave carapace, and 6 real-world anti-burnout crisis runbooks.
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprint 4 (`BIOME-08` × `NBIOME-03`/`04`): WBGT Dawn/Dusk Outdoor Shift Inversion (`WbgtDawnDuskShiftInversionIntent`)
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 4 surface extension `WbgtDawnDuskShiftInversionIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), enforcing pre-dawn/dusk outdoor shift inversion and zero-penalty shaded midday *siesta* whenever WBGT exceeds `301,150 mK` (`28 °C`).
 

@@ -40,3 +40,23 @@ Le Scénario Sigma verrouille trois garanties mathématiques exactes sur $V_i(t)
 Dans le Scénario Sigma, chaque chambre privée ou suite de rétablissement détient un **Bouclier de silence du sanctuaire personnel** (`EnvelopingBoundaryLeaseV50`) au sein de l'hyperviseur du triplex ou bâtiment (`Zeta`/`Tau`) :
 * **Voie rapide — Préemption de sanctuaire (`priority: 980`) :** Lorsqu'un résident ferme son **loquet de repos en bois et laiton**, le contact sec local ordonne à l'hyperviseur d'abaisser le plafond acoustique du couloir et du mur mitoyen à `<= 3 800 cB` (`<= 300 cB` à l'intérieur) et coupe `100 %` des notifications non vitales. Seul un **danger vital Couche 2 (`priority: 999` — incendie, fumée, fuite d'eau majeure, détresse clinique ou panne critique de chauffage sous `-20 °C`)** peut outrepasser un loquet fermé.
 * **Voie lente — Compilation de précédent par Diff sémantique :** Si des livraisons matinales en triporteur (`Beta`) ou des outils d'atelier (`Alpha`) dérangent répétitivement le sommeil de jour d'une secouriste de nuit (`Chi`), `col-execd` soumet un **Diff sémantique Couche 6** compilant une règle permanente d'itinéraire silencieux autour de son aile.
+
+
+---
+
+## 4. Échelle automatique de délestage en 5 paliers, charge mentale invisible et immunité contre la culpabilisation (`v3.5`)
+
+### 4.1 Échelle déterministe de contraction gracieuse (`PodHomeostasisAndLoadSheddingStateMachineV50`)
+Lorsque la disponibilité des gardiens baisse (vague grippale hivernale, crise familiale ou départ solitaire `SOLO_SPARK_HARD` dans `Oasis`), la Couche 4 contracte le nœud **automatiquement, sans réunion ni culpabilité** :
+
+| Palier de délestage | Disponibilité active (`bp`) | Actions automatiques (zéro scrutin requis) | Plancher strictement préservé |
+| :--- | :---: | :--- | :--- |
+| **`LOAD_SHED_TIER_0_ABUNDANCE`** | `>= 8 500 bp` | Activité complète, fêtes *Liesse* (`Lambda`), réductions $D_t$ et ventes plafonnées à $\Phi_t$. | Plafond `<= 15 h/sem` et part `<= 4 000 bp`. |
+| **`LOAD_SHED_TIER_1_STEADY_CRUISE`** | `6 500–8 499 bp` | Rythme nominal ; extensions non urgentes en file d'attente. | Cuisine, soins, garde et mobilité complets. |
+| **`LOAD_SHED_TIER_2_TRIM_DISCRETIONARY`** | `5 000–6 499 bp` | **Coupe d'abord le commercial Couche 7 (`commercialExportsShedBeforeCareOrRest == true`)** et reporte les chantiers `Xi`/`Alpha`. | `100 %` des repas internes, soins et boucliers de repos. |
+| **`LOAD_SHED_TIER_3_ESSENTIAL_HEARTH_ONLY`** | `3 000–4 999 bp` | `Gamma` bascule sur soupes/mijotés uniques ; appelle un essaim de relève `Pi` ; verrouille `<= 2` changements de contexte/jour. | Clinique `Chi`, garde `Delta`, aînés `Phi`, plancher `B=1`. |
+| **`LOAD_SHED_TIER_4_HIBERNATION_AND_PI_RELIEF`** | `< 3 000 bp` | Hibernation protectrice du nœud ; les nœuds sœurs `Pi` couvrent repas, rondes d'aînés et échéances ***Égide*** (`Épsilon`). | Aucun dépendant isolé ; aucun martyr solitaire. |
+
+### 4.2 Équité de la charge mentale invisible et immunité contre la culpabilisation
+1. **La coordination invisible compte autant (`invisibleCareMentalLoadCountedInDispersion == true`) :** Planification des repas, suivi des aînés, médiation (`Psi`), gestion juridique ***Égide*** (`Épsilon`) et garde d'enfants comptent dans le même plafond `<= 4 000 bp` que la menuiserie ou la fonderie.
+2. **Immunité constitutionnelle contre la pression sociale (`Scénario Psi`) :** Exiger un billet médical pour un repos ordinaire, culpabiliser un gardien en pause ou valoriser l'héroïsme des semaines de 60 h déclenche un signal structurel aveugle $k \ge 5$ vers `Scénario Psi` entraînant une redistribution des rôles.

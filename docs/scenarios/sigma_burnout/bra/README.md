@@ -183,3 +183,15 @@ Operando sobre o motor ontológico de 6 etapas do Cenário Zero, o Cenário Sigm
 ## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
 
 * **`BIOME-08` × `NBIOME-03`/`NBIOME-04` (Semiárido, Sertão, Caatinga & Desertos Hiperáridos) — Inversão de Turnos Externos por IBUTG/WBGT ao Amanhecer e Anoitecer (`WbgtDawnDuskShiftInversionIntent`):** Impõe `wbgtOutdoorShiftInversionRequired == true` sempre que o índice IBUTG/WBGT ultrapassa `301.150 mK` (`28 °C`), invertendo automaticamente trabalhos externos agrícolas, de alvenaria e logística para janelas de madrugada (`04:30–09:30`) e entardecer/noite, garantindo descanso obrigatório à sombra ao meio-dia (*sesta*) sem qualquer penalidade ao piso $B=1$ ou à reputação $R_i(t)$.
+
+
+---
+
+## 9. Motor de Engenharia Homeostática Onda A: Ritmo Cognitivo/Sensorial, Corte Automático de Carga em 5 Níveis & Intertravamentos Térmicos (`v3.5`)
+
+Como o esgotamento crônico, a fragmentação cognitiva e o colapso de voluntários-mártires constituem a principal praga da sociedade legada na Camada 7, o `Cenário Sigma` (`v3.5`) formaliza quatro camadas determinísticas de engenharia em [bra/detailed/](./bra/detailed/README.md):
+
+1. **Contratos Neurodivergentes, Cognitivos e Sensoriais (`CognitiveAndSensoryHomeostasisProfileV50`):** Mantidos estritamente em RAM volátil `R0` (zero rótulos diagnósticos expostos), limitando trocas de contexto diárias (`maxConcurrentContextSwitchesPerDay <= 3`), impondo janelas assíncronas calmas `>= 86.400 s` (`24 h`), zonas sensoriais silenciosas (`<= 4.200 cB`) e contabilizando o trabalho invisível de coordenação e cuidado no teto antimartírio `<= 4.000 bp` (`invisibleCareMentalLoadCountedInDispersion == true`) — em ponte com `Qui` (*Luz Constante*), `Delta` (*Desbravador*) e `Épsilon` (*Égide*).
+2. **Máquina Automática de Corte de Carga em 5 Níveis (`PodHomeostasisAndLoadSheddingStateMachineV50`):** Quando surtos de gripe, crises familiares ou inícios solitários (`Oasis` `SOLO_SPARK_HARD`) reduzem guardiões ativos, o nó alivia a carga **automaticamente e sem culpa** (`TIER_0` $\to$ `TIER_4`) — pausando exportações comerciais ($\Phi_t$) e obras *primeiro*, preservando `100%` da clínica, cuidado infantil/idoso e piso vital `B=1`.
+3. **Intertravamentos Térmicos Determinísticos `IBUTG`/`WBGT` & Frio Polar (`WbgtPhysiologicalInterlockV50`):** Tabelas inteiras em milikelvins escalonando pausas à sombra (`>= 298.150 mK` / `25 °C`), inversão de turnos amanhecer/anoitecer (`>= 301.150 mK` / `28 °C`), parada rígida `priority: 995` em `>= 305.150 mK` (`32 °C WBGT`) e espelho polar de proteção contra congelamento (`<= 243.150 mK` / `-30 °C` e `<= 233.150 mK` / `-40 °C`).
+4. **BOM Estágio I de Sensores & 6 Manuais de Crise Humana:** Hardware acessível de prateleira (trava magnética de santuário, globo negro `WBGT` de cobre, medidor `cB` incapaz de gravar voz) e protocolos contra espiral de martírio solitário, cascatas de gripe, sobrecarga neurodivergente, ondas de calor úmido extremo, carga invisível e coerção social por culpa.

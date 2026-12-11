@@ -152,3 +152,48 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 4. Flux BPMN 2.0 de délestage automatique en 5 paliers, bouclier cognitif et verrous `WBGT`/polaire (`v3.5`)
+
+```mermaid
+flowchart TD
+    Watch["Impulsion homéostatique continue (VLAN 30)\nDisponibilité active (bp) + WBGT / Refroidissement éolien (mK)\nPlafonds cognitifs en RAM R0 (0 diagnostic)"]
+    Thermal{"WBGT >= 305 150 mK (32 C)\nOU Vent froid <= 233 150 mK (-40 C) ?"}
+    L2Stop["Arrêt matériel Couche 2 (priority : 995)\nStoppe tout travail extérieur non vital\nOuvre refuge thermique Upsilon (0 pénalité)"]
+    Drop{"Disponibilité active < 6 500 bp ?"}
+    Shed["Délestage automatique (Palier 2 -> Palier 4)\nCoupe commercial C7 Phi_t et chantiers EN PREMIER\nGamma en mijoté unique | Appelle relève Pi"]
+    Calm["Homéostasie stable (Palier 0/1)\n<= 4 000 bp par gardien (soin invisible inclus)\n<= 3 changements contexte/jour | Délai 24 h"]
+
+    Watch --> Thermal
+    Thermal -->|Oui| L2Stop
+    Thermal -->|Non| Drop
+    Drop -->|Oui| Shed
+    Drop -->|Non| Calm
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_SigmaHomeostaticLoadSheddingAndWbgt_v35_QC"
+                  targetNamespace="https://w3id.org/collective/v1/sigma/bpmn">
+  <bpmn:process id="SigmaHomeostaticLoadSheddingAndWbgtProcess" name="Homeostasie Vague A : Delestage 5 paliers, rythme cognitif et verrous WBGT/polaire" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" commercialExportsShedBeforeCareOrRest="true" baselineSurvivalProtectedDuringShedding="true" invisibleCareMentalLoadCountedInDispersion="true" clinicalDiagnosisPublicExposureCount="0" maxConcurrentContextSwitchesPerDay="3" asyncDefaultResponseWindowSec="86400" wbgtHardStopThresholdMk="305150" coldHardStopThresholdMk="233150" soloSubZeroExposureBanned="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_HomeostaticTelemetryPulse" name="Recevoir disponibilite active (bp) et telemetrie locale WBGT/vent froid (mK)" />
+    <bpmn:serviceTask id="Task_Evaluate_ThermalHardInterlock" name="Garde Couche 2 (priority 995) : Imposer arret exterieur WBGT &gt;=305150 mK / froid &lt;=233150 mK et inversion" col:daemon="col-telemetryd" />
+    <bpmn:serviceTask id="Task_Execute_5TierPodLoadShedding" name="Contraction auto C4 : Couper commercial C7 Epsilon et chantiers d'abord, preserver foyer/clinique et appeler Pi" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_Enforce_CognitiveAndInvisibleLoadCaps" name="Bouclier RAM R0 : Plafonner &lt;=3 changements/jour, delai 24 h et compter le soin invisible dans &lt;=4000 bp" col:daemon="col-commonsd" />
+    <bpmn:endEvent id="End_HomeostasisPreserved" name="Homeostasie biologique et cognitive preservee sans culpabilite ni perte du plancher B=1" />
+
+    <bpmn:sequenceFlow id="sg1" sourceRef="Start_HomeostaticTelemetryPulse" targetRef="Task_Evaluate_ThermalHardInterlock" />
+    <bpmn:sequenceFlow id="sg2" sourceRef="Task_Evaluate_ThermalHardInterlock" targetRef="Task_Execute_5TierPodLoadShedding" />
+    <bpmn:sequenceFlow id="sg3" sourceRef="Task_Execute_5TierPodLoadShedding" targetRef="Task_Enforce_CognitiveAndInvisibleLoadCaps" />
+    <bpmn:sequenceFlow id="sg4" sourceRef="Task_Enforce_CognitiveAndInvisibleLoadCaps" targetRef="End_HomeostasisPreserved" />
+  </bpmn:process>
+</bpmn:definitions>
+```

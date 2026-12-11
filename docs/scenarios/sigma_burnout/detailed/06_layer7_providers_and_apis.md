@@ -49,3 +49,42 @@ For Pathway 1 and transitional Pathway 2 stewards who still hold external Layer 
 | :--- | :--- | :--- |
 | **Mutual-Aid Work-Bee & Civic Stewardship Labor Safe-Harbor** | • **US / Global:** *Tony and Susan Alamo Foundation v. Secretary of Labor*, 471 U.S. 290 (1985) (non-commercial associational/civic mutual aid without wage contemplation) + **UUNAA Section 6** + Subchapter T member-owner governance<br>• **Brazil (`bra/`):** **`Art. 5º, XVIII CF/88` (Associação Civil)** + **`Ato Cooperativo (Art. 79 da Lei 5.764/1971 e Art. 90 — inexistência de vínculo empregatício entre cooperativa e associado)`** + **`Lei do Serviço Voluntário (Lei 9.608/1998)`** | By enforcing `domesticCareTokenMinting == 0` (zero internal wages or piecework tokens for rotational Work-Bees and care) and guaranteeing the unconditional $B_{\mathrm{baseline}} = 10{,}000\,\mathrm{bp}$ survival floor regardless of work hours, internal mutual aid can never be misclassified as commercial wage labor. |
 | **Absolute Somatic & Health Data Quarantine (`zeroOutboundSomaticDataVerified`)** | • **HIPAA / ADA** (US) & **`LGPD — Dados Pessoais Sensíveis de Saúde (Art. 11 da Lei 13.709/2018)`** (Brazil) | Subjective $R_0$ fatigue ratings never leave volatile device RAM; 1-bit `RestIntent` and `CareLeaveDeclarationIntent` flags are blocked at the `l6_l7.sock` schema firewall. At **Decommission Gate 5**, `col-adversaryd` emits a cryptographic proof that zero somatic or rest logs ever entered Layer 7. |
+
+
+---
+
+## 3. Stage I Off-the-Shelf Homeostatic Sensor Hardware BOM (`VLAN 30`, Zero Speech Capture) (`v3.5`)
+
+| Sensor / Hardware Unit | Stage I Commodity BOM | Cost / Power | Constitutional Privacy & Safety Guarantee |
+| :--- | :--- | :--- | :--- |
+| **Sanctuary Door Latch** | Hard-wood slide bolt + brass striker + `NC/NO` magnetic reed switch wired to dry-contact GPIO (`ESP32-C6` / `STM32`, radio off inside bedroom) | `< $15` · `0 mW` RF | Emits 1-bit `STEWARD_UNAVAILABLE_RESTING` in `< 50 ms`; drops neighbor corridor ceiling to `<= 3,800 cB`. |
+| **Black-Globe `WBGT` & Wind-Chill Station** | Matte-black `150 mm` copper float globe + `DS18B20` globe sensor + `SHT45` wet-bulb + cup anemometer wired to `VLAN 30` MCU | `< $35` · `< 500 mW` | Drives deterministic `mK` shift inversion (`>= 301,150 mK`) and `priority: 995` outdoor hard stops (`>= 305,150 mK` / `<= 233,150 mK`). |
+| **Speech-Incapable `cB` Boundary Monitor** | Hardware RMS SPL analog-to-digital integrator (`I2S` MEMS truncated in MCU to integer `cB` scalar every `5 s`) | `< $20` · `< 300 mW` | Physically incapable of buffering or transmitting audio waveforms (`audioOrVideoTranscriptBytes == 0`). |
+
+---
+
+## 4. Deterministic `WBGT` Heat & Polar Wind-Chill Interlock Table (`mK`) + Québec `CNESST`/`RQAP` Binding
+
+| Thermal Envelope (`int64_t` `mK`) | Everyday Equivalent | Mandatory Layer 2 / Layer 4 Action (`0 bp` Civic Penalty) |
+| :--- | :--- | :--- |
+| **`WBGT < 298,150 mK`** | `< 25.0 °C WBGT` | Standard outdoor guild schedule (`<= 15 hr/wk` routine cap). |
+| **`298,150 <= WBGT < 301,150 mK`** | `25.0–28.0 °C WBGT` | Mandatory `15 min` shaded rest + `>= 750 mL/hr` electrolyte hydration every hour. |
+| **`301,150 <= WBGT < 305,150 mK`** | `28.0–32.0 °C WBGT` | Automatic **Dawn/Dusk Shift Inversion** (`04:30–09:30`, `17:30–21:30`) + midday shaded *siesta*. |
+| **`WBGT >= 305,150 mK`** | `>= 32.0 °C WBGT` | **Layer 2 Hard Stop (`priority: 995`)** halting all outdoor non-life-safety labor; opens `Upsilon` cooling refuge. |
+| **`Wind-Chill <= 243,150 mK`** | `<= -30.0 °C` | Paired buddy outdoor exposure capped at `<= 20 min` (`soloSubZeroExposureBanned == true`). |
+| **`Wind-Chill <= 233,150 mK`** | `<= -40.0 °C` | **Layer 2 Hard Stop (`priority: 995`)** halting non-essential outdoor tasks; opens heated refuge. |
+
+* **Québec / Canada Statutory Care Leave Carapace (`qc/`):** Pairs Dual-Freeze Care Leave with **`RQAP`** (*Régime québécois d'assurance parentale*), **`CNESST`** ergonomic/psychological-harassment protections, **`LNT`** paid medical/family leave (`RLRQ c. N-1.1`), and federal `EI` sickness/caregiver benefits—100% paid to the steward's non-custodial `R0` account with zero `VLAN 30` somatic leakage.
+
+---
+
+## 5. Six Real-World Anti-Burnout & Human-Crisis Stress-Test Runbooks
+
+| Real-World Crisis | Immediate Automated & Convivial Protocol | Invariant Verified |
+| :--- | :--- | :--- |
+| **1. Solo-Founder / "Last Steward Standing" Martyr Spiral** *(e.g. `Oasis` `SOLO_SPARK_HARD`)* | `Sigma` blocks expansion beyond `<= 15 hr/wk` and pauses all L7 commercial exports (`TIER_2`/`TIER_3`) before the founder breaks; prioritizes `Kappa` cross-training (`k >= 3`) or honest hibernation (`TIER_4`). | `commercialExportsShedBeforeCareOrRest == true`. |
+| **2. Simultaneous Winter Flu / Care-Crisis Cascade** | Active availability drops `< 5,000 bp` $\to$ auto-enters `TIER_3_ESSENTIAL_HEARTH_ONLY` (one-pot stews, zero non-essential builds) + dispatches zero-shame `Scenario Pi` sister-node relief swarm. | `baselineSurvivalProtectedDuringShedding == true`. |
+| **3. Neurodivergent Sensory / Executive-Function Shutdown** | 1-tap *Quiet Sensory Mode* or Sanctuary Door Latch drops pings to `0`, enforces `<= 300 cB` room quiet, returns tasks via `UNCLAIM_GUILT_FREE` with zero interrogation or diagnostic disclosure. | `clinicalDiagnosisPublicExposureCount == 0`. |
+| **4. Extreme Wet-Bulb Heat Dome (`>= 32 °C`) or `-40 °C` Freeze** | Layer 2 `priority: 995` hard-stops outdoor work instantaneously regardless of harvest or delivery schedules; shifts `Upsilon` *Refuge* cooling/warming halls online. | `wbgtHardStopThresholdMk == 305150` / `233150`. |
+| **5. Invisible Domestic & Admin Mental-Load Drift** | Monthly automated dispersion check audits meal planning, elder rounds, `Psi` conflict holding, and `Epsilon` *Aegis* paperwork alongside physical craft under the `<= 4,000 bp` cap. | `invisibleCareMentalLoadCountedInDispersion == true`. |
+| **6. Peer Guilt-Tripping or Hustle-Culture Backslide** | Blinded $k \ge 5$ `Scenario Psi` structural friction signal triggers peaceful role redistribution and re-asserts constitutional zero-explanation `RestIntent` immunity. | `civicBaselinePenaltyBp == 0`. |

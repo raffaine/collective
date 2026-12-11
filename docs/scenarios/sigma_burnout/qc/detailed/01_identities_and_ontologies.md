@@ -189,3 +189,30 @@ Dans les milieux de travail hérités, lorsque trois personnes successives aband
   ]
 }
 ```
+
+
+---
+
+## 4. Ontologies de rythme cognitif/sensoriel, délestage en 5 paliers et verrous `WBGT`/polaire (`v3.5`)
+
+1. **`CognitiveAndSensoryHomeostasisProfileV50` (RAM volatile `R0` uniquement) :** Protège les gardiens neurodivergents, en rétablissement et du quotidien contre la fragmentation cognitive et la surcharge sensorielle sans jamais exposer de diagnostic clinique (`clinicalDiagnosisPublicExposureCount == 0`). Impose `maxConcurrentContextSwitchesPerDay <= 3`, `asyncDefaultResponseWindowSec >= 86400`, `quietSensoryWorkZoneCeilingCb <= 4200`, `lightingFlickerModulationBp <= 100` et `invisibleCareMentalLoadCountedInDispersion == true`.
+2. **`PodHomeostasisAndLoadSheddingStateMachineV50` :** Définit les 5 paliers automatiques de contraction gracieuse (`LOAD_SHED_TIER_0_ABUNDANCE` .. `LOAD_SHED_TIER_4_HIBERNATION_AND_PI_RELIEF`) garantissant `commercialExportsShedBeforeCareOrRest == true` et `baselineSurvivalProtectedDuringShedding == true`.
+3. **`WbgtPhysiologicalInterlockV50` :** Table entière en millikelvins (`mK`) : pause à l'ombre `298150` (`25 °C`), inversion aube/crépuscule `301150` (`28 °C`), arrêt matériel `305150` (`32 °C`, Couche 2 `priority: 995`), binôme grand froid `243150` (`-30 °C`) et arrêt polaire `233150` (`-40 °C`).
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix sigma: <https://w3id.org/collective/sigma/> .
+
+sigma:HomeostasisLoadSheddingShape a sh:NodeShape ;
+    sh:targetClass col:PodHomeostasisAndLoadSheddingStateMachineV50 ;
+    sh:property [ sh:path col:commercialExportsShedBeforeCareOrRest ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:baselineSurvivalProtectedDuringShedding ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:invisibleCareMentalLoadCountedInDispersion ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:clinicalDiagnosisPublicExposureCount ; sh:datatype xsd:long ; sh:hasValue 0 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:maxConcurrentContextSwitchesPerDay ; sh:datatype xsd:long ; sh:maxInclusive 3 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:asyncDefaultResponseWindowSec ; sh:datatype xsd:long ; sh:minInclusive 86400 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:wbgtHardStopThresholdMk ; sh:datatype xsd:long ; sh:maxInclusive 305150 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:soloSubZeroExposureBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```
