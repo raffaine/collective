@@ -67,3 +67,25 @@ Lorsqu'un nœud `ThetaSecondaryFoundryAndCrucibleNode` ou `ThetaGlassCeramicsAnd
 | **Porte 4 : Règlement à zéro du Grand Livre Thermodynamique de Couche 3** | Tous les canaux bilatéraux de capacité de charge biorégionale (`BCC`) et crédits $\lambda_{\mathrm{ERC}}$ en suspens sont soldés exactement à `0`. |
 | **Porte 5 : Libération du bail d'enveloppe du nœud englobant** | Une campagne de tests `XRF` multipoints des sols et conduits d'évacuation confirme l'absence de contamination aux métaux lourds, libérant le bail `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `mK`, `mm`). |
 | **Porte 6 : Fermeture des API de Couche 7 et effacement des clés `col-kmsd` en `< 100 ms`** | Tous les comptes externes de courtage de ferraille ou fournisseurs de réactifs en Couche 7 sont fermés ($\Phi_t = \text{0 CAD}$), et `col-kmsd` exécute l'effacement matériel des clés cryptographiques en `< 100 ms`. |
+
+
+---
+
+## 5. Mathématiques Entières 64 Bits `v3.5` : Exergie Métallurgique, Remplissage de Creuset et Verrous Anti-Minage
+
+### 5.1 Enthalpie Spécifique de Fusion Entière et Formule de Lot `>= 8 500 bp`
+
+Pour prévenir les petites fusions énergivores et les pointes fossiles, la Couche 5 applique une comptabilité thermodynamique entière 64 bits dans *Le Grand Livre Thermodynamique* à chaque charge de creuset :
+
+$$\eta_{\mathrm{fill,bp}} = \left\lfloor \frac{10{,}000 \cdot m_{\mathrm{charge,g}}}{m_{\mathrm{crucible,cap,g}}} \right\rfloor \ge 8{,}500\,\mathrm{bp}, \qquad E_{\mathrm{melt,kJ}} = \left\lceil \frac{m_{\mathrm{charge,g}} \cdot \bigl(c_p \cdot \Delta T_{\mathrm{mK}} / 1{,}000 + L_f\bigr)}{\eta_{\mathrm{ind,bp}} \cdot 100} \right\rceil$$
+
+* **Exemple Auditable (`25 500 g` de Bronze Marin `C65500` en Creuset SiC `28 000 g`) :**
+  1. Taux de remplissage : $\eta_{\mathrm{fill,bp}} = \lfloor 10{,}000 \times 25{,}500 / 28{,}000 \rfloor = 9{,}107\,\mathrm{bp}$ (`91,07 % >= 8 500 bp` validé).
+  2. Enthalpie sensible + latente (`c_p = 385 J/(kg*K)`, `Delta T = 1 060 000 mK` de `293 K` à `1 353 K`, `L_f = 205 000 J/kg`, rendement d'induction `eta_ind_bp = 6 200 bp`) :
+     $$E_{\mathrm{melt,kJ}} = \left\lceil \frac{25{,}500 \times (385 \times 1{,}060 + 205{,}000)}{6{,}200 \times 100} \right\rceil = \left\lceil \frac{25{,}500 \times 613{,}100}{620{,}000} \right\rceil = 25{,}217\,\mathrm{kJ}\quad (\approx 7,0\,\mathrm{kWh})$$
+  3. **Cascade Thermique (`wasteHeatCascadeRecoveredBp >= 6000`) :** À `6 800 bp` de récupération, `17 147 kJ` d'exergie thermique alimentent directement les séchoirs à bois (`Scénario Eta`) ou l'eau chaude de quartier (`Scénario Beta`), tandis que le **réemploi direct Niveau 1** (`Scénario Mu`) consomme `< 500 bp` (`< 5 %`) de l'énergie de refonte.
+
+### 5.2 Verrous Constitutionnels Niveau 3 Non Dérogeables et Caution Anti-Minage `10x` $\lambda_{\mathrm{ERC}}$
+
+1. **Sécurité Physique Inviolable par Vote :** Aucun vote sous $V_i(t) = 1 + R_i(t)$ ne peut lever `noSoloMoltenPourEnforced == true` (`N_s >= 2`), `twoPersonCoincidenceMaxMs <= 250`, `scrubberDiffPressureMaxPa <= -150` ni le pré-séchage de la charge (`>= 423 000 mK`).
+2. **Supermajorité $R_4$ et Caution `10x` pour l'Extraction Niveau 3 :** Toute extraction vierge d'argile, de silice ou de minerai exige la preuve d'épuisement des Niveaux 1 et 2 sur tout le bassin $R_4$, une supermajorité `>= 8 000 bp` et une caution écologique `10x` $\lambda_{\mathrm{ERC}}$ auditée par les capteurs hydriques du `Scénario Iota`.

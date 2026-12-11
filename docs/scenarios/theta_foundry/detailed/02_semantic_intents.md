@@ -319,3 +319,112 @@ Every intent emitted by `ThetaSecondaryFoundryAndCrucibleNode` (Domain A) or `Th
   }
 }
 ```
+
+
+---
+
+## 4. `v3.5` Deep Dive Intents: Solar Crucible Gate & Hazard/Heat-Cascade Control (`SolarCrucibleBatchAndXrfGateIntent` & `FoundryHazardContainmentAndHeatCascadeIntent`)
+
+All `v3.5` metallurgical safety and exergy payloads enforce `@vocab: null` closure and pure 64-bit signed integer SI arithmetic (`floats == []`).
+
+### 4.1 `SolarCrucibleBatchAndXrfGateIntent` (Tier-1 Miss Proof, `>= 8,500 bp` Fill & Solar Lock, `XRF` Assay & `<= 250 ms` Dual Dead-Man Gate)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "theta": "https://w3id.org/collective/v1/theta#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "alloyCode": "col:alloyCode",
+    "chargeMassG": "col:chargeMassG",
+    "crucibleCapacityG": "col:crucibleCapacityG",
+    "crucibleFillEfficiencyBp": "col:crucibleFillEfficiencyBp",
+    "solarSurplusMinBp": "col:solarSurplusMinBp",
+    "scrapPreHeatDryMk": "col:scrapPreHeatDryMk",
+    "meltTargetTempMk": "col:meltTargetTempMk",
+    "estimatedMeltEnergyKj": "col:estimatedMeltEnergyKj",
+    "tier1CacheMissProofVerified": "col:tier1CacheMissProofVerified",
+    "twoPersonCoincidenceMaxMs": "col:twoPersonCoincidenceMaxMs",
+    "scrubberDiffPressureMaxPa": "col:scrubberDiffPressureMaxPa",
+    "trampLeadMaxPpm": "col:trampLeadMaxPpm",
+    "trampCadmiumMaxPpm": "col:trampCadmiumMaxPpm",
+    "leadCadmiumLeachateUg": "col:leadCadmiumLeachateUg",
+    "noSoloMoltenPourEnforced": "col:noSoloMoltenPourEnforced",
+    "wasteHeatCascadeRecoveredBp": "col:wasteHeatCascadeRecoveredBp",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:a1078d10-9abc-4bcd-9345-112233445601",
+  "intentType": "SolarCrucibleBatchAndXrfGateIntent",
+  "ledgerType": "CrucibleChargeAndXrfAssayLedgerV50",
+  "alloyCode": "C65500_SILICON_BRONZE_MARINE",
+  "chargeMassG": 25500,
+  "crucibleCapacityG": 28000,
+  "crucibleFillEfficiencyBp": 9107,
+  "solarSurplusMinBp": 8900,
+  "scrapPreHeatDryMk": 453000,
+  "meltTargetTempMk": 1353000,
+  "estimatedMeltEnergyKj": 25800,
+  "tier1CacheMissProofVerified": true,
+  "twoPersonCoincidenceMaxMs": 142,
+  "scrubberDiffPressureMaxPa": -220,
+  "trampLeadMaxPpm": 120,
+  "trampCadmiumMaxPpm": 0,
+  "leadCadmiumLeachateUg": 0,
+  "noSoloMoltenPourEnforced": true,
+  "wasteHeatCascadeRecoveredBp": 6800,
+  "storageVolumeCm3": 14200,
+  "transportMassMg": 25500000
+}
+```
+
+### 4.2 `FoundryHazardContainmentAndHeatCascadeIntent` (Dry-Pit Containment, Closed Vitrification, `Sigma` Cooldown & `Eta`/`Beta` Thermal Export)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "theta": "https://w3id.org/collective/v1/theta#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "enclaveSpecType": "col:enclaveSpecType",
+    "runbookCode": "col:runbookCode",
+    "tier1CacheMissProofVerified": "col:tier1CacheMissProofVerified",
+    "crucibleFillEfficiencyBp": "col:crucibleFillEfficiencyBp",
+    "solarSurplusMinBp": "col:solarSurplusMinBp",
+    "twoPersonCoincidenceMaxMs": "col:twoPersonCoincidenceMaxMs",
+    "scrubberDiffPressureMaxPa": "col:scrubberDiffPressureMaxPa",
+    "trampCadmiumMaxPpm": "col:trampCadmiumMaxPpm",
+    "leadCadmiumLeachateUg": "col:leadCadmiumLeachateUg",
+    "noSoloMoltenPourEnforced": "col:noSoloMoltenPourEnforced",
+    "wasteHeatCascadeRecoveredBp": "col:wasteHeatCascadeRecoveredBp",
+    "heatExportedToEtaBetaKj": "col:heatExportedToEtaBetaKj",
+    "sigmaHydrationAndCoolingBreakMinutes": "col:sigmaHydrationAndCoolingBreakMinutes",
+    "vitrifiedSlagLeachateZeroVerified": "col:vitrifiedSlagLeachateZeroVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:a2189e21-abcd-4cde-a456-223344556712",
+  "intentType": "FoundryHazardContainmentAndHeatCascadeIntent",
+  "enclaveSpecType": "StageIMicroFoundryAndKilnEnclaveSpecV50",
+  "runbookCode": "MELT_02_SCRUBBER_PRESSURE_INTERLOCK_AND_CASCADE",
+  "tier1CacheMissProofVerified": true,
+  "crucibleFillEfficiencyBp": 9107,
+  "solarSurplusMinBp": 8900,
+  "twoPersonCoincidenceMaxMs": 142,
+  "scrubberDiffPressureMaxPa": -220,
+  "trampCadmiumMaxPpm": 0,
+  "leadCadmiumLeachateUg": 0,
+  "noSoloMoltenPourEnforced": true,
+  "wasteHeatCascadeRecoveredBp": 6800,
+  "heatExportedToEtaBetaKj": 17544,
+  "sigmaHydrationAndCoolingBreakMinutes": 45,
+  "vitrifiedSlagLeachateZeroVerified": true,
+  "storageVolumeCm3": 14200,
+  "transportMassMg": 25500000
+}
+```

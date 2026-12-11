@@ -50,3 +50,33 @@ Before energizing an induction crucible or unlocking the two-person tilt-pour hy
 | [ BOTH STEWARDS: ENGAGE 2.5m DEAD-MAN TRIGGERS WITHIN 250 ms TO UNLOCK POUR ]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. `v3.5` Deep Dive Pulpit: *Crucible & Kiln Safety Pulpit* (`/l6/theta/foundry-pulpit`)
+
+Mounted behind heat-shielded borosilicate glass at the furnace control station, **`/l6/theta/foundry-pulpit`** binds `CrucibleChargeAndXrfAssayLedgerV50` and `StageIMicroFoundryAndKilnEnclaveSpecV50` into a high-contrast, zero-ambiguity pour interlock console:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-THETA] CRUCIBLE & KILN SAFETY PULPIT (/l6/theta/foundry-pulpit)         |
++------------------------------------------------------------------------------+
+| LEDGER : CrucibleChargeAndXrfAssayLedgerV50 | Batch: C65500 Marine Bronze    |
+| ENCLAVE: StageIMicroFoundryAndKilnEnclaveSpecV50 | Crew: 2x Kappa T3_Foundry |
++------------------------------------------------------------------------------+
+| 1. THREE-TIER SOURCING & SOLAR-PEAK BATCH GATE                               |
+|    Tier-1 Mu Salvage Cache-Miss Proof : VERIFIED (No Intact Bar Match)       |
+|    Crucible Fill : 25,500 / 28,000 g [#########-] 9,107 bp (>= 8,500 bp OK)  |
+|    Solar Surplus : 8,900 bp (>= 8,500 bp OK) | Melt Energy: 25,800 kJ        |
+| 2. XRF ASSAY & STEAM-EXPLOSION PRE-DRY GATE                                  |
+|    Scrap Pre-Heat Dry Oven : 453,000 mK (180 C >= 150 C DRY LOCK VERIFIED)   |
+|    XRF Tramp Assay : Pb 120 ppm (<= 500) | Cd 0 ppm | Leachate: 0 ug [PASS]  |
+| 3. HARDWARE POUR INTERLOCKS & WASTE-HEAT CASCADE                             |
+|    Baghouse/Wet-Scrubber : -220 Pa (<= -150 Pa NEGATIVE PRESSURE GREEN)      |
+|    2.5 m Dual Dead-Man Sync : 142 ms (<= 250 ms) | Solo Pour: HARD-BLOCKED   |
+|    Heat Cascade -> Eta/Beta : 6,800 bp (17,544 kJ) | Sigma Cooldown: 45 min  |
++------------------------------------------------------------------------------+
+| [ ENERGIZE INDUCTION COIL ] [ ARM 2-PERSON TILT POUR ] [ LOG HEAT PEDIGREE ] |
++------------------------------------------------------------------------------+
+```

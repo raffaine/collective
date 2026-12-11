@@ -51,3 +51,55 @@ Scenario Theta is not only a consumer of Stage III open-spec hardware—it is th
 1. **Stage I — Scavenged Layer 7 Hardware (`D_t ~ 6,200 bp`):** Second-hand industrial induction power supplies, commercial `XRF` guns, and legacy ceramic kilns isolated behind a local `col-gatewayd` Modbus/CAN air-gap firewall (all vendor cloud dongles removed).
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 2,100 bp`):** Open-source RISC-V / FPGA induction inverter driver boards (`Scenario Zero`/`Alpha`), hardware $\le 250\,\mathrm{ms}$ dual-station dead-man coincidence relays, and open-spec differential-pressure scrubber controllers retrofitted onto scavenged furnace bodies.
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** Locally cast ductile-iron (`GGG40`) CNC lathe and mill beds for `Scenario Alpha`, refractory-lined solar-synchronized induction crucibles, high-alumina glass tanks, and titanium/nickel-electrode membrane chlor-alkali cells—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero external supply-chain telemetry.
+
+
+---
+
+## 5. `v3.5` Stage I `15–35 kW` Micro-Foundry, `XRF` Assay & Glass/Ceramic Kiln Hardware BOM
+
+A Stage I regional micro-foundry pod serving `50–500` people (`BIOME-04`/`05`/`06`/`08`) deploys clean solar-batched melting and borosilicate/stoneware firing with off-the-shelf right-to-repair hardware:
+
+| Component | Stage I Off-the-Shelf Spec | Engineering & Safety Role |
+| :--- | :--- | :--- |
+| **IGBT Medium-Frequency Induction Melter** | `15–25 kW` water-cooled induction power supply + `A20`–`A40` SiC/graphite crucibles | Clean zero-coal melting for bronze, aluminum, brass, and cast iron synchronized to `Scenario Beta` solar/hydro peaks; water-jacket heat piped to `Eta`/`Beta`. |
+| **Pre-Heat Scrap Drying Oven** | Electric convection oven (`>= 423,000 mK` / `150 °C`) fed by waste-heat pre-warming | Eliminates moisture from scrap ingots and molds before melting—preventing violent steam explosions (`MELT-01`). |
+| **Handheld / Benchtop `XRF` Analyzer** | Calibrated `XRF` spectrometer (shared across federated `Scenario Pi` pods) | Screens incoming scrap and cookware (`Pathway 4 Sanctuary`) in `2 s`, enforcing `trampCadmiumMaxPpm == 0` and `trampLeadMaxPpm <= 500`. |
+| **Dual-Station `2.5 m` Safety-Relay Pour Gate** | SIL-3 dual-channel safety relay (`<= 250 ms` coincidence window) + NFC `Kappa T3` readers | Hardware-enforces `noSoloMoltenPourEnforced == true` and `twoPersonCoincidenceMaxMs <= 250`. |
+| **Cyclone + HEPA Baghouse + Wet Venturi Scrubber** | Negative-pressure canopy hood + magnehelic differential-pressure switch (`<= -150 Pa`) | Captures metal oxide fumes and silica dust; cuts induction coil automatically if suction drops above `-150 Pa`. |
+| **Programmable Glass & Refractory Kiln + Dry Sand Pit** | `12 kW` Kanthal/SiC kiln (`<= 1,573,000 mK`) + `300 mm` dry silica sand spill basin + aluminized PPE | Fires borosilicate 3.3 labware blanks, stoneware crocks, and refractory bricks (`leadCadmiumLeachateUg == 0`); sand basin contains crucible runouts with zero water. |
+
+---
+
+## 6. Québec (`FR-CA`) Clean-Air, Foundry Safety & Scrap-Metal Carapace
+
+Alongside US (`EPA Clean Air Act`, `OSHA 1910`) and Brazil (`CONAMA 491/2018`, `NR-12`, `NR-15`, `ABNT`), Scenario Theta maps directly onto Québec environmental and occupational safety statutes:
+
+| Legal Instrument (Québec / Canada) | Statutory Authority | Operational Role in Scenario Theta |
+| :--- | :--- | :--- |
+| **Qualité de l'environnement & Assainissement de l'atmosphère** | **RLRQ c. Q-2 (`LQE`) & Règlement sur l'assainissement de l'atmosphère (`RAA`)** | Cryptographic baghouse/wet-scrubber differential-pressure logs (`<= -150 Pa`) prove particulate and metal-fume emissions stay well below *MELCCFP* thresholds. |
+| **Santé et sécurité du travail (Métaux en fusion & Silice)** | **RSST (`RLRQ c. S-2.1, r. 13`) / `CNESST`** | Satisfies and exceeds statutory aluminized PPE, crystalline-silica dust capture, dry-pit runout containment, and two-person pour safety standards. |
+| **Gestion des matières dangereuses (Vitrification)** | **Règlement sur les matières dangereuses (`RLRQ c. Q-2, r. 32`)** | Governs closed thermal vitrification of `Scenario Mu` `TAINTED_HEAVY_METAL_ASH` into inert non-leaching silicate glass (`vitrifiedSlagLeachateZeroVerified == true`). |
+| **Zonage d'atelier & Coopérative de récupération** | **Loi sur l'aménagement et l'urbanisme (`RLRQ c. A-19.1`) & `RLRQ c. C-67.2`** | Sites regional foundries on brownfield/industrial-artisan lots (`BIOME-04`) under `Scenario Epsilon` cooperative wrappers serving surrounding residential biomes via `Scenario Beta` freight. |
+
+---
+
+## 7. Six Real-World Foundry, Kiln & Material-Sourcing Runbooks (`MELT-01`..`MELT-06`)
+
+1. **`MELT-01` — Wet Scrap Charge Steam-Explosion Prevention:**
+   * *Trigger:* Cold or outdoor-stored scrap metal arrives with condensation, oil, or trapped moisture inside hollow tubing.
+   * *Deterministic Response:* Hard-block direct furnace charging; cut open all sealed hollow cavities and bake the full charge in the pre-heat drying oven at `>= 423,000 mK` (`150 °C`) for `>= 45 min` before Layer 4 unlocks the crucible coil—eliminating molten-metal steam explosions.
+2. **`MELT-02` — Baghouse / Wet-Scrubber Negative Pressure Loss Mid-Melt (`> -150 Pa`):**
+   * *Trigger:* Clogged filter sock, belt slip, or power dip causes canopy suction to rise above `-150 Pa`.
+   * *Deterministic Response:* Hardware pressure switch immediately kills induction power (`Tier 3 Hard-Block`), closes the canopy bypass damper, and logs `FoundryHazardContainmentAndHeatCascadeIntent`; crew remains in PPE while the crucible cools safely inside its refractory jacket until scrubber airflow is restored.
+3. **`MELT-03` — `XRF` Detects Tramp Lead (`Pb`), Cadmium (`Cd`), or Zinc (`Zn`) Contamination:**
+   * *Trigger:* Incoming mixed brass/plumbing scrap assays above `trampLeadMaxPpm > 500` or `trampCadmiumMaxPpm > 0`.
+   * *Deterministic Response:* Automatically reject the lot from potable cookware, `Gamma` jars, `Chi`/`Iota` labware, and precision `Alpha` stock; divert contaminated metal either to closed thermal vitrification (for heavy-metal ash) or to clearly stamped, non-contact mechanical counterweights/ballast.
+4. **`MELT-04` — Crucible Crack or Molten Metal Runout:**
+   * *Trigger:* Thermal shock or lining wear cracks a loaded SiC crucible during heating or tilt.
+   * *Deterministic Response:* Trigger emergency E-stop (killing induction power instantly); allow molten charge to drain calmly into the `300 mm` bone-dry refractory sand catch pit beneath the furnace—**strictly zero water extinguishers on molten metal**—and recover `100%` of the solidified metal cake once cooled to ambient.
+5. **`MELT-05` — Sudden Cloud Cover Drops Solar Microgrid `SoC` Below `8,500 bp` Mid-Melt:**
+   * *Trigger:* Storm clouds roll in while `25 kg` of bronze is already at `1,250 K` inside the crucible.
+   * *Deterministic Response:* `Scenario Beta`'s `LiFePO4` buffer supplies the remaining `10–15 min` needed to complete the active pour cleanly (avoiding destructive crucible freeze-up), then `col-execd` locks the next melt queue until solar/hydro surplus returns to `>= 8,500 bp`.
+6. **`MELT-06` — Regional Shortage of Clean Borosilicate Cullet or Alloying Elements (`Ni`/`Mo`/`Sn`):**
+   * *Trigger:* `Scenario Alpha` or `Chi` needs `316L` stainless or borosilicate 3.3 stock unavailable in local `Mu` yards.
+   * *Deterministic Response:* Log the exact element gap into `Scenario Omega`'s $D_{\mathrm{materials}}$ register; emit a targeted `Scenario Mu` urban-mining hunt + `Scenario Pi` `MeshGrowthBeacon` across adjacent watersheds; while local recovery ramps up, execute a capped `Scenario Epsilon` cooperative scrap-yard procurement (`policy:commons_plus_l7_zero_bill`).

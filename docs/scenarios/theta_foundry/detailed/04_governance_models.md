@@ -66,3 +66,25 @@ When a `ThetaSecondaryFoundryAndCrucibleNode` or `ThetaGlassCeramicsAndChlorAlka
 | **Gate 4: Layer 3 Thermodynamic Ledger Settlement to Zero** | All pending Layer 3 Bioregional Carrying-Capacity (`BCC`) and $\lambda_{\mathrm{ERC}}$ credits settle cleanly to `0`. |
 | **Gate 5: Enveloping Node Boundary Lease Release** | Multi-point `XRF` soil and baghouse-duct testing confirms zero heavy-metal contamination, releasing the `EnvelopingBoundaryLeaseV50` envelope (`cB`, `mW`, `mK`, `mm`). |
 | **Gate 6: Layer 7 API Teardown & `< 100 ms` `col-kmsd` Key Zeroization** | All external Layer 7 scrap-broker or reagent accounts close ($\Phi_t = 0$), and `col-kmsd` executes hardware cryptographic key zeroization in `< 100 ms`. |
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Integer Metallurgical Exergy, Crucible Fill & Anti-Mining Constitutional Math
+
+### 5.1 Pure Integer Specific Melt Enthalpy & `>= 8,500 bp` Crucible Batching Formula
+
+To prevent wasteful small melts and fossil grid spikes, Layer 5 enforces pure 64-bit integer thermodynamic accounting on every crucible charge:
+
+$$\eta_{\mathrm{fill,bp}} = \left\lfloor \frac{10{,}000 \cdot m_{\mathrm{charge,g}}}{m_{\mathrm{crucible,cap,g}}} \right\rfloor \ge 8{,}500\,\mathrm{bp}, \qquad E_{\mathrm{melt,kJ}} = \left\lceil \frac{m_{\mathrm{charge,g}} \cdot \bigl(c_p \cdot \Delta T_{\mathrm{mK}} / 1{,}000 + L_f\bigr)}{\eta_{\mathrm{ind,bp}} \cdot 100} \right\rceil$$
+
+* **Concrete Audit Example (`25,500 g` `C65500` Marine Silicon Bronze in a `28,000 g` SiC Crucible):**
+  1. Crucible fill ratio: $\eta_{\mathrm{fill,bp}} = \lfloor 10{,}000 \times 25{,}500 / 28{,}000 \rfloor = 9{,}107\,\mathrm{bp}$ (`91.07% >= 8,500 bp` pass).
+  2. Sensible + latent enthalpy (`c_p = 385 J/(kg*K)`, `Delta T = 1,060,000 mK` from `293 K` to `1,353 K`, `L_f = 205,000 J/kg`, induction efficiency `eta_ind_bp = 6,200 bp`):
+     $$E_{\mathrm{melt,kJ}} = \left\lceil \frac{25{,}500 \times (385 \times 1{,}060 + 205{,}000)}{6{,}200 \times 100} \right\rceil = \left\lceil \frac{25{,}500 \times 613{,}100}{620{,}000} \right\rceil = 25{,}217\,\mathrm{kJ}\quad (\approx 7.0\,\mathrm{kWh})$$
+  3. **Cooling-Jacket Heat Cascade (`wasteHeatCascadeRecoveredBp >= 6000`):** At `6,800 bp` recovery, `17,147 kJ` of cooling-jacket thermal exergy is diverted straight into `Scenario Eta` solar lumber kilns or `Scenario Beta` district hot water, while **Tier-1 direct mechanical reuse** (`Scenario Mu`) consumes `< 500 bp` (`< 5%`) of remelt energy.
+
+### 5.2 Non-Overridable Tier-3 Safety & `10x` $\lambda_{\mathrm{ERC}}$ Anti-Mining Constitutional Locks
+
+1. **Zero-Vote Override on Physical Pour Safety:** No $V_i(t) = 1 + R_i(t)$ assembly vote may waive `noSoloMoltenPourEnforced == true` (`N_s >= 2`), `twoPersonCoincidenceMaxMs <= 250`, `scrubberDiffPressureMaxPa <= -150`, or dry scrap pre-heating (`>= 423,000 mK`).
+2. **Tier-3 Geospheric Quarry Supermajority & `10x` Bond:** Virgin clay, silica, or bog-iron extraction requires proof of $R_4$-wide Tier-1 + Tier-2 depletion, an $R_4$ Watershed Assembly supermajority (`>= 8,000 bp`), and a `10x` $\lambda_{\mathrm{ERC}}$ land-remediation bond audited by `Scenario Iota` groundwater sensors.

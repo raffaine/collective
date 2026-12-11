@@ -66,3 +66,25 @@ Quando um `ThetaSecondaryFoundryAndCrucibleNode` ou `ThetaGlassCeramicsAndChlorA
 | **Portão 4: Liquidação a Zero no Livro-Contábil Termodinâmico da Camada 3** | Todos os créditos pendentes de Capacidade de Suporte Biorregional (`BCC`) e $\lambda_{\mathrm{ERC}}$ no Livro-Contábil da Camada 3 são liquidados exatamente a `0`. |
 | **Portão 5: Liberação da Concessão de Fronteira do Nó Envolvente** | O ensaio multiponto `XRF` de solo e dutos confirma ausência de contaminação por metais pesados, liberando o envelope `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `mK`, `mm`). |
 | **Portão 6: Desativação de APIs da Camada 7 & Zeragem de Chaves no `col-kmsd` em `< 100 ms`** | Todas as contas externas de sucata ou reagentes na Camada 7 são encerradas ($\Phi_t = 0$), e o `col-kmsd` executa a zeragem criptográfica em hardware em `< 100 ms`. |
+
+
+---
+
+## 5. Matemática Inteira Exata de 64 Bits `v3.5`: Exergia Metalúrgica, Carga de Cadinho e Travas Constitucionais Antimineração
+
+### 5.1 Entalpia Específica de Fusão Inteira e Fórmula de Lote `>= 8.500 bp`
+
+Para impedir fusões desperdiçadoras em pequena escala e picos de rede fóssil, a Camada 5 aplica contabilidade termodinâmica pura em inteiros de 64 bits no Livro-Contábil para cada carga de cadinho:
+
+$$\eta_{\mathrm{fill,bp}} = \left\lfloor \frac{10{,}000 \cdot m_{\mathrm{charge,g}}}{m_{\mathrm{crucible,cap,g}}} \right\rfloor \ge 8{,}500\,\mathrm{bp}, \qquad E_{\mathrm{melt,kJ}} = \left\lceil \frac{m_{\mathrm{charge,g}} \cdot \bigl(c_p \cdot \Delta T_{\mathrm{mK}} / 1{,}000 + L_f\bigr)}{\eta_{\mathrm{ind,bp}} \cdot 100} \right\rceil$$
+
+* **Exemplo Auditável (`25.500 g` de Bronze Silício Marinho `C65500` em Cadinho de `28.000 g`):**
+  1. Taxa de preenchimento: $\eta_{\mathrm{fill,bp}} = \lfloor 10{,}000 \times 25{,}500 / 28{,}000 \rfloor = 9{,}107\,\mathrm{bp}$ (`91,07% >= 8.500 bp` aprovado).
+  2. Entalpia sensível + latente (`c_p = 385 J/(kg*K)`, `Delta T = 1.060.000 mK` de `293 K` a `1.353 K`, `L_f = 205.000 J/kg`, eficiência de indução `eta_ind_bp = 6.200 bp`):
+     $$E_{\mathrm{melt,kJ}} = \left\lceil \frac{25{,}500 \times (385 \times 1{,}060 + 205{,}000)}{6{,}200 \times 100} \right\rceil = \left\lceil \frac{25{,}500 \times 613{,}100}{620{,}000} \right\rceil = 25{,}217\,\mathrm{kJ}\quad (\approx 7,0\,\mathrm{kWh})$$
+  3. **Cascata Térmica da Camisa (`wasteHeatCascadeRecoveredBp >= 6000`):** Com `6.800 bp` de recuperação, `17.147 kJ` de calor residual seguem direto para estufas de madeira (`Cenário Eta`) ou aquecimento distrital (`Cenário Beta`), enquanto o **reuso direto Nível 1** (`Cenário Mu`) consome `< 500 bp` (`< 5%`) da energia de refusão.
+
+### 5.2 Travas Constitucionais Não Revogáveis Nível 3 e Caução Antimineração `10x` $\lambda_{\mathrm{ERC}}$
+
+1. **Segurança Física Acima de Qualquer Voto:** Nenhuma assembleia sob $V_i(t) = 1 + R_i(t)$ pode suspender `noSoloMoltenPourEnforced == true` (`N_s >= 2`), `twoPersonCoincidenceMaxMs <= 250`, `scrubberDiffPressureMaxPa <= -150` ou pré-secagem da sucata (`>= 423.000 mK`).
+2. **Supermaioria $R_4$ e Caução `10x` para Extração Nível 3:** Qualquer extração geosférica virgem de argila, sílica ou minério exige esgotamento comprovado dos Níveis 1 e 2 em toda a bacia $R_4$, supermaioria `>= 8.000 bp` na Assembleia de Bacia e caução de restauração ecológica `10x` $\lambda_{\mathrm{ERC}}$ auditada pelo `Cenário Iota`.

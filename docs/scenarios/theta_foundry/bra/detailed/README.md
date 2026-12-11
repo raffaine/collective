@@ -43,3 +43,16 @@ O Cenário Teta (`SCN-THETA-FOUNDRY`) fornece a espinha dorsal metalúrgica, vid
 * **Invariante Estrita de Inteiros SI de 64 Bits no Fio:** Todas as grandezas utilizam inteiros assinados de 64 bits (`int64_t`) em unidades SI canônicas ou pontos-base (`mg`, `mm`, `cm3`, `mK`, `mW`, `Pa`, `cB`, `ms`, `s`, `bp`). Valores em ponto flutuante são rejeitados na ingestão da Camada 6 (`ERR_FLOAT_PROHIBITED`).
 * **Preempção Nível-1 "Reuso Antes de Fusão" (`ERR_TIER1_CACHE_HIT_PREEMPTS_MELT`):** Qualquer `PyrometallurgyAndElectrowinIntent` sem uma prova criptográfica `tier1CacheMissProof` ou abaixo de `crucibleFillEfficiencyMinBp >= 8500` é bloqueado antes da energização do forno.
 * **Intertravamento de Vazamento a Duas Pessoas em $\le 250\,\mathrm{ms}$ & Lavador de Gases (`ERR_SOLO_POUR_PROHIBITED` / `ERR_TWO_PERSON_SYNC_TIMEOUT`):** Os atuadores hidráulicos de basculamento permanecem travados em hardware a menos que dois guardiões `T3_Foundry` distintos acionem os gatilhos de homem-morto espaçados a $2.500\,\mathrm{mm}$ dentro de `twoPersonCoincidenceMaxMs <= 250` enquanto a pressão diferencial dos filtros de manga/lavadores estiver $\le -150\,\mathrm{Pa}$.
+
+
+---
+
+## 4. Acréscimos do Aprofundamento de Engenharia `v3.5` (Início da Onda D — Suprimento de Materiais)
+
+Todos os seis módulos acima foram elevados à versão **`v3.5`** com artefatos construíveis de fundição, vidro e cerâmica:
+* **Módulo 01:** `CrucibleChargeAndXrfAssayLedgerV50`, `StageIMicroFoundryAndKilnEnclaveSpecV50` e forma W3C `SHACL` `theta:FoundryMeltSafetyAndExergyShape`.
+* **Módulo 02:** Intenções inteiras `@vocab: null` `SolarCrucibleBatchAndXrfGateIntent` e `FoundryHazardContainmentAndHeatCascadeIntent`.
+* **Módulo 03:** Console E-Ink/HTML5 protegido termicamente ***Púlpito de Segurança de Cadinho e Forno (`/l6/theta/foundry-pulpit`)***.
+* **Módulo 04:** Matemática inteira exata de 64 bits para entalpia de fusão ($E_{\mathrm{melt,kJ}}$), preenchimento `>= 8.500 bp` e travas Nível 3 + caução $10\times \lambda_{\mathrm{ERC}}$.
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `ThetaSolarCrucibleSafetyAndHeatCascadeProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Lista de Materiais de microfundição `15–35 kW` e forno de vidro Estágio I, paridade quebequense (`RLRQ c. Q-2`/`RAA`, `RSST`/`CNESST`, `MELCCFP`) e 6 manuais de contenção (`MELT-01`..`MELT-06`).

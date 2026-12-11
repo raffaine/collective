@@ -52,3 +52,55 @@ Le Scénario Thêta n'est pas qu'un simple utilisateur de matériel ouvert de St
 1. **Stade I — Matériel récupéré de Couche 7 (`D_t ~ 6 200 bp`) :** Alimentations à induction industrielles d'occasion, analyseurs `XRF` commerciaux portatifs et fours céramiques usagés isolés derrière un pare-feu physique Modbus/CAN `col-gatewayd` (tous les modules infonuagiques propriétaires retirés), avec alimentation hivernale secourue par batteries Sodium-ion (`-20 °C`) et verrouillage de charge `LiFePO4` sous `0 °C`.
 2. **Stade II — Kits de rétrofit hybrides avec droit à la réparation (`D_t ~ 2 100 bp`) :** Cartes pilotes libres RISC-V / FPGA pour onduleurs IGBT/SiC d'induction (`Scénario Zéro`/`Alpha`), relais matériels de coïncidence bimanuelle `<= 250 ms` conformes `CSA Z460` et régulateurs ouverts de dépression des dépoussiéreurs montés sur des bâtis de fours récupérés.
 3. **Stade III — Flotte souveraine native de spécification ouverte / Libération Zero-Stat (`D_t -> 0 bp`) :** Bâtis de tours et fraiseuses CNC coulés localement en fonte ductile (`GGG40`) pour le `Scénario Alpha`, creusets à induction revêtus de réfractaires locaux et asservis aux surplus solaires/micro-hydroélectriques, cuves de verre borosilicaté haute alumine et cellules chlore-alcali à membrane avec électrodes titane/nickel — éprouvés sur **`10 000` ticks dans Oasis (`Couche 1b`, `0x01`)** sans aucune télémétrie de chaîne d'approvisionnement externe.
+
+
+---
+
+## 5. Nomenclature Matérielle `v3.5` Stade I : Micro-Fonderie `15–35 kW`, Essai `XRF` et Four Verre/Céramique
+
+Un noyau régional de micro-fonderie Stade I desservant `50–500` personnes (`BIOME-04`/`05`/`06`/`08`) déploie une métallurgie propre synchronisée au soleil et la cuisson borosilicate/grès avec du matériel standard réparable :
+
+| Composant | Spécification Stade I Standard | Rôle d'Ingénierie et de Sécurité |
+| :--- | :--- | :--- |
+| **Four à Induction IGBT Moyenne Fréquence** | Alimentation `15–25 kW` refroidie à l'eau + creusets SiC/graphite `A20`–`A40` | Fusion propre sans charbon pour bronze, aluminium, laiton et fonte sur la pointe solaire/hydro `Scénario Beta` ; chaleur de chemise vers `Eta`/`Beta`. |
+| **Étuve de Pré-Séchage de Ferraille** | Four électrique ventilé (`>= 423 000 mK` / `150 °C`) préchauffé par chaleur fatale | Élimine toute humidité des lingots et moules avant fusion — empêchant les explosions de vapeur (`MELT-01`). |
+| **Analyseur `XRF` Portable / d'Établi** | Spectromètre `XRF` étalonné (mutualisé entre noyaux fédérés `Scénario Pi`) | Contrôle ferraille et ustensiles (`Sanctuaire Voie 4`) en `2 s`, garantissant `trampCadmiumMaxPpm == 0` et `trampLeadMaxPpm <= 500`. |
+| **Commande Bimanuelle `2,5 m` à Relais de Sécurité** | Relais SIL-3 double canal (`<= 250 ms` de coïncidence) + lecteurs NFC `Kappa T3` | Verrouille matériellement `noSoloMoltenPourEnforced == true` et `twoPersonCoincidenceMaxMs <= 250`. |
+| **Cyclone + Dépoussiéreur HEPA + Laveur Venturi** | Hotte en dépression + pressostat différentiel (`<= -150 Pa`) | Capte fumées métalliques et poussières de silice ; coupe l'induction automatiquement si la dépression remonte au-dessus de `-150 Pa`. |
+| **Four Verre/Réfractaire + Fosse de Sable Sec** | Four `12 kW` (`<= 1 573 000 mK`) + fosse de sable réfractaire sec `300 mm` + ÉPI aluminisé | Cuit borosilicate 3.3, grès et briques réfractaires (`leadCadmiumLeachateUg == 0`) ; la fosse sèche contient toute fuite sans eau. |
+
+---
+
+## 6. Carapace Québécoise (`FR-CA`) d'Assainissement de l'Air, Sécurité de Fonderie et Métaux Recyclés
+
+En pleine parité avec les États-Unis (`EPA`/`OSHA`) et le Brésil (`CONAMA 491/2018`/`NR-12`/`NR-15`), le Scénario Theta s'aligne sur les lois environnementales et SST du Québec :
+
+| Instrument Juridique (Québec / Canada) | Assise Statutaire | Rôle Opérationnel dans le Scénario Theta |
+| :--- | :--- | :--- |
+| **Qualité de l'environnement & Assainissement de l'atmosphère** | **RLRQ c. Q-2 (`LQE`) & Règlement sur l'assainissement de l'atmosphère (`RAA`)** | Les journaux cryptographiques de dépression (`<= -150 Pa`) prouvent le respect strict des normes d'émissions particulaires du *MELCCFP*. |
+| **Santé et sécurité du travail (Métaux en fusion & Silice)** | **RSST (`RLRQ c. S-2.1, r. 13`) / `CNESST`** | Respecte et dépasse les exigences d'ÉPI aluminisé, captage de silice cristalline, fosse sèche et travail obligatoire à deux. |
+| **Matières dangereuses et Vitrification** | **Règlement sur les matières dangereuses (`RLRQ c. Q-2, r. 32`)** | Encadre la vitrification thermique fermée de `TAINTED_HEAVY_METAL_ASH` (`Scénario Mu`) en verre silicaté inerte (`vitrifiedSlagLeachateZeroVerified == true`). |
+| **Zonage d'atelier & Coopérative de récupération** | **RLRQ c. A-19.1 & `RLRQ c. C-67.2`** | Implante les fonderies régionales sur terrains industriels/friches (`BIOME-04`) sous carapace coopérative `Scénario Epsilon`, desservant les quartiers via fret électrique `Scénario Beta`. |
+
+---
+
+## 7. Six Manuels Réels de Fonderie, Four et Approvisionnement en Matériaux (`MELT-01`..`MELT-06`)
+
+1. **`MELT-01` — Prévention d'Explosion de Vapeur par Ferraille Humide :**
+   * *Déclencheur :* De la ferraille froide ou entreposée dehors contient condensation, huile ou eau piégée dans des tubes fermés.
+   * *Réponse Déterministe :* Bloquer tout chargement direct ; ouvrir toutes les cavités scellées et cuire la charge complète dans l'étuve de pré-séchage à `>= 423 000 mK` (`150 °C`) pendant `>= 45 min` avant que la Couche 4 ne déverrouille la bobine.
+2. **`MELT-02` — Perte de Dépression au Dépoussiéreur/Laveur en Cours de Fusion (`> -150 Pa`) :**
+   * *Déclencheur :* Un sac filtrant colmaté ou une perte de ventilation fait remonter la pression au-dessus de `-150 Pa`.
+   * *Réponse Déterministe :* Le pressostat matériel coupe immédiatement l'induction (`Blocage Niveau 3`), ferme le clapet et enregistre `FoundryHazardContainmentAndHeatCascadeIntent` ; l'équipe reste en ÉPI pendant le refroidissement sécurisé du creuset.
+3. **`MELT-03` — Détection `XRF` de Plomb (`Pb`), Cadmium (`Cd`) ou Zinc (`Zn`) Indésirable :**
+   * *Déclencheur :* Un lot mixte dépasse `trampLeadMaxPpm > 500` ou `trampCadmiumMaxPpm > 0`.
+   * *Réponse Déterministe :* Rejeter automatiquement le lot pour ustensiles alimentaires, bocaux `Gamma`, verrerie `Chi`/`Iota` et pièces `Alpha` ; rediriger vers la vitrification fermée ou des contrepoids/lests mécaniques estampés sans contact alimentaire.
+4. **`MELT-04` — Fissure de Creuset ou Fuite de Métal en Fusion :**
+   * *Déclencheur :* Choc thermique ou usure fissurant un creuset SiC chargé.
+   * *Réponse Déterministe :* Déclencher l'arrêt d'urgence (coupure instantanée d'induction) ; laisser le bain s'écouler calmement dans la fosse de sable réfractaire sec de `300 mm` — **zéro eau sur métal en fusion** — puis récupérer `100 %` du lingot refroidi.
+5. **`MELT-05` — Couverture Nuageuse Soudaine Faisant Chuter le `SoC` Solaire Sous `8 500 bp` :**
+   * *Déclencheur :* Un front orageux arrive alors que `25 kg` de bronze sont déjà à `1 250 K`.
+   * *Réponse Déterministe :* La batterie `LiFePO4` du `Scénario Beta` fournit les `10–15 min` finales pour couler proprement (évitant le figeage destructif du creuset), puis `col-execd` gèle la file suivante jusqu'au retour du surplus `>= 8 500 bp`.
+6. **`MELT-06` — Pénurie Régionale de Calcin Borosilicate Propre ou d'Éléments d'Alliage (`Ni`/`Mo`/`Sn`) :**
+   * *Déclencheur :* `Scénario Alpha` ou `Chi` requiert de l'inox `316L` ou du borosilicate 3.3 absent des cours `Mu` locales.
+   * *Réponse Déterministe :* Inscrire le manque exact au registre $D_{\mathrm{materials}}$ (`Scénario Omega`) ; lancer une collecte urbaine ciblée (`Scénario Mu`) + `MeshGrowthBeacon` (`Scénario Pi`) ; en attendant, autoriser un achat coopératif plafonné auprès d'un ferrailleur via `Scénario Epsilon` (`policy:commons_plus_l7_zero_bill`).

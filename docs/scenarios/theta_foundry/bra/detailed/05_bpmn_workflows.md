@@ -101,3 +101,44 @@ flowchart LR
     D["NodeDecommissionIntent (Terminação Limpa em 6 Portões)\n1. Resfriamento, Vitrificação & Neutralização | 2. Doação de Estoque Sem Desperdício\n3. Pedigrees XRF & Exportação BBS+ | 4. L3 BCC = 0 | 5. Liberação de Fronteira | 6. KMS <100ms"]
     G --> E --> D
 ```
+
+
+---
+
+## 5. Fluxo Executável BPMN 2.0 XML `v3.5`: Intertravamento de Cadinho Solar, Ensaio `XRF` e Cascata Térmica (`ThetaSolarCrucibleSafetyAndHeatCascadeProcess`)
+
+Compila `SolarCrucibleBatchAndXrfGateIntent` e `FoundryHazardContainmentAndHeatCascadeIntent` (`CrucibleChargeAndXrfAssayLedgerV50`, `StageIMicroFoundryAndKilnEnclaveSpecV50`, `theta:FoundryMeltSafetyAndExergyShape`) — impondo preempção Nível 1 (`Cenário Mu`), carga e pico solar `>= 8.500 bp`, pré-secagem `>= 423.000 mK`, `XRF` zero cádmio, lavador `<= -150 Pa`, chave bimanual `<= 250 ms` e recuperação térmica `>= 6.000 bp` para `Eta` e `Beta`.
+
+```mermaid
+flowchart TD
+    A["Pedido de Fundicao / Vidro Recebido (SolarCrucibleBatchAndXrfGateIntent)"] --> B{"Prova Nivel 1 Mu\nE Carga >= 8.500 bp E Solar >= 8.500 bp?"}
+    B -- "Nao" --> C["Rotear para Reuso Nivel 1 ou Aguardar Lote no Pico Solar\n(ERR_UNBATCHED_OR_OFFPEAK_MELT_VETO)"]
+    B -- "Sim" --> D{"Pre-Seco >= 423.000 mK E XRF Limpo (Cd == 0)\nE Lavador <= -150 Pa?"}
+    D -- "Falha / Risco" --> E["Cortar Bobina &amp; Executar Contencao\n(Poco de Areia Seca / Desviar Carga para Vitrificacao)"]
+    D -- "Aprovado" --> F["Energizar Inducao &amp; Armar Chave Bimanual 2,5 m\n(N_s >= 2, twoPersonCoincidenceMaxMs <= 250)"]
+    F --> G["Vazar Cadinho, Carimbar Pedigree XRF &amp; Exportar >= 6.000 bp Calor\n(para Estufas Eta / Aquecimento Beta)"]
+    G --> H["Acionar Pausa Obrigatoria de Hidratacao e Resfriamento Sigma"]
+```
+
+```xml
+<bpmn:process id="ThetaSolarCrucibleSafetyAndHeatCascadeProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_ThetaMeltOrContainment" name="Receber SolarCrucibleBatchAndXrfGateIntent ou FoundryHazardContainmentAndHeatCascadeIntent"/>
+  <bpmn:serviceTask id="Task_ValidateTier1AndSolarBatch" name="Validar theta:FoundryMeltSafetyAndExergyShape: tier1CacheMissProofVerified == true, crucibleFillEfficiencyBp &gt;= 8500 &amp; solarSurplusMinBp &gt;= 8500"/>
+  <bpmn:exclusiveGateway id="Gw_SafetyAndXrfGate" name="Pre-Seco &gt;= 423.000 mK, XRF Cd == 0 &amp; Lavador &lt;= -150 Pa?"/>
+  <bpmn:serviceTask id="Task_HazardContainmentAndVitrify" name="Cortar Inducao, Manter Poco Seco de Areia Refrataria, Desviar Carga Contaminada para Vitrificacao Fechada (vitrifiedSlagLeachateZeroVerified == true)"/>
+  <bpmn:serviceTask id="Task_TwoPersonDeadManPour" name="Verificar noSoloMoltenPourEnforced == true &amp; twoPersonCoincidenceMaxMs &lt;= 250 (2x Kappa T3_Foundry), Executar Vazamento &amp; Carimbar Pedigree XRF"/>
+  <bpmn:serviceTask id="Task_HeatCascadeAndSigmaCooldown" name="Exportar &gt;= 6.000 bp de Calor Residual da Camisa para Eta/Beta &amp; Acionar Pausa Termica Obrigatoria Sigma"/>
+  <bpmn:endEvent id="End_FoundryBatchCompleted" name="Liga/Vidro Certificado Entregue &amp; Equipe Resfriada com Seguranca"/>
+  <bpmn:sequenceFlow id="Flow_T1" sourceRef="Start_ThetaMeltOrContainment" targetRef="Task_ValidateTier1AndSolarBatch"/>
+  <bpmn:sequenceFlow id="Flow_T2" sourceRef="Task_ValidateTier1AndSolarBatch" targetRef="Gw_SafetyAndXrfGate"/>
+  <bpmn:sequenceFlow id="Flow_T3_Haz" sourceRef="Gw_SafetyAndXrfGate" targetRef="Task_HazardContainmentAndVitrify"/>
+  <bpmn:sequenceFlow id="Flow_T4_Pour" sourceRef="Gw_SafetyAndXrfGate" targetRef="Task_TwoPersonDeadManPour"/>
+  <bpmn:sequenceFlow id="Flow_T5_EndA" sourceRef="Task_HazardContainmentAndVitrify" targetRef="End_FoundryBatchCompleted"/>
+  <bpmn:sequenceFlow id="Flow_T6_Casc" sourceRef="Task_TwoPersonDeadManPour" targetRef="Task_HeatCascadeAndSigmaCooldown"/>
+  <bpmn:sequenceFlow id="Flow_T7_EndB" sourceRef="Task_HeatCascadeAndSigmaCooldown" targetRef="End_FoundryBatchCompleted"/>
+</bpmn:process>
+```

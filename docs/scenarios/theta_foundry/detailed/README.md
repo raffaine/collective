@@ -43,3 +43,16 @@ Scenario Theta (`SCN-THETA-FOUNDRY`) provides the heavy primary-material, metall
 * **Strict 64-Bit Integer SI Wire Invariant:** All quantities use 64-bit signed integers (`int64_t`) in canonical SI / basis-point units (`mg`, `mm`, `cm3`, `mK`, `mW`, `Pa`, `cB`, `ms`, `s`, `bp`). Floating-point values are rejected at Layer 6 ingestion (`ERR_FLOAT_PROHIBITED`).
 * **Tier-1 Reuse-Before-Melt Preemption (`ERR_TIER1_CACHE_HIT_PREEMPTS_MELT`):** Any `PyrometallurgyAndElectrowinIntent` lacking a cryptographic `tier1CacheMissProof` or below `crucibleFillEfficiencyMinBp >= 8500` is blocked before furnace energization.
 * **Sub-250ms Two-Person Pour & Scrubber Interlock (`ERR_SOLO_POUR_PROHIBITED` / `ERR_TWO_PERSON_SYNC_TIMEOUT`):** Tilt-pour actuators remain hardware-locked unless two distinct `T3_Foundry` stewards actuate dead-man triggers spaced $2{,}500\,\mathrm{mm}$ apart within `twoPersonCoincidenceMaxMs <= 250` while baghouse/wet-scrubber differential pressure is $\le -150\,\mathrm{Pa}$.
+
+
+---
+
+## 4. `v3.5` Engineering Deep Dive Additions (Wave D Material-Sourcing Kickoff)
+
+All six modules above are upgraded to **`v3.5`** with concrete buildable foundry and glass/kiln engineering artifacts:
+* **Module 01:** `CrucibleChargeAndXrfAssayLedgerV50`, `StageIMicroFoundryAndKilnEnclaveSpecV50` & W3C `SHACL` `theta:FoundryMeltSafetyAndExergyShape`.
+* **Module 02:** Zero-float `@vocab: null` intents `SolarCrucibleBatchAndXrfGateIntent` & `FoundryHazardContainmentAndHeatCascadeIntent`.
+* **Module 03:** Heat-shielded E-Ink/HTML5 ***Crucible & Kiln Safety Pulpit (`/l6/theta/foundry-pulpit`)***.
+* **Module 04:** Exact 64-bit integer specific melt enthalpy ($E_{\mathrm{melt,kJ}}$), `>= 8,500 bp` crucible fill efficiency, and non-overridable Tier-3 safety & $10\times \lambda_{\mathrm{ERC}}$ anti-mining math.
+* **Module 05:** Executable BPMN 2.0 XML `ThetaSolarCrucibleSafetyAndHeatCascadeProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Stage I `15–35 kW` micro-foundry & glass kiln hardware BOM, Québec clean-air/safety carapace (`RLRQ c. Q-2`/`RAA`, `RSST`/`CNESST`, `MELCCFP`), and 6 foundry runbooks (`MELT-01`..`MELT-06`).

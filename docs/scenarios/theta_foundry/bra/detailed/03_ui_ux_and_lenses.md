@@ -50,3 +50,33 @@ Antes de energizar um cadinho de indução ou destravar o circuito hidráulico b
 | [ AMBOS OS GUARDIÕES: ACIONAR GATILHOS A 2,5m EM <= 250 ms PARA VAZAR ]      |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Prancha do Aprofundamento `v3.5`: *Púlpito de Segurança de Cadinho e Forno* (`/l6/theta/foundry-pulpit`)
+
+Montado atrás de vidro borossilicato resistente ao calor na estação de controle do forno, **`/l6/theta/foundry-pulpit`** conecta `CrucibleChargeAndXrfAssayLedgerV50` e `StageIMicroFoundryAndKilnEnclaveSpecV50` em um console de alto contraste e zero ambiguidade:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-THETA] PULPITO DE SEGURANCA CADINHO & FORNO (/l6/theta/foundry-pulpit)  |
++------------------------------------------------------------------------------+
+| LIVRO   : CrucibleChargeAndXrfAssayLedgerV50 | Liga: Bronze Marinho C65500   |
+| ENCLAVE : StageIMicroFoundryAndKilnEnclaveSpecV50 | Dupla: 2x Kappa T3       |
++------------------------------------------------------------------------------+
+| 1. PORTAO 3-NIVEIS & LOTE SINCRONIZADO AO PICO SOLAR                         |
+|    Prova Esgotamento Nivel 1 (Mu)  : VERIFICADA (Sem Barra Intacta)          |
+|    Carga Cadinho : 25.500 / 28.000 g [#########-] 9.107 bp (>= 8.500 bp OK)  |
+|    Excedente Solar: 8.900 bp (>= 8.500 bp OK) | Energia Fusao: 25.800 kJ     |
+| 2. ENSAIO XRF & PRE-SECAGEM ANTI-EXPLOSAO DE VAPOR                           |
+|    Estufa Pre-Secagem Sucata : 453.000 mK (180 C >= 150 C SECO VERIFICADO)   |
+|    Espectro XRF : Pb 120 ppm (<= 500) | Cd 0 ppm | Lixiviacao: 0 ug [OK]     |
+| 3. INTERTRAVAMENTOS DE VAZAMENTO & CASCATA TERMICA                           |
+|    Lavador/Filtro Mangas  : -220 Pa (<= -150 Pa PRESSAO NEGATIVA VERDE)      |
+|    Chave Bimanual 2,5 m   : 142 ms (<= 250 ms) | Vazamento Solo: BLOQUEADO   |
+|    Calor -> Eta/Beta      : 6.800 bp (17.544 kJ) | Pausa Sigma: 45 min       |
++------------------------------------------------------------------------------+
+| [ ENERGIZAR BOBINA ] [ ARMAR VAZAMENTO A DOIS ] [ GRAVAR PEDIGREE XRF ]      |
++------------------------------------------------------------------------------+
+```

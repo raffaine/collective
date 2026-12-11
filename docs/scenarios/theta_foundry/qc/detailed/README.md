@@ -44,3 +44,16 @@ Le Scénario Thêta (`SCN-THETA-FOUNDRY`) fournit l'ossature lourde de matériau
 * **Invariant strict d'entiers SI 64 bits sur le fil :** Toutes les grandeurs utilisent des entiers signés de 64 bits (`int64_t`) en unités SI canoniques ou points de base (`mg`, `mm`, `cm3`, `mK`, `mW`, `Pa`, `cB`, `ms`, `s`, `bp`). Les valeurs à virgule flottante sont rejetées à l'ingestion en Couche 6 (`ERR_FLOAT_PROHIBITED`).
 * **Préemption Niveau 1 « Réutiliser avant de fondre » (`ERR_TIER1_CACHE_HIT_PREEMPTS_MELT`) :** Toute intention `PyrometallurgyAndElectrowinIntent` dépourvue d'une preuve cryptographique `tier1CacheMissProof` ou présentant un remplissage inférieur à `crucibleFillEfficiencyMinBp >= 8500` est bloquée avant la mise sous tension du four.
 * **Interverrouillage de coulée à deux personnes `<= 250 ms` et laveur de gaz (`ERR_SOLO_POUR_PROHIBITED` / `ERR_TWO_PERSON_SYNC_TIMEOUT`) :** Les vérins hydrauliques de basculement demeurent verrouillés matériellement à moins que deux gardiens `T3_Foundry` distincts n'actionnent les déclencheurs homme-mort espacés de `2 500 mm` dans un écart `twoPersonCoincidenceMaxMs <= 250` pendant que la dépression différentielle du dépoussiéreur/laveur est `<= -150 Pa`.
+
+
+---
+
+## 4. Ajouts de l'Approfondissement d'Ingénierie `v3.5` (Ouverture de la Vague D — Approvisionnement en Matériaux)
+
+Les six modules ci-dessus sont portés à la version **`v3.5`** avec des artefacts directement constructibles de fonderie, verre et céramique :
+* **Module 01 :** `CrucibleChargeAndXrfAssayLedgerV50`, `StageIMicroFoundryAndKilnEnclaveSpecV50` et forme W3C `SHACL` `theta:FoundryMeltSafetyAndExergyShape`.
+* **Module 02 :** Intentions entières `@vocab: null` `SolarCrucibleBatchAndXrfGateIntent` et `FoundryHazardContainmentAndHeatCascadeIntent`.
+* **Module 03 :** Console E-Ink/HTML5 blindée thermiquement ***Pupitre de Sécurité Creuset & Four (`/l6/theta/foundry-pulpit`)***.
+* **Module 04 :** Mathématiques entières 64 bits exactes d'enthalpie de fusion ($E_{\mathrm{melt,kJ}}$), remplissage `>= 8 500 bp` et verrous Niveau 3 + caution $10\times \lambda_{\mathrm{ERC}}$.
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `ThetaSolarCrucibleSafetyAndHeatCascadeProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Nomenclature matérielle Stade I `15–35 kW`, carapace québécoise (`RLRQ c. Q-2`/`RAA`, `RSST`/`CNESST`, `MELCCFP`) et 6 manuels de fonderie (`MELT-01`..`MELT-06`).

@@ -51,3 +51,33 @@ Avant d'alimenter un creuset à induction ou de déverrouiller le circuit hydrau
 | [ LES DEUX GARDIENS : MAINTENIR LES DECLENCHEURS A 2,5 m EN <= 250 ms ]      |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Ardoise de l'Approfondissement `v3.5` : *Pupitre de Sécurité Creuset & Four* (`/l6/theta/foundry-pulpit`)
+
+Monté derrière un verre borosilicate pare-chaleur au poste de commande du four, **`/l6/theta/foundry-pulpit`** relie `CrucibleChargeAndXrfAssayLedgerV50` et `StageIMicroFoundryAndKilnEnclaveSpecV50` dans une console de coulée à contraste élevé et sans ambiguïté :
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-THETA] PUPITRE SECURITE CREUSET & FOUR (/l6/theta/foundry-pulpit)       |
++------------------------------------------------------------------------------+
+| REGISTRE: CrucibleChargeAndXrfAssayLedgerV50 | Lot : Bronze Marin C65500     |
+| ENCLAVE : StageIMicroFoundryAndKilnEnclaveSpecV50 | Equipe : 2x Kappa T3     |
++------------------------------------------------------------------------------+
+| 1. HIERARCHIE 3 NIVEAUX & LOT SYNCHRONISE A LA POINTE SOLAIRE                |
+|    Preuve Reemploi Niveau 1 (Mu)  : VERIFIEE (Aucune Barre Intacte)          |
+|    Remplissage : 25 500 / 28 000 g [#########-] 9 107 bp (>= 8 500 bp OK)    |
+|    Surplus Solaire : 8 900 bp (>= 8 500 bp OK) | Energie Fusion : 25 800 kJ  |
+| 2. SPECTRE XRF & PRE-SECHAGE ANTI-EXPLOSION DE VAPEUR                        |
+|    Etuve Pre-Sechage Ferraille : 453 000 mK (180 C >= 150 C SEC VERIFIE)     |
+|    Essai XRF : Pb 120 ppm (<= 500) | Cd 0 ppm | Lixiviation : 0 ug [VALIDE]  |
+| 3. VERROUS PHYSIQUES DE COULEE & CASCADE DE CHALEUR FATALE                   |
+|    Depoussiereur/Laveur   : -220 Pa (<= -150 Pa DEPRESSION VERTE)            |
+|    Synchro Bimanuelle 2,5m: 142 ms (<= 250 ms) | Coulee Solo : BLOQUEE       |
+|    Chaleur -> Eta/Beta    : 6 800 bp (17 544 kJ) | Pause Sigma : 45 min      |
++------------------------------------------------------------------------------+
+| [ ACTIVER INDUCTION ] [ ARMER COULEE A DEUX ] [ GRAVER PEDIGREE XRF ]        |
++------------------------------------------------------------------------------+
+```

@@ -144,3 +144,101 @@ flowchart LR
 4. **Étape 4 — Ratification par le groupe de travail sous $V_i(t) = 1 + R_i(t)$ et épinglage hors ligne du `Context_CID` :** Le groupe de travail biorégional en métallurgie, verre et chimie de base ratifie le schéma sous $V_i(t) = 1 + R_i(t)$ (en imposant $N_s > R_i(t) + 2$), épinglant l'identifiant immuable `Context_CID` dans les **Trois Bibliothèques Souveraines** pour une vérification `100 %` hors ligne.
 5. **Étape 5 — Compilation descendante, Équilibre dormant (« L'asymptote $\TeX$ ») et décompilation ascendante par *Substrate Drift* :** Les ontologies ratifiées se compilent vers le bas en gardes BPMN de Couche 4, en équations $\lambda_{\mathrm{ERC}}$ du Grand Livre de Couche 3 et en verrous matériels IGBT/bimanuels de Couche 2. Une fois stabilisée, l'ontologie entre en **Équilibre dormant (« L'asymptote $\TeX$ »)** avec zéro frais de gouvernance jusqu'à ce qu'une **dérive physique du substrat** (*Substrate Drift*, p. ex. un nouvel alliage aéronautique recyclé aluminium-lithium de l'industrie montréalaise exigeant un fondant modifié et une calibration spectrale `OES`) déclenche une **proposition de diff sémantique** décompilée vers la Couche 6.
 6. **Étape 6 — Classement thermodynamique stigmergique et alias `@context` non destructifs :** Les schémas qui maximisent la préemption Niveau 1, l'efficacité énergétique du creuset et le rendement de coulée sans défaut montent stigmergiquement dans le catalogue des Bibliothèques Souveraines, tandis que les noms de propriétés antérieurs demeurent résolubles via des alias `@context` stables.
+
+
+---
+
+## 4. Approfondissement `v3.5` : Ontologies d'Essai de Creuset, Micro-Fonderie et Cascade Thermique (`CrucibleChargeAndXrfAssayLedgerV50` & `StageIMicroFoundryAndKilnEnclaveSpecV50`)
+
+Pour rendre la métallurgie secondaire de ferraille, la fusion de verre borosilicate/silicate et la synthèse de réactifs inorganiques constructibles et sûres à l'échelle du quartier, la version `v3.5` enregistre dans *Le Grand Livre Thermodynamique* deux classes entières 64 bits validées par la forme W3C `SHACL` fermée `theta:FoundryMeltSafetyAndExergyShape` :
+
+1. **`CrucibleChargeAndXrfAssayLedgerV50` :** Lie chaque fusion en creuset à induction ou four verrier à une preuve signée de non-disponibilité Niveau 1 du `Scénario Mu` (`tier1CacheMissProofVerified == true`), au taux de remplissage (`crucibleFillEfficiencyBp >= 8500`), à la synchronisation au surplus solaire/hydro (`solarSurplusMinBp >= 8500`), aux plafonds `XRF`/`OES` d'éléments indésirables (`trampLeadMaxPpm <= 500`, `trampCadmiumMaxPpm == 0`, `leadCadmiumLeachateUg == 0`), à la dépression du dépoussiéreur (`scrubberDiffPressureMaxPa <= -150`), à la coïncidence bimanuelle (`twoPersonCoincidenceMaxMs <= 250`) et à la récupération de chaleur fatale (`wasteHeatCascadeRecoveredBp >= 6000`).
+2. **`StageIMicroFoundryAndKilnEnclaveSpecV50` :** Définit l'enveloppe physique d'une micro-fonderie et d'un four de `15–35 kW` Stade I (`noSoloMoltenPourEnforced == true`, `minimumCertifiedFoundryStewards >= 2`, `scrapPreHeatDryMinMk >= 423000`, `sigmaHydrationAndCoolingBreakEnforced == true`, `vitrifiedSlagLeachateZeroVerified == true`, `storageVolumeCm3`, `transportMassMg`).
+
+### Forme W3C `SHACL` (`theta:FoundryMeltSafetyAndExergyShape`)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:   <https://w3id.org/collective/v1/> .
+@prefix theta: <https://w3id.org/collective/v1/theta#> .
+
+theta:FoundryMeltSafetyAndExergyShape a sh:NodeShape ;
+    sh:targetClass theta:CrucibleChargeAndXrfAssayLedgerV50 ,
+                   theta:StageIMicroFoundryAndKilnEnclaveSpecV50 ;
+    sh:property [
+        sh:path col:tier1CacheMissProofVerified ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:crucibleFillEfficiencyBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:solarSurplusMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:twoPersonCoincidenceMaxMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 250 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:scrubberDiffPressureMaxPa ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive -150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:trampCadmiumMaxPpm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:leadCadmiumLeachateUg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:noSoloMoltenPourEnforced ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:wasteHeatCascadeRecoveredBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariants Constitutionnels `SHACL-SPARQL` de Sécurité Métallurgique et Exergie (`v3.5`)
+1. **Blocage de Coulée en Solo et d'Explosion de Vapeur (`ERR_SOLO_OR_WET_CHARGE_HARD_HALT`) :** Aucune bobine d'induction ni vérin de bascule ne s'active sans `noSoloMoltenPourEnforced == true`, `twoPersonCoincidenceMaxMs <= 250`, `scrubberDiffPressureMaxPa <= -150` et séchage préalable de la charge au-dessus de `423 000 mK` (`150 °C`).
+2. **Porte Niveau 1 et Pointe Solaire (`ERR_UNBATCHED_OR_OFFPEAK_MELT_VETO`) :** Toute charge dépourvue de `tier1CacheMissProofVerified == true`, sous `crucibleFillEfficiencyBp >= 8500` ou sous `solarSurplusMinBp >= 8500` est différée jusqu'à la pointe renouvelable.
+3. **Pureté Zéro Lixiviation Alimentaire et Clinique (`ERR_TRAMP_HEAVY_METAL_CONTAMINATION_VETO`) :** Tout alliage, verre ou céramique destiné au `Scénario Gamma` ou au `Scénario Chi`/`Iota` doit prouver `trampCadmiumMaxPpm == 0` et `leadCadmiumLeachateUg == 0`.

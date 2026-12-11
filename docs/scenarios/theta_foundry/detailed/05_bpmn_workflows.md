@@ -101,3 +101,44 @@ flowchart LR
     D["NodeDecommissionIntent (6-Gate Clean Termination)\n1. Crucible Cool-Down, Taint Vitrification & Brine Neutralize | 2. Zero-Waste Stock Endowment\n3. XRF Pedigrees & BBS+ Export | 4. L3 BCC = 0 | 5. Boundary Release | 6. <100ms KMS Zeroize"]
     G --> E --> D
 ```
+
+
+---
+
+## 5. `v3.5` Executable BPMN 2.0 XML Workflow: Solar Crucible Safety Interlock, `XRF` Assay & Waste-Heat Cascade (`ThetaSolarCrucibleSafetyAndHeatCascadeProcess`)
+
+Compiles `SolarCrucibleBatchAndXrfGateIntent` and `FoundryHazardContainmentAndHeatCascadeIntent` (`CrucibleChargeAndXrfAssayLedgerV50`, `StageIMicroFoundryAndKilnEnclaveSpecV50`, `theta:FoundryMeltSafetyAndExergyShape`)—enforcing Tier-1 `Scenario Mu` reuse preemption, `>= 8,500 bp` fill & solar-peak batching, `>= 423,000 mK` pre-dry, `XRF` zero-cadmium assay, `<= -150 Pa` scrubber lock, `<= 250 ms` two-person dead-man pour, and `>= 6,000 bp` waste-heat recovery into `Scenario Eta` and `Scenario Beta`.
+
+```mermaid
+flowchart TD
+    A["Casting / Glass Request Received (SolarCrucibleBatchAndXrfGateIntent)"] --> B{"Tier-1 Mu Salvage Cache-Miss\nAND Fill >= 8,500 bp AND Solar >= 8,500 bp?"}
+    B -- "No" --> C["Route to Tier-1 Reuse or Queue Until Full Solar-Peak Batch\n(ERR_UNBATCHED_OR_OFFPEAK_MELT_VETO)"]
+    B -- "Yes" --> D{"Pre-Dry >= 423,000 mK AND XRF Clean (Cd == 0)\nAND Scrubber <= -150 Pa?"}
+    D -- "Fail / Hazard" --> E["Hard-Block Coil &amp; Execute Hazard Containment\n(Dry-Pit Lock / Divert Contaminated Charge to Vitrification)"]
+    D -- "Pass" --> F["Energize Induction Crucible &amp; Arm 2.5 m Dual Dead-Man Gate\n(N_s >= 2, twoPersonCoincidenceMaxMs <= 250)"]
+    F --> G["Execute Tilt Pour, Stamp XRF Ingot Pedigree &amp; Export >= 6,000 bp Heat\n(to Eta Kilns / Beta District Heating)"]
+    G --> H["Enforce Mandatory Sigma Thermal Cooldown &amp; Hydration Break"]
+```
+
+```xml
+<bpmn:process id="ThetaSolarCrucibleSafetyAndHeatCascadeProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_ThetaMeltOrContainment" name="Receive SolarCrucibleBatchAndXrfGateIntent or FoundryHazardContainmentAndHeatCascadeIntent"/>
+  <bpmn:serviceTask id="Task_ValidateTier1AndSolarBatch" name="Validate theta:FoundryMeltSafetyAndExergyShape: tier1CacheMissProofVerified == true, crucibleFillEfficiencyBp &gt;= 8500 &amp; solarSurplusMinBp &gt;= 8500"/>
+  <bpmn:exclusiveGateway id="Gw_SafetyAndXrfGate" name="Pre-Dry &gt;= 423,000 mK, XRF Cd == 0 &amp; Scrubber &lt;= -150 Pa?"/>
+  <bpmn:serviceTask id="Task_HazardContainmentAndVitrify" name="Cut Induction Power, Hold Dry Refractory Sand Pit, Divert Tainted Charge to Closed Vitrification (vitrifiedSlagLeachateZeroVerified == true)"/>
+  <bpmn:serviceTask id="Task_TwoPersonDeadManPour" name="Verify noSoloMoltenPourEnforced == true &amp; twoPersonCoincidenceMaxMs &lt;= 250 (2x Kappa T3_Foundry), Execute Melt/Pour &amp; Die-Stamp XRF Ingot Pedigree"/>
+  <bpmn:serviceTask id="Task_HeatCascadeAndSigmaCooldown" name="Export &gt;= 6,000 bp Cooling-Jacket Waste Heat to Eta/Beta &amp; Trigger Mandatory Sigma Thermal Cooldown Break"/>
+  <bpmn:endEvent id="End_FoundryBatchCompleted" name="Certified Alloy/Glass Stock Delivered &amp; Crew Cooled Safely"/>
+  <bpmn:sequenceFlow id="Flow_T1" sourceRef="Start_ThetaMeltOrContainment" targetRef="Task_ValidateTier1AndSolarBatch"/>
+  <bpmn:sequenceFlow id="Flow_T2" sourceRef="Task_ValidateTier1AndSolarBatch" targetRef="Gw_SafetyAndXrfGate"/>
+  <bpmn:sequenceFlow id="Flow_T3_Haz" sourceRef="Gw_SafetyAndXrfGate" targetRef="Task_HazardContainmentAndVitrify"/>
+  <bpmn:sequenceFlow id="Flow_T4_Pour" sourceRef="Gw_SafetyAndXrfGate" targetRef="Task_TwoPersonDeadManPour"/>
+  <bpmn:sequenceFlow id="Flow_T5_EndA" sourceRef="Task_HazardContainmentAndVitrify" targetRef="End_FoundryBatchCompleted"/>
+  <bpmn:sequenceFlow id="Flow_T6_Casc" sourceRef="Task_TwoPersonDeadManPour" targetRef="Task_HeatCascadeAndSigmaCooldown"/>
+  <bpmn:sequenceFlow id="Flow_T7_EndB" sourceRef="Task_HeatCascadeAndSigmaCooldown" targetRef="End_FoundryBatchCompleted"/>
+</bpmn:process>
+```

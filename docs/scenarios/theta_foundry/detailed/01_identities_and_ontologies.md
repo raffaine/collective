@@ -143,3 +143,101 @@ flowchart LR
 4. **Stage 4 — Working-Group Ratification under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional metallurgy, glass, and chemical stewardship working group ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` across all **Three Sovereign Libraries** for 100% offline verification.
 5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward Substrate Drift Decompilation:** Ratified ontologies compile downward into Layer 4 BPMN guards, Layer 3 $\lambda_{\mathrm{ERC}}$ equations, and Layer 2 IGBT induction / dead-man interlocks. Once stable, the ontology enters **Dormant Equilibrium ("The $\TeX$ Asymptote")** with zero governance overhead until physical **Substrate Drift** (e.g., a new recycled aluminum-lithium aerospace alloy requiring modified fluxing and `OES` spectral calibration) triggers an upward **Semantic Diff Proposal** decompiled back into Layer 6.
 6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Schemas that maximize Tier-1 reuse preemption, solar-peak crucible efficiency, and zero-defect casting yield rise stigmergically in the Sovereign Library catalog, while legacy property names remain permanently resolvable via non-breaking `@context` aliases.
+
+
+---
+
+## 4. `v3.5` Deep Dive: Crucible Assay, Micro-Foundry Enclave & Heat-Cascade Ontologies (`CrucibleChargeAndXrfAssayLedgerV50` & `StageIMicroFoundryAndKilnEnclaveSpecV50`)
+
+To make secondary scrap metallurgy, silicate/borosilicate glass firing, and bulk inorganic reagent synthesis buildable and hardware-safe at neighborhood scale, `v3.5` registers two deterministic 64-bit integer classes validated by the closed-world W3C `SHACL` shape `theta:FoundryMeltSafetyAndExergyShape`:
+
+1. **`CrucibleChargeAndXrfAssayLedgerV50`:** Binds every induction crucible melt or glass kiln run to a signed `Scenario Mu` Tier-1 cache-miss proof (`tier1CacheMissProofVerified == true`), crucible fill efficiency (`crucibleFillEfficiencyBp >= 8500`), solar/hydro surplus synchronization (`solarSurplusMinBp >= 8500`), `XRF`/`OES` tramp-element purity ceilings (`trampLeadMaxPpm <= 500`, `trampCadmiumMaxPpm == 0`, `leadCadmiumLeachateUg == 0`), negative-pressure scrubber lock (`scrubberDiffPressureMaxPa <= -150`), dual dead-man pour coincidence (`twoPersonCoincidenceMaxMs <= 250`), and cooling-jacket waste-heat recovery (`wasteHeatCascadeRecoveredBp >= 6000`).
+2. **`StageIMicroFoundryAndKilnEnclaveSpecV50`:** Specifies the physical enclave envelope for a `15–35 kW` Stage I neighborhood micro-foundry and kiln bay (`noSoloMoltenPourEnforced == true`, `minimumCertifiedFoundryStewards >= 2`, `scrapPreHeatDryMinMk >= 423000`, `sigmaHydrationAndCoolingBreakEnforced == true`, `vitrifiedSlagLeachateZeroVerified == true`, `storageVolumeCm3`, `transportMassMg`).
+
+### W3C `SHACL` Shape (`theta:FoundryMeltSafetyAndExergyShape`)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:   <https://w3id.org/collective/v1/> .
+@prefix theta: <https://w3id.org/collective/v1/theta#> .
+
+theta:FoundryMeltSafetyAndExergyShape a sh:NodeShape ;
+    sh:targetClass theta:CrucibleChargeAndXrfAssayLedgerV50 ,
+                   theta:StageIMicroFoundryAndKilnEnclaveSpecV50 ;
+    sh:property [
+        sh:path col:tier1CacheMissProofVerified ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:crucibleFillEfficiencyBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:solarSurplusMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:twoPersonCoincidenceMaxMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 250 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:scrubberDiffPressureMaxPa ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive -150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:trampCadmiumMaxPpm ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:leadCadmiumLeachateUg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:noSoloMoltenPourEnforced ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:wasteHeatCascadeRecoveredBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 6000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### `v3.5` Metallurgical Safety & Exergy `SHACL-SPARQL` Invariants
+1. **Zero Solo Pours & Steam-Explosion Hard-Block (`ERR_SOLO_OR_WET_CHARGE_HARD_HALT`):** No induction coil or tilt actuator may energize unless `noSoloMoltenPourEnforced == true`, `twoPersonCoincidenceMaxMs <= 250`, `scrubberDiffPressureMaxPa <= -150`, and every scrap charge is pre-dried above `423,000 mK` (`150 °C`) before entering a molten bath.
+2. **Tier-1 Reuse & Solar-Peak Batch Gate (`ERR_UNBATCHED_OR_OFFPEAK_MELT_VETO`):** Any crucible charge lacking `tier1CacheMissProofVerified == true`, below `crucibleFillEfficiencyBp >= 8500`, or below `solarSurplusMinBp >= 8500` is deferred until the mold tree coalesces at renewable peak.
+3. **Zero Leachate Food/Lab Purity Lock (`ERR_TRAMP_HEAVY_METAL_CONTAMINATION_VETO`):** Any metal or glass/ceramic stock destined for `Scenario Gamma` cookware/jars or `Scenario Chi`/`Iota` labware must prove `trampCadmiumMaxPpm == 0` and `leadCadmiumLeachateUg == 0`.
