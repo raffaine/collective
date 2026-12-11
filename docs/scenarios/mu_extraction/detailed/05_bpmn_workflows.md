@@ -167,3 +167,43 @@ flowchart LR
     D["NodeDecommissionIntent (6-Gate Clean Termination)\n1. Taint Lots -> Theta & 72h Compost Finish | 2. Zero-Waste Stock Endowment\n3. Provenance & BBS+ Export | 4. L3 BCC = 0 | 5. Boundary Release | 6. <100ms KMS Zeroize"]
     G --> E --> D
 ```
+
+
+---
+
+## 5. `v3.5` Executable BPMN 2.0 XML Workflow: Five-Stream Triage, `72h` Class-A Hold & Sanitation Emancipation (`MuFiveStreamTriageThermophilicAndSanitationProcess`)
+
+Compiles `FiveStreamTriageAndClassABatchAuditIntent` and `SanitationEmancipationAndBackhaulSettlementIntent` (`FiveStreamTriageAndThermophilicBatchLedgerV50`, `HumanSpaceSanitationEmancipationContractV50`, `mu:CircularBiorefineryAndSanitationShape`)—routing `XRF`-tainted stock exclusively to `Scenario Theta`, resetting any thermophilic dip atomically to `0 s`, keeping the Blind Hydropulper camera/NFC-free, and settling `Epsilon`/`Tau`/`Sigma` sanitation contracts.
+
+```mermaid
+flowchart TD
+    A["5-Stream Batch or Sanitation Contract Event Received"] --> B{"XRF/NIR Taint Check &amp; SHACL Gate\nhazardousExternalExportPermitted == false\ntoxicChlorineQuatVocMassMg == 0"}
+    B -- "Taint Detected" --> C["Engage Magnetic Lock (TAINTED_HEAVY_METAL_ASH)\nRoute Solely to Scenario Theta Closed Vitrification"]
+    B -- "Clean Stream" --> D{"Biosolid 72h Hold >= 259,200 s @ >= 328,150 mK?"}
+    D -- "Temp Dip" --> E["Atomic Reset t_hold := 0 s &amp; Re-Balance C:N / Moisture"]
+    D -- "Class-A Passed" --> F["Harvest Struvite (>= 9,000 bp) &amp; TLUD Biochar -> Terra Preta\nRoute Unobserved Paper Through Blind Hydropulper (0 Cameras/NFC)"]
+    F --> G["Settle Epsilon Sanitation Contract -> Direct Tau R0 Living Wages\n&amp; Sigma Anti-Caste Rotation + Client Backhaul Intake"]
+```
+
+```xml
+<bpmn:process id="MuFiveStreamTriageThermophilicAndSanitationProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_MuTriageOrSanitation" name="Receive FiveStreamTriageAndClassABatchAuditIntent or SanitationEmancipationAndBackhaulSettlementIntent"/>
+  <bpmn:serviceTask id="Task_ValidateMuShaclAndXrf" name="Validate mu:CircularBiorefineryAndSanitationShape: unbuildingDiversionMinBp &gt;= 9800, hazardousExternalExportPermitted == false, toxicChlorineQuatVocMassMg == 0 &amp; zeroInspectionPrivatePaperPulpingVerified == true"/>
+  <bpmn:exclusiveGateway id="Gw_TaintOrDipCheck" name="Tainted Heavy-Metal Lot or PT100 Dip &lt; 328,150 mK?"/>
+  <bpmn:serviceTask id="Task_QuarantineOrResetClock" name="Lock TAINTED_HEAVY_METAL_ASH for Scenario Theta Vitrification OR Reset Continuous Thermophilic Hold to 0 s (ERR_THERMOPHILIC_DIP_CLOCK_RESET)"/>
+  <bpmn:serviceTask id="Task_ClearBiorefineryOutputs" name="Clear Class-A Compost (&gt;= 259,200 s), Harvest Struvite (&gt;= 9,000 bp) &amp; TLUD Biochar Into Terra Preta, Run Unobserved Blind Hydropulper"/>
+  <bpmn:serviceTask id="Task_SettleSanitationEmancipation" name="Enforce sanitationCasteStratificationBanned == true (Sigma), Backhaul Client Feedstock (Beta) &amp; Route Epsilon/Tau R0 Living Wages + Omega Surplus"/>
+  <bpmn:endEvent id="End_CircularLoopClosed" name="Five-Stream Circular Loop Closed &amp; Sanitation Contract Settled"/>
+  <bpmn:sequenceFlow id="Flow_M1" sourceRef="Start_MuTriageOrSanitation" targetRef="Task_ValidateMuShaclAndXrf"/>
+  <bpmn:sequenceFlow id="Flow_M2" sourceRef="Task_ValidateMuShaclAndXrf" targetRef="Gw_TaintOrDipCheck"/>
+  <bpmn:sequenceFlow id="Flow_M3_Haz" sourceRef="Gw_TaintOrDipCheck" targetRef="Task_QuarantineOrResetClock"/>
+  <bpmn:sequenceFlow id="Flow_M4_Clear" sourceRef="Gw_TaintOrDipCheck" targetRef="Task_ClearBiorefineryOutputs"/>
+  <bpmn:sequenceFlow id="Flow_M5_EndA" sourceRef="Task_QuarantineOrResetClock" targetRef="End_CircularLoopClosed"/>
+  <bpmn:sequenceFlow id="Flow_M6_San" sourceRef="Task_ClearBiorefineryOutputs" targetRef="Task_SettleSanitationEmancipation"/>
+  <bpmn:sequenceFlow id="Flow_M7_EndB" sourceRef="Task_SettleSanitationEmancipation" targetRef="End_CircularLoopClosed"/>
+</bpmn:process>
+```

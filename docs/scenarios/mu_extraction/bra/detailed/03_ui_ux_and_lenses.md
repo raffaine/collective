@@ -51,3 +51,34 @@ Antes de liberar um lote de *Terra Preta de Índio* ou estrubita para o `Cenári
 | [ SEGURE A CHAVE FÍSICA POR 3 SEGUNDOS PARA ASSINAR E DESTRAVAR A EXPEDIÇÃO ]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Prancha do Aprofundamento `v3.5`: *Console da Biorrefinaria em 5 Fluxos, `UDDT` e Pátio Circular* (`/l6/mu/circular-yard`)
+
+Instalado no galpão de triagem e no pátio de compostagem, **`/l6/mu/circular-yard`** unifica `FiveStreamTriageAndThermophilicBatchLedgerV50` e `HumanSpaceSanitationEmancipationContractV50` em uma prancha calma de rodada diária:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-MU] BIORREFINARIA 5 FLUXOS & PATIO CIRCULAR (/l6/mu/circular-yard)      |
++------------------------------------------------------------------------------+
+| LIVRO   : FiveStreamTriageAndThermophilicBatchLedgerV50 | Desvio: 9.860 bp   |
+| CONTRATO: HumanSpaceSanitationEmancipationContractV50   | Chi: TIER_3        |
++------------------------------------------------------------------------------+
+| 1. DESCONSTRUCAO EM 5 FLUXOS & QUARENTENA DE CONTAMINACAO                    |
+|    Estoque Nivel 1 (Xi/Alpha/Theta) : Vigas, Chapas, Caco Limpo, HDPE/PETG   |
+|    Baia Magnetica (TAINTED_HEAVY_METAL_ASH): 1 Lote -> Vitrificacao Theta    |
+|    Exportacao Perigosa Externa : FALSO (PACTO CONSTITUCIONAL ZERO-DESPEJO)   |
+| 2. COMPOSTO CLASSE A 72h, ESTRUVITA & BIOCHAR TLUD                           |
+|    Sonda PT100 : 331.150 mK (58,0 C) | Ciclo: 262.800 / 259.200 s (Resets: 0)|
+|    Estruvita   : 8.850 mpH | Fosforo: 9.240 bp (182 g/dia cristais secos)    |
+|    Retorta TLUD: 748.150 mK (475 C) | Biochar: 42 kg | Calor Hidronico->Beta |
+| 3. HIDROPOLPADOR CEGO & HIGIENIZACAO ECOLOGICA ANTICASTA                     |
+|    Hidropolpador (< 60 s) : CAMERAS 0 | NFC 0 | Papel: 5-7x Ciclos -> Solo   |
+|    Equipe Higienizacao : 0 mg Cl/Quats/PFAS | Rodizio Sigma: OK | Margem 48% |
+|    Coleta Circular nos Clientes : 48,5 kg Organicos/Oleo/Papel -> Entrada Mu |
++------------------------------------------------------------------------------+
+| [ LIBERAR LOTE CLASSE A ] [ ASSINAR ENVIO THETA ] [ REGISTRAR COLETA ]       |
++------------------------------------------------------------------------------+
+```

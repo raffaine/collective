@@ -43,3 +43,16 @@ O Cenário Mi (`SCN-MU-EXTRACTION`) abole o conceito linear de "lixo" e cura a *
 * **Invariante Estrita de Inteiros SI de 64 Bits no Fio:** Todas as grandezas em cargas JSON-LD, formas `SHACL` e arneses de avaliação C++20 utilizam inteiros assinados de 64 bits (`int64_t`) em unidades SI canônicas ou pontos-base (`mg`, `mm`, `cm3`, `mK`, `mpH`, `mW`, `cB`, `s`, `ms`, `bp`). Tipos de ponto flutuante são rejeitados na ingestão da Camada 6 (`ERR_FLOAT_PROHIBITED`).
 * **Reset do Relógio Termofílico Contínuo de 72 Horas (`ERR_THERMOPHILIC_DIP_CLOCK_RESET`):** Qualquer amostra de temperatura central PT100 $< 328.150\,\mathrm{mK}$ ($55{,}0^\circ\mathrm{C}$) antes de decorridos $259.200\,\mathrm{s}$ ($72\text{ horas}$) zera `continuousHoldElapsedS` de volta para `0`.
 * **Quarentena Imutável de Contaminação & Pacto de Despejo Zero (`ERR_TAINT_LINEAGE_VIOLATION` / `ERR_HAZARDOUS_EXPORT_PROHIBITED`):** Qualquer lote marcado com `TAINTED_HEAVY_METAL_ASH` ou `UNSANITIZED_BIOSOLIDS` não pode ser rebaixado sem prova criptográfica de remediação térmica/metalúrgica concluída, e `hazardousExternalExportPermitted` é permanentemente travado em `false`.
+
+
+---
+
+## 4. Acréscimos do Aprofundamento de Engenharia `v3.5` (Onda D — Suprimento Circular e Emancipação por Higienização)
+
+Todos os seis módulos acima foram elevados à versão **`v3.5`** com artefatos construíveis de pátio circular, recuperação de nutrientes e higienização ecológica:
+* **Módulo 01:** `FiveStreamTriageAndThermophilicBatchLedgerV50`, `HumanSpaceSanitationEmancipationContractV50` e forma W3C `SHACL` `mu:CircularBiorefineryAndSanitationShape`.
+* **Módulo 02:** Intenções inteiras `@vocab: null` `FiveStreamTriageAndClassABatchAuditIntent` e `SanitationEmancipationAndBackhaulSettlementIntent`.
+* **Módulo 03:** Console E-Ink/HTML5 offline ***Biorrefinaria em 5 Fluxos, UDDT e Pátio Circular (`/l6/mu/circular-yard`)***.
+* **Módulo 04:** Estequiometria inteira exata de fósforo em estruvita (núcleo de `50` pessoas), prova de reset térmico atômico `0 s` e economia emancipatória de higienização (`4.000–6.000 bp`).
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `MuFiveStreamTriageThermophilicAndSanitationProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Lista de Materiais Estágio I de pátio circular e higienização ecológica, paridade estatutária quebequense (`BNQ 0413-200` / piso salarial sindical) e 6 manuais operacionais (`CIRC-01`..`CIRC-06`).

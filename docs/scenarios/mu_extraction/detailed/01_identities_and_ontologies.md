@@ -297,3 +297,91 @@ flowchart LR
 4. **Stage 4 — Working-Group Ratification under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional extraction & soil stewardship working group ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` across all **Three Sovereign Libraries** for 100% offline verification.
 5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward Substrate Drift Decompilation:** Ratified ontologies compile downward into Layer 4 BPMN guards, Layer 3 $\lambda_{\mathrm{ERC}}$ equations, and Layer 2 Modbus/CAN interlocks. Once stable, the ontology enters **Dormant Equilibrium ("The $\TeX$ Asymptote")** with zero governance overhead until physical **Substrate Drift** (e.g., a new biodegradable copolymer entering the urban waste stream whose `NIR` spectrum differs from standard `PLA`) triggers an upward **Semantic Diff Proposal** decompiled back into Layer 6.
 6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Schemas that consistently maximize landfill diversion ($\ge 9{,}800\,\mathrm{bp}$), phosphorus recovery ($\ge 9{,}000\,\mathrm{bp}$), and $\lambda_{\mathrm{ERC}}$ savings rise stigmergically in the Sovereign Library catalog, while legacy property names remain permanently resolvable via non-breaking `@context` aliases.
+
+
+---
+
+## 4. `v3.5` Deep Dive: Five-Stream Biorefinery, `72h` Class-A Sanitation & Cooperative Emancipation Ontologies (`FiveStreamTriageAndThermophilicBatchLedgerV50` & `HumanSpaceSanitationEmancipationContractV50`)
+
+To make five-stream surgical unbuilding, Class-A thermophilic humanure/struvite nutrient closure, unobserved Blind Hydropulper paper return, and high-margin ecological human-space sanitation auditable end-to-end, `v3.5` registers two deterministic 64-bit integer classes validated by the closed-world W3C `SHACL` shape `mu:CircularBiorefineryAndSanitationShape`:
+
+1. **`FiveStreamTriageAndThermophilicBatchLedgerV50`:** Records landfill diversion (`unbuildingDiversionMinBp >= 9800`), continuous `PT100` thermophilic hold (`compostThermophilicTempMinMk >= 328150` for `compostHoldDurationMinS >= 259200` with automatic `0 s` reset on any dip), struvite phosphorus recovery (`struviteReactorPhMpH` $\in [8500, 9200]$, `struvitePhosphorusRecoveryMinBp >= 9000`), smokeless `TLUD` pyrolysis temperature (`pyrolysisRetortTempMk` $\in [673150, 823150]$), zero hazardous dumping (`hazardousExternalExportPermitted == false`), and unobserved `< 60 s` Blind Hydropulper compliance (`zeroInspectionPrivatePaperPulpingVerified == true`).
+2. **`HumanSpaceSanitationEmancipationContractV50`:** Binds external and internal human-space sanitation under `Scenario Chi` bio-hygiene designations (`toxicChlorineQuatVocMassMg == 0`, `circularSoapAndEthanolFeedstockSourcedBp >= 8000`, `sanitationPathogenReductionMinBp >= 9900`), `Scenario Sigma` anti-caste rotation (`sanitationCasteStratificationBanned == true`), client-site circular feedstock backhaul (`clientSiteCircularFeedstockHarvestedVerified == true`), `Scenario Epsilon` liability shielding (`nodeCommonsLegalLiabilityShielded == true`), and direct non-custodial `Scenario Tau` `R0` statutory living-wage payouts (`r0PersonalFiatCustodyByCollectiveForbidden == true`).
+
+### W3C `SHACL` Shape (`mu:CircularBiorefineryAndSanitationShape`)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:  <https://w3id.org/collective/v1/> .
+@prefix mu:   <https://w3id.org/collective/v1/mu#> .
+
+mu:CircularBiorefineryAndSanitationShape a sh:NodeShape ;
+    sh:targetClass mu:FiveStreamTriageAndThermophilicBatchLedgerV50 ,
+                   mu:HumanSpaceSanitationEmancipationContractV50 ;
+    sh:property [
+        sh:path col:unbuildingDiversionMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9800 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:compostThermophilicTempMinMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 328150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:compostHoldDurationMinS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:struvitePhosphorusRecoveryMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:hazardousExternalExportPermitted ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroInspectionPrivatePaperPulpingVerified ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:toxicChlorineQuatVocMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitationCasteStratificationBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### `v3.5` Circularity, Pathogen-Safety & Anti-Caste `SHACL-SPARQL` Invariants
+1. **Unbroken `72h` Thermophilic Hold & Zero-Dumping Lock (`ERR_UNSANITIZED_OR_HAZARDOUS_EXPORT_VETO`):** No biosolid compost lot may clear to `Scenario Gamma` or `Eta` with `< 259,200 s` continuous `>= 328,150 mK`, and `hazardousExternalExportPermitted` is permanently locked `false` (`TAINTED_HEAVY_METAL_ASH` routes strictly to `Scenario Theta` closed vitrification).
+2. **Zero-Surveillance Blind Hydropulper (`ERR_PRIVATE_PAPER_SURVEILLANCE_VETO`):** Any attempt to attach cameras, NFC badge logs, or content inspection to the Blind Hydropulper violates `zeroInspectionPrivatePaperPulpingVerified == true` and is hard-blocked.
+3. **Zero-Toxin & Anti-Caste Sanitation Dignity (`ERR_TOXIC_CLEANER_OR_CASTE_DRIFT_VETO`):** Any internal or external cleaning workflow introducing chlorine bleach, quats, PFAS (`toxicChlorineQuatVocMassMg > 0`), or permanent caste assignment (`sanitationCasteStratificationBanned != true`) is automatically rejected.

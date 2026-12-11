@@ -43,3 +43,16 @@ Scenario Mu (`SCN-MU-EXTRACTION`) abolishes the linear concept of "waste" and he
 * **Strict 64-Bit Integer SI Wire Invariant:** All quantities across JSON-LD payloads, `SHACL` shapes, and C++20 evaluation harnesses use 64-bit signed integers (`int64_t`) in canonical SI / basis-point units (`mg`, `mm`, `cm3`, `mK`, `mpH`, `mW`, `cB`, `s`, `ms`, `bp`). Floating-point types are rejected at Layer 6 ingestion (`ERR_FLOAT_PROHIBITED`).
 * **72-Hour Continuous Thermophilic Clock Reset (`ERR_THERMOPHILIC_DIP_CLOCK_RESET`):** Any PT100 core temperature sample $< 328{,}150\,\mathrm{mK}$ ($55.0^\circ\mathrm{C}$) before $259{,}200\,\mathrm{s}$ ($72\text{ hours}$) have elapsed resets `continuousHoldElapsedS` to `0`.
 * **Immutable Taint Quarantine & Zero-Dumping Covenant (`ERR_TAINT_LINEAGE_VIOLATION` / `ERR_HAZARDOUS_EXPORT_PROHIBITED`):** Any lot tagged `TAINTED_HEAVY_METAL_ASH` or `UNSANITIZED_BIOSOLIDS` cannot be downgraded without cryptographic proof of completed thermal/metallurgical remediation, and `hazardousExternalExportPermitted` is permanently locked to `false`.
+
+
+---
+
+## 4. `v3.5` Engineering Deep Dive Additions (Wave D Upstream Circular Feedstock & Sanitation Emancipation)
+
+All six modules above are upgraded to **`v3.5`** with concrete buildable circular-yard, nutrient-recovery, and ecological-sanitation engineering artifacts:
+* **Module 01:** `FiveStreamTriageAndThermophilicBatchLedgerV50`, `HumanSpaceSanitationEmancipationContractV50` & W3C `SHACL` `mu:CircularBiorefineryAndSanitationShape`.
+* **Module 02:** Zero-float `@vocab: null` intents `FiveStreamTriageAndClassABatchAuditIntent` & `SanitationEmancipationAndBackhaulSettlementIntent`.
+* **Module 03:** Ruggedized offline E-Ink/HTML5 ***Five-Stream Biorefinery, UDDT & Sanitation Yard Console (`/l6/mu/circular-yard`)***.
+* **Module 04:** Exact 64-bit integer struvite phosphorus stoichiometry (`50`-person pod audit), atomic `0 s` thermal-dip reset proof, and `4,000–6,000 bp` sanitation emancipation economics.
+* **Module 05:** Executable BPMN 2.0 XML `MuFiveStreamTriageThermophilicAndSanitationProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Stage I circular-yard & ecological-sanitation hardware BOM, Québec `BNQ 0413-200` / `Décret sur le personnel d'entretien` statutory carapace, and 6 operational runbooks (`CIRC-01`..`CIRC-06`).

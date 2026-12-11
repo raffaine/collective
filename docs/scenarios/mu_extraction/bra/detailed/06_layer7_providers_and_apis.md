@@ -55,3 +55,55 @@ Para eliminar a dependência de espectrômetros comerciais atrelados à nuvem, t
 1. **Estágio I — Hardware Resgatado da Camada 7 (`D_t ~ 6.500 bp`):** Analisadores portáteis `XRF`/`NIR` usados, moinhos granuladores industriais resgatados e registradores comerciais de temperatura isolados atrás de um firewall físico serial/Modbus no `col-gatewayd` (com toda telemetria de nuvem do fabricante fisicamente cortada).
 2. **Estágio II — Kits de Retrofit Híbridos com Direito ao Reparo (`D_t ~ 2.200 bp`):** Placas controladoras abertas RISC-V / STM32 (`Cenário Alfa`/`Zero`) substituindo CLPs proprietários em granuladores de termoplásticos, bombas dosadoras de estrubita e atuadores de ar das retortas `TLUD`, falando Modbus-RTU / CAN-FD determinístico com travas em hardware de reset do relógio PT100 de 72 horas.
 3. **Estágio III — Frota Soberana Nativa de Especificação Aberta / Liberação Zero-Stat (`D_t -> 0 bp`):** Espectrômetros `NIR` de rede de difração de hardware aberto fabricados localmente, baias modulares de aeração de composto com estrutura *Kigumi*, reatores de leito fluidizado de estrubita em aço inox soldados no `Cenário Alfa`/`Teta`, e retortas `TLUD` sem fumaça em tijolo refratário com trocadores de calor hidrônicos de cobre integrados—ensaiados ao longo de **10.000 ticks no Oasis (`Camada 1b`, `0x01`)** com zero telemetria externa de rede ou cadeia de suprimentos.
+
+
+---
+
+## 5. Lista de Materiais `v3.5` Estágio I: Pátio Circular, `UDDT`, Biochar `TLUD` e Higienização Ecológica
+
+Um núcleo de bairro Estágio I (`5`–`50` pessoas nos biomas `BIOME-01`..`BIOME-12`) implanta recuperação total de nutrientes, triagem em 5 fluxos, reciclagem anônima de papel e equipe emancipatória de higienização com baixo investimento:
+
+| Componente | Especificação Estágio I de Prateleira | Papel Circular e de Segurança |
+| :--- | :--- | :--- |
+| **Baias Termofílicas `72h` e Logger `PT100`** | `3x` baias aeradas isoladas de `1 m3` + sondas inox `PT100` + timer RISC-V/ESP32 com reset automático | Impõe em hardware `>= 328.150 mK` (`55,0 °C`) contínuos por `>= 259.200 s` (`72h`), zerando em qualquer queda. |
+| **Retorta de Biochar `TLUD` Sem Fumaça** | Retorta de aço refratário parede dupla `200 L` + serpentina hidrônica de cobre | Pirolisa podas a `673.150–823.150 mK` (`400–550 °C`) sem fumaça, exportando calor para `Cenário Beta`/`Zeta`. |
+| **Tanque Cônico de Precipitação de Estruvita** | Tanque cônico `PEAD` `500 L` + agitador + sonda de `pH` calibrada (`8.500–9.200 mpH`) | Precipita `>= 9.000 bp` do fósforo urinário em cristais secos via dosagem de `MgO` / água-mãe. |
+| **`UDDT` Fisiognômico e Cassetes Selados** | Bacias `UrineDivertingDryCompostToiletBlueprintV50` (`Alpha`) + exaustor `-25 Pa` + cassetes baioneta | Saneamento seco sem água e sem odor com serragem limpa (`Alpha`/`Eta`/L7) + `5–10%` pó de biochar. |
+| **Tambor Hidropolpador Cego Não Observado** | Pulper mecânico inox `60 L` (zero câmeras, zero NFC, ciclo `< 60 s`) | Polpa anonimamente papéis privados e Nível 1/2 (`zeroInspectionPrivatePaperPulpingVerified == true`) por `5–7` ciclos antes do composto. |
+| **Kit de Higienização Ecológica Emancipatória** | Vaporizadores secos comerciais `433.000 mK` (`160 °C`), microfibra codificada, medidor ATP, sabão de potassa/etanol | Viabiliza contratos `Cenário Chi` `TIER_1`–`TIER_3` (`0 mg` cloro/quats/PFAS) + coleta circular de retorno via triciclo `Beta`. |
+
+---
+
+## 6. Paridade Tri-Jurisdicional: Materiais Residuais, Composto Classe A e Piso de Higienização no Québec (`FR-CA`)
+
+Ao lado das normas brasileiras (`PNRS Lei 12.305/2010`, `CONAMA 481/2017`, `CONAMA 307/2002`, pisos sindicais `CLT`) e norte-americanas (`EPA 503`/`RCRA`), o Cenário Mu registra a paridade estatutária quebequense:
+
+| Instrumento Jurídico (Québec / Canadá) | Base Estatutária | Papel Operacional no Cenário Mu |
+| :--- | :--- | :--- |
+| **Gestão de Resíduos & *RECYC-QUÉBEC*** | **RLRQ c. Q-2 (`LQE`) & Política Quebequense de Resíduos** | Fundamenta desconstrução cirúrgica `>= 9.800 bp` e inversão de taxa de aterro (análogo à `PNRS` e apoio às cooperativas de *catadores*). |
+| **Composto Classe A Livre de Patógenos** | **Norma `BNQ 0413-200` & Guia *MRF* (*MELCCFP*)** | Logs criptográficos `PT100` `72h >= 328.150 mK` e ensaios `XRF` superam os critérios de composto agrícola Classe A (análogo à `CONAMA 481/2017`). |
+| **Piso Salarial Sindical de Limpeza** | **`LNT` & *Décret sur le personnel d'entretien d'édifices publics* (`RLRQ c. D-2, r. 15`)** | Garante que guardiões da cooperativa recebam remuneração plena no `R0` (`Cenário Tau`) enquanto a margem de intermediação financia o comum. |
+| **Cooperativa de Trabalho & *Égide* (`Epsilon`)** | **RLRQ c. C-67.2** | Isola responsabilidade civil e contratos comerciais na `VLAN 40` (`nodeCommonsLegalLiabilityShielded == true`). |
+
+---
+
+## 7. Seis Manuais Reais de Circularidade, Higienização e Quarentena (`CIRC-01`..`CIRC-06`)
+
+1. **`CIRC-01` — Queda da Pilha Termofílica Abaixo de `328.150 mK` (`55,0 °C`) na Hora 71:**
+   * *Gatilho:* Chuva fria ou bolsão seco reduz a sonda central `PT100` para `326.000 mK` uma hora antes da liberação.
+   * *Resposta Determinística:* O logger zera atomicamente `compostHoldDurationMinS := 0 s` (`ERR_THERMOPHILIC_DIP_CLOCK_RESET`); a equipe revira a pilha, reequilibra umidade (`50–60%`) e razão C:N e reinicia `259.200 s` ininterruptos — zero atalho.
+2. **`CIRC-02` — `XRF` Sinaliza Tinta com Chumbo, Madeira `CCA` ou Amianto na Vistoria:**
+   * *Gatilho:* Triagem pré-desconstrução detecta revestimentos tóxicos ou amianto friável.
+   * *Resposta Determinística:* Recusar amianto friável na vistoria até remoção licenciada; lacrar madeira com chumbo/CCA sob trava magnética `TAINTED_HEAVY_METAL_ASH` (`hazardousExternalExportPermitted == false`) rumo exclusivamente à vitrificação fechada no `Cenário Theta`.
+3. **`CIRC-03` — Reclamação de Odor ou Lotação de Cassete `UDDT` no Bairro:**
+   * *Gatilho:* Alto movimento ou duto obstruído gera odor em um quiosque `UDDT`.
+   * *Resposta Determinística:* Checar primeiro exaustor `-25 Pa` e vedação Coanda da urina; reabastecer serragem seca + `5–10%` biochar; executar troca sem contato via rodízio `Cenário Sigma` e abrir `DrudgeryAutomationQuestIntent` se a frequência exceder o limite ergonômico.
+4. **`CIRC-04` — Cliente Comercial Exige Água Sanitária (Cloro) ou Valor Abaixo do Piso Salarial:**
+   * *Gatilho:* Gerente externo insiste em cloro barato ou tenta achatar o valor abaixo do piso sindical.
+   * *Resposta Determinística:* Recusa imediata sob `toxicChlorineQuatVocMassMg == 0` e trava salarial; demonstrar redução de patógenos `>= 9.990 bp` por ATP com vapor seco `160 °C` + etanol/peracético ou declinar o contrato com serenidade via `Cenário Epsilon`.
+5. **`CIRC-05` — Deriva Informal para uma "Casta Permanente de Limpeza" na Comunidade:**
+   * *Gatilho:* `Cenário Sigma` detecta o mesmo subgrupo absorvendo repetidamente turnos de higienização e cassetes.
+   * *Resposta Determinística:* Rebalancear automaticamente o rodízio entre todas as guildas aptas (`sanitationCasteStratificationBanned == true`), reduzir contratos externos até restaurar equidade e acionar automação ergonômica no `Cenário Alpha`.
+6. **`CIRC-06` — Travamento do Hidropolpador Cego ou Tentativa de Instalar Câmeras/Logs:**
+   * *Gatilho:* Papelão grosso trava a hélice, ou alguém propõe registrar quem descartou quais folhas.
+   * *Resposta Determinística:* Desenergizar, destravar mecanicamente sem inspecionar as fibras úmidas e deixar a Camada 5 SHACL bloquear qualquer câmera, leitor NFC ou log sob `zeroInspectionPrivatePaperPulpingVerified == true` (`ERR_PRIVATE_PAPER_SURVEILLANCE_VETO`).

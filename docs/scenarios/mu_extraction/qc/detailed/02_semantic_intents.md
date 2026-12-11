@@ -505,3 +505,114 @@ Cette intention canonique coordonne la fabrication paramétrique (`Scénario Alp
   }
 }
 ```
+
+
+---
+
+## 4. Intentions de l'Approfondissement `v3.5` : Audit Classe A en 5 Flux et Règlement d'Assainissement Émancipateur (`FiveStreamTriageAndClassABatchAuditIntent` & `SanitationEmancipationAndBackhaulSettlementIntent`)
+
+Toutes les charges utiles `v3.5` de cour circulaire et d'entretien émancipateur appliquent la fermeture `@vocab: null` et une arithmétique pure en entiers signés 64 bits (`floats == []`).
+
+### 4.1 `FiveStreamTriageAndClassABatchAuditIntent` (Détournement `>= 9 800 bp`, Maintien Classe A `72 h`, Struvite et Biochar `TLUD`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "mu": "https://w3id.org/collective/v1/mu#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "unbuildingDiversionMinBp": "col:unbuildingDiversionMinBp",
+    "compostThermophilicTempMinMk": "col:compostThermophilicTempMinMk",
+    "compostHoldDurationMinS": "col:compostHoldDurationMinS",
+    "thermalDipResetCount": "col:thermalDipResetCount",
+    "struviteReactorPhMpH": "col:struviteReactorPhMpH",
+    "struvitePhosphorusRecoveryMinBp": "col:struvitePhosphorusRecoveryMinBp",
+    "dryStruviteHarvestMassMg": "col:dryStruviteHarvestMassMg",
+    "pyrolysisRetortTempMk": "col:pyrolysisRetortTempMk",
+    "biocharCarbonMassMg": "col:biocharCarbonMassMg",
+    "taintQuarantineLotsRoutedToTheta": "col:taintQuarantineLotsRoutedToTheta",
+    "hazardousExternalExportPermitted": "col:hazardousExternalExportPermitted",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "toxicChlorineQuatVocMassMg": "col:toxicChlorineQuatVocMassMg",
+    "sanitationCasteStratificationBanned": "col:sanitationCasteStratificationBanned",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:b1089e10-abcd-4cde-9456-112233445611",
+  "intentType": "FiveStreamTriageAndClassABatchAuditIntent",
+  "ledgerType": "FiveStreamTriageAndThermophilicBatchLedgerV50",
+  "unbuildingDiversionMinBp": 9860,
+  "compostThermophilicTempMinMk": 331150,
+  "compostHoldDurationMinS": 262800,
+  "thermalDipResetCount": 0,
+  "struviteReactorPhMpH": 8850,
+  "struvitePhosphorusRecoveryMinBp": 9240,
+  "dryStruviteHarvestMassMg": 182000,
+  "pyrolysisRetortTempMk": 748150,
+  "biocharCarbonMassMg": 42000000,
+  "taintQuarantineLotsRoutedToTheta": 1,
+  "hazardousExternalExportPermitted": false,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "toxicChlorineQuatVocMassMg": 0,
+  "sanitationCasteStratificationBanned": true,
+  "storageVolumeCm3": 1850000,
+  "transportMassMg": 640000000
+}
+```
+
+### 4.2 `SanitationEmancipationAndBackhaulSettlementIntent` (Entretien Zéro Toxine `Chi`, Retour Circulaire et Règlement `Epsilon`/`Tau`/`Omega`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "mu": "https://w3id.org/collective/v1/mu#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "contractType": "col:contractType",
+    "chiHygieneDesignationTier": "col:chiHygieneDesignationTier",
+    "unbuildingDiversionMinBp": "col:unbuildingDiversionMinBp",
+    "compostThermophilicTempMinMk": "col:compostThermophilicTempMinMk",
+    "compostHoldDurationMinS": "col:compostHoldDurationMinS",
+    "struvitePhosphorusRecoveryMinBp": "col:struvitePhosphorusRecoveryMinBp",
+    "hazardousExternalExportPermitted": "col:hazardousExternalExportPermitted",
+    "zeroInspectionPrivatePaperPulpingVerified": "col:zeroInspectionPrivatePaperPulpingVerified",
+    "toxicChlorineQuatVocMassMg": "col:toxicChlorineQuatVocMassMg",
+    "circularSoapAndEthanolFeedstockSourcedBp": "col:circularSoapAndEthanolFeedstockSourcedBp",
+    "sanitationPathogenReductionMinBp": "col:sanitationPathogenReductionMinBp",
+    "sanitationCasteStratificationBanned": "col:sanitationCasteStratificationBanned",
+    "clientSiteCircularFeedstockHarvestedVerified": "col:clientSiteCircularFeedstockHarvestedVerified",
+    "backhaulCircularFeedstockMassMg": "col:backhaulCircularFeedstockMassMg",
+    "cooperativeNetMarginCapturedBp": "col:cooperativeNetMarginCapturedBp",
+    "nodeCommonsLegalLiabilityShielded": "col:nodeCommonsLegalLiabilityShielded",
+    "r0PersonalFiatCustodyByCollectiveForbidden": "col:r0PersonalFiatCustodyByCollectiveForbidden",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:b219af21-bcde-4def-a567-223344556722",
+  "intentType": "SanitationEmancipationAndBackhaulSettlementIntent",
+  "contractType": "HumanSpaceSanitationEmancipationContractV50",
+  "chiHygieneDesignationTier": "TIER_3_CLINICAL_ASEPTIC_AND_BIOHAZARD",
+  "unbuildingDiversionMinBp": 9840,
+  "compostThermophilicTempMinMk": 331150,
+  "compostHoldDurationMinS": 259200,
+  "struvitePhosphorusRecoveryMinBp": 9200,
+  "hazardousExternalExportPermitted": false,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "toxicChlorineQuatVocMassMg": 0,
+  "circularSoapAndEthanolFeedstockSourcedBp": 8600,
+  "sanitationPathogenReductionMinBp": 9990,
+  "sanitationCasteStratificationBanned": true,
+  "clientSiteCircularFeedstockHarvestedVerified": true,
+  "backhaulCircularFeedstockMassMg": 48500000,
+  "cooperativeNetMarginCapturedBp": 4800,
+  "nodeCommonsLegalLiabilityShielded": true,
+  "r0PersonalFiatCustodyByCollectiveForbidden": true,
+  "storageVolumeCm3": 240000,
+  "transportMassMg": 48500000
+}
+```

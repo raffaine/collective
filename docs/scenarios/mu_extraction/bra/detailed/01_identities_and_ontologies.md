@@ -297,3 +297,91 @@ flowchart LR
 4. **Estágio 4 — Ratificação pelo Grupo de Trabalho sob $V_i(t) = 1 + R_i(t)$ & Fixação Offline de `Context_CID`:** O grupo de trabalho biorregional de desconstrução e cuidado do solo ratifica o esquema sob $V_i(t) = 1 + R_i(t)$ (impondo $N_s > R_i(t) + 2$), fixando o `Context_CID` imutável nas **Três Bibliotecas Soberanas** para verificação $100\%$ offline.
 5. **Estágio 5 — Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") & Descompilação Ascendente de *Substrate Drift*:** Ontologias ratificadas compilam descendentemente para guardas BPMN da Camada 4, equações $\lambda_{\mathrm{ERC}}$ do Livro-Contábil da Camada 3 e intertravamentos Modbus/CAN da Camada 2. Uma vez estável, a ontologia entra em **Equilíbrio Dormente ("A Assíntota $\TeX$")** com zero sobrecarga de governança até que uma **Deriva de Substrato (*Substrate Drift*)** física (ex.: um novo copolímero biodegradável cujo espectro `NIR` difere do `PLA` padrão) dispare uma **Proposta de Diferencial Semântico** descompilada de volta à Camada 6.
 6. **Estágio 6 — Ranqueamento Termodinâmico Estigmérgico & Apelidos `@context` Sem Quebra:** Esquemas que maximizam consistentemente o desvio de aterro ($\ge 9.800\,\mathrm{bp}$), a recuperação de fósforo ($\ge 9.000\,\mathrm{bp}$) e a economia de $\lambda_{\mathrm{ERC}}$ sobem estigmergicamente no catálogo das Bibliotecas Soberanas, enquanto nomes legados permanecem solucionáveis via apelidos `@context` sem quebra.
+
+
+---
+
+## 4. Aprofundamento `v3.5`: Ontologias de Biorrefinaria em 5 Fluxos, Saneamento Classe A `72h` e Emancipação Cooperativa (`FiveStreamTriageAndThermophilicBatchLedgerV50` & `HumanSpaceSanitationEmancipationContractV50`)
+
+Para tornar a desconstrução cirúrgica em cinco fluxos, o fechamento Classe A de nutrientes (`UDDT`/estruvita), o retorno anônimo no Hidropolpador Cego e a higienização ecológica emancipatória auditáveis de ponta a ponta, a versão `v3.5` registra no Livro-Contábil duas classes inteiras de 64 bits validadas pela forma W3C `SHACL` fechada `mu:CircularBiorefineryAndSanitationShape`:
+
+1. **`FiveStreamTriageAndThermophilicBatchLedgerV50`:** Registra desvio de aterro (`unbuildingDiversionMinBp >= 9800`), manutenção termofílica contínua `PT100` (`compostThermophilicTempMinMk >= 328150` por `compostHoldDurationMinS >= 259200` com reset automático para `0 s` em qualquer queda), recuperação de fósforo em estruvita (`struviteReactorPhMpH` $\in [8500, 9200]$, `struvitePhosphorusRecoveryMinBp >= 9000`), temperatura da retorta `TLUD` (`pyrolysisRetortTempMk` $\in [673150, 823150]$), proibição de descarte perigoso (`hazardousExternalExportPermitted == false`) e conformidade do Hidropolpador Cego `< 60 s` (`zeroInspectionPrivatePaperPulpingVerified == true`).
+2. **`HumanSpaceSanitationEmancipationContractV50`:** Vincula a higienização interna e externa às designações bio-higiênicas do `Cenário Chi` (`toxicChlorineQuatVocMassMg == 0`, `circularSoapAndEthanolFeedstockSourcedBp >= 8000`, `sanitationPathogenReductionMinBp >= 9900`), rodízio anticasta `Cenário Sigma` (`sanitationCasteStratificationBanned == true`), coleta circular de retorno nos clientes (`clientSiteCircularFeedstockHarvestedVerified == true`), escudo jurídico `Cenário Epsilon` (`nodeCommonsLegalLiabilityShielded == true`) e remuneração direta ao `R0` não custodial `Cenário Tau` (`r0PersonalFiatCustodyByCollectiveForbidden == true`).
+
+### Forma W3C `SHACL` (`mu:CircularBiorefineryAndSanitationShape`)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:  <https://w3id.org/collective/v1/> .
+@prefix mu:   <https://w3id.org/collective/v1/mu#> .
+
+mu:CircularBiorefineryAndSanitationShape a sh:NodeShape ;
+    sh:targetClass mu:FiveStreamTriageAndThermophilicBatchLedgerV50 ,
+                   mu:HumanSpaceSanitationEmancipationContractV50 ;
+    sh:property [
+        sh:path col:unbuildingDiversionMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9800 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:compostThermophilicTempMinMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 328150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:compostHoldDurationMinS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:struvitePhosphorusRecoveryMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:hazardousExternalExportPermitted ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroInspectionPrivatePaperPulpingVerified ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:toxicChlorineQuatVocMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitationCasteStratificationBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariantes Constitucionais `SHACL-SPARQL` de Circularidade, Patógenos e Anticasta (`v3.5`)
+1. **Ciclo Termofílico Contínuo de `72h` e Proibição de Descarte (`ERR_UNSANITIZED_OR_HAZARDOUS_EXPORT_VETO`):** Nenhum lote de composto é liberado para `Gamma` ou `Eta` com `< 259.200 s` contínuos a `>= 328.150 mK`, e `hazardousExternalExportPermitted` permanece bloqueado em `false` (`TAINTED_HEAVY_METAL_ASH` segue exclusivamente para vitrificação fechada no `Cenário Theta`).
+2. **Hidropolpador Cego Sem Vigilância (`ERR_PRIVATE_PAPER_SURVEILLANCE_VETO`):** Qualquer tentativa de instalar câmeras, crachá NFC ou inspeção de conteúdo no Hidropolpador Cego viola `zeroInspectionPrivatePaperPulpingVerified == true` e sofre bloqueio imediato.
+3. **Dignidade Anticasta e Química Zero-Toxina (`ERR_TOXIC_CLEANER_OR_CASTE_DRIFT_VETO`):** Qualquer protocolo de higienização que introduza cloro, quaternários, PFAS (`toxicChlorineQuatVocMassMg > 0`) ou casta permanente (`sanitationCasteStratificationBanned != true`) é rejeitado automaticamente.

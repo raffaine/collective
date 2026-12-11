@@ -44,3 +44,16 @@ Le Scénario Mu (`SCN-MU-EXTRACTION`) abolit la notion linéaire de « déchet �
 * **Invariant strict d'entiers SI 64 bits sur le fil :** Toutes les grandeurs des charges JSON-LD, formes `SHACL` et harnais d'évaluation C++20 utilisent des entiers signés 64 bits (`int64_t`) en unités canoniques SI ou points de base (`mg`, `mm`, `cm³`, `mK`, `mpH`, `mW`, `cB`, `s`, `ms`, `bp`). Les nombres à virgule flottante sont rejetés dès l'ingestion Couche 6 (`ERR_FLOAT_PROHIBITED`).
 * **Remise à zéro continue du compteur thermophile de `72 heures` (`ERR_THERMOPHILIC_DIP_CLOCK_RESET`) :** Tout échantillon de sonde PT100 $< 328\,150\,\mathrm{mK}$ (`55,0 °C`) avant `259 200 s` (`72 heures`) remet `continuousHoldElapsedS` à `0`.
 * **Quarantaine immuable et Pacte zéro déversement (`ERR_TAINT_LINEAGE_VIOLATION` / `ERR_HAZARDOUS_EXPORT_PROHIBITED`) :** Tout lot marqué `TAINTED_HEAVY_METAL_ASH` ou `UNSANITIZED_BIOSOLIDS` ne peut être déclassé sans preuve cryptographique de traitement thermique ou métallurgique achevé, et `hazardousExternalExportPermitted` est verrouillé à `false` de façon permanente.
+
+
+---
+
+## 4. Ajouts de l'Approfondissement d'Ingénierie `v3.5` (Vague D — Matières Circulaires et Émancipation par Assainissement)
+
+Les six modules ci-dessus sont portés à la version **`v3.5`** avec des artefacts directement constructibles de cour circulaire, de récupération des nutriments et d'entretien écologique :
+* **Module 01 :** `FiveStreamTriageAndThermophilicBatchLedgerV50`, `HumanSpaceSanitationEmancipationContractV50` et forme W3C `SHACL` `mu:CircularBiorefineryAndSanitationShape`.
+* **Module 02 :** Intentions entières `@vocab: null` `FiveStreamTriageAndClassABatchAuditIntent` et `SanitationEmancipationAndBackhaulSettlementIntent`.
+* **Module 03 :** Console E-Ink/HTML5 hors ligne ***Bioraffinerie 5 Flux, UDDT et Cour Circulaire (`/l6/mu/circular-yard`)***.
+* **Module 04 :** Stœchiométrie entière exacte du phosphore par struvite (noyau de `50` personnes), preuve de remise à zéro thermique atomique `0 s` et économie d'émancipation (`4 000–6 000 bp`).
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `MuFiveStreamTriageThermophilicAndSanitationProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Nomenclature matérielle Stade I de cour circulaire et d'entretien écologique, carapace québécoise (`BNQ 0413-200` / *Décret sur le personnel d'entretien*) et 6 manuels opérationnels (`CIRC-01`..`CIRC-06`).

@@ -66,3 +66,25 @@ Quando um `MuSurgicalUnbuildingAndSalvageNode` ou `MuBiorefineryAndTerraPretaNod
 | **Portão 4: Liquidação a Zero no Livro-Contábil Termodinâmico da Camada 3** | Todos os créditos pendentes de Capacidade de Suporte Biorregional (`BCC`) e $\lambda_{\mathrm{ERC}}$ no Livro-Contábil da Camada 3 são liquidados exatamente a `0`. |
 | **Portão 5: Liberação da Concessão de Fronteira do Nó Envolvente** | O ensaio de solo (`XRF`) confirma que o terreno do pátio está mais limpo do que na gênese, liberando o envelope `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `mK`, `mm`). |
 | **Portão 6: Desativação de APIs da Camada 7 & Zeragem de Chaves no `col-kmsd` em `< 100 ms`** | Todos os contratos externos de desconstrução na Camada 7 são encerrados ($\Phi_t = 0$), e o `col-kmsd` executa a zeragem criptográfica em hardware em `< 100 ms`. |
+
+
+---
+
+## 5. Matemática Inteira Exata de 64 Bits `v3.5`: Estequiometria de Nutrientes, Reset `72h` e Economia de Emancipação por Higienização
+
+### 5.1 Fechamento de Fósforo em Estruvita e Lei Atômica de Reset Termofílico `72h`
+
+Para eliminar fosfato mineral minerado e garantir composto Classe A sem patógenos sem depender de listas manuais falíveis, a Camada 5 aplica estequiometria inteira de 64 bits no Livro-Contábil e monitoramento térmico por hardware:
+
+$$R_{P,\mathrm{bp}} = \left\lfloor \frac{10{,}000 \cdot m_{P,\mathrm{struvite,mg}}}{m_{P,\mathrm{urine,mg}}} \right\rfloor \ge 9{,}000\,\mathrm{bp}, \qquad T_{\mathrm{core}}(t) < 328{,}150\,\mathrm{mK} \implies t_{\mathrm{hold}} := 0\,\mathrm{s}$$
+
+* **Exemplo Auditável (Núcleo de `50` Pessoas com Cassetes `UDDT`):**
+  1. Entrada de urina separada na fonte: `75 L/dia` a `~330 mg/L` de fósforo solúvel $\implies m_{P,\mathrm{urine,mg}} = 24{,}750\,\mathrm{mg/dia}$.
+  2. Dosada com óxido de magnésio (`MgO`) ou água-mãe de salina a `8.850 mpH` (`pH 8,85`), o reator captura `22.869 mg/dia` de fósforo ($R_{P,\mathrm{bp}} = 9{,}240\,\mathrm{bp} \ge 9{,}000\,\mathrm{bp}$) em `~182.000 mg/dia` (`182 g/dia`) de cristais secos e inodoros de estruvita ($\mathrm{MgNH_4PO_4 \cdot 6H_2O}$), devolvendo `> 90%` do fósforo à *Terra Preta* (`Gamma`/`Eta`).
+  3. **Reset Térmico Sem Exceção:** Nenhum voto em $V_i(t) = 1 + R_i(t)$ pode liberar uma baia antes do prazo; qualquer leitura `PT100` abaixo de `328.150 mK` (`55,0 °C`) antes de `259.200 s` (`72h`) zera `t_hold := 0` atomicamente.
+
+### 5.2 Matemática de Emancipação Cooperativa em Higienização Ecológica (`Mu` + `Epsilon` + `Sigma` + `Omega`)
+
+Empresas terceirizadas de limpeza no mundo legado retêm `4.000–6.000 bp` (`40%–60%`) do contrato como margem de intermediação enquanto pagam salários precários. Operando uma cooperativa de trabalho ecológica dentro do **`Cenário Epsilon`** (`nodeCommonsLegalLiabilityShielded == true`):
+1. **Remuneração Digna Direta ao `R0` (`Cenário Tau`):** Os guardiões recebem piso sindical/legal pago diretamente em seus fundos pessoais não custodiais `R0` (`r0PersonalFiatCustodyByCollectiveForbidden == true`).
+2. **Excedente de Emancipação (`4.800 bp` Retidos):** Com baixíssimo capital inicial (vapor seco, microfibra, sabão de potassa/etanol circular) e zero franquia, o excedente zera rapidamente $\Phi_t \to 0$ e capitaliza a terra liberada (`Cenário Omega`) — apoiando especialmente comunidades fortes em cuidado, cura, infância, velhice e artes (`Delta`, `Phi`, `Chi`, `Eta`, `Lambda`), enquanto `sanitationCasteStratificationBanned == true` proíbe qualquer casta permanente de limpeza.

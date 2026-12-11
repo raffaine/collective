@@ -51,3 +51,34 @@ Before releasing a *Terra Preta de Índio* or struvite batch to `Scenario Gamma`
 | [ HOLD PHYSICAL HARDWARE KEY 3 SECONDS TO SIGN & UNLOCK DISPATCH GATE ]      |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. `v3.5` Deep Dive Console: *Five-Stream Biorefinery, UDDT & Sanitation Yard Console* (`/l6/mu/circular-yard`)
+
+Mounted inside the sorting shed and biorefinery pad, **`/l6/mu/circular-yard`** unifies `FiveStreamTriageAndThermophilicBatchLedgerV50` and `HumanSpaceSanitationEmancipationContractV50` into one calm daily verification slate:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-MU] FIVE-STREAM BIOREFINERY & SANITATION YARD (/l6/mu/circular-yard)    |
++------------------------------------------------------------------------------+
+| LEDGER  : FiveStreamTriageAndThermophilicBatchLedgerV50 | Diversion: 9,860 bp|
+| CONTRACT: HumanSpaceSanitationEmancipationContractV50   | Chi Tier: TIER_3   |
++------------------------------------------------------------------------------+
+| 1. FIVE-STREAM UNBUILDING & TAINT QUARANTINE                                 |
+|    Tier-1 Salvage Ready (Xi/Alpha/Theta) : Beams, Plate, Cullet, HDPE/PETG   |
+|    Magnetic Taint Bay (TAINTED_HEAVY_METAL_ASH): 1 Lot -> Theta Vitrify ONLY |
+|    Hazardous External Export : FALSE (CONSTITUTIONAL ZERO-DUMPING LOCK)      |
+| 2. CLASS-A 72h THERMOPHILIC, STRUVITE & TLUD BIOCHAR                         |
+|    PT100 Core : 331,150 mK (58.0 C) | Hold: 262,800 / 259,200 s (Resets: 0)  |
+|    Struvite   : 8,850 mpH | P Recovery: 9,240 bp (182 g/day dry crystals)    |
+|    TLUD Retort: 748,150 mK (475 C) | Biochar: 42 kg | Hydronic Loop -> Beta  |
+| 3. BLIND HYDROPULPER & ANTI-CASTE ECOLOGICAL SANITATION                      |
+|    Blind Hydropulper (< 60 s) : CAMERAS 0 | NFC 0 | Paper Cycles: 5-7x ->Soil|
+|    Sanitation Crew : 0 mg Cl/Quats/PFAS | Sigma Rotation: ACTIVE | Margin 48%|
+|    Client-Site Circular Backhaul : 48.5 kg Organics/Oil/Paper -> Mu Intake   |
++------------------------------------------------------------------------------+
+| [ CLEAR CLASS-A BATCH ] [ SIGN THETA TRANSFER ] [ LOG SANITATION BACKHAUL ]  |
++------------------------------------------------------------------------------+
+```

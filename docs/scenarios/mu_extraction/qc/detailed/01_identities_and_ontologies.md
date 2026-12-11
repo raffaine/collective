@@ -297,3 +297,91 @@ flowchart LR
 4. **Étape 4 — Ratification sous $V_i(t) = 1 + R_i(t)$ et épinglage `Context_CID` hors ligne :** Le groupe régional ratifie sous $N_s > R_i(t) + 2$ et épingle le `Context_CID` immuable dans les **Trois Bibliothèques Souveraines** pour une vérification `100 %` hors ligne.
 5. **Étape 5 — Compilation descendante, équilibre dormant (« L'asymptote $\TeX$ ») et décompilation sur dérive de substrat :** Compile les verrous BPMN L4, équations $\lambda_{\mathrm{ERC}}$ L3 et interverrouillages Modbus/CAN L2, puis repose en **Équilibre dormant** sans charge de réunion jusqu'à ce qu'un nouveau copolymère urbain au spectre `NIR` inédit déclenche un **Diff sémantique** ascendant en Couche 6.
 6. **Étape 6 — Classement thermodynamique stigmergique et alias `@context` non destructifs :** Les schémas maximisant le détournement ($\ge 9\,800\,\mathrm{bp}$), le phosphore récupéré ($\ge 9\,000\,\mathrm{bp}$) et les économies $\lambda_{\mathrm{ERC}}$ montent dans le catalogue, tandis que les anciens noms de propriétés restent résolus via des alias `@context` non destructifs.
+
+
+---
+
+## 4. Approfondissement `v3.5` : Ontologies de Bioraffinerie 5 Flux, Assainissement Classe A `72 h` et Émancipation Coopérative (`FiveStreamTriageAndThermophilicBatchLedgerV50` & `HumanSpaceSanitationEmancipationContractV50`)
+
+Pour rendre vérifiables de bout en bout la déconstruction chirurgicale en cinq flux, le bouclage Classe A des nutriments (`UDDT`/struvite), le retour anonyme à l'Hydropulpeur Aveugle et l'entretien écologique émancipateur, la version `v3.5` enregistre dans *Le Grand Livre Thermodynamique* deux classes entières 64 bits validées par la forme W3C `SHACL` fermée `mu:CircularBiorefineryAndSanitationShape` :
+
+1. **`FiveStreamTriageAndThermophilicBatchLedgerV50` :** Enregistre le détournement d'enfouissement (`unbuildingDiversionMinBp >= 9800`), le maintien thermophile continu `PT100` (`compostThermophilicTempMinMk >= 328150` durant `compostHoldDurationMinS >= 259200` avec remise à `0 s` sur toute baisse), la récupération du phosphore en struvite (`struviteReactorPhMpH` $\in [8500, 9200]$, `struvitePhosphorusRecoveryMinBp >= 9000`), la pyrolyse `TLUD` (`pyrolysisRetortTempMk` $\in [673150, 823150]$), l'interdiction d'export dangereux (`hazardousExternalExportPermitted == false`) et la conformité de l'Hydropulpeur Aveugle `< 60 s` (`zeroInspectionPrivatePaperPulpingVerified == true`).
+2. **`HumanSpaceSanitationEmancipationContractV50` :** Lie l'entretien interne et externe aux désignations bio-hygiéniques du `Scénario Chi` (`toxicChlorineQuatVocMassMg == 0`, `circularSoapAndEthanolFeedstockSourcedBp >= 8000`, `sanitationPathogenReductionMinBp >= 9900`), à la rotation anti-caste `Scénario Sigma` (`sanitationCasteStratificationBanned == true`), au retour circulaire de matières clientes (`clientSiteCircularFeedstockHarvestedVerified == true`), au bouclier juridique `Scénario Epsilon` (`nodeCommonsLegalLiabilityShielded == true`) et au versement salarial direct sur fonds `R0` non dépositaire `Scénario Tau` (`r0PersonalFiatCustodyByCollectiveForbidden == true`).
+
+### Forme W3C `SHACL` (`mu:CircularBiorefineryAndSanitationShape`)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:  <https://w3id.org/collective/v1/> .
+@prefix mu:   <https://w3id.org/collective/v1/mu#> .
+
+mu:CircularBiorefineryAndSanitationShape a sh:NodeShape ;
+    sh:targetClass mu:FiveStreamTriageAndThermophilicBatchLedgerV50 ,
+                   mu:HumanSpaceSanitationEmancipationContractV50 ;
+    sh:property [
+        sh:path col:unbuildingDiversionMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9800 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:compostThermophilicTempMinMk ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 328150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:compostHoldDurationMinS ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:struvitePhosphorusRecoveryMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:hazardousExternalExportPermitted ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroInspectionPrivatePaperPulpingVerified ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:toxicChlorineQuatVocMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sanitationCasteStratificationBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariants Constitutionnels `SHACL-SPARQL` de Circularité, Pathogènes et Anti-Caste (`v3.5`)
+1. **Maintien Thermophile Continu `72 h` et Zéro Export Dangereux (`ERR_UNSANITIZED_OR_HAZARDOUS_EXPORT_VETO`) :** Aucun lot de compost n'est libéré vers `Gamma` ou `Eta` avec `< 259 200 s` continus à `>= 328 150 mK`, et `hazardousExternalExportPermitted` demeure verrouillé à `false` (`TAINTED_HEAVY_METAL_ASH` va strictement vers la vitrification fermée du `Scénario Theta`).
+2. **Hydropulpeur Aveugle Sans Surveillance (`ERR_PRIVATE_PAPER_SURVEILLANCE_VETO`) :** Toute tentative d'ajouter caméra, badge NFC ou inspection sur l'Hydropulpeur Aveugle viole `zeroInspectionPrivatePaperPulpingVerified == true` et est bloquée.
+3. **Dignité Anti-Caste et Chimie Zéro Toxine (`ERR_TOXIC_CLEANER_OR_CASTE_DRIFT_VETO`) :** Tout protocole d'entretien introduisant javel, ammoniums quaternaires, PFAS (`toxicChlorineQuatVocMassMg > 0`) ou caste permanente (`sanitationCasteStratificationBanned != true`) est rejeté automatiquement.

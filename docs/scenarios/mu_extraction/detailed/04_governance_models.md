@@ -66,3 +66,25 @@ When a `MuSurgicalUnbuildingAndSalvageNode` or `MuBiorefineryAndTerraPretaNode` 
 | **Gate 4: Layer 3 Thermodynamic Ledger Settlement to Zero** | All pending Layer 3 Bioregional Carrying-Capacity (`BCC`) and $\lambda_{\mathrm{ERC}}$ credits settle cleanly to `0`. |
 | **Gate 5: Enveloping Node Boundary Lease Release** | Soil testing (`XRF`) confirms the yard site is cleaner than at genesis, releasing the `EnvelopingBoundaryLeaseV50` envelope (`cB`, `mW`, `mK`, `mm`). |
 | **Gate 6: Layer 7 API Teardown & `< 100 ms` `col-kmsd` Key Zeroization** | All external Layer 7 municipal deconstruction contracts close ($\Phi_t = 0$), and `col-kmsd` executes hardware cryptographic key zeroization in `< 100 ms`. |
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Integer Nutrient Stoichiometry, `72h` Reset Invariant & Sanitation Emancipation Economics
+
+### 5.1 Struvite Phosphorus Closure & Atomic `72h` Thermophilic Reset Law
+
+To eliminate mined rock phosphate and guarantee zero-pathogen biosolids without relying on fallible manual checklists, Layer 5 enforces pure 64-bit integer stoichiometry and hardware-monitored thermal holds:
+
+$$R_{P,\mathrm{bp}} = \left\lfloor \frac{10{,}000 \cdot m_{P,\mathrm{struvite,mg}}}{m_{P,\mathrm{urine,mg}}} \right\rfloor \ge 9{,}000\,\mathrm{bp}, \qquad T_{\mathrm{core}}(t) < 328{,}150\,\mathrm{mK} \implies t_{\mathrm{hold}} := 0\,\mathrm{s}$$
+
+* **Concrete Audit Example (`50`-Person Neighborhood Pod with `UDDT` Cassettes):**
+  1. Source-separated urine intake: `75 L/day` at `~330 mg/L` soluble phosphorus $\implies m_{P,\mathrm{urine,mg}} = 24{,}750\,\mathrm{mg/day}$.
+  2. Dosed with magnesium oxide (`MgO`) or sea bittern at `8,850 mpH` (`pH 8.85`), the reactor captures `22,869 mg/day` of phosphorus ($R_{P,\mathrm{bp}} = 9{,}240\,\mathrm{bp} \ge 9{,}000\,\mathrm{bp}$) inside `~182,000 mg/day` (`182 g/day`) of dry, odorless struvite crystals ($\mathrm{MgNH_4PO_4 \cdot 6H_2O}$)—returning `> 90%` of community dietary phosphorus straight into `Scenario Gamma`/`Eta` *Terra Preta*.
+  3. **Zero-Override Thermal Hold:** No $V_i(t) = 1 + R_i(t)$ assembly vote may clear a compost bay early; any single `PT100` core reading below `328,150 mK` (`55.0 °C`) before `259,200 s` (`72h`) resets `t_hold := 0` atomically.
+
+### 5.2 High-Margin Ecological Sanitation Cooperative Emancipation Math (`Mu` + `Epsilon` + `Sigma` + `Omega`)
+
+Legacy commercial cleaning franchises typically extract `4,000–6,000 bp` (`40%–60%`) of client billing as corporate overhead/broker margin while paying workers minimum wage or less. By operating a worker-owned ecological sanitation cooperative inside **`Scenario Epsilon`** (`nodeCommonsLegalLiabilityShielded == true`):
+1. **Direct Non-Custodial Living Wages (`Scenario Tau`):** Stewards receive guaranteed statutory minimum wage + union floor paid directly into personal non-custodial `R0` funds (`r0PersonalFiatCustodyByCollectiveForbidden == true`).
+2. **Emancipation Surplus (`4,800 bp` Captured):** With near-zero upfront capital (steam units, microfiber, circular potash/ethanol chemistry) and zero franchise royalties, the cooperative surplus rapidly zeroes out $\Phi_t \to 0$ and capitalizes `Scenario Omega` land liberation—especially supporting sister pods whose primary gifts lie in non-monetizable care (`Delta`, `Phi`, `Chi`, `Eta`, `Lambda`), while `sanitationCasteStratificationBanned == true` prevents an internal cleaning underclass.

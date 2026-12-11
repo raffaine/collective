@@ -55,3 +55,55 @@ To eliminate reliance on proprietary cloud-tethered spectrometers, commercial sh
 1. **Stage I — Scavenged Layer 7 Hardware (`D_t ~ 6,500 bp`):** Second-hand handheld `XRF`/`NIR` analyzers, salvaged industrial plastic granulators, and commercial temperature loggers isolated behind a local `col-gatewayd` serial/Modbus air-gap firewall (all vendor cloud telemetry physically severed).
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 2,200 bp`):** Open-source RISC-V / STM32 control boards (`Scenario Alpha`/`Zero`) replacing proprietary PLCs on thermoplastic granulators, struvite dosing pumps, and `TLUD` pyrolysis air-damper actuators, speaking native deterministic Modbus-RTU / CAN-FD with hardware PT100 72-hour clock-reset latches.
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** Locally fabricated open-hardware `NIR` grating spectrometers, modular *Kigumi*-framed compost aeration bays, stainless-steel struvite fluidized-bed reactors welded in `Scenario Alpha`/`Theta`, and refractory-brick smokeless `TLUD` retorts with integrated copper hydronic heat exchangers—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero external network or supply-chain telemetry.
+
+
+---
+
+## 5. `v3.5` Stage I Circular Yard, `UDDT`, `TLUD` Biochar & Ecological Sanitation Hardware BOM
+
+A Stage I neighborhood pod (`5`–`50` people across `BIOME-01`..`BIOME-12`) boots full nutrient recovery, five-stream salvage triage, unobserved paper recycling, and the ecological sanitation emancipation crew with modest, right-to-repair gear:
+
+| Component | Stage I Off-the-Shelf Spec | Circular & Safety Role |
+| :--- | :--- | :--- |
+| **`72h` Thermophilic Bay & `PT100` Logger** | `3x` insulated `1 m3` aerated compost bays + stainless `PT100` probes + open RISC-V/ESP32 auto-reset timer | Hardware-enforces continuous `>= 328,150 mK` (`55.0 °C`) for `>= 259,200 s` (`72h`); resets to `0 s` on any dip. |
+| **Smokeless `TLUD` Biochar Retort** | `200 L` double-wall refractory steel afterburner retort + copper hydronic coil | Pyrolyzes slash at `673,150–823,150 mK` (`400–550 °C`) with zero smoke, exporting heat to `Scenario Beta` / `Zeta`. |
+| **Conical Struvite Precipitation Tank** | `500 L` food-grade HDPE conical tank + agitator + calibrated `pH` probe (`8,500–9,200 mpH`) | Precipitates `>= 9,000 bp` of urine phosphorus as dry struvite crystals via `MgO` / sea-bittern dosing. |
+| **Physiognomic `UDDT` & Sealed Cassettes** | `UrineDivertingDryCompostToiletBlueprintV50` bowls (`Alpha` fabricated) + `-25 Pa` DC vent fan + bayonet cassettes | Zero-water, zero-odor dry sanitation with `Alpha`/`Eta`/clean-L7 sawdust + `5–10%` biochar cover litter. |
+| **Unobserved Blind Hydropulper Drum** | `60 L` stainless mechanical impeller pulper (zero cameras, zero NFC, `< 60 s` cycle) | Anonymously pulps private/Tier-1/Tier-2 paper (`zeroInspectionPrivatePaperPulpingVerified == true`) for `5–7x` reuse before composting. |
+| **Ecological Sanitation Emancipation Kit** | Commercial `433,000 mK` (`160 °C`) dry-vapor steam cleaners, color-coded microfiber, ATP swab meter, potash/ethanol soap drums | Powers `Scenario Chi` `TIER_1`–`TIER_3` cleaning contracts (`0 mg` chlorine/quats/PFAS) + `Scenario Beta` e-trike feedstock backhaul. |
+
+---
+
+## 6. Québec (`FR-CA`) Residual Materials, Class-A Compost & Ecological Sanitation Carapace
+
+Alongside US (`EPA 503`/`RCRA`/`OSHA 1926`) and Brazil (`PNRS Lei 12.305/2010`, `CONAMA 481/2017`, `CONAMA 307/2002`), Scenario Mu aligns natively with Québec circular-economy and labor-dignity statutes:
+
+| Legal Instrument (Québec / Canada) | Statutory Authority | Operational Role in Scenario Mu |
+| :--- | :--- | :--- |
+| **Gestion des matières résiduelles & *RECYC-QUÉBEC*** | **RLRQ c. Q-2 (`LQE`) & Politique québécoise de gestion des matières résiduelles** | Anchors `>= 9,800 bp` surgical unbuilding and tipping-fee inversion contracts across municipal construction/renovation streams. |
+| **Compost Classe A Sans Pathogènes** | **Norme `BNQ 0413-200` & Guide *MRF* (*MELCCFP*)** | Cryptographic `PT100` `72h >= 328,150 mK` logs and `XRF` heavy-metal assays exceed Québec Class-A agricultural compost safety criteria. |
+| **Plancher Salarial Syndical d'Entretien** | **Loi sur les normes du travail (`LNT`) & *Décret sur le personnel d'entretien d'édifices publics* (`RLRQ c. D-2, r. 15`)** | Guarantees external sanitation cooperative stewards earn statutory union-parity wages paid straight to `Scenario Tau` `R0` accounts while capturing broker margins for the commons. |
+| **Coopérative de travail & *Égide* (`Epsilon`)** | **RLRQ c. C-67.2** | Isolates commercial cleaning and deconstruction bonding/liability on `VLAN 40` (`nodeCommonsLegalLiabilityShielded == true`). |
+
+---
+
+## 7. Six Real-World Circularity, Sanitation & Taint-Quarantine Runbooks (`CIRC-01`..`CIRC-06`)
+
+1. **`CIRC-01` — Thermophilic Compost Pile Dips Below `328,150 mK` (`55.0 °C`) at Hour 71:**
+   * *Trigger:* Cold rain or dry pocket drops core `PT100` probe to `326,000 mK` one hour before clearance.
+   * *Deterministic Response:* Logger atomically resets `compostHoldDurationMinS` to `0 s` (`ERR_THERMOPHILIC_DIP_CLOCK_RESET`); crew turns pile, adjusts moisture (`50–60%`) and C:N ratio (`Alpha` sawdust / `Gamma` greens), and completes a fresh unbroken `259,200 s` hold—zero shortcut release.
+2. **`CIRC-02` — `XRF` Flags Lead Paint, `CCA` Arsenic, or Asbestos During Unbuilding Survey:**
+   * *Trigger:* Pre-deconstruction triage detects hazardous legacy coatings or friable asbestos insulation.
+   * *Deterministic Response:* Refuse friable asbestos at survey until licensed abatement clears the building; seal lead/CCA-painted wood under magnetic `TAINTED_HEAVY_METAL_ASH` lockout (`hazardousExternalExportPermitted == false`) and route exclusively to `Scenario Theta` closed vitrification.
+3. **`CIRC-03` — `UDDT` Odor or Cassette Overflow Complaint in a Neighborhood Pod:**
+   * *Trigger:* High guest traffic or clogged vent causes odor at a communal `UDDT` kiosk.
+   * *Deterministic Response:* Inspect `-25 Pa` vent fan and hydrophobic Coanda urine seal first; replenish dry sawdust + `5–10%` biochar litter hopper; execute zero-contact bayonet cassette swap under `Scenario Sigma` rotating chore pools and log a `DrudgeryAutomationQuestIntent` if swap frequency exceeds ergonomic bounds.
+4. **`CIRC-04` — External Commercial Sanitation Client Demands Chlorine Bleach or Below-Floor Wages:**
+   * *Trigger:* A legacy office manager insists on cheap bleach fogging or pushes rates below statutory living-wage floors.
+   * *Deterministic Response:* Hard-refuse under `toxicChlorineQuatVocMassMg == 0` and statutory union-floor lock; demonstrate ATP-verified `>= 9,990 bp` pathogen reduction via `160 °C` dry-vapor steam + distilled ethanol/peracetic acid, or decline the contract cleanly via `Scenario Epsilon`.
+5. **`CIRC-05` — Informal Drift Toward a Permanent "Cleaning Caste" Inside a Community:**
+   * *Trigger:* `Scenario Sigma` detects the same small subset of residents repeatedly absorbing sanitation and cassette-handling shifts.
+   * *Deterministic Response:* Automatically rebalance chore-pool rotation across all able guilds (`sanitationCasteStratificationBanned == true`), throttle non-essential external contracts until parity is restored, and dispatch `Scenario Alpha` ergonomic automation upgrades.
+6. **`CIRC-06` — Blind Hydropulper Jam or Attempt to Attach Surveillance/Access Logs:**
+   * *Trigger:* Thick cardstock jams the impeller, or a proposal suggests logging who pulped what documents.
+   * *Deterministic Response:* Disconnect power, clear impeller mechanically with zero visual inspection of wet fiber, and let Layer 5 SHACL hard-block any camera, NFC badge reader, or telemetry hook under `zeroInspectionPrivatePaperPulpingVerified == true` (`ERR_PRIVATE_PAPER_SURVEILLANCE_VETO`).

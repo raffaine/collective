@@ -66,3 +66,25 @@ Lorsqu'un `MuSurgicalUnbuildingAndSalvageNode` ou `MuBiorefineryAndTerraPretaNod
 | **Porte 4 : Règlement du Grand Livre Couche 3 à zéro** | Tous crédits en cours `BCC` et $\lambda_{\mathrm{ERC}}$ en Couche 3 soldent proprement à `0`. |
 | **Porte 5 : Attestation de dépollution du site et libération d'enveloppe** | L'analyse `XRF` et pédologique (`MELCCFP` Critère A) confirme un sol plus propre qu'à l'origine, libérant le bail `EnvelopingBoundaryLeaseV50` (`cB`, `mW`, `mK`, `mm`). |
 | **Porte 6 : Fermeture API Couche 7 et zéroïsation `col-kmsd` `< 100 ms`** | Tous contrats externes de déconstruction ou manifestes ferment ($\Phi_t = 0\text{ CAD}$), et `col-kmsd` zéroïse les clés matérielles en `< 100 ms`. |
+
+
+---
+
+## 5. Mathématiques Entières 64 Bits `v3.5` : Stœchiométrie des Nutriments, Remise à Zéro `72 h` et Économie d'Émancipation
+
+### 5.1 Bouclage du Phosphore par Struvite et Loi Atomique de Remise à Zéro Thermophile `72 h`
+
+Pour éliminer le phosphate minier et garantir un compost Classe A sans pathogènes sans dépendre de vérifications manuelles faillibles, la Couche 5 applique une stœchiométrie entière 64 bits dans *Le Grand Livre Thermodynamique* et un suivi thermique matériel :
+
+$$R_{P,\mathrm{bp}} = \left\lfloor \frac{10{,}000 \cdot m_{P,\mathrm{struvite,mg}}}{m_{P,\mathrm{urine,mg}}} \right\rfloor \ge 9{,}000\,\mathrm{bp}, \qquad T_{\mathrm{core}}(t) < 328{,}150\,\mathrm{mK} \implies t_{\mathrm{hold}} := 0\,\mathrm{s}$$
+
+* **Exemple Auditable (Noyau de `50` Personnes avec Cassettes `UDDT`) :**
+  1. Apport d'urine séparée à la source : `75 L/jour` à `~330 mg/L` de phosphore soluble $\implies m_{P,\mathrm{urine,mg}} = 24{,}750\,\mathrm{mg/jour}$.
+  2. Dosé en oxyde de magnésium (`MgO`) à `8 850 mpH` (`pH 8,85`), le réacteur capte `22 869 mg/jour` de phosphore ($R_{P,\mathrm{bp}} = 9{,}240\,\mathrm{bp} \ge 9{,}000\,\mathrm{bp}$) dans `~182 000 mg/jour` (`182 g/jour`) de cristaux secs inodores de struvite ($\mathrm{MgNH_4PO_4 \cdot 6H_2O}$), restituant `> 90 %` du phosphore à la *Terra Preta* (`Gamma`/`Eta`).
+  3. **Remise à Zéro Sans Dérogation :** Aucun vote sous $V_i(t) = 1 + R_i(t)$ ne peut libérer un lot précocement ; toute lecture `PT100` sous `328 150 mK` (`55,0 °C`) avant `259 200 s` (`72 h`) remet `t_hold := 0` atomiquement.
+
+### 5.2 Mathématiques d'Émancipation Coopérative en Entretien Écologique (`Mu` + `Epsilon` + `Sigma` + `Omega`)
+
+Les agences commerciales de nettoyage prélèvent couramment `4 000–6 000 bp` (`40 %–60 %`) de la facturation en marge d'intermédiaire. En opérant une coopérative de travail écologique dans le **`Scénario Epsilon`** (`nodeCommonsLegalLiabilityShielded == true`) :
+1. **Salaires Décents Directs vers `R0` (`Scénario Tau`) :** Les gardiens reçoivent au moins le salaire du *Décret sur le personnel d'entretien d'édifices publics* versé directement sur leurs fonds personnels non dépositaires `R0` (`r0PersonalFiatCustodyByCollectiveForbidden == true`).
+2. **Surplus d'Émancipation (`4 800 bp` Captés) :** Avec un capital de départ minime (vapeur sèche, microfibre, savon potassique/éthanol circulaire) et zéro redevance de franchise, le surplus annule rapidement $\Phi_t \to 0$ et finance la libération foncière (`Scénario Omega`) — soutenant les collectifs centrés sur le soin, l'agroécologie et la culture (`Delta`, `Phi`, `Chi`, `Eta`, `Lambda`), tandis que `sanitationCasteStratificationBanned == true` interdit toute caste permanente de nettoyage.

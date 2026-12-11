@@ -51,3 +51,34 @@ Avant de libérer un lot de *Terre Noire boréale* ou de struvite vers `Scénari
 | [ MAINTENIR CLE MATERIELLE 3 SECONDES POUR SIGNER & DEVERROUILLER SORTIE ]   |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Ardoise de l'Approfondissement `v3.5` : *Console Bioraffinerie 5 Flux, `UDDT` et Cour Circulaire* (`/l6/mu/circular-yard`)
+
+Installée dans le hangar de tri et sur la plateforme de compostage, **`/l6/mu/circular-yard`** rassemble `FiveStreamTriageAndThermophilicBatchLedgerV50` et `HumanSpaceSanitationEmancipationContractV50` en une ardoise de ronde quotidienne apaisée :
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-MU] BIORAFFINERIE 5 FLUX & COUR CIRCULAIRE (/l6/mu/circular-yard)       |
++------------------------------------------------------------------------------+
+| REGISTRE: FiveStreamTriageAndThermophilicBatchLedgerV50 | Detourn.: 9 860 bp |
+| CONTRAT : HumanSpaceSanitationEmancipationContractV50   | Chi : TIER_3       |
++------------------------------------------------------------------------------+
+| 1. DECONSTRUCTION 5 FLUX & QUARANTAINE DES CONTAMINANTS                      |
+|    Stock Niveau 1 (Xi/Alpha/Theta) : Poutres, Toles, Calcin, HDPE/PETG       |
+|    Baie Magnetique (TAINTED_HEAVY_METAL_ASH): 1 Lot -> Vitrification Theta   |
+|    Export Dangereux Externe : FAUX (PACTE CONSTITUTIONNEL ZERO-DECHARGE)     |
+| 2. COMPOST CLASSE A 72 h, STRUVITE & BIOCHAR TLUD                            |
+|    Sonde PT100 : 331 150 mK (58,0 C) | Cycle: 262 800 / 259 200 s (Resets: 0)|
+|    Struvite    : 8 850 mpH | Phosphore : 9 240 bp (182 g/jour secs)          |
+|    Four TLUD   : 748 150 mK (475 C) | Biochar : 42 kg | Chaleur -> Beta      |
+| 3. HYDROPULPEUR AVEUGLE & ENTRETIEN ECOLOGIQUE ANTI-CASTE                    |
+|    Hydropulpeur (< 60 s) : CAMERAS 0 | NFC 0 | Papier : 5-7x Cycles -> Sol   |
+|    Equipe Entretien : 0 mg Cl/Quats/PFAS | Rotation Sigma : OK | Marge 48 %  |
+|    Retour Circulaire Clients : 48,5 kg Organiques/Huile/Papier -> Entree Mu  |
++------------------------------------------------------------------------------+
+| [ VALIDER LOT CLASSE A ] [ SIGNER TRANSFERT THETA ] [ SAISIR RETOUR CLIENT ] |
++------------------------------------------------------------------------------+
+```
