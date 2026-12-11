@@ -32,3 +32,16 @@ Pour éviter que la gouvernance des traités inter-vallées et l'agrégation de 
 | **Module 04 : Gouvernance et aptitude** | [04_governance_models.md](./04_governance_models.md) | Poids de vote unifié $V_i(t) = 1 + R_i(t)$ à travers $N=1 \to N_s=2\text{ à }5 \to N_s > 1, N_p > 1$, subsidiarité bicamérale Spatial $\times$ Non-Spatial, double garde d'intégrité, aptitude à 5 piliers ($\mathcal{F}_{\mathrm{node}} \in [0, 10\,000\,\mathrm{bp}]$) et terminaison en 6 portes. |
 | **Module 05 : Flux BPMN 2.0 exécutables** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Diagrammes d'états Mermaid et XML BPMN 2.0 pour l'Atelier Ricardien et `MeshGrowthBeacon`, la corvée auto-dissolvante et Forge Stade II, la Cascade C4 à 3 niveaux, les montages `Sarau`/`Agora` et le cycle de vie autopoïétique. |
 | **Module 06 : Fournisseurs C7, API et rétrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Topologie juridique québécoise anti-contagion (`C.c.Q.` `FUS art. 1270–1298`, associations `art. 2186 / 2267`, *Loi sur les coopératives* de solidarité, arbitrage `C.p.c. art. 605–655`, `LCCJTI`, `L.P.C.` droit à la réparation, quarantaine `SOCAN`/`SOPROQ`), camouflage sémantique ordinaire et libération Stade I $\to$ Stade III. |
+
+
+---
+
+## 3. Ajouts de l'Approfondissement d'Ingénierie `v3.5` (Gouvernance Civique Multi-Capacités $R_2$ et Binôme `Pi` $\leftrightarrow$ `Epsilon`)
+
+Les six modules ci-dessus sont portés à la version **`v3.5`** comme pierre angulaire civique pour la gestion de nœuds productifs multi-capacités au sein d'un Commun $R_2$ enveloppant :
+* **Module 01 :** `EnvelopingR2CapacityLedgerV50`, `PiEpsilonFluidCarapaceBindingV50` et forme W3C `SHACL` `pi:EnvelopingR2CivicCapacityShape`.
+* **Module 02 :** Intentions entières `@vocab: null` `EnvelopingR2MultiCapacityAllocationIntent` et `PiEpsilonFluidGovernanceSyncIntent`.
+* **Module 03 :** Tableau E-Ink/HTML5 hors ligne ***Agora* — Tableau Civique Multi-Capacités $R_2$ (`/l6/pi/r2-capacity-board`)**.
+* **Module 04 :** Plafond entier exact 64 bits d'utilisation $R_2$ ($U_{\mathrm{R2,bp}} \ge 8\,500\,\mathrm{bp} \implies$ balise horizontale `MeshGrowthBeacon`) et **Théorème de Non-Ingérence de la Subsidiarité Bicamérale** (Commun Spatial $\perp$ Guilde de Métier).
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `PiEnvelopingR2CivicCapacityAndEpsilonSyncProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Matrice civique $R_2$ à 6 nœuds (`45 kW`), carapace québécoise de fédération coopérative (`RLRQ c. C-67.2`, `RLRQ c. E-1.1.1`, `FUS` `art. 1270 C.c.Q.`) et 6 manuels de gouvernance (`FED-01`..`FED-06`).

@@ -31,3 +31,16 @@ To prevent inter-valley treaty governance and demand aggregation from hardening 
 | **Module 04: Scale-Adaptive Governance & Fitness** | [04_governance_models.md](./04_governance_models.md) | Unified voting weight $V_i(t) = 1 + R_i(t)$ across $N=1 \to N_s=2\text{–}5 \to N_s > 1, N_p > 1$, Spatial $\times$ Non-Spatial Bicameral Subsidiarity, Dual Integrity Guards, 5-Pillar Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$), and 6-Gate Clean Termination. |
 | **Module 05: Executable BPMN 2.0 Workflows** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Mermaid state machines and flowcharts for the 4-Stage Ricardian Treaty & `MeshGrowthBeacon` Loop, Auto-Dissolving Work-Bee Swarm & Stage II Retrofit Kit Forge, 3-Tier L4 BPMN Cascade, Cross-Scenario Montages, and Autopoietic Node Lifecycle. |
 | **Module 06: Layer 7 Providers, APIs & Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Multi-entity anti-contagion legal compartmentalization (`CLT`/`TTC`, `UUNAA`/`Associação Civil`, `Lei 5.764/1971 Art. 6–8`, `Lei de Arbitragem 9.307/1996`), solidarity-economy clearing, Mundane Semantic Camouflage Filter, and Stage I $\to$ Stage III Zero-Stat Liberation. |
+
+
+---
+
+## 3. `v3.5` Engineering Deep Dive Additions (Enveloping-$R_2$ Multi-Capacity Civic Governance & `Pi` $\leftrightarrow$ `Epsilon` Pairing)
+
+All six modules above are upgraded to **`v3.5`** to serve as the civic governance pillar for multi-capacity production nodes inside an Enveloping $R_2$ commons:
+* **Module 01:** `EnvelopingR2CapacityLedgerV50`, `PiEpsilonFluidCarapaceBindingV50` & W3C `SHACL` `pi:EnvelopingR2CivicCapacityShape`.
+* **Module 02:** Zero-float `@vocab: null` intents `EnvelopingR2MultiCapacityAllocationIntent` & `PiEpsilonFluidGovernanceSyncIntent`.
+* **Module 03:** Offline E-Ink/HTML5 ***Agora* Enveloping-$R_2$ Multi-Capacity Civic Board (`/l6/pi/r2-capacity-board`)**.
+* **Module 04:** Exact 64-bit integer $R_2$ utilization ceiling ($U_{\mathrm{R2,bp}} \ge 8{,}500\,\mathrm{bp} \implies$ horizontal `MeshGrowthBeacon`) & **Bicameral Subsidiarity Non-Interference Theorem** (Spatial Commons $\perp$ Craft Guild).
+* **Module 05:** Executable BPMN 2.0 XML `PiEnvelopingR2CivicCapacityAndEpsilonSyncProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** 6-node `45 kW` Enveloping-$R_2$ civic allocation matrix, Québec cooperative federation carapace (`RLRQ c. C-67.2`, `RLRQ c. E-1.1.1`, `FUS` `art. 1270 C.c.Q.`), and 6 governance runbooks (`FED-01`..`FED-06`).

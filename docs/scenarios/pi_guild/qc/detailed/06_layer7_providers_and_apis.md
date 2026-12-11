@@ -56,3 +56,55 @@ Le Scénario Pi constitue la salle des machines de la fédération pour concevoi
 1. **Stade I — Matériel Couche 7 récupéré (`D_t ~ 5 600 bp`) :** Fraiseuses CNC usagées, tracteurs, fours commerciaux et appareils de laboratoire isolés de la télémétrie des fabricants derrière `col-gatewayd`, approvisionnés par commandes groupées `GPO` pendant que `MeshGrowthBeacon` cartographie chaque goulot de pièces détachées.
 2. **Stade II — Trousses hybrides de rétrofit Droit à la réparation (`D_t ~ 1 200 bp`) :** Livrable emblématique du Scénario Pi (`Stage2RetrofitKitAndFranchiseLotV50`) : cartes ouvertes RISC-V / STM32 capteurs/actionneurs, ponts Modbus/CAN opto-isolés et adaptateurs mécaniques métriques remplaçant les contrôleurs propriétaires grillés ou verrouillés par DRM à `0 bp` de rente de franchise.
 3. **Stade III — Flotte souveraine ouverte native / Libération Zéro-État (`D_t -> 0 bp`) :** Équipements à spécification ouverte fabriqués localement à $100\,\%$ (`Scénario Alpha`/`Theta`/`Zero`) coordonnés entre $k \ge 3$ guildes biorégionales redondantes via traités Ricardiens en 4 étapes et canaux `BCC` à somme nulle — éprouvés sur **`10 000` ticks dans `Oasis` (`Couche 1b`, `0x01`)** sans aucune dépendance externe.
+
+
+---
+
+## 5. Matrice Civique `v3.5` Multi-Capacités $R_2$ (Campus `45 kW`, `6` Nœuds Productifs Simultanés)
+
+Illustre comment un seul Commun $R_2$ Enveloppant de quartier orchestre six capacités productives spécialisées (`27 360 000 mW` sur `36 000 000 mW` disponibles, avec `9 000 000 mW` de réserve vitale `R0` verrouillée), en jumelant chaque nœud au `Scénario Epsilon` (*Égide*) :
+
+| Nœud Productif | Bus Alloué (`mW`) | Plage Sonore / Surface | Cascade Thermique / Synergie Civique | Redondance ($k$) | Carapace `Epsilon` (*Égide*) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`Gamma` Boulangerie & Cuisine** | `9 600 000 mW` | `<= 4 800 cB`, `95 m2` | Chaleur fatale chauffe les bains `Zeta` et le séchoir `Delta` | `k = 4` | `SHELL-02` Coop + `SHELL-05` MAPAQ |
+| **`Alpha` Atelier CNC / Bois / Verre** | `8 200 000 mW` | `<= 5 500 cB` (08h–19h), `120 m2` | Fabrique pièces `Beta`/`Mu`/`Chi` + Kits Rétrofit Stade II | `k = 3` | `SHELL-02` Coop + `SHELL-01` OBNL Outillothèque |
+| **`Chi` Labo Clinique & Préparation** | `3 100 000 mW` | `<= 3 800 cB`, `65 m2` | Ventilation isolée en surpression ; zéro nuisance sonore | `k = 3` | `SHELL-06` Bouclier Clinique |
+| **`Nu` Atelier Textile & Cuir** | `2 400 000 mW` | `<= 4 500 cB`, `55 m2` | Bains de teinture végétale dirigés vers les roseaux `Mu` | `k = 4` | `SHELL-02` Coopérative Artisanale |
+| **`Mu` Biodigesteur & Assainissement** | `2 200 000 mW` | `<= 4 200 cB`, `50 m2` | Convertit les matières organiques `Gamma`/`Zeta` en biogaz | `k = 3` | `SHELL-02` Coop Assainissement (Émancipation L7) |
+| **`Beta` Microréseau & Relais DTN** | `1 860 000 mW` | `<= 3 800 cB`, `35 m2` | Équilibre batteries `LiFePO4`, Trousses `Zero` et vélos-cargos | `k = 5` | `SHELL-04` Fiducie `FUS` / Énergie |
+
+---
+
+## 6. Carapace Québécoise (`FR-CA`) de Fédération Coopérative Polycentrique et Multi-Guildes
+
+En pleine symétrie avec les États-Unis (`UUNAA`/`Subchapter T`/`CLT`) et le Brésil (`Lei 5.764/1971`/`Lei 12.690/2012`/`TTC`), le binôme `Pi` + `Epsilon` s'appuie directement sur les lois québécoises de l'économie sociale :
+
+| Instrument Juridique (Québec / Canada) | Assise Statutaire | Rôle Opérationnel dans le Binôme `Pi` $\leftrightarrow$ `Epsilon` |
+| :--- | :--- | :--- |
+| **Fédération de coopératives** | **Loi sur les coopératives (`RLRQ c. C-67.2`, art. 227–243)** | Permet à des coopératives de métier autonomes (`Alpha`, `Gamma`, `Mu`, `Nu`) de se fédérer horizontalement pour achats groupés `GPO` et entraide tout en gardant leur pleine souveraineté locale. |
+| **Coopérative de solidarité (Multi-Collèges)** | **Loi sur les coopératives (`RLRQ c. C-67.2`, art. 226.1)** | Reflète naturellement le bicamérisme de `Pi` : *membres travailleurs* (Chambre de Métier) + *membres utilisateurs/soutien* (Chambre Spatiale Commune) sous une même carapace. |
+| **Loi sur l'économie sociale** | **RLRQ c. E-1.1.1** | Reconnaît la gouvernance démocratique (une personne, une voix de base), la réserve impartageable et la finalité communautaire hors spéculation. |
+| **Fiducie d'utilité sociale (`FUS`)** | **Code civil du Québec (`art. 1270 C.c.Q.`)** | Sépare la propriété immobilière du campus $R_2$ enveloppant des coopératives d'exploitation afin qu'aucun litige commercial ne menace jamais le commun physique. |
+
+---
+
+## 7. Six Manuels Réels de Gouvernance $R_2$ Enveloppante et Binôme `Pi` $\leftrightarrow$ `Epsilon` (`FED-01`..`FED-06`)
+
+1. **`FED-01` — Deux Nœuds Productifs en Concurrence pour la Pointe `mW` ou l'Espace dans un Campus $R_2$ :**
+   * *Déclencheur :* Les fours de la boulangerie `Gamma` et l'atelier CNC `Alpha` sollicitent tous deux la pointe diurne, poussant `allocatedPowerMw` vers le plafond productif de `36 kW`.
+   * *Réponse Déterministe :* Ne jamais créer de directeur central (`centralPlanningPolitburoBanned == true`). Ouvrir un Diff Sémantique dans *Agora* (`/l6/pi/r2-capacity-board`) affichant les courbes `mW`/`cB` ; convenir de plages horaires complémentaires (ex. charge thermique pré-aube pour `Gamma` + pointe solaire de midi pour `Alpha`) validées par le rythme humain `Scénario Sigma`, chaque guilde restant souveraine dans sa plage.
+2. **`FED-02` — Tension Soutenue `>= 8 500 bp` (« S'étendre en Largeur Avant de Monter ») :**
+   * *Déclencheur :* L'utilisation productive du campus reste `>= 8 500 bp` durant `>= 3` cycles lunaires consécutifs.
+   * *Réponse Déterministe :* La Couche 5 applique `horizontalFederationBeforeVerticalScaleEnforced == true`, bloque la centralisation en méga-usine et émet une balise `MeshGrowthBeacon` assortie d'une demande `BCC` pré-engagée et de recettes de franchise Stade II à `0 bp` pour aider un quartier frère à ouvrir un campus $R_2$ parallèle.
+3. **`FED-03` — Une Guilde Productive Clé Tombe sous la Redondance Régionale `k < 3` :**
+   * *Déclencheur :* Maladie, déménagement ou réfection réduit la vallée à `k = 2` (ou `k = 1`) producteurs actifs dans un métier essentiel (ex. fonderie `Theta` ou laboratoire `Chi`).
+   * *Réponse Déterministe :* Déclenche immédiatement la protection anti-surcharge (`Scénario Sigma`) des gardiens restants ; diffuse une balise `MeshGrowthBeacon` prioritaire jumelée aux apprentissages (`Scénario Kappa`) et aux transferts de Franchise Ouverte `0 bp` jusqu'au retour à `minRegionalProducerRedundancyK >= 3`.
+4. **`FED-04` — Une Banque ou Autorité Externe Exige un « PDG » Unique ou un Conseil Rigide :**
+   * *Déclencheur :* Une institution ou municipalité exige un dirigeant nommé sur les formulaires officiels.
+   * *Réponse Déterministe :* Le `Scénario Epsilon` (*Égide*) désigne un **mandataire statutaire rotatif (`<= 12 mois`)** strictement limité à signer les Diffs Sémantiques préalablement ratifiés dans *Agora* (`PiEpsilonFluidGovernanceSyncIntent`, `internalCivicFluidityShieldedFromCorporateRigidity == true`) ; le vote interne en Couche 5 demeure horizontal sous $V_i(t) = 1 + R_i(t)$ sans aucun pouvoir exécutif sur les pairs.
+5. **`FED-05` — Une Corvée Temporaire Résiste à sa Dissolution Après Achèvement du Projet :**
+   * *Déclencheur :* Un groupe monté pour une toiture ou un festival tente de conserver indéfiniment son budget et son autorité (*Loi d'airain de l'oligarchie*).
+   * *Réponse Déterministe :* Dès la signature du `WorkBeeSwarmDeliveryReceipt` (ou à l'échéance cryptographique), `autoDissolveOnCompletion == true` révoque les clés de signature de la corvée en `< 1 ms`. Tout besoin durable doit fonder une guilde ouverte via *Agora* soumise à $N_s > R_i(t) + 2$.
+6. **`FED-06` — Scission Philosophique au Sein d'une Guilde de Métier (Bifurcation Polycentrique Sereine) :**
+   * *Déclencheur :* Deux équipes d'un atelier divergent irréconciliablement sur l'orientation technique ou l'horaire (ex. travail manuel traditionnel c. séries CNC).
+   * *Réponse Déterministe :* Respecter `polycentricForkFreedomPreserved == true` sans stigmate ni confiscation : invoquer l'algorithme entier sans envie de fission du `Scénario Psi` pour tout partage d'outillage, fonder une guilde sœur horizontale dans `Scénario Pi` et laisser `Scénario Epsilon` (*Égide*) enregistrer deux carapaces parallèles propres afin que les deux lignées prospèrent en `BCC`.

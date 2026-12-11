@@ -153,3 +153,35 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 | [ Apoiar / Co-Assinar ] [ Propor Semantic Diff ] [ Fork Local ] [ Mediar Psi]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Prancha do Aprofundamento `v3.5`: Quadro Cívico Multicapacidade $R_2$ na *Ágora* (`/l6/pi/r2-capacity-board`)
+
+Disponível offline em quadros E-Ink comunitários e tablets locais de guardiões, **`/l6/pi/r2-capacity-board`** conecta `EnvelopingR2CapacityLedgerV50` e `PiEpsilonFluidCarapaceBindingV50` para que uma comunidade gerencie seis capacidades produtivas simultâneas sem chefe central nem burocracia corporativa:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-PI] QUADRO CIVICO MULTICAPACIDADE R2 (/l6/pi/r2-capacity-board)         |
++------------------------------------------------------------------------------+
+| LIVRO   : EnvelopingR2CapacityLedgerV50 | Nos Produtivos Ativos: 6           |
+| CARAPACA: PiEpsilonFluidCarapaceBindingV50 | Egide Epsilon: SHELL_02+SHELL_04|
++------------------------------------------------------------------------------+
+| 1. ORCAMENTO FISICO R2 ENVOLVENTE (Reserva Vital R0 = 9.000.000 mW TRAVADA)  |
+|    Barramento Produtivo : 27.360.000 / 36.000.000 mW [#######---] 7.600 bp   |
+|    Gatilho Horizontal (>= 8.500 bp por 3 Luas): CALMO (Federacao Pronta)     |
+|    Teto Acustico: 5.500 cB Dia / 3.800 cB Noite | Piso: 420 m2 Alocados      |
+| 2. NOS PRODUTIVOS SIMULTANEOS & REDUNDANCIA REGIONAL (Meta k >= 3)           |
+|    [Gamma] Padaria/Cozinha: 9,6 kW | k=4 [OK] | [Alpha] Oficina : 8,2 kW k=3 |
+|    [Chi]   Lab Manipulacao: 3,1 kW | k=3 [OK] | [Nu]    Textil  : 2,4 kW k=4 |
+|    [Mu]    Biodigestor    : 2,2 kW | k=3 [OK] | [Beta]  Microrr.: 1,9 kW k=5 |
+|    [Theta] Fundicao (Par) : k=2 -> MeshGrowthBeacon EMITIDO (Crescer Largo)  |
+| 3. SUBSIDIARIEDADE BICAMERAL & ESCUDOS DE FLUIDEZ PI <-> EPSILON             |
+|    Camara Espacial Comum  : Apenas mW/cB/F_eco (Microgestao Oficio: BANIDA)  |
+|    Carapaca Externa Egide : Mandatario Rotativo 12m (CEO Interno: BANIDO)    |
+|    Enxames Mutirao Ativos : 2 (autoDissolveOnCompletion == TRUE)             |
++------------------------------------------------------------------------------+
+| [ PROPOR DIFF DE SLOT R2 ] [ EMITIR FAROL ] [ SINCRONIZAR CARAPACA EGIDE ]   |
++------------------------------------------------------------------------------+
+```

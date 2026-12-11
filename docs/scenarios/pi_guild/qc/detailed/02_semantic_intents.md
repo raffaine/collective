@@ -356,3 +356,110 @@
   }
 }
 ```
+
+
+---
+
+## 5. Intentions de l'Approfondissement `v3.5` : Allocation Multi-Capacités $R_2$ et Synchronisation Fluide `Pi` $\leftrightarrow$ `Epsilon` (`EnvelopingR2MultiCapacityAllocationIntent` & `PiEpsilonFluidGovernanceSyncIntent`)
+
+Toutes les charges utiles `v3.5` d'allocation multi-capacités $R_2$ et de synchronisation `Pi` $\leftrightarrow$ `Epsilon` appliquent la fermeture `@vocab: null` et une arithmétique pure en entiers signés 64 bits (`floats == []`).
+
+### 5.1 `EnvelopingR2MultiCapacityAllocationIntent` (Allocation Civique Dynamique `mW`/`cB`/`mm2` entre 6 Nœuds Productifs)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "activeProductionNodeCount": "col:activeProductionNodeCount",
+    "totalPowerBudgetMw": "col:totalPowerBudgetMw",
+    "r0ReservedPowerMw": "col:r0ReservedPowerMw",
+    "allocatedPowerMw": "col:allocatedPowerMw",
+    "r2UtilizationBp": "col:r2UtilizationBp",
+    "horizontalFederationTriggerBp": "col:horizontalFederationTriggerBp",
+    "acousticDayCeilingCb": "col:acousticDayCeilingCb",
+    "acousticNightCeilingCb": "col:acousticNightCeilingCb",
+    "sharedFloorAreaMm2": "col:sharedFloorAreaMm2",
+    "r0SurvivalBaselineReservedBp": "col:r0SurvivalBaselineReservedBp",
+    "minRegionalProducerRedundancyK": "col:minRegionalProducerRedundancyK",
+    "sigmaOverloadInterlockRespected": "col:sigmaOverloadInterlockRespected",
+    "guildAutonomyWithinEnvelopingR2Preserved": "col:guildAutonomyWithinEnvelopingR2Preserved",
+    "horizontalFederationBeforeVerticalScaleEnforced": "col:horizontalFederationBeforeVerticalScaleEnforced",
+    "centralPlanningPolitburoBanned": "col:centralPlanningPolitburoBanned",
+    "meshGrowthBeaconTriggered": "col:meshGrowthBeaconTriggered",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:f1069c10-89ab-4abc-9234-112233445591",
+  "intentType": "EnvelopingR2MultiCapacityAllocationIntent",
+  "ledgerType": "EnvelopingR2CapacityLedgerV50",
+  "activeProductionNodeCount": 6,
+  "totalPowerBudgetMw": 45000000,
+  "r0ReservedPowerMw": 9000000,
+  "allocatedPowerMw": 27360000,
+  "r2UtilizationBp": 7600,
+  "horizontalFederationTriggerBp": 8500,
+  "acousticDayCeilingCb": 5500,
+  "acousticNightCeilingCb": 3800,
+  "sharedFloorAreaMm2": 420000000,
+  "r0SurvivalBaselineReservedBp": 10000,
+  "minRegionalProducerRedundancyK": 3,
+  "sigmaOverloadInterlockRespected": true,
+  "guildAutonomyWithinEnvelopingR2Preserved": true,
+  "horizontalFederationBeforeVerticalScaleEnforced": true,
+  "centralPlanningPolitburoBanned": true,
+  "meshGrowthBeaconTriggered": false,
+  "storageVolumeCm3": 360000,
+  "transportMassMg": 84000000
+}
+```
+
+### 5.2 `PiEpsilonFluidGovernanceSyncIntent` (Fluidité Polycentrique d'*Agora* Jumelée à la Carapace *Égide* `SHELL-01`..`07`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "bindingType": "col:bindingType",
+    "epsilonAegisShellCode": "col:epsilonAegisShellCode",
+    "federatedGuildCount": "col:federatedGuildCount",
+    "r0SurvivalBaselineReservedBp": "col:r0SurvivalBaselineReservedBp",
+    "minRegionalProducerRedundancyK": "col:minRegionalProducerRedundancyK",
+    "horizontalFederationTriggerBp": "col:horizontalFederationTriggerBp",
+    "internalCivicFluidityShieldedFromCorporateRigidity": "col:internalCivicFluidityShieldedFromCorporateRigidity",
+    "guildAutonomyWithinEnvelopingR2Preserved": "col:guildAutonomyWithinEnvelopingR2Preserved",
+    "horizontalFederationBeforeVerticalScaleEnforced": "col:horizontalFederationBeforeVerticalScaleEnforced",
+    "polycentricForkFreedomPreserved": "col:polycentricForkFreedomPreserved",
+    "autoDissolveOnCompletion": "col:autoDissolveOnCompletion",
+    "centralPlanningPolitburoBanned": "col:centralPlanningPolitburoBanned",
+    "rotatingStatutoryLiaisonTermMonthsMax": "col:rotatingStatutoryLiaisonTermMonthsMax",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:f217ad21-9abc-4bcd-a345-223344556602",
+  "intentType": "PiEpsilonFluidGovernanceSyncIntent",
+  "bindingType": "PiEpsilonFluidCarapaceBindingV50",
+  "epsilonAegisShellCode": "SHELL_02_MULTI_GUILD_COOP_PLUS_SHELL_04_LAND_TRUST",
+  "federatedGuildCount": 6,
+  "r0SurvivalBaselineReservedBp": 10000,
+  "minRegionalProducerRedundancyK": 3,
+  "horizontalFederationTriggerBp": 8500,
+  "internalCivicFluidityShieldedFromCorporateRigidity": true,
+  "guildAutonomyWithinEnvelopingR2Preserved": true,
+  "horizontalFederationBeforeVerticalScaleEnforced": true,
+  "polycentricForkFreedomPreserved": true,
+  "autoDissolveOnCompletion": true,
+  "centralPlanningPolitburoBanned": true,
+  "rotatingStatutoryLiaisonTermMonthsMax": 12,
+  "storageVolumeCm3": 360000,
+  "transportMassMg": 84000000
+}
+```

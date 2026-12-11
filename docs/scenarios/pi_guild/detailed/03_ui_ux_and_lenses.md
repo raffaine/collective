@@ -153,3 +153,35 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 | [ Endorse / Co-Sign ] [ Propose Semantic Diff ] [ Fork Local Dialect ] [ Psi]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. `v3.5` Deep Dive Board: *Agora* Enveloping-$R_2$ Multi-Capacity Civic Board (`/l6/pi/r2-capacity-board`)
+
+Available offline on Guild Hall E-Ink boards and steward slates, **`/l6/pi/r2-capacity-board`** binds `EnvelopingR2CapacityLedgerV50` and `PiEpsilonFluidCarapaceBindingV50` so a community can manage six concurrent production capacities without a central boss or corporate bureaucracy:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-PI] AGORA ENVELOPING-R2 MULTI-CAPACITY BOARD (/l6/pi/r2-capacity-board) |
++------------------------------------------------------------------------------+
+| LEDGER  : EnvelopingR2CapacityLedgerV50 | Active Production Nodes: 6         |
+| CARAPACE: PiEpsilonFluidCarapaceBindingV50 | Epsilon Aegis: SHELL_02+SHELL_04|
++------------------------------------------------------------------------------+
+| 1. ENVELOPING R2 PHYSICAL BUDGETS (R0 Survival Reserve = 9,000,000 mW LOCKED)|
+|    Shared Production Bus : 27,360,000 / 36,000,000 mW [#######---] 7,600 bp  |
+|    Go-Wide Trigger (>= 8,500 bp for 3 Moons): CALM (Horizontal Split Ready)  |
+|    Acoustic Ceiling: 5,500 cB Day / 3,800 cB Night | Floor: 420 m2 Allocated |
+| 2. CONCURRENT PRODUCTION NODES & REGIONAL REDUNDANCY (k >= 3 Target)         |
+|    [Gamma] Bakery/Kitchen : 9.6 kW | k=4 [OK] | [Alpha] CNC Shop: 8.2 kW k=3 |
+|    [Chi]   Compounding Lab: 3.1 kW | k=3 [OK] | [Nu]    Textile : 2.4 kW k=4 |
+|    [Mu]    Bio-Digestor   : 2.2 kW | k=3 [OK] | [Beta]  Microgrd: 1.9 kW k=5 |
+|    [Theta] Foundry (Peer) : k=2 -> MeshGrowthBeacon EMITTED (Go Wide, Not Up)|
+| 3. BICAMERAL SUBSIDIARITY & PI <-> EPSILON FLUIDITY SHIELDS                  |
+|    Spatial Commons Chamber : Outer mW/cB/F_eco Only (Craft Micromanage: NO)  |
+|    External Aegis Carapace : 12-Month Rotating Liaison (Internal CEO: BANNED)|
+|    Active Work-Bee Swarms  : 2 (autoDissolveOnCompletion == TRUE)            |
++------------------------------------------------------------------------------+
+| [ PROPOSE R2 SLOT DIFF ] [ EMIT GROWTH BEACON ] [ SYNC AEGIS CARAPACE ]      |
++------------------------------------------------------------------------------+
+```

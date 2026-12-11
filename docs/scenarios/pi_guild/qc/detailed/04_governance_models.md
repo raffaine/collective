@@ -67,3 +67,28 @@ Lorsqu'un `PiPolycentricTreatyAndDemandBeaconNode` ou `PiEphemeralSwarmAndStage2
 | **Porte 4 : Archivage des franchises libres et exportation portable `BBS+`** | Tous les modèles `Treaty_CID` et plans Stade II sont épinglés sur $\ge 3$ nœuds des **Trois Bibliothèques Souveraines**, et les membres exportent leurs attestations portables `BBS+` (`Scénario Kappa`). |
 | **Porte 5 : Règlement à zéro des canaux `BCC` et libération d'enveloppe** | Tous les canaux `BCC` ($B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$) et soldes $\lambda_{\mathrm{ERC}}$ tombent à `0`, libérant le bail `7 200 cB` `EnvelopingBoundaryLeaseV50`. |
 | **Porte 6 : Clôture des entités Couche 7 et mise à zéro `col-kmsd` en `< 100 ms`** | Tous les connecteurs externes inter-coopératifs ferment ($\Phi_t = 0$), et `col-kmsd` efface les parts matérielles `FROST` en `< 100 ms`. |
+
+
+---
+
+## 5. Mathématiques Entières `v3.5` de Conservation Multi-Capacités $R_2$ et Théorème de Non-Ingérence de la Subsidiarité Bicamérale
+
+### 5.1 Conservation Entière 64 Bits de l'Enveloppe Physique $R_2$ et Déclencheur de Fédération Horizontale
+
+Lorsqu'une communauté héberge $M$ nœuds productifs spécialisés dans un même **Campus $R_2$ Enveloppant**, la Couche 5 verrouille d'abord la réserve vitale résidentielle $P_{\mathrm{R0,reserve,mW}}$ (`r0SurvivalBaselineReservedBp == 10000`) et calcule l'utilisation productive en points de base entiers 64 bits dans *Le Grand Livre Thermodynamique* :
+
+$$\sum_{j=1}^{M} P_{j,\mathrm{mW}} \le P_{\mathrm{R2,cap,mW}} - P_{\mathrm{R0,reserve,mW}}, \qquad U_{\mathrm{R2,bp}} = \left\lfloor \frac{10{,}000 \cdot \sum_{j=1}^{M} P_{j,\mathrm{mW}}}{P_{\mathrm{R2,cap,mW}} - P_{\mathrm{R0,reserve,mW}}} \right\rfloor$$
+
+* **Exemple Auditable (Campus de Quartier `45 kW`, `6` Nœuds Productifs) :**
+  * Capacité totale : $P_{\mathrm{R2,cap,mW}} = 45{,}000{,}000\,\mathrm{mW}$ ; réserve vitale $R_0$ verrouillée : $P_{\mathrm{R0,reserve,mW}} = 9{,}000{,}000\,\mathrm{mW}$ (`20 %`) ; réserve productive nette : $36{,}000{,}000\,\mathrm{mW}$.
+  * Allouée à 6 nœuds (`Gamma` `9,6 kW` + `Alpha` `8,2 kW` + `Chi` `3,1 kW` + `Nu` `2,4 kW` + `Mu` `2,2 kW` + `Beta` `1,86 kW` = `27 360 000 mW`) :
+    $$U_{\mathrm{R2,bp}} = \left\lfloor \frac{10{,}000 \times 27{,}360{,}000}{36{,}000{,}000} \right\rfloor = 7{,}600\,\mathrm{bp}\quad (76,0\,\%)$$
+  * **Déclencheur de Fédération Horizontale (`horizontalFederationBeforeVerticalScaleEnforced == true`) :** Dès que $U_{\mathrm{R2,bp}} \ge 8{,}500\,\mathrm{bp}$ (`85 %`) pendant `>= 3` cycles lunaires consécutifs — ou dès qu'un métier régional tombe sous `minRegionalProducerRedundancyK < 3` — la Couche 5 bloque l'expansion verticale en méga-usine et émet une balise `MeshGrowthBeacon` invitant un campus $R_2$ frère à s'ouvrir horizontalement.
+
+### 5.2 Théorème de Non-Ingérence de la Subsidiarité Bicamérale (Commun Spatial $\perp$ Guilde de Métier) et Bouclier de Fluidité `Pi` $\leftrightarrow$ `Epsilon`
+
+Pour empêcher un campus multi-capacités de dériver en bureau central de planification (`centralPlanningPolitburoBanned == true`) ou en fiefs rivaux, la Couche 5 applique une séparation orthogonale stricte :
+
+1. **Chambre Spatiale Commune (`Frontière Physique Externe`) :** Vote sous $V_i(t) = 1 + R_i(t)$ exclusivement sur les enveloppes physiques partagées (`mW`, plages sonores `cB`, rejets thermiques `mK`, surface `mm2`, plancher écologique $F_{\mathrm{eco}}$ et `B_baseline`). Elle n'a **aucune autorité** pour dicter les recettes, outils ou horaires internes d'un nœud productif conforme (`guildAutonomyWithinEnvelopingR2Preserved == true`).
+2. **Nœud Productif Non Spatial (`Souveraineté Interne du Métier`) :** Autogère son outillage, ses apprentissages (`Scénario Kappa`), sa qualité et son rythme humain (`Scénario Sigma`) tant qu'il respecte son enveloppe louée.
+3. **Isolation Fluide `Pi` $\leftrightarrow$ `Epsilon` (*Égide*) :** Lorsque des banques ou registres publics exigent des administrateurs nommés pour la carapace coopérative (`SHELL-01`..`07`), le `Scénario Epsilon` désigne un **mandataire statutaire rotatif (`<= 12 mois`)** strictement lié aux Diffs Sémantiques ratifiés dans *Agora* (`internalCivicFluidityShieldedFromCorporateRigidity == true`), préservant la liberté de bifurcation polycentrique (`polycentricForkFreedomPreserved == true`).

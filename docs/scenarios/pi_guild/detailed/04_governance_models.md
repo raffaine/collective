@@ -66,3 +66,28 @@ When a `PiPolycentricTreatyAndDemandBeaconNode` or `PiEphemeralSwarmAndStage2Ret
 | **Gate 4: Open-Source Franchise Archival & Portable `BBS+` Credential Export** | All ratified `Treaty_CID` templates and Stage II Retrofit Kit recipes are pinned across $\ge 3$ nodes of the **Three Sovereign Libraries**, and members export portable `BBS+` credentials (`Scenario Kappa`). |
 | **Gate 5: Pairwise Zero-Sum `BCC` Channel Settlement to Zero & Boundary Release** | All pairwise `BCC` channels ($B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$) and $\lambda_{\mathrm{ERC}}$ balances settle to `0`, releasing the `7,200 cB` `EnvelopingBoundaryLeaseV50`. |
 | **Gate 6: Layer 7 Multi-Entity Shell Teardown & `< 100 ms` `col-kmsd` Zeroization** | All external inter-cooperative clearing sockets close ($\Phi_t = 0$), and `col-kmsd` zeroizes threshold `FROST` hardware enclave shares in `< 100 ms`. |
+
+
+---
+
+## 5. `v3.5` Enveloping-$R_2$ Multi-Capacity Integer Conservation Math & Bicameral Subsidiarity Non-Interference Theorem
+
+### 5.1 Exact 64-Bit Integer $R_2$ Physical Envelope Conservation & Horizontal Federation Trigger
+
+When a community hosts $M$ specialized production nodes inside one shared **Enveloping $R_2$ Campus**, Layer 5 first locks the non-negotiable residential survival reserve $P_{\mathrm{R0,reserve,mW}}$ (`r0SurvivalBaselineReservedBp == 10000`) and evaluates productive utilization strictly in 64-bit integer basis points:
+
+$$\sum_{j=1}^{M} P_{j,\mathrm{mW}} \le P_{\mathrm{R2,cap,mW}} - P_{\mathrm{R0,reserve,mW}}, \qquad U_{\mathrm{R2,bp}} = \left\lfloor \frac{10{,}000 \cdot \sum_{j=1}^{M} P_{j,\mathrm{mW}}}{P_{\mathrm{R2,cap,mW}} - P_{\mathrm{R0,reserve,mW}}} \right\rfloor$$
+
+* **Concrete Audit Example (`45 kW` Neighborhood Campus, `6` Production Nodes):**
+  * Total campus capacity: $P_{\mathrm{R2,cap,mW}} = 45{,}000{,}000\,\mathrm{mW}$; locked $R_0$ survival reserve: $P_{\mathrm{R0,reserve,mW}} = 9{,}000{,}000\,\mathrm{mW}$ (`20%`); net productive pool: $36{,}000{,}000\,\mathrm{mW}$.
+  * Allocated across 6 nodes (`Gamma` `9.6 kW` + `Alpha` `8.2 kW` + `Chi` `3.1 kW` + `Nu` `2.4 kW` + `Mu` `2.2 kW` + `Beta` `1.86 kW` = `27,360,000 mW`):
+    $$U_{\mathrm{R2,bp}} = \left\lfloor \frac{10{,}000 \times 27{,}360{,}000}{36{,}000{,}000} \right\rfloor = 7{,}600\,\mathrm{bp}\quad (76.0\%)$$
+  * **Horizontal Federation Trigger (`horizontalFederationBeforeVerticalScaleEnforced == true`):** Whenever $U_{\mathrm{R2,bp}} \ge 8{,}500\,\mathrm{bp}$ (`85%`) for `>= 3` consecutive lunar cycles—or whenever any regional craft drops below `minRegionalProducerRedundancyK < 3`—Layer 5 automatically blocks vertical mega-factory expansion and emits a `MeshGrowthBeacon` inviting a sister $R_2$ campus to federate horizontally.
+
+### 5.2 Bicameral Subsidiarity Non-Interference Theorem (Spatial Commons $\perp$ Craft Guild) & `Pi` $\leftrightarrow$ `Epsilon` Fluidity Shield
+
+To prevent a multi-capacity campus from degenerating into either a central planning politburo (`centralPlanningPolitburoBanned == true`) or competing guild fiefdoms, Layer 5 enforces a strict orthogonal separation of concerns:
+
+1. **Spatial Commons Chamber (`Outer Physical Boundary`):** Votes under $V_i(t) = 1 + R_i(t)$ strictly on shared physical envelopes (`mW`, `cB` acoustic windows, `mK` exhaust, `mm2` floor allocation, watershed $F_{\mathrm{eco}}$, and `B_baseline`). It holds **zero authority** to dictate internal recipes, software choices, or craft schedules inside a compliant production node (`guildAutonomyWithinEnvelopingR2Preserved == true`).
+2. **Non-Spatial Production Node (`Inner Craft Sovereignty`):** Self-governs its tooling, `Scenario Kappa` apprenticeships, quality checks, and `Scenario Sigma` pacing autonomously while respecting its leased envelope.
+3. **`Pi` $\leftrightarrow$ `Epsilon` (*Aegis*) Fluid Insulation:** When external regulators or banks require named officers for a cooperative shell (`SHELL-01`..`07`), `Scenario Epsilon` registers a **rotating statutory liaison (`<= 12 months` term)** whose external signature power is strictly bound to ratified `Agora` Semantic Diffs (`internalCivicFluidityShieldedFromCorporateRigidity == true`), preserving frictionless polycentric fork rights (`polycentricForkFreedomPreserved == true`).

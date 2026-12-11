@@ -55,3 +55,55 @@ Scenario Pi is the federation's engine room for designing, testing, and distribu
 1. **Stage I — Scavenged Layer 7 Hardware (`D_t ~ 5,500 bp`):** Legacy industrial CNC mills, agricultural tractors, commercial ovens, and laboratory instruments isolated from vendor telemetry behind `col-gatewayd`, procured via federated `GPO` bulk orders while `MeshGrowthBeacon` tracks every spare-part bottleneck.
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 1,200 bp`):** Scenario Pi's signature deliverable (`Stage2RetrofitKitAndFranchiseLotV50`): drop-in open-source RISC-V / STM32 sensor/actuator PCBs, opto-isolated Modbus/CAN bridges, and metric mechanical adapters that replace burned-out or DRM-locked proprietary controllers on legacy machines at $0\,\mathrm{bp}$ franchise rent.
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** $100\%$ locally fabricated open-spec machinery (`Scenario Alpha`/`Theta`/`Zero`) coordinated across $k \ge 3$ redundant bioregional guilds via 4-stage Ricardian treaties and zero-sum pairwise `BCC` channels—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero external dependencies.
+
+
+---
+
+## 5. `v3.5` Enveloping-$R_2$ Multi-Capacity Civic Governance Matrix (`45 kW` Campus, `6` Production Nodes)
+
+Demonstrates how one neighborhood Enveloping $R_2$ commons orchestrates six specialized production capacities (`27,360,000 mW` of `36,000,000 mW` productive headroom, `9,000,000 mW` `R0` survival locked) while pairing each node cleanly with `Scenario Epsilon` (*Aegis*):
+
+| Production Node | Allocated Bus (`mW`) | Acoustic / Floor Lease | Thermal Cascade / Civic Synergy | Redundancy ($k$) | `Epsilon` (*Aegis*) Shell |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`Gamma` Bakery & Kitchen** | `9,600,000 mW` | `<= 4,800 cB`, `95 m2` | Exhaust heat warms `Zeta` bathhouse & `Delta` drying room | `k = 4` | `SHELL-02` Coop + `SHELL-05` Food Safety |
+| **`Alpha` CNC & Wood/Glass Shop** | `8,200,000 mW` | `<= 5,500 cB` (08:00–19:00), `120 m2` | Fabricates parts for `Beta`/`Mu`/`Chi` + Stage II Retrofit Kits | `k = 3` | `SHELL-02` Coop + `SHELL-01` UUNAA Tool Commons |
+| **`Chi` Compounding & Care Lab** | `3,100,000 mW` | `<= 3,800 cB`, `65 m2` | Isolated positive-pressure HVAC; `0` noise spillover | `k = 3` | `SHELL-06` Clinical Shield |
+| **`Nu` Fiber, Loom & Leather Shed** | `2,400,000 mW` | `<= 4,500 cB`, `55 m2` | Botanical dye baths routed to `Mu` graywater reed beds | `k = 4` | `SHELL-02` Artisan Guild Coop |
+| **`Mu` Bio-Digestor & Sanitation Hub** | `2,200,000 mW` | `<= 4,200 cB`, `50 m2` | Converts `Gamma`/`Zeta` organics into biogas + soil compost | `k = 3` | `SHELL-02` Sanitation Coop (L7 Emancipation) |
+| **`Beta` Microgrid & DTN Relay Bay** | `1,860,000 mW` | `<= 3,800 cB`, `35 m2` | Balances `LiFePO4` storage, `Zero` Seed Kits & cargo-trike charging | `k = 5` | `SHELL-04` Land/Utility Trust |
+
+---
+
+## 6. Québec (`FR-CA`) Polycentric Cooperative Federation & Multi-Guild Carapace
+
+Paired with US (`UUNAA`/`Subchapter T`/`CLT`) and Brazil (`Lei 5.764/1971`/`Lei 12.690/2012`/`TTC`), Scenario Pi + Epsilon align natively with Québec's world-leading social-economy statutes:
+
+| Legal Instrument (Québec / Canada) | Statutory Authority | Operational Role in `Pi` $\leftrightarrow$ `Epsilon` Pairing |
+| :--- | :--- | :--- |
+| **Fédération de coopératives** | **Loi sur les coopératives (`RLRQ c. C-67.2`, arts. 227–243)** | Enables autonomous neighborhood craft cooperatives (`Alpha`, `Gamma`, `Mu`, `Nu`) to federate horizontally for pooled `GPO`, shared audits, and mutual aid while keeping full local autonomy. |
+| **Coopérative de solidarité (Multi-Collèges)** | **Loi sur les coopératives (`RLRQ c. C-67.2`, art. 226.1)** | Naturally mirrors `Scenario Pi`'s bicameralism: *Membres travailleurs* (Craft Guild Chamber) + *Membres utilisateurs/soutien* (Spatial Commons Chamber) in one clean legal carapace. |
+| **Loi sur l'économie sociale** | **RLRQ c. E-1.1.1** | Recognizes democratic one-member-one-voice governance (`V_i(t)` baseline), collective asset lock, and community-serving production outside speculative investor control. |
+| **Fiducie d'utilité sociale (`FUS`)** | **Code civil du Québec (`art. 1270 C.c.Q.`)** | Holds the physical Enveloping $R_2$ campus building and land separately from operating guild shells so no commercial dispute can ever threaten the shared physical commons. |
+
+---
+
+## 7. Six Real-World Enveloping-$R_2$ & `Pi` $\leftrightarrow$ `Epsilon` Governance Runbooks (`FED-01`..`FED-06`)
+
+1. **`FED-01` — Two Production Nodes Competing for Peak `mW` Power or Floor Space Inside One $R_2$ Campus:**
+   * *Trigger:* `Gamma` bakery ovens and `Alpha` CNC/kiln runs both want peak daytime `mW` draw, pushing `allocatedPowerMw` toward the `36 kW` productive cap.
+   * *Deterministic Response:* Never create a central factory boss (`centralPlanningPolitburoBanned == true`). Open an `Agora` Semantic Diff on `/l6/pi/r2-capacity-board` showing exact `mW`/`cB` load curves; negotiate non-overlapping time-of-day windows (e.g., bakery pre-dawn thermal mass charge + `Alpha` midday solar peak) verified against `Scenario Sigma` human pacing, leaving both guilds 100% autonomous inside their slots.
+2. **`FED-02` — Sustained `>= 8,500 bp` Capacity Crunch ("Go Wide, Not Up"):**
+   * *Trigger:* Campus productive utilization stays `>= 8,500 bp` across `>= 3` consecutive lunar cycles as demand grows.
+   * *Deterministic Response:* Layer 5 enforces `horizontalFederationBeforeVerticalScaleEnforced == true`, blocking mega-factory centralization; emits a `MeshGrowthBeacon` with pre-committed `BCC` demand and `0 bp` Stage II franchise recipes to help a sister neighborhood spin up a parallel $R_2$ pod.
+3. **`FED-03` — Key Production Guild Drops Below `k < 3` Regional Redundancy:**
+   * *Trigger:* Illness, relocation, or equipment overhaul leaves only `k = 2` (or `k = 1`) active producers in the valley for a critical craft (e.g., `Theta` foundry castings or `Chi` compounding).
+   * *Deterministic Response:* Immediately triggers `Scenario Sigma` overload protection for the remaining stewards; broadcasts a high-priority `MeshGrowthBeacon` paired with `Scenario Kappa` paid/credit-backed apprenticeships and `0 bp` Open-Source Franchise transfers until `minRegionalProducerRedundancyK >= 3` is restored.
+4. **`FED-04` — External Layer 7 Bank or Regulator Demands a Single "CEO" or Rigid Corporate Board:**
+   * *Trigger:* A commercial lender or municipal licensing desk refuses to sign a form without a named corporate president.
+   * *Deterministic Response:* `Scenario Epsilon` (*Aegis*) designates a **rotating statutory liaison (`<= 12 month` term)** authorized strictly to sign pre-ratified `Agora` Semantic Diffs (`PiEpsilonFluidGovernanceSyncIntent`, `internalCivicFluidityShieldedFromCorporateRigidity == true`); internal Layer 5 voting stays 100% flat under $V_i(t) = 1 + R_i(t)$ with zero executive command over stewards.
+5. **`FED-05` — Temporary Work-Bee Swarm Resists Dissolving After Project Completion:**
+   * *Trigger:* A cross-guild swarm assembled for a roof raising or festival attempts to keep its budget and authority indefinitely (*Iron Law of Oligarchy*).
+   * *Deterministic Response:* Upon signing `WorkBeeSwarmDeliveryReceipt` (or hitting its cryptographic expiry epoch), `autoDissolveOnCompletion == true` revokes the swarm's signing keys in `< 1 ms`. Any ongoing need must charter a transparent, open guild through `Agora` with full $N_s > R_i(t) + 2$ accountability.
+6. **`FED-06` — Philosophical Split Inside a Craft Guild (Graceful Polycentric Fork):**
+   * *Trigger:* Two groups within a workshop disagree irreconcilably on craft direction or schedule (e.g., traditional hand-tools vs. automated CNC batching).
+   * *Deterministic Response:* Honor `polycentricForkFreedomPreserved == true` with zero stigma or asset confiscation: invoke `Scenario Psi`'s integer envy-free fission protocol if shared tooling must be divided, charter a horizontal sister guild inside `Scenario Pi`, and let `Scenario Epsilon` (*Aegis*) register clean parallel operating shells so both lineages flourish and remain peered via `BCC`.

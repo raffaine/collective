@@ -154,3 +154,35 @@ Toutes les trames sur le fil restent strictement en entiers 64 bits SI / points 
 | [ Appuyer / Cosigner ] [ Proposer Diff ] [ Bifurquer dialecte ] [ Med. Psi ] |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Ardoise de l'Approfondissement `v3.5` : Tableau Civique Multi-Capacités $R_2$ dans *Agora* (`/l6/pi/r2-capacity-board`)
+
+Accessible hors ligne sur les panneaux E-Ink communautaires et tablettes locales, **`/l6/pi/r2-capacity-board`** relie `EnvelopingR2CapacityLedgerV50` et `PiEpsilonFluidCarapaceBindingV50` afin qu'une communauté gère six capacités productives simultanées sans patron central ni bureaucratie corporative :
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-PI] TABLEAU CIVIQUE MULTI-CAPACITES R2 (/l6/pi/r2-capacity-board)       |
++------------------------------------------------------------------------------+
+| REGISTRE: EnvelopingR2CapacityLedgerV50 | Noeuds Productifs Actifs : 6       |
+| CARAPACE: PiEpsilonFluidCarapaceBindingV50 | Egide Epsilon: SHELL_02+SHELL_04|
++------------------------------------------------------------------------------+
+| 1. BUDGETS PHYSIQUES R2 ENVELOPPANT (Reserve Vitale R0 = 9 000 000 mW BLOQUE)|
+|    Bus Productif Partage : 27 360 000 / 36 000 000 mW [#######---] 7 600 bp  |
+|    Seuil Horizontal (>= 8 500 bp sur 3 Lunes) : CALME (Federation Prete)     |
+|    Plafond Sonore : 5 500 cB Jour / 3 800 cB Nuit | Surface : 420 m2 Alloues |
+| 2. NOEUDS PRODUCTIFS SIMULTANES & REDONDANCE REGIONALE (Cible k >= 3)        |
+|    [Gamma] Boulangerie    : 9,6 kW | k=4 [OK] | [Alpha] Atelier : 8,2 kW k=3 |
+|    [Chi]   Labo Clinique  : 3,1 kW | k=3 [OK] | [Nu]    Textile : 2,4 kW k=4 |
+|    [Mu]    Biodigesteur   : 2,2 kW | k=3 [OK] | [Beta]  Reseau  : 1,9 kW k=5 |
+|    [Theta] Fonderie (Pair): k=2 -> MeshGrowthBeacon EMIS (Etendre en Largeur)|
+| 3. SUBSIDIARITE BICAMERALE & BOUCLIERS DE FLUIDITE PI <-> EPSILON            |
+|    Chambre Spatiale       : Bornes mW/cB/F_eco Seules (Microgestion : NON)   |
+|    Carapace Externe Egide : Mandataire Rotatif 12m (PDG Interne : INTERDIT)  |
+|    Corvees Actives        : 2 (autoDissolveOnCompletion == TRUE)             |
++------------------------------------------------------------------------------+
+| [ PROPOSER DIFF R2 ] [ EMETTRE BALISE ] [ SYNCHRONISER CARAPACE EGIDE ]      |
++------------------------------------------------------------------------------+
+```

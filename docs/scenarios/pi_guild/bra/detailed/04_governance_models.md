@@ -66,3 +66,28 @@ Quando um `PiPolycentricTreatyAndDemandBeaconNode` ou `PiEphemeralSwarmAndStage2
 | **Portão 4: Arquivamento de Franquias Abertas e Exportação Portátil de Credenciais `BBS+`** | Todos os modelos `Treaty_CID` ratificados e receitas de Kits de Retrofit de Estágio II são fixados através de $\ge 3$ nós das **Três Bibliotecas Soberanas**, e os membros exportam credenciais portáteis `BBS+` (`Cenário Kappa`). |
 | **Portão 5: Liquidação a Zero dos Canais Bilaterais `BCC` no Livro-Contábil e Liberação de Fronteira** | Todos os canais bilaterais `BCC` ($B_{u \to v} + B_{v \to u} = 0\,\mu\mathrm{J}$) e saldos de $\lambda_{\mathrm{ERC}}$ liquidam a `0` no Livro-Contábil, liberando a `EnvelopingBoundaryLeaseV50` de `7,200 cB`. |
 | **Portão 6: Desmontagem de Entidades Jurídicas de Camada 7 e Zeroização `< 100 ms` do `col-kmsd`** | Todos os soquetes externos de compensação intercooperativa fecham ($\Phi_t = 0$), e o `col-kmsd` zera as cotas de enclave de hardware `FROST` em `< 100 ms`. |
+
+
+---
+
+## 5. Matemática Inteira `v3.5` de Conservação Multicapacidade $R_2$ e Teorema de Não Interferência da Subsidiariedade Bicameral
+
+### 5.1 Conservação Inteira Exata de 64 Bits do Envelope Físico $R_2$ e Gatilho de Federação Horizontal
+
+Quando uma comunidade abriga $M$ nós produtivos especializados dentro de um **Campus $R_2$ Envolvente** compartilhado, a Camada 5 trava primeiro a reserva residencial inegociável de sobrevivência $P_{\mathrm{R0,reserve,mW}}$ (`r0SurvivalBaselineReservedBp == 10000`) e avalia o uso produtivo estritamente em pontos-base inteiros de 64 bits no Livro-Contábil:
+
+$$\sum_{j=1}^{M} P_{j,\mathrm{mW}} \le P_{\mathrm{R2,cap,mW}} - P_{\mathrm{R0,reserve,mW}}, \qquad U_{\mathrm{R2,bp}} = \left\lfloor \frac{10{,}000 \cdot \sum_{j=1}^{M} P_{j,\mathrm{mW}}}{P_{\mathrm{R2,cap,mW}} - P_{\mathrm{R0,reserve,mW}}} \right\rfloor$$
+
+* **Exemplo Auditável (Campus de Bairro `45 kW`, `6` Nós Produtivos):**
+  * Capacidade total do campus: $P_{\mathrm{R2,cap,mW}} = 45{,}000{,}000\,\mathrm{mW}$; reserva vital $R_0$ travada: $P_{\mathrm{R0,reserve,mW}} = 9{,}000{,}000\,\mathrm{mW}$ (`20%`); pool produtivo líquido: $36{,}000{,}000\,\mathrm{mW}$.
+  * Alocado entre 6 nós (`Gamma` `9,6 kW` + `Alpha` `8,2 kW` + `Chi` `3,1 kW` + `Nu` `2,4 kW` + `Mu` `2,2 kW` + `Beta` `1,86 kW` = `27.360.000 mW`):
+    $$U_{\mathrm{R2,bp}} = \left\lfloor \frac{10{,}000 \times 27{,}360{,}000}{36{,}000{,}000} \right\rfloor = 7{,}600\,\mathrm{bp}\quad (76,0\%)$$
+  * **Gatilho de Federação Horizontal (`horizontalFederationBeforeVerticalScaleEnforced == true`):** Sempre que $U_{\mathrm{R2,bp}} \ge 8{,}500\,\mathrm{bp}$ (`85%`) por `>= 3` ciclos lunares consecutivos — ou quando qualquer ofício regional cair abaixo de `minRegionalProducerRedundancyK < 3` — a Camada 5 bloqueia expansão vertical em megafábrica e emite automaticamente um `MeshGrowthBeacon` convidando um campus $R_2$ irmão a se federar horizontalmente.
+
+### 5.2 Teorema de Não Interferência da Subsidiariedade Bicameral (Comum Espacial $\perp$ Guilda de Ofício) e Escudo de Fluidez `Pi` $\leftrightarrow$ `Epsilon`
+
+Para evitar que um campus multicapacidade degenere em planejamento central burocrático (`centralPlanningPolitburoBanned == true`) ou em feudos concorrentes, a Camada 5 aplica uma separação ortogonal estrita:
+
+1. **Câmara Espacial Comum (`Fronteira Física Externa`):** Delibera sob $V_i(t) = 1 + R_i(t)$ exclusivamente sobre envelopes físicos compartilhados (`mW`, janelas acústicas `cB`, exaustão `mK`, área `mm2`, piso ecológico $F_{\mathrm{eco}}$ e `B_baseline`). Não possui **nenhuma autoridade** para ditar receitas internas, ferramentas ou rotinas de ofício dentro de um nó produtivo conforme (`guildAutonomyWithinEnvelopingR2Preserved == true`).
+2. **Nó Produtivo Não Espacial (`Soberania Interna do Ofício`):** Autogoverna seu ferramental, aprendizados (`Cenário Kappa`), controle de qualidade e ritmo humano (`Cenário Sigma`) respeitando apenas o envelope arrendado.
+3. **Isolamento Fluido `Pi` $\leftrightarrow$ `Epsilon` (*Égide*):** Quando bancos ou órgãos externos exigem dirigentes formais para a carapaça cooperativa (`SHELL-01`..`07`), o `Cenário Epsilon` registra um **mandatário estatutário rotativo (`<= 12 meses`)** cuja assinatura externa permanece estritamente subordinada aos Diffs Semânticos ratificados na *Ágora* (`internalCivicFluidityShieldedFromCorporateRigidity == true`), preservando livre direito de bifurcação policêntrica (`polycentricForkFreedomPreserved == true`).

@@ -55,3 +55,55 @@ O Cenário Pi é a casa de máquinas da federação para projetar, testar e dist
 1. **Estágio I — Hardware de Camada 7 Resgatado (`D_t ~ 5,500 bp`):** Fresadoras CNC industriais legadas, tratores agrícolas, fornos comerciais e instrumentos de laboratório isolados da telemetria de fabricantes atrás do `col-gatewayd`, adquiridos via pedidos atacadistas federados `GPO` enquanto o `MeshGrowthBeacon` rastreia cada gargalo de peça de reposição.
 2. **Estágio II — Kits Híbridos de Retrofit Direito-ao-Reparo (`D_t ~ 1,200 bp`):** O entregável assinatura do Cenário Pi (`Stage2RetrofitKitAndFranchiseLotV50`): placas abertas RISC-V / STM32 de sensores/atuadores, pontes Modbus/CAN opto-isoladas e adaptadores mecânicos métricos que substituem controladores proprietários queimados ou bloqueados por DRM em máquinas legadas com $0\,\mathrm{bp}$ de aluguel de franquia.
 3. **Estágio III — Frota Soberana Open-Spec Nativa / Libertação Zero-Stat (`D_t -> 0 bp`):** Maquinário open-spec $100\%$ fabricado localmente (`Cenário Alpha`/`Theta`/`Zero`) coordenado através de $k \ge 3$ guildas biorregionais redundantes via tratados Ricardianos de 4 estágios e canais bilaterais `BCC` de soma zero — ensaiado ao longo de **10.000 ticks no Oasis (`Camada 1b`, `0x01`)** com zero dependências externas.
+
+
+---
+
+## 5. Matriz Cívica `v3.5` Multicapacidade $R_2$ (Campus `45 kW`, `6` Nós Produtivos Simultâneos)
+
+Demonstra como um único Comum $R_2$ Envolvente de bairro orquestra seis capacidades produtivas especializadas (`27.360.000 mW` de `36.000.000 mW` disponíveis, com `9.000.000 mW` de sobrevivência `R0` travados), pareando cada nó com o `Cenário Epsilon` (*Égide*):
+
+| Nó Produtivo | Barramento (`mW`) | Acústica / Piso | Cascata Térmica / Sinergia Cívica | Redundância ($k$) | Carapaça `Epsilon` (*Égide*) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **`Gamma` Padaria e Cozinha** | `9.600.000 mW` | `<= 4.800 cB`, `95 m2` | Calor residual aquece casa de banhos `Zeta` e secador `Delta` | `k = 4` | `SHELL-02` Coop + `SHELL-05` Vigilância Sanitária |
+| **`Alpha` Oficina CNC / Madeira / Vidro** | `8.200.000 mW` | `<= 5.500 cB` (08h–19h), `120 m2` | Fabrica peças para `Beta`/`Mu`/`Chi` + Kits Retrofit Estágio II | `k = 3` | `SHELL-02` Coop + `SHELL-01` Associação Civil |
+| **`Chi` Laboratório de Manipulação** | `3.100.000 mW` | `<= 3.800 cB`, `65 m2` | HVAC isolado de pressão positiva; zero vazamento acústico | `k = 3` | `SHELL-06` Escudo Clínico |
+| **`Nu` Estúdio Têxtil e Couro** | `2.400.000 mW` | `<= 4.500 cB`, `55 m2` | Banhos de tingimento botânico seguem para raízes filtrantes `Mu` | `k = 4` | `SHELL-02` Cooperativa Artesanal |
+| **`Mu` Biodigestor e Saneamento** | `2.200.000 mW` | `<= 4.200 cB`, `50 m2` | Converte orgânicos de `Gamma`/`Zeta` em biogás e composto | `k = 3` | `SHELL-02` Coop Saneamento (Emancipação L7) |
+| **`Beta` Microrrede e Relé DTN** | `1.860.000 mW` | `<= 3.800 cB`, `35 m2` | Equilibra baterias `LiFePO4`, Kits Semente `Zero` e triciclos | `k = 5` | `SHELL-04` Fundo/TTC Territorial |
+
+---
+
+## 6. Paridade Tri-Jurisdicional: Federação Cooperativa Policêntrica no Québec (`FR-CA`)
+
+Ao lado do arcabouço brasileiro (`Lei nº 5.764/1971`, `Lei nº 12.690/2012`, `TTC`, `Rede Ecovida`/`Unisol`) e norte-americano (`UUNAA`/`Subchapter T`/`CLT`), o par `Pi` + `Epsilon` registra o paralelo quebequense:
+
+| Instrumento Jurídico (Québec / Canadá) | Base Estatutária | Papel Operacional no Par `Pi` $\leftrightarrow$ `Epsilon` |
+| :--- | :--- | :--- |
+| **Fédération de coopératives** | **Loi sur les coopératives (`RLRQ c. C-67.2`, arts. 227–243)** | Permite que cooperativas de ofício autônomas (`Alpha`, `Gamma`, `Mu`, `Nu`) se federem horizontalmente para compras coletivas `GPO` e apoio mútuo (equivalente a Centrais/Federações da `Lei 5.764/1971`). |
+| **Coopérative de solidarité (Multi-Colégios)** | **Loi sur les coopératives (`RLRQ c. C-67.2`, art. 226.1)** | Espelha naturalmente o bicameralismo de `Pi`: trabalhadores (Câmara de Ofício) + usuários/apoiadores (Câmara Espacial Comum) sob uma mesma carapaça. |
+| **Loi sur l'économie sociale** | **RLRQ c. E-1.1.1** | Reconhece a gestão democrática (um membro, uma voz base), trava patrimonial coletiva e produção não especulativa. |
+| **Fiducie d'utilité sociale (`FUS`)** | **Code civil du Québec (`art. 1270 C.c.Q.`)** | Separa a propriedade do prédio/campus $R_2$ envolvente das cooperativas operacionais (análogo ao `TTC`/`Fundação` no Brasil), protegendo o espaço físico comum contra riscos comerciais. |
+
+---
+
+## 7. Seis Manuais Reais de Governança $R_2$ Envolvente e Par `Pi` $\leftrightarrow$ `Epsilon` (`FED-01`..`FED-06`)
+
+1. **`FED-01` — Dois Nós Produtivos Disputando Pico de Potência `mW` ou Espaço em um Mesmo Campus $R_2$:**
+   * *Gatilho:* Fornos da padaria `Gamma` e CNC/forno cerâmico da `Alpha` disputam o pico diurno, aproximando `allocatedPowerMw` do teto produtivo de `36 kW`.
+   * *Resposta Determinística:* Jamais criar um chefe central (`centralPlanningPolitburoBanned == true`). Abrir um Diff Semântico na *Ágora* (`/l6/pi/r2-capacity-board`) com as curvas exatas `mW`/`cB`; negociar janelas horárias complementares (ex.: carga térmica pré-amanhecer na padaria + pico solar ao meio-dia na oficina) validadas pelo ritmo humano `Cenário Sigma`, preservando `100%` de autonomia interna das guildas.
+2. **`FED-02` — Gargalo Sustentado `>= 8.500 bp` ("Crescer para os Lados, Não para Cima"):**
+   * *Gatilho:* A utilização produtiva do campus permanece `>= 8.500 bp` por `>= 3` ciclos lunares consecutivos.
+   * *Resposta Determinística:* A Camada 5 aplica `horizontalFederationBeforeVerticalScaleEnforced == true`, vetando megafábrica centralizada; emite um `MeshGrowthBeacon` com demanda `BCC` pré-comprometida e receitas de franquia Estágio II a `0 bp` para ajudar um bairro irmão a abrir um campus $R_2$ paralelo.
+3. **`FED-03` — Guilda Produtiva Essencial Cai Abaixo de `k < 3` de Redundância Regional:**
+   * *Gatilho:* Doença, mudança ou reforma reduz o vale a apenas `k = 2` (ou `k = 1`) produtores ativos em um ofício vital (ex.: fundição `Theta` ou manipulação `Chi`).
+   * *Resposta Determinística:* Aciona proteção contra sobrecarga (`Cenário Sigma`) para os guardiões remanescentes; dispara `MeshGrowthBeacon` prioritário combinado com aprendizados (`Cenário Kappa`) e transferência de Franquia Aberta `0 bp` até restabelecer `minRegionalProducerRedundancyK >= 3`.
+4. **`FED-04` — Banco ou Órgão Externo da Camada 7 Exige um "CEO" Único ou Diretoria Rígida:**
+   * *Gatilho:* Instituição financeira ou prefeitura recusa cadastro sem um presidente formal nomeado.
+   * *Resposta Determinística:* O `Cenário Epsilon` (*Égide*) indica um **mandatário estatutário rotativo (`<= 12 meses`)** autorizado apenas a assinar Diffs Semânticos previamente ratificados na *Ágora* (`PiEpsilonFluidGovernanceSyncIntent`, `internalCivicFluidityShieldedFromCorporateRigidity == true`); a deliberação interna em Camada 5 segue horizontal em $V_i(t) = 1 + R_i(t)$ com zero mando executivo sobre os pares.
+5. **`FED-05` — Enxame Temporário de Mutirão Resiste a se Dissolver Após o Fim da Obra:**
+   * *Gatilho:* Um enxame criado para erguer um telhado ou festival tenta manter orçamento e autoridade indefinidamente (*Lei de Ferro da Oligarquia*).
+   * *Resposta Determinística:* Ao assinar o `WorkBeeSwarmDeliveryReceipt` (ou atingir a época limite), `autoDissolveOnCompletion == true` revoga as chaves de assinatura do enxame em `< 1 ms`. Qualquer necessidade permanente precisa fundar uma guilda aberta na *Ágora* sujeita a $N_s > R_i(t) + 2$.
+6. **`FED-06` — Divergência Filosófica Dentro de uma Guilda de Ofício (Bifurcação Policêntrica Serena):**
+   * *Gatilho:* Dois grupos de uma oficina divergem irreconciliavelmente sobre rumo técnico ou rotina (ex.: marcenaria manual tradicional vs. produção em lote CNC).
+   * *Resposta Determinística:* Honrar `polycentricForkFreedomPreserved == true` sem estigma nem confisco: aplicar o protocolo inteiro sem inveja de fissão do `Cenário Psi` caso haja ferramentas a partilhar, registrar uma guilda irmã horizontal em `Scenario Pi` e deixar o `Cenário Epsilon` (*Égide*) ajustar carapaças paralelas limpas para que ambas as linhagens floresçam em `BCC`.

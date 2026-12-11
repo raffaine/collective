@@ -389,3 +389,88 @@ Complementing the static mathematical proofs in the Layer 6 Companion Volume ([C
 | **Stage 4: Working-Group Ratification Under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning** | The Polycentric Guild & Retrofit Working Group ratifies the schema under $V_i(t) = 1 + R_i(t)$ ($N_s > R_i(t) + 2$) and pins the immutable `Context_CID` across the **Three Sovereign Libraries**. |
 | **Stage 5: Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Substrate Drift Decompilation** | Compiles into Layer 4 `col-execd`. When a winter flood blocks an upland road during a bilateral treaty delivery, `col-execd` decompiles the Layer 4 drift log upward into a visual **Layer 6 Semantic Diff** (`+ Authorize river-barge rerouting with +48h demurrage exemption when pass wind/flood interlock trips`). Mature treaty primitives and Stage II PCB pinouts enter **Dormant Equilibrium ("The $\TeX$ Asymptote")**. |
 | **Stage 6: Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing** | Ranks Stage II Retrofit Kits and franchise packages by verified $D_t$ reduction across adopting nodes, retiring legacy fields via non-breaking `@context` aliases. |
+
+
+---
+
+## 4. `v3.5` Deep Dive: Enveloping-$R_2$ Multi-Capacity Civic Governance & `Pi` $\leftrightarrow$ `Epsilon` Fluid Carapace Ontologies (`EnvelopingR2CapacityLedgerV50` & `PiEpsilonFluidCarapaceBindingV50`)
+
+To anchor fluid civic governance when a single neighborhood or village commons hosts multiple specialized production nodes (`Alpha`, `Gamma`, `Theta`, `Chi`, `Nu`, `Mu`, `Beta`) under one **Enveloping $R_2$ Hypervisor**, `v3.5` registers two deterministic 64-bit integer entities validated by the closed-world W3C `SHACL` shape `pi:EnvelopingR2CivicCapacityShape`:
+
+1. **`EnvelopingR2CapacityLedgerV50`:** Tracks shared physical envelopes across all production nodes operating inside an Enveloping $R_2$ campus (`totalPowerBudgetMw`, `allocatedPowerMw`, `r2UtilizationBp`, `acousticCeilingCb`, `sharedFloorAreaMm2`, `activeProductionNodeCount`, `minRegionalProducerRedundancyK >= 3`, and `r0SurvivalBaselineReservedBp == 10000`)—triggering horizontal federation (`MeshGrowthBeacon`) whenever sustained utilization reaches `>= 8,500 bp` instead of scaling vertically into centralized mega-factories.
+2. **`PiEpsilonFluidCarapaceBindingV50`:** Formally couples **`Scenario Pi`**'s internal polycentric fluidity (`Agora` Semantic Diffs, Spatial $\perp$ Craft bicameral subsidiarity, auto-dissolving swarms, frictionless guild fork rights) to **`Scenario Epsilon` (*Aegis*)**'s external statutory carapaces (`SHELL-01`..`07`), proving `internalCivicFluidityShieldedFromCorporateRigidity == true`, `guildAutonomyWithinEnvelopingR2Preserved == true`, `horizontalFederationBeforeVerticalScaleEnforced == true`, `autoDissolveOnCompletion == true`, and `centralPlanningPolitburoBanned == true`.
+
+### W3C `SHACL` Shape (`pi:EnvelopingR2CivicCapacityShape`)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:  <https://w3id.org/collective/v1/> .
+@prefix pi:   <https://w3id.org/collective/v1/pi#> .
+
+pi:EnvelopingR2CivicCapacityShape a sh:NodeShape ;
+    sh:targetClass pi:EnvelopingR2CapacityLedgerV50 ,
+                   pi:PiEpsilonFluidCarapaceBindingV50 ;
+    sh:property [
+        sh:path col:r0SurvivalBaselineReservedBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 10000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:minRegionalProducerRedundancyK ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 3 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:horizontalFederationTriggerBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7500 ;
+        sh:maxInclusive 8500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:guildAutonomyWithinEnvelopingR2Preserved ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:internalCivicFluidityShieldedFromCorporateRigidity ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:horizontalFederationBeforeVerticalScaleEnforced ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:autoDissolveOnCompletion ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:centralPlanningPolitburoBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### `v3.5` Enveloping-$R_2$ & `Pi` $\leftrightarrow$ `Epsilon` `SHACL-SPARQL` Invariants
+1. **Domain-Blind Boundary Non-Interference (`ERR_GUILD_CRAFT_MICROMANAGEMENT_VETO`):** The Spatial Commons Chamber governs only physical envelope limits (`mW`, `cB`, `mK`, `mm2`, `F_eco`, `B_baseline`); any proposal attempting to micromanage internal craft methods inside a compliant production node violates `guildAutonomyWithinEnvelopingR2Preserved == true` and is rejected at schema validation.
+2. **Anti-Corporate-Capture Shield (`ERR_EXTERNAL_CORPORATE_RIGIDITY_LEAK_VETO`):** External statutory filings orchestrated by `Scenario Epsilon` (*Aegis*) may never inject hierarchical CEO/board command powers into internal Layer 5 $V_i(t) = 1 + R_i(t)$ chambers (`internalCivicFluidityShieldedFromCorporateRigidity == true`, `centralPlanningPolitburoBanned == true`).
+3. **Go-Wide-Not-Up Physical Ceiling (`ERR_VERTICAL_MEGAFACTORY_CENTRALIZATION_VETO`):** Whenever sustained $R_2$ envelope utilization crosses `horizontalFederationTriggerBp` (`8,500 bp`) for `>= 3` lunar cycles, `col-execd` blocks vertical expansion beyond ecological limits and emits a horizontal `MeshGrowthBeacon` to seed a peer $R_2$ pod.

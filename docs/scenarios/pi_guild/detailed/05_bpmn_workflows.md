@@ -158,3 +158,45 @@ flowchart LR
     D["NodeDecommissionIntent (6-Gate Clean Termination)\n1. Auto-Dissolve Active Swarms | 2. Novate/Sunset Ricardian Treaties\n3. Zero-Waste Stage II Kit Endowment | 4. Three Libraries & BBS+ | 5. BCC=0 | 6. <100ms KMS"]
     G --> E --> D
 ```
+
+
+---
+
+## 5. `v3.5` Executable BPMN 2.0 XML Workflow: Enveloping-$R_2$ Multi-Capacity Civic Governance & `Pi` $\leftrightarrow$ `Epsilon` Fluid Sync (`PiEnvelopingR2CivicCapacityAndEpsilonSyncProcess`)
+
+Compiles `EnvelopingR2MultiCapacityAllocationIntent` and `PiEpsilonFluidGovernanceSyncIntent` (`EnvelopingR2CapacityLedgerV50`, `PiEpsilonFluidCarapaceBindingV50`, `pi:EnvelopingR2CivicCapacityShape`)—allocating shared physical envelopes (`mW`, `cB`, `mm2`) across concurrent production nodes while locking `R0` reserves, triggering horizontal `MeshGrowthBeacon` splits at `>= 8,500 bp`, and syncing external filings with `Scenario Epsilon` (*Aegis*) without leaking corporate hierarchy inward.
+
+```mermaid
+flowchart TD
+    A["R2 Multi-Capacity Proposal or Aegis Sync Received"] --> B{"SHACL &amp; Subsidiarity Gate\nr0SurvivalBaselineReservedBp == 10000\nguildAutonomyWithinEnvelopingR2Preserved == true"}
+    B -- "Violation" --> C["Reject Micromanagement or Corporate Rigidity Leak\n(ERR_GUILD_CRAFT_MICROMANAGEMENT_VETO)"]
+    B -- "Valid" --> D{"Utilization >= 8,500 bp (3 Moons)\nOR Redundancy k < 3?"}
+    D -- "Yes (Go Wide)" --> E["Block Vertical Mega-Factory &amp; Emit MeshGrowthBeacon\n(Seed Sister R2 Pod + Transfer 0 bp Stage II Franchise)"]
+    D -- "No (Headroom OK)" --> F["Update EnvelopingR2CapacityLedgerV50 Slots\n(Time/Power/Acoustic Shift + Sigma Pacing Check)"]
+    E --> G["Sync External Statutory Filings via Scenario Epsilon Aegis\n(Rotating <= 12m Liaison; Internal Fluidity Intact)"]
+    F --> G
+    G --> H["Publish Updated Agora Civic Board &amp; Auto-Dissolve Completed Swarms"]
+```
+
+```xml
+<bpmn:process id="PiEnvelopingR2CivicCapacityAndEpsilonSyncProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_PiR2AllocationOrSync" name="Receive EnvelopingR2MultiCapacityAllocationIntent or PiEpsilonFluidGovernanceSyncIntent"/>
+  <bpmn:serviceTask id="Task_ValidateR2ShaclAndSubsidiarity" name="Validate pi:EnvelopingR2CivicCapacityShape: r0SurvivalBaselineReservedBp == 10000, guildAutonomyWithinEnvelopingR2Preserved == true &amp; centralPlanningPolitburoBanned == true"/>
+  <bpmn:exclusiveGateway id="Gw_GoWideCheck" name="Check U_R2 &gt;= 8,500 bp (3 Moons) or Redundancy k &lt; 3?"/>
+  <bpmn:serviceTask id="Task_EmitHorizontalGrowthBeacon" name="Enforce horizontalFederationBeforeVerticalScaleEnforced == true: Block Vertical Centralization &amp; Emit MeshGrowthBeacon + 0 bp Open-Source Franchise Kit"/>
+  <bpmn:serviceTask id="Task_RebalanceR2Envelopes" name="Rebalance Shared mW/cB/mm2 Envelopes Across Concurrent Production Nodes With Sigma Overload Interlock &amp; Zero Craft Micromanagement"/>
+  <bpmn:serviceTask id="Task_SyncEpsilonAegisCarapace" name="Sync External Statutory Shells (SHELL-01..07) via Scenario Epsilon Aegis (internalCivicFluidityShieldedFromCorporateRigidity == true, polycentricForkFreedomPreserved == true)"/>
+  <bpmn:endEvent id="End_R2CivicCapacityBalanced" name="Enveloping R2 Capacities Balanced &amp; Fluid Civic Governance Preserved"/>
+  <bpmn:sequenceFlow id="Flow_P1" sourceRef="Start_PiR2AllocationOrSync" targetRef="Task_ValidateR2ShaclAndSubsidiarity"/>
+  <bpmn:sequenceFlow id="Flow_P2" sourceRef="Task_ValidateR2ShaclAndSubsidiarity" targetRef="Gw_GoWideCheck"/>
+  <bpmn:sequenceFlow id="Flow_P3_Wide" sourceRef="Gw_GoWideCheck" targetRef="Task_EmitHorizontalGrowthBeacon"/>
+  <bpmn:sequenceFlow id="Flow_P4_Bal" sourceRef="Gw_GoWideCheck" targetRef="Task_RebalanceR2Envelopes"/>
+  <bpmn:sequenceFlow id="Flow_P5_SyncA" sourceRef="Task_EmitHorizontalGrowthBeacon" targetRef="Task_SyncEpsilonAegisCarapace"/>
+  <bpmn:sequenceFlow id="Flow_P6_SyncB" sourceRef="Task_RebalanceR2Envelopes" targetRef="Task_SyncEpsilonAegisCarapace"/>
+  <bpmn:sequenceFlow id="Flow_P7_End" sourceRef="Task_SyncEpsilonAegisCarapace" targetRef="End_R2CivicCapacityBalanced"/>
+</bpmn:process>
+```

@@ -390,3 +390,88 @@ En complément des preuves mathématiques du Volume compagnon Couche 6 ([Chapitr
 | **Étape 4 : Ratification par groupe de travail sous $V_i(t) = 1 + R_i(t)$ et épinglage `Context_CID`** | Le groupe de travail Guildes polycentriques et Rétrofit ratifie le schéma sous $V_i(t) = 1 + R_i(t)$ ($N_s > R_i(t) + 2$) et épingle le `Context_CID` immuable sur les **Trois Bibliothèques Souveraines**. |
 | **Étape 5 : Compilation descendante, Équilibre dormant (« L'Asymptote $\TeX$ ») et décompilation de dérive** | Compile vers `col-execd`. Lorsqu'une tempête de verglas coupe une route des Laurentides pendant une livraison bilatérale, `col-execd` décompile le journal de dérive vers le haut en un **Diff sémantique visuel Couche 6** (`+ Autoriser le déroutement par barge fluviale ou train avec exemption de démurrage +48h lorsque le verrou verglas/vent se déclenche`). Les primitives matures entrent en **Équilibre dormant (« L'Asymptote $\TeX$ »)**. |
 | **Étape 6 : Classement thermodynamique stigmergique et alias `@context` non cassant** | Classe les trousses de rétrofit Stade II et franchises selon la réduction réelle de $D_t$ observée sur les nœuds adoptants, en retirant les anciens champs sans bris via `@context`. |
+
+
+---
+
+## 4. Approfondissement `v3.5` : Gouvernance Civique Multi-Capacités en $R_2$ Enveloppant et Ontologies de Liaison Fluide `Pi` $\leftrightarrow$ `Epsilon` (`EnvelopingR2CapacityLedgerV50` & `PiEpsilonFluidCarapaceBindingV50`)
+
+Pour ancrer une gouvernance civique fluide lorsqu'un même commun de quartier ou de village héberge plusieurs nœuds productifs spécialisés (`Alpha`, `Gamma`, `Theta`, `Chi`, `Nu`, `Mu`, `Beta`) sous un **Hyperviseur $R_2$ Enveloppant**, la version `v3.5` enregistre dans *Le Grand Livre Thermodynamique* deux entités entières 64 bits validées par la forme W3C `SHACL` fermée `pi:EnvelopingR2CivicCapacityShape` :
+
+1. **`EnvelopingR2CapacityLedgerV50` :** Suit les enveloppes physiques partagées entre tous les nœuds productifs d'un campus $R_2$ enveloppant (`totalPowerBudgetMw`, `allocatedPowerMw`, `r2UtilizationBp`, `acousticCeilingCb`, `sharedFloorAreaMm2`, `activeProductionNodeCount`, `minRegionalProducerRedundancyK >= 3` et `r0SurvivalBaselineReservedBp == 10000`) — déclenchant une fédération horizontale (`MeshGrowthBeacon`) dès que l'utilisation soutenue atteint `>= 8 500 bp` au lieu d'une centralisation verticale en méga-usine.
+2. **`PiEpsilonFluidCarapaceBindingV50` :** Relie formellement la fluidité polycentrique interne du **`Scénario Pi`** (Diffs Sémantiques *Agora*, subsidiarité bicamérale Spatial $\perp$ Métier, corvées auto-dissolvantes, droit libre de bifurcation) aux carapaces statutaires externes du **`Scénario Epsilon` (*Égide*)** (`SHELL-01`..`07`), attestant `internalCivicFluidityShieldedFromCorporateRigidity == true`, `guildAutonomyWithinEnvelopingR2Preserved == true`, `horizontalFederationBeforeVerticalScaleEnforced == true`, `autoDissolveOnCompletion == true` et `centralPlanningPolitburoBanned == true`.
+
+### Forme W3C `SHACL` (`pi:EnvelopingR2CivicCapacityShape`)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:  <https://w3id.org/collective/v1/> .
+@prefix pi:   <https://w3id.org/collective/v1/pi#> .
+
+pi:EnvelopingR2CivicCapacityShape a sh:NodeShape ;
+    sh:targetClass pi:EnvelopingR2CapacityLedgerV50 ,
+                   pi:PiEpsilonFluidCarapaceBindingV50 ;
+    sh:property [
+        sh:path col:r0SurvivalBaselineReservedBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 10000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:minRegionalProducerRedundancyK ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 3 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:horizontalFederationTriggerBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7500 ;
+        sh:maxInclusive 8500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:guildAutonomyWithinEnvelopingR2Preserved ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:internalCivicFluidityShieldedFromCorporateRigidity ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:horizontalFederationBeforeVerticalScaleEnforced ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:autoDissolveOnCompletion ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:centralPlanningPolitburoBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariants Constitutionnels `SHACL-SPARQL` du $R_2$ Enveloppant et Binôme `Pi` $\leftrightarrow$ `Epsilon` (`v3.5`)
+1. **Non-Ingérence d'Enveloppe Aveugle au Domaine (`ERR_GUILD_CRAFT_MICROMANAGEMENT_VETO`) :** La Chambre Spatiale fixe uniquement les bornes physiques d'enveloppe (`mW`, `cB`, `mK`, `mm2`, `F_eco`, `B_baseline`) ; toute proposition visant à microgérer les méthodes de métier d'un nœud conforme viole `guildAutonomyWithinEnvelopingR2Preserved == true` et est rejetée d'office.
+2. **Bouclier contre la Rigidité Corporative Externe (`ERR_EXTERNAL_CORPORATE_RIGIDITY_LEAK_VETO`) :** Les déclarations statutaires gérées par le `Scénario Epsilon` (*Égide*) ne peuvent jamais injecter d'autorité hiérarchique de PDG ou de conseil d'administration dans les chambres internes $V_i(t) = 1 + R_i(t)$ (`internalCivicFluidityShieldedFromCorporateRigidity == true`, `centralPlanningPolitburoBanned == true`).
+3. **Plafond Physique « S'étendre en Largeur Avant de Monter » (`ERR_VERTICAL_MEGAFACTORY_CENTRALIZATION_VETO`) :** Dès que l'utilisation soutenue de l'enveloppe $R_2$ dépasse `horizontalFederationTriggerBp` (`8 500 bp`) sur `>= 3` cycles lunaires, `col-execd` bloque l'expansion verticale hors limite écologique et émet une balise horizontale `MeshGrowthBeacon` pour ensemencer un campus $R_2$ frère.
