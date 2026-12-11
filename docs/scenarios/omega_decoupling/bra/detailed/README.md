@@ -23,3 +23,12 @@ Este diretório decompõe o Cenário Ômega (`SCN-OMEGA-DECOUPLING` / `SCN-OMEGA
    Ilustra a máquina de estado acoplada dos Domínios A e B (incluindo verificação do elo mais fraco nos 5 domínios, trava de $10.000\,\mathrm{bp}$ do Fundo Patrimonial de IPTU/ITR, zeroização do `col-adversaryd` em `< 100 ms` com contenção limpa de `EPIPE`/`EOF` em `l6_l7.sock` e semeadura externa pelo Farol Planetário $R_6$), a cascata de adaptação BPMN de 3 níveis da Camada 4 e os diagramas de sequência das montagens dos 25 cenários.
 6. **[Módulo 06 — Desmontagem Transitória na Camada 7, Autonomia Passiva Perpétua & Carapaças Jurisdicionais](./06_layer7_providers_and_apis.md)**
    Mapeia a trajetória civilizacional de formatura ($D_t: 8.500\,\mathrm{bp} \to 5.000\,\mathrm{bp} \to \le 200\,\mathrm{bp} \to 0\,\mathrm{bp}$), o **Fundo Patrimonial Perpétuo e Irrevogável de Garantia Tributária** (`Lei 13.800/2019` / `UTC § 409`) e bloqueios de terra `TTC`/`RPPN`/`CLT`/`PPT`, a Liquidação Voluntária Regular (`Art. 63 Lei 5.764/1971` / `Title 23B RCW`) e a inversão da membrana em pura solidariedade externa do Farol Planetário.
+
+
+---
+
+## Elevação de Engenharia `v3.5`: Economia dos Marcos `0`–`4` *Caminho do Horizonte*, Fundo Atuarial de Impostos, Liquidez Anti-Seita & 6 Manuais de Choques
+
+* **Módulos `01` & `02`:** Registram `HorizonPathMilestoneLedgerV50`, `MemberStewardshipLoanTrancheV50`, a forma SHACL `omega:HorizonPathTransitionShape` e intenções JSON-LD `@vocab: null` (`HorizonPathMilestoneAuditIntent`, `TransitionShockMitigationIntent`).
+* **Módulos `03` & `04`:** Adicionam o **Simulador *Caminho do Horizonte* & Teste de Choques** (`/l6/omega/horizon-path-sim`), a **Fórmula Atuarial `40×` do Fundo de Impostos** e a **Reserva Líquida `>= 1.500 bp` Anti-Seita**.
+* **Módulos `05` & `06`:** Adicionam BPMN 2.0 XML executável (`OmegaHorizonPathMilestoneAndEndowmentShockProcess`, `col:zeroFloatVerified="true"`), tabela financeira dos Marcos `0`–`4` e 6 manuais de estresse contra choques reais de transição.

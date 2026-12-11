@@ -91,3 +91,45 @@ Compile `HorizonPathTransitionPlaybookIntent` (`HorizonPathSeedKitToLiberatedLan
   <bpmn:endEvent id="End_HorizonPathCircleClosed" name="Terre liberee a perpetuite en FUS et prochaine cellule de 5 amis lancee"/>
 </bpmn:process>
 ```
+
+
+---
+
+## 5. Flux Exécutable BPMN 2.0 XML `v3.5` : Audit des Jalons *Horizon Path*, Dotation `40x` et Atténuation des Chocs (`OmegaHorizonPathMilestoneAndEndowmentShockProcess`)
+
+Compile `HorizonPathMilestoneAuditIntent` et `TransitionShockMitigationIntent` (`HorizonPathMilestoneLedgerV50`, `MemberStewardshipLoanTrancheV50`, `omega:HorizonPathTransitionShape`) à travers les scénarios `Zero`, `Tau`, `Sigma`, `Zeta`, `Epsilon`, `Pi` et `Omega` — garantissant une absorption déterministe des chocs sans jamais forcer la vente de la terre en `FUS` (`zeroSpeculativeLandLiquidation == true`).
+
+```mermaid
+flowchart TD
+    A["Audit Jalon M0-M4 Declenche (HorizonPathMilestoneAuditIntent)"] --> B{"Porte SHACL et Anti-Secte\nloanRedemptionLiquidityReserveBp >= 1500\nrealSafeYieldCeilingBp <= 250"}
+    B -- "Violation" --> C["Bloquer Expansion Non Essentielle et Suspendre Dissolution\n(ERR_CULT_OR_PLUTOCRATIC_LOCKIN_VETO)"]
+    B -- "Valide" --> D{"Choc de Transition Detecte?\n(Depart / Eviction / Inflation / Echec 60j / Offre 3x)"}
+    D -- "Oui" --> E["Executer TransitionShockMitigationIntent\nTourner Shamir, Restituer 100% R0, File FIFO Rachat,\nActiver Sigma TIER_2/3 et Emettre Pi MeshGrowthBeacon"]
+    D -- "Non" --> F{"Porte Jalon M4 Atteinte?\n12 Lunes max(Dd) <= 500 bp + Dotation 40x a 10 000 bp"}
+    E --> G["Preserver Verrou FUS/CLT/TTC (zeroSpeculativeLandLiquidation == true)"]
+    F -- "Non" --> H["Poursuivre Jalons et Capitalisation Dotation Fiscale"]
+    F -- "Oui" --> I["Autoriser Exercice en Ilot 60 Jours et Dissolution Legale\n+ Don >= 500 bp Trousses Semences"]
+```
+
+```xml
+<bpmn:process id="OmegaHorizonPathMilestoneAndEndowmentShockProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_HorizonPathAuditOrShock" name="Recevoir HorizonPathMilestoneAuditIntent ou TransitionShockMitigationIntent"/>
+  <bpmn:serviceTask id="Task_ValidateShaclAndLiquidity" name="Valider omega:HorizonPathTransitionShape: financialContributionBuysExtraVotesBanned == true, irrevocableAssetSurrenderOrCultLockInBanned == true, loanRedemptionLiquidityReserveBp &gt;= 1500 &amp; realSafeYieldCeilingBp &lt;= 250"/>
+  <bpmn:exclusiveGateway id="Gw_ShockDetected" name="Choc Actif de Transition Detecte?"/>
+  <bpmn:serviceTask id="Task_ExecuteShockMitigation" name="Attenuer Choc: Tourner Shamir 3-de-5, Restituer 100% Biens R0 (Tau), Enfiler Rachat FIFO (90-365j), Activer Delestage Sigma TIER_2/TIER_3, Indexer Dotation sur ORI/TIPS/IPCA+ &amp; Emettre Pi MeshGrowthBeacon"/>
+  <bpmn:serviceTask id="Task_EnforceAntiSpeculativeLock" name="Appliquer antiSpeculativeLandLockPerfected == true &amp; zeroSpeculativeLandLiquidation == true (Bloquer Offre Speculative 3x et Vente Forcee FUS)"/>
+  <bpmn:serviceTask id="Task_AdvanceMilestoneOrGraduate" name="Auditer Dotation Fiscale 40x (+2 000 bp Coussin) &amp; 12 Lunes D_d &lt;= 500 bp; Si M4 Verifie, Executer Exercice 60 Jours &amp; Donner &gt;= 500 bp Trousses Semences"/>
+  <bpmn:endEvent id="End_HorizonPathStabilized" name="Grand Livre Thermodynamique Reconcilie &amp; Sanctuaire Foncier Preserve"/>
+  <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_HorizonPathAuditOrShock" targetRef="Task_ValidateShaclAndLiquidity"/>
+  <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateShaclAndLiquidity" targetRef="Gw_ShockDetected"/>
+  <bpmn:sequenceFlow id="Flow_3_Shock" sourceRef="Gw_ShockDetected" targetRef="Task_ExecuteShockMitigation"/>
+  <bpmn:sequenceFlow id="Flow_4_Steady" sourceRef="Gw_ShockDetected" targetRef="Task_AdvanceMilestoneOrGraduate"/>
+  <bpmn:sequenceFlow id="Flow_5_Lock" sourceRef="Task_ExecuteShockMitigation" targetRef="Task_EnforceAntiSpeculativeLock"/>
+  <bpmn:sequenceFlow id="Flow_6_EndA" sourceRef="Task_EnforceAntiSpeculativeLock" targetRef="End_HorizonPathStabilized"/>
+  <bpmn:sequenceFlow id="Flow_7_EndB" sourceRef="Task_AdvanceMilestoneOrGraduate" targetRef="End_HorizonPathStabilized"/>
+</bpmn:process>
+```

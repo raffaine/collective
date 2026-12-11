@@ -98,3 +98,29 @@ Dans le Scénario Omega, `NodeDecommissionIntent` ne signifie pas la fin de la c
 4. **Porte 4 — Règlement à zéro de la Couche 3 (`BCC`) et des dettes fiduciaires externes ($\Phi_t = 0\text{ CAD}$) :** Acquitte tout passif commercial externe à `0 CAD` (attestations de conformité fiscale Revenu Québec / ARC obtenues) tandis que les échanges internes roulent sur `BCC` à somme nulle sur `PoTW`.
 5. **Porte 5 — Continuité fractale à trois niveaux de l'Hyperviseur Enveloppant :** Transfère définitivement tous les baux `EnvelopingBoundaryLeaseV50` sous gouvernance fédérée interne du bassin versant.
 6. **Porte 6 — Dissolution volontaire au `REQ` (art. 181, RLRQ, c. C-67.2), Mise à zéro `CSPRNG` `< 100 ms` de `col-adversaryd` & Dissociation définitive de `l6_l7.sock` :** Dépose la déclaration de liquidation et dissolution volontaire de la coopérative transitoire au Registraire des entreprises du Québec (`REQ`), écrase `/var/lib/collective/adversary/l7_bridge.sqlite*` et `/dev/shm/col_adversary_ring` avec `ChaCha20 CSPRNG` + zéros en `< 100 ms` et dissocie `/run/collective/ipc/l6_l7.sock` pour toujours.
+
+
+---
+
+## 5. Formule Actuarielle `v3.5` de la Dotation Fiscale Foncière et Gouvernance de Liquidité Anti-Secte
+
+### 5.1 Formule Entière Actuarielle Exacte `40x` de Dotation Fiscale Foncière (`realSafeYieldCeilingBp <= 250`)
+
+Pour éliminer tout optimisme spéculatif lors de la capitalisation du **Fonds de Dotation Irrévocable pour Taxes Foncières**, la Couche 5 applique une arithmétique entière 64 bits plafonnée à un rendement réel conservateur de `r_real_safe_bp <= 250` (`2,5 %` réel net d'inflation) assorti d'un coussin obligatoire contre l'inflation et les réévaluations foncières municipales `B_infl_bp >= 2000` (`+20 %`) :
+
+$$E_{\mathrm{base}} = \left\lceil \frac{10{,}000 \cdot T_{\mathrm{annual}}}{r_{\mathrm{real\_safe\_bp}}} \right\rceil, \qquad E_{\mathrm{target}} = \left\lceil \frac{E_{\mathrm{base}} \cdot (10{,}000 + B_{\mathrm{infl\_bp}})}{10{,}000} \right\rceil$$
+
+* **Exemple Auditable (`T_annual = 480 000` cents, `r_real_safe_bp = 250`, `B_infl_bp = 2000`) :**
+  1. Capital perpétuel de base : $E_{\mathrm{base}} = \lceil 10{,}000 \times 480{,}000 / 250 \rceil = 19{,}200{,}000$ cents (`40x` la taxe foncière annuelle).
+  2. Coussin d'inflation et de rôle triennal (`+20 %`) : $E_{\mathrm{target}} = \lceil 19{,}200{,}000 \times 12{,}000 / 10{,}000 \rceil = 23{,}040{,}000$ cents (`48x` la taxe annuelle).
+  3. **Compression Légale de l'Assiette Fiscale (`Scénario Epsilon` + `Scénario Eta`) :** Avant de capitaliser `E_target`, le noyau réduit légalement `T_annual` via le statut d'exploitation agricole enregistrée (`LPTAA`, remboursement de taxes foncières agricoles du MAPAQ), la reconnaissance d'exemption municipale (`RLRQ c. F-2.1`, art. 204 pour organismes sans but lucratif reconnus par la `CMQ`) ou une servitude de conservation perpétuelle (`FUS`, `art. 1270 C.c.Q.`), abaissant le capital requis de `50 %` à `90 %`.
+  4. **Indexation Fiduciaire contre l'Inflation :** Le capital est limité aux obligations souveraines à rendement réel (`ORI` / *Real Return Bonds* du Canada, `TIPS`, `Tesouro IPCA+`) détenues par un fiduciaire indépendant dont le seul mandat est d'acquitter les comptes de taxes municipales et scolaires — excluant toute spéculation boursière.
+
+### 5.2 Gouvernance des Prêts de Gardiennage Remboursables Anti-Secte et Réserve de Liquidité `>= 1 500 bp`
+
+Une communauté qui emprisonne financièrement les personnes souhaitant partir est une secte, non un sanctuaire. La Couche 5 soumet chaque `MemberStewardshipLoanTrancheV50` dans *Le Grand Livre Thermodynamique* à quatre garanties constitutionnelles inaliénables :
+
+1. **Interdiction d'Achat de Votes (`financialContributionBuysExtraVotesBanned == true`) :** Prêter `500 CAD` ou `100 000 CAD` pour une mise de fonds confère exactement `0` vote supplémentaire dans $V_i(t) = 1 + R_i(t)$ et exactement `0 bp` d'intérêt.
+2. **Interdiction Absolue de Cession Irrévocable d'Actifs (`irrevocableAssetSurrenderOrCultLockInBanned == true`) :** Aucun noyau ne peut exiger la remise de régimes de retraite (`REER`/`CELI`), de comptes bancaires personnels ou du coussin `R0` *Libre-Passage* non dépositaire (`Scénario Tau`).
+3. **Réserve Liquide de Rachat Obligatoire `>= 1 500 bp` (`15 %`, `loanRedemptionLiquidityReserveBp >= 1500`) :** Au moins `15 %` du total des prêts de gardiennage en cours demeure en liquidités immédiates à la coopérative (ou sur une marge de crédit préautorisée auprès de la *Caisse d'économie solidaire Desjardins* via `Scénario Epsilon`). Si un rachat fait descendre la réserve sous `1 500 bp`, toute expansion non essentielle se met en pause jusqu'à reconstitution.
+4. **File FIFO Ordonnée (`90`–`365` Jours) Sans Vente Forcée de Terre (`zeroSpeculativeLandLiquidation == true`) :** Tout membre sortant récupère immédiatement `100 %` de ses biens personnels `R0` et `100 %` du capital de son prêt via une file FIFO financée par les surplus coopératifs, les nouveaux prêts ou un prêt-relais solidaire — sans jamais liquider la terre verrouillée en `FUS` (`art. 1270 C.c.Q.`).

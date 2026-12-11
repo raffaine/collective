@@ -302,3 +302,89 @@ flowchart LR
 4. **Estágio 4 — Ratificação pelo Grupo de Trabalho sob $V_i(t) = 1 + R_i(t)$ & Fixação Offline de `Context_CID`:** A federação biorregional ratifica o esquema sob $V_i(t) = 1 + R_i(t)$ (impondo $N_s > R_i(t) + 2$ e a dupla supermaioria de $8.000\,\mathrm{bp}$ para dissolução da carapaça), fixando o `Context_CID` imutável nas **Três Bibliotecas Soberanas** para verificação $100\%$ offline.
 5. **Estágio 5 — Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") & Descompilação Ascendente de *Substrate Drift*:** Ontologias ratificadas compilam descendentemente para escalonadores pós-escassez da Camada 4, canais `BCC` de pura exergia `PoTW` ($3.600\,\mathrm{kJ}$) no Livro-Contábil da Camada 3 e drivers de fibra escura e diodo óptico na Camada 2. Na pós-escassez ($\le 15\text{ h/semana}$), a pilha ontológica dos 25 cenários repousa em **Equilíbrio Dormente ("A Assíntota $\TeX$")** com sobrecarga de governança próxima de zero—despertando apenas quando uma **Deriva de Substrato (*Substrate Drift*)** física (ex.: novo enlace de fibra entre bacias ou nova síntese médica pronta para o Farol Planetário $R_6$) dispara uma **Proposta de Diferencial Semântico**.
 6. **Estágio 6 — Ranqueamento Termodinâmico Estigmérgico & Apelidos `@context` Sem Quebra:** Configurações de Kits de Semente Gênesis e rotas de substituição de importações que mais rapidamente reduzem o $D_t$ de 5 domínios de uma vila nascente abaixo de $5.000\,\mathrm{bp}$ e $200\,\mathrm{bp}$ sobem estigmergicamente no catálogo do Farol Planetário, enquanto nomes legados permanecem solucionáveis via apelidos `@context` sem quebra.
+
+
+---
+
+## 4. Aprofundamento `v3.5`: Livro-Contábil de Marcos do *Caminho do Horizonte*, Empréstimos Reembolsáveis Antisseita e Ontologias de Choque de Transição (`HorizonPathMilestoneLedgerV50` & `MemberStewardshipLoanTrancheV50`)
+
+Para tornar a transição do Dia 0 até a Terra Liberada auditável desde o primeiro núcleo de cinco amigos em apartamentos alugados (`Marco 0`) até a independência perpétua por fundo patrimonial tributário (`Marco 4`), a versão `v3.5` registra duas entidades determinísticas em inteiros de 64 bits e sua forma W3C `SHACL` de mundo fechado (`omega:HorizonPathTransitionShape`):
+
+1. **`HorizonPathMilestoneLedgerV50`:** Acompanha a progressão viva de uma comunidade do `Marco 0` ao `Marco 4`, vinculando a dependência do elo mais fraco nos cinco domínios (`compositeDependencyBp`, `singleDomainWeakestLinkMaxBp`), a compressão mensal de boletos em moeda fiduciária (`monthlyFiatBillCompressionBp`), a capitalização atuarial do fundo patrimonial perpétuo de impostos territoriais (`propertyTaxEscrowEndowmentFundedBp`, regida por `realSafeYieldCeilingBp <= 250` e `inflationBufferMinBp >= 2000`) e o compromisso solidário de doação de Kits Semente (`genesisSeedbedPayItForwardMinBp >= 500`).
+2. **`MemberStewardshipLoanTrancheV50`:** Registra toda contribuição opcional de membros para entrada de terra ou equipamentos estritamente como **empréstimo de guarda reembolsável, sem juros e sem compra de voto** — pareado a uma reserva obrigatória de liquidez de resgate (`loanRedemptionLiquidityReserveBp >= 1500`) para que qualquer membro que decida sair recupere `100%` do principal em fila FIFO ordenada (`90`–`365` dias), sem jamais forçar a venda da terra comunitária (`zeroSpeculativeLandLiquidation == true`).
+
+### Forma W3C `SHACL` (`omega:HorizonPathTransitionShape`)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:   <https://w3id.org/collective/v1/> .
+@prefix omega: <https://w3id.org/collective/v1/omega#> .
+
+omega:HorizonPathTransitionShape a sh:NodeShape ;
+    sh:targetClass omega:HorizonPathMilestoneLedgerV50 ,
+                   omega:MemberStewardshipLoanTrancheV50 ;
+    sh:property [
+        sh:path col:milestoneIndex ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 4 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:financialContributionBuysExtraVotesBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:irrevocableAssetSurrenderOrCultLockInBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:antiSpeculativeLandLockPerfected ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:loanRedemptionLiquidityReserveBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:realSafeYieldCeilingBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 50 ;
+        sh:maxInclusive 250 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:genesisSeedbedPayItForwardMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroSpeculativeLandLiquidation ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariantes Constitucionais `SHACL-SPARQL` Antisseita e Atuariais (`v3.5`)
+1. **Bloqueio de Compra de Votos e Aprisionamento Financeiro (`ERR_CULT_OR_PLUTOCRATIC_LOCKIN_VETO`):** Qualquer contrato ou tranche de empréstimo que associe o tamanho do aporte ao peso de voto (`financialContributionBuysExtraVotesBanned != true`), exija renúncia irrevogável de poupança pessoal (`irrevocableAssetSurrenderOrCultLockInBanned != true`) ou permita que a reserva líquida de resgate caia abaixo de `1.500 bp` (`15%`) sem pausar expansões não essenciais sofre veto automático no Livro-Contábil.
+2. **Teto Atuarial de Rendimento Real Conservador (`ERR_OPTIMISTIC_ENDOWMENT_YIELD_VETO`):** Nenhuma comunidade pode declarar seu Fundo Patrimonial Perpétuo de `IPTU`/`ITR` (`Lei nº 13.800/2019`) integralizado em `10.000 bp` usando projeções otimistas acima de `realSafeYieldCeilingBp <= 250` (`2,5%` ao ano acima da inflação, exigindo principal mínimo de `40x` o imposto anual mais colchão inflacionário `>= 2.000 bp`).
+3. **Santuário Territorial Não Especulativo Imutável (`ERR_SPECULATIVE_LAND_CASHOUT_VETO`):** Tanto `antiSpeculativeLandLockPerfected == true` quanto `zeroSpeculativeLandLiquidation == true` permanecem obrigatórios do `Marco 2` em diante — impedindo que qualquer maioria transitória ou oferta externa de compra transforme a terra do coletivo em ganho especulativo privado.

@@ -54,3 +54,37 @@ Antes que a Câmara dos Comuns e a Câmara de Guardiões depositem seus **votos 
 | [ VOTE >= 8.000 BP (80% DUPLA SUPERMAIORIA) P/ RETIRAR O CIMBRE DA CAMADA 7 ]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Prancha do Aprofundamento `v3.5`: Simulador de Transição e Choque do *Caminho do Horizonte* (`/l6/omega/horizon-path-sim`)
+
+Disponível offline em tablets E-Ink de baixo consumo e navegadores HTML5 locais desde o `Marco 0`, o simulador **`/l6/omega/horizon-path-sim`** permite que qualquer núcleo de cinco amigos ou vila federada audite ao vivo seu `HorizonPathMilestoneLedgerV50`, verifique a cobertura atuarial `40x` do fundo patrimonial de `IPTU`/`ITR` e teste choques do mundo real antes de assinar qualquer contrato de aluguel ou escritura de terra:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-OMEGA] SIMULADOR CAMINHO DO HORIZONTE (/l6/omega/horizon-path-sim)      |
++------------------------------------------------------------------------------+
+| NUCLEO     : Marco M3 (Portal do Meio) | Amigos: 15 (4 Guardioes Ativos)     |
+| 5-DOMINIOS : Composto 4.650 bp | Elo Mais Fraco max(Dd): 4.920 bp (D4 Saude) |
+| ALIVIO FIAT: Compressao Mensal de Boletos Phi_t: -5.350 bp (-53,5% Legado)   |
++------------------------------------------------------------------------------+
+| 1. FUNDO PATRIMONIAL ATUARIAL 40x DE IPTU/ITR (r_real_safe <= 250 bp)        |
+|    Tributo Anual T_annual (Pos-RPPN)   : 480.000 centavos                    |
+|    Principal 40x + Colchao 2.000 bp    : 23.040.000 centavos                 |
+|    Integralizado: 14.976.000 [#############-------] 6.500 bp (65%) | IPCA+   |
+| 2. EMPRESTIMOS REEMBOLSAVEIS ANTISSEITA (MemberStewardshipLoanTrancheV50)    |
+|    Juros: 0 bp | Votos Extras por Dinheiro: BANIDO | Renuncia Bens: BANIDO   |
+|    Reserva Liquida de Resgate: 1.850 bp (18,5% >= Piso 1.500 bp) [OK]        |
+|    Trava Fundiaria (TTC/RPPN): PERFEITA | Liquidacao Especulativa: BANIDA    |
+| 3. BANCO DE PROVA DE CHOQUES (Verificacao Local Oasis 10.000 Ticks)          |
+|    [SIM] Saida de 2 de 5 Amigos Fundadores no Ano 2 .......... [ APROVADO ]  |
+|          -> Shamir 3-de-5 rotacionado | 100% R0 devolvido | Fila FIFO <= 180d|
+|          -> Sigma TIER_2 alivio de carga | Venda Forcada de Terra: 0         |
+|    [SIM] Choque Inflacionario 25%/ano (Tesouro IPCA+ + Capex)  [ APROVADO ]  |
+|    [SIM] Oferta Especulativa Hostil 3x Valor da Terra ........ [ BLOQUEADO ] |
++------------------------------------------------------------------------------+
+| [ AUDITAR LIVRO-CONTABIL ] [ RODAR SIMULACAO ] [ EXPORTAR PAPEL 300 ANOS ]   |
++------------------------------------------------------------------------------+
+```

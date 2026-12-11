@@ -125,3 +125,15 @@ O Cenário Ômega é a convergência civilizacional d'***A Arquitetura do Tempo 
 ## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
 
 * **`NBIOME-09` & `NBIOME-11` (Turfeiras Boreais & Criosfera Polar) — Trava Planetária de Reumidificação de Turfeiras & Metano do Permafrost (`BorealPeatlandAndCryosphereBoundaryLockIntent`):** Impõe um veto constitucional de limite planetário (`peatlandDrainageAndPermafrostDisturbanceBanned == true`) ligando `Cenário Ômega` e `Cenário Eta` (*Águas Calmas*), priorizando o bloqueio de valas e reumidificação de turfeiras boreais para manter gigatoneladas de carbono e metano do permafrost bloqueados permanentemente no subsolo.
+
+
+---
+
+## 8. Economia Real da Transição *Caminho do Horizonte*, Matemática Atuarial do Fundo de Impostos & Desacoplamento Resiliente a Choques (`v3.5`)
+
+Para responder à crítica mais dura do mundo real — *"Como 5 amigos comuns pagando aluguel chegam de fato à terra libertada sem ganhar na loteria nem virar uma seita?"* — o `Cenário Ômega` (`v3.5`) formaliza quatro camadas determinísticas em [bra/detailed/](./bra/detailed/README.md):
+
+1. **Livro-Contábil Concreto de Marcos `0` $\to$ `4` (`HorizonPathMilestoneLedgerV50`):** Acompanha em `int64` a jornada do Marco 0 (`D_t ~ 8.800 bp`, 5 amigos + Kit Semente + `GPO` cortando despesas em `15–22%`) $\to$ Marco 1 (`D_t ~ 7.200 bp`, motor cooperativo `Épsilon` `SHELL-02`) $\to$ Marco 2 (`D_t <= 5.000 bp`, Portão do Meio do Caminho + primeira terra em `TTC`/`CLT`) $\to$ Marco 3 (`D_t ~ 1.500 bp`, federação + Fundo Patrimonial de Impostos em `10.000 bp`) $\to$ Marco 4 (`D_t <= 200 bp`, zeragem `< 100 ms` + `>= 500 bp` em Kits Semente doados).
+2. **Matemática Atuarial do Fundo de Impostos & Reserva de Liquidez Anti-Seita (`MemberStewardshipLoanTrancheV50`):** Dimensiona o fundo patrimonial perpétuo por rendimento real conservador ($r_{\mathrm{real\_safe\_bp}} \le 250\,\mathrm{bp} \implies E_{\mathrm{target}} \ge 40 \times T_{\mathrm{annual\_tax}}$ + colchão de `2.000 bp` indexado ao `IPCA+`, reduzido por isenções `RPPN`/`ITR`), e impõe reserva líquida obrigatória `>= 1.500 bp` (`15%`) para reembolso limpo de empréstimos solidários sem juros quando um membro sai (`financialContributionBuysExtraVotesBanned == true`, `irrevocableAssetSurrenderOrCultLockInBanned == true`).
+3. **Simulador Interativo ***Caminho do Horizonte*** & Teste de Choques (`/l6/omega/horizon-path-sim`):** Permite ensaiar marcos, capitalização fiscal e choques (*"Simular 2 de 5 Amigos Saindo no Ano 2"*).
+4. **Seis Manuais de Estresse de Transição Real:** Protocolos para saída de amigos no Ano 2, despejo repentino, surtos inflacionários (`15–30%/ano`), corrida de resgates de empréstimos, falha no ensaio ilhado de 60 dias e ofertas especulativas hostis de `3×` o valor da terra.

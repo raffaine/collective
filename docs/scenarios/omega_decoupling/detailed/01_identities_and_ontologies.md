@@ -302,3 +302,89 @@ flowchart LR
 4. **Stage 4 — Working-Group Ratification Under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional federation ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$ and the $8{,}000\,\mathrm{bp}$ Entrenched Core threshold for constitutional carapace dissolution), pinning the immutable `Context_CID` into the **Three Sovereign Libraries** for $100\%$ offline verification.
 5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward *Substrate Drift* Decompilation:** Ratified ontologies compile downward into Layer 4 post-scarcity schedulers, Layer 3 pure `PoTW` ($3{,}600\,\mathrm{kJ}$) `BCC` channels, and Layer 2 dark-fiber and optical-diode drivers. In post-scarcity ($\le 15\text{ h/week}$), the 25-scenario ontological stack rests in **Dormant Equilibrium ("The $\TeX$ Asymptote")** with near-zero governance overhead—waking only when physical **Substrate Drift** (e.g., a new watershed peering link or a new open-source medical synthesis ready for the $R_6$ Planetary Lighthouse) triggers a **Semantic Diff Proposal**.
 6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Genesis Seed Kit configurations and import-substitution pathways that fastest lower a fledgling town's 5-domain $D_t$ below $5{,}000\,\mathrm{bp}$ and $200\,\mathrm{bp}$ rise stigmergically across the Planetary Lighthouse catalog, while legacy field names remain resolvable via non-breaking `@context` aliases.
+
+
+---
+
+## 4. `v3.5` Deep Dive: *Horizon Path* Milestone Ledger, Anti-Cult Refundable Stewardship Loans & Transition Shock Ontologies (`HorizonPathMilestoneLedgerV50` & `MemberStewardshipLoanTrancheV50`)
+
+To make the Day-0 $\to$ Liberated Land transition auditable from the very first five-friend apartment pod (`Milestone 0`) through perpetual tax-endowment independence (`Milestone 4`), `v3.5` registers two deterministic 64-bit integer entities and their closed-world W3C `SHACL` shape (`omega:HorizonPathTransitionShape`):
+
+1. **`HorizonPathMilestoneLedgerV50`:** Tracks the live progression of a community across `Milestone 0` through `Milestone 4`, binding five-domain weakest-link dependency (`compositeDependencyBp`, `singleDomainWeakestLinkMaxBp`), monthly fiat bill compression (`monthlyFiatBillCompressionBp`), actuarial property-tax escrow endowment funding (`propertyTaxEscrowEndowmentFundedBp`, governed by `realSafeYieldCeilingBp <= 250` and `inflationBufferMinBp >= 2000`), and the pay-it-forward Genesis Seed Kit commitment (`genesisSeedbedPayItForwardMinBp >= 500`).
+2. **`MemberStewardshipLoanTrancheV50`:** Records every member's optional land down-payment or equipment contribution strictly as a **zero-interest, non-voting, refundable stewardship loan**—paired with a mandatory liquid redemption buffer (`loanRedemptionLiquidityReserveBp >= 1500`) so any departing member recovers `100%` of principal via an orderly FIFO redemption queue (`90`–`365` days) without forcing a liquidation of community land (`zeroSpeculativeLandLiquidation == true`).
+
+### W3C `SHACL` Shape (`omega:HorizonPathTransitionShape`)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:   <https://w3id.org/collective/v1/> .
+@prefix omega: <https://w3id.org/collective/v1/omega#> .
+
+omega:HorizonPathTransitionShape a sh:NodeShape ;
+    sh:targetClass omega:HorizonPathMilestoneLedgerV50 ,
+                   omega:MemberStewardshipLoanTrancheV50 ;
+    sh:property [
+        sh:path col:milestoneIndex ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 4 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:financialContributionBuysExtraVotesBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:irrevocableAssetSurrenderOrCultLockInBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:antiSpeculativeLandLockPerfected ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:loanRedemptionLiquidityReserveBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:realSafeYieldCeilingBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 50 ;
+        sh:maxInclusive 250 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:genesisSeedbedPayItForwardMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroSpeculativeLandLiquidation ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### `v3.5` Anti-Cult & Actuarial `SHACL-SPARQL` Invariants
+1. **Zero-Vote-Purchase & Anti-Cult Lock (`ERR_CULT_OR_PLUTOCRATIC_LOCKIN_VETO`):** Any contract or loan tranche that links principal size to voting weight (`financialContributionBuysExtraVotesBanned != true`), requires irrevocable surrender of personal savings (`irrevocableAssetSurrenderOrCultLockInBanned != true`), or lets the liquid loan redemption reserve drop below `1,500 bp` (`15%`) without halting non-essential capital expansion is automatically hard-blocked.
+2. **Actuarial Safe-Yield Ceiling (`ERR_OPTIMISTIC_ENDOWMENT_YIELD_VETO`):** No community may declare its Property Tax Escrow Endowment `10,000 bp` funded using speculative yield assumptions above `realSafeYieldCeilingBp <= 250` (`2.5%` real annual return, requiring a minimum `40x` annual tax principal plus a `>= 2,000 bp` inflation buffer).
+3. **Immutable Non-Speculative Land Sanctuary (`ERR_SPECULATIVE_LAND_CASHOUT_VETO`):** Both `antiSpeculativeLandLockPerfected == true` and `zeroSpeculativeLandLiquidation == true` must remain true across every milestone from `Milestone 2` onward—preventing any majority vote or external buyout offer from converting community land into a private speculative windfall.

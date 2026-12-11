@@ -62,3 +62,29 @@ No Cenário Ômega, o `NodeDecommissionIntent` não é a morte da comunidade—�
 4. **Portão 4 — Liquidação a Zero no Livro-Contábil `BCC` & Quitação Fiduciária Externa ($\Phi_t = \text{R\$ } 0{,}00$):** Quita todas as obrigações comerciais externas até exato `0` (emissão de Certidão Negativa de Débitos — `CND`) enquanto as trocas internas seguem em canais `BCC` de pura exergia `PoTW`.
 5. **Portão 5 — Continuidade Fractal das Concessões de Fronteira do Nó Envolvente em Três Níveis:** Transfere todas as concessões `EnvelopingBoundaryLeaseV50` permanentemente para a governança interna da federação da bacia hidrográfica.
 6. **Portão 6 — Distrato Regular, Zeroização `CSPRNG` do `col-adversaryd` em `< 100 ms` & Desvinculação Permanente de `l6_l7.sock`:** Protocola a Liquidação Voluntária Regular (`Art. 63 da Lei 5.764/1971` / `Title 23B RCW`), sobrescreve `/var/lib/collective/adversary/l7_bridge.sqlite*` e `/dev/shm/col_adversary_ring` com ChaCha20 `CSPRNG` + zeros em `< 100 ms` e desvincula `/run/collective/ipc/l6_l7.sock` para sempre.
+
+
+---
+
+## 5. Fórmula Atuarial `v3.5` do Fundo Patrimonial de Impostos Territoriais e Governança de Liquidez Antisseita
+
+### 5.1 Fórmula Inteira Atuarial Exata `40x` do Fundo Patrimonial Tributário (`realSafeYieldCeilingBp <= 250`)
+
+Para eliminar otimismo especulativo ao capitalizar o **Fundo Patrimonial Perpétuo e Irrevogável de Impostos Territoriais (`Lei nº 13.800/2019`)**, a Camada 5 aplica aritmética inteira de 64 bits com teto conservador de rendimento real `r_real_safe_bp <= 250` (`2,5%` ao ano acima da inflação) e colchão obrigatório contra inflação e revisão cadastral `B_infl_bp >= 2000` (`+20%`):
+
+$$E_{\mathrm{base}} = \left\lceil \frac{10{,}000 \cdot T_{\mathrm{annual}}}{r_{\mathrm{real\_safe\_bp}}} \right\rceil, \qquad E_{\mathrm{target}} = \left\lceil \frac{E_{\mathrm{base}} \cdot (10{,}000 + B_{\mathrm{infl\_bp}})}{10{,}000} \right\rceil$$
+
+* **Exemplo Auditável (`T_annual = 480.000` centavos, `r_real_safe_bp = 250`, `B_infl_bp = 2000`):**
+  1. Principal perpétuo base: $E_{\mathrm{base}} = \lceil 10{,}000 \times 480{,}000 / 250 \rceil = 19{,}200{,}000$ centavos (`40x` o imposto anual).
+  2. Colchão contra inflação e reavaliação (`+20%`): $E_{\mathrm{target}} = \lceil 19{,}200{,}000 \times 12{,}000 / 10{,}000 \rceil = 23{,}040{,}000$ centavos (`48x` o imposto anual).
+  3. **Compressão Legal da Base Tributária (`Cenário Epsilon` + `Cenário Eta`):** Antes de capitalizar `E_target`, o núcleo reduz `T_annual` dentro da lei via averbação de `RPPN` (`Lei nº 9.985/2000` e `Lei nº 9.393/1996`, **isenção legal de `100%` de `ITR`**), `IPTU Verde` municipal ou servidões florestais — reduzindo o capital necessário em `50%`–`90%`.
+  4. **Lastro Indexado à Inflação:** O principal do fundo fica restrito a títulos soberanos indexados à inflação (`Tesouro IPCA+`, `TIPS`, `Real Return Bonds`) sob custódia fiduciária independente com mandato exclusivo de quitar tributos territoriais — vetando apostas em renda variável.
+
+### 5.2 Governança de Empréstimos de Guarda Reembolsáveis Antisseita e Reserva de Liquidez `>= 1.500 bp`
+
+Uma comunidade que aprisiona financeiramente quem deseja sair é uma seita, não um santuário. A Camada 5 vincula todo `MemberStewardshipLoanTrancheV50` a quatro garantias constitucionais irrevogáveis no Livro-Contábil:
+
+1. **Proibição de Compra de Votos (`financialContributionBuysExtraVotesBanned == true`):** Emprestar `R$ 500` ou `R$ 500.000` para a entrada da terra gera exatamente `0` votos adicionais em $V_i(t) = 1 + R_i(t)$ e exatamente `0 bp` de juros.
+2. **Proibição Absoluta de Renúncia Irrevogável de Bens (`irrevocableAssetSurrenderOrCultLockInBanned == true`):** Nenhum núcleo pode exigir entrega de previdência, conta bancária pessoal ou reserva `R0` *Passe Livre* não custodial (`Cenário Tau`).
+3. **Reserva Líquida de Resgate Obrigatória `>= 1.500 bp` (`15%`, `loanRedemptionLiquidityReserveBp >= 1500`):** Pelo menos `15%` do saldo total de empréstimos de guarda permanece em liquidez imediata na cooperativa (ou linha de crédito cooperativa pré-aprovada via `Cenário Epsilon`). Se um resgate reduzir a reserva abaixo de `1.500 bp`, expansões não essenciais são pausadas automaticamente até a recomposição do colchão.
+4. **Fila FIFO Ordenada (`90`–`365` Dias) Sem Venda Forçada de Terra (`zeroSpeculativeLandLiquidation == true`):** Quem sai recebe `100%` de seus bens pessoais `R0` de imediato e `100%` do principal de seu empréstimo via fila FIFO alimentada por excedente cooperativo, novos aportes reembolsáveis ou ponte de cooperativa de crédito — jamais levando a terra em `TTC`/`RPPN`/`CLT` a leilão especulativo.

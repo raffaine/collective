@@ -303,3 +303,89 @@ flowchart LR
 4. **Étape 4 — Ratification du groupe de travail sous $V_i(t) = 1 + R_i(t)$ & Ancrage hors ligne `Context_CID` :** La fédération ratifie le schéma sous $V_i(t) = 1 + R_i(t)$ ($N_s > R_i(t) + 2$ et seuil `8 000 bp` du Noyau intangible pour dissolution), ancrant le `Context_CID` immuable dans les **Trois Bibliothèques Souveraines**.
 5. **Étape 5 — Compilation descendante, Équilibre dormant (« L'Asymptote $\TeX$ ») & Décompilation ascendante :** Les ontologies ratifiées se compilent vers les ordonnanceurs de post-abondance de Couche 4, les canaux `BCC` sur `PoTW` pur (`3 600 kJ`) de Couche 3 et les pilotes de fibre noire et diode optique de Couche 2. En post-abondance (`<= 15 h/semaine`), la pile des 25 scénarios repose en **Équilibre dormant (« L'Asymptote $\TeX$ »)** jusqu'à toute **Dérive de substrat** (p. ex. nouveau pairage de bassin versant ou nouvelle synthèse médicale libre prête pour le Phare planétaire $R_6$).
 6. **Étape 6 — Classement thermodynamique stigmergique & Alias `@context` sans rupture :** Les assemblages de Trousses Gênesis qui abaissent le plus vite le $D_t$ en cinq domaines d'un quartier émergent sous `5 000 bp` puis `200 bp` remontent stigmergiquement au catalogue du Phare planétaire, tout en conservant les alias `@context` existants.
+
+
+---
+
+## 4. Approfondissement `v3.5` : Registre des Jalons *Horizon Path*, Prêts de Gardiennage Remboursables Anti-Secte et Ontologies de Choc de Transition (`HorizonPathMilestoneLedgerV50` & `MemberStewardshipLoanTrancheV50`)
+
+Pour rendre vérifiable la transition du Jour 0 jusqu'à la Terre Libérée dès le tout premier noyau de cinq amis en appartements loués (`Jalon 0`) jusqu'à l'autonomie perpétuelle par dotation fiscale (`Jalon 4`), la version `v3.5` enregistre dans *Le Grand Livre Thermodynamique* deux entités déterministes en entiers 64 bits ainsi que leur forme W3C `SHACL` à monde fermé (`omega:HorizonPathTransitionShape`) :
+
+1. **`HorizonPathMilestoneLedgerV50` :** Suit la progression réelle d'une communauté du `Jalon 0` au `Jalon 4`, en liant la dépendance du maillon le plus faible sur cinq domaines (`compositeDependencyBp`, `singleDomainWeakestLinkMaxBp`), la compression mensuelle des factures fiduciaires (`monthlyFiatBillCompressionBp`), la capitalisation actuarielle du fonds de dotation perpétuel pour taxes foncières municipales (`propertyTaxEscrowEndowmentFundedBp`, régi par `realSafeYieldCeilingBp <= 250` et `inflationBufferMinBp >= 2000`) et l'engagement solidaire de don de Trousses Semences (`genesisSeedbedPayItForwardMinBp >= 500`).
+2. **`MemberStewardshipLoanTrancheV50` :** Consigne toute contribution volontaire d'un membre à la mise de fonds foncière ou à l'outillage strictement comme **prêt de gardiennage remboursable sans intérêt et sans achat de vote** — couplé à une réserve obligatoire de liquidité de rachat (`loanRedemptionLiquidityReserveBp >= 1500`) afin que tout membre qui choisit de quitter récupère `100 %` de son capital via une file FIFO ordonnée (`90`–`365` jours), sans jamais forcer la vente de la terre en `FUS` (`art. 1270 C.c.Q.`, `zeroSpeculativeLandLiquidation == true`).
+
+### Forme W3C `SHACL` (`omega:HorizonPathTransitionShape`)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:   <https://w3id.org/collective/v1/> .
+@prefix omega: <https://w3id.org/collective/v1/omega#> .
+
+omega:HorizonPathTransitionShape a sh:NodeShape ;
+    sh:targetClass omega:HorizonPathMilestoneLedgerV50 ,
+                   omega:MemberStewardshipLoanTrancheV50 ;
+    sh:property [
+        sh:path col:milestoneIndex ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 4 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:financialContributionBuysExtraVotesBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:irrevocableAssetSurrenderOrCultLockInBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:antiSpeculativeLandLockPerfected ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:loanRedemptionLiquidityReserveBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:realSafeYieldCeilingBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 50 ;
+        sh:maxInclusive 250 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:genesisSeedbedPayItForwardMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:zeroSpeculativeLandLiquidation ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariants Constitutionnels `SHACL-SPARQL` Anti-Secte et Actuariels (`v3.5`)
+1. **Interdiction d'Achat de Votes et de Captation Sectaire (`ERR_CULT_OR_PLUTOCRATIC_LOCKIN_VETO`) :** Tout contrat ou tranche de prêt liant le montant apporté au poids décisionnel (`financialContributionBuysExtraVotesBanned != true`), exigeant l'abandon irrévocable de l'épargne personnelle (`irrevocableAssetSurrenderOrCultLockInBanned != true`) ou laissant la réserve liquide de remboursement chuter sous `1 500 bp` (`15 %`) sans geler les dépenses d'expansion non essentielles est bloqué d'office.
+2. **Plafond Actuariel de Rendement Réel Conservateur (`ERR_OPTIMISTIC_ENDOWMENT_YIELD_VETO`) :** Aucune communauté ne peut déclarer sa dotation fiscale foncière financée à `10 000 bp` à partir d'hypothèses spéculatives supérieures à `realSafeYieldCeilingBp <= 250` (`2,5 %` de rendement réel annuel, exigeant un capital minimal de `40x` l'impôt foncier annuel plus un coussin d'inflation `>= 2 000 bp`).
+3. **Sanctuaire Foncier Non Spéculatif Immuable (`ERR_SPECULATIVE_LAND_CASHOUT_VETO`) :** Les verrous `antiSpeculativeLandLockPerfected == true` et `zeroSpeculativeLandLiquidation == true` demeurent impératifs à compter du `Jalon 2`, empêchant toute majorité conjoncturelle ou offre d'achat externe de convertir une fiducie d'utilité sociale (`FUS`, `art. 1270 C.c.Q.`) en profit spéculatif privé.

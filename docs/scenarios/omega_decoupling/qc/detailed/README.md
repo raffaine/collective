@@ -24,3 +24,12 @@ Ce répertoire décompose le Scénario Omega (`SCN-OMEGA-DECOUPLE`) en six modul
    Illustre la machine à états couplée des Domaines A/B (vérification des 5 domaines, verrouillage `10 000 bp` de la dotation `FUS` pour taxes foncières, mise à zéro `< 100 ms` de `col-adversaryd` avec confinement propre `EPIPE`/`EOF` sur `l6_l7.sock`, et diffusion sortante $R_6$), la cascade BPMN à 3 niveaux et la séquence complète des 25 scénarios.
 6. **[Module 06 — Extinction transitoire en Couche 7, Autonomie passive perpétuelle & Carapaces juridiques québécoises](./06_layer7_providers_and_apis.md)**
    Trace la trajectoire civilisationnelle ($D_t : 8\,500\,\mathrm{bp} \to 5\,000\,\mathrm{bp} \to \le 200\,\mathrm{bp} \to 0\,\mathrm{bp}$), la **Fiducie d'utilité sociale (`FUS`, art. 1270 C.c.Q.) perpétuelle dotée pour taxes foncières**, la Réserve naturelle reconnue (RLRQ, c. C-61.01), la liquidation et dissolution volontaire au `REQ` (art. 181, RLRQ, c. C-67.2) et le retournement complet de la membrane en solidarité sortante du Phare planétaire.
+
+
+---
+
+## Élévation d'ingénierie `v3.5` : économie des jalons `0`–`4` *Sentier de l'Horizon*, dotation fiscale actuarielle, liquidité et 6 manuels de chocs
+
+* **Modules `01` et `02` :** Enregistrent `HorizonPathMilestoneLedgerV50`, `MemberStewardshipLoanTrancheV50`, la forme SHACL `omega:HorizonPathTransitionShape` et les intentions JSON-LD `@vocab: null` (`HorizonPathMilestoneAuditIntent`, `TransitionShockMitigationIntent`).
+* **Modules `03` et `04` :** Ajoutent le **Simulateur *Sentier de l'Horizon*** (`/l6/omega/horizon-path-sim`), la **formule actuarielle `40×` de dotation fiscale** et la **réserve liquide anti-secte `>= 1 500 bp`**.
+* **Modules `05` et `06` :** Ajoutent le BPMN 2.0 XML exécutable (`OmegaHorizonPathMilestoneAndEndowmentShockProcess`, `col:zeroFloatVerified="true"`), la table de transition Jalons `0`–`4`, la carapace québécoise `FUS` / `RLRQ c. C-67.2` et 6 manuels de chocs de transition.

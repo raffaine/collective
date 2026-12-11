@@ -23,3 +23,12 @@ This directory decomposes Scenario Omega (`SCN-OMEGA-DECOUPLING` / `SCN-OMEGA-DE
    Illustrates the coupled Domain A/B state machine (including 5-domain weakest-link verification, $10{,}000\,\mathrm{bp}$ Property Tax Escrow Endowment lock, `< 100 ms` `col-adversaryd` zeroization with clean `EPIPE`/`EOF` containment on `l6_l7.sock`, and outbound $R_6$ Planetary Lighthouse seeding), the 3-Tier Layer 4 BPMN adaptation cascade, and the 25-scenario montage sequence diagrams.
 6. **[Module 06 — Layer 7 Transitional Sunset, Passive Perpetual Autonomy & Jurisdiction Carapaces](./06_layer7_providers_and_apis.md)**
    Maps the civilizational graduation trajectory ($D_t: 8{,}500\,\mathrm{bp} \to 5{,}000\,\mathrm{bp} \to \le 200\,\mathrm{bp} \to 0\,\mathrm{bp}$), the self-executing **Irrevocable Property Tax Escrow Endowment** (`Lei 13.800/2019` / `UTC § 409`) and `CLT`/`PPT`/`TTC`/`RPPN` land locks, lawful Articles of Dissolution (`Title 23B RCW` / `Art. 63 Lei 5.764/1971`), and the inversion of the membrane into pure outbound Planetary Lighthouse solidarity.
+
+
+---
+
+## `v3.5` Engineering Elevation: *Horizon Path* Milestone `0`–`4` Economics, Actuarial Tax Endowment, Loan Liquidity & 6 Shock Runbooks
+
+* **Modules `01` & `02`:** Register `HorizonPathMilestoneLedgerV50`, `MemberStewardshipLoanTrancheV50`, SHACL guard `omega:HorizonPathTransitionShape`, and closed-world `@vocab: null` JSON-LD intents (`HorizonPathMilestoneAuditIntent`, `TransitionShockMitigationIntent`).
+* **Modules `03` & `04`:** Add the ***Horizon Path* Transition & Shock-Test Simulator** (`/l6/omega/horizon-path-sim`) wireframe plus the exact **40× Actuarial Property-Tax Endowment Formula** and **`>= 1,500 bp` Anti-Cult Loan Liquidity Reserve Governance**.
+* **Modules `05` & `06`:** Add executable BPMN 2.0 XML (`OmegaHorizonPathMilestoneAndEndowmentShockProcess`, `col:zeroFloatVerified="true"`), concrete Milestone `0`–`4` financial transition table, Québec `FUS` / `RLRQ c. C-67.2` dissolution carapace, and 6 real-world transition shock runbooks.

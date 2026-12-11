@@ -142,3 +142,15 @@ Cette spécification culminante adaptée pour Montréal et le Québec a été ra
 ## Extensions d'adaptation de surface de biome (`v3.4` — `BiomeAdaptationProfileV50`)
 
 * **`NBIOME-09` et `NBIOME-11` (Tourbières boréales et cryosphère polaire) — Verrou planétaire de réhumidification des tourbières et méthane du pergélisol (`BorealPeatlandAndCryosphereBoundaryLockIntent`) :** Applique un veto constitutionnel de limite planétaire (`peatlandDrainageAndPermafrostDisturbanceBanned == true`) reliant `Scénario Oméga` et `Scénario Eta` (*Eau Calme*), priorisant le blocage des fossés de drainage et la réhumidification des tourbières boréales québécoises et nordiques afin de garder gigatonnes de carbone et méthane scellés dans le sol.
+
+
+---
+
+## 9. Économie réelle du *Sentier de l'Horizon*, mathématiques actuarielles de dotation fiscale et découplage résilient aux chocs (`v3.5`)
+
+Pour répondre à la critique la plus réaliste — *« Comment 5 amis ordinaires locataires passent-ils du loyer à la terre hors marché sans gagner à la loterie ni enfermer les membres ? »* — le `Scénario Oméga` (`v3.5`) formalise quatre couches déterministes dans [qc/detailed/](./qc/detailed/README.md) :
+
+1. **Registre concret des jalons `0` $\to$ `4` (`HorizonPathMilestoneLedgerV50`) :** Suit en `int64` le passage du Jalon 0 (`D_t ~ 8 800 bp`, 5 amis + Trousse Semence + `GPO` réduisant les factures de `15–22 %`) $\to$ Jalon 1 (`D_t ~ 7 200 bp`, métier coopératif `Épsilon` `SHELL-02`) $\to$ Jalon 2 (`D_t <= 5 000 bp`, Seuil de mi-parcours + premier terrain en `FUS` / coopérative) $\to$ Jalon 3 (`D_t ~ 1 500 bp`, fédération + dotation fiscale `10 000 bp`) $\to$ Jalon 4 (`D_t <= 200 bp`, mise à zéro `< 100 ms` + don `>= 500 bp` en Trousses Semences).
+2. **Calcul actuariel de dotation fiscale et liquidité anti-secte (`MemberStewardshipLoanTrancheV50`) :** Dimensionne la dotation perpétuelle à rendement réel conservateur ($r_{\mathrm{real\_safe\_bp}} \le 250\,\mathrm{bp} \implies E_{\mathrm{target}} \ge 40 \times T_{\mathrm{annual\_tax}}$ + tampon d'inflation `2 000 bp`, allégé via `FUS` et servitudes écologiques) et exige `>= 1 500 bp` (`15 %`) de réserve liquide pour rembourser intégralement les prêts sans intérêt des membres partants (`financialContributionBuysExtraVotesBanned == true`, `irrevocableAssetSurrenderOrCultLockInBanned == true`).
+3. **Simulateur interactif ***Sentier de l'Horizon*** (`/l6/omega/horizon-path-sim`) :** Permet de tester jalons, dotation et chocs (*« Simuler 2 amis sur 5 quittant à l'An 2 »*).
+4. **Carapace québécoise `FUS` (`art. 1270 C.c.Q.`) / `RLRQ c. C-67.2` et 6 manuels de chocs :** Protocoles pour départs à l'An 2, éviction soudaine, poussée d'inflation, retraits simultanés de prêts, échec du test îloté de 60 jours et offre spéculative hostile à `3×` la valeur foncière.

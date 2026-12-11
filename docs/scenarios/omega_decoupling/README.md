@@ -122,3 +122,15 @@ Scenario Omega is the civilizational convergence of ***The Architecture of Bound
 ## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
 
 * **`NBIOME-09` & `NBIOME-11` (Boreal Peatlands & Polar Cryosphere) — Boreal Peatland Re-Wetting & Permafrost Methane Planetary Boundary Lock (`BorealPeatlandAndCryosphereBoundaryLockIntent`):** Enforces a hard planetary-boundary veto (`peatlandDrainageAndPermafrostDisturbanceBanned == true`) bridging `Scenario Omega` and `Scenario Eta` (*Stillwater*), prioritizing ditch-blocking peatland re-wetting across boreal muskegs and bogs (Québec *tourbières*, Northern Eurasia) so gigatons of peat carbon and permafrost methane remain permanently locked underground.
+
+
+---
+
+## 8. *Horizon Path* Real-World Transition Economics, Actuarial Property-Tax Endowment & Shock-Resilient Decoupling (`v3.5`)
+
+To answer the sharpest real-world skeptic question—*"How do 5 ordinary friends in rented apartments actually get from rent to liberated land without winning the lottery or trapping members in a cult?"*—`Scenario Omega` (`v3.5`) formalizes four deterministic engineering layers across [detailed/](./detailed/README.md):
+
+1. **Concrete Milestone `0` $\to$ `4` *Horizon Path* Ledger (`HorizonPathMilestoneLedgerV50`):** Tracks exact `int64` progression from Milestone 0 (`D_t ~ 8,800 bp`, 5 friends + Tier 1 Seed Kit + `GPO` cutting monthly bills `15–22%`) $\to$ Milestone 1 (`D_t ~ 7,200 bp`, `Epsilon` `SHELL-02` craft engine) $\to$ Milestone 2 (`D_t <= 5,000 bp`, Halfway Gate + first unencumbered `CLT`/`TTC`/`FUS` land parcel) $\to$ Milestone 3 (`D_t ~ 1,500 bp`, bioregional federation + `10,000 bp` Property-Tax Escrow Endowment) $\to$ Milestone 4 (`D_t <= 200 bp`, `< 100 ms` zeroization + `>= 500 bp` Seed Kit pay-it-forward).
+2. **Exact Actuarial Property-Tax Endowment & Anti-Cult Loan Liquidity Math (`MemberStewardshipLoanTrancheV50`):** Sizes the perpetual tax endowment using conservative integer real yield ($r_{\mathrm{real\_safe\_bp}} \le 250\,\mathrm{bp} \implies E_{\mathrm{target}} \ge 40 \times T_{\mathrm{annual\_tax}}$ plus a `>= 2,000 bp` inflation buffer, shrunk further via `RPPN`/`FUS`/conservation-easement tax reductions), while enforcing a mandatory `>= 1,500 bp` (`15%`) liquid redemption reserve so departing members recover `100%` of refundable zero-interest stewardship loans without forcing a land sale (`financialContributionBuysExtraVotesBanned == true`, `irrevocableAssetSurrenderOrCultLockInBanned == true`).
+3. **Interactive ***Horizon Path*** Transition & Shock-Test Simulator (`/l6/omega/horizon-path-sim`):** Lets 5-friend pods rehearse milestones, tax-endowment capitalization, and live shock drills (*"Simulate 2 of 5 Friends Exiting in Year 2"*).
+4. **Québec `FUS` / `RLRQ c. C-67.2` Dissolution Carapace & 6 Real-World Transition Shock Runbooks:** Playbooks for Year-2 friend exits, sudden landlord eviction, `15–30%/yr` fiat inflation spikes, simultaneous member-loan withdrawal runs, failed 60-day islanded drills, and hostile `3×` speculative buyout offers.

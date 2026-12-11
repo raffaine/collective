@@ -424,3 +424,120 @@ Guide une cellule ordinaire de 5 amis (**Trousse-Graine du Collectif** `TIER_1_M
   "transportMassMg": 1890000000
 }
 ```
+
+
+---
+
+## 4. Intentions de l'Approfondissement `v3.5` : Audit des Jalons et Atténuation des Chocs de Transition (`HorizonPathMilestoneAuditIntent` & `TransitionShockMitigationIntent`)
+
+Toutes les charges utiles `v3.5` d'économie de transition et de réponse aux chocs appliquent la fermeture `@vocab: null` et une arithmétique pure en entiers signés 64 bits (`floats == []`).
+
+### 4.1 `HorizonPathMilestoneAuditIntent` (Audit Actuariel des Jalons `M0`–`M4`, Dotation Fiscale `40x` et Réserve de Liquidité `>= 1 500 bp`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "omega": "https://w3id.org/collective/v1/omega#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "milestoneIndex": "col:milestoneIndex",
+    "activeStewardCount": "col:activeStewardCount",
+    "seedPodFriendCount": "col:seedPodFriendCount",
+    "compositeDependencyBp": "col:compositeDependencyBp",
+    "singleDomainWeakestLinkMaxBp": "col:singleDomainWeakestLinkMaxBp",
+    "monthlyFiatBillCompressionBp": "col:monthlyFiatBillCompressionBp",
+    "annualPropertyTaxMinorUnits": "col:annualPropertyTaxMinorUnits",
+    "realSafeYieldCeilingBp": "col:realSafeYieldCeilingBp",
+    "inflationBufferBp": "col:inflationBufferBp",
+    "taxEndowmentTargetMinorUnits": "col:taxEndowmentTargetMinorUnits",
+    "taxEndowmentFundedMinorUnits": "col:taxEndowmentFundedMinorUnits",
+    "propertyTaxEscrowEndowmentFundedBp": "col:propertyTaxEscrowEndowmentFundedBp",
+    "loanRedemptionLiquidityReserveBp": "col:loanRedemptionLiquidityReserveBp",
+    "financialContributionBuysExtraVotesBanned": "col:financialContributionBuysExtraVotesBanned",
+    "irrevocableAssetSurrenderOrCultLockInBanned": "col:irrevocableAssetSurrenderOrCultLockInBanned",
+    "antiSpeculativeLandLockPerfected": "col:antiSpeculativeLandLockPerfected",
+    "genesisSeedbedPayItForwardMinBp": "col:genesisSeedbedPayItForwardMinBp",
+    "zeroSpeculativeLandLiquidation": "col:zeroSpeculativeLandLiquidation",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:d1049a10-6789-489a-9012-112233445561",
+  "intentType": "HorizonPathMilestoneAuditIntent",
+  "ledgerType": "HorizonPathMilestoneLedgerV50",
+  "milestoneIndex": 3,
+  "activeStewardCount": 4,
+  "seedPodFriendCount": 15,
+  "compositeDependencyBp": 4650,
+  "singleDomainWeakestLinkMaxBp": 4920,
+  "monthlyFiatBillCompressionBp": 5350,
+  "annualPropertyTaxMinorUnits": 480000,
+  "realSafeYieldCeilingBp": 250,
+  "inflationBufferBp": 2000,
+  "taxEndowmentTargetMinorUnits": 23040000,
+  "taxEndowmentFundedMinorUnits": 14976000,
+  "propertyTaxEscrowEndowmentFundedBp": 6500,
+  "loanRedemptionLiquidityReserveBp": 1850,
+  "financialContributionBuysExtraVotesBanned": true,
+  "irrevocableAssetSurrenderOrCultLockInBanned": true,
+  "antiSpeculativeLandLockPerfected": true,
+  "genesisSeedbedPayItForwardMinBp": 500,
+  "zeroSpeculativeLandLiquidation": true,
+  "storageVolumeCm3": 420000,
+  "transportMassMg": 96000000
+}
+```
+
+### 4.2 `TransitionShockMitigationIntent` (File de Remboursement Sans Vente Forcée de Terre, Rééquilibrage Inflationniste et Remédiation d'Exercice en Îlot)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "omega": "https://w3id.org/collective/v1/omega#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "loanTrancheType": "col:loanTrancheType",
+    "shockScenarioCode": "col:shockScenarioCode",
+    "departingFriendCount": "col:departingFriendCount",
+    "remainingPodFriendCount": "col:remainingPodFriendCount",
+    "shamirThresholdRotated": "col:shamirThresholdRotated",
+    "sigmaLoadShedTierActivated": "col:sigmaLoadShedTierActivated",
+    "principalQueuedForFifoRedemptionMinorUnits": "col:principalQueuedForFifoRedemptionMinorUnits",
+    "redemptionWindowDaysMax": "col:redemptionWindowDaysMax",
+    "loanRedemptionLiquidityReserveBp": "col:loanRedemptionLiquidityReserveBp",
+    "r0PersonalSanctuaryReturnBp": "col:r0PersonalSanctuaryReturnBp",
+    "financialContributionBuysExtraVotesBanned": "col:financialContributionBuysExtraVotesBanned",
+    "irrevocableAssetSurrenderOrCultLockInBanned": "col:irrevocableAssetSurrenderOrCultLockInBanned",
+    "antiSpeculativeLandLockPerfected": "col:antiSpeculativeLandLockPerfected",
+    "zeroSpeculativeLandLiquidation": "col:zeroSpeculativeLandLiquidation",
+    "carapaceSeverancePaused": "col:carapaceSeverancePaused",
+    "piMeshGrowthBeaconEmitted": "col:piMeshGrowthBeaconEmitted",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:d215ab21-789a-49ab-a123-223344556672",
+  "intentType": "TransitionShockMitigationIntent",
+  "loanTrancheType": "MemberStewardshipLoanTrancheV50",
+  "shockScenarioCode": "SHOCK_01_TWO_OF_FIVE_FOUNDERS_EXIT_YEAR_2",
+  "departingFriendCount": 2,
+  "remainingPodFriendCount": 3,
+  "shamirThresholdRotated": true,
+  "sigmaLoadShedTierActivated": "TIER_2_DEFERRABLE_PROJECTS_PAUSED",
+  "principalQueuedForFifoRedemptionMinorUnits": 1200000,
+  "redemptionWindowDaysMax": 180,
+  "loanRedemptionLiquidityReserveBp": 1650,
+  "r0PersonalSanctuaryReturnBp": 10000,
+  "financialContributionBuysExtraVotesBanned": true,
+  "irrevocableAssetSurrenderOrCultLockInBanned": true,
+  "antiSpeculativeLandLockPerfected": true,
+  "zeroSpeculativeLandLiquidation": true,
+  "carapaceSeverancePaused": true,
+  "piMeshGrowthBeaconEmitted": true,
+  "storageVolumeCm3": 140000,
+  "transportMassMg": 32000000
+}
+```

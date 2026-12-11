@@ -54,3 +54,37 @@ Before the Commons Chamber and Stewardship Chamber cast their **Entrenched Core 
 | [ CAST ENTRENCHED CORE >= 8,000 BP (80%) VOTE TO GRADUATE & UNLINK LAYER 7 ] |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. `v3.5` Deep Dive Slate: *Horizon Path* Transition & Shock-Test Simulator (`/l6/omega/horizon-path-sim`)
+
+Available offline on low-power E-Ink tablets and local HTML5 browsers from `Milestone 0` onward, **`/l6/omega/horizon-path-sim`** lets any 5-friend seed pod or federated village inspect its live `HorizonPathMilestoneLedgerV50`, audit its `40x` actuarial property-tax endowment, and stress-test real-world shocks before signing any lease or land purchase:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-OMEGA] HORIZON PATH TRANSITION & SHOCK SIMULATOR (/l6/omega/horizon-path-sim)
++------------------------------------------------------------------------------+
+| POD STATUS : Milestone M3 (Halfway Gate Crossed) | Friends: 15 (4 Stewards)  |
+| 5-DOMAIN Dt: Composite 4,650 bp | Weakest-Link max(Dd): 4,920 bp (D4 Med)    |
+| BILL RELIEF: Monthly Fiat Compression Phi_t: -5,350 bp (-53.5% vs Legacy)    |
++------------------------------------------------------------------------------+
+| 1. 40x ACTUARIAL PROPERTY-TAX ESCROW ENDOWMENT (r_real_safe <= 250 bp)       |
+|    Annual Tax T_annual (Post-Easement) : 480,000 minor units                 |
+|    Base 40x Principal + 2,000 bp Buffer: 23,040,000 minor units              |
+|    Funded: 14,976,000 [#############-------] 6,500 bp (65.0%) | Peg: TIPS/IPCA
+| 2. ANTI-CULT REFUNDABLE STEWARDSHIP LOANS (MemberStewardshipLoanTrancheV50)  |
+|    Interest: 0 bp | Extra Votes Bought: BANNED | Asset Surrender: BANNED     |
+|    Liquid Redemption Reserve : 1,850 bp (18.5% >= 1,500 bp Floor) [OK]       |
+|    Land Lock (CLT/PPT/TTC/FUS): PERFECTED | Speculative Liquidation: BANNED  |
+| 3. INTERACTIVE SHOCK-TEST SANDBOX (10,000-Tick Local Oasis Verification)     |
+|    [SIM] 2 of 5 Founding Friends Exit in Year 2 .............. [ PASS ]      |
+|          -> 3-of-5 Shamir rotated | 100% R0 returned | FIFO Queue <= 180d    |
+|          -> Sigma TIER_2 auto load-shed | Forced Land Sale: 0 (BLOCKED)      |
+|    [SIM] 25%/yr Fiat Inflation Spike (TIPS/IPCA + Capex) ..... [ PASS ]      |
+|    [SIM] 3x Hostile Speculative Buyout Offer ................. [ BLOCKED ]   |
++------------------------------------------------------------------------------+
+| [ AUDIT MILESTONE LEDGER ] [ RUN SHOCK SIMULATION ] [ EXPORT PDF/PAPER ]     |
++------------------------------------------------------------------------------+
+```

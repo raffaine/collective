@@ -55,3 +55,37 @@ Avant que la Chambre des communs et la Chambre des gardiens ne votent à la **do
 | [ VOTER NOYAU INTANGIBLE >= 8 000 BP (80 %) POUR DECOUPLER ET FERMER L7 ]    |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Ardoise de l'Approfondissement `v3.5` : Simulateur de Transition et de Chocs *Horizon Path* (`/l6/omega/horizon-path-sim`)
+
+Accessible hors ligne sur tablettes E-Ink basse consommation et navigateurs HTML5 locaux dès le `Jalon 0`, **`/l6/omega/horizon-path-sim`** permet à tout groupe de cinq amis ou village fédéré d'auditer en direct son `HorizonPathMilestoneLedgerV50`, de vérifier la capitalisation actuarielle `40x` de sa dotation fiscale foncière et de simuler des chocs réels avant de signer un bail ou un acte de fiducie (`FUS`) :
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-OMEGA] SIMULATEUR HORIZON PATH & CHOCS (/l6/omega/horizon-path-sim)     |
++------------------------------------------------------------------------------+
+| NOYAU      : Jalon M3 (Seuil Mi-Parcours) | Amis : 15 (4 Gardiens Actifs)    |
+| 5 DOMAINES : Composite 4 650 bp | Maillon Faible max(Dd): 4 920 bp (D4 Med)  |
+| FACTURES   : Compression Mensuelle Phi_t : -5 350 bp (-53,5 % vs Ancien)     |
++------------------------------------------------------------------------------+
+| 1. DOTATION FISCALE FONCIERE ACTUARIELLE 40x (r_real_safe <= 250 bp)         |
+|    Taxe Fonciere Annuelle (Apres FUS)  : 480 000 cents                       |
+|    Capital 40x + Coussin 2 000 bp      : 23 040 000 cents                    |
+|    Capitalise : 14 976 000 [#############-------] 6 500 bp (65 %) | ORI/RRBs |
+| 2. PRETS REMBOURSABLES ANTI-SECTE (MemberStewardshipLoanTrancheV50)          |
+|    Interet : 0 bp | Achat de Votes : INTERDIT | Abandon Biens : INTERDIT     |
+|    Reserve Liquide de Rachat : 1 850 bp (18,5 % >= Plancher 1 500 bp) [OK]   |
+|    Verrou Foncier (FUS art. 1270 CcQ)  : PARFAIT | Vente Speculative: BANNI  |
+| 3. BANC D'ESSAI DE CHOCS (Verification Locale Oasis 10 000 Ticks)            |
+|    [SIM] Depart de 2 des 5 Amis Fondateurs en An 2 ........... [ REUSSI ]    |
+|          -> Shamir 3-de-5 tourne | 100 % R0 restitue | File FIFO <= 180 j    |
+|          -> Sigma TIER_2 delestage auto | Vente Forcee de Terre : 0          |
+|    [SIM] Choc Inflationniste 25 %/an (ORI + Biens Durables) .. [ REUSSI ]    |
+|    [SIM] Offre d'Achat Speculative Hostile 3x Valeur ......... [ BLOQUE ]    |
++------------------------------------------------------------------------------+
+| [ AUDITER GRAND LIVRE ] [ LANCER SIMULATION ] [ EXPORTER PAPIER 300 ANS ]    |
++------------------------------------------------------------------------------+
+```

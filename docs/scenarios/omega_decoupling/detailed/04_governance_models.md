@@ -62,3 +62,29 @@ In Scenario Omega, `NodeDecommissionIntent` is not the death of the community—
 4. **Gate 4 — Layer 3 `BCC` & External Fiat Debt Settlement to Zero ($\Phi_t = 0$):** Satisfies all external commercial liabilities to exact `0` (`CND` / tax-clearance certificate issued) while internal trade continues on pure `PoTW` zero-sum `BCC` channels.
 5. **Gate 5 — Three-Tier Fractal Enveloping Node Boundary Lease Continuity:** Transitions all `EnvelopingBoundaryLeaseV50` leases permanently to internal watershed federation governance.
 6. **Gate 6 — Statutory Articles of Dissolution, `< 100 ms` `col-adversaryd` CSPRNG Zeroization & Permanent `l6_l7.sock` Unlink:** Files formal Articles of Dissolution (`Title 23B RCW` / `MBCA § 14-05` / `Art. 63 Lei 5.764/1971`), overwrites `/var/lib/collective/adversary/l7_bridge.sqlite*` and `/dev/shm/col_adversary_ring` with ChaCha20 CSPRNG + zeroes in `< 100 ms`, and unlinks `/run/collective/ipc/l6_l7.sock` forever.
+
+
+---
+
+## 5. `v3.5` Actuarial Property-Tax Escrow Endowment Formula & Anti-Cult Liquidity Reserve Governance
+
+### 5.1 Exact `40x` Integer Actuarial Property-Tax Endowment Formula (`realSafeYieldCeilingBp <= 250`)
+
+To eliminate speculative market optimism when capitalizing the **Irrevocable Property Tax Escrow Endowment**, Layer 5 enforces pure 64-bit integer ceiling arithmetic with a hard conservative real safe yield cap of `r_real_safe_bp <= 250` (`2.5%` real after-inflation yield) and a mandatory inflation-and-reassessment buffer `B_infl_bp >= 2000` (`+20%`):
+
+$$E_{\mathrm{base}} = \left\lceil \frac{10{,}000 \cdot T_{\mathrm{annual}}}{r_{\mathrm{real\_safe\_bp}}} \right\rceil, \qquad E_{\mathrm{target}} = \left\lceil \frac{E_{\mathrm{base}} \cdot (10{,}000 + B_{\mathrm{infl\_bp}})}{10{,}000} \right\rceil$$
+
+* **Concrete Audit Example (`T_annual = 480,000` minor units, `r_real_safe_bp = 250`, `B_infl_bp = 2000`):**
+  1. Base perpetual principal: $E_{\mathrm{base}} = \lceil 10{,}000 \times 480{,}000 / 250 \rceil = 19{,}200{,}000$ minor units (`40x` annual tax).
+  2. Inflation & reassessment buffer (`+20%`): $E_{\mathrm{target}} = \lceil 19{,}200{,}000 \times 12{,}000 / 10{,}000 \rceil = 23{,}040{,}000$ minor units (`48x` annual tax).
+  3. **Statutory Tax Base Compression (`Scenario Epsilon` + `Scenario Eta`):** Before capitalizing `E_target`, pods minimize `T_annual` lawfully via conservation easements (`UCEA`), agricultural current-use assessments, Brazilian `RPPN` (`Lei nº 9.985/2000`, `100%` `ITR` exemption), or Québec `FUS` / agricultural zoning (`LPTAA`, `RLRQ c. F-2.1`), slashing the required endowment principal by `50%`–`90%`.
+  4. **Inflation-Indexed Custodial Peg:** Escrow principal is restricted to sovereign inflation-indexed instruments (`US TIPS`, `Brazil Tesouro IPCA+`, `Canada Real Return Bonds / ORI`) held by an independent regulated fiduciary whose sole mandate is remitting municipal tax bills—blocking speculative equity gambling.
+
+### 5.2 Anti-Cult Refundable Stewardship Loan & `>= 1,500 bp` Liquidity Reserve Governance
+
+A community that traps members financially when they want to leave is a cult, not a sanctuary. Layer 5 binds every `MemberStewardshipLoanTrancheV50` to four non-amendable constitutional guarantees:
+
+1. **Zero Plutocratic Vote Conversion (`financialContributionBuysExtraVotesBanned == true`):** Lending `$100` or `$100,000` toward a parcel down payment yields exact `0` additional votes in $V_i(t) = 1 + R_i(t)$ and exact `0 bp` interest.
+2. **Absolute Ban on Irrevocable Asset Surrender (`irrevocableAssetSurrenderOrCultLockInBanned == true`):** No pod may ask members to hand over external pensions, personal bank accounts, or non-custodial `R0` Free-Pass savings (`Scenario Tau`).
+3. **Mandatory `>= 1,500 bp` (`15%`) Liquid Redemption Buffer (`loanRedemptionLiquidityReserveBp >= 1500`):** At least `15%` of total outstanding member stewardship loans must remain in immediately liquid cooperative reserves (or an undrawn credit-union line via `Scenario Epsilon`). If a redemption pushes the reserve below `1,500 bp`, non-essential capital expansion auto-pauses until cooperative surplus refills the buffer.
+4. **Orderly FIFO Exit Queue (`90`–`365` Days) With Zero Forced Land Sale (`zeroSpeculativeLandLiquidation == true`):** Departing members receive `100%` of their `R0` personal assets immediately and `100%` of their stewardship loan principal via a deterministic FIFO queue funded by cooperative cashflow, incoming member loans, or an `Epsilon` credit-union bridge—never by putting the `CLT`/`PPT`/`TTC`/`FUS` land up for speculative sale.
