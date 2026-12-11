@@ -301,3 +301,106 @@ eta:StillwaterPlanetaryWatershedHealingShape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```
+
+
+---
+
+## 6. `v3.5` Deep Dive: Rotational Coppice Kiln, Dual-Assay Apothecary & *Stillwater* Watershed Ontologies (`CoppiceRotationalYieldAndKilnCureLedgerV50` & `StillwaterWatershedHealingAndSoilSpongeLedgerV50`)
+
+To make multi-decade rotational coppice harvesting, solar dehumidification lumber curing, 2-of-2 botanical apothecary clearance, and *Stillwater* planetary watershed healing machine-verifiable in pure 64-bit SI integers, `v3.5` registers two deterministic classes validated by the closed-world W3C `SHACL` shape `eta:CoppiceStillwaterAndApothecaryShape`:
+
+1. **`CoppiceRotationalYieldAndKilnCureLedgerV50`:** Binds every rotational timber cut and solar kiln stack to zero Mother-Tree Sanctuary overlap (`motherTreeSanctuaryOverlapCount == 0`), winter sap-dormancy verification (`soilDormancyTempMaxMk <= 278150`), net canopy basal-area growth (`basalAreaNetGrowthMinBp >= 2000`), kiln moisture equilibrium (`kilnTargetMoistureMaxBp <= 1200` for *Kigumi* structural / `<= 800` for luthiery tonewood), `1-in-4` wild-foraging cap (`wildForagingQuotaMaxBp <= 2500`), and 2-of-2 apothecary safety (`amatoxinConcentrationNg == 0`, `heavyMetalMaxPpb <= 99`, `dualAssaySignatoriesCount >= 2`).
+2. **`StillwaterWatershedHealingAndSoilSpongeLedgerV50`:** Tracks *Stillwater* slow-spread-sink hydrology (`slowSpreadSinkInfiltrationTargetBp >= 7500`), instream ecological flow protection (`instreamEcologicalFlowFloorBp >= 8000`), microclimate cooling (`riparianCanopyAndSoilSpongeCoolingDeltaMk >= 3000`), net-positive aquifer recharge (`aquiferNetPositiveRechargeVerified == true`), stream daylighting/wetland restoration (`culvertedStreamDaylightingOrWetlandRestorationActive == true`), anti-poaching wildlife guardianship (`wildPoachingAndExoticPetTradeBanned == true`), and water-privatization bans (`waterShutoffOrPrivatizationBanned == true`).
+
+### W3C `SHACL` Shape (`eta:CoppiceStillwaterAndApothecaryShape`)
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix eta: <https://w3id.org/collective/v1/eta#> .
+
+eta:CoppiceStillwaterAndApothecaryShape a sh:NodeShape ;
+    sh:targetClass eta:CoppiceRotationalYieldAndKilnCureLedgerV50 ,
+                   eta:StillwaterWatershedHealingAndSoilSpongeLedgerV50 ;
+    sh:property [
+        sh:path col:motherTreeSanctuaryOverlapCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:soilDormancyTempMaxMk ;
+        sh:datatype xsd:long ;
+        sh:maxInclusive 278150 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:basalAreaNetGrowthMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 2000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:wildForagingQuotaMaxBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 2500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:amatoxinConcentrationNg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:dualAssaySignatoriesCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 2 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:slowSpreadSinkInfiltrationTargetBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 7500 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:instreamEcologicalFlowFloorBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:waterShutoffOrPrivatizationBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:wildPoachingAndExoticPetTradeBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### `v3.5` Silvicultural & *Stillwater* `SHACL-SPARQL` Invariants
+1. **Inviolable Mother-Tree Sanctuary & Sap-Dormancy Lock (`ERR_MOTHER_TREE_SANCTUARY_VETO`):** Any timber cut overlapping a Mother-Tree Sanctuary Polygon (`motherTreeSanctuaryOverlapCount > 0`), occurring during active sap flow (`> 278,150 mK`), or dropping net basal-area growth below `2,000 bp` is hard-blocked before saw dispatch.
+2. **1-in-4 Wild-Foraging & Zero-Amatoxin Dual-Assay Lock (`ERR_FORAGING_CAP_OR_TOXIN_VETO`):** Any wild patch crossing `wildForagingQuotaMaxBp > 2500` transitions automatically to `RESTING_FOR_WILDLIFE`, and no apothecary batch clears without `dualAssaySignatoriesCount >= 2` and `amatoxinConcentrationNg == 0`.
+3. **Instream Ecological Flow & Anti-Privatization Floor (`ERR_WATERSHED_FLOW_BREACH_VETO`):** Upstream withdrawals automatically pause if river flow approaches `instreamEcologicalFlowFloorBp < 8000`, while `waterShutoffOrPrivatizationBanned == true` and `wildPoachingAndExoticPetTradeBanned == true` remain constitutionally unamendable.

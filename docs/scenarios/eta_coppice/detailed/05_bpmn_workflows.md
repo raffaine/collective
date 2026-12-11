@@ -82,7 +82,7 @@ flowchart TD
 
 ### Executable BPMN 2.0 XML Fragment (`EtaForestApothecaryMontageProcess`)
 ```xml
-<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="EtaForestApothecaryMontageProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="EtaForestApothecaryMontageProcess" isExecutable="true" col:zeroFloatVerified="true">
   <bpmn:startEvent id="Start_ForagingOrMycologyBatch" name="ForagingQuotaIntent or Mycological Harvest Logged"/>
   <bpmn:serviceTask id="Task_Verify1in4ForagingCeiling" name="Domain B: Verify wildForagingQuotaMaxBp &lt;= 2500 &amp; motherTreeSanctuaryOverlapCount == 0"/>
   <bpmn:serviceTask id="Task_Execute2of2DualAssay" name="Domain B Wet-Lab: Verify amatoxinConcentrationNg == 0, heavyMetalMaxPpb &lt; 100 &amp; dualAssaySignatoriesCount &gt;= 2"/>
@@ -136,4 +136,44 @@ flowchart TD
     <bpmn:sequenceFlow id="Flow_SW_5" sourceRef="Task_BindUpstreamDownstreamSolidarity" targetRef="End_StillwaterHealed"/>
   </bpmn:process>
 </bpmn:definitions>
+```
+
+
+---
+
+## 5. `v3.5` Executable BPMN 2.0 XML Workflow: Dormancy Coppice Kiln, 2-of-2 Apothecary & *Stillwater* Watershed Healing (`EtaCoppiceStillwaterAndDualAssayProcess`)
+
+Compiles `CoppiceDormancyHarvestAndKilnAuditIntent` and `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent` (`CoppiceRotationalYieldAndKilnCureLedgerV50`, `StillwaterWatershedHealingAndSoilSpongeLedgerV50`, `eta:CoppiceStillwaterAndApothecaryShape`)—locking Mother-Tree Sanctuaries, enforcing winter dormancy and solar kiln moisture bounds, gating `1-in-4` wild foraging + 2-of-2 zero-amatoxin assays, and protecting `>= 8,000 bp` instream ecological flow.
+
+```mermaid
+flowchart TD
+    A["Coppice Harvest, Apothecary or Stillwater Audit Triggered"] --> B{"SHACL &amp; Sanctuary Gate\nmotherTreeSanctuaryOverlapCount == 0\nsoilDormancyTempMaxMk <= 278150"}
+    B -- "Sanctuary / Sap Violation" --> C["Hard-Block Cut &amp; Substitute Windfall / Mu Salvage\n(ERR_MOTHER_TREE_SANCTUARY_VETO)"]
+    B -- "Pass" --> D{"Foraging <= 2,500 bp AND Dual-Assay Clean\n(amatoxin == 0 ng, metals < 100 ppb)?"}
+    D -- "Cap / Toxin Hit" --> E["Flip Patch to RESTING_FOR_WILDLIFE\nOR Quarantine Tainted Biomass to Scenario Mu"]
+    D -- "Pass" --> F["Cure Timber in Solar/Theta Kiln (<= 1,200 / 800 bp)\nRelease 2-of-2 Apothecary &amp; Log Stillwater Infiltration (>= 7,500 bp)"]
+    F --> G["Verify Instream Ecological Flow >= 8,000 bp &amp; Return to 94% DORMANT"]
+```
+
+```xml
+<bpmn:process id="EtaCoppiceStillwaterAndDualAssayProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_EtaCoppiceOrStillwater" name="Receive CoppiceDormancyHarvestAndKilnAuditIntent or StillwaterSpongeInfiltrationAndApothecaryReleaseIntent"/>
+  <bpmn:serviceTask id="Task_ValidateEtaShaclAndSanctuary" name="Validate eta:CoppiceStillwaterAndApothecaryShape: motherTreeSanctuaryOverlapCount == 0, soilDormancyTempMaxMk &lt;= 278150, basalAreaNetGrowthMinBp &gt;= 2000 &amp; waterShutoffOrPrivatizationBanned == true"/>
+  <bpmn:exclusiveGateway id="Gw_ForagingAndAssayGate" name="Foraging &lt;= 2,500 bp, Dual-Assay &gt;= 2 &amp; Amatoxin == 0 ng?"/>
+  <bpmn:serviceTask id="Task_RestPatchOrQuarantine" name="Set Wild Patch to RESTING_FOR_WILDLIFE OR Divert Tainted Biomass to Scenario Mu Phytomining Quarantine (ERR_FORAGING_CAP_OR_TOXIN_VETO)"/>
+  <bpmn:serviceTask id="Task_SolarKilnAndApothecaryRelease" name="Cure Coppice Timber to &lt;= 1,200 bp / 800 bp (Solar + Theta Heat), Release 2-of-2 Apothecary &amp; Stamp Stainless Log Lineage Tags"/>
+  <bpmn:serviceTask id="Task_VerifyStillwaterFlowAndDormant" name="Audit Stillwater Infiltration &gt;= 7,500 bp, Cooling &gt;= 3,000 mK &amp; Instream Flow &gt;= 8,000 bp; Return Workflow to 94% Silent DORMANT"/>
+  <bpmn:endEvent id="End_WatershedAndForestRegenerated" name="Timber/Apothecary Certified &amp; Watershed Sponge Healing Active"/>
+  <bpmn:sequenceFlow id="Flow_E1" sourceRef="Start_EtaCoppiceOrStillwater" targetRef="Task_ValidateEtaShaclAndSanctuary"/>
+  <bpmn:sequenceFlow id="Flow_E2" sourceRef="Task_ValidateEtaShaclAndSanctuary" targetRef="Gw_ForagingAndAssayGate"/>
+  <bpmn:sequenceFlow id="Flow_E3_Block" sourceRef="Gw_ForagingAndAssayGate" targetRef="Task_RestPatchOrQuarantine"/>
+  <bpmn:sequenceFlow id="Flow_E4_Pass" sourceRef="Gw_ForagingAndAssayGate" targetRef="Task_SolarKilnAndApothecaryRelease"/>
+  <bpmn:sequenceFlow id="Flow_E5_EndA" sourceRef="Task_RestPatchOrQuarantine" targetRef="End_WatershedAndForestRegenerated"/>
+  <bpmn:sequenceFlow id="Flow_E6_Flow" sourceRef="Task_SolarKilnAndApothecaryRelease" targetRef="Task_VerifyStillwaterFlowAndDormant"/>
+  <bpmn:sequenceFlow id="Flow_E7_EndB" sourceRef="Task_VerifyStillwaterFlowAndDormant" targetRef="End_WatershedAndForestRegenerated"/>
+</bpmn:process>
 ```

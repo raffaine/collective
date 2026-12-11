@@ -96,3 +96,35 @@ Affiche :
 | **Plafond de métaux lourds** | `heavyMetalMaxPpb` (`ppb`) | `14 ppb` (`< 100 ppb`) | `14 ppb` (`< 100 ppb`) | `< 100 ppb` (essai 2-sur-2) |
 | **Volume de la pile de bois** | `storageVolumeCm3` ($\mathrm{cm}^3$) | `4,20 m³` (`4 200 000 cm³`) | `1 780 pmp` (pieds-mesure de planche) | Lié à `MaterialStockLotV50` |
 | **Masse de transport du bois** | `transportMassMg` (`mg`) | `2 940,0 kg` (`2 940 000 000 mg`) | `6 481,6 lb` | Vérifié contre remorque `Bêta` |
+
+
+---
+
+## 4. Ardoise de l'Approfondissement `v3.5` : *Console de Terrain Eau Calme & Taillis* (`/l6/eta/stillwater-console`)
+
+Accessible hors ligne sur tablettes E-Ink basse consommation en forêt, au séchoir solaire et sur les berges, **`/l6/eta/stillwater-console`** relie `CoppiceRotationalYieldAndKilnCureLedgerV50` et `StillwaterWatershedHealingAndSoilSpongeLedgerV50` en une console phénologique et hydrologique apaisée :
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-ETA] CONSOLE EAU CALME & TAILLIS (/l6/eta/stillwater-console)           |
++------------------------------------------------------------------------------+
+| TAILLIS : CoppiceRotationalYieldAndKilnCureLedgerV50 | Parcelle : B4 (An 10) |
+| BASSIN  : StillwaterWatershedHealingAndSoilSpongeLedgerV50 | Dormant : 94 %  |
++------------------------------------------------------------------------------+
+| 1. SANCTUAIRE ARBRES-MERES & SECHOIR SOLAIRE DE TAILLIS                      |
+|    Chevauchement Arbres-Meres    : 0 (VETO INVIOLABLE ACTIF)                 |
+|    Sonde Dormance Racinaire      : 276 400 mK (<= 278 150 mK DORMANT VERT)   |
+|    Croissance Surface Terriere   : +2 450 bp (>= +2 000 bp) | Lot : 35 m3    |
+|    Sechoir Solaire (Chaleur Theta): 1 140 bp Charpente / 780 bp Lutherie [OK]|
+| 2. HYDROLOGIE SOL-EPONGE EAU CALME & BIODIVERSITE                            |
+|    Infiltration Pluies: 8 100 bp (>= 7 500 bp) | Recharge Aquifere : POSITIVE|
+|    Debit Ecologique   : 8 600 bp (>= 8 000 bp) | Rafraichissement : -3 400 mK|
+|    Ruisseaux Mis au Jour         : ACTIF | Benthos / Amphibiens : EN HAUSSE  |
+| 3. CUEILLETTE ETHIQUE 1-SUR-4 & APOTHICAIRERIE 2-SUR-2                       |
+|    Quota Cueillette Sauvage  : 1 850 bp (<= 2 500 bp Plafond) [OUVERT]       |
+|    Double Essai (2/2)        : Amatoxine 0 ng | Metaux 38 ppb (< 100 ppb)    |
+|    Braconnage / Exotiques    : INTERDIT | Privatisation Eau : INTERDITE      |
++------------------------------------------------------------------------------+
+| [ AUTORISER COUPE HIVER ] [ LIBERER SECHOIR ] [ SIGNER 2/2 APOTHICAIRERIE ]  |
++------------------------------------------------------------------------------+
+```

@@ -222,3 +222,112 @@ Fecha o ciclo da autossuficiência da ***Nascente*** (`Cenário Beta`, `/l6/beta
 | **Nível 1: Escalonamento Paramétrico Automático** | Variação na insolação solar ou no calor residual da fundição (`Scenario Theta`) para as estufas de secagem de madeira, ou entrada na época de nidificação da avifauna (`avianNestingAcousticCeilingCb <= 650`). | Modula os ciclos dos desumidificadores por bomba de calor para evitar rachaduras na madeira mantendo a curva de cura ($\le 1.200\,\mathrm{bp}$ / $\le 800\,\mathrm{bp}$), e limita o ruído das serrarias/guinchos elétricos a $\le 650\,\mathrm{cBC}$. |
 | **Nível 2: Aproveitamento de Árvores Caídas por Vento & Substituição de Espécies de Talhadia** | O `Scenario Xi` ou `Scenario Alpha` solicita vigas estruturais de um talhão cujo crescimento basal está próximo do piso de $+2.000\,\mathrm{bp}$, ou uma mancha de coleta silvestre atinge seu teto de $2.500\,\mathrm{bp}$ (`RESTING_FOR_WILDLIFE`). | Substitui por toras de salvamento derrubadas por tempestade (`Scenario Upsilon`) ou varas curadas de eucalipto/bracatinga de um talhão vizinho de alto crescimento (`storageVolumeCm3`, `transportMassMg`), ou redireciona coletores para as aléias cultivadas de agrofloresta de 7 estratos. |
 | **Nível 3: Bloqueio Rígido de Restrição Ecológica/Toxicológica & Diff Semântico Ascendente L6** | 1. Qualquer polígono de `HeavyTimberAndCoppiceIntent` intersecta um Santuário da Árvore-Mãe (`motherTreeSanctuaryOverlapCount > 0`).<br/>2. Temperatura do solo $> 278.150\,\mathrm{mK}$ ($5{,}0\,^\circ\mathrm{C}$ fluxo ativo de seiva) ou crescimento basal $< +2.000\,\mathrm{bp}$.<br/>3. Coleta silvestre $> 2.500\,\mathrm{bp}$ ou lote da Farmácia Viva com `amatoxinConcentrationNg > 0`, `heavyMetalMaxPpb >= 100` ou `< 2` assinaturas. | **1. Bloqueio Imediato de Hardware & Quarentena de Lote:** Rejeita o manejo com `ERR_MOTHER_TREE_SANCTUARY_VETO`, mantém travados os contatores `LOTO` `BBS+` das motosserras/serrarias, fecha a mancha de coleta ou coloca o lote botânico/fúngico em quarentena.<br/>**2. Diff Semântico Ascendente L6:** Descompila a violação ecológica ou toxicológica exata no Caderno GIS Offline e na Lousa da Botica. |
+
+
+---
+
+## 4. Intenções do Aprofundamento `v3.5`: Auditoria de Talhadia em Dormência/Estufa e Liberação *Água Serena*/Farmácia Viva (`CoppiceDormancyHarvestAndKilnAuditIntent` & `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent`)
+
+Todas as cargas úteis `v3.5` silvícolas e hidrológicas aplicam fechamento `@vocab: null` e aritmética pura em inteiros assinados de 64 bits (`floats == []`).
+
+### 4.1 `CoppiceDormancyHarvestAndKilnAuditIntent` (Zero Sobreposição em Árvores-Mãe, Dormência, Área Basal e Estufa Solar)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "eta": "https://w3id.org/collective/v1/eta#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "coupeParcelId": "col:coupeParcelId",
+    "motherTreeSanctuaryOverlapCount": "col:motherTreeSanctuaryOverlapCount",
+    "soilDormancyTempMaxMk": "col:soilDormancyTempMaxMk",
+    "basalAreaNetGrowthMinBp": "col:basalAreaNetGrowthMinBp",
+    "kilnTargetMoistureMaxBp": "col:kilnTargetMoistureMaxBp",
+    "kilnMeasuredMoistureBp": "col:kilnMeasuredMoistureBp",
+    "thetaWasteHeatKilnAssisted": "col:thetaWasteHeatKilnAssisted",
+    "wildForagingQuotaMaxBp": "col:wildForagingQuotaMaxBp",
+    "amatoxinConcentrationNg": "col:amatoxinConcentrationNg",
+    "dualAssaySignatoriesCount": "col:dualAssaySignatoriesCount",
+    "slowSpreadSinkInfiltrationTargetBp": "col:slowSpreadSinkInfiltrationTargetBp",
+    "instreamEcologicalFlowFloorBp": "col:instreamEcologicalFlowFloorBp",
+    "waterShutoffOrPrivatizationBanned": "col:waterShutoffOrPrivatizationBanned",
+    "wildPoachingAndExoticPetTradeBanned": "col:wildPoachingAndExoticPetTradeBanned",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:c109af10-bcde-4def-9567-112233445621",
+  "intentType": "CoppiceDormancyHarvestAndKilnAuditIntent",
+  "ledgerType": "CoppiceRotationalYieldAndKilnCureLedgerV50",
+  "coupeParcelId": "COPPICE_PARCEL_B4_LOCUST_CHESTNUT_YEAR10",
+  "motherTreeSanctuaryOverlapCount": 0,
+  "soilDormancyTempMaxMk": 276400,
+  "basalAreaNetGrowthMinBp": 2450,
+  "kilnTargetMoistureMaxBp": 1200,
+  "kilnMeasuredMoistureBp": 1140,
+  "thetaWasteHeatKilnAssisted": true,
+  "wildForagingQuotaMaxBp": 1850,
+  "amatoxinConcentrationNg": 0,
+  "dualAssaySignatoriesCount": 2,
+  "slowSpreadSinkInfiltrationTargetBp": 8100,
+  "instreamEcologicalFlowFloorBp": 8600,
+  "waterShutoffOrPrivatizationBanned": true,
+  "wildPoachingAndExoticPetTradeBanned": true,
+  "storageVolumeCm3": 35000000,
+  "transportMassMg": 24500000000
+}
+```
+
+### 4.2 `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent` (Hidrologia Solo-Esponja *Água Serena* e Liberação 2-de-2 da Farmácia Viva)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "eta": "https://w3id.org/collective/v1/eta#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "watershedBasinCode": "col:watershedBasinCode",
+    "motherTreeSanctuaryOverlapCount": "col:motherTreeSanctuaryOverlapCount",
+    "soilDormancyTempMaxMk": "col:soilDormancyTempMaxMk",
+    "basalAreaNetGrowthMinBp": "col:basalAreaNetGrowthMinBp",
+    "wildForagingQuotaMaxBp": "col:wildForagingQuotaMaxBp",
+    "amatoxinConcentrationNg": "col:amatoxinConcentrationNg",
+    "heavyMetalMaxPpb": "col:heavyMetalMaxPpb",
+    "dualAssaySignatoriesCount": "col:dualAssaySignatoriesCount",
+    "slowSpreadSinkInfiltrationTargetBp": "col:slowSpreadSinkInfiltrationTargetBp",
+    "instreamEcologicalFlowFloorBp": "col:instreamEcologicalFlowFloorBp",
+    "riparianCanopyAndSoilSpongeCoolingDeltaMk": "col:riparianCanopyAndSoilSpongeCoolingDeltaMk",
+    "aquiferNetPositiveRechargeVerified": "col:aquiferNetPositiveRechargeVerified",
+    "culvertedStreamDaylightingOrWetlandRestorationActive": "col:culvertedStreamDaylightingOrWetlandRestorationActive",
+    "waterShutoffOrPrivatizationBanned": "col:waterShutoffOrPrivatizationBanned",
+    "wildPoachingAndExoticPetTradeBanned": "col:wildPoachingAndExoticPetTradeBanned",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:c21ab021-cdef-4ef0-a678-223344556732",
+  "intentType": "StillwaterSpongeInfiltrationAndApothecaryReleaseIntent",
+  "ledgerType": "StillwaterWatershedHealingAndSoilSpongeLedgerV50",
+  "watershedBasinCode": "STILLWATER_BASIN_TIETE_HEADWATERS_01",
+  "motherTreeSanctuaryOverlapCount": 0,
+  "soilDormancyTempMaxMk": 276400,
+  "basalAreaNetGrowthMinBp": 2450,
+  "wildForagingQuotaMaxBp": 1850,
+  "amatoxinConcentrationNg": 0,
+  "heavyMetalMaxPpb": 38,
+  "dualAssaySignatoriesCount": 2,
+  "slowSpreadSinkInfiltrationTargetBp": 8100,
+  "instreamEcologicalFlowFloorBp": 8600,
+  "riparianCanopyAndSoilSpongeCoolingDeltaMk": 3400,
+  "aquiferNetPositiveRechargeVerified": true,
+  "culvertedStreamDaylightingOrWetlandRestorationActive": true,
+  "waterShutoffOrPrivatizationBanned": true,
+  "wildPoachingAndExoticPetTradeBanned": true,
+  "storageVolumeCm3": 120000,
+  "transportMassMg": 95000000
+}
+```

@@ -39,3 +39,54 @@ Sur les deux domaines couplés (`EtaSyntropicCoppiceAndKilnNode` et `EtaForestAp
 ## 4. Démantèlement propre au décommissionnement (zéroïsation `< 100 ms`)
 
 Lorsqu'un `NodeDecommissionIntent` atteint la **Porte 6** (après verrouillage perpétuel des parcelles en **Réserve naturelle reconnue (RLRQ, c. C-61.01)** / servitude `art. 1177 C.c.Q.`, transfert des machines à états `94 %-DORMANT` vers une guilde Êta/Phi paire et achèvement de tous les séchages solaires), le démon `l6_l7.sock` détache tous les webhooks externes ($\Phi_t = 0\text{ CAD}$), et `col-kmsd` exécute une mise à zéro cryptographique déterministe en `< 100 ms` de toutes les clés privées `Ed25519`/`X25519` du nœud.
+
+
+---
+
+## 5. Nomenclature Matérielle `v3.5` Stade I : Taillis, Séchoir Solaire, Apothicairerie et Hydrologie *Eau Calme*
+
+Un boisé de quartier ou pôle de bassin Stade I (`2–10 ha`) déploie la sylviculture régénérative, le séchage solaire du bois, le double essai apothicaire et la restauration hydrologique *Eau Calme* avec du matériel standard réparable :
+
+| Composant | Spécification Stade I Standard | Rôle Écologique et d'Ingénierie |
+| :--- | :--- | :--- |
+| **Trousse de Récolte Électrique à Faible Impact** | Tronçonneuse sur batterie (`<= 650 cB` respectant la nidification) + treuil cabestan + arche de débardage | Extrait les perches de taillis en dormance sans tasser les sols forestiers ni contaminer les ruisseaux. |
+| **Séchoir Solaire à Déshumidification** | Séchoir isolé `20 m3` polycarbonate/bois + capteur solaire + déshumidificateur thermopompe + sondes d'humidité | Sèche le bois *Kigumi* à `<= 1 200 bp` et le bois de lutherie à `<= 800 bp`, appuyé au besoin par la chaleur `Scénario Theta`. |
+| **Sondes LoRa Phénologie & Hydrologie *Eau Calme*** | Sondes LoRa solaires de sol (`mK`), piézomètres et limnimètre ultrasonique de ruisseau | Maintient `94 %` des flux en veille `DORMANT`, réveillant les gardiens seulement à la dormance (`<= 278 150 mK`) ou à l'étiage (`< 8 000 bp`). |
+| **Banc Humide d'Apothicairerie 2-sur-2** | Microscope numérique, bandelettes mycotoxines (`amatoxine == 0 ng`), claies de séchage, lien `XRF` | Assure la double signature de pureté (`< 100 ppb` métaux) pour `Gamma`, `Chi` et les tests gratuits `Voie 4`. |
+| **Terrassement en Courbe de Niveau & Plaquettes** | Niveau en A / laser, pépinière de saules/vétiver et plaquettes inox QR de bille | Façonne les baissières d'infiltration, seuils castors et traçabilité multi-décennale de la souche à la poutre. |
+
+---
+
+## 6. Carapace Québécoise (`FR-CA`) de Foresterie Durable, Milieux Humides et Remboursement Fiscal `85 %`
+
+En pleine symétrie avec les États-Unis (`UCEA`) et le Brésil (`RPPN`/`ITR`), le Scénario Eta mobilise directement les leviers forestiers et hydriques du Québec :
+
+| Instrument Juridique (Québec / Canada) | Assise Statutaire | Rôle Opérationnel dans le Scénario Eta |
+| :--- | :--- | :--- |
+| **Producteur forestier reconnu (Remboursement 85 %)** | **Loi sur l'aménagement durable du territoire forestier (`RLRQ c. A-18.1`, art. 130–137)** | Rembourse jusqu'à **`85 %` des taxes foncières municipales et scolaires** sur les boisés aménagés (`>= 4 ha`) — comprimant directement `T_annual` dans le `Scénario Omega`. |
+| **Conservation des milieux humides et hydriques** | **LCMHH / LQE (`RLRQ c. Q-2`)** | Protège légalement les marais *Eau Calme*, ruisseaux mis au jour et `Sanctuaires d'Arbres-Mères` contre le drainage ou la coupe à blanc. |
+| **Protection du territoire agricole & Agroforesterie** | **LPTAA (`RLRQ c. P-41.1`)** | Protège les forêts nourricières 7 strates et sylvopâturages contre le lotissement spéculatif. |
+| **Anti-Braconnage & Espèces Menacées** | **Loi sur les espèces menacées ou vulnérables (`RLRQ c. E-12.01`) & `CITES` / `MELCCFP`** | Appuie `wildPoachingAndExoticPetTradeBanned == true` et les transferts en sanctuaire accrédité pour `Scénario Omicron` *Wildkin*. |
+
+---
+
+## 7. Six Manuels Réels d'Agroforesterie, d'Apothicairerie et de Bassins *Eau Calme* (`WOOD-01`..`WOOD-06`)
+
+1. **`WOOD-01` — Hiver Doux Retardant la Dormance de Sève (`> 278 150 mK`) :**
+   * *Déclencheur :* Une anomalie climatique maintient la température racinaire au-dessus de `278 150 mK` (`5,0 °C`) en plein hiver.
+   * *Réponse Déterministe :* Maintenir la coupe de taillis vivant verrouillée ; substituer automatiquement par du bois de chablis ou des poutres Niveau 1 du `Scénario Mu` (`Substitution BPMN Niveau 2`) sans affaiblir les souches vivantes.
+2. **`WOOD-02` — Chablis de Tempête dans ou près d'un `Sanctuaire d'Arbres-Mères` :**
+   * *Déclencheur :* Des vents violents renversent un chêne mature dans le sanctuaire.
+   * *Réponse Déterministe :* Laisser les troncs tombés intacts dans le sanctuaire comme bois-nourrice et refuge mycorhizien ; seuls les arbres bloquant un coupe-feu d'urgence (`Scénario Upsilon`) peuvent être tronçonnés sous supervision des aînés (`Scénario Phi`), sans couper aucun arbre vivant.
+3. **`WOOD-03` — Une Station de Cueillette Sauvage Atteint `2 500 bp` (Plafond 1-sur-4) :**
+   * *Déclencheur :* Les récoltes cumulées atteignent `25 %` de l'abondance observée sur une station de chanterelles ou de petits fruits.
+   * *Réponse Déterministe :* Basculer automatiquement la station en `RESTING_FOR_WILDLIFE` sur tous les carnets hors ligne `Eta` et `Wanderer` et rediriger la demande vers les billes de shiitakes cultivés et les planches pérennes.
+4. **`WOOD-04` — Le Double Essai Détecte des Métaux Lourds (`>= 100 ppb`) ou un Champignon Ambigu :**
+   * *Déclencheur :* L'un des deux gardiens relève un dépassement métallique ou un doute morphologique (risque d'amatoxine).
+   * *Réponse Déterministe :* Blocage immédiat (unanimité 2-sur-2 requise) ; zéro entrée en cuisine `Gamma` ou clinique `Chi` ; rediriger la biomasse contaminée vers la phytoremédiation `TAINTED_HEAVY_METAL_ASH` du `Scénario Mu` et cartographier le sol.
+5. **`WOOD-05` — Pluie Diluvienne Menaçant des Pentes Urbaines Escarpées (`BIOME-02` / *Eau Calme*) :**
+   * *Déclencheur :* Un orage intense menace de saturer les pentes et de provoquer des crues éclair.
+   * *Réponse Déterministe :* Les haies en courbe de niveau, seuils végétaux et baissières étagées ralentissent et dirigent la pointe vers les citernes *Source Vive* / `Upsilon` pendant que les sondes LoRa transmettent les relevés au `Scénario Iota`.
+6. **`WOOD-06` — Sécheresse Prolongée Menaçant le Débit Écologique Réservé (`< 8 000 bp`) :**
+   * *Déclencheur :* Le limnimètre du cours d'eau approche le plancher écologique de `8 000 bp`.
+   * *Réponse Déterministe :* Suspendre automatiquement tout prélèvement non essentiel (`ERR_WATERSHED_FLOW_BREACH_VETO`) ; soutenir les jeunes plants par paillage épais, réserve du sol-éponge *Terra Preta* (`Mu`) et sortie de marais filtrants, tout en activant l'entraide sécheresse du `Scénario Upsilon`.

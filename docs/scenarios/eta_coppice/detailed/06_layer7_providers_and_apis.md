@@ -38,3 +38,54 @@ Across both coupled domains (`EtaSyntropicCoppiceAndKilnNode` and `EtaForestApot
 ## 4. Clean Decommission Teardown (`< 100 ms` Zeroization)
 
 When a `NodeDecommissionIntent` reaches **Gate 6** (after locking all forest parcels into permanent Mother-Tree Sanctuary / `RPPN` / `UCEA` conservation status, handing over 94%-`DORMANT` multi-decade stool state machines to a peered Eta/Phi guild, and completing all solar kiln cures), the `l6_l7.sock` daemon unbinds all external webhooks ($\Phi_t = 0$), and `col-kmsd` executes a deterministic `< 100 ms` cryptographic zeroization of all node `Ed25519`/`X25519` private keys.
+
+
+---
+
+## 5. `v3.5` Stage I Coppice, Solar Kiln, Apothecary & *Stillwater* Hydrology Hardware BOM
+
+A Stage I neighborhood woodlot or bioregional watershed hub (`2–10 ha`) boots regenerative silviculture, solar lumber curing, dual-assay apothecary checks, and *Stillwater* watershed restoration using off-the-shelf right-to-repair hardware:
+
+| Component | Stage I Off-the-Shelf Spec | Ecological & Engineering Role |
+| :--- | :--- | :--- |
+| **Low-Impact Electric Harvesting Kit** | Battery chainsaw (`<= 650 cB` nesting-quiet compliant) + capstan winch + wheeled logging arch | Extracts winter-dormant coppice poles without compacting forest soils or spilling two-stroke petroleum into creeks. |
+| **Solar Dehumidification Lumber Kiln** | `20 m3` insulated polycarbonate/timber kiln + solar collector + heat-pump dehumidifier + pin moisture probes | Cures *Kigumi* timber to `<= 1,200 bp` and luthiery tonewood to `<= 800 bp`, optionally boosted by `Scenario Theta` waste heat. |
+| **LoRa Phenology & *Stillwater* Hydrology Probes** | Solar LoRa soil-temp probes (`mK`), groundwater piezometers, ultrasonic stream-flow gauge | Keeps `94%` of workflows silently `DORMANT`, waking stewards only on winter dormancy (`<= 278,150 mK`) or low-flow thresholds (`< 8,000 bp`). |
+| **2-of-2 Forest Apothecary Wet-Lab Bench** | Digital microscope, mycotoxin lateral-flow strips (`amatoxin == 0 ng`), drying screens, `XRF`/heavy-metal screening link | Enables dual-steward purity sign-off (`< 100 ppb` metals) for `Gamma`, `Chi`, and `Pathway 4` neighbor sanctuary testing. |
+| **Keyline Earthworks & Lineage Tagging** | A-frame / laser contour level, vetiver/willow live-stake nursery beds, stamped stainless log QR tags | Builds slow-spread-sink swales, beaver-mimicry check dams, and multi-decade stool-to-beam provenance tags. |
+
+---
+
+## 6. Québec (`FR-CA`) Sustainable Forestry, Wetland Conservation & `85%` Forestry Tax-Rebate Carapace
+
+Alongside US (`UCEA`, Designated Forest Land) and Brazil (`RPPN Lei 9.985/2000`, `ITR 100%` exemption `Lei 9.393/1996`, `Lei de Sementes 10.711/2003`), Scenario Eta unlocks Québec's high-impact forestry and wetland protections:
+
+| Legal Instrument (Québec / Canada) | Statutory Authority | Operational Role in Scenario Eta |
+| :--- | :--- | :--- |
+| **Producteur forestier reconnu (Remboursement 85 %)** | **Loi sur l'aménagement durable du territoire forestier (`RLRQ c. A-18.1`, art. 130–137)** | Reimburses up to **`85%` of municipal & school property taxes** on managed regenerative woodlots (`>= 4 ha`) with a certified forest plan—directly slashing `Scenario Omega` `T_annual`! |
+| **Conservation des milieux humides et hydriques** | **LCMHH / LQE (`RLRQ c. Q-2`)** | Legally protects *Stillwater* wetlands, daylighted creeks, riparian buffers, and `Mother-Tree Sanctuary Polygons` against commercial drainage or clear-cutting. |
+| **Protection du territoire agricole & Agroforesterie** | **LPTAA (`RLRQ c. P-41.1`)** | Shields 7-strata food forests, nut groves, and silvopasture from speculative real-estate subdivision while accessing agricultural tax credits. |
+| **Anti-Braconnage & Espèces Menacées** | **Loi sur les espèces menacées ou vulnérables (`RLRQ c. E-12.01`) & `CITES` / `MELCCFP`** | Backs `wildPoachingAndExoticPetTradeBanned == true` and accredited sanctuary transfer protocols for `Scenario Omicron` *Wildkin*. |
+
+---
+
+## 7. Six Real-World Agroforestry, Apothecary & *Stillwater* Watershed Runbooks (`WOOD-01`..`WOOD-06`)
+
+1. **`WOOD-01` — Warm Winter Delays Sap Dormancy (`> 278,150 mK`):**
+   * *Trigger:* Mild climate anomaly keeps root-zone soil temperatures above `278,150 mK` (`5.0 °C`) past mid-winter.
+   * *Deterministic Response:* Keep live coppice harvest locked (`ERR_MOTHER_TREE_SANCTUARY_VETO` / dormancy gate); automatically substitute storm windfall salvage or `Scenario Mu` Tier-1 reclaimed beams (`Tier 2 BPMN substitution`) so `Scenario Xi` builds continue without harming living stools.
+2. **`WOOD-02` — Storm Blowdown Inside or Adjacent to a `Mother-Tree Sanctuary Polygon`:**
+   * *Trigger:* High winds topple a mature oak inside a protected Mother-Tree grove.
+   * *Deterministic Response:* Leave fallen trunks inside the sanctuary polygon intact as nurse logs, fungal banks, and wildlife habitat; only windfalls blocking an active `Scenario Upsilon` wildfire-access corridor may be selectively bucked under `Scenario Phi` elder oversight with zero live-tree cutting.
+3. **`WOOD-03` — Wild-Foraging Patch Hits `2,500 bp` (1-in-4 Ceiling) Mid-Season:**
+   * *Trigger:* Cumulative neighbor picks reach `25%` of observed stand abundance on a chanterelle or berry patch.
+   * *Deterministic Response:* Automatically flip the patch to `RESTING_FOR_WILDLIFE` across all offline `Eta` and `Wanderer` fieldbooks; gently redirect culinary demand to cultivated shiitake logs and perennial guild beds for the rest of the season.
+4. **`WOOD-04` — Dual-Assay Apothecary Detects Heavy Metals (`>= 100 ppb`) or Ambiguous Fungal Species:**
+   * *Trigger:* One of two independent stewards flags a heavy-metal exceedance or uncertain mushroom morphology (`amatoxin` risk).
+   * *Deterministic Response:* Immediate hard-block (`dualAssaySignatoriesCount >= 2` unanimous clearance required); zero entry into `Gamma` kitchens or `Chi` clinics; route contaminated plant biomass into `Scenario Mu`'s `TAINTED_HEAVY_METAL_ASH` phytomining stream and map the polluted soil parcel for remediation.
+5. **`WOOD-05` — Extreme Cloudburst / Flash Flood Threatening Steep Urban Hillsides (`BIOME-02` / *Stillwater*):**
+   * *Trigger:* Intense tropical or storm rainfall threatens slope saturation and mudslides (*enxurradas*).
+   * *Deterministic Response:* Bio-mechanical vetiver contour hedges, bamboo check-dams, and keyline step-detention swales slow and spread surge water into `Wellspring` / `Upsilon` retention cisterns while LoRa stream gauges verify zero downstream scour and log storm-attenuation telemetry to `Scenario Iota`.
+6. **`WOOD-06` — Severe Multi-Month Drought Threatens Instream Ecological Flow Floor (`< 8,000 bp`):**
+   * *Trigger:* Dry-season gauge approaches the `8,000 bp` instream ecological flow floor.
+   * *Deterministic Response:* Automatically pause all non-essential creek withdrawals (`ERR_WATERSHED_FLOW_BREACH_VETO`); sustain young saplings strictly via deep mulch, `Scenario Mu` *Terra Preta* sponge moisture, and filtered greywater reed-bed outflow while activating `Scenario Upsilon` drought mutual aid.

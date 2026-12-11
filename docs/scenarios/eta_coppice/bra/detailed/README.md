@@ -32,3 +32,16 @@ A suíte de engenharia detalhada do **Cenário Eta (`SCN-ETA-COPPICE`)** especif
 | **Módulo 04** | [04_governance_models.md](./04_governance_models.md) | Matriz de governança policêntrica ($V_i(t) = 1 + R_i(t)$), Personalidade Constitucional da Floresta ($F_{\mathrm{eco}}$), equilíbrio 94%-`DORMANT`, equação de 5 pilares $\mathcal{F}_{\mathrm{node}}$ e canário Oasis de 10.000 ticks. |
 | **Módulo 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | 3 fluxos executáveis BPMN 2.0: Ciclo de Vida Autopoiético do Nó, Montagem da Cepa de Talhadia à Viga Kigumi & Luthieria (`CoppiceToKigumiAndTonewoodMontageV50`), e Montagem de Extrativismo 1-em-4 & Farmácia Viva `2-de-2` (`ForestApothecaryAndTanninMontageV50`). |
 | **Módulo 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Firewall anti-biopirataria em `l6_l7.sock`, pontes com `RPPN (Lei 9.985/2000)` / `Reserva Legal Sintrópica (Lei 12.651/2012)` / `Isenção 100% ITR (Lei 9.393/1996)`, `Lei de Sementes Crioulas (10.711/2003 Art. 8º § 3º)`, `Farmácias Vivas do SUS` e `PSA (Lei 14.119/2021)`. |
+
+
+---
+
+## 3. Acréscimos do Aprofundamento de Engenharia `v3.5` (Onda D — Biomateriais e Cura de Bacias *Água Serena*)
+
+Todos os seis módulos acima foram elevados à versão **`v3.5`** com artefatos construíveis de agrofloresta, secagem solar de madeira, farmácia viva e hidrologia regenerativa:
+* **Módulo 01:** `CoppiceRotationalYieldAndKilnCureLedgerV50`, `StillwaterWatershedHealingAndSoilSpongeLedgerV50` e forma W3C `SHACL` `eta:CoppiceStillwaterAndApothecaryShape`.
+* **Módulo 02:** Intenções inteiras `@vocab: null` `CoppiceDormancyHarvestAndKilnAuditIntent` e `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent`.
+* **Módulo 03:** Console E-Ink/HTML5 offline ***Console de Campo Água Serena & Talhadia (`/l6/eta/stillwater-console`)***.
+* **Módulo 04:** Matemática inteira exata de crescimento de área basal (parcela de `10 ha`), teto `1-em-4` e retenção de água em solo-esponja (`~185.000 L/ha` por `+100 bp` de matéria orgânica).
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `EtaCoppiceStillwaterAndDualAssayProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Lista de Materiais Estágio I (estufa solar, silvicultura, hidrologia e farmácia viva), paridade quebequense (`LADTF`/`LCMHH` e reembolso fiscal `85%`) e 6 manuais (`WOOD-01`..`WOOD-06`).

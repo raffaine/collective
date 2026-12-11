@@ -82,7 +82,7 @@ flowchart TD
 
 ### Fragmento XML Executável BPMN 2.0 (`EtaForestApothecaryMontageProcess`)
 ```xml
-<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="EtaForestApothecaryMontageProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="EtaForestApothecaryMontageProcess" isExecutable="true" col:zeroFloatVerified="true">
   <bpmn:startEvent id="Start_ForagingOrMycologyBatch" name="ForagingQuotaIntent ou Colheita Micologica Registrada"/>
   <bpmn:serviceTask id="Task_Verify1in4ForagingCeiling" name="Dominio B: Verificar wildForagingQuotaMaxBp &lt;= 2500 &amp; motherTreeSanctuaryOverlapCount == 0"/>
   <bpmn:serviceTask id="Task_Execute2of2DualAssay" name="Dominio B Farmacia Viva: Verificar amatoxinConcentrationNg == 0, heavyMetalMaxPpb &lt; 100 &amp; dualAssaySignatoriesCount &gt;= 2"/>
@@ -136,4 +136,44 @@ flowchart TD
     <bpmn:sequenceFlow id="Flow_SW_5" sourceRef="Task_BindUpstreamDownstreamSolidarity" targetRef="End_StillwaterHealed"/>
   </bpmn:process>
 </bpmn:definitions>
+```
+
+
+---
+
+## 5. Fluxo Executável BPMN 2.0 XML `v3.5`: Talhadia em Dormência, Farmácia Viva 2-de-2 e Bacias *Água Serena* (`EtaCoppiceStillwaterAndDualAssayProcess`)
+
+Compila `CoppiceDormancyHarvestAndKilnAuditIntent` e `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent` (`CoppiceRotationalYieldAndKilnCureLedgerV50`, `StillwaterWatershedHealingAndSoilSpongeLedgerV50`, `eta:CoppiceStillwaterAndApothecaryShape`) — protegendo Árvores-Mãe, impondo dormência e umidade da estufa solar, travando coleta `1-em-4` + duplo ensaio zero-amatoxina e garantindo vazão ecológica `>= 8.000 bp`.
+
+```mermaid
+flowchart TD
+    A["Auditoria de Talhadia, Farmacia Viva ou Agua Serena Disparada"] --> B{"Portao SHACL e Santuario\nmotherTreeSanctuaryOverlapCount == 0\nsoilDormancyTempMaxMk <= 278150"}
+    B -- "Violacao Santuario / Seiva" --> C["Bloquear Corte &amp; Substituir por Galho Caido / Estoque Mu\n(ERR_MOTHER_TREE_SANCTUARY_VETO)"]
+    B -- "Aprovado" --> D{"Coleta <= 2.500 bp E Duplo Ensaio Limpo\n(amatoxina == 0 ng, metais < 100 ppb)?"}
+    D -- "Teto / Toxina" --> E["Mudar Trecho para RESTING_FOR_WILDLIFE\nOU Quarentenar Biomassa no Cenario Mu"]
+    D -- "Aprovado" --> F["Secar Madeira na Estufa Solar/Theta (<= 1.200 / 800 bp)\nLiberar Farmacia Viva 2-de-2 &amp; Auditar Infiltracao (>= 7.500 bp)"]
+    F --> G["Verificar Vazao Ecologica >= 8.000 bp &amp; Voltar a 94% DORMANT"]
+```
+
+```xml
+<bpmn:process id="EtaCoppiceStillwaterAndDualAssayProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_EtaCoppiceOrStillwater" name="Receber CoppiceDormancyHarvestAndKilnAuditIntent ou StillwaterSpongeInfiltrationAndApothecaryReleaseIntent"/>
+  <bpmn:serviceTask id="Task_ValidateEtaShaclAndSanctuary" name="Validar eta:CoppiceStillwaterAndApothecaryShape: motherTreeSanctuaryOverlapCount == 0, soilDormancyTempMaxMk &lt;= 278150, basalAreaNetGrowthMinBp &gt;= 2000 &amp; waterShutoffOrPrivatizationBanned == true"/>
+  <bpmn:exclusiveGateway id="Gw_ForagingAndAssayGate" name="Coleta &lt;= 2.500 bp, Duplo Ensaio &gt;= 2 &amp; Amatoxina == 0 ng?"/>
+  <bpmn:serviceTask id="Task_RestPatchOrQuarantine" name="Alterar Trecho para RESTING_FOR_WILDLIFE OU Enviar Biomassa Contaminada para Quarentena Mu (ERR_FORAGING_CAP_OR_TOXIN_VETO)"/>
+  <bpmn:serviceTask id="Task_SolarKilnAndApothecaryRelease" name="Curar Madeira em Estufa Solar/Theta (&lt;= 1.200 bp / 800 bp), Liberar Farmacia Viva 2-de-2 &amp; Cravar Plaqueta Inox de Linhagem"/>
+  <bpmn:serviceTask id="Task_VerifyStillwaterFlowAndDormant" name="Auditar Infiltracao Agua Serena &gt;= 7.500 bp, Resfriamento &gt;= 3.000 mK &amp; Vazao &gt;= 8.000 bp; Retornar para 94% DORMANT"/>
+  <bpmn:endEvent id="End_WatershedAndForestRegenerated" name="Madeira/Farmacia Certificada &amp; Solo-Esponja em Regeneracao"/>
+  <bpmn:sequenceFlow id="Flow_E1" sourceRef="Start_EtaCoppiceOrStillwater" targetRef="Task_ValidateEtaShaclAndSanctuary"/>
+  <bpmn:sequenceFlow id="Flow_E2" sourceRef="Task_ValidateEtaShaclAndSanctuary" targetRef="Gw_ForagingAndAssayGate"/>
+  <bpmn:sequenceFlow id="Flow_E3_Block" sourceRef="Gw_ForagingAndAssayGate" targetRef="Task_RestPatchOrQuarantine"/>
+  <bpmn:sequenceFlow id="Flow_E4_Pass" sourceRef="Gw_ForagingAndAssayGate" targetRef="Task_SolarKilnAndApothecaryRelease"/>
+  <bpmn:sequenceFlow id="Flow_E5_EndA" sourceRef="Task_RestPatchOrQuarantine" targetRef="End_WatershedAndForestRegenerated"/>
+  <bpmn:sequenceFlow id="Flow_E6_Flow" sourceRef="Task_SolarKilnAndApothecaryRelease" targetRef="Task_VerifyStillwaterFlowAndDormant"/>
+  <bpmn:sequenceFlow id="Flow_E7_EndB" sourceRef="Task_VerifyStillwaterFlowAndDormant" targetRef="End_WatershedAndForestRegenerated"/>
+</bpmn:process>
 ```

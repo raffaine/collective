@@ -92,3 +92,35 @@ Exibe o score de 5 pilares $\mathcal{F}_{\mathrm{node}} \in [0, 10.000\,\mathrm{
 | **Teto de Metais Pesados** | `heavyMetalMaxPpb` ($\mathrm{ppb}$) | $14\,\mathrm{ppb}$ ($< 100\,\mathrm{ppb}$) | $14\,\mathrm{ppb}$ ($< 100\,\mathrm{ppb}$) | $< 100\,\mathrm{ppb}$ (ensaio 2-de-2) |
 | **Volume da Pilha de Madeira** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $4{,}20\,\mathrm{m}^3$ ($4.200.000\,\mathrm{cm}^3$) | $148.3\,\mathrm{ft}^3$ ($4,200,000\,\mathrm{cm}^3$) | Vinculado a `MaterialStockLotV50` |
 | **Massa da Pilha de Madeira** | `transportMassMg` ($\mathrm{mg}$) | $2.940{,}0\,\mathrm{kg}$ ($2{,}94 \times 10^9\,\mathrm{mg}$) | $6,481.6\,\mathrm{lb}$ ($2.94 \times 10^9\,\mathrm{mg}$) | Verificado contra carreta do `Beta` |
+
+
+---
+
+## 4. Prancha do Aprofundamento `v3.5`: *Console de Campo Água Serena & Talhadia* (`/l6/eta/stillwater-console`)
+
+Disponível offline em tablets E-Ink de baixo consumo em talhões, estufas solares e mutirões de córregos, **`/l6/eta/stillwater-console`** conecta `CoppiceRotationalYieldAndKilnCureLedgerV50` e `StillwaterWatershedHealingAndSoilSpongeLedgerV50` em uma prancha calma fenológica e hidrológica:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-ETA] CONSOLE AGUA SERENA & TALHADIA (/l6/eta/stillwater-console)        |
++------------------------------------------------------------------------------+
+| TALHADIA : CoppiceRotationalYieldAndKilnCureLedgerV50 | Talhao: B4 (Ano 10)  |
+| BACIA    : StillwaterWatershedHealingAndSoilSpongeLedgerV50 | Dormente: 94%  |
++------------------------------------------------------------------------------+
+| 1. SANTUARIO ARVORES-MAE & ESTUFA SOLAR DE TALHADIA                          |
+|    Sobreposicao Arvores-Mae      : 0 (VETO INVIOLAVEL ATIVO)                 |
+|    Sonda Dormencia Raiz          : 276.400 mK (<= 278.150 mK DORMENTE VERDE) |
+|    Crescimento Area Basal        : +2.450 bp (>= +2.000 bp) | Safra: 35 m3   |
+|    Estufa Solar (Calor Theta)    : 1.140 bp Estrutural / 780 bp Luteria [OK] |
+| 2. HIDROLOGIA SOLO-ESPONJA AGUA SERENA & BIODIVERSIDADE                      |
+|    Infiltracao Chuvas : 8.100 bp (>= 7.500 bp) | Recarga Aquifero: POSITIVA  |
+|    Vazao Ecologica    : 8.600 bp (>= 8.000 bp) | Resfriamento    : -3.400 mK |
+|    Corregos Renaturalizados      : ATIVO | Macroinvertebrados/Anfibios: ALTA |
+| 3. COLETA ETICA 1-EM-4 & FARMACIA VIVA 2-DE-2                                |
+|    Cota de Coleta Silvestre  : 1.850 bp (<= 2.500 bp Teto) [ABERTO]          |
+|    Duplo Ensaio (2/2)        : Amatoxina 0 ng | Metais 38 ppb (< 100 ppb)    |
+|    Trafico Fauna / Exoticos  : BANIDO | Privatizacao da Agua: BANIDA         |
++------------------------------------------------------------------------------+
+| [ AUTORIZAR CORTE INVERNO ] [ LIBERAR ESTUFA ] [ ASSINAR 2/2 FARMACIA VIVA ] |
++------------------------------------------------------------------------------+
+```

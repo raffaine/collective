@@ -51,3 +51,24 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{rege
 | **2. Anomalia de Inverno Quente ($T_{\mathrm{soil}} = 281.650\,\mathrm{mK}$ / $8{,}5\,^\circ\mathrm{C}$)** | Temperatura radicular permanece em $8{,}5\,^\circ\mathrm{C}$ (`> 278.150 mK`), indicando fluxo ativo de seiva nas cepas de talhadia. | Máquina de estado 94%-`DORMANT` permanece adormecida; cortes de talhadia ficam bloqueados até a chegada da verdadeira dormência da seiva, prevenindo apodrecimento de cerne nas vigas. |
 | **3. Contaminação por Cogumelo Tóxico Semelhante em Cesto Colhido** | Cesto de cogumelos silvestres apresenta traço de *Amanita* (`amatoxinConcentrationNg == 45 ng > 0 ng`) na bancada da Farmácia Viva. | Lousa de Ensaio Duplo dispara **Bloqueio Rígido Nível 3**, trava a impressão de rótulos, envia o lote para destruição térmica no `Scenario Mu` e emite alerta educativo de identificação. |
 | **4. Pico de Coleta Comunitária de Frutos de Juçara** | 28 vizinhos e hóspedes Via 4 colhem frutos de juçara na Mancha A2 até a colheita acumulada atingir `2.500 bp` ($25{,}0\%$). | Caderno GIS Offline transiciona a Mancha A2 para `RESTING_FOR_WILDLIFE`, encerrando novas coletas silvestres naquela mancha e guiando os coletores para as aléias cultivadas do SAF de 7 estratos. |
+
+
+---
+
+## 5. Matemática Inteira Exata de 64 Bits `v3.5`: Rendimento Silvícola, Coleta `1-em-4` e Solo-Esponja *Água Serena*
+
+### 5.1 Crescimento Líquido de Área Basal e Teto de Coleta Silvestre `1-em-4`
+
+Para provar no Livro-Contábil que cada colheita amplia o capital florestal vivo em vez de exauri-lo, a Camada 5 avalia a área basal e a coleta silvestre estritamente em pontos-base inteiros de 64 bits:
+
+$$G_{\mathrm{basal,bp}} = \left\lfloor \frac{10{,}000 \cdot (A_{\mathrm{post,cm2}} - A_{\mathrm{prev,cm2}})}{A_{\mathrm{prev,cm2}}} \right\rfloor \ge 2{,}000\,\mathrm{bp}, \qquad Q_{\mathrm{forage,bp}} = \left\lfloor \frac{10{,}000 \cdot N_{\mathrm{harvested}}}{N_{\mathrm{observed}}} \right\rfloor \le 2{,}500\,\mathrm{bp}$$
+
+* **Exemplo Auditável (Gleba Sintrópica e de Talhadia Rotacional de `10 ha`):**
+  1. `Santuários de Árvores-Mãe` travam `3 ha` (`3.000 bp`) em perpetuidade (`motherTreeSanctuaryOverlapCount == 0`).
+  2. Os `7 ha` restantes operam em `10` talhões escalonados de `0,7 ha` em ciclo de `10 anos` (acácia, castanheira, eucalipto-manejo ou nativas rebrotantes), cortando apenas um talhão em dormência por ano (`<= 278.150 mK`).
+  3. A área basal viva cresce `+2.450 bp` líquidos na década, suprindo `~35 m3/ano` (`35.000.000 cm3`) de madeira estrutural seca em estufa solar (`<= 1.200 bp`) para `Scenario Xi`/`Alpha` e taninos vegetais (`0 mg Cr(VI)`) para `Scenario Nu`.
+
+### 5.2 Matemática Hidrológica do Solo-Esponja *Água Serena* (*Terra Preta* `Mu` + `Eta`)
+
+Cada ganho de `+100 bp` (`+1%`) em matéria orgânica do solo via composto-biochar (`Cenário Mu`) e cobertura sintrópica acrescenta cerca de **`185.000 L/ha`** (`185 m3/ha`) de retenção de água da chuva:
+* Em uma gleba de `10 ha` elevando a matéria orgânica em `+300 bp` (`+3%`) com curvas de nível e barraginhas de contenção, o solo retém **`5.550.000 L`** (`5.550 m3`) por grande tempestade — sustentando `slowSpreadSinkInfiltrationTargetBp >= 7500`, preservando `instreamEcologicalFlowFloorBp >= 8000` na estiagem e resfriando o microclima em `>= 3.000 mK` (`>= 3,0 °C`).

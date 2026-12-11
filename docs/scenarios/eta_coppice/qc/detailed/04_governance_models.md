@@ -52,3 +52,24 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{rege
 | **2. Redoux hivernal de janvier ($T_{\mathrm{sol}} = 281\,650\,\mathrm{mK}$ / `8,5 °C`)** | Durant un redoux inhabituel, la température racinaire demeure à `8,5 °C` (`> 278 150 mK`), signe d'une reprise de montée de sève. | La machine à états `94 % DORMANT` reste en veille ; les coupes rotatives hors chablis restent verrouillées jusqu'au retour du gel racinaire, protégeant le bois contre le bleuissement et la pourriture fongique. |
 | **3. Contamination toxique dans un panier de champignons cueillis** | Un panier sauvage contient un spécimen d'*Amanita* suspect (`amatoxinConcentrationNg == 45 ng > 0 ng`) au banc d'apothicairerie. | L'Ardoise à double essai déclenche un **Blocage dur de Palier 3**, bloque l'impression d'étiquettes, met le lot en quarantaine pour destruction thermique haute température au `Scénario Mu` et émet une alerte pédagogique d'identification. |
 | **4. Afflux de cueillette de petits fruits nordiques par le voisinage** | `28` voisins et invités Voie 4 cueillent amélanches et camerises sauvages à la Station A2 jusqu'à atteindre `2 500 bp` (`25,0 %`). | Le Carnet SIG hors ligne fait basculer la Station A2 vers `RESTING_FOR_WILDLIFE`, ferme toute cueillette sauvage supplémentaire sur cette station et dirige les cueilleurs vers les allées cultivées à 7 strates. |
+
+
+---
+
+## 5. Mathématiques Entières 64 Bits `v3.5` : Rendement Sylvicole, Cueillette `1-sur-4` et Sol-Éponge *Eau Calme*
+
+### 5.1 Croissance Nette de Surface Terrière et Plafond de Cueillette `1-sur-4`
+
+Pour démontrer dans *Le Grand Livre Thermodynamique* que chaque récolte accroît le capital forestier vivant, la Couche 5 évalue la surface terrière et la cueillette sauvage en points de base entiers 64 bits :
+
+$$G_{\mathrm{basal,bp}} = \left\lfloor \frac{10{,}000 \cdot (A_{\mathrm{post,cm2}} - A_{\mathrm{prev,cm2}})}{A_{\mathrm{prev,cm2}}} \right\rfloor \ge 2{,}000\,\mathrm{bp}, \qquad Q_{\mathrm{forage,bp}} = \left\lfloor \frac{10{,}000 \cdot N_{\mathrm{harvested}}}{N_{\mathrm{observed}}} \right\rfloor \le 2{,}500\,\mathrm{bp}$$
+
+* **Exemple Auditable (Parcelle Syntropique et de Taillis de `10 ha`) :**
+  1. Les `Sanctuaires d'Arbres-Mères` verrouillent `3 ha` (`3 000 bp`) à perpétuité (`motherTreeSanctuaryOverlapCount == 0`).
+  2. Les `7 ha` restants fonctionnent en `10` parcelles rotatives de `0,7 ha` sur un cycle de `10 ans` (robinier, châtaignier, érable, saule), avec une seule coupe en dormance hivernale par an (`<= 278 150 mK`).
+  3. La surface terrière sur pied progresse de `+2 450 bp` nets sur la décennie tout en livrant `~35 m3/an` (`35 000 000 cm3`) de bois séché au solaire (`<= 1 200 bp`) vers `Scenario Xi`/`Alpha` et des tanins végétaux (`0 mg Cr(VI)`) vers `Scenario Nu`.
+
+### 5.2 Mathématiques du Sol-Éponge *Eau Calme* (*Terra Preta* `Mu` + `Eta`)
+
+Chaque gain de `+100 bp` (`+1 %`) de matière organique du sol via compost-biochar (`Scénario Mu`) et paillis syntropique ajoute environ **`185 000 L/ha`** (`185 m3/ha`) de capacité de rétention pluviale :
+* Sur `10 ha` gagnant `+300 bp` (`+3 %`) de matière organique avec baissières en courbe de niveau et seuils inspirés du castor, le sol stocke **`5 550 000 L`** (`5 550 m3`) par épisode pluvieux majeur — atteignant `slowSpreadSinkInfiltrationTargetBp >= 7500`, maintenant `instreamEcologicalFlowFloorBp >= 8000` en étiage et rafraîchissant les berges de `>= 3 000 mK` (`>= 3,0 °C`).

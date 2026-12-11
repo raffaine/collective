@@ -222,3 +222,112 @@ Closes the loop from `Scenario Beta`'s ***Wellspring*** self-reliance (`/l6/beta
 | **Tier 1: Automatic Parametric Scaling** | Fluctuation in solar-thermal insolation or `Scenario Theta` foundry waste-heat supply to the lumber dehumidification kilns, or seasonal shift into spring avian nesting (`avianNestingAcousticCeilingCb <= 650`). | Modulates heat-pump dehumidifier duty cycles to prevent timber case-hardening or checking while holding target cure curve ($\le 1{,}200\,\mathrm{bp}$ / $\le 800\,\mathrm{bp}$), and throttles electric sawmill/winch acoustic output to $\le 650\,\mathrm{cBC}$ during nesting windows. |
 | **Tier 2: Windfall Salvage & Coppice Species Substitution** | `Scenario Xi` or `Scenario Alpha` requests structural beams from a coppice parcel whose net basal growth is near the $+2{,}000\,\mathrm{bp}$ floor, or a wild-foraging patch hits its $2{,}500\,\mathrm{bp}$ (`RESTING_FOR_WILDLIFE`) ceiling. | Substitutes storm-felled windfall salvage logs (`Scenario Upsilon` blowdown recovery) or cured black locust/eucalyptus poles from an adjacent high-growth parcel (`storageVolumeCm3`, `transportMassMg`), or redirects foragers to a cultivated 7-strata agroforestry guild alley. |
 | **Tier 3: True-Constraint Hard-Block & Upward L6 Semantic Diff** | 1. Any `HeavyTimberAndCoppiceIntent` polygon intersects a Mother-Tree Sanctuary (`motherTreeSanctuaryOverlapCount > 0`).<br/>2. Soil temperature $> 278{,}150\,\mathrm{mK}$ ($5.0^\circ\mathrm{C}$ active sap flow) or basal growth $< +2{,}000\,\mathrm{bp}$.<br/>3. Wild foraging $> 2{,}500\,\mathrm{bp}$ or apothecary batch with `amatoxinConcentrationNg > 0`, `heavyMetalMaxPpb >= 100`, or `< 2` assay signatures. | **1. Immediate Hardware Lockout & Batch Quarantine:** Rejects the harvest with `ERR_MOTHER_TREE_SANCTUARY_VETO`, keeps electric sawmill/chainsaw `BBS+` LOTO contactors locked, closes the foraging patch, or quarantines the unverified botanical/fungal lot.<br/>**2. Upward Layer 6 Semantic Diff:** Decompiles the exact ecological or toxicological violation onto the Offline GIS Fieldbook and Apothecary Slate. |
+
+
+---
+
+## 4. `v3.5` Deep Dive Intents: Dormancy Coppice Kiln Audit & *Stillwater* Watershed/Apothecary Release (`CoppiceDormancyHarvestAndKilnAuditIntent` & `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent`)
+
+All `v3.5` silvicultural and hydrology payloads enforce `@vocab: null` closure and pure 64-bit signed integer SI arithmetic (`floats == []`).
+
+### 4.1 `CoppiceDormancyHarvestAndKilnAuditIntent` (Zero Sanctuary Overlap, Dormancy Gate, Basal Growth & Solar Kiln Equilibrium)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "eta": "https://w3id.org/collective/v1/eta#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "coupeParcelId": "col:coupeParcelId",
+    "motherTreeSanctuaryOverlapCount": "col:motherTreeSanctuaryOverlapCount",
+    "soilDormancyTempMaxMk": "col:soilDormancyTempMaxMk",
+    "basalAreaNetGrowthMinBp": "col:basalAreaNetGrowthMinBp",
+    "kilnTargetMoistureMaxBp": "col:kilnTargetMoistureMaxBp",
+    "kilnMeasuredMoistureBp": "col:kilnMeasuredMoistureBp",
+    "thetaWasteHeatKilnAssisted": "col:thetaWasteHeatKilnAssisted",
+    "wildForagingQuotaMaxBp": "col:wildForagingQuotaMaxBp",
+    "amatoxinConcentrationNg": "col:amatoxinConcentrationNg",
+    "dualAssaySignatoriesCount": "col:dualAssaySignatoriesCount",
+    "slowSpreadSinkInfiltrationTargetBp": "col:slowSpreadSinkInfiltrationTargetBp",
+    "instreamEcologicalFlowFloorBp": "col:instreamEcologicalFlowFloorBp",
+    "waterShutoffOrPrivatizationBanned": "col:waterShutoffOrPrivatizationBanned",
+    "wildPoachingAndExoticPetTradeBanned": "col:wildPoachingAndExoticPetTradeBanned",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:c109af10-bcde-4def-9567-112233445621",
+  "intentType": "CoppiceDormancyHarvestAndKilnAuditIntent",
+  "ledgerType": "CoppiceRotationalYieldAndKilnCureLedgerV50",
+  "coupeParcelId": "COPPICE_PARCEL_B4_LOCUST_CHESTNUT_YEAR10",
+  "motherTreeSanctuaryOverlapCount": 0,
+  "soilDormancyTempMaxMk": 276400,
+  "basalAreaNetGrowthMinBp": 2450,
+  "kilnTargetMoistureMaxBp": 1200,
+  "kilnMeasuredMoistureBp": 1140,
+  "thetaWasteHeatKilnAssisted": true,
+  "wildForagingQuotaMaxBp": 1850,
+  "amatoxinConcentrationNg": 0,
+  "dualAssaySignatoriesCount": 2,
+  "slowSpreadSinkInfiltrationTargetBp": 8100,
+  "instreamEcologicalFlowFloorBp": 8600,
+  "waterShutoffOrPrivatizationBanned": true,
+  "wildPoachingAndExoticPetTradeBanned": true,
+  "storageVolumeCm3": 35000000,
+  "transportMassMg": 24500000000
+}
+```
+
+### 4.2 `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent` (*Stillwater* Keyline Sponge Hydrology & 2-of-2 Dual-Assay Release)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "eta": "https://w3id.org/collective/v1/eta#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "watershedBasinCode": "col:watershedBasinCode",
+    "motherTreeSanctuaryOverlapCount": "col:motherTreeSanctuaryOverlapCount",
+    "soilDormancyTempMaxMk": "col:soilDormancyTempMaxMk",
+    "basalAreaNetGrowthMinBp": "col:basalAreaNetGrowthMinBp",
+    "wildForagingQuotaMaxBp": "col:wildForagingQuotaMaxBp",
+    "amatoxinConcentrationNg": "col:amatoxinConcentrationNg",
+    "heavyMetalMaxPpb": "col:heavyMetalMaxPpb",
+    "dualAssaySignatoriesCount": "col:dualAssaySignatoriesCount",
+    "slowSpreadSinkInfiltrationTargetBp": "col:slowSpreadSinkInfiltrationTargetBp",
+    "instreamEcologicalFlowFloorBp": "col:instreamEcologicalFlowFloorBp",
+    "riparianCanopyAndSoilSpongeCoolingDeltaMk": "col:riparianCanopyAndSoilSpongeCoolingDeltaMk",
+    "aquiferNetPositiveRechargeVerified": "col:aquiferNetPositiveRechargeVerified",
+    "culvertedStreamDaylightingOrWetlandRestorationActive": "col:culvertedStreamDaylightingOrWetlandRestorationActive",
+    "waterShutoffOrPrivatizationBanned": "col:waterShutoffOrPrivatizationBanned",
+    "wildPoachingAndExoticPetTradeBanned": "col:wildPoachingAndExoticPetTradeBanned",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:c21ab021-cdef-4ef0-a678-223344556732",
+  "intentType": "StillwaterSpongeInfiltrationAndApothecaryReleaseIntent",
+  "ledgerType": "StillwaterWatershedHealingAndSoilSpongeLedgerV50",
+  "watershedBasinCode": "STILLWATER_BASIN_TIETE_HEADWATERS_01",
+  "motherTreeSanctuaryOverlapCount": 0,
+  "soilDormancyTempMaxMk": 276400,
+  "basalAreaNetGrowthMinBp": 2450,
+  "wildForagingQuotaMaxBp": 1850,
+  "amatoxinConcentrationNg": 0,
+  "heavyMetalMaxPpb": 38,
+  "dualAssaySignatoriesCount": 2,
+  "slowSpreadSinkInfiltrationTargetBp": 8100,
+  "instreamEcologicalFlowFloorBp": 8600,
+  "riparianCanopyAndSoilSpongeCoolingDeltaMk": 3400,
+  "aquiferNetPositiveRechargeVerified": true,
+  "culvertedStreamDaylightingOrWetlandRestorationActive": true,
+  "waterShutoffOrPrivatizationBanned": true,
+  "wildPoachingAndExoticPetTradeBanned": true,
+  "storageVolumeCm3": 120000,
+  "transportMassMg": 95000000
+}
+```

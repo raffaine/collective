@@ -38,3 +38,54 @@ Em ambos os domínios acoplados (`EtaSyntropicCoppiceAndKilnNode` e `EtaForestAp
 ## 4. Desmontagem Limpa no Descomissionamento (Zeragem `< 100 ms`)
 
 Quando um `NodeDecommissionIntent` atinge o **Portão 6** (após travar todos os talhões florestais em status perpétuo de Santuário da Árvore-Mãe / `RPPN`, transferir as máquinas de estado 94%-`DORMANT` das cepas de talhadia para uma guilda Eta/Phi pareada, concluir a cura das pilhas da estufa solar e liquidar o Livro-Contábil L3 a `0 BCC`), o daemon `l6_l7.sock` desvincula todos os webhooks externos ($\Phi_t = 0$), e o `col-kmsd` executa uma zeragem criptográfica determinística em `< 100 ms` de todas as chaves privadas `Ed25519`/`X25519` do nó.
+
+
+---
+
+## 5. Lista de Materiais `v3.5` Estágio I: Talhadia, Estufa Solar, Farmácia Viva e Hidrologia *Água Serena*
+
+Um bosque de bairro ou núcleo de bacia Estágio I (`2–10 ha`) implanta silvicultura regenerativa, secagem solar de madeira, duplo ensaio apotecário e cura de bacias com equipamentos acessíveis e reparáveis:
+
+| Componente | Especificação Estágio I de Prateleira | Papel Ecológico e de Engenharia |
+| :--- | :--- | :--- |
+| **Kit Elétrico de Baixo Impacto Florestal** | Motosserra a bateria (`<= 650 cB` respeitando nidificação) + guincho cabrestante + arco de arraste com rodas | Retira varas de talhadia em dormência sem compactar o solo nem vazar óleo dois tempos em nascentes. |
+| **Estufa Solar de Desumidificação de Madeira** | Estufa isolada de `20 m3` em policarbonato/madeira + coletor solar + bomba de calor + medidor de umidade | Seca madeira *Kigumi* a `<= 1.200 bp` e madeira de luteria a `<= 800 bp`, podendo usar calor residual do `Cenário Theta`. |
+| **Sondas LoRa de Fenologia e Hidrologia *Água Serena*** | Sondas LoRa solares de solo (`mK`), piezômetros de lençol e régua ultrassônica de córrego | Mantém `94%` dos fluxos silenciosamente em `DORMANT`, acordando guardiões só na dormência (`<= 278.150 mK`) ou vazão baixa (`< 8.000 bp`). |
+| **Bancada Úmida de Farmácia Viva 2-de-2** | Microscópio digital, fitas de micotoxina (`amatoxina == 0 ng`), telas de secagem, ligação para triagem `XRF` | Permite dupla assinatura de pureza (`< 100 ppb` metais) para `Gamma`, `Chi` e testes gratuitos `Via 4`. |
+| **Obras em Curva de Nível e Plaquetas de Linhagem** | Nível pé-de-galinha / laser, viveiro de vetiver/salgueiro e plaquetas inox QR de tora | Constrói valas de infiltração, barraginhas e rastreabilidade multidecadal da touceira à viga. |
+
+---
+
+## 6. Paridade Tri-Jurisdicional: Silvicultura Sustentável, Áreas Úmidas e Reembolso Fiscal `85%` no Québec (`FR-CA`)
+
+Ao lado do arcabouço brasileiro (`RPPN Lei nº 9.985/2000`, isenção `100%` `ITR` `Lei nº 9.393/1996`, `Lei de Sementes 10.711/2003`) e norte-americano (`UCEA`), o Cenário Eta registra a paridade quebequense:
+
+| Instrumento Jurídico (Québec / Canadá) | Base Estatutária | Papel Operacional no Cenário Eta |
+| :--- | :--- | :--- |
+| **Producteur forestier reconnu (Reembolso 85%)** | **RLRQ c. A-18.1 (`LADTF`, arts. 130–137)** | Reembolsa até **`85%` dos impostos territoriais** em bosques manejados (`>= 4 ha`) — análogo à isenção brasileira de `ITR` em `RPPN`, reduzindo diretamente `T_annual` no `Cenário Omega`. |
+| **Conservação de Áreas Úmidas e Hídricas** | **LCMHH / LQE (`RLRQ c. Q-2`)** | Protege legalmente várzeas *Água Serena*, córregos renaturalizados e `Santuários de Árvores-Mãe` contra drenagem ou corte raso. |
+| **Proteção Agrícola e Agrofloresta** | **LPTAA (`RLRQ c. P-41.1`)** | Blinda agroflorestas de 7 estratos e silvipastagem contra loteamento especulativo. |
+| **Anticaça e Espécies Ameaçadas** | **RLRQ c. E-12.01 & `CITES` / `MELCCFP`** | Sustenta `wildPoachingAndExoticPetTradeBanned == true` e transferências a santuários credenciados no `Cenário Omicron` *Wildkin* (análogo ao `IBAMA`/`CETAS`). |
+
+---
+
+## 7. Seis Manuais Reais de Agrofloresta, Farmácia Viva e Bacias *Água Serena* (`WOOD-01`..`WOOD-06`)
+
+1. **`WOOD-01` — Inverno Quente Atrasa a Dormência de Seiva (`> 278.150 mK`):**
+   * *Gatilho:* Anomalia climática mantém o solo acima de `278.150 mK` (`5,0 °C`) no auge do inverno.
+   * *Resposta Determinística:* Manter bloqueado o corte de talhadia viva; substituir automaticamente por madeira de queda natural de vento ou vigas Nível 1 do `Cenário Mu` (`Substituição BPMN Nível 2`), preservando as touceiras vivas.
+2. **`WOOD-02` — Queda de Árvore por Tempestade Dentro ou ao Lado de um `Santuário de Árvores-Mãe`:**
+   * *Gatilho:* Ventos fortes derrubam uma árvore madura dentro do santuário.
+   * *Resposta Determinística:* Deixar troncos caídos intactos no santuário como berçário fúngico e abrigo de fauna; apenas galhos que obstruam corredor de combate a incêndio (`Cenário Upsilon`) são desdobrados sob supervisão dos anciãos (`Cenário Phi`), com zero corte de árvores vivas.
+3. **`WOOD-03` — Trecho de Coleta Silvestre Atinge `2.500 bp` (Teto 1-em-4) no Meio da Safra:**
+   * *Gatilho:* Coletas acumuladas alcançam `25%` da abundância observada de cogumelos ou frutos nativos.
+   * *Resposta Determinística:* Alternar automaticamente o trecho para `RESTING_FOR_WILDLIFE` em todos os cadernos offline `Eta` e `Wanderer`, redirecionando a demanda culinária para toras cultivadas de shiitake e canteiros perenes.
+4. **`WOOD-04` — Duplo Ensaio Detecta Metais Pesados (`>= 100 ppb`) ou Espécie Fúngica Ambígua:**
+   * *Gatilho:* Um dos dois guardiões sinaliza excesso de metal pesado ou dúvida taxonômica (risco de amatoxina).
+   * *Resposta Determinística:* Bloqueio imediato (exige unanimidade 2-de-2); zero entrada em cozinhas `Gamma` ou clínica `Chi`; rotear a biomassa contaminada para fitoextração `TAINTED_HEAVY_METAL_ASH` no `Cenário Mu` e mapear o solo afetado.
+5. **`WOOD-05` — Tromba d'Água Ameaçando Encostas Urbanas Íngremes (`BIOME-02` / *Água Serena*):**
+   * *Gatilho:* Chuva extrema ameaça saturação de encosta e enxurradas.
+   * *Resposta Determinística:* Renques de vetiver em contorno, barraginhas de bambu e degraus de infiltração desaceleram e desviam o pico para cisternas *Nascente* / `Upsilon`, enquanto sensores LoRa registram atenuação de pico no `Cenário Iota`.
+6. **`WOOD-06` — Seca Prolongada Ameaça o Piso de Vazão Ecológica Fluvial (`< 8.000 bp`):**
+   * *Gatilho:* A régua do rio aproxima-se do piso ecológico de `8.000 bp`.
+   * *Resposta Determinística:* Pausar automaticamente todas as captações não essenciais (`ERR_WATERSHED_FLOW_BREACH_VETO`); sustentar mudas jovens apenas via cobertura morta, umidade do solo-esponja *Terra Preta* (`Mu`) e efluente de raízes filtrantes, ativando ajuda mútua de seca do `Cenário Upsilon`.

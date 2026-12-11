@@ -94,3 +94,35 @@ Displays:
 | **Heavy-Metal Ceiling** | `heavyMetalMaxPpb` ($\mathrm{ppb}$) | $14\,\mathrm{ppb}$ ($< 100\,\mathrm{ppb}$) | $14\,\mathrm{ppb}$ ($< 100\,\mathrm{ppb}$) | $< 100\,\mathrm{ppb}$ (2-of-2 assay) |
 | **Timber Stack Volume** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $4{,}20\,\mathrm{m}^3$ ($4.200.000\,\mathrm{cm}^3$) | $148.3\,\mathrm{ft}^3$ ($4,200,000\,\mathrm{cm}^3$) | Linked to `MaterialStockLotV50` |
 | **Timber Stack Transport Mass** | `transportMassMg` ($\mathrm{mg}$) | $2.940{,}0\,\mathrm{kg}$ ($2{,}94 \times 10^9\,\mathrm{mg}$) | $6,481.6\,\mathrm{lb}$ ($2.94 \times 10^9\,\mathrm{mg}$) | Checked against `Beta` trailer limit |
+
+
+---
+
+## 4. `v3.5` Deep Dive Fieldbook: *Stillwater & Coppice Watershed Field Console* (`/l6/eta/stillwater-console`)
+
+Available offline on low-power E-Ink tablets across woodlots, solar kilns, and creek restoration sites, **`/l6/eta/stillwater-console`** binds `CoppiceRotationalYieldAndKilnCureLedgerV50` and `StillwaterWatershedHealingAndSoilSpongeLedgerV50` into one calm phenological and watershed console:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-ETA] STILLWATER & COPPICE FIELD CONSOLE (/l6/eta/stillwater-console)    |
++------------------------------------------------------------------------------+
+| COPPICE   : CoppiceRotationalYieldAndKilnCureLedgerV50 | Coupe: B4 (Year 10) |
+| WATERSHED : StillwaterWatershedHealingAndSoilSpongeLedgerV50 | Dormant: 94%  |
++------------------------------------------------------------------------------+
+| 1. MOTHER-TREE SANCTUARY & ROTATIONAL COPPICE KILN                           |
+|    Mother-Tree Sanctuary Overlap : 0 (INVIOLABLE VETO ACTIVE)                |
+|    Root-Zone Dormancy Probe      : 276,400 mK (<= 278,150 mK DORMANT GREEN)  |
+|    Net Basal-Area Growth         : +2,450 bp (>= +2,000 bp) | Yield: 35 m3   |
+|    Solar Kiln (Theta Heat Assist): 1,140 bp Structural / 780 bp Tonewood [OK]|
+| 2. STILLWATER SLOW-SPREAD-SINK HYDROLOGY & BIODIVERSITY                      |
+|    Storm Infiltration : 8,100 bp (>= 7,500 bp) | Aquifer Recharge: +NET POS  |
+|    Instream Flow Floor: 8,600 bp (>= 8,000 bp) | Canopy Cooling : -3,400 mK  |
+|    Daylighted Stream & Wetlands  : ACTIVE | Benthic/Amphibian Index: RISING  |
+| 3. 1-IN-4 ETHICAL FORAGING & 2-OF-2 FOREST APOTHECARY                        |
+|    Wild Foraging Patch Quota : 1,850 bp (<= 2,500 bp Cap) [OPEN]             |
+|    Dual-Assay Release (2/2)  : Amatoxin 0 ng | Heavy Metals 38 ppb (< 100)   |
+|    Wildlife Poaching / Exotic Trade: BANNED | Water Privatization: BANNED    |
++------------------------------------------------------------------------------+
+| [ AUTHORIZE WINTER COUPE ] [ RELEASE KILN STACK ] [ SIGN 2/2 APOTHECARY ]    |
++------------------------------------------------------------------------------+
+```

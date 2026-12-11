@@ -33,3 +33,16 @@ Alors que le [README principal du Scénario Êta](../README.md) expose la vision
 | **Module 04** | [04_governance_models.md](./04_governance_models.md) | **Gouvernance multi-échelle, $V_i(t) = 1 + R_i(t)$, personnalité de la forêt ($F_{\mathrm{eco}}$) et équilibre `94 % DORMANT` :** Calcul en points de base du verger individuel ($N_s = 1$) aux guildes de bassin versant ($N_s > R_i(t) + 2$), planchers immuables (`motherTreeSanctuaryOverlapCount == 0`, `wildForagingQuotaMaxBp <= 2500`, `amatoxinConcentrationNg == 0`), aptitude $\mathcal{F}_{\mathrm{node}}$ et canaris Oasis `10 000` ticks. |
 | **Module 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | **Flux BPMN 2.0 exécutables en Couche 4 et montages inter-scénarios :** Diagrammes Mermaid et XML BPMN 2.0 sans flottants pour le cycle de vie bi-domaine, le montage souche-à-*Kigumi*/lutherie et le montage cueillette 1-sur-4 / apothicairerie 2-sur-2. |
 | **Module 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | **Servitudes de conservation Couche 7 (RLRQ, c. C-61.01 / `art. 1177 C.c.Q.`), remboursement fiscal `MRNF/MAPAQ`, anti-biopiraterie `PCAP®` et libération Stade III :** Pare-feu `l6_l7.sock`, allègement foncier de `85 %` à `100 %`, défense des semences rustiques, monographies `Santé Canada PSN` / `MAPAQ` et libération Stade I$\to$III ($D_t \to 0\,\mathrm{bp}$). |
+
+
+---
+
+## 3. Ajouts de l'Approfondissement d'Ingénierie `v3.5` (Vague D — Biomatériaux et Guérison Hydrologique *Eau Calme*)
+
+Les six modules ci-dessus sont portés à la version **`v3.5`** avec des artefacts directement constructibles d'agroforesterie, de séchage solaire, d'apothicairerie et d'hydrologie :
+* **Module 01 :** `CoppiceRotationalYieldAndKilnCureLedgerV50`, `StillwaterWatershedHealingAndSoilSpongeLedgerV50` et forme W3C `SHACL` `eta:CoppiceStillwaterAndApothecaryShape`.
+* **Module 02 :** Intentions entières `@vocab: null` `CoppiceDormancyHarvestAndKilnAuditIntent` et `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent`.
+* **Module 03 :** Console E-Ink/HTML5 hors ligne ***Console de Terrain Eau Calme & Taillis (`/l6/eta/stillwater-console`)***.
+* **Module 04 :** Mathématiques entières de surface terrière (parcelle `10 ha`), quota `1-sur-4` et rétention hydrique sol-éponge (`~185 000 L/ha` par `+100 bp` de matière organique).
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `EtaCoppiceStillwaterAndDualAssayProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Nomenclature matérielle Stade I (séchoir solaire, sylviculture, hydrologie, apothicairerie), carapace québécoise (`LADTF`/`LCMHH` et remboursement fiscal `85 %` *Producteur forestier reconnu*) et 6 manuels (`WOOD-01`..`WOOD-06`).

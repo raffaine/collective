@@ -51,3 +51,24 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{rege
 | **2. Warm Winter Anomaly ($T_{\mathrm{soil}} = 281{,}650\,\mathrm{mK}$ / $8.5^\circ\mathrm{C}$)** | Multi-day root-zone soil temperature remains at $8.5^\circ\mathrm{C}$ (`> 278,150 mK`), indicating active sap flow in coppice stools. | 94%-`DORMANT` state machine remains asleep; non-windfall rotational coppice cuts stay locked until true sap dormancy arrives, preventing fungal heart-rot in structural timber. |
 | **3. Toxic Look-Alike Mushroom Contamination in Foraged Batch** | A wild-foraged mushroom basket contains a trace *Amanita* specimen (`amatoxinConcentrationNg == 45 ng > 0 ng`) at the Apothecary wet-lab bench. | Dual-Assay Apothecary Slate triggers an immediate **Tier 3 Hard-Block**, locks label printing, quarantines the batch for `Scenario Mu` high-temp thermal destruction, and emits an educational identification alert. |
 | **4. Multi-Neighbor Wild Berry / Juçara Foraging Surge** | 28 neighbors and Pathway 4 guests harvest wild juçara fruit in Stand A2 until cumulative picks reach `2,500 bp` ($25.0\%$). | Offline GIS Fieldbook transitions Stand A2 to `RESTING_FOR_WILDLIFE`, closing further wild picks in that stand and guiding foragers to the cultivated 7-strata agroforestry orchard alleys. |
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Integer Silvicultural Yield, `1-in-4` Foraging & *Stillwater* Soil-Sponge Math
+
+### 5.1 Net Basal-Area Growth & `1-in-4` Wild-Foraging Ceiling
+
+To prove that every harvest increases living forest capital rather than mining it, Layer 5 evaluates stand basal area and wild-foraging harvests strictly in 64-bit integer basis points:
+
+$$G_{\mathrm{basal,bp}} = \left\lfloor \frac{10{,}000 \cdot (A_{\mathrm{post,cm2}} - A_{\mathrm{prev,cm2}})}{A_{\mathrm{prev,cm2}}} \right\rfloor \ge 2{,}000\,\mathrm{bp}, \qquad Q_{\mathrm{forage,bp}} = \left\lfloor \frac{10{,}000 \cdot N_{\mathrm{harvested}}}{N_{\mathrm{observed}}} \right\rfloor \le 2{,}500\,\mathrm{bp}$$
+
+* **Concrete Audit Example (`10-ha` Rotational Coppice & Syntropic Parcel):**
+  1. Permanent `Mother-Tree Sanctuary Polygons` lock `3 ha` (`3,000 bp`) forever (`motherTreeSanctuaryOverlapCount == 0`).
+  2. The remaining `7 ha` operate as `10` staggered `0.7-ha` rotational coupes on a `10-year` black-locust/chestnut/willow cycle, harvesting only one winter-dormant coupe per year (`<= 278,150 mK`).
+  3. Standing canopy basal area grows `+2,450 bp` net across the decade while supplying `~35 m3/yr` (`35,000,000 cm3`) of solar-kilned structural poles and *Kigumi* lumber (`<= 1,200 bp` moisture) to `Scenario Xi`/`Alpha`, plus `0 mg Cr(VI)` bark tannins to `Scenario Nu`.
+
+### 5.2 *Stillwater* Keyline Soil-Sponge Retention Math (`Scenario Mu` *Terra Preta* + `Scenario Eta`)
+
+Each `+100 bp` (`+1%`) gain in topsoil organic matter via `Scenario Mu` biochar-compost and syntropic mulch adds approximately **`185,000 L/ha`** (`185 m3/ha`) of rainwater-holding sponge capacity:
+* Across a `10-ha` watershed parcel raising soil organic matter by `+300 bp` (`+3%`) alongside keyline swales and beaver-mimicry check dams, the land retains **`5,550,000 L`** (`5,550 m3`) of storm water per major rain event—driving `slowSpreadSinkInfiltrationTargetBp >= 7500`, keeping `instreamEcologicalFlowFloorBp >= 8000` through dry summers, and cooling riparian microclimates by `>= 3,000 mK` (`>= 3.0 °C`).

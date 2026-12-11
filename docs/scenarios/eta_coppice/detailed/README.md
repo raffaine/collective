@@ -32,3 +32,16 @@ While the main [Scenario Eta README](../README.md) presents the conceptual visio
 | **Module 04** | [04_governance_models.md](./04_governance_models.md) | **Scale-Adaptive Governance, $V_i(t) = 1 + R_i(t)$, Standing Forest Personhood ($F_{\mathrm{eco}}$) & 94%-`DORMANT` Equilibrium:** Exact basis-point voting math across solo orchards ($N_s = 1$), neighborhood woodlots ($N_s = 2\text{–}8$), and bioregional silviculture guilds ($N_s > R_i(t) + 2$); immutable constitutional floors (`motherTreeSanctuaryOverlapCount == 0`, `wildForagingQuotaMaxBp <= 2500`, `amatoxinConcentrationNg == 0`); 5-pillar fitness $\mathcal{F}_{\mathrm{node}}$; and 10,000-tick Oasis (`Layer 1b`, `0x01`) stress canary. |
 | **Module 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | **Executable Layer 4 BPMN 2.0 Workflows & Cross-Scenario Montages:** Float-free BPMN 2.0 XML and Mermaid diagrams for Dual-Domain Node Lifecycle, the Stool-to-Kigumi & Tonewood Timber Lineage Montage (`CoppiceToKigumiAndTonewoodMontageV50`), and the 1-in-4 Foraging & 2-of-2 Forest Apothecary Montage (`ForestApothecaryAndTanninMontageV50`). |
 | **Module 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | **Layer 7 Conservation Easements (`UCEA` / `RPPN Lei 9.985/2000`), `ITR` Exemption (`Lei 9.393/1996`), Anti-Biopiracy & Stage III Liberation:** Zero-forager-surveillance `l6_l7.sock` firewall, 70–100% land-tax slash via `RPPN`/`UCEA`, defensive open-source seed prior art (`Lei de Sementes 10.711/2003 Art. 8º § 3º`), and Stage I $\to$ III hardware/biological liberation ($D_t \to 0\,\mathrm{bp}$). |
+
+
+---
+
+## 3. `v3.5` Engineering Deep Dive Additions (Wave D Biological Materials & *Stillwater* Watershed Healing)
+
+All six modules above are upgraded to **`v3.5`** with concrete buildable agroforestry, solar lumber curing, apothecary, and hydrology engineering artifacts:
+* **Module 01:** `CoppiceRotationalYieldAndKilnCureLedgerV50`, `StillwaterWatershedHealingAndSoilSpongeLedgerV50` & W3C `SHACL` `eta:CoppiceStillwaterAndApothecaryShape`.
+* **Module 02:** Zero-float `@vocab: null` intents `CoppiceDormancyHarvestAndKilnAuditIntent` & `StillwaterSpongeInfiltrationAndApothecaryReleaseIntent`.
+* **Module 03:** Offline E-Ink/HTML5 ***Stillwater & Coppice Watershed Field Console (`/l6/eta/stillwater-console`)***.
+* **Module 04:** Exact 64-bit integer basal-area growth (`10-ha` worked audit), `1-in-4` foraging cap, and `Terra Preta` soil-sponge retention math (`~185,000 L/ha` per `+100 bp` organic matter).
+* **Module 05:** Executable BPMN 2.0 XML `EtaCoppiceStillwaterAndDualAssayProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Stage I solar-kiln/forestry/hydrology/apothecary hardware BOM, Québec `LADTF`/`LCMHH` & `85%` *Producteur forestier reconnu* tax-rebate carapace, and 6 runbooks (`WOOD-01`..`WOOD-06`).
