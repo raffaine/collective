@@ -199,3 +199,44 @@ When a node is resting in **Dormant Equilibrium ("The $\TeX$ Asymptote")** and a
 |  [ Zeroize Volatile RAM & Eject Pocket Drive ]    [ Open Offline DTN Sync Queue ] |
 +-----------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 7. *Oasis* Dev Team Integration Guide: Embedding ***The Threshold Lens*** (`/l6/zero/home`) & The 5-Friend Difficulty-Scaled Start (`v3.5`)
+
+**Core Dev Note for the `Oasis` (`Layer 1b`, `0x01`) Engineering Team:** Do **not** build a separate synthetic "game menu" for node creation and member onboarding. Embed the **exact same HTML5/WebView `/l6/zero/home` bundle** served by `col-gatewayd` (with strict RAM-only `Cache-Control: no-store` headers and zero permanent flash storage) as the diegetic Day-0 Onboarding & Control HUD inside `Oasis`. Every UX refinement tested by players in `Oasis` ships straight to real-world Seed Kits.
+
+### 7.1 The 5-Friend Difficulty Matrix (`OasisFiveFriendStartConfigIntent`)
+
+Every `Oasis` run starts with `seedKitHostCount = 5` friends willing to plug in a quiet `TIER_1_MINIMAL_SPROUT_5X` box at home (satisfying `3-of-5` Shamir/RS resilience from Tick 0). What players recognize as **Difficulty Selection** is simply setting how many of those 5 friends actively participate or co-steward on Day 0:
+
+| Difficulty Preset (`difficultyPresetId`) | Seed Kit Hosts | Active Participants (`1..5`) | Active Stewards (`1..active`) | Passive Anchor Hosts | Pedagogical / Simulation Dynamics in `Oasis` |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`SOLO_SPARK_HARD`** *(Realist Default)* | `5` | `1–2` | `1` *(Player Agent)* | `3–4` | Mirrors real-world solo initiation: player manages Day-0 setup alone (`Sigma` burnout pressure is real!) while passive hosts silently anchor `3-of-5` Shamir custody and warm organically via feasts (`Gamma`) or storm refuge (`Upsilon`). |
+| **`PARTNERED_HEARTH_STANDARD`** *(Couple / Co-Steward)* | `5` | `3` | `2` *(Player + Spouse/Partner)* | `2` | Demonstrates `N=2` dyadic consensus & shared domestic/stewardship load while 1 casual friend joins weekend workshops and 2 stay passive anchors. |
+| **`CONVIVIAL_CIRCLE_EASY`** *(High-Trust Pod)* | `5` | `5` | `3–4` *(Player + 2–3 Friends)* | `0` | Fast early multi-scenario unfolding (`Gamma` + `Alpha` + `Beta` + `Epsilon` Stage 0/1) demonstrating `N >= 3` working-group $V_i(t) = 1 + R_i(t)$ governance right away. |
+| **`CUSTOM_FIVE_FRIEND_SLIDER`** | `5..10` | Player slider (`1..N`) | Player slider (`1..P`) | `N - P` | Full custom matrix + `companionAnimalCount` (`0..8`) + `(BIOME-01..12, NBIOME-01..12)` picker. |
+
+### 7.2 Diegetic ***Threshold Lens*** New-Run / Day-0 `3-of-5` Shamir Wireframe (Shared by Real Stack & `Oasis`)
+
+```text
++------------------------------------------------------------------------------+
+| [THE THRESHOLD LENS — /l6/zero/home]  5-FRIEND SEED KIT & OASIS DAY-0 SETUP  |
++------------------------------------------------------------------------------+
+| MODE   : OASIS DIEGETIC HUD (0x01) / LIVE TIER_1_MINIMAL_SPROUT_5X           |
+| BIOME  : [ BIOME-01 Vertical Tower  v ] x [ NBIOME-06 Temperate Broadleaf v ]|
+| PRESET : ( ) Solo Spark [1S/2P]  (*) Partnered Hearth [2S/3P]  ( ) Easy [4S] |
++------------------------------------------------------------------------------+
+| 5-FRIEND ROSTER (All 5 Host Quiet Box + 1-of-5 Shamir Shard | 0 Forced Nag)  |
+|  [1] You (Player)       : [ ACTIVE STEWARD     ]  Box: ONLINE  Shard: 1/5 OK |
+|  [2] Partner / Friend B : [ ACTIVE STEWARD     ]  Box: ONLINE  Shard: 2/5 OK |
+|  [3] Friend C           : [ ACTIVE PARTICIPANT ]  Box: ONLINE  Shard: 3/5 OK |
+|  [4] Friend D           : [ PASSIVE ANCHOR     ]  Box: ONLINE  Shard: 4/5 OK |
+|  [5] Friend E           : [ PASSIVE ANCHOR     ]  Box: ONLINE  Shard: 5/5 OK |
+|  + Companion Animals    : 2 Registered (Wildkin / Refuge Evacuation Parity)  |
++------------------------------------------------------------------------------+
+| RAM-ONLY PHONE GUARD: 0 Bytes Flash Persisted | Pocket Drive: MOUNTED (R0)   |
+| [ RUN 3-OF-5 SHAMIR HANDSHAKE & ENTER THRESHOLD ]   [ CUSTOMIZE SLIDERS ]    |
++------------------------------------------------------------------------------+
+```

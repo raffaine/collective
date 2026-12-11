@@ -4,6 +4,15 @@ This log records why architectural changes were made across versions of `SCN-ZER
 
 ---
 
+## `v3.5` (2026-12-10) — *The Collective Digital Group* (`CDG`), Buildable Tier 1 Seed Kit BOM & *Oasis* Dev Team Integration Handoff (`CollectiveDigitalGroupCharterV50`, `OasisThresholdFiveFriendBootstrapSpecV50`)
+* **What Changed:** Elevated `Scenario Zero` across all 24 tri-locale files (`README.md`, `bra/README.md`, `qc/README.md`, and all 7 `detailed/`, `bra/detailed/`, and `qc/detailed/` modules) to formally establish **The Collective Digital Group (`CDG`)**, specify the Day-0 Stage I `TIER_1_MINIMAL_SPROUT_5X` hardware BOM & RAM-only smartphone guard, and publish normative engineering handoff notes for the **Oasis (`Layer 1b`, `0x01`)** dev team.
+* **Key Architectural Upgrades Recorded in `v3.5`:**
+  1. ***The Collective Digital Group* (`CDG` — `CollectiveDigitalGroupCharterV50`):** Established the initial governing body of the Sovereign Stack (shielded under `Scenario Epsilon`'s `SHELL-06` Open-IP/Copyleft carapace via ***Aegis***) with four constitutional invariants—`aiAgentVotingWeightZeroVerified == true` (honest non-voting AI engineering tools in `EPOCH_0_GENESIS_BENCH`), `founderCustodianDilutionRatchetEnforced == true` (automatic graduation through `EPOCH_1_MAINTAINER_GUILD`, `EPOCH_2_FEDERATED_NODE_ASSEMBLY`, and `EPOCH_3_DORMANT_TEX_ASYMPTOTE`), `unilateralProprietaryRelicensingBanned == true`, and `breakingProtocolPushWithoutNodeOptInBanned == true`.
+  2. ***Oasis* Dev Team Integration Handoff (`OasisThresholdFiveFriendBootstrapSpecV50`, `OasisFiveFriendStartConfigIntent`, `OasisThresholdFiveFriendBootstrapProcess`):** Specified embedding the real `/l6/zero/home` ***Threshold Lens*** WebView directly as the diegetic Day-0 Onboarding HUD inside `Oasis`, mapping player difficulty selection to the real-world 5-friend Seed Kit social start (*Solo Spark* Hard `1` steward / `1–2` participants, *Partnered Hearth* Standard `2` stewards / `3` participants, *Convivial Circle* Easy `3–4` stewards / `5` participants, or custom sliders) plus the autonomous `PASSIVE_ANCHOR_HOST` agent state machine (`coerciveXpOrNaggingBarsBanned == true`, `< 15 min` `3-of-5` Shamir lost-drive recovery, organic convivial warm-up).
+  3. **Day-0 Buildable Stage I `5-Pack` Seed Kit BOM & RAM-Only Mobile Wire Contract:** Documented concrete off-the-shelf hardware (fanless `12–25 W` `0 cB` mini-PCs/SBCs, `2–4 TB` NVMe, USB-C/NFC `R0` pocket drives, LoRa `915/868 MHz`, `OpenWRT` `VLAN 30/40` router) and mandatory `Cache-Control: no-store` / `Clear-Site-Data` headers guaranteeing zero smartphone flash persistence.
+
+---
+
 ## `v3.3` (2026-11-21) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Artifact Suite (`detailed/` & `bra/detailed/`)
 * **What Changed:**
   1. Added **Section 7: Autopoietic Node & Ontological Lifecycle Philosophy (Genesis, Evolution, Decommission & Meaning)** to the conceptual presentations in [README.md](./README.md) and [bra/README.md](./bra/README.md).

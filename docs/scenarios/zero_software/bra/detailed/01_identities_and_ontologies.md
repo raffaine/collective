@@ -53,3 +53,36 @@ Os artefatos completos `context_zero_lifecycle_v32.jsonld` (`https://w3id.org/co
 * **Forma `SHACL` `forge:ThresholdHomeLensSessionShape` (`ThresholdHomeLensPortalIntent` — *A Lente Limiar* `/l6/zero/home`):** Impõe `smartphonePermanentStorageForbidden == true`, `zeroClientFlashPersistenceVerified == true`, `volatileRamSessionZeroizedOnExit == true`, `collectiveMeshNavigationEnabled == true`, `betaDtnPocketDriveNavigationEnabled == true`, `l7ManagedDataLinksCompartmentalized == true` e `memberAndCompanionAnimalCreationEnabled == true` (zero bytes gravados na memória flash do smartphone legado).
 * **Forma `SHACL` `forge:CollectiveSeedKitDeploymentShape` (`CollectiveSeedKitDeploymentIntent` / `CollectiveSeedKitMontageV50`):** Valida os três níveis (`TIER_1_MINIMAL_SPROUT_5X`, `TIER_2_COOLING_CHAMBER_5X_OR_7X`, `TIER_3_ECOLOGICAL_CEILING_CASCADE`), exigindo `seedKitPackUnitCount >= 5` (piso de 5 amigos mapeado a Shamir/Reed-Solomon `3-de-5`), `activeStewardsMinCount >= 1`, `passiveFriendAnchorsSupported == true`, `r0R1R2BottomUpWithR6PlanetaryMeshEnabled == true`, teto humano `peopleCapacityMaxCount <= 5000`, teto ecológico rígido `ecologicalThermalCeilingMaxMw <= 100000000` (`100 kW`), `evaporativeCoolingTowersBanned == true` e o invariante constitucional **"Não Se Sobe Antes de Se Alargar"** (`horizontalFederationBeforeVerticalScaleEnforced == true`).
 * **Forma `SHACL` `forge:BiomeAdaptationProfileShape` (`col:BiomeAdaptationProfileV50`):** Contrato compacto de sobreposição de biomas (`@vocab: null`, inteiros SI de 64 bits sem ponto flutuante) acoplando qualquer cenário em `docs/scenarios/` a `humanBiomeId` (`BIOME-01`..`BIOME-12`) $\times$ `naturalBiomeId` (`NBIOME-01`..`NBIOME-12`), piso hídrico `waterAutonomyFloorMlPerPersonDay >= 20000`, limites físicos (`cB`, `mK`, `mg/m2`, `mm`, `IP65`/corrosão, inversão `WBGT`), e `governanceAuthorityMode` (`STANDARD_NODE_VI_1_PLUS_R` ou **`FPIC_ANCESTRAL_OPT_IN_ONLY`** obrigatório para `BIOME-12`, jamais sobrepondo o direito consuetudinário indígena/*quilombola*/*RESEX* no Livro-Contábil).
+
+
+---
+
+## 4. Ontologias do *Grupo Digital do Coletivo* (`GDC`/`CDG`) & Bootstrap dos 5 Amigos no *Oasis* (`v3.5`)
+
+1. **`CollectiveDigitalGroupCharterV50` (`forge:CollectiveDigitalGroupCharterShape`):** Formaliza o **Grupo Digital do Coletivo (`GDC`/`CDG`)** como representação inicial do corpo governante da Pilha Soberana (especificações, binários reproduzíveis, avisos de segurança e casco `SHELL-06` do `Cenário Épsilon` sob copyleft/CERN-OHL). Registra com transparência a `EPOCH_0_GENESIS_BENCH` (fundador humano + assistentes de IA sem voto, `aiAgentVotingWeightZeroVerified == true`) sob catraca constitucional de diluição (`founderCustodianDilutionRatchetEnforced == true`) rumo a `EPOCH_1_MAINTAINER_GUILD`, `EPOCH_2_FEDERATED_NODE_ASSEMBLY` e `EPOCH_3_DORMANT_TEX_ASYMPTOTE`.
+2. **`OasisThresholdFiveFriendBootstrapSpecV50` (`forge:OasisFiveFriendStartShape`):** Contrato normativo para a equipe dev do **Oasis (`Camada 1b`, `0x01`)** abrir o jogo diretamente na lente real ***O Limiar*** (`/l6/zero/home`) com o Kit Semente de 5 amigos (`seedKitHostCount >= 5`, `shamirQuorumThresholdCount == 3`), permitindo ao jogador definir a dificuldade social escolhendo `activeParticipantCount` (`1..5`) e `activeStewardCount` (`1..activeParticipantCount`), enquanto os demais operam como agentes autônomos `PASSIVE_ANCHOR_HOST` (`coerciveXpOrNaggingBarsBanned == true`).
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix forge: <https://w3id.org/collective/zero/> .
+
+forge:CollectiveDigitalGroupCharterShape a sh:NodeShape ;
+    sh:targetClass col:CollectiveDigitalGroupCharterV50 ;
+    sh:property [ sh:path col:aiAgentVotingWeightZeroVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:founderCustodianDilutionRatchetEnforced ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:unilateralProprietaryRelicensingBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:reproducibleBuildBinaryVerificationRequired ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:breakingProtocolPushWithoutNodeOptInBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+
+forge:OasisFiveFriendStartShape a sh:NodeShape ;
+    sh:targetClass col:OasisThresholdFiveFriendBootstrapSpecV50 ;
+    sh:property [ sh:path col:seedKitHostCount ; sh:datatype xsd:long ; sh:minInclusive 5 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:shamirQuorumThresholdCount ; sh:datatype xsd:long ; sh:minInclusive 3 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:activeParticipantCount ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:activeStewardCount ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:diegeticThresholdLensEmbedded ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:coerciveXpOrNaggingBarsBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:smartphonePermanentStorageForbidden ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

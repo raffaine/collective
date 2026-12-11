@@ -286,3 +286,46 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 7. *Oasis* 5-Friend Threshold Bootstrap, `PASSIVE_ANCHOR_HOST` Agent Loop & `3-of-5` Shamir Recovery BPMN (`v3.5`)
+
+```mermaid
+flowchart TD
+    Boot["Oasis New Run / Real Day-0 Boot\nEmbeds Real /l6/zero/home Threshold Lens\n(RAM-Only | 0 Bytes Smartphone Flash)"]
+    Diff["Player Selects 5-Friend Start Topology\nOasisFiveFriendStartConfigIntent\n5 Boxes | 1..5 Active Participants | 1..P Stewards"]
+    Shamir["3-of-5 Shamir Key Ceremony\nAll 5 Friends Host Quiet Box + 1/5 Recovery Shard\nRegister Members & Companion Animals"]
+    Passive["Autonomous PASSIVE_ANCHOR_HOST State\n0 Nagging / 0 XP Bars | Keeps Box Powered\nResponds to 3-of-5 Lost-Drive Recovery in <15 min"]
+    Warm["Organic Convivial Spark\n(Gamma Shared Meal | Alpha Tool Loan | Upsilon Refuge)\nFriend Voluntarily Opts Into Participant or Steward"]
+    Steady["Steady Sovereign Pod\nReady for Epsilon Aegis Stage 0->1 & Horizon Path"]
+
+    Boot --> Diff --> Shamir --> Passive
+    Shamir --> Steady
+    Passive -.->|Optional Convivial Warm-Up| Warm --> Steady
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_OasisThresholdFiveFriendBootstrap_v35"
+                  targetNamespace="https://w3id.org/collective/v1/zero/bpmn">
+  <bpmn:process id="OasisThresholdFiveFriendBootstrapProcess" name="Oasis Diegetic Threshold Lens 5-Friend Bootstrap, 3-of-5 Shamir Ceremony &amp; Organic Passive-Host Warm-Up" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" seedKitHostCount="5" shamirQuorumThresholdCount="3" diegeticThresholdLensEmbedded="true" coerciveXpOrNaggingBarsBanned="true" smartphonePermanentStorageForbidden="true" aiAgentVotingWeightZeroVerified="true" founderCustodianDilutionRatchetEnforced="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_OasisThresholdBoot" name="Launch Embedded /l6/zero/home Threshold Lens in Oasis (0x01) or Live Tier 1 Seed Kit" />
+    <bpmn:userTask id="Task_Select_FiveFriendDifficulty" name="Configure OasisFiveFriendStartConfigIntent (5 Boxes, 1..5 Participants, 1..P Stewards, Animals, Biome)" />
+    <bpmn:serviceTask id="Task_Execute_Shamir3Of5Ceremony" name="col-kmsd: Provision 5 Quiet Boxes, Distribute 3-of-5 Shamir Shards &amp; Enforce RAM-Only Zero-Flash Mobile Headers" col:daemon="col-kmsd" />
+    <bpmn:serviceTask id="Task_Run_PassiveAnchorStateMachine" name="Oasis 0x01: Simulate PASSIVE_ANCHOR_HOST Friends (0 Forced Nagging, Lost-Drive Recovery, Organic Convivial Warm-Up)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_FiveFriendPodOperational" name="5-Friend Sovereign Mesh Operational &amp; Handed Off to Horizon Path / Epsilon Aegis Stage 0" />
+
+    <bpmn:sequenceFlow id="ot1" sourceRef="Start_OasisThresholdBoot" targetRef="Task_Select_FiveFriendDifficulty" />
+    <bpmn:sequenceFlow id="ot2" sourceRef="Task_Select_FiveFriendDifficulty" targetRef="Task_Execute_Shamir3Of5Ceremony" />
+    <bpmn:sequenceFlow id="ot3" sourceRef="Task_Execute_Shamir3Of5Ceremony" targetRef="Task_Run_PassiveAnchorStateMachine" />
+    <bpmn:sequenceFlow id="ot4" sourceRef="Task_Run_PassiveAnchorStateMachine" targetRef="End_FiveFriendPodOperational" />
+  </bpmn:process>
+</bpmn:definitions>
+```

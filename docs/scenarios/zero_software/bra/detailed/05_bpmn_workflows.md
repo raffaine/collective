@@ -130,3 +130,46 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 7. Fluxo BPMN 2.0 do Bootstrap dos 5 Amigos no *Oasis*, Agentes `PASSIVE_ANCHOR_HOST` & Recuperação Shamir `3-de-5` (`v3.5`)
+
+```mermaid
+flowchart TD
+    Boot["Nova Partida Oasis / Dia 0 Real\nEmbute a Lente /l6/zero/home O Limiar\n(Somente RAM | 0 Bytes em Flash no Celular)"]
+    Diff["Jogador Define Topologia dos 5 Amigos\nOasisFiveFriendStartConfigIntent\n5 Caixas | 1..5 Participantes | 1..P Guardiões"]
+    Shamir["Cerimônia de Chaves Shamir 3-de-5\nTodos os 5 Hospedam Caixa Silenciosa + Parcela 1/5\nRegistra Membros e Animais Companheiros"]
+    Passive["Estado Autônomo PASSIVE_ANCHOR_HOST\n0 Cobrança / 0 Barras de XP | Mantém Caixa Ligada\nResponde à Recuperação de Drive Perdido em <15 min"]
+    Warm["Faísca Convivial Orgânica\n(Almoço Gama | Empréstimo Alfa | Refúgio Upsilon)\nAmigo Opta Livremente por Participar ou Guardar"]
+    Steady["Núcleo Soberano Operacional\nPronto para Épsilon Égide Estágio 0->1 & Caminho do Horizonte"]
+
+    Boot --> Diff --> Shamir --> Passive
+    Shamir --> Steady
+    Passive -.->|Aquecimento Convivial Opcional| Warm --> Steady
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_OasisThresholdFiveFriendBootstrap_v35_BR"
+                  targetNamespace="https://w3id.org/collective/v1/zero/bpmn">
+  <bpmn:process id="OasisThresholdFiveFriendBootstrapProcess" name="Bootstrap Diegetico da Lente O Limiar com 5 Amigos no Oasis, Cerimonia Shamir 3-de-5 &amp; Aquecimento Organico" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" seedKitHostCount="5" shamirQuorumThresholdCount="3" diegeticThresholdLensEmbedded="true" coerciveXpOrNaggingBarsBanned="true" smartphonePermanentStorageForbidden="true" aiAgentVotingWeightZeroVerified="true" founderCustodianDilutionRatchetEnforced="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_OasisThresholdBoot" name="Abrir Lente Embutida /l6/zero/home O Limiar no Oasis (0x01) ou Kit Semente Nivel 1" />
+    <bpmn:userTask id="Task_Select_FiveFriendDifficulty" name="Configurar OasisFiveFriendStartConfigIntent (5 Caixas, 1..5 Participantes, 1..P Guardioes, Animais, Bioma)" />
+    <bpmn:serviceTask id="Task_Execute_Shamir3Of5Ceremony" name="col-kmsd: Provisionar 5 Caixas Silenciosas, Distribuir Parcelas Shamir 3-de-5 &amp; Impor Somente-RAM no Celular" col:daemon="col-kmsd" />
+    <bpmn:serviceTask id="Task_Run_PassiveAnchorStateMachine" name="Oasis 0x01: Simular Amigos PASSIVE_ANCHOR_HOST (0 Cobranca, Recuperacao de Drive, Aquecimento Convivial)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_FiveFriendPodOperational" name="Malha Soberana de 5 Amigos Ativa &amp; Integrada ao Caminho do Horizonte / Epsilon Egide Estagio 0" />
+
+    <bpmn:sequenceFlow id="ot1" sourceRef="Start_OasisThresholdBoot" targetRef="Task_Select_FiveFriendDifficulty" />
+    <bpmn:sequenceFlow id="ot2" sourceRef="Task_Select_FiveFriendDifficulty" targetRef="Task_Execute_Shamir3Of5Ceremony" />
+    <bpmn:sequenceFlow id="ot3" sourceRef="Task_Execute_Shamir3Of5Ceremony" targetRef="Task_Run_PassiveAnchorStateMachine" />
+    <bpmn:sequenceFlow id="ot4" sourceRef="Task_Run_PassiveAnchorStateMachine" targetRef="End_FiveFriendPodOperational" />
+  </bpmn:process>
+</bpmn:definitions>
+```

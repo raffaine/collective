@@ -35,3 +35,12 @@ Alors que le [document conceptuel du Scénario Zéro](../README.md) présente la
 ## 3. Philosophie de réutilisabilité inter-scénarios
 
 Chaque scénario du Collectif (`tau_genesis` jusqu'à `omega_decoupling`) reprend ce même triptyque du cycle de vie — **Genèse $\to$ Évolution (Échelle / Aptitude / Réduction de $D_t$) $\to$ Déclassement** — couplé à des ontologies de domaine ratifiées à travers le **Graphe ontologique** du Scénario Zéro. En établissant ici le pont d'amorçage depuis une balise Couche 7 vers un nœud local autopoïétique, tous les scénarios physiques subséquents (`Gamma` cuisine collective, `Alpha` atelier de fabrication, `Beta` mobilité hivernale et liens maillés, `Zeta` habitation en FUS, `Chi` clinique de proximité) peuvent instancier leur pile directement à partir d'une forge Scénario Zéro appairée, sans aucune dépendance envers l'Internet commercial.
+
+
+---
+
+## 4. Élévation d'ingénierie `v3.5` : *Groupe Numérique du Collectif* (`GNC`/`CDG`), Trousse Semence Stade I et notes dev *Oasis*
+
+* ***Groupe Numérique du Collectif* (`GNC`/`CDG`) :** Organe initial de gouvernance de la Pile Souveraine (`CollectiveDigitalGroupCharterV50`, `Époques 0–3`, `aiAgentVotingWeightZeroVerified == true`, `founderCustodianDilutionRatchetEnforced == true`, coque `SHELL-06` d'`Épsilon`) dans les Modules `01`, `02`, `04` et `06`.
+* **Notes d'intégration pour l'équipe *Oasis* (`OasisThresholdFiveFriendBootstrapSpecV50`) :** Contrat complet pour démarrer **Oasis (`Couche 1b`, `0x01`)** directement dans la lentille ***Le Seuil*** (`/l6/zero/home`) avec le départ modulable à 5 amis (*Étincelle solitaire*, *Foyer en duo*, *Cercle convivial*, curseurs libres) et automate `PASSIVE_ANCHOR_HOST` dans les Modules `01`, `02`, `03`, `05` et `06`.
+* **Pile d'ingénierie Trousse Semence `5-Pack` Jour 0 :** Nomenclature matérielle (BOM) Stade I, protocole RAM uniquement sans flash sur téléphone, cérémonie Shamir `3-sur-5` et pare-feu `VLAN 30/40` dans les Modules `03`, `05` et `06`.

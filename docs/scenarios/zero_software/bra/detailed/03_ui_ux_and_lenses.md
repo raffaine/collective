@@ -142,3 +142,44 @@ Quando um repositório em **Equilíbrio Dormente ("A Assíntota do $\TeX$")** é
 |  [ Zerar RAM Volatil & Ejetar Drive de Bolso ]     [ Fila de Sincronia DTN Beta ] |
 +-----------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 7. Guia de Integração para a Equipe Dev do *Oasis*: Embutindo ***O Limiar*** (`/l6/zero/home`) & Início Escalonado dos 5 Amigos (`v3.5`)
+
+**Nota Direta à Equipe de Engenharia do `Oasis` (`Camada 1b`, `0x01`):** Não construam um menu artificial separado para criação de nós e membros. Embutam o **mesmo pacote HTML5/WebView `/l6/zero/home`** servido pelo `col-gatewayd` (com cabeçalhos somente-RAM `Cache-Control: no-store` e zero gravação permanente em smartphones) como HUD diegético de Dia 0 dentro do `Oasis`. Toda melhoria de UX validada no jogo vai direto para Kits Semente reais.
+
+### 7.1 Matriz de Dificuldade dos 5 Amigos (`OasisFiveFriendStartConfigIntent`)
+
+Toda partida no `Oasis` inicia com `seedKitHostCount = 5` amigos dispostos a deixar uma caixa silenciosa `TIER_1_MINIMAL_SPROUT_5X` ligada em casa (garantindo quórum Shamir `3-de-5` desde o Tick 0). A **seleção de dificuldade** define quantos desses 5 amigos participam ativamente ou atuam como guardiões no Dia 0:
+
+| Predefinição (`difficultyPresetId`) | Caixas Kit Semente | Participantes Ativos (`1..5`) | Guardiões Ativos (`1..ativos`) | Anfitriões Passivos | Dinâmica Pedagógica / Simulação no `Oasis` |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`SOLO_SPARK_HARD`** *(Padrão Realista)* | `5` | `1–2` | `1` *(Agente Jogador)* | `3–4` | Espelha o começo real solitário: o jogador conduz o Dia 0 sozinho (risco real de burnout `Sigma`) enquanto amigos passivos ancoram `3-de-5` Shamir e aquecem organicamente via almoços (`Gama`) ou refúgio em apagões (`Upsilon`). |
+| **`PARTNERED_HEARTH_STANDARD`** *(Casal / Dupla)* | `5` | `3` | `2` *(Jogador + Cônjuge/Parceiro)* | `2` | Demonstra consenso diádico `N=2` e divisão real de cuidado enquanto 1 amigo casual participa nos fins de semana e 2 permanecem âncoras passivas. |
+| **`CONVIVIAL_CIRCLE_EASY`** *(Círculo Convivial)* | `5` | `5` | `3–4` *(Jogador + 2–3 Amigos)* | `0` | Desdobramento rápido multi-cenários (`Gama` + `Alfa` + `Beta` + `Épsilon` Estágio 0/1) exercitando governança $V_i(t) = 1 + R_i(t)$ desde o início. |
+| **`CUSTOM_FIVE_FRIEND_SLIDER`** | `5..10` | Controle (`1..N`) | Controle (`1..P`) | `N - P` | Matriz livre + `companionAnimalCount` (`0..8`) + seletor `(BIOME-01..12, NBIOME-01..12)`. |
+
+### 7.2 Wireframe Diegético de ***O Limiar*** / Cerimônia Shamir `3-de-5` (Pilha Real & `Oasis`)
+
+```text
++------------------------------------------------------------------------------+
+| [LENTE O LIMIAR — /l6/zero/home]  KIT SEMENTE 5 AMIGOS & INÍCIO DIA 0 OASIS  |
++------------------------------------------------------------------------------+
+| MODO   : HUD DIEGÉTICO OASIS (0x01) / TIER_1_MINIMAL_SPROUT_5X REAL          |
+| BIOMA  : [ BIOME-02 Vila Compacta   v ] x [ NBIOME-01 Floresta Tropical   v ]|
+| NÍVEL  : (*) Centelha [1G/2P]   ( ) Parceria [2G/3P]   ( ) Círculo [4G/5P]   |
++------------------------------------------------------------------------------+
+| RODA DOS 5 AMIGOS (Todos hospedam caixa + parcela Shamir 1/5 | 0 Cobrança)   |
+|  [1] Você (Jogador)     : [ GUARDIÃO ATIVO      ]  Caixa: ON   Shamir: 1/5 OK|
+|  [2] Amigo B            : [ PARTICIPANTE CASUAL ]  Caixa: ON   Shamir: 2/5 OK|
+|  [3] Amigo C            : [ ÂNCORA PASSIVA      ]  Caixa: ON   Shamir: 3/5 OK|
+|  [4] Amigo D            : [ ÂNCORA PASSIVA      ]  Caixa: ON   Shamir: 4/5 OK|
+|  [5] Amigo E            : [ ÂNCORA PASSIVA      ]  Caixa: ON   Shamir: 5/5 OK|
+|  + Animais Companheiros : 2 Registrados (Paridade Wildkin / Refúgio)         |
++------------------------------------------------------------------------------+
+| PROTEÇÃO RAM CELULAR: 0 Bytes em Flash | Drive de Bolso: MONTADO (R0)        |
+| [ EXECUTAR APERTO SHAMIR 3-DE-5 E ENTRAR ]      [ PERSONALIZAR CONTROLES ]   |
++------------------------------------------------------------------------------+
+```

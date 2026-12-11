@@ -45,3 +45,27 @@ Même si le Scénario Zéro relève du numérique, ses serveurs, postes réusin�
 2. **Jurisprudence à deux vitesses en action :**
    * **Voie rapide (préemption matérielle Couche 2) :** Si une pompe hydronique lâche et que la jonction thermique $T_j$ approche `353 150 mK` (`80 °C`), ou lors d'un îlotage de verglas `< 16 ms` (`Scénario Upsilon` `0x01`), les verrouillages matériels Couche 2 suspendent instantanément les compilations CI en quelques millisecondes sans scrutin.
    * **Voie lente (compilation de précédents par Diff sémantique Couche 6) :** Si le souffle des ventilateurs nocturnes déclenche le capteur `3 800 cB` de la chambre voisine, `col-execd` bloque les compilations nocturnes et émet un **Diff sémantique Couche 6** soumettant au vote un précédent permanent : `+ Basculer toute compilation Rust/C++20 non interactive après 21 h 30 en mode passif bridé (<= 65 000 mW, 0 RPM)`.
+
+
+---
+
+## 4. *Groupe Numérique du Collectif* (`GNC` / `CDG`) — Organe initial de gouvernance de la Pile Souveraine et charte en 4 époques (`v3.5`)
+
+Les spécifications, démons de référence (`col-commonsd`, `col-execd`, `col-kmsd`, `col-storaged`, `col-gatewayd`, `col-adversaryd`), images matérielles reproductibles et le moteur `Oasis` exigent un organe de gouvernance honnête dès le Jour 0 — sans simuler une décentralisation fictive avant l'arrivée de l'équipe humaine, ni jamais verrouiller une monarchie du fondateur après le lancement.
+
+Le **Groupe Numérique du Collectif (`GNC` / `CDG` — `CollectiveDigitalGroupCharterV50`)** est établi comme organe initial de gouvernance de la Pile Souveraine (protégé en Couche 7 sous la coque `SHELL-06` licences libres/copyleft du `Scénario Épsilon` via ***Égide***) selon **quatre invariants constitutionnels et un cliquet de dilution en 4 époques** :
+
+### 4.1 Quatre invariants constitutionnels du `GNC`/`CDG`
+1. **Règle transparente des collaborateurs IA sans droit de vote (`aiAgentVotingWeightZeroVerified == true`) :** Pendant la conception initiale, les outils IA sont reconnus ouvertement comme accélérateurs d'ingénierie, de traduction et de vérification formelle — **jamais** comme membres civiques (`B = 0`, `R = 0`, zéro clé de signature de version).
+2. **Cliquet constitutionnel de dilution du fondateur (`founderCustodianDilutionRatchetEnforced == true`) :** Chaque développeur, auditeur sécurité, traducteur ou délégué de nœud réel intègre l'organe à pleine égalité civique $B = 1$ ($10\,000\,\mathrm{bp}$), diluant de façon monotone le poids initial jusqu'à ce que $N_s > R_i(t) + 2$ bloque toute capture.
+3. **Verrou copyleft permanent anti-enclosure (`unilateralProprietaryRelicensingBanned == true`) :** Code, ontologies SHACL, flux BPMN et plans matériels sont publiés irrévocablement sous licences libres fortes (`AGPLv3` / `CERN-OHL-S v2` / `CC BY-SA 4.0`) ; aucun conseil ni fondateur ne peut fermer ou privatiser la pile.
+4. **Souveraineté pull-only des nœuds (`breakingProtocolPushWithoutNodeOptInBanned == true`) :** Le `GNC` publie des compilations reproductibles signées (`reproducibleBuildBinaryVerificationRequired == true`) et avis de sécurité, sans **aucun bouton d'arrêt distant ni mise à jour forcée** sur les nœuds communautaires.
+
+### 4.2 Progression en 4 époques du *Groupe Numérique du Collectif* (`GNC`/`CDG`)
+
+| Époque `GNC`/`CDG` | Composition humaine ($N_s$) | Signature des versions et gouvernance | Déclencheur automatique de transition |
+| :--- | :--- | :--- | :--- |
+| **`EPOCH_0_GENESIS_BENCH`** *(Pré-lancement actuel)* | Architecte fondateur ($N_s = 1$) + assistants IA sans vote (`0` voix) | Publie spécifications ouvertes, prototypes `Oasis` et compilations de référence sous copyleft `SHELL-06` en toute transparence. | Passe en Époque 1 dès que `>= 3` développeurs humains indépendants reproduisent et cosignent une version. |
+| **`EPOCH_1_MAINTAINER_GUILD`** *(Équipe initiale de livraison)* | Mainteneurs code, sécurité, matériel et traduction ($N_s = 3 \to 15$) | Signature matérielle `M-sur-N` (`>= 2/3`) de compilations reproductibles ; $V_i(t) = 1 + R_i(t)$ sur RFC ; zéro clé unique. | S'élargit dès que `>= 5` nœuds de quartier réels exploitent la pile. |
+| **`EPOCH_2_FEDERATED_NODE_ASSEMBLY`** *(Commun multi-biomes)* | Mainteneurs + gardiens délégués de nœuds vivants ($N_s > 15$) | Équilibre bicaméral : aucun changement de protocole disruptif sans ratification des gardiens de nœuds actifs ($N_s > R_i(t) + 2$). | Se stabilise lorsque le protocole `v50` atteint une maturité pluriannuelle ($\dot{r}_i \to 0$). |
+| **`EPOCH_3_DORMANT_TEX_ASYMPTOTE`** *(Commun de protocole mûr)* | Anneau fédéré de garde | Les contrats `v50` SI/SHACL/`RDFC-1.0` se figent tel $\TeX$ ; le `GNC` agit comme gardien léger des avis de sécurité et des Trois Bibliothèques Souveraines. | Équilibre stable permanent, réveillé uniquement par *Semantic Diffs* de dérive matérielle. |

@@ -45,3 +45,27 @@ Even though Scenario Zero is a digital domain, its servers, workstations, and li
 2. **Two-Speed Jurisprudence in Action:**
    * **Fast Path (Layer 2 Hardware Preemption):** If a hydronic cooling pump fails and rack junction temperature $T_j$ approaches $353{,}150\,\mathrm{mK}$ ($80^\circ\mathrm{C}$), or if the building enters a `Scenario Upsilon` `0x01` grid-down battery emergency, Layer 2 hardware interlocks immediately throttle or suspend batch CI compilation in milliseconds without waiting for a working-group ballot.
    * **Slow Path (Layer 6 Semantic Diff Precedent Compilation):** If night-time compilation fan noise repeatedly trips the adjacent bedroom's `3,800 cB` sensor, `col-execd` hard-blocks night CI jobs and emits a **Layer 6 Semantic Diff** ballot proposing a permanent compiled precedent: `+ Shift all non-interactive Rust/C++20 CI jobs after 21:30 to passive clock-throttled mode (<= 65,000 mW, 0 RPM fan curve)`.
+
+
+---
+
+## 4. *The Collective Digital Group* (`CDG`) — Initial Sovereign Stack Governing Body & 4-Epoch Anti-Founder-Monarchy Charter (`v3.5`)
+
+Software specifications, reference daemons (`col-commonsd`, `col-execd`, `col-kmsd`, `col-storaged`, `col-gatewayd`, `col-adversaryd`), reproducible hardware images, and the `Oasis` engine require an honest, accountable governing body from Day 0—without pretending fake decentralization before a real developer and steward community exists, and without ever locking power into a permanent founder monarchy once the stack ships.
+
+**The Collective Digital Group (`CDG` — `CollectiveDigitalGroupCharterV50`)** is formally established as the initial governing body of the Sovereign Stack (shielded in Layer 7 under `Scenario Epsilon`'s `SHELL-06` Open-IP / Copyleft / `CERN-OHL` carapace via ***Aegis***) governed by **four constitutional invariants and a 4-Epoch dilution ratchet**:
+
+### 4.1 Four Constitutional Invariants of `CDG`
+1. **Honest Non-Voting AI Collaborator Rule (`aiAgentVotingWeightZeroVerified == true`):** During early specification and prototyping, AI assistants/bots are candidly recognized as engineering, translation, and formal-verification tools—**never** as civic members. AI systems hold strictly `0` civic baseline ($B = 0$), `0` stewardship reputation ($R = 0$), and `0` cryptographic release-signing authority.
+2. **Constitutional Founder Dilution Ratchet (`founderCustodianDilutionRatchetEnforced == true`):** Every incoming human maintainer, security auditor, translator, or federated node delegate who completes peer-verified contributions enters at full $B = 1$ ($10{,}000\,\mathrm{bp}$) civic equality, monotonically diluting founding custodian voting share until $N_s > R_i(t) + 2$ guarantees zero single-person or clique capture.
+3. **Permanent Copyleft & Anti-Enclosure Lock (`unilateralProprietaryRelicensingBanned == true`):** All Sovereign Stack code, SHACL ontologies, BPMN workflows, and hardware blueprints are published irrevocably under strong open licenses (`AGPLv3` / `Apache-2.0` dual-compat where required / `CERN-OHL-S v2` / `CC BY-SA 4.0`). No future `CDG` board, donor, or founder can close-source or sell the stack.
+4. **Node Pull-Only Sovereignty (`breakingProtocolPushWithoutNodeOptInBanned == true`):** `CDG` publishes reproducible-build signed releases (`reproducibleBuildBinaryVerificationRequired == true`) and security advisories—it holds **zero remote kill-switch or forced-push authority** over any live community node. Every settlement upgrades solely by local ratification and retains 100% fork freedom.
+
+### 4.2 Four-Epoch Governance Progression of `The Collective Digital Group` (`CDG`)
+
+| `CDG` Epoch | Human Composition ($N_s$) | Release Signing & Governance Authority | Automatic Ratchet Exit Trigger |
+| :--- | :--- | :--- | :--- |
+| **`EPOCH_0_GENESIS_BENCH`** *(Current Pre-Ship)* | Founding Architect ($N_s = 1$) + non-voting AI engineering assistants (`0` votes) | Publishes open specs, `Oasis` prototypes, and reference builds transparently under `SHELL-06` copyleft; zero illusion of distributed quorum yet. | Automatically graduates once `>= 3` independent human engineers reproduce and co-sign a release. |
+| **`EPOCH_1_MAINTAINER_GUILD`** *(Initial Shipping Dev Team)* | Core Dev, Security, Hardware & Translation Maintainers ($N_s = 3 \to 15$) | `M-of-N` (`>= 2/3`) hardware-key reproducible-build signing; `V_i(t) = 1 + R_i(t)` over engineering RFCs; zero single-maintainer release keys. | Automatically expands once `>= 5` live neighborhood nodes run the stack in production. |
+| **`EPOCH_2_FEDERATED_NODE_ASSEMBLY`** *(Live Multi-Biome Commons)* | Maintainers + Delegated Live Node Stewards across Biomes ($N_s > 15$) | Two-chamber harmony: software maintainers cannot ratify breaking wire/UX changes without live node-steward ratification ($N_s > R_i(t) + 2$). | Settles naturally once wire protocol `v50` reaches multi-year stability ($\dot{r}_i \to 0$). |
+| **`EPOCH_3_DORMANT_TEX_ASYMPTOTE`** *(Mature Protocol Commons)* | Federated Custodian Ring | Core `v50` SI/SHACL/`RDFC-1.0` contracts freeze like $\TeX$; `CDG` operates strictly as a low-ceremony security-advisory & Three Sovereign Libraries archive custodian. | Permanent stable equilibrium; Substrate-Drift Semantic Diffs wake working groups only when real physics/hardware changes require it. |

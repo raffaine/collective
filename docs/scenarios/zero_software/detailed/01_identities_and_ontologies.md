@@ -516,3 +516,36 @@ These shapes are introspected directly by the HTML5 Layer 6 Lenses to generate v
   ]
 }
 ```
+
+
+---
+
+## 4. *The Collective Digital Group* (`CDG`) & *Oasis* 5-Friend Threshold Bootstrap Ontologies (`v3.5`)
+
+1. **`CollectiveDigitalGroupCharterV50` (`forge:CollectiveDigitalGroupCharterShape`):** Formalizes **The Collective Digital Group (`CDG`)** as the initial governing body of the Sovereign Stack (open specifications, reference binaries, security advisories, and `Scenario Epsilon` `SHELL-06` copyleft/CERN-OHL stewardship). Candidly records `EPOCH_0_GENESIS_BENCH` (founder + non-voting AI engineering assistants, `aiAgentVotingWeightZeroVerified == true`) with a constitutional dilution ratchet (`founderCustodianDilutionRatchetEnforced == true`) scaling into `EPOCH_1_MAINTAINER_GUILD`, `EPOCH_2_FEDERATED_NODE_ASSEMBLY`, and `EPOCH_3_DORMANT_TEX_ASYMPTOTE`.
+2. **`OasisThresholdFiveFriendBootstrapSpecV50` (`forge:OasisFiveFriendStartShape`):** Normative contract handed off to the **Oasis (`Layer 1b`, `0x01`)** development team so the game opens directly inside the real ***Threshold Lens*** (`/l6/zero/home`) with a 5-friend `TIER_1_MINIMAL_SPROUT_5X` Seed Kit (`seedKitHostCount >= 5`, `shamirQuorumThresholdCount == 3`), letting the player select social difficulty via exact counts of `activeParticipantCount` (`1..5`) and `activeStewardCount` (`1..activeParticipantCount`), while remaining friends operate as autonomous `PASSIVE_ANCHOR_HOST` agents (`coerciveXpOrNaggingBarsBanned == true`).
+
+```turtle
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix forge: <https://w3id.org/collective/zero/> .
+
+forge:CollectiveDigitalGroupCharterShape a sh:NodeShape ;
+    sh:targetClass col:CollectiveDigitalGroupCharterV50 ;
+    sh:property [ sh:path col:aiAgentVotingWeightZeroVerified ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:founderCustodianDilutionRatchetEnforced ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:unilateralProprietaryRelicensingBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:reproducibleBuildBinaryVerificationRequired ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:breakingProtocolPushWithoutNodeOptInBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+
+forge:OasisFiveFriendStartShape a sh:NodeShape ;
+    sh:targetClass col:OasisThresholdFiveFriendBootstrapSpecV50 ;
+    sh:property [ sh:path col:seedKitHostCount ; sh:datatype xsd:long ; sh:minInclusive 5 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:shamirQuorumThresholdCount ; sh:datatype xsd:long ; sh:minInclusive 3 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:activeParticipantCount ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:activeStewardCount ; sh:datatype xsd:long ; sh:minInclusive 1 ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:diegeticThresholdLensEmbedded ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:coerciveXpOrNaggingBarsBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
+    sh:property [ sh:path col:smartphonePermanentStorageForbidden ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
+```

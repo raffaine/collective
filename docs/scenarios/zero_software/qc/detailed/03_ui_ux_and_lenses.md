@@ -202,3 +202,44 @@ Lorsqu'un module en **Équilibre dormant (« L'asymptote du $\TeX$ »)** est ré
 ## 7. Lentilles complémentaires de services communs (`PaaS` et `SaaS`)
 * **Inspecteur de coffres de stockage et fragments Reed-Solomon (`/l6/zero/stockage-paas`) :** Affiche en français la répartition des fragments `k-de-n` entre clés de poche personnelles $R_0$ (`LocalFirstR0PersonalPocketDriveV50`), grappes locales `col-storaged` et progression de l'évacuation des fragments aveugles Couche 7 ($D_{\mathrm{storage}} \to 0$).
 * **Répartiteur de compilation et calcul spécialisé (`/l6/zero/calcul-saas`) :** Permet de soumettre des lots vers les bâtis hydroniques locaux (`COMPILATION_AS_A_SERVICE`, `OASIS_AND_FEA_SIMULATION_SAAS`), suivre la fraction de chaleur transférée aux serres hivernales (`>= 8 000 bp`) et consulter les reçus déterministes `deterministicOutputCid`.
+
+
+---
+
+## 8. Guide d'intégration pour l'équipe dev *Oasis* : Intégrer ***Le Seuil*** (`/l6/zero/home`) et le départ modulable des 5 amis (`v3.5`)
+
+**Note directe à l'équipe d'ingénierie *Oasis* (`Couche 1b`, `0x01`) :** Ne créez pas de menu artificiel distinct pour la création de nœuds et de membres. Embarquez le **même module HTML5/WebView `/l6/zero/home`** servi par `col-gatewayd` (en-têtes RAM uniquement `Cache-Control: no-store`, zéro stockage flash sur téléphone) comme interface diégétique Jour 0 dans `Oasis`. Chaque amélioration UX testée en jeu profite aussitôt aux véritables Trousses Semences.
+
+### 8.1 Matrice de difficulté des 5 amis (`OasisFiveFriendStartConfigIntent`)
+
+Chaque partie d'`Oasis` démarre avec `seedKitHostCount = 5` amis prêts à brancher un boîtier silencieux `TIER_1_MINIMAL_SPROUT_5X` chez eux (assurant le quorum Shamir `3-sur-5` dès le Tick 0). Le **choix de difficulté** fixe simplement le nombre de participants actifs et de gardiens actifs au Jour 0 :
+
+| Préréglage (`difficultyPresetId`) | Boîtiers Semence | Participants actifs (`1..5`) | Gardiens actifs (`1..actifs`) | Hôtes passifs | Dynamique pédagogique / simulation dans `Oasis` |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **`SOLO_SPARK_HARD`** *(Réaliste par défaut)* | `5` | `1–2` | `1` *(Agent joueur)* | `3–4` | Reflète un démarrage solitaire réaliste (pression d'épuisement `Sigma` réelle) pendant que les hôtes passifs ancrent Shamir `3-sur-5` et s'impliquent organiquement lors de repas (`Gamma`) ou pannes (`Upsilon`). |
+| **`PARTNERED_HEARTH_STANDARD`** *(Duo / Couple)* | `5` | `3` | `2` *(Joueur + Conjoint·e/Ami)* | `2` | Illustre le consensus dyadique `N=2` et le partage de charge, avec 1 ami occasionnel et 2 ancres passives. |
+| **`CONVIVIAL_CIRCLE_EASY`** *(Cercle convivial)* | `5` | `5` | `3–4` *(Joueur + 2–3 Amis)* | `0` | Déploiement rapide multi-scénarios (`Gamma` + `Alpha` + `Beta` + `Épsilon` Stade 0/1) activant $V_i(t) = 1 + R_i(t)$ dès le départ. |
+| **`CUSTOM_FIVE_FRIEND_SLIDER`** | `5..10` | Curseur (`1..N`) | Curseur (`1..P`) | `N - P` | Réglage libre + `companionAnimalCount` (`0..8`) + sélecteur `(BIOME-01..12, NBIOME-01..12)`. |
+
+### 8.2 Maquette diégétique ***Le Seuil*** / Cérémonie Shamir `3-sur-5` (Pile réelle et `Oasis`)
+
+```text
++------------------------------------------------------------------------------+
+| [LENTILLE LE SEUIL — /l6/zero/home]  TROUSSE 5 AMIS & DÉPART JOUR 0 OASIS    |
++------------------------------------------------------------------------------+
+| MODE   : HUD DIÉGÉTIQUE OASIS (0x01) / TIER_1_MINIMAL_SPROUT_5X RÉEL         |
+| BIOME  : [ BIOME-01 Tour verticale  v ] x [ NBIOME-06 Forêt tempérée      v ]|
+| NIVEAU : ( ) Étincelle [1G/2P]  ( ) Duo [2G/3P]  (*) Cercle convivial [4G/5P]|
++------------------------------------------------------------------------------+
+| CERCLE DES 5 AMIS (Chacun héberge boîtier + part Shamir 1/5 | 0 Harcèlement) |
+|  [1] Vous (Joueur)      : [ GARDIEN ACTIF       ]  Boîtier: ON  Shamir: 1/5  |
+|  [2] Ami·e B            : [ GARDIEN ACTIF       ]  Boîtier: ON  Shamir: 2/5  |
+|  [3] Ami·e C            : [ GARDIEN ACTIF       ]  Boîtier: ON  Shamir: 3/5  |
+|  [4] Ami·e D            : [ GARDIEN ACTIF       ]  Boîtier: ON  Shamir: 4/5  |
+|  [5] Ami·e E            : [ PARTICIPANT ACTIF   ]  Boîtier: ON  Shamir: 5/5  |
+|  + Animaux compagnons   : 2 Enregistrés (Parité Wildkin / Refuge)            |
++------------------------------------------------------------------------------+
+| GARDE RAM MOBILE : 0 Octet Flash | Lecteur de poche R0 : MONTÉ               |
+| [ LANCER POIGNÉE SHAMIR 3-SUR-5 ET ENTRER ]     [ PERSONNALISER CURSEURS ]   |
++------------------------------------------------------------------------------+
+```

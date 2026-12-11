@@ -34,3 +34,12 @@ While the top-level [Scenario Zero README](../README.md) presents the human-cent
 ## 3. Cross-Scenario Reusability Philosophy
 
 Every scenario in The Collective (`tau_genesis` through `omega_decoupling`) follows this same three-verb node lifecycle—**Genesis $\to$ Evolution (Scale / Fitness / $D_t$ Reduction) $\to$ Decommission**—paired with domain-specific ontologies ratified through Scenario Zero's **Ontological Graph**. By establishing the bootstrap bridge from a legacy Layer 7 Beacon to an autopoietic local node here in Scenario Zero, all subsequent physical scenarios (`Gamma` kitchen, `Alpha` workshop, `Beta` transit, `Zeta` lodging, `Chi` clinic) can instantiate their local node stacks directly from a peered Scenario Zero forge with zero external internet dependency.
+
+
+---
+
+## 4. `v3.5` Engineering Elevation: *The Collective Digital Group* (`CDG`), Buildable Tier 1 Seed Kit & *Oasis* Dev Team Handoff
+
+* **`The Collective Digital Group` (`CDG`):** Initial Sovereign Stack governing body (`CollectiveDigitalGroupCharterV50`, `Epochs 0–3`, `aiAgentVotingWeightZeroVerified == true`, `founderCustodianDilutionRatchetEnforced == true`, `Epsilon SHELL-06` Open-IP shield) specified across Modules `01`, `02`, `04`, and `06`.
+* ***Oasis* Dev Team Handoff (`OasisThresholdFiveFriendBootstrapSpecV50`):** Complete integration contract for launching **Oasis (`Layer 1b`, `0x01`)** inside the real ***Threshold Lens*** (`/l6/zero/home`) with the 5-friend difficulty-scaled start (*Solo Spark*, *Partnered Hearth*, *Convivial Circle*, custom sliders) and autonomous `PASSIVE_ANCHOR_HOST` agent state machine across Modules `01`, `02`, `03`, `05`, and `06`.
+* **Day-0 Tier 1 `5-Pack` Seed Kit Engineering Stack:** Complete Stage I BOM, RAM-only zero-smartphone-flash protocol, `3-of-5` Shamir key ceremony & lost-device recovery runbook, and `VLAN 30/40` wire state machine across Modules `03`, `05`, and `06`.

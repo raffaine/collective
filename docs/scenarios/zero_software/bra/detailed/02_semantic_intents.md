@@ -275,3 +275,94 @@ Seja quando um notebook ThinkPad resgatado de 20 anos no `Cenário Tau` delega u
   ]
 }
 ```
+
+
+---
+
+## 9. Intenções do *Grupo Digital do Coletivo* (`GDC`/`CDG`) & Bootstrap dos 5 Amigos no *Oasis* (`v3.5`)
+
+### 9.1 `CdgEpochTransitionAndReleaseIntent` (`CollectiveDigitalGroupCharterV50`)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "governingBodyName": "col:governingBodyName",
+    "cdgGovernanceEpoch": "col:cdgGovernanceEpoch",
+    "humanMaintainerCountNs": "col:humanMaintainerCountNs",
+    "aiAgentVotingWeightZeroVerified": "col:aiAgentVotingWeightZeroVerified",
+    "founderCustodianDilutionRatchetEnforced": "col:founderCustodianDilutionRatchetEnforced",
+    "unilateralProprietaryRelicensingBanned": "col:unilateralProprietaryRelicensingBanned",
+    "reproducibleBuildBinaryVerificationRequired": "col:reproducibleBuildBinaryVerificationRequired",
+    "breakingProtocolPushWithoutNodeOptInBanned": "col:breakingProtocolPushWithoutNodeOptInBanned",
+    "epsilonCarapaceShellId": "col:epsilonCarapaceShellId",
+    "releaseArtifactCid": "col:releaseArtifactCid"
+  },
+  "intentId": "urn:uuid:00000000-zero-4000-cdg0-000000000035",
+  "intentType": "CdgEpochTransitionAndReleaseIntent",
+  "governingBodyName": "Grupo Digital do Coletivo (GDC / CDG)",
+  "cdgGovernanceEpoch": "EPOCH_0_GENESIS_BENCH",
+  "humanMaintainerCountNs": 1,
+  "aiAgentVotingWeightZeroVerified": true,
+  "founderCustodianDilutionRatchetEnforced": true,
+  "unilateralProprietaryRelicensingBanned": true,
+  "reproducibleBuildBinaryVerificationRequired": true,
+  "breakingProtocolPushWithoutNodeOptInBanned": true,
+  "epsilonCarapaceShellId": "CARAPACE_SHELL_06_CULTURAL_MOBILITY_AND_IP_COMMONS",
+  "releaseArtifactCid": "bafybeicollectivedigitalgroupv35specbundle"
+}
+```
+
+### 9.2 `OasisFiveFriendStartConfigIntent` (`OasisThresholdFiveFriendBootstrapSpecV50` — Carga de Integração Dev *Oasis*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "difficultyPresetId": "col:difficultyPresetId",
+    "biomeProfileId": "col:biomeProfileId",
+    "naturalBiomeId": "col:naturalBiomeId",
+    "seedKitTier": "col:seedKitTier",
+    "seedKitHostCount": "col:seedKitHostCount",
+    "shamirQuorumThresholdCount": "col:shamirQuorumThresholdCount",
+    "activeParticipantCount": "col:activeParticipantCount",
+    "activeStewardCount": "col:activeStewardCount",
+    "passiveAnchorHostCount": "col:passiveAnchorHostCount",
+    "companionAnimalCount": "col:companionAnimalCount",
+    "initialEpsilonCarapaceStage": "col:initialEpsilonCarapaceStage",
+    "diegeticThresholdLensEmbedded": "col:diegeticThresholdLensEmbedded",
+    "coerciveXpOrNaggingBarsBanned": "col:coerciveXpOrNaggingBarsBanned",
+    "smartphonePermanentStorageForbidden": "col:smartphonePermanentStorageForbidden",
+    "initialRoster": "col:initialRoster"
+  },
+  "intentId": "urn:uuid:00000000-zero-4000-oas5-000000000035",
+  "intentType": "OasisFiveFriendStartConfigIntent",
+  "difficultyPresetId": "SOLO_SPARK_HARD",
+  "biomeProfileId": "BIOME-02",
+  "naturalBiomeId": "NBIOME-01",
+  "seedKitTier": "TIER_1_MINIMAL_SPROUT_5X",
+  "seedKitHostCount": 5,
+  "shamirQuorumThresholdCount": 3,
+  "activeParticipantCount": 2,
+  "activeStewardCount": 1,
+  "passiveAnchorHostCount": 3,
+  "companionAnimalCount": 2,
+  "initialEpsilonCarapaceStage": "STAGE_0_ZERO_ENTITY_SHELTER",
+  "diegeticThresholdLensEmbedded": true,
+  "coerciveXpOrNaggingBarsBanned": true,
+  "smartphonePermanentStorageForbidden": true,
+  "initialRoster": [
+    { "slotIndex": 1, "agentRole": "ACTIVE_STEWARD_PLAYER", "holdsSeedKitBox": true, "holdsShamirShard": true, "initialWarmthBp": 10000 },
+    { "slotIndex": 2, "agentRole": "ACTIVE_PARTICIPANT_CASUAL", "holdsSeedKitBox": true, "holdsShamirShard": true, "initialWarmthBp": 5500 },
+    { "slotIndex": 3, "agentRole": "PASSIVE_ANCHOR_HOST", "holdsSeedKitBox": true, "holdsShamirShard": true, "initialWarmthBp": 3000 },
+    { "slotIndex": 4, "agentRole": "PASSIVE_ANCHOR_HOST", "holdsSeedKitBox": true, "holdsShamirShard": true, "initialWarmthBp": 2500 },
+    { "slotIndex": 5, "agentRole": "PASSIVE_ANCHOR_HOST", "holdsSeedKitBox": true, "holdsShamirShard": true, "initialWarmthBp": 2000 }
+  ]
+}
+```

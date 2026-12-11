@@ -286,3 +286,46 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 7. Flux BPMN 2.0 d'amorçage des 5 amis dans *Oasis*, agents `PASSIVE_ANCHOR_HOST` et récupération Shamir `3-sur-5` (`v3.5`)
+
+```mermaid
+flowchart TD
+    Boot["Nouvelle partie Oasis / Jour 0 réel\nEmbarque la lentille /l6/zero/home Le Seuil\n(RAM uniquement | 0 octet flash mobile)"]
+    Diff["Le joueur règle la topologie des 5 amis\nOasisFiveFriendStartConfigIntent\n5 boîtiers | 1..5 participants | 1..P gardiens"]
+    Shamir["Cérémonie de clés Shamir 3-sur-5\nLes 5 hébergent un boîtier silencieux + part 1/5\nEnregistrement membres et animaux compagnons"]
+    Passive["État autonome PASSIVE_ANCHOR_HOST\n0 harcèlement / 0 barre XP | Boîtier branché\nRépond à la récupération d'un lecteur perdu en <15 min"]
+    Warm["Étincelle conviviale organique\n(Repas Gamma | Prêt outil Alpha | Refuge Upsilon)\nL'ami choisit librement de participer ou garder"]
+    Steady["Cellule souveraine opérationnelle\nPrête pour Épsilon Égide Stade 0->1 et Sentier de l'Horizon"]
+
+    Boot --> Diff --> Shamir --> Passive
+    Shamir --> Steady
+    Passive -.->|Rapprochement convivial optionnel| Warm --> Steady
+```
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/2010/0524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn#"
+                  id="Definitions_OasisThresholdFiveFriendBootstrap_v35_QC"
+                  targetNamespace="https://w3id.org/collective/v1/zero/bpmn">
+  <bpmn:process id="OasisThresholdFiveFriendBootstrapProcess" name="Amorcage diegetique Le Seuil a 5 amis dans Oasis, ceremonie Shamir 3-sur-5 et eveil organique" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:extensionElements>
+      <col:invariants floatAllowed="false" seedKitHostCount="5" shamirQuorumThresholdCount="3" diegeticThresholdLensEmbedded="true" coerciveXpOrNaggingBarsBanned="true" smartphonePermanentStorageForbidden="true" aiAgentVotingWeightZeroVerified="true" founderCustodianDilutionRatchetEnforced="true" />
+    </bpmn:extensionElements>
+    <bpmn:startEvent id="Start_OasisThresholdBoot" name="Ouvrir la lentille embarquee /l6/zero/home Le Seuil dans Oasis (0x01) ou Trousse Niveau 1" />
+    <bpmn:userTask id="Task_Select_FiveFriendDifficulty" name="Configurer OasisFiveFriendStartConfigIntent (5 boitiers, 1..5 participants, 1..P gardiens, animaux, biome)" />
+    <bpmn:serviceTask id="Task_Execute_Shamir3Of5Ceremony" name="col-kmsd : Provisionner 5 boitiers silencieux, distribuer parts Shamir 3-sur-5 et imposer RAM mobile" col:daemon="col-kmsd" />
+    <bpmn:serviceTask id="Task_Run_PassiveAnchorStateMachine" name="Oasis 0x01 : Simuler amis PASSIVE_ANCHOR_HOST (0 harcelement, recuperation lecteur, eveil convivial)" col:daemon="col-execd" />
+    <bpmn:endEvent id="End_FiveFriendPodOperational" name="Maillage souverain de 5 amis actif et relie au Sentier de l'Horizon / Epsilon Egide Stade 0" />
+
+    <bpmn:sequenceFlow id="ot1" sourceRef="Start_OasisThresholdBoot" targetRef="Task_Select_FiveFriendDifficulty" />
+    <bpmn:sequenceFlow id="ot2" sourceRef="Task_Select_FiveFriendDifficulty" targetRef="Task_Execute_Shamir3Of5Ceremony" />
+    <bpmn:sequenceFlow id="ot3" sourceRef="Task_Execute_Shamir3Of5Ceremony" targetRef="Task_Run_PassiveAnchorStateMachine" />
+    <bpmn:sequenceFlow id="ot4" sourceRef="Task_Run_PassiveAnchorStateMachine" targetRef="End_FiveFriendPodOperational" />
+  </bpmn:process>
+</bpmn:definitions>
+```

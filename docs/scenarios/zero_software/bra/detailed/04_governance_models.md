@@ -34,3 +34,27 @@ onde:
 ## 3. Hipervisor Espacial do Nó Envolvente & Jurisprudência de Duas Velocidades (`D4`)
 
 Os servidores, estações e racks refrigerados a líquido do Cenário Zero operam como um **nó-filho dentro de um Hipervisor Espacial de Nó Envolvente** (`Cenário Tau`/`Zeta`/`Épsilon`), regido por uma concessão física cega ao domínio (`EnvelopingBoundaryLeaseV50`: $\le 4.200\,\mathrm{cB}$ dia / $\le 3.800\,\mathrm{cB}$ noite, $\le 150.000\text{ a }450.000\,\mathrm{mW}$, $+2.000\,\mathrm{mK}$ com $\ge 8.000\,\mathrm{bp}$ de captura térmica hidrônica e polígono `600 x 600 x 1200 mm`), obedecendo à **Jurisprudência de Duas Velocidades** (corte de Via Rápida na Camada 2 em caso de falha na bomba hidrônica ou emergência `0x01` na microrrede, e compilação de precedentes silenciosos noturnos via *Semantic Diff* de Via Lenta na Camada 6).
+
+
+---
+
+## 4. *Grupo Digital do Coletivo* (`GDC` / `CDG`) — Corpo Governante Inicial da Pilha Soberana & Carta de 4 Épocas Anti-Monarquia de Fundador (`v3.5`)
+
+Especificações, daemons de referência (`col-commonsd`, `col-execd`, `col-kmsd`, `col-storaged`, `col-gatewayd`, `col-adversaryd`), imagens reproduzíveis de hardware e o motor `Oasis` exigem um corpo governante honesto desde o Dia 0 — sem fingir descentralização antes da chegada da equipe humana de desenvolvimento, e sem jamais consolidar uma monarquia de fundador após o lançamento.
+
+O **Grupo Digital do Coletivo (`GDC` / `CDG` — `CollectiveDigitalGroupCharterV50`)** é instituído como corpo governante inicial da Pilha Soberana (protegido na Camada 7 pelo casco `SHELL-06` de propriedade aberta/copyleft do `Cenário Épsilon` via ***Égide***) sob **quatro invariantes constitucionais e uma catraca de diluição em 4 Épocas**:
+
+### 4.1 Quatro Invariantes Constitucionais do `GDC`/`CDG`
+1. **Regra Honesta de Colaboradores IA Sem Voto (`aiAgentVotingWeightZeroVerified == true`):** Na fase inicial de especificação e prototipagem, assistentes de IA/bots são reconhecidos abertamente como ferramentas de engenharia, tradução e verificação formal — **jamais** como membros cívicos (`B = 0`, `R = 0`, zero chaves de assinatura de release).
+2. **Catraca Constitucional de Diluição do Fundador (`founderCustodianDilutionRatchetEnforced == true`):** Cada novo mantenedor humano, auditor de segurança, tradutor ou delegado de nó real entra com igualdade cívica plena $B = 1$ ($10.000\,\mathrm{bp}$), diluindo monotonicamente o peso inicial até $N_s > R_i(t) + 2$ impedir captura por indivíduo ou panelinha.
+3. **Trava Permanente Copyleft Anti-Cercamento (`unilateralProprietaryRelicensingBanned == true`):** Todo código, ontologia SHACL, fluxo BPMN e planta de hardware é publicado irrevogavelmente sob licenças abertas fortes (`AGPLv3` / `CERN-OHL-S v2` / `CC BY-SA 4.0`); nenhum conselho, financiador ou fundador futuro pode fechar o código.
+4. **Soberania Pull-Only dos Nós (`breakingProtocolPushWithoutNodeOptInBanned == true`):** O `GDC` publica compilações reproduzíveis assinadas (`reproducibleBuildBinaryVerificationRequired == true`) e avisos de segurança — com **zero botão de desligamento remoto ou atualização forçada** sobre nós comunitários em operação.
+
+### 4.2 Progressão em 4 Épocas do *Grupo Digital do Coletivo* (`GDC`/`CDG`)
+
+| Época `GDC`/`CDG` | Composição Humana ($N_s$) | Assinatura de Releases & Governança | Gatilho Automático de Transição |
+| :--- | :--- | :--- | :--- |
+| **`EPOCH_0_GENESIS_BENCH`** *(Pré-Lançamento Atual)* | Arquiteto Fundador ($N_s = 1$) + assistentes IA sem voto (`0` votos) | Publica especificações abertas, protótipos do `Oasis` e builds de referência sob copyleft `SHELL-06` com transparência total. | Gradua assim que `>= 3` engenheiros humanos independentes reproduzirem e coassinarem um release. |
+| **`EPOCH_1_MAINTAINER_GUILD`** *(Equipe Inicial Pós-Envio)* | Mantenedores de Código, Segurança, Hardware & Tradução ($N_s = 3 \to 15$) | Assinatura `M-de-N` (`>= 2/3`) em hardware para builds reproduzíveis; $V_i(t) = 1 + R_i(t)$ em RFCs; zero chave solo. | Expande assim que `>= 5` nós reais operarem em produção. |
+| **`EPOCH_2_FEDERATED_NODE_ASSEMBLY`** *(Comum Multi-Biomas)* | Mantenedores + Guardiões Delegados de Nós Reais ($N_s > 15$) | Harmonia bicameral: desenvolvedores não aprovam mudanças disruptivas sem ratificação de guardiões de nós vivos ($N_s > R_i(t) + 2$). | Estabiliza quando o protocolo `v50` atingir maturidade plurianual ($\dot{r}_i \to 0$). |
+| **`EPOCH_3_DORMANT_TEX_ASYMPTOTE`** *(Comum de Protocolo Maduro)* | Anel Federado de Custódia | Contratos `v50` SI/SHACL/`RDFC-1.0` congelam como o $\TeX$; o `GDC` atua apenas como guardião de alertas de segurança e das Três Bibliotecas Soberanas. | Equilíbrio permanente desperto apenas por *Semantic Diffs* de deriva física. |
