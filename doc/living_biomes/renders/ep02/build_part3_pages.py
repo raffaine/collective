@@ -168,7 +168,7 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
     # Page 53 (S2, DARK_SLATE)
     emit(
         53, DARK_SLATE,
-        [("shot_141.jpg", *S2[0], "center"), ("shot_142.jpg", *S2[1], "center")],
+        [("shot_141.jpg", *S2[0], "east"), ("shot_142.jpg", *S2[1], "center")],
         stamp_cmds("EPILOGUE // CEDAR ALLEY RAIN", 74, 118, 36, 15),
     )
 
