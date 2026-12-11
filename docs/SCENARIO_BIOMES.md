@@ -375,7 +375,7 @@ The matrix below reflects our **`v3.4` readiness** after integrating our 20+ cro
 | **F** | **`Upsilon`** (Shock, Wildlife & Drought)| **5** | **4** | **5** | **4** | **5** | **5** | **5** | **5** | **5** | **4** | **5** | **5** | *Refuge*, *Wellspring*, *Wildkin*, `S1✓`/`S3✓`/`S5✓` (`GlacialRetreatAndGlofShockBufferIntent`). |
 | **F** | **`Phi`** (Elder Sagehood & Hospice) | **5** | **4** | **5** | **3** | **5** | **5** | **4** | **4** | **3** | **4** | **5** | **5** | *Hearthstone*, *Wildkin*, *Seed Kit*, `S1✓`/`S2✓`/`S5✓` (tower sleds, `B-12` elder council lock, cryosphere elder parity). |
 | **G** | **`Psi`** (Justice, Triage & Fission) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **5** | **5** | **5** | **5** | 4-Band Triage & Integer Envy-Free Fission (`/l6/psi/triage-fission`), *Porchlight*, *Living Shield*, `S1✓`/`S2✓`/`S5✓`. |
-| **G** | **`Rho`** (Adversarial Immunity) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **4** | **5** | *Living Shield*, `S2✓` (`TerritorialPerimeterAcousticAlertIntent`). |
+| **G** | **`Rho`** (Adversarial Immunity) | **5** | **5** | **5** | **5** | **5** | **5** | **4** | **4** | **4** | **5** | **4** | **5** | *Living Shield* (`/l6/rho/living-shield-console`, Subpoena Sterility, `72h` sunset, `<=12W` Stage I BOM, 6 threat runbooks), `S2✓`. |
 | **G** | **`Omega`** (Decoupling & Lighthouse) | **5** | **4** | **5** | **4** | **5** | **5** | **4** | **4** | **4** | **5** | **5** | **5** | *Horizon Path* (`/l6/omega/horizon-path-sim`, `40x` tax endowment, `>=1500 bp` anti-cult liquidity, 6 shock runbooks), `S1✓`/`S5✓`. |
 
 ---

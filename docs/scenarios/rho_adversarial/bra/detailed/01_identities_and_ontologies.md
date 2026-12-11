@@ -302,3 +302,110 @@ flowchart LR
 4. **Estágio 4 — Ratificação pelo Grupo de Trabalho sob $V_i(t) = 1 + R_i(t)$ & Fixação Offline de `Context_CID`:** O grupo de trabalho biorregional de imunidade adversarial ratifica o esquema sob $V_i(t) = 1 + R_i(t)$ (impondo $N_s > R_i(t) + 2$), fixando o `Context_CID` imutável nas **Três Bibliotecas Soberanas** para verificação $100\%$ offline.
 5. **Estágio 5 — Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") & Descompilação Ascendente de *Substrate Drift*:** Ontologias ratificadas compilam descendentemente para portões de quarentena do `col-execd` na Camada 4, *shards* pré-partição `BCC` no Livro-Contábil da Camada 3 e limiares de conservação `ATECC608A` na Camada 2. Uma vez estável, a ontologia entra em **Equilíbrio Dormente ("A Assíntota $\TeX$")**—onde o Cenário Rô prova matematicamente que mesmo quando a reputação ativa $R_j(t)$ dos mantenedores originais decai para $0$, nenhum atacante isolado ($\Delta R_{\mathrm{atacante}}$) consegue sequestrar a especificação dormente porque o piso não-decaível $B = 1$ dos $N_s - 1$ membros o derrota ($N_s > \Delta R_{\mathrm{atacante}} + 2$)—despertando apenas quando uma **Deriva de Substrato (*Substrate Drift*)** física (ex.: nova assinatura de canal lateral de consumo ou alerta de `CVE`) dispara uma **Proposta de Diferencial Semântico**.
 6. **Estágio 6 — Ranqueamento Termodinâmico Estigmérgico & Apelidos `@context` Sem Quebra:** Filtros gramaticais de sandbox e modelos de verificação cruzada de conservação que atingem zero falsos-positivos contra vizinhos e $100\%$ de contenção de exploits sobem estigmergicamente no catálogo das Bibliotecas Soberanas, enquanto nomes legados permanecem solucionáveis via apelidos `@context` sem quebra.
+
+
+---
+
+## 4. Aprofundamento `v3.5`: Provas de Esterilidade a Intimações e Ontologias de Orçamento Anti-Autoimune (`SubpoenaSterilityCryptographicProofV50` & `LivingShieldThreatBudgetAndSunsetLedgerV50`)
+
+Para tornar o *Escudo Vivo* (`LENS-RHO-LIVING-SHIELD`) continuamente verificável tanto contra cercos institucionais externos quanto contra derivas internas de estado policial, a versão `v3.5` registra no Livro-Contábil duas classes determinísticas em inteiros de 64 bits regidas pela forma W3C `SHACL` de mundo fechado `rho:LivingShieldImmunityBudgetShape`:
+
+1. **`SubpoenaSterilityCryptographicProofV50`:** Prova criptográfica contínua atestada por hardware confirmando que a `VLAN 40` e a ponte SQLite/WAL `col-adversaryd` contêm exatamente `0` identificadores `did:peer` de moradores, `0` cédulas internas, `0` pactos familiares e `0` prontuários clínicos (`layer7StoredMemberDidAndBallotCount == 0`), que `col-nlu-intake` detém `0` autoridade de chamada de ferramentas (`vlan40ToolCallAuthorityCount == 0`) e que violação física do rack zera chaves SRAM em `sramTamperZeroizationMaxMs <= 5`.
+2. **`LivingShieldThreatBudgetAndSunsetLedgerV50`:** Acompanha cada alerta imune ativo nos quatro vetores de ameaça, impondo expiração monolítica automática em hardware de 72 horas (`maxAlertSunsetSec <= 259200`), preservação absoluta da linha de base `R0` de sobrevivência (`r0SurvivalBaselineSevered == false`), desconcentração financeira multibancária (`singleExternalBankMaxShareBp <= 3300`, `carapaceFailoverMaxSec <= 60`) e travas anti-autoimunes irrevogáveis (`biometricAndCctvResidentSurveillanceBanned == true`, `internalSecretPoliceAndSnitchChannelsBanned == true`, `lethalCounterViolenceAndMilitiaEscalationBanned == true`, `mimeticViolencePremiseRejected == true`).
+
+### Forma W3C `SHACL` (`rho:LivingShieldImmunityBudgetShape`)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix col:  <https://w3id.org/collective/v1/> .
+@prefix rho:  <https://w3id.org/collective/v1/rho#> .
+
+rho:LivingShieldImmunityBudgetShape a sh:NodeShape ;
+    sh:targetClass rho:SubpoenaSterilityCryptographicProofV50 ,
+                   rho:LivingShieldThreatBudgetAndSunsetLedgerV50 ;
+    sh:property [
+        sh:path col:layer7StoredMemberDidAndBallotCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:vlan40ToolCallAuthorityCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sramTamperZeroizationMaxMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 5 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:maxAlertSunsetSec ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 60 ;
+        sh:maxInclusive 259200 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:singleExternalBankMaxShareBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 3300 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:carapaceFailoverMaxSec ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 60 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0SurvivalBaselineSevered ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:biometricAndCctvResidentSurveillanceBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:internalSecretPoliceAndSnitchChannelsBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:lethalCounterViolenceAndMilitiaEscalationBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:mimeticViolencePremiseRejected ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariantes Constitucionais `SHACL-SPARQL` Anti-Autoimunes e de Esterilidade (`v3.5`)
+1. **Esterilidade Absoluta a Intimações (`ERR_L7_IDENTITY_LEAK_HARD_HALT`):** Se qualquer auditoria detectar `layer7StoredMemberDidAndBallotCount > 0` ou `vlan40ToolCallAuthorityCount > 0`, `col-execd` interrompe imediatamente a saída em `l6_l7.sock`, limpa a tabela afetada e abre diagnóstico *Falha Antes de Malícia* antes de religar o enlace externo.
+2. **Teto Anti-Autoimune e Não Violento (`ERR_AUTOIMMUNE_POLICE_STATE_VETO`):** Qualquer regra ou postura emergencial que tente definir `r0SurvivalBaselineSevered == true`, instalar vigilância biométrica/CFTV sobre moradores, criar canais secretos de delação, autorizar escalada armada ou estender um alerta além de `maxAlertSunsetSec > 259200` (`72h`) sem nova ratificação da Câmara Comum sofre veto constitucional imediato.
+3. **Guarda de Concentração Bancária (`ERR_SINGLE_BANK_CHOKEPOINT_VETO`):** Sempre que um banco ou processador externo ultrapassar `singleExternalBankMaxShareBp > 3300` (`33%` da reserva operacional transitória), `col-adversaryd` aciona rebalanceamento automático entre cooperativas de crédito pré-habilitadas.

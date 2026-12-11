@@ -23,3 +23,16 @@ This directory decomposes Scenario Rho (`SCN-RHO-ADVERSARIAL`) into six operatio
    Illustrates the coupled Domain A/B state machine (including Fault-Before-Malice Passive Quarantine, pre-partition cryptographic `BCC` sharding, `VLAN 40` prompt-injection stripping, and `< 60 s` multi-bank Carapace Failover), the 3-Tier Layer 4 BPMN adaptation cascade, and the cross-scenario montage sequence diagrams.
 6. **[Module 06 — Layer 7 Transitional & Defensive Reach, Stage I$\to$III Hardware Liberation & Jurisdiction Carapaces](./06_layer7_providers_and_apis.md)**
    Maps the dependency reduction trajectory ($D_t: 7{,}900\,\mathrm{bp} \to 1{,}900\,\mathrm{bp} \to 0\,\mathrm{bp}$) from commercial network appliances to open-silicon RISC-V hardware enclaves and optical data diodes, structural subpoena sterility (*NAACP v. Alabama* / `Art. 5º XVIII CF/88` & `LGPD`), and multi-rail cooperative credit-union failover ($\le 3{,}300\,\mathrm{bp}$ per institution).
+
+
+---
+
+## `v3.5` Engineering Deep Dive Additions (Closing Wave G)
+
+All six modules above are upgraded to **`v3.5`** with concrete buildable artifacts:
+* **Module 01:** `SubpoenaSterilityCryptographicProofV50`, `LivingShieldThreatBudgetAndSunsetLedgerV50` & W3C `SHACL` `rho:LivingShieldImmunityBudgetShape`.
+* **Module 02:** Zero-float `@vocab: null` intents `SubpoenaSterilityContinuousAuditIntent` & `AdversarialSiegeAndAntiAutoimmuneResponseIntent`.
+* **Module 03:** Offline E-Ink/HTML5 ***Living Shield* Immunity, VLAN 40 Quarantine & Anti-Autoimmune Console (`/l6/rho/living-shield-console`)**.
+* **Module 04:** Exact 64-bit integer proofs for `0 bp` remote Sybil immunity, Dormant-Node Hijack defeat ($N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$), `<= 3,300 bp` multi-bank continuity, and the 72-hour hardware sunset theorem.
+* **Module 05:** Executable BPMN 2.0 XML `RhoSubpoenaSterilityAndSiegeFailoverProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Stage I `<= 12 W` immune hardware BOM, Québec statutory carapace (*Loi 25* / `art. 51–54 C.p.c.` / `RLRQ c. C-12`), and 6 real-world threat runbooks (`THREAT-01`..`THREAT-06`).

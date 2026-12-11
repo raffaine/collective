@@ -99,3 +99,26 @@ Si une enclave immunitaire ou passerelle DMZ fusionne (`CELLULAR_NODE_MERGER`) o
 4. **Porte 4 — Règlement à zéro des canaux `BCC` fragmentés :** Tous les fragments `BCC` pré-partition soldent à `0`.
 5. **Porte 5 — Libération du bail d'enveloppe :** Restitution des allocations électriques et de baies `EnvelopingBoundaryLeaseV50`.
 6. **Porte 6 — Fermeture des comptes/domaines Couche 7 (`Phi_t = 0 CAD`) & Effacement matériel SRAM `< 5 ms` :** Clôture des points externes à `0 CAD` et décharge du condensateur d'effacement nettoyant toute clé SRAM d'enclave en `< 5 ms`.
+
+
+---
+
+## 5. Preuves Entières 64 Bits Exactes `v3.5` : Immunité Sybil, Échec du Détournement de Nœud Dormant, Résilience Multi-Bancaire et Levée à 72 Heures
+
+### 5.1 Théorème d'Immunité Sybil Distante et d'Échec du Détournement de Nœud Dormant (`D3`, `D8`)
+
+Sous la formule unifiée de voix en points de base $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ restreinte à l'appartenance physique coprésente ($N_s$) dans *Le Grand Livre Thermodynamique* :
+
+1. **Poids de Vote Sybil Distant (`remoteSybilVoteWeightBp == 0`) :** L'émission d'identité du `Scénario Tau` exigeant un contact NFC en personne $\le 40\,\mathrm{mm}$ attesté par des gardiens garants, tout réseau distant de $M \to \infty$ clés synthétiques détient exactement `0 bp` de voix.
+2. **Plafond de Détournement de Nœud Dormant (Inégalité Entière Exacte) :** Supposons qu'un module mature repose en Équilibre Dormant ($R_{j,\mathrm{bp}}(t) = 0$ pour les $N_s - 1$ membres honnêtes) et qu'un attaquant opportuniste obtienne $\Delta R_{\mathrm{bp}} > 0$ via un correctif. Sa part entière exacte en points de base $S_{\mathrm{att,bp}}$ est :
+
+$$S_{\mathrm{att,bp}} = \left\lfloor \frac{10{,}000 \cdot (10{,}000 + \Delta R_{\mathrm{bp}})}{N_s \cdot 10{,}000 + \Delta R_{\mathrm{bp}}} \right\rfloor < 5{,}000\,\mathrm{bp} \iff N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$$
+
+* **Exemple Auditable (`N_s = 12` membres, l'attaquant acquiert `Delta R_bp = 30 000`) :**
+  * Poids total : $12 \times 10{,}000 + 30{,}000 = 150{,}000\,\mathrm{bp}$.
+  * Part de l'attaquant : $\lfloor 10{,}000 \times 40{,}000 / 150{,}000 \rfloor = 2{,}666\,\mathrm{bp}$ (`26,66 %`), nettement défaite par le plancher civique non décroissant de `7 334 bp` (`73,34 %`) des membres dormants ($B = 1$).
+
+### 5.2 Plafond de Concentration Multi-Bancaire (`singleExternalBankMaxShareBp <= 3300`) et Théorème de Levée Matérielle à 72 Heures
+
+1. **Plancher de Continuité Liquide sous Gel Unique :** Imposer `singleExternalBankMaxShareBp <= 3300` garantit qu'aucune banque ou caisse externe ne détient plus de `33 %` de la liquidité opérationnelle transitoire — ainsi un gel soudain laisse au moins $C_{\mathrm{rem,bp}} = 10{,}000 - 3{,}300 = 6{,}700\,\mathrm{bp}$ (`67 %`) immédiatement disponibles tandis que `col-adversaryd` exécute `CarapaceFailoverIntent` en `carapaceFailoverMaxSec <= 60`.
+2. **Levée Matérielle Monotone Anti-Auto-Immune à 72 Heures (`maxAlertSunsetSec <= 259200`) :** Toute posture de quarantaine élevée ou alerte DMZ est couplée à une minuterie RTC matérielle qui revient automatiquement à la normale à `t <= 259 200 s` (`72 heures`) sans intervention humaine, tout en gardant immuables `r0SurvivalBaselineSevered == false`, `biometricAndCctvResidentSurveillanceBanned == true`, `internalSecretPoliceAndSnitchChannelsBanned == true`, `lethalCounterViolenceAndMilitiaEscalationBanned == true` et `mimeticViolencePremiseRejected == true`.

@@ -23,3 +23,16 @@ Este diretório decompõe o Cenário Rô (`SCN-RHO-ADVERSARIAL`) em seis módulo
    Ilustra a máquina de estado acoplada dos Domínios A e B (incluindo Quarentena Passiva *Falha Antes de Malícia*, *sharding* criptográfico pré-partição de canais `BCC`, remoção de injeção de prompt na `VLAN 40` e *Failover* Multi-Cooperativas em `< 60 s`), a cascata de adaptação BPMN de 3 níveis da Camada 4 e os diagramas de sequência das montagens trans-cenários.
 6. **[Módulo 06 — Alcance Transitório & Defensivo na Camada 7, Libertação de Hardware Estágio I$\to$III & Carapaças Jurisdicionais](./06_layer7_providers_and_apis.md)**
    Mapeia a trajetória de redução de dependência ($D_t: 7.900\,\mathrm{bp} \to 1.900\,\mathrm{bp} \to 0\,\mathrm{bp}$) desde roteadores comerciais até enclaves de silício aberto RISC-V e diodos ópticos de dados, a esterilidade estrutural contra intimações (`Art. 5º XVIII CF/88` & `LGPD` / *NAACP v. Alabama*) e o failover multi-cooperativas de crédito ($\le 3.300\,\mathrm{bp}$ por instituição).
+
+
+---
+
+## Acréscimos do Aprofundamento de Engenharia `v3.5` (Fechamento da Onda G)
+
+Todos os seis módulos acima foram elevados à versão **`v3.5`** com artefatos construíveis:
+* **Módulo 01:** `SubpoenaSterilityCryptographicProofV50`, `LivingShieldThreatBudgetAndSunsetLedgerV50` e forma W3C `SHACL` `rho:LivingShieldImmunityBudgetShape`.
+* **Módulo 02:** Intenções inteiras `@vocab: null` `SubpoenaSterilityContinuousAuditIntent` e `AdversarialSiegeAndAntiAutoimmuneResponseIntent`.
+* **Módulo 03:** Console E-Ink/HTML5 offline ***Escudo Vivo* — Imunidade, Quarentena VLAN 40 e Trava Anti-Autoimune (`/l6/rho/living-shield-console`)**.
+* **Módulo 04:** Provas inteiras exatas de 64 bits para imunidade Sybil `0 bp`, derrota de sequestro de nó dormente ($N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$), continuidade multibancária `<= 3.300 bp` e teorema de expiração de hardware em `72 h`.
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `RhoSubpoenaSterilityAndSiegeFailoverProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Lista de Materiais Estágio I `<= 12 W`, carapaça estatutária quebequense (*Loi 25* / `art. 51–54 C.p.c.` / `RLRQ c. C-12`) e 6 manuais reais de resposta a cercos (`THREAT-01`..`THREAT-06`).

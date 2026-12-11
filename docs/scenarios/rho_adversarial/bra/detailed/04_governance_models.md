@@ -67,3 +67,26 @@ Se um enclave de imunidade adversarial ou gateway DMZ fundir-se (`CELLULAR_NODE_
 4. **Portão 4 — Liquidação a Zero dos Canais `BCC` Fragmentados no Livro-Contábil da Camada 3:** Todos os *shards* pré-partição de canais `BCC` são liquidados limpamente para `0`.
 5. **Portão 5 — Liberação da Concessão de Fronteira do Nó Envolvente:** Devolve as alocações elétricas e físicas do `EnvelopingBoundaryLeaseV50` ao hipervisor do assentamento.
 6. **Portão 6 — Encerramento de Endpoints da Carapaça na Camada 7 ($\Phi_t = 0$) & Zeroização de Chaves SRAM em `< 5 ms`:** Encerra endpoints bancários/de domínio externos em $\Phi_t = 0$ e descarrega o capacitor físico de zeroização para apagar todas as chaves SRAM do enclave em `< 5 ms`.
+
+
+---
+
+## 5. Provas Inteiras Exatas de 64 Bits `v3.5`: Imunidade Sybil, Derrota de Sequestro de Nó Dormente, Resiliência Multibancária e Expiração em 72 Horas
+
+### 5.1 Teorema de Imunidade Sybil Remota e Derrota de Sequestro de Nó Dormente (`D3`, `D8`)
+
+Sob a fórmula unificada de voz em pontos-base $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ restrita à membresia física copresente ($N_s$):
+
+1. **Peso de Voto Sybil Remoto (`remoteSybilVoteWeightBp == 0`):** Como a emissão de identidade do `Cenário Tau` exige toque NFC presencial $\le 40\,\mathrm{mm}$ com guardiões avalistas, qualquer rede remota de $M \to \infty$ bots sintéticos detém exatamente `0 bp` de voz no Livro-Contábil.
+2. **Teto de Sequestro de Nó Dormente (Desigualdade Inteira Exata):** Suponha que um módulo maduro esteja em Equilíbrio Dormente ($R_{j,\mathrm{bp}}(t) = 0$ para os $N_s - 1$ membros honestos) e um atacante oportunista ganhe $\Delta R_{\mathrm{bp}} > 0$ via um patch de manutenção. A fração inteira em pontos-base do atacante $S_{\mathrm{att,bp}}$ é:
+
+$$S_{\mathrm{att,bp}} = \left\lfloor \frac{10{,}000 \cdot (10{,}000 + \Delta R_{\mathrm{bp}})}{N_s \cdot 10{,}000 + \Delta R_{\mathrm{bp}}} \right\rfloor < 5{,}000\,\mathrm{bp} \iff N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$$
+
+* **Exemplo Auditável (`N_s = 12` membros, atacante acumula `Delta R_bp = 30.000`):**
+  * Peso total: $12 \times 10{,}000 + 30{,}000 = 150{,}000\,\mathrm{bp}$.
+  * Fração do atacante: $\lfloor 10{,}000 \times 40{,}000 / 150{,}000 \rfloor = 2{,}666\,\mathrm{bp}$ (`26,66%`), derrotada com folga pelo piso cívico não decrescente de `7.334 bp` (`73,34%`) dos membros dormentes ($B = 1$).
+
+### 5.2 Teto de Concentração Multibancária (`singleExternalBankMaxShareBp <= 3300`) e Teorema de Expiração em Hardware de 72 Horas
+
+1. **Piso de Continuidade Líquida sob Bloqueio Único:** Impor `singleExternalBankMaxShareBp <= 3300` garante que nenhum banco ou processador externo detenha mais de `33%` da liquidez operacional transitória — logo, um bloqueio súbito preserva no mínimo $C_{\mathrm{rem,bp}} = 10{,}000 - 3{,}300 = 6{,}700\,\mathrm{bp}$ (`67%`) imediatamente operáveis enquanto `col-adversaryd` executa `CarapaceFailoverIntent` em `carapaceFailoverMaxSec <= 60`.
+2. **Expiração Monotônica Anti-Autoimune em 72 Horas (`maxAlertSunsetSec <= 259200`):** Todo filtro elevado de DMZ ou alerta temporário de quarentena é amarrado a um temporizador RTC em hardware que reverte automaticamente para o estado normal em `t <= 259.200 s` (`72 horas`) sem depender de intervenção humana, mantendo imutáveis `r0SurvivalBaselineSevered == false`, `biometricAndCctvResidentSurveillanceBanned == true`, `internalSecretPoliceAndSnitchChannelsBanned == true`, `lethalCounterViolenceAndMilitiaEscalationBanned == true` e `mimeticViolencePremiseRejected == true`.

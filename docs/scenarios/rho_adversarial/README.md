@@ -122,3 +122,16 @@ Scenario Rho mathematically validates the federation's immunity to **Dormant-Nod
 ## Biome Surface Adaptation Extensions (`v3.4` — `BiomeAdaptationProfileV50`)
 
 * **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Ancestral Territories, Tropical Moist & *Cerrado*) — Zero-Leak LoRa Territorial Perimeter Early Warning (`TerritorialPerimeterAcousticAlertIntent`):** Pairs passive solar canopy acoustic/vibration LoRa sensors (`Scenario Beta` DTN) detecting illegal chainsaws, river mining dredges (*garimpo*), and unauthorized vehicles with strict defender-anonymity cryptography (`defenderLocationZeroLeakVerified == true`). Routes encrypted perimeter alerts exclusively to local territorial guardians under `FPIC`, escalating to `Scenario Psi` (*Living Shield*) or external legal witnesses (`Scenario Epsilon`) solely upon explicit community quorum.
+
+
+---
+
+## 8. `v3.5` Engineering Deep Dive: Subpoena Sterility Proofs, Anti-Autoimmune Threat Budgets & Siege Runbooks
+
+To close **Wave G** (`Psi` + `Omega` + `Rho`) with fully buildable security specifications that defend a community from external sieges without turning it into a paranoid police state, `v3.5` upgrades all six detailed engineering modules ([detailed/README.md](./detailed/README.md)):
+
+* **Subpoena Sterility & Anti-Autoimmune Ontologies (`01` & `02`):** Registers `SubpoenaSterilityCryptographicProofV50`, `LivingShieldThreatBudgetAndSunsetLedgerV50`, closed W3C `SHACL` shape `rho:LivingShieldImmunityBudgetShape`, and zero-float `@vocab: null` JSON-LD intents `SubpoenaSterilityContinuousAuditIntent` and `AdversarialSiegeAndAntiAutoimmuneResponseIntent`—binding `layer7StoredMemberDidAndBallotCount == 0`, `vlan40ToolCallAuthorityCount == 0`, `sramTamperZeroizationMaxMs <= 5`, `maxAlertSunsetSec <= 259200` (`72h`), `r0SurvivalBaselineSevered == false`, `singleExternalBankMaxShareBp <= 3300`, and `carapaceFailoverMaxSec <= 60`.
+* ***Living Shield* Immunity Console (`03`):** Adds the offline E-Ink/HTML5 `/l6/rho/living-shield-console` wireframe unifying live *NAACP v. Alabama* / `LGPD` / `Loi 25` zero-leakage verification, `VLAN 40` prompt-injection quarantine slots, Fault-Before-Malice two-person probe queues, multi-bank concentration bars, and the monotonic 72-hour hardware sunset clock.
+* **Exact Integer Immunity & Anti-Hijack Proofs (`04`):** Formalizes 64-bit integer basis-point proofs for `0 bp` remote Sybil immunity, Dormant-Node Single-Maintainer Hijack defeat ($N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$), multi-rail `<= 3,300 bp` financial resilience (`>= 6,700 bp` continuity under single-bank freeze), and the hardware-enforced 72-hour alert sunset theorem.
+* **Executable Siege & Sterility BPMN (`05`):** Adds Mermaid + valid BPMN 2.0 XML `RhoSubpoenaSterilityAndSiegeFailoverProcess` (`col:zeroFloatVerified="true"`).
+* **Stage I Immune Hardware BOM, Québec Carapace & 6 Threat Runbooks (`06`):** Provides the off-the-shelf `VLAN 40` / optical-diode / `FROST` / CT-clamp hardware BOM (`<= 12 W`), the Québec statutory carapace (*Loi 25* `RLRQ c. P-39.1`, anti-SLAPP `art. 51–54 C.p.c.`, *Charte québécoise* `RLRQ c. C-12`), and six deterministic threat runbooks (`THREAT-01`..`THREAT-06`).

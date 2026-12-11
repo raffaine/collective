@@ -123,3 +123,16 @@ O Cenário Rô valida matematicamente a imunidade da federação contra o **Sequ
 ## Extensões de Adaptação de Superfície de Bioma (`v3.4` — `BiomeAdaptationProfileV50`)
 
 * **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Territórios Ancestrais, Floresta Tropical Úmida & Cerrado) — Alerta Precoce LoRa de Perímetro Territorial com Vazamento Zero (`TerritorialPerimeterAcousticAlertIntent`):** Combina sensores solares passivos de copa LoRa acústicos/vibracionais (DTN do `Cenário Beta`) capazes de detectar motosserras ilegais, balsas de garimpo e invasões com criptografia estrita de anonimato dos defensores (`defenderLocationZeroLeakVerified == true`). Roteia alertas criptografados exclusivamente aos guardiões locais sob `CLPI`, acionando o `Cenário Psi` (*Escudo Vivo*) ou testemunhas jurídicas externas (`Cenário Épsilon`) apenas mediante deliberação explícita da comunidade.
+
+
+---
+
+## 8. Aprofundamento de Engenharia `v3.5`: Provas de Esterilidade a Intimações, Orçamentos Anti-Autoimunes e Manuais de Cerco
+
+Para encerrar a **Onda G** (`Psi` + `Omega` + `Rho`) com especificações de segurança construíveis que defendem a comunidade contra cercos externos sem transformá-la em um estado policial paranoico, a versão `v3.5` eleva todos os seis módulos detalhados ([detailed/README.md](./detailed/README.md)):
+
+* **Ontologias de Esterilidade a Intimações e Anti-Autoimunes (`01` e `02`):** Registra `SubpoenaSterilityCryptographicProofV50`, `LivingShieldThreatBudgetAndSunsetLedgerV50`, a forma W3C `SHACL` fechada `rho:LivingShieldImmunityBudgetShape` e as intenções JSON-LD inteiras `@vocab: null` `SubpoenaSterilityContinuousAuditIntent` e `AdversarialSiegeAndAntiAutoimmuneResponseIntent` — travando `layer7StoredMemberDidAndBallotCount == 0`, `vlan40ToolCallAuthorityCount == 0`, `sramTamperZeroizationMaxMs <= 5`, `maxAlertSunsetSec <= 259200` (`72h`), `r0SurvivalBaselineSevered == false`, `singleExternalBankMaxShareBp <= 3300` e `carapaceFailoverMaxSec <= 60`.
+* **Console de Imunidade *Escudo Vivo* (`03`):** Adiciona a maquete E-Ink/HTML5 offline `/l6/rho/living-shield-console` reunindo auditoria ao vivo de vazamento zero (*NAACP v. Alabama* / `LGPD` / `Loi 25`), fila de quarentena `VLAN 40` contra injeção de comandos, fila *Falha Antes de Malícia* de inspeção em dupla, barras de concentração bancária e o relógio monolítico de expiração em 72 horas.
+* **Provas Inteiras Exatas de Imunidade e Antisequestro (`04`):** Formaliza em pontos-base de 64 bits a imunidade Sybil remota (`0 bp`), a derrota do sequestro de nó dormente ($N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$), a resiliência multibancária `<= 3.300 bp` (`>= 6.700 bp` intactos sob bloqueio judicial) e o teorema de expiração de hardware em 72 horas.
+* **BPMN Executável de Esterilidade e Cerco (`05`):** Adiciona diagrama Mermaid e XML BPMN 2.0 válido `RhoSubpoenaSterilityAndSiegeFailoverProcess` (`col:zeroFloatVerified="true"`).
+* **Lista de Materiais de Hardware Estágio I, Carapaça Quebequense e 6 Manuais de Ameaça (`06`):** Especifica o kit físico `VLAN 40` / diodo óptico / tokens `FROST` / sensores CT (`<= 12 W`), a paridade estatutária quebequense (*Loi 25* `RLRQ c. P-39.1`, anti-SLAPP `art. 51–54 C.p.c.`, *Charte québécoise*) e seis manuais determinísticos de resposta (`THREAT-01`..`THREAT-06`).

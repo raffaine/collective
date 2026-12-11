@@ -41,3 +41,54 @@ All hardware transitions are rehearsed across **10,000 Red-Team Chaos Ticks in O
 | **United States** | ***NAACP v. Alabama*, 357 U.S. 449 (1958)** (First Amendment associational privacy shield against compelled disclosure of member rosters); **Fourth Amendment & Stored Communications Act (`18 U.S.C. § 2701`)** + **Architectural Data Non-Existence** (`0` responsive records in Layer 7); **35 U.S.C. § 102(a)(1) Defensive Prior-Art Publication** & **State Anti-SLAPP Statutes**; **Irrevocable `CLT` / `PPT` Asset Partitioning**. |
 | **Brazil (`PT-BR`)** | **`Art. 5º, XII e XVII–XXI da Constituição Federal de 1988`** (liberdade de associação, vedação de interferência estatal no funcionamento associativo e inviolabilidade de dados); **`LGPD` (Lei nº 13.709/2018, Art. 6º III — Princípio da Necessidade/Minimização & Art. 16 — Eliminação Obrigatória)** (fundamentando legalmente a retenção zero `layer7StoredMemberDidAndBallotCount == 0` na DMZ); **`Lei nº 5.764/1971` & `Lei Complementar nº 130/2009` (`SNCC` — Sicoob/Sicredi/Cresol)** (redundância multi-cooperativas de crédito $\le 3.300\,\mathrm{bp}$); **`Lei da Propriedade Industrial` (Lei nº 9.279/1996, Art. 11 — Estado da Técnica / *Prior Art*)**. |
 | **European Union & Portugal (`PT-PT`)** | **`GDPR` (Regulation (EU) 2016/679, Art. 5(1)(c) Data Minimisation & Art. 25 Data Protection by Design and by Default)** (mandating zero unnecessary PII retention at the Layer 7 edge); **EU Charter of Fundamental Rights (Art. 12 — Freedom of Assembly and of Association)**; **EU Whistleblower Protection Directive (2019/1937) / `Lei n.º 93/2021` (Portugal)**; **European Patent Convention (`EPC Art. 54` — State of the Art defensive publication)**. |
+
+
+---
+
+## 4. `v3.5` Stage I Immune, `VLAN 40` Optical-Diode & Fault-Before-Malice Hardware BOM (`<= 12 W`)
+
+A Stage I community pod (`5`–`50` people across `BIOME-01`..`BIOME-12`) deploys the complete Scenario Rho perimeter and metrology immune kit using commodity, right-to-repair hardware (`storageVolumeCm3 = 18,500`, `transportMassMg = 4,200,000`, continuous draw `<= 12,000 mW`):
+
+| Component | Stage I Off-the-Shelf Spec | Immune Function & Constitutional Invariant | Power (`mW`) |
+| :--- | :--- | :--- | :--- |
+| **`VLAN 40` DMZ Quarantine Appliance** | Fanless dual-NIC mini-router / SBC running `OpenBSD`/`pf` or `OPNsense` | Isolates `col-adversaryd` & `col-nlu-intake` (`vlan40ToolCallAuthorityCount == 0`); physically separate from internal `R1`/`R2` mesh LAN. | `4,500 mW` |
+| **Unidirectional Optical / Simplex Data Diode** | Dual simplex fiber media converters (TX-only / RX-only stripped patch) or opto-isolated serial bridge | Enforces physical one-way CVE ingestion (`Scenario Zero`) and outbound `R6` Planetary Lighthouse broadcasting (`Scenario Omega`). | `1,800 mW` |
+| **Threshold `FROST` & NFC Co-Presence Tokens** | `5x` FIDO2/NFC smartcards or `ATECC608B` modules (`<= 40 mm` NFC reader) | Guarantees `remoteSybilVoteWeightBp == 0`, `2-of-3`/`3-of-5` `FROST` treasury custody, and physical rack unlock. | `600 mW` |
+| **Enclosure Tamper Loop & SRAM Latch** | Magnetic reed-switch + break-beam fiber loop + battery-backed RTC watchdog (`maxAlertSunsetSec <= 259200`) | Triggers `< 5 ms` SRAM key zeroization (`sramTamperZeroizationMaxMs <= 5`) on unauthorized rack opening and enforces monotonic 72h alert sunset. | `900 mW` |
+| **Fault-Before-Malice Conservation Probes** | `4x` split-core CT clamps (`SCT-013`) + `2x` hall-effect water flowmeters (`YF-B5`) on shared bus | Enables non-accusatory physical conservation cross-checks ($\sum I_{\mathrm{branch}} = I_{\mathrm{bus}}$) before any human blame can occur. | `2,200 mW` |
+
+---
+
+## 5. Québec (`FR-CA`) Subpoena Sterility, Anti-SLAPP & Privacy Carapace
+
+Alongside US (*NAACP v. Alabama* / state anti-SLAPP) and Brazil (`Art. 5º XVIII CF/88` / `LGPD Lei nº 13.709/2018`), Scenario Rho aligns directly with Québec statutory protections:
+
+| Legal Instrument (Québec / Canada) | Statutory Authority | Operational Role in Scenario Rho |
+| :--- | :--- | :--- |
+| **Loi 25 — Protection des renseignements personnels** | **RLRQ c. P-39.1** (*Loi sur la protection des renseignements personnels dans le secteur privé*) | Structural data minimization by design: keeping `layer7StoredMemberDidAndBallotCount == 0` satisfies the strictest confidentiality-by-default duties while leaving zero personal roster exposed to breach or fishing subpoenas. |
+| **Bouclier Anti-Poursuite Bâillon (Anti-SLAPP)** | **Code de procédure civile du Québec (`art. 51–54 C.p.c.`)** | Enables summary dismissal and punitive cost recovery against abusive intimidation lawsuits (*procédure abusive*) coordinated through `Scenario Epsilon` legal counsel. |
+| **Liberté d'association et Vie privée** | **Charte des droits et libertés de la personne (`RLRQ c. C-12`, arts. 3 & 5)** | Protects private non-commercial mutual aid and sanctuary privacy against warrantless surveillance or compelled association disclosure. |
+| **Multi-Rail Solidaire Failover** | **RLRQ c. C-67.3** (*Coopératives de services financiers*) | Splits Stage 1–2 transitional reserves (`<= 3,300 bp` each) across *Caisse d'économie solidaire Desjardins*, regional caisses, and credit unions for `< 60 s` failover continuity. |
+
+---
+
+## 6. Six Real-World Adversarial Siege & Anti-Autoimmune Runbooks (`THREAT-01`..`THREAT-06`)
+
+1. **`THREAT-01` — Hostile Dragnet Subpoena or Physical Warrant on `VLAN 40` Server:**
+   * *Trigger:* External regulator or litigant demands a membership roster or seizes the Layer 7 DMZ box.
+   * *Deterministic Response:* Physical enclosure opening triggers `< 5 ms` transient SRAM zeroization; legal stewards (`Scenario Epsilon`) present the signed `SubpoenaSterilityCryptographicProofV50` proving `layer7StoredMemberDidAndBallotCount == 0`—there is literally no member list, ballot history, or clinical chart on the machine to surrender, while Layers 1–6 continue offline undisturbed.
+2. **`THREAT-02` — Coordinated Bank Account Freeze or Payment Processor De-Banking:**
+   * *Trigger:* A commercial bank abruptly freezes the Stage 1/2 cooperative checking account.
+   * *Deterministic Response:* Because `singleExternalBankMaxShareBp <= 3300`, at least `6,700 bp` (`67%`) of liquid reserves remain immediately accessible across peer credit unions; `col-adversaryd` executes `CarapaceFailoverIntent` in `< 60 s` (`44 s` verified) while internal `PoTW`/`BCC` clearing continues at `10,000 bp` continuity and `Scenario Epsilon` contests the freeze.
+3. **`THREAT-03` — Malicious Prompt-Injection Embedded in External Vendor PDF or Municipal Notice:**
+   * *Trigger:* An inbound PDF contains hidden white-text instructions attempting to override an AI assistant or unlock a building relay.
+   * *Deterministic Response:* `col-nlu-intake` on `VLAN 40` (`vlan40ToolCallAuthorityCount == 0`, zero route to `l5_l6.sock`) strips all active scripts, macros, and non-printable text layers, rendering the document strictly as inert hex/plain-text slots in `/l6/rho/living-shield-console` for calm human inspection.
+4. **`THREAT-04` — Divergent Water or Power Meter Sparking Neighborhood Theft Rumors:**
+   * *Trigger:* Main cistern flowmeter diverges from branch sub-meters by `> 500 bp`, prompting informal gossip accusing a resident of hoarding.
+   * *Deterministic Response:* Enforce strict **Fault-Before-Malice** (`snitchJacketingUnverifiedAccusationsBlocked == true`, `r0SurvivalBaselineSevered == false`): dispatch a non-accusatory two-person `Alpha`/`Beta` probe team to inspect float valves, buried leaks, and corroded shunts—resolving physical faults without gossip or punitive utility shutoffs.
+5. **`THREAT-05` — Charismatic Insider Clique Attempting Treasury Skimming or Dormant-Node Hijack:**
+   * *Trigger:* A founding clique tries to quietly redirect cooperative funds or hijack a dormant governance module via a maintenance patch.
+   * *Deterministic Response:* Threshold `FROST` two-key custody blocks unilateral transfers; non-decaying $B = 1$ civic baseline defeats dormant-node hijack mathematically ($N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$); `VRF` sortition convenes an unriggable audit circle; `Scenario Pi` broadcasts a $k \ge 3$ anti-monopoly `MeshGrowthBeacon`; deliberate commercial siphoning walks the **Graduated Non-Carceral Boundary Ladder** up to dignified non-violent dissociation (`100%` personal `R0` returned, zero cages).
+6. **`THREAT-06` — Provocateur or Infiltrator Pushing Armed Militia Escalation or Secret Police:**
+   * *Trigger:* Under stress or covert infiltration, a voice urges the community to arm a perimeter militia, install resident CCTV, or open an anonymous tip line to "hunt spies."
+   * *Deterministic Response:* *Living Shield* constitutional locks (`mimeticViolencePremiseRejected == true`, `lethalCounterViolenceAndMilitiaEscalationBanned == true`, `internalSecretPoliceAndSnitchChannelsBanned == true`, `biometricAndCctvResidentSurveillanceBanned == true`) hard-block the proposal at Layer 5; security posture remains strictly bound to the `72h` hardware sunset (`maxAlertSunsetSec <= 259200`), paired with `Scenario Psi` visible non-ostensive witnessing and `Scenario Omicron` `< 500 ms` safe-harbor evacuation if any real physical threat materializes.

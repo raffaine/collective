@@ -52,3 +52,35 @@ Before dispatching a two-person calibration check on a divergent sensor bus or e
 | [ TAP 2-OF-2 STEWARD ATECC608A NFC KEYS TO CONFIRM CALIBRATION / FAILOVER ]  |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. `v3.5` Deep Dive Console: *Living Shield* Immunity, `VLAN 40` Quarantine & Anti-Autoimmune Slate (`/l6/rho/living-shield-console`)
+
+Available offline on E-Ink Guild Hall boards and local steward slates, **`/l6/rho/living-shield-console`** binds `SubpoenaSterilityCryptographicProofV50` and `LivingShieldThreatBudgetAndSunsetLedgerV50` into a calm, non-paranoid diagnostic interface:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-RHO] LIVING SHIELD IMMUNITY CONSOLE (/l6/rho/living-shield-console)     |
++------------------------------------------------------------------------------+
+| PROOF  : SubpoenaSterilityCryptographicProofV50 [ GREEN - ZERO LEAKAGE ]     |
+| BUDGET : LivingShieldThreatBudgetAndSunsetLedgerV50 | Active Alerts: 1       |
++------------------------------------------------------------------------------+
+| 1. NAACP v. ALABAMA / LGPD / LOI 25 ZERO-RETENTION AUDIT                     |
+|    L7 Member DIDs: 0 | L7 Ballots: 0 | L7 Clinical Charts: 0                 |
+|    VLAN 40 Tool-Call Authority: 0 | SRAM Tamper Zeroize: 3 ms (<= 5 ms OK)   |
+| 2. VLAN 40 PROMPT-INJECTION QUARANTINE & FAULT-BEFORE-MALICE QUEUE           |
+|    Quarantined External PDFs/Notices: 3 (Scripts Stripped -> Plain Hex Slot) |
+|    Conservation Check: Junction B Flow Delta -> 2-Person Probe (NO ACCUSATION)
+| 3. MULTI-RAIL BANK CONCENTRATION & FAILOVER (<= 3,300 bp Max Per Rail)       |
+|    Rail A: 2,850 bp | Rail B: 2,750 bp | Rail C: 2,400 bp | Cash/BCC: 2,000bp|
+|    Failover Latency: 42 s (<= 60 s OK) | Single-Freeze Continuity: 7,150 bp  |
+| 4. ANTI-AUTOIMMUNE HARDWARE LOCKS & 72-HOUR SUNSET CLOCK                     |
+|    R0 Survival Baseline Severed : FALSE (CONSTITUTIONALLY IMPOSSIBLE)        |
+|    Secret Police / CCTV / Lethal Escalation : BANNED | Mimetic Violence: NO  |
+|    Monotonic Alert Sunset Remaining : 47h 12m (<= 259,200 s Auto-Revert)     |
++------------------------------------------------------------------------------+
+| [ VERIFY STERILITY PROOF ] [ INSPECT HEX SLOT ] [ DISPATCH 2-PERSON PROBE ]  |
++------------------------------------------------------------------------------+
+```

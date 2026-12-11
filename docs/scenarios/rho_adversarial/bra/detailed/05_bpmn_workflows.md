@@ -89,3 +89,47 @@ Compila `LivingShieldAdversarialImmunityIntent` (`LivingShieldAntiCaptureAndNonV
   <bpmn:endEvent id="End_LivingShieldResolved" name="Comunidade Imunizada Sem Violencia, Vigilancia ou Casta Policial Permanente"/>
 </bpmn:process>
 ```
+
+
+---
+
+## 5. Fluxo Executável BPMN 2.0 XML `v3.5`: Esterilidade Contínua a Intimações, Quarentena `VLAN 40` e Failover de Cerco (`RhoSubpoenaSterilityAndSiegeFailoverProcess`)
+
+Compila `SubpoenaSterilityContinuousAuditIntent` e `AdversarialSiegeAndAntiAutoimmuneResponseIntent` (`SubpoenaSterilityCryptographicProofV50`, `LivingShieldThreatBudgetAndSunsetLedgerV50`, `rho:LivingShieldImmunityBudgetShape`) — vinculando zeroização SRAM `< 5 ms`, failover multibancário `< 60 s`, despacho *Falha Antes de Malícia* em dupla e expiração monolítica em hardware `<= 259.200 s` (`72h`).
+
+```mermaid
+flowchart TD
+    A["Auditoria de Esterilidade ou Evento de Cerco Recebido"] --> B{"Portao SHACL e Esterilidade\nlayer7StoredMemberDidAndBallotCount == 0\nvlan40ToolCallAuthorityCount == 0"}
+    B -- "Vazamento Detectado" --> C["Interromper Saida l6_l7.sock &amp; Limpar Tabela L7\n(ERR_L7_IDENTITY_LEAK_HARD_HALT)"]
+    B -- "Esterilidade Verificada" --> D{"Cerco Ativo ou Anomalia de Sensor?"}
+    D -- "Divergencia Fisica" --> E["Despachar Sonda em Dupla Falha Antes de Malicia\n(Zero Acusacao, Linha Base R0 Intocada)"]
+    D -- "Cerco L7 / Bloqueio Bancario / SLAPP" --> F["Executar Failover < 60s (<= 3.300 bp)\nAtivar Escudo Legal Epsilon &amp; Higienizar VLAN 40"]
+    D -- "Estado Calmo" --> G["Emitir SubpoenaSterilityCryptographicProofV50"]
+    E --> H["Acionar Relogio Monotonico de Expiracao 72h\n(maxAlertSunsetSec <= 259200, r0SurvivalBaselineSevered == false)"]
+    F --> H
+    H --> I["Reverter Automaticamente ao Estado Normal &amp; Vetar Policia Secreta / Escalada Letal"]
+```
+
+```xml
+<bpmn:process id="RhoSubpoenaSterilityAndSiegeFailoverProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_RhoAuditOrSiege" name="Receber SubpoenaSterilityContinuousAuditIntent ou AdversarialSiegeAndAntiAutoimmuneResponseIntent"/>
+  <bpmn:serviceTask id="Task_VerifySubpoenaSterility" name="Verificar rho:LivingShieldImmunityBudgetShape: layer7StoredMemberDidAndBallotCount == 0, vlan40ToolCallAuthorityCount == 0 &amp; sramTamperZeroizationMaxMs &lt;= 5"/>
+  <bpmn:exclusiveGateway id="Gw_ThreatVector" name="Classificar Vetor (Falha de Sensor vs Cerco L7 vs Estavel)"/>
+  <bpmn:serviceTask id="Task_FaultBeforeMaliceProbe" name="Despachar Sonda Alpha/Beta em Dupla (Zero Acusacao, r0SurvivalBaselineSevered == false, snitchJacketingUnverifiedAccusationsBlocked == true)"/>
+  <bpmn:serviceTask id="Task_SiegeFailoverAndQuarantine" name="Higienizar Injeccao na VLAN 40, Executar Failover &lt; 60 s (singleExternalBankMaxShareBp &lt;= 3300) &amp; Ativar Carapaca Anti-SLAPP Epsilon"/>
+  <bpmn:serviceTask id="Task_Enforce72hSunsetAndAntiAutoimmune" name="Travar Expiracao Monotonica em Hardware (maxAlertSunsetSec &lt;= 259200) &amp; Vetar Policia Secreta, CFTV sobre Moradores &amp; Escalada Letal (mimeticViolencePremiseRejected == true)"/>
+  <bpmn:endEvent id="End_ImmuneEquilibriumRestored" name="Esterilidade a Intimacoes Atestada &amp; Equilibrio Calmo Restaurado"/>
+  <bpmn:sequenceFlow id="Flow_R1" sourceRef="Start_RhoAuditOrSiege" targetRef="Task_VerifySubpoenaSterility"/>
+  <bpmn:sequenceFlow id="Flow_R2" sourceRef="Task_VerifySubpoenaSterility" targetRef="Gw_ThreatVector"/>
+  <bpmn:sequenceFlow id="Flow_R3_Fault" sourceRef="Gw_ThreatVector" targetRef="Task_FaultBeforeMaliceProbe"/>
+  <bpmn:sequenceFlow id="Flow_R4_Siege" sourceRef="Gw_ThreatVector" targetRef="Task_SiegeFailoverAndQuarantine"/>
+  <bpmn:sequenceFlow id="Flow_R5_Steady" sourceRef="Gw_ThreatVector" targetRef="End_ImmuneEquilibriumRestored"/>
+  <bpmn:sequenceFlow id="Flow_R6_SunsetA" sourceRef="Task_FaultBeforeMaliceProbe" targetRef="Task_Enforce72hSunsetAndAntiAutoimmune"/>
+  <bpmn:sequenceFlow id="Flow_R7_SunsetB" sourceRef="Task_SiegeFailoverAndQuarantine" targetRef="Task_Enforce72hSunsetAndAntiAutoimmune"/>
+  <bpmn:sequenceFlow id="Flow_R8_End" sourceRef="Task_Enforce72hSunsetAndAntiAutoimmune" targetRef="End_ImmuneEquilibriumRestored"/>
+</bpmn:process>
+```

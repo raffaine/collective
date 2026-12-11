@@ -67,3 +67,26 @@ If an adversarial-immunity enclave or DMZ gateway merges (`CELLULAR_NODE_MERGER`
 4. **Gate 4 — Layer 3 `BCC` Sharded Channel Settlement to Zero:** All pre-partition `BCC` custody shards settle cleanly to `0`.
 5. **Gate 5 — Enveloping Node Boundary Lease Release:** Releases the `EnvelopingBoundaryLeaseV50` power and rack allocations back to the settlement hypervisor.
 6. **Gate 6 — Layer 7 Carapace Endpoint Teardown ($\Phi_t = 0$) & `< 5 ms` Hardware SRAM Key Zeroization:** Closes external bank/domain endpoints at $\Phi_t = 0$ and discharges the hardware zeroization capacitor to flush all enclave SRAM keys in `< 5 ms`.
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Integer Proofs: Sybil Immunity, Dormant-Node Hijack Defeat, Multi-Bank Resilience & 72-Hour Sunset
+
+### 5.1 Zero-Weight Remote Sybil & Dormant-Node Single-Maintainer Hijack Theorem (`D3`, `D8`)
+
+Under the unified basis-point voting formula $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ scoped to physical co-presence membership ($N_s$):
+
+1. **Remote Sybil Vote Share (`remoteSybilVoteWeightBp == 0`):** Because `Scenario Tau` identity minting requires an in-person $\le 40\,\mathrm{mm}$ NFC handshake attested by vouching stewards, any remote cloud botnet of $M \to \infty$ synthetic keys holds exact `0 bp` voice.
+2. **Dormant-Node Hijack Ceiling (Exact Integer Inequality):** Suppose a mature module rests in Dormant Equilibrium ($R_{j,\mathrm{bp}}(t) = 0$ for all $N_s - 1$ honest members) and an opportunistic attacker gains $\Delta R_{\mathrm{bp}} > 0$ through a maintenance patch. The attacker's exact integer basis-point share $S_{\mathrm{att,bp}}$ is:
+
+$$S_{\mathrm{att,bp}} = \left\lfloor \frac{10{,}000 \cdot (10{,}000 + \Delta R_{\mathrm{bp}})}{N_s \cdot 10{,}000 + \Delta R_{\mathrm{bp}}} \right\rfloor < 5{,}000\,\mathrm{bp} \iff N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$$
+
+* **Concrete Audit Example (`N_s = 12` members, attacker acquires `Delta R_bp = 30,000`):**
+  * Total weight: $12 \times 10{,}000 + 30{,}000 = 150{,}000\,\mathrm{bp}$.
+  * Attacker share: $\lfloor 10{,}000 \times 40{,}000 / 150{,}000 \rfloor = 2{,}666\,\mathrm{bp}$ (`26.66%`), cleanly defeated by the dormant members' `7,334 bp` (`73.34%`) non-decaying civic floor ($B = 1$).
+
+### 5.2 Multi-Rail Bank Concentration Ceiling (`singleExternalBankMaxShareBp <= 3300`) & 72-Hour Hardware Sunset Theorem
+
+1. **Single-Freeze Liquid Continuity Floor:** Enforcing `singleExternalBankMaxShareBp <= 3300` guarantees that no single external bank or processor holds more than `33%` of transitional operating liquidity—so a sudden account freeze leaves at least $C_{\mathrm{rem,bp}} = 10{,}000 - 3{,}300 = 6{,}700\,\mathrm{bp}$ (`67%`) immediately operable while `col-adversaryd` executes `CarapaceFailoverIntent` in `carapaceFailoverMaxSec <= 60`.
+2. **Anti-Autoimmune 72-Hour Monotonic Hardware Sunset (`maxAlertSunsetSec <= 259200`):** Every heightened DMZ filter or temporary quarantine alert is bound to a hardware RTC watchdog timer that automatically reverts to baseline posture at `t <= 259,200 s` (`72 hours`) without human intervention, while `r0SurvivalBaselineSevered == false`, `biometricAndCctvResidentSurveillanceBanned == true`, `internalSecretPoliceAndSnitchChannelsBanned == true`, `lethalCounterViolenceAndMilitiaEscalationBanned == true`, and `mimeticViolencePremiseRejected == true` remain immutable across every alert state.

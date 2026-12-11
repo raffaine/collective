@@ -24,3 +24,16 @@ Ce répertoire décompose le Scénario Rho (`SCN-RHO-ADVERSARIAL`) en six module
    Illustre la machine à états couplée des Domaines A/B (Quarantaine passive *Défaillance avant malice*, sharding cryptographique `BCC` pré-partition, neutralisation d'injections `VLAN 40` et basculement multi-caisses `< 60 s`), la cascade BPMN à 3 niveaux et les diagrammes de séquence des montages.
 6. **[Module 06 — Portée transitoire & défensive en Couche 7, Libération matérielle Stades I$\to$III & Carapaces juridiques québécoises](./06_layer7_providers_and_apis.md)**
    Trace la réduction de dépendance ($D_t : 7\,900\,\mathrm{bp} \to 1\,900\,\mathrm{bp} \to 0\,\mathrm{bp}$) des routeurs commerciaux vers les enclaves RISC-V libres et diodes optiques unidirectionnelles, la stérilité aux assignations (`Loi 25` RLRQ, c. P-39.1 & Charte québécoise RLRQ, c. C-12), les boucliers anti-SLAPP (`art. 51–56 C.p.c.`) et la dispersion sur caisses coopératives (`<= 3 300 bp` par institution).
+
+
+---
+
+## Ajouts de l'Approfondissement d'Ingénierie `v3.5` (Clôture de la Vague G)
+
+Les six modules ci-dessus sont portés à la version **`v3.5`** avec des artefacts directement constructibles :
+* **Module 01 :** `SubpoenaSterilityCryptographicProofV50`, `LivingShieldThreatBudgetAndSunsetLedgerV50` et forme W3C `SHACL` `rho:LivingShieldImmunityBudgetShape`.
+* **Module 02 :** Intentions entières `@vocab: null` `SubpoenaSterilityContinuousAuditIntent` et `AdversarialSiegeAndAntiAutoimmuneResponseIntent`.
+* **Module 03 :** Console E-Ink/HTML5 hors ligne ***Bouclier Vivant* — Immunité, Quarantaine VLAN 40 et Verrou Anti-Auto-Immun (`/l6/rho/living-shield-console`)**.
+* **Module 04 :** Preuves entières 64 bits exactes pour l'immunité Sybil `0 bp`, l'échec du détournement de nœud dormant ($N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$), la continuité multi-bancaire `<= 3 300 bp` et le théorème de levée matérielle à `72 h`.
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `RhoSubpoenaSterilityAndSiegeFailoverProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Nomenclature matérielle Stade I `<= 12 W`, carapace statutaire québécoise (*Loi 25* / `art. 51–54 C.p.c.` / `RLRQ c. C-12`) et 6 manuels de réponse aux sièges (`THREAT-01`..`THREAT-06`).

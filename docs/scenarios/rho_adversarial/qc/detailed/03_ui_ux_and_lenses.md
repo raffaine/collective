@@ -53,3 +53,35 @@ Avant de dépêcher un binôme d'étalonnage sur un bus de capteurs divergent ou
 | [ TOUCHER 2-SUR-2 CLES NFC ATECC608A GARDIENS POUR CONFIRMER / BASCULER ]    |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Ardoise de l'Approfondissement `v3.5` : Console *Bouclier Vivant* d'Immunité, Quarantaine `VLAN 40` et Verrous Anti-Auto-Immuns (`/l6/rho/living-shield-console`)
+
+Accessible hors ligne sur les panneaux E-Ink communautaires et tablettes locales, **`/l6/rho/living-shield-console`** relie `SubpoenaSterilityCryptographicProofV50` et `LivingShieldThreatBudgetAndSunsetLedgerV50` dans une interface de diagnostic calme et non paranoïaque :
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-RHO] CONSOLE BOUCLIER VIVANT (/l6/rho/living-shield-console)            |
++------------------------------------------------------------------------------+
+| PREUVE : SubpoenaSterilityCryptographicProofV50 [ VERT - ZERO FUITE ]        |
+| BUDGET : LivingShieldThreatBudgetAndSunsetLedgerV50 | Alertes Actives : 1    |
++------------------------------------------------------------------------------+
+| 1. AUDIT ZERO RETENTION (NAACP v. ALABAMA / LGPD / LOI 25 QUEBEC)            |
+|    DIDs en Couche 7 : 0 | Bulletins L7 : 0 | Dossiers Cliniques L7 : 0       |
+|    Autorite Tool-Call VLAN 40 : 0 | Effacement SRAM : 3 ms (<= 5 ms OK)      |
+| 2. QUARANTAINE VLAN 40 & FILE DEFAILLANCE AVANT MALICE                       |
+|    PDF/Avis Externes en Quarantaine : 3 (Scripts Retires -> Fente Hex)       |
+|    Bilan Conservation : Jonction B -> Inspection a Deux (ZERO ACCUSATION)    |
+| 3. DECONCENTRATION MULTI-BANCAIRE & BASCULE (<= 3 300 bp Par Institution)    |
+|    Caisse A: 2 850bp | Caisse B: 2 750bp | Caisse C: 2 400bp | BCC: 2 000 bp |
+|    Latence Bascule : 42 s (<= 60 s OK) | Continuite sous Gel : 7 150 bp      |
+| 4. VERROUS ANTI-AUTO-IMMUNS MATERIELS & HORLOGE DE LEVEE 72 HEURES           |
+|    Socle Vital R0 Coupe : FAUX (CONSTITUTIONNELLEMENT IMPOSSIBLE)            |
+|    Police Secrete / Cameras / Escalade Letale : BANNI | Violence Mimet.: NON |
+|    Compte a Rebours Materiel : 47h 12m (<= 259 200 s Retour Automatique)     |
++------------------------------------------------------------------------------+
+| [ VERIFIER STERILITE ] [ INSPECTER FENTE HEX ] [ MANDATER INSPECTION A 2 ]   |
++------------------------------------------------------------------------------+
+```

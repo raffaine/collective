@@ -52,3 +52,35 @@ Antes de despachar uma aferição em dupla num barramento divergente ou executar
 | [ ENCOSTE 2-DE-2 CHAVES NFC ATECC608A PARA CONFIRMAR CALIBRAÇÃO / FAILOVER ] |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Prancha do Aprofundamento `v3.5`: Console *Escudo Vivo* de Imunidade, Quarentena `VLAN 40` e Travas Anti-Autoimunes (`/l6/rho/living-shield-console`)
+
+Disponível offline em quadros E-Ink comunitários e tablets locais de guardiões, **`/l6/rho/living-shield-console`** unifica `SubpoenaSterilityCryptographicProofV50` e `LivingShieldThreatBudgetAndSunsetLedgerV50` em uma interface diagnóstica calma e não paranoica:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-RHO] CONSOLE ESCUDO VIVO (/l6/rho/living-shield-console)                |
++------------------------------------------------------------------------------+
+| PROVA     : SubpoenaSterilityCryptographicProofV50 [ VERDE - VAZAMENTO 0 ]   |
+| ORCAMENTO : LivingShieldThreatBudgetAndSunsetLedgerV50 | Alertas Ativos: 1   |
++------------------------------------------------------------------------------+
+| 1. AUDITORIA ZERO-RETENCAO (NAACP v. ALABAMA / LGPD / LOI 25)                |
+|    DIDs na Camada 7: 0 | Cedulas na L7: 0 | Prontuarios Clinicos na L7: 0    |
+|    Autoridade Tool-Call VLAN 40: 0 | Zeroizacao SRAM: 3 ms (<= 5 ms OK)      |
+| 2. QUARENTENA VLAN 40 & FILA FALHA ANTES DE MALICIA                          |
+|    PDFs/Avisos Externos em Quarentena: 3 (Scripts Removidos -> Slot Hex)     |
+|    Checagem Conservacao: Juncao B -> Sonda em Dupla (ZERO ACUSACAO)          |
+| 3. CONCENTRACAO MULTIBANCARIA & FAILOVER (<= 3.300 bp Por Instituicao)       |
+|    Coop A: 2.850 bp | Coop B: 2.750 bp | Coop C: 2.400 bp | Caixa/BCC: 2.000 |
+|    Latencia Failover: 42 s (<= 60 s OK) | Continuidade sob Bloqueio: 7.150bp |
+| 4. TRAVAS ANTI-AUTOIMUNES EM HARDWARE & RELOGIO DE EXPIRACAO 72 HORAS        |
+|    Linha Base R0 Cortada : FALSO (CONSTITUCIONALMENTE IMPOSSIVEL)            |
+|    Policia Secreta / CFTV / Escalada Letal : BANIDO | Violencia Mimetica: NAO|
+|    Expiracao Monotonica do Alerta : 47h 12m (<= 259.200 s Auto-Reversao)     |
++------------------------------------------------------------------------------+
+| [ VERIFICAR ESTERILIDADE ] [ INSPECIONAR HEX ] [ ENVIAR SONDA EM DUPLA ]     |
++------------------------------------------------------------------------------+
+```

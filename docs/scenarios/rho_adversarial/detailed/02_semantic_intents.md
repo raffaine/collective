@@ -387,3 +387,112 @@ Directly dismantles the mimetic-violence premise (*"only violence can protect ag
   "transportMassMg": 86000000
 }
 ```
+
+
+---
+
+## 4. `v3.5` Deep Dive Intents: Continuous Subpoena Sterility & Siege Anti-Autoimmune Response (`SubpoenaSterilityContinuousAuditIntent` & `AdversarialSiegeAndAntiAutoimmuneResponseIntent`)
+
+All `v3.5` immunity-audit and siege-response payloads enforce `@vocab: null` closure and pure 64-bit integer arithmetic (`floats == []`).
+
+### 4.1 `SubpoenaSterilityContinuousAuditIntent` (*NAACP v. Alabama* / `LGPD` / *Loi 25* Zero-Leakage & `VLAN 40` Quarantine Proof)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "rho": "https://w3id.org/collective/v1/rho#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "proofType": "col:proofType",
+    "layer7StoredMemberDidAndBallotCount": "col:layer7StoredMemberDidAndBallotCount",
+    "vlan40ToolCallAuthorityCount": "col:vlan40ToolCallAuthorityCount",
+    "quarantinedPromptInjectionCount": "col:quarantinedPromptInjectionCount",
+    "sramTamperZeroizationMaxMs": "col:sramTamperZeroizationMaxMs",
+    "l6L7SocketStrictAllowlistEnforced": "col:l6L7SocketStrictAllowlistEnforced",
+    "remoteSybilVoteWeightBp": "col:remoteSybilVoteWeightBp",
+    "singleExternalBankMaxShareBp": "col:singleExternalBankMaxShareBp",
+    "carapaceFailoverMaxSec": "col:carapaceFailoverMaxSec",
+    "maxAlertSunsetSec": "col:maxAlertSunsetSec",
+    "r0SurvivalBaselineSevered": "col:r0SurvivalBaselineSevered",
+    "biometricAndCctvResidentSurveillanceBanned": "col:biometricAndCctvResidentSurveillanceBanned",
+    "internalSecretPoliceAndSnitchChannelsBanned": "col:internalSecretPoliceAndSnitchChannelsBanned",
+    "lethalCounterViolenceAndMilitiaEscalationBanned": "col:lethalCounterViolenceAndMilitiaEscalationBanned",
+    "mimeticViolencePremiseRejected": "col:mimeticViolencePremiseRejected",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:e1058b10-789a-49ab-9123-112233445581",
+  "intentType": "SubpoenaSterilityContinuousAuditIntent",
+  "proofType": "SubpoenaSterilityCryptographicProofV50",
+  "layer7StoredMemberDidAndBallotCount": 0,
+  "vlan40ToolCallAuthorityCount": 0,
+  "quarantinedPromptInjectionCount": 3,
+  "sramTamperZeroizationMaxMs": 3,
+  "l6L7SocketStrictAllowlistEnforced": true,
+  "remoteSybilVoteWeightBp": 0,
+  "singleExternalBankMaxShareBp": 2850,
+  "carapaceFailoverMaxSec": 42,
+  "maxAlertSunsetSec": 259200,
+  "r0SurvivalBaselineSevered": false,
+  "biometricAndCctvResidentSurveillanceBanned": true,
+  "internalSecretPoliceAndSnitchChannelsBanned": true,
+  "lethalCounterViolenceAndMilitiaEscalationBanned": true,
+  "mimeticViolencePremiseRejected": true,
+  "storageVolumeCm3": 18500,
+  "transportMassMg": 4200000
+}
+```
+
+### 4.2 `AdversarialSiegeAndAntiAutoimmuneResponseIntent` (Multi-Rail Failover, Fault-Before-Malice Check & 72-Hour Sunset Latch)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "rho": "https://w3id.org/collective/v1/rho#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "threatRunbookCode": "col:threatRunbookCode",
+    "layer7StoredMemberDidAndBallotCount": "col:layer7StoredMemberDidAndBallotCount",
+    "vlan40ToolCallAuthorityCount": "col:vlan40ToolCallAuthorityCount",
+    "sramTamperZeroizationMaxMs": "col:sramTamperZeroizationMaxMs",
+    "singleExternalBankMaxShareBp": "col:singleExternalBankMaxShareBp",
+    "remainingLiquidContinuityBp": "col:remainingLiquidContinuityBp",
+    "carapaceFailoverMaxSec": "col:carapaceFailoverMaxSec",
+    "maxAlertSunsetSec": "col:maxAlertSunsetSec",
+    "faultBeforeMaliceTwoPersonCheckDispatched": "col:faultBeforeMaliceTwoPersonCheckDispatched",
+    "epsilonLegalShieldActivated": "col:epsilonLegalShieldActivated",
+    "r0SurvivalBaselineSevered": "col:r0SurvivalBaselineSevered",
+    "biometricAndCctvResidentSurveillanceBanned": "col:biometricAndCctvResidentSurveillanceBanned",
+    "internalSecretPoliceAndSnitchChannelsBanned": "col:internalSecretPoliceAndSnitchChannelsBanned",
+    "lethalCounterViolenceAndMilitiaEscalationBanned": "col:lethalCounterViolenceAndMilitiaEscalationBanned",
+    "mimeticViolencePremiseRejected": "col:mimeticViolencePremiseRejected",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:e2169c21-89ab-4abc-a234-223344556692",
+  "intentType": "AdversarialSiegeAndAntiAutoimmuneResponseIntent",
+  "ledgerType": "LivingShieldThreatBudgetAndSunsetLedgerV50",
+  "threatRunbookCode": "THREAT_02_COORDINATED_BANK_FREEZE_FAILOVER",
+  "layer7StoredMemberDidAndBallotCount": 0,
+  "vlan40ToolCallAuthorityCount": 0,
+  "sramTamperZeroizationMaxMs": 3,
+  "singleExternalBankMaxShareBp": 3100,
+  "remainingLiquidContinuityBp": 6900,
+  "carapaceFailoverMaxSec": 44,
+  "maxAlertSunsetSec": 259200,
+  "faultBeforeMaliceTwoPersonCheckDispatched": true,
+  "epsilonLegalShieldActivated": true,
+  "r0SurvivalBaselineSevered": false,
+  "biometricAndCctvResidentSurveillanceBanned": true,
+  "internalSecretPoliceAndSnitchChannelsBanned": true,
+  "lethalCounterViolenceAndMilitiaEscalationBanned": true,
+  "mimeticViolencePremiseRejected": true,
+  "storageVolumeCm3": 18500,
+  "transportMassMg": 4200000
+}
+```
