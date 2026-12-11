@@ -398,3 +398,108 @@ Toda intenção emitida por `NuFiberShedTanneryAndLoomNode` (Domínio A) ou `NuE
   }
 }
 ```
+
+
+---
+
+## 4. Intenções do Aprofundamento `v3.5`: Auditoria de Tina/Biocouro Zero-PFAS e Expurgo RAM de Molde (`FiberShedVatAndBioLeatherAuditIntent` & `EphemeralRamPatternPurgeAndAdaptiveCraftIntent`)
+
+Todas as cargas úteis `v3.5` de pureza têxtil e alfaiataria em RAM volátil aplicam fechamento `@vocab: null` e aritmética pura em inteiros assinados de 64 bits (`floats == []`).
+
+### 4.1 `FiberShedVatAndBioLeatherAuditIntent` (`0 mg PFAS/Cr(VI)`, Captura de Microfibras `>= 9.800 bp` e Paridade de Biocouro)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "nu": "https://w3id.org/collective/v1/nu#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "atelierMaterialTrack": "col:atelierMaterialTrack",
+    "pfasConcentrationMaxMg": "col:pfasConcentrationMaxMg",
+    "hexavalentChromiumMaxMg": "col:hexavalentChromiumMaxMg",
+    "microfiberCaptureMinBp": "col:microfiberCaptureMinBp",
+    "vatDischargePhMpH": "col:vatDischargePhMpH",
+    "ramZeroizationMaxMs": "col:ramZeroizationMaxMs",
+    "diskPersistencePermitted": "col:diskPersistencePermitted",
+    "r0PersonalRfIdCount": "col:r0PersonalRfIdCount",
+    "patternNestingEfficiencyMinBp": "col:patternNestingEfficiencyMinBp",
+    "sashikoAndResoleExergyMaxBp": "col:sashikoAndResoleExergyMaxBp",
+    "slaughterSolelyForHideBanned": "col:slaughterSolelyForHideBanned",
+    "companionAnimalFoodOrHideUseBanned": "col:companionAnimalFoodOrHideUseBanned",
+    "plantAndMycelialLeatherParityGuaranteed": "col:plantAndMycelialLeatherParityGuaranteed",
+    "dietaryPluralismSeparateTrackVerified": "col:dietaryPluralismSeparateTrackVerified",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:d110b010-cdef-4ef0-9678-112233445631",
+  "intentType": "FiberShedVatAndBioLeatherAuditIntent",
+  "ledgerType": "FiberShedTanneryAndVatPurityLedgerV50",
+  "atelierMaterialTrack": "BARK_TANNED_MYCELIUM_AND_WAXED_HEMP_PARITY",
+  "pfasConcentrationMaxMg": 0,
+  "hexavalentChromiumMaxMg": 0,
+  "microfiberCaptureMinBp": 9840,
+  "vatDischargePhMpH": 7020,
+  "ramZeroizationMaxMs": 18,
+  "diskPersistencePermitted": false,
+  "r0PersonalRfIdCount": 0,
+  "patternNestingEfficiencyMinBp": 9340,
+  "sashikoAndResoleExergyMaxBp": 1142,
+  "slaughterSolelyForHideBanned": true,
+  "companionAnimalFoodOrHideUseBanned": true,
+  "plantAndMycelialLeatherParityGuaranteed": true,
+  "dietaryPluralismSeparateTrackVerified": true,
+  "storageVolumeCm3": 280000,
+  "transportMassMg": 46000000
+}
+```
+
+### 4.2 `EphemeralRamPatternPurgeAndAdaptiveCraftIntent` (`< 50 ms` `OP_PURGE_R0_LINEAGE`, Encaixe `>= 9.200 bp` e Ajuste Adaptativo *Luz Firme*)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "nu": "https://w3id.org/collective/v1/nu#",
+    "intentId": "col:intentId",
+    "intentType": "col:intentType",
+    "ledgerType": "col:ledgerType",
+    "craftProfileCode": "col:craftProfileCode",
+    "pfasConcentrationMaxMg": "col:pfasConcentrationMaxMg",
+    "hexavalentChromiumMaxMg": "col:hexavalentChromiumMaxMg",
+    "microfiberCaptureMinBp": "col:microfiberCaptureMinBp",
+    "ramZeroizationMaxMs": "col:ramZeroizationMaxMs",
+    "diskPersistencePermitted": "col:diskPersistencePermitted",
+    "r0PersonalRfIdCount": "col:r0PersonalRfIdCount",
+    "patternNestingEfficiencyMinBp": "col:patternNestingEfficiencyMinBp",
+    "sashikoAndResoleExergyMaxBp": "col:sashikoAndResoleExergyMaxBp",
+    "slaughterSolelyForHideBanned": "col:slaughterSolelyForHideBanned",
+    "plantAndMycelialLeatherParityGuaranteed": "col:plantAndMycelialLeatherParityGuaranteed",
+    "assistiveHardwareAndAdaptiveGarmentCoDesignEnabled": "col:assistiveHardwareAndAdaptiveGarmentCoDesignEnabled",
+    "fashionInfluencerLeaderboardAndBodyStandardBanned": "col:fashionInfluencerLeaderboardAndBodyStandardBanned",
+    "storageVolumeCm3": "col:storageVolumeCm3",
+    "transportMassMg": "col:transportMassMg"
+  },
+  "intentId": "urn:uuid:d221c121-def0-4f01-a789-223344556742",
+  "intentType": "EphemeralRamPatternPurgeAndAdaptiveCraftIntent",
+  "ledgerType": "EphemeralRamAtelierAndSashikoLedgerV50",
+  "craftProfileCode": "STEADY_LIGHT_FLAT_SEAM_MAGNETIC_COAT_AND_WELT_BOOT",
+  "pfasConcentrationMaxMg": 0,
+  "hexavalentChromiumMaxMg": 0,
+  "microfiberCaptureMinBp": 9850,
+  "ramZeroizationMaxMs": 18,
+  "diskPersistencePermitted": false,
+  "r0PersonalRfIdCount": 0,
+  "patternNestingEfficiencyMinBp": 9340,
+  "sashikoAndResoleExergyMaxBp": 1142,
+  "slaughterSolelyForHideBanned": true,
+  "plantAndMycelialLeatherParityGuaranteed": true,
+  "assistiveHardwareAndAdaptiveGarmentCoDesignEnabled": true,
+  "fashionInfluencerLeaderboardAndBodyStandardBanned": true,
+  "storageVolumeCm3": 14500,
+  "transportMassMg": 2850000
+}
+```

@@ -43,3 +43,16 @@ Le Scénario Nu (`SCN-NU-TEXTILES` / `SCN-NU-FASHION`) habille la communauté po
 * **Invariant strict d'entiers SI 64 bits sur le fil :** Toutes les grandeurs utilisent des entiers signés de 64 bits (`int64_t`) en unités SI canoniques ou points de base (`mg`, `um`, `mm`, `cm3`, `mK`, `mpH`, `mW`, `uJ`, `cB`, `ms`, `s`, `bp`). Les types à virgule flottante sont rejetés à l'ingestion en Couche 6 (`ERR_FLOAT_PROHIBITED`).
 * **Invariant de confidentialité en RAM volatile `OP_PURGE_R0_LINEAGE` (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`) :** Les tampons de mensurations personnelles sont verrouillés matériellement en `ramfs` volatile (`diskPersistencePermitted == false`) et effacés en `< 50 ms` dès la coupe du patron / remise du vêtement, avec interdiction absolue de puce RFID/NFC dans tout vêtement ou botte personnels en $R_0$ (`r0PersonalRfIdCount == 0`).
 * **Plancher écologique constitutionnel zéro-PFAS et zéro-Cr(VI) (`ERR_TOXIC_TEXTILE_TREATMENT_VETO`) :** `pfasConcentrationMaxMg == 0` et `hexavalentChromiumMaxMg == 0` sont imposés dans toutes les cuves de teinture et tannerie.
+
+
+---
+
+## 4. Ajouts de l'Approfondissement d'Ingénierie `v3.5` (Vague D — Bassin de Fibres et Atelier Sans Surveillance)
+
+Les six modules ci-dessus sont portés à la version **`v3.5`** avec des artefacts directement constructibles de textile, tannerie végétale, bio-cuir et couture en RAM éphémère :
+* **Module 01 :** `FiberShedTanneryAndVatPurityLedgerV50`, `EphemeralRamAtelierAndSashikoLedgerV50` et forme W3C `SHACL` `nu:FiberShedPrivacyAndTanneryShape`.
+* **Module 02 :** Intentions entières `@vocab: null` `FiberShedVatAndBioLeatherAuditIntent` et `EphemeralRamPatternPurgeAndAdaptiveCraftIntent`.
+* **Module 03 :** Tableau E-Ink/HTML5 hors ligne ***Atelier RAM Éphémère, Tannerie Éthique & Sashiko (`/l6/nu/atelier-console`)***.
+* **Module 04 :** Mathématiques entières d'imbrication ($\ge 9\,200\,\mathrm{bp}$), exergie de ressemelage (`1 142 bp`) et partage `85/15` du Pilier I.
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `NuFiberShedRamPurgeAndEthicalLeatherProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Nomenclature matérielle Stade I (atelier, tannerie, filtres `50 um`), carapace québécoise (*Loi 25* / `CSA Z195` / `RSST`) et 6 manuels (`LOOM-01`..`LOOM-06`).

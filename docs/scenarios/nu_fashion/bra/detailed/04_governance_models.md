@@ -67,3 +67,24 @@ Quando um `NuFiberShedTanneryAndLoomNode` ou `NuEphemeralRamAtelierAndCobblerNod
 | **Portão 4: Arquivamento da Árvore de Moldes & Exportação Portátil de Credenciais `BBS+`** | Todas as árvores abertas de moldes paramétricos e receitas de tingimento botânico são fixadas nas **Três Bibliotecas Soberanas**, e tecelões/alfaiates/sapateiros exportam credenciais portáteis `BBS+` (`Cenário Capa`). |
 | **Portão 5: Liquidação a Zero no Livro-Contábil Termodinâmico da Camada 3 & Liberação de Fronteira** | Todos os saldos `BCC` e $\lambda_{\mathrm{ERC}}$ no Livro-Contábil da Camada 3 são liquidados a `0`, liberando a concessão `6.500 cB` `EnvelopingBoundaryLeaseV50`. |
 | **Portão 6: Desativação de APIs da Camada 7 & Zeragem de Chaves no `col-kmsd` em `< 100 ms`** | Todos os canais externos de compra coletiva ou exportação artesanal na Camada 7 são encerrados ($\Phi_t = 0$), e o `col-kmsd` executa a zeragem criptográfica em hardware em `< 100 ms`. |
+
+
+---
+
+## 5. Matemática Inteira Exata de 64 Bits `v3.5`: Encaixe de Tecido, Exergia de Ressola e Divisão `85/15` do Tear
+
+### 5.1 Rendimento de Encaixe Paramétrico e Razão Exergética de *Sashiko* / Ressola Goodyear
+
+Para manter sobras de corte próximas de zero e priorizar roupas e calçados de décadas sobre o descarte rápido, a Camada 5 aplica metas em pontos-base inteiros de 64 bits no Livro-Contábil:
+
+$$\eta_{\mathrm{nest,bp}} = \left\lfloor \frac{10{,}000 \cdot A_{\mathrm{patterns,mm2}}}{A_{\mathrm{bolt,mm2}}} \right\rfloor \ge 9{,}200\,\mathrm{bp}, \qquad E_{\mathrm{repair,bp}} = \left\lfloor \frac{10{,}000 \cdot E_{\mathrm{mend,kJ}}}{E_{\mathrm{new,kJ}}} \right\rfloor \le 1{,}500\,\mathrm{bp}$$
+
+* **Exemplo Auditável (Ressola de Bota de Trabalho Costurada Goodyear):**
+  1. Exergia de fabricação de uma bota nova (couro curtido a tanino vegetal ou biocouro de micélio + forma de madeira + vira costurada): $E_{\mathrm{new,kJ}} = 42{,}000\,\mathrm{kJ}$.
+  2. Ressola de 30 minutos com aprendiz sapateiro (`Cenário Kappa`): $E_{\mathrm{mend,kJ}} = 4{,}800\,\mathrm{kJ}$.
+  3. Razão exergética de reparo: $E_{\mathrm{repair,bp}} = \lfloor 10{,}000 \times 4{,}800 / 42{,}000 \rfloor = 1{,}142\,\mathrm{bp}$ (`11,42% <= 1.500 bp` aprovado) — elevando a vida útil de `1,5 ano` para `15+ anos` (`10x` longevidade).
+
+### 5.2 Divisão Constitucional `85/15` do Tear e Inexistência Biométrica por Arquitetura
+
+1. **Partilha `85% / 15%` do Pilar I:** `8.500 bp` da capacidade dos teares e do ateliê atendem roupas sazonais `B_baseline`, enxovais `Cenário Delta`, roupas adaptativas *Luz Firme* e `EPI` `T3`, enquanto `creativeMontageReserveMinBp >= 1500` (`15%`) garante liberdade estética criativa sem uniformes.
+2. **Inexistência Biométrica sob `OP_PURGE_R0_LINEAGE`:** Montar o espaço de medidas exclusivamente em `ramfs` volátil (`diskPersistencePermitted == false`, `ramZeroizationMaxMs <= 50`, `r0PersonalRfIdCount == 0`) garante que nem a comunidade nem intimações externas possam extrair perfis corporais ou registros de guarda-roupa pessoal.

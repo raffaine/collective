@@ -42,3 +42,16 @@ Scenario Nu (`SCN-NU-TEXTILES` / `SCN-NU-FASHION`) clothes the settlement, craft
 * **Strict 64-Bit Integer SI Wire Invariant:** All quantities use 64-bit signed integers (`int64_t`) in canonical SI / basis-point units (`mg`, `um`, `mm`, `cm3`, `mK`, `mpH`, `mW`, `uJ`, `cB`, `ms`, `s`, `bp`). Floating-point types are rejected at Layer 6 ingestion (`ERR_FLOAT_PROHIBITED`).
 * **Volatile-RAM `OP_PURGE_R0_LINEAGE` Privacy Invariant (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`):** Personal sizing buffers are hardware-locked to volatile `ramfs` (`diskPersistencePermitted == false`) and zeroized in `< 50 ms` upon pattern cut / garment handoff, with zero RFID/NFC chips permitted in personal $R_0$ garments or boots (`r0PersonalRfIdCount == 0`).
 * **Zero-PFAS & Zero-Cr(VI) Constitutional Ecological Floor (`ERR_TOXIC_TEXTILE_TREATMENT_VETO`):** `pfasConcentrationMaxMg == 0` and `hexavalentChromiumMaxMg == 0` are enforced across all dye and tannery vats.
+
+
+---
+
+## 4. `v3.5` Engineering Deep Dive Additions (Wave D Bioregional Fiber Shed & Zero-Surveillance Atelier)
+
+All six modules above are upgraded to **`v3.5`** with concrete buildable textile, tannery, bio-leather, and ephemeral-RAM tailoring engineering artifacts:
+* **Module 01:** `FiberShedTanneryAndVatPurityLedgerV50`, `EphemeralRamAtelierAndSashikoLedgerV50` & W3C `SHACL` `nu:FiberShedPrivacyAndTanneryShape`.
+* **Module 02:** Zero-float `@vocab: null` intents `FiberShedVatAndBioLeatherAuditIntent` & `EphemeralRamPatternPurgeAndAdaptiveCraftIntent`.
+* **Module 03:** Offline E-Ink/HTML5 ***Ephemeral-RAM Atelier, Ethical Tannery & Sashiko Board (`/l6/nu/atelier-console`)***.
+* **Module 04:** Exact 64-bit integer cloth nesting yield ($\ge 9{,}200\,\mathrm{bp}$), cobbler resoling exergy (`1,142 bp` worked audit), and Pillar I `85/15` loom split math.
+* **Module 05:** Executable BPMN 2.0 XML `NuFiberShedRamPurgeAndEthicalLeatherProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Stage I atelier/tannery/microfiber-filter hardware BOM, Québec *Loi 25* / `CSA Z195` / `RSST` carapace, and 6 runbooks (`LOOM-01`..`LOOM-06`).

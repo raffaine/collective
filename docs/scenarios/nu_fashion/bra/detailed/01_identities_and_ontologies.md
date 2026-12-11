@@ -246,3 +246,107 @@ flowchart LR
 4. **Estágio 4 — Ratificação pelo Grupo de Trabalho sob $V_i(t) = 1 + R_i(t)$ & Fixação Offline de `Context_CID`:** O grupo de trabalho biorregional da Bacia de Fibras, alfaiataria e sapataria ratifica o esquema sob $V_i(t) = 1 + R_i(t)$ (impondo $N_s > R_i(t) + 2$), fixando o `Context_CID` imutável nas **Três Bibliotecas Soberanas** para verificação $100\%$ offline.
 5. **Estágio 5 — Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") & Descompilação Ascendente de *Substrate Drift*:** Ontologias ratificadas compilam descendentemente para guardas BPMN da Camada 4, equações $\lambda_{\mathrm{ERC}}$ do Livro-Contábil da Camada 3 e gatilhos de expurgo `ramfs` da Camada 2. Uma vez estável, a ontologia entra em **Equilíbrio Dormente ("A Assíntota $\TeX$")** com zero sobrecarga de governança até que uma **Deriva de Substrato (*Substrate Drift*)** física (ex.: uma nova blenda de fibra de caroá ou folha de abacaxi exigindo ajuste de tensão de urdume e avanço de corte CNC) dispare uma **Proposta de Diferencial Semântico** descompilada de volta à Camada 6.
 6. **Estágio 6 — Ranqueamento Termodinâmico Estigmérgico & Apelidos `@context` Sem Quebra:** Bifurcações de moldes e receitas de curtume vegetal que maximizam o aproveitamento do tecido ($\ge 9.200\,\mathrm{bp}$) e a longevidade das peças por décadas sobem estigmergicamente no catálogo das Bibliotecas Soberanas, enquanto nomes legados permanecem solucionáveis via apelidos `@context` sem quebra.
+
+
+---
+
+## 4. Aprofundamento `v3.5`: Ontologias de Pureza da Bacia de Fibras, Paridade de Couro Ético e Privacidade em RAM Efêmera (`FiberShedTanneryAndVatPurityLedgerV50` & `EphemeralRamAtelierAndSashikoLedgerV50`)
+
+Para tornar a bacia de fibras biorregional, curtumes vegetais sem abate por couro, biocouros sem plástico e a alfaiataria em RAM volátil `< 50 ms` verificáveis em inteiros SI de 64 bits, a versão `v3.5` registra no Livro-Contábil duas classes validadas pela forma W3C `SHACL` fechada `nu:FiberShedPrivacyAndTanneryShape`:
+
+1. **`FiberShedTanneryAndVatPurityLedgerV50`:** Audita cada rolo tecido, tina de tingimento botânico, lote de curtimento vegetal e filtro de lavanderia (`pfasConcentrationMaxMg == 0`, `hexavalentChromiumMaxMg == 0`, `microfiberCaptureMinBp >= 9800`, `vatDischargePhMpH` $\in [6800, 7200]$, `slaughterSolelyForHideBanned == true`, `companionAnimalFoodOrHideUseBanned == true`, `plantAndMycelialLeatherParityGuaranteed == true`, `dietaryPluralismSeparateTrackVerified == true`).
+2. **`EphemeralRamAtelierAndSashikoLedgerV50`:** Impõe alfaiataria `ramfs` sem vigilância (`ramZeroizationMaxMs <= 50`, `diskPersistencePermitted == false`, `r0PersonalRfIdCount == 0`), encaixe de corte de alto rendimento (`patternNestingEfficiencyMinBp >= 9200`), conserto *Sashiko* e ressola Goodyear de baixa exergia (`sashikoAndResoleExergyMaxBp <= 1500`), reserva criativa do Pilar I (`creativeMontageReserveMinBp >= 1500`), roupas adaptativas *Luz Firme* (`assistiveHardwareAndAdaptiveGarmentCoDesignEnabled == true`) e ética antiparassocial (`fashionInfluencerLeaderboardAndBodyStandardBanned == true`).
+
+### Forma W3C `SHACL` (`nu:FiberShedPrivacyAndTanneryShape`)
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix nu:  <https://w3id.org/collective/v1/nu#> .
+
+nu:FiberShedPrivacyAndTanneryShape a sh:NodeShape ;
+    sh:targetClass nu:FiberShedTanneryAndVatPurityLedgerV50 ,
+                   nu:EphemeralRamAtelierAndSashikoLedgerV50 ;
+    sh:property [
+        sh:path col:pfasConcentrationMaxMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:hexavalentChromiumMaxMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:microfiberCaptureMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9800 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:ramZeroizationMaxMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 50 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:diskPersistencePermitted ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0PersonalRfIdCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:patternNestingEfficiencyMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9200 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sashikoAndResoleExergyMaxBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 1500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:slaughterSolelyForHideBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:plantAndMycelialLeatherParityGuaranteed ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### Invariantes Constitucionais `SHACL-SPARQL` de Pureza Têxtil, Biometria Zero e Couro Ético (`v3.5`)
+1. **Inexistência Biométrica Estrita em RAM Volátil (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`):** Qualquer fluxo de alfaiataria que tente `diskPersistencePermitted == true`, `ramZeroizationMaxMs > 50` ou `r0PersonalRfIdCount > 0` em roupas/calçados pessoais $R_0$ é bloqueado na Camada 5.
+2. **Guarda Zero-PFAS e Zero-Cr(VI) (`ERR_TOXIC_TEXTILE_TREATMENT_VETO`):** Qualquer lote de tingimento, impermeabilização ou curtume com `pfasConcentrationMaxMg > 0`, `hexavalentChromiumMaxMg > 0` ou efluente fora de `[6800, 7200] mpH` tem o descarte bloqueado.
+3. **Zero Abate por Couro e Paridade de Biocouro (`ERR_UNETHICAL_HIDE_OR_PARITY_BREACH_VETO`):** Garante `slaughterSolelyForHideBanned == true`, `companionAnimalFoodOrHideUseBanned == true` e paridade plena em trilha separada (`plantAndMycelialLeatherParityGuaranteed == true`, `dietaryPluralismSeparateTrackVerified == true`).

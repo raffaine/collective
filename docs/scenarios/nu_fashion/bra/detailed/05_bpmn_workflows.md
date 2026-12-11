@@ -145,3 +145,43 @@ flowchart LR
     D["NodeDecommissionIntent (Terminação Limpa em 6 Portões)\n1. Auditoria 0-Byte ramfs & Devolução | 2. Fitorremediação das Dornas\n3. Doação de Rolos/Couros | 4. Moldes & Exportação BBS+ | 5. L3=0 & Fronteira | 6. KMS <100ms"]
     G --> E --> D
 ```
+
+
+---
+
+## 5. Fluxo Executável BPMN 2.0 XML `v3.5`: Bacia de Fibras Zero-PFAS, Paridade de Couro Ético e Expurgo RAM `< 50 ms` (`NuFiberShedRamPurgeAndEthicalLeatherProcess`)
+
+Compila `FiberShedVatAndBioLeatherAuditIntent` e `EphemeralRamPatternPurgeAndAdaptiveCraftIntent` (`FiberShedTanneryAndVatPurityLedgerV50`, `EphemeralRamAtelierAndSashikoLedgerV50`, `nu:FiberShedPrivacyAndTanneryShape`) — garantindo `0 mg PFAS/Cr(VI)`, paridade de biocouro em trilha separada, encaixe `>= 9.200 bp`, expurgo `OP_PURGE_R0_LINEAGE` em `<= 50 ms` e reparo *Sashiko* / Goodyear `< 1.500 bp`.
+
+```mermaid
+flowchart TD
+    A["Intencao de Atelie, Tina ou Conserto Recebida"] --> B{"Portao SHACL Pureza &amp; Etica\npfas == 0 mg, Cr(VI) == 0 mg\nslaughterSolelyForHideBanned == true"}
+    B -- "Toxico / Antiético" --> C["Bloquear Descarte de Tina ou Entrada de Couro\n(ERR_TOXIC_TEXTILE_TREATMENT_VETO)"]
+    B -- "Limpo" --> D{"Peca Pessoal R0 vs Sashiko/Ressola/EPI?"}
+    D -- "Peca Pessoal R0" --> E["Carregar Trilha Separada (Biocouro / Subproduto) em ramfs\nProjetar Molde LED (>= 9.200 bp) &amp; Cortar"]
+    D -- "Sashiko / Ressola / EPI T3" --> F["Executar Sashiko/Ressola <= 1.500 bp\nOU Assinatura Dupla EPI T3"]
+    E --> G["Executar OP_PURGE_R0_LINEAGE em <= 50 ms (0 Disco, 0 RFID R0)\nEntregar Peca Sem Etiqueta para Propriedade Privada R0"]
+```
+
+```xml
+<bpmn:process id="NuFiberShedRamPurgeAndEthicalLeatherProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_NuVatOrAtelier" name="Receber FiberShedVatAndBioLeatherAuditIntent ou EphemeralRamPatternPurgeAndAdaptiveCraftIntent"/>
+  <bpmn:serviceTask id="Task_ValidateNuShaclAndEthics" name="Validar nu:FiberShedPrivacyAndTanneryShape: pfasConcentrationMaxMg == 0, hexavalentChromiumMaxMg == 0, slaughterSolelyForHideBanned == true &amp; plantAndMycelialLeatherParityGuaranteed == true"/>
+  <bpmn:exclusiveGateway id="Gw_CraftOrRepair" name="Rotear Confeccao Pessoal R0 vs Sashiko/Ressola/EPI?"/>
+  <bpmn:serviceTask id="Task_VolatileRamNestAndCut" name="Fixar Medidas em ramfs (diskPersistencePermitted == false), Projetar Molde LED (&gt;= 9.200 bp) na Trilha Vegetal ou Subproduto Escolhida"/>
+  <bpmn:serviceTask id="Task_SashikoOrPpeVerify" name="Executar Sashiko/Ressola &lt;= 1.500 bp, Reter &gt;= 9.800 bp Microfibras 50um OU Emitir EPI T3 Dupla Chave"/>
+  <bpmn:serviceTask id="Task_PurgeRamAndHandoffR0" name="Executar OP_PURGE_R0_LINEAGE em &lt;= 50 ms (r0PersonalRfIdCount == 0), Neutralizar Tina em [6.800, 7.200] mpH &amp; Entregar ao R0 Privado"/>
+  <bpmn:endEvent id="End_NuAtelierSettled" name="Roupa/Calcado Zero-PFAS Entregue com Retencao Biometrica Zero"/>
+  <bpmn:sequenceFlow id="Flow_N1" sourceRef="Start_NuVatOrAtelier" targetRef="Task_ValidateNuShaclAndEthics"/>
+  <bpmn:sequenceFlow id="Flow_N2" sourceRef="Task_ValidateNuShaclAndEthics" targetRef="Gw_CraftOrRepair"/>
+  <bpmn:sequenceFlow id="Flow_N3_Craft" sourceRef="Gw_CraftOrRepair" targetRef="Task_VolatileRamNestAndCut"/>
+  <bpmn:sequenceFlow id="Flow_N4_Mend" sourceRef="Gw_CraftOrRepair" targetRef="Task_SashikoOrPpeVerify"/>
+  <bpmn:sequenceFlow id="Flow_N5_Purge" sourceRef="Task_VolatileRamNestAndCut" targetRef="Task_PurgeRamAndHandoffR0"/>
+  <bpmn:sequenceFlow id="Flow_N6_EndA" sourceRef="Task_PurgeRamAndHandoffR0" targetRef="End_NuAtelierSettled"/>
+  <bpmn:sequenceFlow id="Flow_N7_EndB" sourceRef="Task_SashikoOrPpeVerify" targetRef="End_NuAtelierSettled"/>
+</bpmn:process>
+```

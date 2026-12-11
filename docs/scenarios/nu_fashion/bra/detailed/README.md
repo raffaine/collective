@@ -42,3 +42,16 @@ O Cenário Ni (`SCN-NU-TEXTILES` / `SCN-NU-FASHION`) veste o assentamento, confe
 * **Invariante Estrita de Inteiros SI de 64 Bits no Fio:** Todas as grandezas utilizam inteiros assinados de 64 bits (`int64_t`) em unidades SI canônicas ou pontos-base (`mg`, `um`, `mm`, `cm3`, `mK`, `mpH`, `mW`, `uJ`, `cB`, `ms`, `s`, `bp`). Tipos de ponto flutuante são rejeitados na ingestão da Camada 6 (`ERR_FLOAT_PROHIBITED`).
 * **Invariante de Privacidade em RAM Volátil `OP_PURGE_R0_LINEAGE` (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`):** Os buffers de medidas corporais são travados em hardware na partição volátil `ramfs` (`diskPersistencePermitted == false`) e zeroizados em `< 50 ms` no corte/entrega da peça, com zero chips RFID/NFC permitidos em roupas ou calçados pessoais $R_0$ (`r0PersonalRfIdCount == 0`).
 * **Piso Ecológico Constitucional Zero-PFAS & Zero-Cr(VI) (`ERR_TOXIC_TEXTILE_TREATMENT_VETO`):** `pfasConcentrationMaxMg == 0` e `hexavalentChromiumMaxMg == 0` são impostos em todas as dornas de tingimento e curtume.
+
+
+---
+
+## 4. Acréscimos do Aprofundamento de Engenharia `v3.5` (Onda D — Bacia de Fibras e Ateliê Sem Vigilância)
+
+Todos os seis módulos acima foram elevados à versão **`v3.5`** com artefatos construíveis de têxteis, curtume vegetal, biocouro e alfaiataria em RAM efêmera:
+* **Módulo 01:** `FiberShedTanneryAndVatPurityLedgerV50`, `EphemeralRamAtelierAndSashikoLedgerV50` e forma W3C `SHACL` `nu:FiberShedPrivacyAndTanneryShape`.
+* **Módulo 02:** Intenções inteiras `@vocab: null` `FiberShedVatAndBioLeatherAuditIntent` e `EphemeralRamPatternPurgeAndAdaptiveCraftIntent`.
+* **Módulo 03:** Quadro E-Ink/HTML5 offline ***Ateliê RAM Efêmera, Curtume Ético & Sashiko (`/l6/nu/atelier-console`)***.
+* **Módulo 04:** Matemática inteira exata de aproveitamento de corte ($\ge 9.200\,\mathrm{bp}$), exergia de ressola (`1.142 bp`) e divisão `85/15` do Pilar I.
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `NuFiberShedRamPurgeAndEthicalLeatherProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Lista de Materiais Estágio I (ateliê, curtume, filtros `50 um`), paridade quebequense (*Loi 25* / `CSA Z195` / `RSST`) e 6 manuais (`LOOM-01`..`LOOM-06`).

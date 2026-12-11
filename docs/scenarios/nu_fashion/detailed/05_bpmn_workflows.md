@@ -145,3 +145,43 @@ flowchart LR
     D["NodeDecommissionIntent (6-Gate Clean Termination)\n1. 0-Byte ramfs Audit & Garment Return | 2. Vat Phytoremediation Neutralize\n3. Zero-Waste Bolt/Leather Endowment | 4. Pattern/BBS+ Export | 5. L3=0 & Lease Release | 6. <100ms KMS"]
     G --> E --> D
 ```
+
+
+---
+
+## 5. `v3.5` Executable BPMN 2.0 XML Workflow: Zero-PFAS Fiber Shed, Ethical Leather Parity & `< 50 ms` Volatile-RAM Purge (`NuFiberShedRamPurgeAndEthicalLeatherProcess`)
+
+Compiles `FiberShedVatAndBioLeatherAuditIntent` and `EphemeralRamPatternPurgeAndAdaptiveCraftIntent` (`FiberShedTanneryAndVatPurityLedgerV50`, `EphemeralRamAtelierAndSashikoLedgerV50`, `nu:FiberShedPrivacyAndTanneryShape`)—enforcing `0 mg PFAS/Cr(VI)`, separate-track vegan/bio-leather parity, `>= 9,200 bp` cloth nesting, `< 50 ms` `OP_PURGE_R0_LINEAGE` RAM zeroization, and `< 1,500 bp` *Sashiko* / Goodyear-welt repair.
+
+```mermaid
+flowchart TD
+    A["Atelier Craft, Tannery Vat or Mending Intent Received"] --> B{"SHACL Purity &amp; Ethics Gate\npfas == 0 mg, Cr(VI) == 0 mg\nslaughterSolelyForHideBanned == true"}
+    B -- "Toxic / Unethical" --> C["Hard-Block Vat Discharge or Hide Intake\n(ERR_TOXIC_TEXTILE_TREATMENT_VETO)"]
+    B -- "Verified Clean" --> D{"Personal R0 Bespoke Craft vs Mending/PPE?"}
+    D -- "Personal R0 Craft" --> E["Load Separate Track (Bio-Leather / Ethical Hide) in Volatile ramfs\nProject LED Pattern (>= 9,200 bp Nest) &amp; Cut"]
+    D -- "Sashiko / Resole / T3 PPE" --> F["Execute <= 1,500 bp Sashiko/Goodyear Resole\nOR Dual-Key T3 Safety PPE Verification"]
+    E --> G["Execute OP_PURGE_R0_LINEAGE in <= 50 ms (0 Disk Writes, 0 R0 RFIDs)\nDeliver Tagless Garment/Boot Into Inviolable R0 Ownership"]
+```
+
+```xml
+<bpmn:process id="NuFiberShedRamPurgeAndEthicalLeatherProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_NuVatOrAtelier" name="Receive FiberShedVatAndBioLeatherAuditIntent or EphemeralRamPatternPurgeAndAdaptiveCraftIntent"/>
+  <bpmn:serviceTask id="Task_ValidateNuShaclAndEthics" name="Validate nu:FiberShedPrivacyAndTanneryShape: pfasConcentrationMaxMg == 0, hexavalentChromiumMaxMg == 0, slaughterSolelyForHideBanned == true &amp; plantAndMycelialLeatherParityGuaranteed == true"/>
+  <bpmn:exclusiveGateway id="Gw_CraftOrRepair" name="Route Personal R0 Bespoke/Adaptive Craft vs Sashiko/Resole/PPE?"/>
+  <bpmn:serviceTask id="Task_VolatileRamNestAndCut" name="Pin Sizing Strictly in ramfs (diskPersistencePermitted == false), Project LED Pattern (&gt;= 9,200 bp Nest) on Selected Animal-Free or Byproduct Track"/>
+  <bpmn:serviceTask id="Task_SashikoOrPpeVerify" name="Execute &lt;= 1,500 bp Sashiko/Goodyear Resole, Capture &gt;= 9,800 bp 50um Microfibers OR Issue Dual-Key T3 Safety PPE"/>
+  <bpmn:serviceTask id="Task_PurgeRamAndHandoffR0" name="Execute OP_PURGE_R0_LINEAGE in &lt;= 50 ms (r0PersonalRfIdCount == 0), Neutralize Vat to [6,800, 7,200] mpH &amp; Transfer Into Private R0"/>
+  <bpmn:endEvent id="End_NuAtelierSettled" name="Zero-PFAS Garment/Boot Delivered With Zero Retained Biometrics"/>
+  <bpmn:sequenceFlow id="Flow_N1" sourceRef="Start_NuVatOrAtelier" targetRef="Task_ValidateNuShaclAndEthics"/>
+  <bpmn:sequenceFlow id="Flow_N2" sourceRef="Task_ValidateNuShaclAndEthics" targetRef="Gw_CraftOrRepair"/>
+  <bpmn:sequenceFlow id="Flow_N3_Craft" sourceRef="Gw_CraftOrRepair" targetRef="Task_VolatileRamNestAndCut"/>
+  <bpmn:sequenceFlow id="Flow_N4_Mend" sourceRef="Gw_CraftOrRepair" targetRef="Task_SashikoOrPpeVerify"/>
+  <bpmn:sequenceFlow id="Flow_N5_Purge" sourceRef="Task_VolatileRamNestAndCut" targetRef="Task_PurgeRamAndHandoffR0"/>
+  <bpmn:sequenceFlow id="Flow_N6_EndA" sourceRef="Task_PurgeRamAndHandoffR0" targetRef="End_NuAtelierSettled"/>
+  <bpmn:sequenceFlow id="Flow_N7_EndB" sourceRef="Task_SashikoOrPpeVerify" targetRef="End_NuAtelierSettled"/>
+</bpmn:process>
+```

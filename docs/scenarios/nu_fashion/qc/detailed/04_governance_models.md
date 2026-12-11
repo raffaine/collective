@@ -68,3 +68,24 @@ Lorsqu'un nœud `NuFiberShedTanneryAndLoomNode` ou `NuEphemeralRamAtelierAndCobb
 | **Porte 4 : Archivage des arbres de patrons et exportation portable des titres `BBS+`** | Tous les patrons paramétriques ouverts et recettes de teinture végétale sont épinglés dans les **Trois Bibliothèques Souveraines**, et tisserands, tailleurs et cordonniers exportent leurs titres de maîtrise portables `BBS+` (`Scénario Kappa`). |
 | **Porte 5 : Règlement à zéro du Grand Livre de Couche 3 et libération du bail d'enveloppe** | Tous les soldes `BCC` et $\lambda_{\mathrm{ERC}}$ de Couche 3 sont soldés à `0`, libérant le bail `EnvelopingBoundaryLeaseV50` de `6 500 cB`. |
 | **Porte 6 : Fermeture des API de Couche 7 et effacement des clés `col-kmsd` en `< 100 ms`** | Tous les canaux externes de groupement d'achat de fibres ou d'exportation artisanale en Couche 7 ferment ($\Phi_t = \text{0 CAD}$), et `col-kmsd` efface les clés de l'enclave matérielle en `< 100 ms`. |
+
+
+---
+
+## 5. Mathématiques Entières 64 Bits `v3.5` : Imbrication Textile, Exergie de Ressemelage et Partage `85/15`
+
+### 5.1 Rendement d'Imbrication Paramétrique et Ratio Exergétique *Sashiko* / Ressemelage Goodyear
+
+Pour réduire les chutes textiles presque à zéro et privilégier la longévité sur la mode jetable, la Couche 5 applique dans *Le Grand Livre Thermodynamique* des cibles entières 64 bits :
+
+$$\eta_{\mathrm{nest,bp}} = \left\lfloor \frac{10{,}000 \cdot A_{\mathrm{patterns,mm2}}}{A_{\mathrm{bolt,mm2}}} \right\rfloor \ge 9{,}200\,\mathrm{bp}, \qquad E_{\mathrm{repair,bp}} = \left\lfloor \frac{10{,}000 \cdot E_{\mathrm{mend,kJ}}}{E_{\mathrm{new,kJ}}} \right\rfloor \le 1{,}500\,\mathrm{bp}$$
+
+* **Exemple Auditable (Ressemelage d'une Botte de Travail Cousue Goodyear) :**
+  1. Exergie de fabrication neuve (cuir tanné végétal ou bio-cuir de mycélium + forme bois + trépointe cousue) : $E_{\mathrm{new,kJ}} = 42{,}000\,\mathrm{kJ}$.
+  2. Ressemelage de 30 minutes par un apprenti cordonnier (`Scénario Kappa`) : $E_{\mathrm{mend,kJ}} = 4{,}800\,\mathrm{kJ}$.
+  3. Ratio d'exergie de réparation : $E_{\mathrm{repair,bp}} = \lfloor 10{,}000 \times 4{,}800 / 42{,}000 \rfloor = 1{,}142\,\mathrm{bp}$ (`11,42 % <= 1 500 bp` validé) — portant la durée de vie de `1,5 an` à `15+ ans` (`10x`).
+
+### 5.2 Répartition Constitutionnelle `85/15` des Métiers et Non-Existence Biométrique
+
+1. **Partage `85 % / 15 %` du Pilier I :** `8 500 bp` de la capacité des métiers et de l'atelier servent les vêtements saisonniers `B_baseline`, layettes `Scénario Delta`, coupes adaptatives *Lumière Stable* et `ÉPI` `T3`, tandis que `creativeMontageReserveMinBp >= 1500` (`15 %`) protège en permanence la création libre sans uniforme.
+2. **Non-Existence Biométrique sous `OP_PURGE_R0_LINEAGE` :** Monter la prise de mesures uniquement en `ramfs` volatile (`diskPersistencePermitted == false`, `ramZeroizationMaxMs <= 50`, `r0PersonalRfIdCount == 0`) garantit conformément à la *Loi 25* qu'aucune donnée corporelle ni garde-robe personnelle n'existe sur disque.

@@ -52,3 +52,33 @@ Antes de cortar uma roupa sob medida ou usinar uma forma ortopédica de calçado
 | [ PISE NO PEDAL PARA PROJETAR LINHAS DE CORTE E DISPARAR EXPURGO RAM <50ms ] |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Prancha do Aprofundamento `v3.5`: *Quadro Ateliê RAM Efêmera, Curtume Ético & Sashiko* (`/l6/nu/atelier-console`)
+
+Disponível offline em pranchas E-Ink da oficina de costura e mesas de corte com projetor LED, **`/l6/nu/atelier-console`** une `FiberShedTanneryAndVatPurityLedgerV50` e `EphemeralRamAtelierAndSashikoLedgerV50` com retenção biométrica zero:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-NU] QUADRO ATELIE RAM EFEMERA & CURTUME (/l6/nu/atelier-console)        |
++------------------------------------------------------------------------------+
+| TINA/FIBRA: FiberShedTanneryAndVatPurityLedgerV50 | PFAS: 0 mg | Cr(VI): 0 mg|
+| ATELIE    : EphemeralRamAtelierAndSashikoLedgerV50 | Modo: Funcional / Estilo|
++------------------------------------------------------------------------------+
+| 1. PRIVACIDADE EM RAM VOLATIL & ENCAIXE DE CORTE (OP_PURGE_R0_LINEAGE)       |
+|    Zeroizacao RAMFS : 18 ms (<= 50 ms OK) | Gravacao Disco : 0 (BLOQUEADO)   |
+|    RFIDs R0 Pessoais: 0 | Encaixe Tecido  : 9.340 bp (>= 9.200 bp VERDE)     |
+|    Comum de Estilo  : Ressonancia k>=5 | Rankings de Influenciadores: NAO    |
+| 2. TRILHAS SEPARADAS: COURO SEM ABATE & BIOCOURO SEM PLASTICO                |
+|    Trilha A (Sem Animal) : Micelio, Cortica, Canhamo Encerado [PARIDADE]     |
+|    Trilha B (Subproduto) : Peixe/Pasto Gamma, Couro Mu, Manejo Invasoras Eta |
+|    Efluente pH : 7.020 mpH [6.800-7.200 OK] | Filtro 50um : 9.840 bp         |
+| 3. ROUPAS ADAPTATIVAS LUZ FIRME & CONSERTO SASHIKO / RESSOLA                 |
+|    Fila Adaptativa : Costura Plana / Sem Etiqueta / Fecho Magnetico          |
+|    Ressola Sapato  : 1.142 bp Exergia (<= 1.500 bp) | Tear: 85% / 15%        |
++------------------------------------------------------------------------------+
+| [ PROJETAR MOLDE LED ] [ ZERAR RAMFS & ENTREGAR R0 ] [ REGISTRAR SASHIKO ]   |
++------------------------------------------------------------------------------+
+```

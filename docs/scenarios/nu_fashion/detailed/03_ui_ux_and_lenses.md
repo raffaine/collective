@@ -56,3 +56,33 @@ Before cutting a bespoke garment or milling an orthopedic shoe last in `NuEpheme
 | [ PRESS FOOT PEDAL TO PROJECT CUT LINES & TRIGGER <50ms RAM ZEROIZATION ]    |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. `v3.5` Deep Dive Board: *Ephemeral-RAM Atelier, Ethical Tannery & Sashiko Board* (`/l6/nu/atelier-console`)
+
+Available offline on sewing-loft E-Ink slates and overhead LED cutting-table displays, **`/l6/nu/atelier-console`** binds `FiberShedTanneryAndVatPurityLedgerV50` and `EphemeralRamAtelierAndSashikoLedgerV50` with zero biometric retention:
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-NU] EPHEMERAL-RAM ATELIER & TANNERY BOARD (/l6/nu/atelier-console)      |
++------------------------------------------------------------------------------+
+| VAT/FIBER: FiberShedTanneryAndVatPurityLedgerV50 | PFAS: 0 mg | Cr(VI): 0 mg |
+| ATELIER  : EphemeralRamAtelierAndSashikoLedgerV50 | Mode: Functional / Style |
++------------------------------------------------------------------------------+
+| 1. VOLATILE-RAM PRIVACY & NESTING YIELD (OP_PURGE_R0_LINEAGE)                |
+|    RAMFS Zeroization : 18 ms (<= 50 ms VERIFIED) | Disk Writes : 0 (BLOCKED) |
+|    Personal R0 RFIDs : 0 | Cloth Nesting : 9,340 bp (>= 9,200 bp GREEN)      |
+|    Style Commons     : Blinded k>=5 Resonance | Influencer Leaderboards: NO  |
+| 2. ZERO-KILL LEATHER & PLASTIC-FREE BIO-LEATHER SEPARATE TRACKS              |
+|    Track A (Animal-Free) : Bark-Tanned Mycelium, Cork, Waxed Hemp [PARITY]   |
+|    Track B (Byproduct)   : Gamma Fish/Silvopasture, Mu Reclaimed, Eta Cull   |
+|    Vat Effluent pH : 7,020 mpH [6,800-7,200 OK] | 50um Filter: 9,840 bp      |
+| 3. STEADY LIGHT ADAPTIVE FIT & SASHIKO / GOODYEAR-WELT MENDING               |
+|    Adaptive Queue  : Flat-Seam / Tag-Free / Magnetic Closures (0 Markup)     |
+|    Cobbler Resole  : 1,142 bp Exergy (<= 1,500 bp) | Loom Reserve: 85% / 15% |
++------------------------------------------------------------------------------+
+| [ PROJECT LED PATTERN ] [ PURGE RAMFS & HANDOFF R0 ] [ LOG SASHIKO MEND ]    |
++------------------------------------------------------------------------------+
+```

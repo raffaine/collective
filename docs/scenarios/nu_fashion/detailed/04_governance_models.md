@@ -67,3 +67,24 @@ When a `NuFiberShedTanneryAndLoomNode` or `NuEphemeralRamAtelierAndCobblerNode` 
 | **Gate 4: Pattern Tree Archival & Portable `BBS+` Credential Export** | All open parametric garment/boot pattern trees and botanical dye recipes are pinned in the **Three Sovereign Libraries**, and weavers/tailors/cobblers export portable `BBS+` mastery credentials (`Scenario Kappa`). |
 | **Gate 5: Layer 3 Thermodynamic Ledger Settlement to Zero & Boundary Lease Release** | All Layer 3 `BCC` and $\lambda_{\mathrm{ERC}}$ balances settle to `0`, releasing the `6,500 cB` `EnvelopingBoundaryLeaseV50`. |
 | **Gate 6: Layer 7 API Teardown & `< 100 ms` `col-kmsd` Key Zeroization** | All external Layer 7 fiber GPO or artisan export channels close ($\Phi_t = 0$), and `col-kmsd` zeroizes hardware enclave keys in `< 100 ms`. |
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Integer Cloth Nesting, Resoling Exergy & `85/15` Loom Allocation Math
+
+### 5.1 Parametric Nesting Yield & *Sashiko* / Goodyear-Welt Resoling Ratio
+
+To keep textile offcuts near zero and prioritize multi-decade garment/footwear longevity over fast-fashion turnover, Layer 5 enforces pure 64-bit integer basis-point targets:
+
+$$\eta_{\mathrm{nest,bp}} = \left\lfloor \frac{10{,}000 \cdot A_{\mathrm{patterns,mm2}}}{A_{\mathrm{bolt,mm2}}} \right\rfloor \ge 9{,}200\,\mathrm{bp}, \qquad E_{\mathrm{repair,bp}} = \left\lfloor \frac{10{,}000 \cdot E_{\mathrm{mend,kJ}}}{E_{\mathrm{new,kJ}}} \right\rfloor \le 1{,}500\,\mathrm{bp}$$
+
+* **Concrete Audit Example (Goodyear-Welted Work Boot Resoling):**
+  1. New boot fabrication exergy (vegetable-tanned hide or bark-tanned mycelium + hardwood last + stitched welt): $E_{\mathrm{new,kJ}} = 42{,}000\,\mathrm{kJ}$.
+  2. 30-minute apprentice cobbler resoling (`Scenario Kappa`): $E_{\mathrm{mend,kJ}} = 4{,}800\,\mathrm{kJ}$.
+  3. Repair exergy ratio: $E_{\mathrm{repair,bp}} = \lfloor 10{,}000 \times 4{,}800 / 42{,}000 \rfloor = 1{,}142\,\mathrm{bp}$ (`11.42% <= 1,500 bp` pass)—extending service life from `1.5 years` (cemented disposable shoes) to `15+ years` (`10x` longevity).
+
+### 5.2 Constitutional `85/15` Loom Allocation & Architectural Biometric Non-Existence
+
+1. **Pillar I `85% / 15%` Capacity Split:** `8,500 bp` of loom and atelier capacity prioritizes seasonal `B_baseline` clothing, `Scenario Delta` infant layettes, *Steady Light* adaptive garments, and `T3` safety `PPE`, while `creativeMontageReserveMinBp >= 1500` (`15%`) permanently protects free creative *montage* couture with zero uniform mandates.
+2. **Biometric Non-Existence Under `OP_PURGE_R0_LINEAGE`:** Mounting the Atelier sizing workspace exclusively on volatile `ramfs` (`diskPersistencePermitted == false`, `ramZeroizationMaxMs <= 50`, `r0PersonalRfIdCount == 0`) guarantees that neither the community nor any external Layer 7 subpoena can ever extract body-size profiles or personal wardrobe graphs.

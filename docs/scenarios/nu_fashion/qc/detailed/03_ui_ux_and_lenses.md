@@ -57,3 +57,33 @@ Avant de découper un vêtement sur mesure ou de tourner une forme orthopédique
 | [ APPUYER SUR LA PEDALE POUR PROJETER LA COUPE ET PURGER LA RAM EN < 50 ms ] |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 4. Ardoise de l'Approfondissement `v3.5` : *Tableau Atelier RAM Éphémère, Tannerie Éthique & Sashiko* (`/l6/nu/atelier-console`)
+
+Accessible hors ligne sur les tablettes E-Ink de l'atelier de couture et les tables à projecteur DEL, **`/l6/nu/atelier-console`** relie `FiberShedTanneryAndVatPurityLedgerV50` et `EphemeralRamAtelierAndSashikoLedgerV50` sans aucune conservation biométrique :
+
+```text
++------------------------------------------------------------------------------+
+| [SCN-NU] TABLEAU ATELIER RAM EPHEMERE & TANNERIE (/l6/nu/atelier-console)    |
++------------------------------------------------------------------------------+
+| CUVE/FIBRE: FiberShedTanneryAndVatPurityLedgerV50 | PFAS: 0mg | Cr(VI): 0mg  |
+| ATELIER   : EphemeralRamAtelierAndSashikoLedgerV50 | Mode: Fonctionnel/Style |
++------------------------------------------------------------------------------+
+| 1. CONFIDENTIALITE RAM VOLATILE & IMBRICATION (OP_PURGE_R0_LINEAGE)          |
+|    Effacement RAMFS : 18 ms (<= 50 ms OK) | Ecritures Disque : 0 (BLOQUE)    |
+|    RFIDs R0 Perso   : 0 | Imbrication     : 9 340 bp (>= 9 200 bp VERT)      |
+|    Commun de Style  : Resonance k>=5 | Classements Influenceurs : INTERDIT   |
+| 2. VOIES SEPAREES : CUIR SANS ABATTAGE & BIO-CUIR SANS PLASTIQUE             |
+|    Voie A (Sans Animal) : Mycelium, Liege, Chanvre Cire [PARITE]             |
+|    Voie B (Sous-Produit): Poissons/Paturage Gamma, Cuir Mu, Regulation Eta   |
+|    Effluent pH : 7 020 mpH [6 800-7 200 OK] | Filtre 50um : 9 840 bp         |
+| 3. COUPE ADAPTATIVE LUMIERE STABLE & SASHIKO / RESSEMELAGE                   |
+|    File Adaptative : Coutures Plates / Sans Etiquette / Aimants (0 Marge)    |
+|    Ressemelage     : 1 142 bp Exergie (<= 1 500 bp) | Metiers : 85 % / 15 %  |
++------------------------------------------------------------------------------+
+| [ PROJETER PATRON DEL ] [ PURGER RAMFS & REMETTRE R0 ] [ SAISIR SASHIKO ]    |
++------------------------------------------------------------------------------+
+```

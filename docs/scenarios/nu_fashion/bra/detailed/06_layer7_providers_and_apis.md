@@ -51,3 +51,54 @@ Para eliminar a dependência de bordadeiras comerciais atreladas à nuvem, teare
 1. **Estágio I — Hardware Resgatado da Camada 7 (`D_t ~ 5.800 bp`):** Máquinas industriais de ponto fixo, overloques, pespontadeiras de solado *Goodyear-welt* e teares computadorizados isolados atrás de um firewall físico no `col-gatewayd` (com todos os módulos Wi-Fi de nuvem do fabricante fisicamente removidos).
 2. **Estágio II — Kits de Retrofit Híbridos com Direito ao Reparo (`D_t ~ 1.900 bp`):** Placas controladoras abertas RISC-V / STM32 de motores de passo e solenoides (`Cenário Alfa`/`Zero`) substituindo placas-mãe com DRM em bordadeiras multiagulhas, retilíneas de malharia e quadros de liços Jacquard, além de bloqueadores físicos de escrita em disco (`ramfs`) nos scanners ópticos 3D de pés e corpo.
 3. **Estágio III — Frota Soberana Nativa de Especificação Aberta / Liberação Zero-Stat (`D_t -> 0 bp`):** Teares Jacquard multi-liços com estrutura *Kigumi* fabricados localmente (`Cenário Alfa`/`Ksi`), cabeçotes de costura e sapataria fundidos em ferro nodular (`Cenário Teta`), tornos CNC de 3 eixos para formas de calçados e dornas fechadas em aço inox para tingimento botânico e curtume vegetal—ensaiados ao longo de **10.000 ticks no Oasis (`Camada 1b`, `0x01`)** com zero telemetria externa.
+
+
+---
+
+## 5. Lista de Materiais `v3.5` Estágio I: Bacia de Fibras, Ateliê RAM Efêmera e Curtume Vegetal
+
+Uma oficina de costura, sapataria e curtume vegetal zero-Cr(VI) Estágio I (`10`–`150` pessoas em `BIOME-01`..`BIOME-12`) implanta conserto, alfaiataria sob medida e biocouro com maquinário durável e reparável:
+
+| Componente | Especificação Estágio I de Prateleira | Papel Artesanal, de Privacidade e Ecológico |
+| :--- | :--- | :--- |
+| **Bancada de Costura Pesada e Overloque** | Máquina transporte duplo com motor servo + overloque 4 fios costura plana | Costura lona de cânhamo/caroá, jeans, micélio/couro vegetal e peças sensoriais *Luz Firme* sem atrito. |
+| **Estação de Molde `ramfs` + Projetor LED** | SBC com raiz somente-leitura montada em `ramfs` + projetor LED de teto | Projeta encaixes `>= 9.200 bp` direto no tecido e zera medidas corporais em `<= 50 ms` (`OP_PURGE_R0_LINEAGE`). |
+| **Bancada de Sapataria Goodyear & Formas** | Máquina de costura de vira / sovelas, prensa de sola, formas CNC em madeira (`Alpha`) | Ressola botas em `30 min` (`1.142 bp` de exergia) nas trilhas Sem Animal e Subproduto Ético. |
+| **Tinas Zero-PFAS / Zero-Cr(VI) de Tingimento e Curtume** | Tambores `PEAD` `200 L` + medidor `pH` + dreno para raízes filtrantes (`6.800–7.200 mpH`) | Curte peles e micélio apenas com taninos `Cenário Eta` (acácia-negra, barbatimão, carvalho) e cera de abelha/linhaça. |
+| **Filtros Vórtice `50 um` de Microfibras** | Filtros externos inox `50 um` em lavadoras (`>= 9.800 bp` de captura) | Intercepta microfibras sintéticas legadas antes de atingirem raízes filtrantes ou rios. |
+
+---
+
+## 6. Paridade Tri-Jurisdicional: Privacidade Biométrica, Efluente Limpo e `EPI` no Québec (`FR-CA`)
+
+Ao lado das normas brasileiras (`NR-6`, `CONAMA 430/2011`, `LGPD`, `ABNT`) e norte-americanas (`OSHA`/`ANSI`), o Cenário Nu registra a paridade estatutária quebequense:
+
+| Instrumento Jurídico (Québec / Canadá) | Base Estatutária | Papel Operacional no Cenário Nu |
+| :--- | :--- | :--- |
+| **Loi 25 — Inexistência Biométrica** | **RLRQ c. P-39.1** (*Protection des renseignements personnels*) | Privacidade biométrica por concepção: `OP_PURGE_R0_LINEAGE` em `< 50 ms` cumpre integralmente a `Loi 25` e a `LGPD` sem guardar medidas corporais. |
+| **Calçados e `EPI` Certificados** | **`CSA Z195` & `RSST` (`RLRQ c. S-2.1, r. 13`) / `CNESST`** | Rege a dupla validação `T3` de aventais de fundição, perneiras e botas de segurança (análogo à `NR-6`). |
+| **Efluentes Zero-Cromo e Zero-PFAS** | **LQE (`RLRQ c. Q-2`)** | Garante `pfasConcentrationMaxMg == 0`, `hexavalentChromiumMaxMg == 0` e efluente neutro `[6.800, 7.200] mpH` (análogo à `CONAMA 430/2011`). |
+| **Cooperativa Artesanal de Economia Social** | **RLRQ c. C-67.2 & `RLRQ c. E-1.1.1`** | Envolve vendas artesanais opcionais via `Cenário Epsilon` protegendo o vestuário `B_baseline` interno. |
+
+---
+
+## 7. Seis Manuais Reais da Bacia de Fibras, Ateliê e Curtume Ético (`LOOM-01`..`LOOM-06`)
+
+1. **`LOOM-01` — Tentativa de Salvar Medidas Corporais 3D em Disco ou Nuvem:**
+   * *Gatilho:* Script ou plugin tenta armazenar medidas de um morador para "agilizar futuros pedidos".
+   * *Resposta Determinística:* Raiz somente-leitura + `ramfs` volátil e SHACL Camada 5 (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`) bloqueiam gravação em disco; dados zeram em `<= 50 ms`. Quem quiser molde reutilizável guarda um molde físico de papel kraft ou forma de madeira em seu próprio `R0`.
+2. **`LOOM-02` — Efluente de Tina Fora de `6.800–7.200 mpH` ou Suspeita de Couro Legado Curtido ao Cromo:**
+   * *Gatilho:* pH de tina de índigo/tanino oscila ou chegam jaquetas de couro descartadas via `Cenário Mu`.
+   * *Resposta Determinística:* Reter efluente em tanque tampão neutralizador antes da zona de raízes; fazer varredura `XRF` (`2 s`) em todo couro recuperado da Camada 7 — restringindo couro ao cromo apenas a reparo/reuso seco não compostável, jamais entrando em tinas úmidas ou solo.
+3. **`LOOM-03` — Saturação do Filtro `50 um` de Microfibras Durante a Transição Sintética:**
+   * *Gatilho:* Queda de pressão em filtro de lavanderia (`Zeta`/`Delta`) retendo fibras de poliéster legado.
+   * *Resposta Determinística:* Exibir alerta calmo na rodada diária de `/l6/nu/atelier-console`; destinar fiapos sintéticos secos ao fluxo selado de vitrificação no `Cenário Theta` — jamais enxaguar no ralo.
+4. **`LOOM-04` — Membro Vegano/Vegetariano/Jain Solicita Botas de Trabalho ou `EPI` Sem Origem Animal:**
+   * *Gatilho:* Morador escolhe a trilha `Biocouro Sem Animal` para botas de inverno ou avental de oficina.
+   * *Resposta Determinística:* Encaminhar à bancada separada (`dietaryPluralismSeparateTrackVerified == true`) produzindo peças de micélio curtido em tanino, cortiça, lona de cânhamo/caroá encerada e aramida (`Kevlar`/`Nomex`) em plena paridade funcional.
+5. **`LOOM-05` — Pico de Frio Elevando Demanda por Casacos e Botas (`BIOME-01`/`NBIOME-10`):**
+   * *Gatilho:* Frente fria súbita gera alta procura (`Via 4` + moradores) por agasalhos e calçados impermeáveis.
+   * *Resposta Determinística:* Deslocar temporariamente a reserva criativa de `15%` para casacos térmicos e ressola de `30 min`; convocar mutirões *Kintsugi* de remendo e sobretingimento (`Lambda`/`Sigma`).
+6. **`LOOM-06` — Ajuste Sensorial/Acessível para Pessoa Neurodivergente ou Cadeirante (*Luz Firme*):**
+   * *Gatilho:* Costuras grossas, etiquetas ou zíperes rígidos causam dor ou sobrecarga sensorial (`Cenário Chi` *Luz Firme*).
+   * *Resposta Determinística:* Realizar prova calma e privativa em `ramfs` cocriando peças de costura plana, sem etiqueta, com fechos magnéticos ou corte ergonômico sentado (`assistiveHardwareAndAdaptiveGarmentCoDesignEnabled == true`, zero sobrepreço), zerando todas as medidas em `<= 50 ms` na entrega.

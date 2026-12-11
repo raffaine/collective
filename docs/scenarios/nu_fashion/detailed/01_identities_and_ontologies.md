@@ -261,3 +261,107 @@ flowchart LR
 4. **Stage 4 — Working-Group Ratification under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional Fiber Shed, tailoring, and cobbling working group ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` across all **Three Sovereign Libraries** for 100% offline verification.
 5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward Substrate Drift Decompilation:** Ratified ontologies compile downward into Layer 4 BPMN nesting/loom guards, Layer 3 $\lambda_{\mathrm{ERC}}$ fiber equations, and Layer 2 `ramfs` hardware purge triggers. Once stable, the ontology enters **Dormant Equilibrium ("The $\TeX$ Asymptote")** with zero governance overhead until physical **Substrate Drift** (e.g., a new pineapple-leaf *piñatex* or *caroá* bast-fiber blend requiring updated loom tension and CNC cutter feed rates) triggers an upward **Semantic Diff Proposal** decompiled back into Layer 6.
 6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Pattern forks and tanning recipes that maximize fabric nesting yield ($\ge 9{,}200\,\mathrm{bp}$) and multi-decade garment longevity rise stigmergically in the Sovereign Library catalog, while legacy property names remain permanently resolvable via non-breaking `@context` aliases.
+
+
+---
+
+## 4. `v3.5` Deep Dive: Fiber-Shed Purity, Ethical Leather Parity & Ephemeral-RAM Privacy Ontologies (`FiberShedTanneryAndVatPurityLedgerV50` & `EphemeralRamAtelierAndSashikoLedgerV50`)
+
+To make bioregional fiber sheds, zero-kill-for-hide vegetable tanneries, plastic-free plant/mycelial bio-leather parity, and `< 50 ms` volatile-RAM bespoke tailoring verifiable in pure 64-bit SI integers, `v3.5` registers two deterministic classes validated by the closed-world W3C `SHACL` shape `nu:FiberShedPrivacyAndTanneryShape`:
+
+1. **`FiberShedTanneryAndVatPurityLedgerV50`:** Audits every woven bolt, botanical dye vat, vegetable tannery batch, and laundry filter loop (`pfasConcentrationMaxMg == 0`, `hexavalentChromiumMaxMg == 0`, `microfiberCaptureMinBp >= 9800`, `vatDischargePhMpH` $\in [6800, 7200]$, `slaughterSolelyForHideBanned == true`, `companionAnimalFoodOrHideUseBanned == true`, `plantAndMycelialLeatherParityGuaranteed == true`, `dietaryPluralismSeparateTrackVerified == true`).
+2. **`EphemeralRamAtelierAndSashikoLedgerV50`:** Enforces zero-surveillance `ramfs` tailoring (`ramZeroizationMaxMs <= 50`, `diskPersistencePermitted == false`, `r0PersonalRfIdCount == 0`), high-yield cloth nesting (`patternNestingEfficiencyMinBp >= 9200`), low-exergy *Sashiko* mending & Goodyear-welt resoling (`sashikoAndResoleExergyMaxBp <= 1500`), Pillar I creative reserve (`creativeMontageReserveMinBp >= 1500`), *Steady Light* adaptive garment co-design (`assistiveHardwareAndAdaptiveGarmentCoDesignEnabled == true`), and anti-parasocial fashion ethics (`fashionInfluencerLeaderboardAndBodyStandardBanned == true`).
+
+### W3C `SHACL` Shape (`nu:FiberShedPrivacyAndTanneryShape`)
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix col: <https://w3id.org/collective/v1/> .
+@prefix nu:  <https://w3id.org/collective/v1/nu#> .
+
+nu:FiberShedPrivacyAndTanneryShape a sh:NodeShape ;
+    sh:targetClass nu:FiberShedTanneryAndVatPurityLedgerV50 ,
+                   nu:EphemeralRamAtelierAndSashikoLedgerV50 ;
+    sh:property [
+        sh:path col:pfasConcentrationMaxMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:hexavalentChromiumMaxMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:microfiberCaptureMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9800 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:ramZeroizationMaxMs ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 50 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:diskPersistencePermitted ;
+        sh:hasValue false ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:r0PersonalRfIdCount ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:patternNestingEfficiencyMinBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 9200 ;
+        sh:maxInclusive 10000 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:sashikoAndResoleExergyMaxBp ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 1500 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:slaughterSolelyForHideBanned ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:plantAndMycelialLeatherParityGuaranteed ;
+        sh:hasValue true ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:storageVolumeCm3 ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path col:transportMassMg ;
+        sh:datatype xsd:long ;
+        sh:minInclusive 1 ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+```
+
+### `v3.5` Textile Purity, Biometric-Zero & Ethical-Hide `SHACL-SPARQL` Invariants
+1. **Strict Volatile-RAM Biometric Non-Existence (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`):** Any tailoring workflow attempting `diskPersistencePermitted == true`, `ramZeroizationMaxMs > 50`, or `r0PersonalRfIdCount > 0` on personal $R_0$ garments/boots is hard-blocked at Layer 5.
+2. **Zero-PFAS & Zero-Cr(VI) Watershed Guard (`ERR_TOXIC_TEXTILE_TREATMENT_VETO`):** Any dye, waterproofing, or tannery batch with `pfasConcentrationMaxMg > 0`, `hexavalentChromiumMaxMg > 0`, or discharge outside `[6800, 7200] mpH` is blocked from vat drain release.
+3. **Zero-Kill-For-Hide & Bio-Leather Parity (`ERR_UNETHICAL_HIDE_OR_PARITY_BREACH_VETO`):** Enforces `slaughterSolelyForHideBanned == true`, `companionAnimalFoodOrHideUseBanned == true`, and full separate-track parity (`plantAndMycelialLeatherParityGuaranteed == true`, `dietaryPluralismSeparateTrackVerified == true`).

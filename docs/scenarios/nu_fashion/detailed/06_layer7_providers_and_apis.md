@@ -51,3 +51,54 @@ To eliminate reliance on proprietary cloud-tethered embroidery machines, DRM-loc
 1. **Stage I — Scavenged Layer 7 Hardware (`D_t ~ 5,800 bp`):** Industrial lockstitch sewing machines, overlock sergers, Goodyear-welt outsole stitchers, and computerized looms isolated behind a local `col-gatewayd` air-gap firewall (all vendor cloud Wi-Fi modules physically removed).
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 1,900 bp`):** Open-source RISC-V / STM32 stepper and solenoid driver boards (`Scenario Alpha`/`Zero`) replacing proprietary DRM mainboards on multi-needle embroidery machines, flatbed knitting machines, and Jacquard loom harnesses, plus local volatile-`ramfs` hardware write-blockers on 3D foot/body optical scanners.
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** Locally fabricated *Kigumi*-framed multi-harness Jacquard looms (`Scenario Alpha`/`Xi`), cast ductile-iron sewing and cobbling heads (`Scenario Theta`), 3-axis CNC shoe-last lathes, and stainless-steel closed-loop botanical dye/tannery vats—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero external telemetry.
+
+
+---
+
+## 5. `v3.5` Stage I Fiber Shed, Ephemeral-RAM Atelier & Vegetable Tannery Hardware BOM
+
+A Stage I neighborhood sewing loft, cobbler bench, and zero-Cr(VI) dye/tannery shed (`10`–`150` people across `BIOME-01`..`BIOME-12`) boots full clothing repair, bespoke tailoring, and bio-leather/vegetable tanning with right-to-repair hardware:
+
+| Component | Stage I Off-the-Shelf Spec | Craft, Privacy & Ecological Role |
+| :--- | :--- | :--- |
+| **Heavy Walking-Foot Sewing & Serger Bench** | Servo-motor walking-foot lockstitch machine + 4-thread flat-seam overlock serger | Handles heavy hemp duck, denim, mycelium/vegetable leather, and *Steady Light* flat-seam sensory-friendly garments. |
+| **Volatile-`ramfs` Pattern Station + LED Projector** | Diskless/read-only-root SBC mounted on `ramfs` + short-throw overhead LED projector | Projects `>= 9,200 bp` nested patterns directly onto cloth bolts and zeroizes body sizing in `<= 50 ms` (`OP_PURGE_R0_LINEAGE`). |
+| **Goodyear-Welt Cobbler & Shoe-Last Bench** | Curved-needle welt stitcher / hand awls, sole press, skiving knife, `Alpha` CNC hardwood lasts | Resoles boots in `30 min` (`1,142 bp` repair exergy) and builds orthopedic footwear on both Animal-Free and Byproduct tracks. |
+| **Zero-PFAS / Zero-Cr(VI) Dye & Tannery Drums** | `200 L` HDPE vegetable-tanning & indigo vats + `pH` meter + reed-bed drain (`6,800–7,200 mpH`) | Tans hides and mycelium strictly with `Scenario Eta` oak/mimosa/barbatimão tannins (`0 mg Cr(VI)`) and beeswax/linseed waterproofing. |
+| **`50 um` Vortex Laundry Microfiber Filters** | External inline `50 um` stainless-mesh washing-machine traps (`>= 9,800 bp` capture) | Intercepts legacy synthetic fibers during Stage I transition so zero microplastics enter greywater wetlands or rivers. |
+
+---
+
+## 6. Québec (`FR-CA`) Biometric Privacy, Clean-Effluent Tannery & Certified `PPE` Carapace
+
+Alongside US (`OSHA`/`ANSI PPE`) and Brazil (`NR-6`, `CONAMA 430/2011`, `LGPD`), Scenario Nu aligns directly with Québec privacy, occupational safety, and environmental statutes:
+
+| Legal Instrument (Québec / Canada) | Statutory Authority | Operational Role in Scenario Nu |
+| :--- | :--- | :--- |
+| **Loi 25 — Non-Existence Biométrique** | **RLRQ c. P-39.1** (*Protection des renseignements personnels*) | Architectural biometric privacy: `< 50 ms` `OP_PURGE_R0_LINEAGE` (`diskPersistencePermitted == false`) proves zero 3D body scans are ever stored or transferred. |
+| **Chaussures & ÉPI de Sécurité Certifiés** | **`CSA Z195` & `RSST` (`RLRQ c. S-2.1, r. 13`) / `CNESST`** | Governs dual-key `T3` inspection of shared foundry aprons, chainsaw chaps, and steel/composite-toe safety boots used in `Theta`/`Eta`/`Alpha`. |
+| **Effluents Zéro-Chrome et Zéro-PFAS** | **LQE (`RLRQ c. Q-2`) & Règlements municipaux d'égouts** | Guarantees `pfasConcentrationMaxMg == 0`, `hexavalentChromiumMaxMg == 0`, and neutral `[6,800, 7,200] mpH` reed-bed discharge. |
+| **Coopérative Artisanale d'Économie Sociale** | **RLRQ c. C-67.2 & `RLRQ c. E-1.1.1`** | Wraps optional external bespoke coat/boot craft sales via `Scenario Epsilon` while protecting internal `B_baseline` wardrobe rights. |
+
+---
+
+## 7. Six Real-World Fiber Shed, Atelier & Ethical Tannery Runbooks (`LOOM-01`..`LOOM-06`)
+
+1. **`LOOM-01` — Attempt to Persist 3D Body/Foot Measurements to Disk or Cloud:**
+   * *Trigger:* A plugin or tailor script tries to cache a resident's measurements for "faster future re-orders."
+   * *Deterministic Response:* Read-only root + volatile `ramfs` mount and Layer 5 SHACL (`ERR_R0_BODY_METRIC_PERSISTENCE_FORBIDDEN`) hard-block disk writes; measurements wipe automatically in `<= 50 ms` upon cutting. If a resident personally wants a reusable template, they keep a physical kraft-paper pattern or wooden shoe last privately in their own $R_0$ closet.
+2. **`LOOM-02` — Vat Effluent Drifts Outside `6,800–7,200 mpH` or Suspected Chrome-Tanned Legacy Hide Intake:**
+   * *Trigger:* Indigo/tannin vat pH spikes or `Scenario Mu` brings salvaged Layer 7 leather jackets for reclamation.
+   * *Deterministic Response:* Hold effluent in a neutralizing ash/vinegar buffer tank before reed-bed release; run a 2-second `XRF` scan (`Scenario Mu`/`Theta`) on all reclaimed Layer 7 leather—isolating chrome-tanned legacy leather strictly to dry non-compostable upcycling/repair, never entering wet vats or garden compost.
+3. **`LOOM-03` — `50 um` Laundry Microfiber Filter Saturates During Legacy Synthetic Transition:**
+   * *Trigger:* Differential pressure rises across a `Scenario Zeta`/`Delta` laundry filter catching polyester fleece fibers.
+   * *Deterministic Response:* Surface calm daily clean-out prompt on `/l6/nu/atelier-console`; empty captured synthetic lint into sealed dry bricking/vitrification containers routed to `Scenario Theta`—never rinsing synthetic lint down drains.
+4. **`LOOM-04` — Vegan/Vegetarian/Jain Member Requests Work Boots or Foundry `PPE` With Zero Animal Products:**
+   * *Trigger:* A resident selects `Animal-Free Bio-Leather` track for heavy winter boots or workshop aprons.
+   * *Deterministic Response:* Route cleanly to the dedicated `dietaryPluralismSeparateTrackVerified == true` bench fabricating bark-tanned mycelium, thick cork, waxed hemp/linen duck, and aramid (`Kevlar`/`Nomex`) safety gear at 100% functional parity and zero social friction.
+5. **`LOOM-05` — Winter Cold-Snap Spike in Coat & Boot Demand (`BIOME-01`/`NBIOME-10`):**
+   * *Trigger:* Sudden freeze triggers high walk-in demand (`Pathway 4` + residents) for insulated coats and waterproof boots.
+   * *Deterministic Response:* Temporarily shift the `15%` creative *montage* reserve into `B_baseline` insulated wool/waxed-hemp outerwear and `30-min` boot resoling; convene weekend *Kintsugi* mending & wool over-dyeing bees (`Scenario Lambda`/`Sigma`).
+6. **`LOOM-06` — Sensory/Accessibility Fit Iteration for a Neurodivergent or Wheelchair-Using Resident (*Steady Light*):**
+   * *Trigger:* Standard seams, collar tags, or rigid zippers cause pain or sensory distress (`Scenario Chi` *Steady Light*).
+   * *Deterministic Response:* Conduct a calm, unhurried private `ramfs` fitting co-designing flat-seam, tag-free, magnetic-closure, or seated-cut natural-fiber garments (`assistiveHardwareAndAdaptiveGarmentCoDesignEnabled == true`, zero markup), purging all body measurements in `<= 50 ms` upon delivery.

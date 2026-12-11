@@ -146,3 +146,43 @@ flowchart LR
     D["NodeDecommissionIntent (Terminaison propre en 6 portes)\n1. Audit ramfs 0 octet et retour articles | 2. Phytoremediation cuves\n3. Don sans perte rouleaux/cuirs | 4. Patrons/BBS+ | 5. L3=0 et bail | 6. KMS < 100 ms"]
     G --> E --> D
 ```
+
+
+---
+
+## 5. Flux Exécutable BPMN 2.0 XML `v3.5` : Bassin de Fibres Zéro-PFAS, Parité Cuir Éthique et Purge RAM `< 50 ms` (`NuFiberShedRamPurgeAndEthicalLeatherProcess`)
+
+Compile `FiberShedVatAndBioLeatherAuditIntent` et `EphemeralRamPatternPurgeAndAdaptiveCraftIntent` (`FiberShedTanneryAndVatPurityLedgerV50`, `EphemeralRamAtelierAndSashikoLedgerV50`, `nu:FiberShedPrivacyAndTanneryShape`) — verrouillant `0 mg PFAS/Cr(VI)`, la parité bio-cuir en voie séparée, l'imbrication `>= 9 200 bp`, l'effacement `OP_PURGE_R0_LINEAGE` en `<= 50 ms` et la réparation *Sashiko* / Goodyear `< 1 500 bp`.
+
+```mermaid
+flowchart TD
+    A["Intention Atelier, Cuve ou Raccommodage Recue"] --> B{"Porte SHACL Purete &amp; Ethique\npfas == 0 mg, Cr(VI) == 0 mg\nslaughterSolelyForHideBanned == true"}
+    B -- "Toxique / Non Ethique" --> C["Bloquer Rejet Cuve ou Entree Peau\n(ERR_TOXIC_TEXTILE_TREATMENT_VETO)"]
+    B -- "Propre" --> D{"Piece Personnelle R0 vs Sashiko/Ressemelage/EPI?"}
+    D -- "Piece Personnelle R0" --> E["Charger Voie Separee (Bio-Cuir / Sous-Produit) en ramfs\nProjeter Patron DEL (>= 9 200 bp) &amp; Couper"]
+    D -- "Sashiko / Ressemelage / EPI T3" --> F["Executer Sashiko/Ressemelage <= 1 500 bp\nOU Validation Double Cle EPI T3"]
+    E --> G["Executer OP_PURGE_R0_LINEAGE en <= 50 ms (0 Disque, 0 RFID R0)\nRemettre Piece Sans Puce en Propriete Privee R0"]
+```
+
+```xml
+<bpmn:process id="NuFiberShedRamPurgeAndEthicalLeatherProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_NuVatOrAtelier" name="Recevoir FiberShedVatAndBioLeatherAuditIntent ou EphemeralRamPatternPurgeAndAdaptiveCraftIntent"/>
+  <bpmn:serviceTask id="Task_ValidateNuShaclAndEthics" name="Valider nu:FiberShedPrivacyAndTanneryShape: pfasConcentrationMaxMg == 0, hexavalentChromiumMaxMg == 0, slaughterSolelyForHideBanned == true &amp; plantAndMycelialLeatherParityGuaranteed == true"/>
+  <bpmn:exclusiveGateway id="Gw_CraftOrRepair" name="Aiguiller Confection Personnelle R0 vs Sashiko/Ressemelage/EPI?"/>
+  <bpmn:serviceTask id="Task_VolatileRamNestAndCut" name="Confiner Mesures en ramfs (diskPersistencePermitted == false), Projeter Patron DEL (&gt;= 9 200 bp) sur Voie Vegetale ou Sous-Produit Choisie"/>
+  <bpmn:serviceTask id="Task_SashikoOrPpeVerify" name="Executer Sashiko/Ressemelage &lt;= 1 500 bp, Capter &gt;= 9 800 bp Microfibres 50um OU Certifier EPI T3 Double Cle"/>
+  <bpmn:serviceTask id="Task_PurgeRamAndHandoffR0" name="Executer OP_PURGE_R0_LINEAGE en &lt;= 50 ms (r0PersonalRfIdCount == 0), Neutraliser Cuve a [6 800, 7 200] mpH &amp; Remettre en R0 Prive"/>
+  <bpmn:endEvent id="End_NuAtelierSettled" name="Vetement/Botte Zero-PFAS Livre Avec Zero Biometrie Conservee"/>
+  <bpmn:sequenceFlow id="Flow_N1" sourceRef="Start_NuVatOrAtelier" targetRef="Task_ValidateNuShaclAndEthics"/>
+  <bpmn:sequenceFlow id="Flow_N2" sourceRef="Task_ValidateNuShaclAndEthics" targetRef="Gw_CraftOrRepair"/>
+  <bpmn:sequenceFlow id="Flow_N3_Craft" sourceRef="Gw_CraftOrRepair" targetRef="Task_VolatileRamNestAndCut"/>
+  <bpmn:sequenceFlow id="Flow_N4_Mend" sourceRef="Gw_CraftOrRepair" targetRef="Task_SashikoOrPpeVerify"/>
+  <bpmn:sequenceFlow id="Flow_N5_Purge" sourceRef="Task_VolatileRamNestAndCut" targetRef="Task_PurgeRamAndHandoffR0"/>
+  <bpmn:sequenceFlow id="Flow_N6_EndA" sourceRef="Task_PurgeRamAndHandoffR0" targetRef="End_NuAtelierSettled"/>
+  <bpmn:sequenceFlow id="Flow_N7_EndB" sourceRef="Task_SashikoOrPpeVerify" targetRef="End_NuAtelierSettled"/>
+</bpmn:process>
+```
