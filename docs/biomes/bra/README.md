@@ -25,9 +25,9 @@ Enquanto [docs/scenarios/](../../scenarios/) define cada um dos 25 Cenários Sob
 | **1** | **`BIOME-01`** | [Condomínio Vertical e Bloco Multifamiliar](./BIOME-01_vertical_urban.md) × `NBIOME-01`/`02` | Torre de concreto de 16 andares, São Paulo (*Mata Atlântica* / *Cerrado*) | 🟢 Pronto (`v3.5`) |
 | **1** | **`BIOME-10`** | [Rua Mista Caminhável de Baixa-Média Altura (*Missing Middle*)](./BIOME-10_missing_middle.md) × `NBIOME-06`/`09` | Quarteirão de *plexes* 3–4 andares de inverno, Montreal (*Temperado/Boreal*) | 🟢 Pronto (`v3.5`) |
 | **1** | **`BIOME-02`** | [Bairro Horizontal Compacto, Casas Geminadas & *Vila* / *Mutirão*](./BIOME-02_horizontal_vila.md) × `NBIOME-01`/`05` | Quadra compacta com *lajes* e vielas (*Vila* / *Periferia* / rua mediterrânea) | 🟢 Pronto (`v3.5`) |
-| **2** | **`BIOME-03`** | Lote Suburbano Conceitual e Quadra-Pátio × `NBIOME-06`/`08` | Quadra suburbana de 8 casas com cercas integradas | 🟡 Lote 2 |
-| **2** | **`BIOME-04`** | Galpão Comercial/Industrial e Distrito Maker × `NBIOME-06`/`07` | Galpão de 2.400 m² com núcleo `Theta`/`Alpha`/`Mu` | 🟡 Lote 2 |
-| **2** | **`BIOME-05`** | Cinturão Verde Periurbano e Pequeno Município × `NBIOME-02`/`06` | Cooperativa de 12 ha + eixo cargueiro `Beta` | 🟡 Lote 2 |
+| **2** | **`BIOME-03`** | [Lote Suburbano Conceitual e Quadra-Pátio](./BIOME-03_suburban_courtyard.md) × `NBIOME-06`/`08` | Quadra suburbana de 8 casas com cercas integradas | 🟢 Pronto (`v3.5`) |
+| **2** | **`BIOME-04`** | [Galpão Comercial/Industrial e Distrito Maker](./BIOME-04_brownfield_maker.md) × `NBIOME-06`/`07` | Galpão de 2.400 m² com núcleo `Theta`/`Alpha`/`Mu` | 🟢 Pronto (`v3.5`) |
+| **2** | **`BIOME-05`** | [Cinturão Verde Periurbano e Pequeno Município](./BIOME-05_periurban_greenbelt.md) × `NBIOME-02`/`06` | Cooperativa de 12 ha + eixo cargueiro `Beta` | 🟢 Pronto (`v3.5`) |
 | **3** | **`BIOME-06`** | Bacia Rural Profunda e Fazenda Regenerada × `NBIOME-02`/`08` | Bacia Keyline de 400 ha com silvipastagem e recarga de aquífero | 🟡 Lote 3 |
 | **3** | **`BIOME-07`** | Bioma Costeiro, Ribeirinho, Manguezal e Insular × `NBIOME-01`/`07`/`12` | Comuns anfíbios de palafitas e barcaças elétricas | 🟡 Lote 3 |
 | **3** | **`BIOME-08`** | Semiárido (*Sertão*), Caatinga e Oásis Térmico × `NBIOME-03`/`04` | Oásis com barragem subterrânea, *ollas*, UDDT e fundição solar | 🟡 Lote 3 |

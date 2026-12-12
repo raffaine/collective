@@ -25,9 +25,9 @@ Tandis que [docs/scenarios/](../../scenarios/) spécifie chacun des 25 Scénario
 | **1** | **`BIOME-01`** | [Tour résidentielle urbaine haute densité](./BIOME-01_vertical_urban.md) × `NBIOME-01`/`02` | Tour de béton de 16 étages, São Paulo (*Mata Atlântica* / *Cerrado*) | 🟢 Prêt (`v3.5`) |
 | **1** | **`BIOME-10`** | [Rue mixte marchable de faible à moyenne hauteur (*Missing Middle*)](./BIOME-10_missing_middle.md) × `NBIOME-06`/`09` | Îlot hivernal de plex 3–4 étages avec commerces, Montréal (*Tempéré/Boréal*) | 🟢 Prêt (`v3.5`) |
 | **1** | **`BIOME-02`** | [Rue horizontale dense, maisons en rangée et *Vila* / *Mutirão*](./BIOME-02_horizontal_vila.md) × `NBIOME-01`/`05` | Îlot compact à toits-terrasses (*lajes*) et ruelles | 🟢 Prêt (`v3.5`) |
-| **2** | **`BIOME-03`** | Lot suburbain conceptuel et cour d'îlot × `NBIOME-06`/`08` | Îlot suburbain de 8 maisons à clôtures ouvertes | 🟡 Lot 2 |
-| **2** | **`BIOME-04`** | Friche industrielle et quartier de fabrication × `NBIOME-06`/`07` | Entrepôt de 2 400 m² avec pôle `Theta`/`Alpha`/`Mu` | 🟡 Lot 2 |
-| **2** | **`BIOME-05`** | Ceinture agroécologique périurbaine et petite ville × `NBIOME-02`/`06` | Coopérative de 12 ha + axe vélo-cargo `Beta` | 🟡 Lot 2 |
+| **2** | **`BIOME-03`** | [Lot suburbain conceptuel et cour d'îlot](./BIOME-03_suburban_courtyard.md) × `NBIOME-06`/`08` | Îlot suburbain de 8 maisons à clôtures ouvertes | 🟢 Prêt (`v3.5`) |
+| **2** | **`BIOME-04`** | [Friche industrielle et quartier de fabrication](./BIOME-04_brownfield_maker.md) × `NBIOME-06`/`07` | Entrepôt de 2 400 m² avec pôle `Theta`/`Alpha`/`Mu` | 🟢 Prêt (`v3.5`) |
+| **2** | **`BIOME-05`** | [Ceinture agroécologique périurbaine et petite ville](./BIOME-05_periurban_greenbelt.md) × `NBIOME-02`/`06` | Coopérative de 12 ha + axe vélo-cargo `Beta` | 🟢 Prêt (`v3.5`) |
 | **3** | **`BIOME-06`** | Bassin rural profond et domaine régénéré × `NBIOME-02`/`08` | Bassin Keyline de 400 ha avec sylvopâturage et nappe éponge | 🟡 Lot 3 |
 | **3** | **`BIOME-07`** | Communs côtiers, estuariens, riverains et amphibies × `NBIOME-01`/`07`/`12` | Habitat sur pilotis et barges électriques | 🟡 Lot 3 |
 | **3** | **`BIOME-08`** | Zones arides, semi-arides (*Sertão*) et oasis thermique × `NBIOME-03`/`04` | Barrage souterrain, *ollas*, UDDT et fonderie solaire | 🟡 Lot 3 |

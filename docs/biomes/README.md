@@ -25,9 +25,9 @@ While [docs/scenarios/](../scenarios/) defines each of the 25 Sovereign Scenario
 | **1** | **`BIOME-01`** | [High-Density Vertical Urban & Apartment Block](./BIOME-01_vertical_urban.md) × `NBIOME-01`/`02` | 16-story concrete tower, São Paulo (*Mata Atlântica* / *Cerrado* edge) | 🟢 Ready (`v3.5`) |
 | **1** | **`BIOME-10`** | [Walkable Mixed-Use Missing-Middle Street](./BIOME-10_missing_middle.md) × `NBIOME-06`/`09` | 3–4 story winter plex & storefront block, Montréal (*Temperate/Boreal*) | 🟢 Ready (`v3.5`) |
 | **1** | **`BIOME-02`** | [Dense Horizontal Street, Rowhouses & *Vila* / *Mutirão*](./BIOME-02_horizontal_vila.md) × `NBIOME-01`/`05` | Compact terraced & *laje* neighborhood (*Vila* / *Periferia* / Med street) | 🟢 Ready (`v3.5`) |
-| **2** | **`BIOME-03`** | Suburban Conceptual Lot & Courtyard Block × `NBIOME-06`/`08` | 8-home fence-removed suburban courtyard block | 🟡 Batch 2 |
-| **2** | **`BIOME-04`** | Adaptive Commercial / Brownfield Maker District × `NBIOME-06`/`07` | 2,400 m² clear-span warehouse + `Theta`/`Alpha`/`Mu` hub | 🟡 Batch 2 |
-| **2** | **`BIOME-05`** | Peri-Urban Agro-Ecological Belt & Small Town × `NBIOME-02`/`06` | 12 ha greenbelt cooperative + small-town `Beta` trunk | 🟡 Batch 2 |
+| **2** | **`BIOME-03`** | [Suburban Conceptual Lot & Courtyard Block](./BIOME-03_suburban_courtyard.md) × `NBIOME-06`/`08` | 8-home fence-removed suburban courtyard block | 🟢 Ready (`v3.5`) |
+| **2** | **`BIOME-04`** | [Adaptive Commercial / Brownfield Maker District](./BIOME-04_brownfield_maker.md) × `NBIOME-06`/`07` | 2,400 m² clear-span warehouse + `Theta`/`Alpha`/`Mu` hub | 🟢 Ready (`v3.5`) |
+| **2** | **`BIOME-05`** | [Peri-Urban Agro-Ecological Belt & Small Town](./BIOME-05_periurban_greenbelt.md) × `NBIOME-02`/`06` | 12 ha greenbelt cooperative + small-town `Beta` trunk | 🟢 Ready (`v3.5`) |
 | **3** | **`BIOME-06`** | Deep Rural Watershed & Regenerated Estate × `NBIOME-02`/`08` | 400 ha Keyline silvopasture & aquifer-sponge basin | 🟡 Batch 3 |
 | **3** | **`BIOME-07`** | Coastal, Estuarine, Riparian & Amphibious Commons × `NBIOME-01`/`07`/`12` | Tidal/riverine stilt & electric barge commons | 🟡 Batch 3 |
 | **3** | **`BIOME-08`** | Arid, Semi-Arid (*Sertão*) & Thermal Oasis × `NBIOME-03`/`04` | Dryland sand-dam, *olla*, UDDT & solar-foundry oasis | 🟡 Batch 3 |
