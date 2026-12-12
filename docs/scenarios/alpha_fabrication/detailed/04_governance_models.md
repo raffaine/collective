@@ -101,3 +101,17 @@ $$R_{\text{personal,bp}} = \left\lfloor \frac{H_{\text{personal}} \times 10000}{
 1. **Unamendable Ethical & Anti-Obsolescence Boundary:** `ethicalVetoWindowMinS >= 259200`, `weaponsAndPlannedObsolescenceBanned == true`, `rightToRepairOpenSchematicRequired == true`, and `toolLibraryRentalFeeBcc == 0`.
 2. **Bounded Recursion & Fitness Floor:** `recursiveBlueprintMaxDepth <= 8` and $\mathcal{F}_{\mathrm{alpha}} \ge 8000\,\mathrm{bp}$.
 3. **Steward Anti-Capture Quorum:** Workshop governance enforces $N_s > R_i(t) + 2$, ensuring no shop steward clique can abolish personal `R0` hobby time, monetize tool rentals, or bypass the 72-hour ethical veto (`SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`).
+
+### 6.4 `v3.6` ***Circuitbench*** Electronic Board Fabrication & Salvage Integer Proofs
+
+Every ***Circuitbench*** (`LENS-ALPHA-CIRCUITBENCH`) board batch executes strictly in 64-bit signed integer arithmetic across six unamendable safety, circularity, and supply-chain gates:
+
+1. **Zero Heavy-Metal Effluent & Repairable Geometry Floor:**
+   $$E_{\text{heavy}} = 0\,\mu\mathrm{g}, \qquad w_{\text{trace}} \ge 200\,\mu\mathrm{m}, \qquad L_{\text{carrier}} \ge 20\,\mathrm{yr}$$
+2. **Bench Fume & Recycled Lead-Free Solder Safety Envelope:**
+   $$D_{\text{solder,pm25}} \le 15\,\mu\mathrm{g/m}^3, \qquad C_{\text{Pb}} \le 1000\,\mathrm{ppm}$$
+3. **Exact Integer `Mu` $\to$ `Iota` Component Resurrection Yield (`>= 7,000 bp`):** Given $N_{\text{tested}}$ salvaged components desoldered from retired legacy boards and $N_{\text{passed}}$ passing `Iota` LCR, ESR, and curve-tracer limits:
+   $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{N_{\text{passed}} \times 10000}{N_{\text{tested}}} \right\rfloor \ge 7000$$
+   * **Worked Verification:** Desoldering a retired legacy solar inverter yields $N_{\text{tested}} = 40$ MOSFETs, inductors, regulators, and terminal blocks with $N_{\text{passed}} = 32$ passing `Iota` verification:
+     $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{32 \times 10000}{40} \right\rfloor = 8000\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{PASS})$$
+   * Combined with `heavyMetalEffluentUg == 0`, `minHandRepairableTraceSpaceUm == 250 >= 200`, `benchSolderFumeMaxPm25UgM3 == 12 <= 15`, `thetaLeadFreeSolderMaxLeadPpm == 500 <= 1000`, `rhoHardwareImplantScreeningVerified == true`, and `sub28nmSiliconHonestPlanetaryCommonsFlag == true`, the board passes into active `Zero`/`Beta`/`Zeta`/`Rho`/`Chi` stock; any violation halts fabrication (`ERR_CIRCUITBENCH_*`).

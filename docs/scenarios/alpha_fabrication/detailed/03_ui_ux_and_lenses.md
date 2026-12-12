@@ -167,3 +167,37 @@ Mounted directly beside the offcut crib rack and tool-library checkout bench, `/
 |  [TAP NFC CHECKOUT] [BOOK R0 SLOT]   |  [Inspect Pending BOM] [Raise Veto]   |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 7. `v3.6` ***Circuitbench*** Offline Electronics Fabrication & Resurrection Console (`/l6/alpha/circuitbench`)
+
+Mounted on an ESD-safe grounded bench beside the dry CNC PCB isolation mill, `Mu` desoldering hot-plate, `Iota` LCR/curve-tracer jig, and HEPA/carbon fume hood, **`/l6/alpha/circuitbench`** (`LENS-ALPHA-CIRCUITBENCH`) guides stewards and apprentices through KiCad/Gerber design-rule checks (`>= 200 um`), component salvage binning, `Theta` lead-free solder tracking, `IP65` conformal coating, and `Rho` hardware-implant screening strictly offline.
+
+### 7.1 Bench-Floor Controls & Anti-Fragility Ergonomics
+
+* **KiCad/Gerber Repairability Linter (`>= 200 um`):** Rejects any board layout containing sub-`200 um` traces, glued/potted service rails, or non-socketed critical compute chips before G-code is released to the isolation mill.
+* **Live HEPA/Carbon Fume & Effluent Interlock:** Displays integer bench solder fume `PM2.5` (`<= 15 ug/m^3`), verifies `heavyMetalEffluentUg == 0`, and isolates legacy pre-RoHS leaded desoldering trays from `Theta` `SAC305`/`SnCu` lead-free bins (`<= 1,000 ppm` Pb).
+* **Target Stack Board Catalog & Honest Silicon Boundary:** One-tap verified open schematics for `Zero` (`<= 12 W` node carriers, `Zeta v3.6` RFID guest drives), `Beta` (MPPT/BMS/motor drivers), `Zeta v3.6` (Layer 2 door-strike controllers), `Rho` (`VLAN 40` unidirectional optical diodes), and `Chi`/`Iota` sensor boards—explicitly tagging sub-`28 nm` compute dies as Tier-2 Planetary Commons (`RT-ECON-04`) paired with `>= 20`-year cold-spare sockets.
+
+### 7.2 ***Circuitbench*** Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/circuitbench      [ESD SAFE · OFFLINE]   [FUME PM2.5: 12 ug/m^3]  |
++--------------------------------------+---------------------------------------+
+|  1. DRY CNC MILL & REPAIRABILITY     |  2. MU SALVAGE & IOTA VERIFICATION    |
+|  Mode       : DRY CNC ISOLATION MILL |  Lot Tested : 40 pcs -> 32 PASS       |
+|  Effluent   : 0 ug (LOCKED)          |  Yield      : 8,000 bp (>=7000) OK    |
+|  Min Trace  : 250 um (>=200 um)  OK  |  Theta Solder: SAC305 (500 ppm Pb) OK |
+|  Potted/DRM : BANNED (Loi 29)    OK  |  Pre-RoHS Tray: ISOLATED HOOD ONLY    |
+|  [LINT GERBER] [MILL ISOLATION PCB]  |  [RUN LCR/CURVE] [BIN VERIFIED PART]  |
++--------------------------------------+---------------------------------------+
+|  3. SOCKETED CARRIERS & HARSH IP65   |  4. RHO SCREENING & SILICON BOUNDARY  |
+|  Carrier Life : >= 25 yr (>=20)  OK  |  RF / Power / Optical Audit : PASS    |
+|  Socketed MCU : REQUIRED         OK  |  Rogue Implant / Backdoor   : 0 FOUND |
+|  IP65 Coating : BIOME-07/08/12 READY |  Open-PDK Horizon (>=130nm) : R5 HUB  |
+|  Targets: Zero | Beta | Zeta | Rho   |  Sub-28nm EUV: PLANETARY COMMONS FLAG |
+|  [COAT IP65] [FLASH OPEN BOOTLOADER] |  [RHO RF CHAMBER] [SIGN BOARD LEDGER] |
++--------------------------------------+---------------------------------------+
+```

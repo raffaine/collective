@@ -784,3 +784,44 @@ The `v3.5` workflow unifies anti-weaponization & 72-hour ethical veto enforcemen
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 3.2 `v3.6` ***Circuitbench*** Electronic Board Fabrication & Resurrection Loop (`AlphaCircuitbenchBoardFabAndResurrectionProcess`)
+
+Executes the end-to-end `Mu` salvage $\to$ `Iota` verification $\to$ zero-acid dry CNC isolation milling $\to$ `Theta` lead-free assembly $\to$ `IP65` conformal coating $\to$ `Rho` hardware-implant screening loop on `/l6/alpha/circuitbench` with strict `col:zeroFloatVerified="true"` compliance:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+  <bpmn:process id="AlphaCircuitbenchBoardFabAndResurrectionProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_CircuitbenchJob" name="Board Fab Request (Zero/Beta/Zeta/Rho/Chi) or Retired Legacy Board Salvage" />
+
+    <bpmn:serviceTask id="Task_LintGerberRepairability" name="Lint Gerber/KiCad: trace/space &gt;= 200 um, socketed carrier (&gt;= 20 yr), zero potted/DRM lock, honest sub-28nm flag" />
+    <bpmn:exclusiveGateway id="Gate_LayoutRepairable" name="Layout Passes alpha:CircuitbenchElectronicBoardFabShape?" />
+    <bpmn:endEvent id="End_RejectUnrepairableBoard" name="Halt: ERR_CIRCUITBENCH_UNREPAIRABLE_LAYOUT or ERR_CIRCUITBENCH_POTTED_OR_DRM_BANNED" />
+
+    <bpmn:serviceTask id="Task_MuDesolderAndIotaTest" name="Mu Non-Destructive Desoldering (Pre-RoHS Isolated Hood) and Iota LCR/Curve-Tracer Verification (yield &gt;= 7000 bp)" />
+    <bpmn:serviceTask id="Task_DryCncMillAndZeroEffluentCheck" name="Mill Copper-Clad Board via Tier-1 Dry CNC Isolation Mill (heavyMetalEffluentUg == 0)" />
+    <bpmn:serviceTask id="Task_AssembleThetaLeadFreeAndCheckFumes" name="Assemble with Theta Recycled SAC305/SnCu (&lt;= 1000 ppm Pb) under HEPA/Carbon Hood (PM2.5 &lt;= 15 ug/m^3)" />
+    <bpmn:serviceTask id="Task_RhoImplantScreenAndIp65Coat" name="Run Rho RF/Power/Optical Hardware-Implant Screening and Apply Repairable IP65 Conformal Coating (BIOME-07/08/12)" />
+    <bpmn:exclusiveGateway id="Gate_RhoAndSafetyClear" name="Zero Unauthorized Implants, Fume PM2.5 &lt;= 15, and Effluent == 0?" />
+    <bpmn:endEvent id="End_QuarantineSuspectHardware" name="Quarantine Board/Silicon: ERR_CIRCUITBENCH_IMPLANT_SCREENING_MISSING or Safety Lockout" />
+
+    <bpmn:serviceTask id="Task_SignCircuitbenchLedger" name="Sign CircuitbenchBoardFabAndSalvageIntent to /l6/alpha/circuitbench and Release to Target Node" />
+    <bpmn:endEvent id="End_CircuitbenchComplete" name="Sovereign Electronic Board Verified and Released (Zero Acid Effluent, &gt;= 20 yr Carrier)" />
+
+    <bpmn:sequenceFlow id="CB_Flow_1" sourceRef="Start_CircuitbenchJob" targetRef="Task_LintGerberRepairability" />
+    <bpmn:sequenceFlow id="CB_Flow_2" sourceRef="Task_LintGerberRepairability" targetRef="Gate_LayoutRepairable" />
+    <bpmn:sequenceFlow id="CB_Flow_3_Fail" sourceRef="Gate_LayoutRepairable" targetRef="End_RejectUnrepairableBoard" name="Layout / DRM Violation" />
+    <bpmn:sequenceFlow id="CB_Flow_3_Pass" sourceRef="Gate_LayoutRepairable" targetRef="Task_MuDesolderAndIotaTest" name="Repairable &amp; Socketed" />
+    <bpmn:sequenceFlow id="CB_Flow_4" sourceRef="Task_MuDesolderAndIotaTest" targetRef="Task_DryCncMillAndZeroEffluentCheck" />
+    <bpmn:sequenceFlow id="CB_Flow_5" sourceRef="Task_DryCncMillAndZeroEffluentCheck" targetRef="Task_AssembleThetaLeadFreeAndCheckFumes" />
+    <bpmn:sequenceFlow id="CB_Flow_6" sourceRef="Task_AssembleThetaLeadFreeAndCheckFumes" targetRef="Task_RhoImplantScreenAndIp65Coat" />
+    <bpmn:sequenceFlow id="CB_Flow_7" sourceRef="Task_RhoImplantScreenAndIp65Coat" targetRef="Gate_RhoAndSafetyClear" />
+    <bpmn:sequenceFlow id="CB_Flow_8_Fail" sourceRef="Gate_RhoAndSafetyClear" targetRef="End_QuarantineSuspectHardware" name="Screening / Fume Fault" />
+    <bpmn:sequenceFlow id="CB_Flow_8_Pass" sourceRef="Gate_RhoAndSafetyClear" targetRef="Task_SignCircuitbenchLedger" name="All Checks Pass" />
+    <bpmn:sequenceFlow id="CB_Flow_9" sourceRef="Task_SignCircuitbenchLedger" targetRef="End_CircuitbenchComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

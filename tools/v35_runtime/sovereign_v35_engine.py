@@ -948,3 +948,85 @@ def validate_atrium_cluster_balance(
         "acousticBufferStcCb": r1_to_r0_acoustic_stc_cb,
     }
 
+
+# ---------------------------------------------------------------------------
+# 7. Scenario Alpha v3.6 Circuitbench Electronic Board Fab & Salvage Validator
+# ---------------------------------------------------------------------------
+
+def validate_circuitbench_board_fab(
+    tier1_dry_cnc_milling: bool,
+    heavy_metal_effluent_ug: int,
+    min_trace_space_um: int,
+    potted_or_drm_locked: bool,
+    salvaged_tested_count: int,
+    salvaged_passed_count: int,
+    iota_verified: bool,
+    theta_solder_lead_ppm: int,
+    bench_fume_pm25_ug_m3: int,
+    socketed_carrier_design: bool,
+    carrier_service_life_years: int,
+    ip65_conformal_supported: bool,
+    rho_implant_screening_verified: bool,
+    sub28nm_planetary_commons_flag: bool,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Alpha Circuitbench
+    (`LENS-ALPHA-CIRCUITBENCH`, `/l6/alpha/circuitbench`):
+    - Zero heavy-metal acid effluent (`heavy_metal_effluent_ug == 0`) with Tier-1 dry CNC milling default.
+    - Hand-repairable `>= 200 um` trace/space floor; potted or cryptographic-DRM-locked boards banned.
+    - `Mu` -> `Iota` verified component salvage yield `>= 7,000 bp` (integer floor division).
+    - `Theta` recycled RoHS lead-free solder `<= 1,000 ppm` Pb and HEPA/carbon bench fume `<= 15 ug/m^3`.
+    - Socketed `>= 20`-year carrier boards, `IP65` harsh-climate conformal coating, `Rho` implant screening,
+      and explicit honest sub-28nm EUV Planetary Commons declaration (`RT-ECON-04` / `RT-TECH-03`).
+    """
+    for name, val in [
+        ("heavy_metal_effluent_ug", heavy_metal_effluent_ug),
+        ("min_trace_space_um", min_trace_space_um),
+        ("salvaged_tested_count", salvaged_tested_count),
+        ("salvaged_passed_count", salvaged_passed_count),
+        ("theta_solder_lead_ppm", theta_solder_lead_ppm),
+        ("bench_fume_pm25_ug_m3", bench_fume_pm25_ug_m3),
+        ("carrier_service_life_years", carrier_service_life_years),
+    ]:
+        checked_i64(val, name)
+
+    if not tier1_dry_cnc_milling or heavy_metal_effluent_ug != 0:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_ZERO_EFFLUENT_VIOLATION")
+    if min_trace_space_um < 200:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_UNREPAIRABLE_LAYOUT")
+    if potted_or_drm_locked:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_POTTED_OR_DRM_BANNED")
+    if not iota_verified:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_SALVAGE_UNVERIFIED")
+    if salvaged_tested_count <= 0 or salvaged_passed_count < 0 or salvaged_passed_count > salvaged_tested_count:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_SALVAGE_COUNTS_INVALID")
+    salvage_yield_bp = (salvaged_passed_count * BP_SCALE) // salvaged_tested_count
+    if salvage_yield_bp < 7000:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_SALVAGE_YIELD_LOW")
+    if theta_solder_lead_ppm < 0 or theta_solder_lead_ppm > 1000:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_SOLDER_LEAD_EXCEEDED")
+    if bench_fume_pm25_ug_m3 < 0 or bench_fume_pm25_ug_m3 > 15:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_FUME_PM25_EXCEEDED")
+    if not socketed_carrier_design:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_SOCKETED_CARRIER_REQUIRED")
+    if carrier_service_life_years < 20:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_CARRIER_LIFE_SHORT")
+    if not ip65_conformal_supported:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_CONFORMAL_COATING_REQUIRED")
+    if not rho_implant_screening_verified:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_IMPLANT_SCREENING_MISSING")
+    if not sub28nm_planetary_commons_flag:
+        raise SovereignInvariantError("ERR_CIRCUITBENCH_HONEST_BOUNDARY_REQUIRED")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-ALPHA-CIRCUITBENCH",
+        "consoleRoute": "/l6/alpha/circuitbench",
+        "muSalvageYieldBp": salvage_yield_bp,
+        "heavyMetalEffluentUg": heavy_metal_effluent_ug,
+        "minHandRepairableTraceSpaceUm": min_trace_space_um,
+        "thetaLeadFreeSolderMaxLeadPpm": theta_solder_lead_ppm,
+        "benchSolderFumeMaxPm25UgM3": bench_fume_pm25_ug_m3,
+        "carrierBoardServiceLifeMinYears": carrier_service_life_years,
+    }
+

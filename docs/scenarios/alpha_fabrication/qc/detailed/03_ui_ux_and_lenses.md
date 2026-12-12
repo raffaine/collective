@@ -158,3 +158,37 @@ Montée près du casier de chutes et du comptoir de prêt d'outils, `/l6/alpha/w
 |  [PRET NFC OUTIL] [RESERVER R0]      |  [Examiner BOM] [Lever un veto]       |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 7. Console hors ligne `v3.6` ***Établi-Circuit*** (`/l6/alpha/circuitbench`)
+
+Montée sur un établi mis à la terre (ESD) à côté de la fraiseuse CNC d'isolation à sec, de la plaque chauffante de dessoudage `Mu`, du banc LCR/courbes `Iota` et de la hotte HEPA/charbon, **`/l6/alpha/circuitbench`** (`LENS-ALPHA-CIRCUITBENCH`) guide les gardiens et apprentis dans la validation KiCad/Gerber (`>= 200 um`), le tri des pièces récupérées, le suivi de la brasure sans plomb `Thêta`, le vernis `IP65` et le criblage `Rhô`, 100 % hors ligne.
+
+### 7.1 Contrôles d'établi et ergonomie antifragile
+
+* **Vérificateur KiCad/Gerber de réparabilité (`>= 200 um`) :** Rejette tout tracé inférieur à `200 um`, toute carte noyée en résine ou toute puce critique non montée sur support avant de libérer le G-code vers la fraiseuse.
+* **Verrouillage des fumées HEPA/charbon et rejet zéro :** Affiche le `PM2.5` entier de l'établi (`<= 15 ug/m^3`), verrouille `heavyMetalEffluentUg == 0` et isole les bacs de dessoudage pré-RoHS au plomb des lots `Thêta` `SAC305`/`SnCu` (`<= 1 000 ppm` Pb).
+* **Catalogue de cartes de la Pile et frontière honnête du silicium :** Schémas ouverts vérifiés pour `Zéro` (cartes porteuses `<= 12 W`, clés RFID invitées `Zêta v3.6`), `Bêta` (MPPT/BMS/moteurs), `Zêta v3.6` (commandes de gâche Couche 2), `Rhô` (diodes optiques `VLAN 40`) et capteurs `Chi`/`Iota` — étiquetant explicitement le silicium sous `28 nm` comme Commun Planétaire Niveau 2 (`RT-ECON-04`) avec supports de rechange sur `>= 20` ans.
+
+### 7.2 Schéma de la console ***Établi-Circuit***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/circuitbench     [ESD SUR · HORS LIGNE]   [FUMEE PM2.5: 12 ug/m3] |
++--------------------------------------+---------------------------------------+
+|  1. FRAISE CNC SECHE & REPARABILITE  |  2. RECUPERATION MU & VALIDATION IOTA |
+|  Mode       : FRAISAGE CNC A SEC     |  Lot Teste   : 40 pieces -> 32 OK     |
+|  Effluent   : 0 ug (VERROUILLE)      |  Rendement   : 8 000 bp (>=7000) OK   |
+|  Piste Min  : 250 um (>=200 um)  OK  |  Brasure Th. : SAC305 (500 ppm Pb) OK |
+|  Resine/DRM : INTERDIT (Loi 29)  OK  |  Pre-RoHS    : HOTTE ISOLEE SEULEMENT |
+|  [VALIDER GERBER] [FRAISER PCB SEC]  |  [TEST LCR/COURBE] [CLASSER PIECE]    |
++--------------------------------------+---------------------------------------+
+|  3. PORTEUSES A SUPPORT & IP65       |  4. CRIBLAGE RHO & FRONTIERE SILICIUM |
+|  Duree Vie  : >= 25 ans (>=20)   OK  |  Audit RF/Puissance/Optique   : OK    |
+|  MCU Support: OBLIGATOIRE        OK  |  Implant Non Autorise         : 0     |
+|  Vernis IP65: BIOME-07/08/12 PRET    |  Open-PDK (>=130nm): POLE R5 BIOME-04 |
+|  Cibles: Zero | Beta | Zeta | Rho    |  Sous-28nm EUV: COMMUN PLANETAIRE N2  |
+|  [VERNIR IP65] [FLASHER BOOT OUVERT] |  [CHAMBRE RF RHO] [SIGNER GRAND LIVRE]|
++--------------------------------------+---------------------------------------+
+```

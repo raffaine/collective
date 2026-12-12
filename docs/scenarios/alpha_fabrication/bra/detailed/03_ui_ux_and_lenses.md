@@ -167,3 +167,37 @@ Montado ao lado da estante de retalhos e da bancada da biblioteca de ferramentas
 |  [NFC EMPRESTIMO] [RESERVAR R0]      |  [Inspecionar BOM] [Acionar Veto]     |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 7. Console Offline `v3.6` da ***Bancada de Circuitos*** (`/l6/alpha/circuitbench`)
+
+Montado sobre uma bancada aterrada antiestática (ESD) ao lado da fresadora CNC de isolamento a seco, chapa quente de dessoldagem do `Mu`, gabarito LCR/curvas do `Iota` e capela HEPA/carvão, **`/l6/alpha/circuitbench`** (`LENS-ALPHA-CIRCUITBENCH`) conduz guardiões e aprendizes na conferência de regras KiCad/Gerber (`>= 200 um`), triagem de peças resgatadas, controle de solda sem chumbo `Teta`, verniz conformal `IP65` e inspeção `Rô` totalmente offline.
+
+### 7.1 Controles de Bancada e Ergonomia Antifragilidade
+
+* **Verificador KiCad/Gerber de Reparabilidade (`>= 200 um`):** Rejeita automaticamente qualquer placa com trilhas abaixo de `200 um`, trilhas resinadas ou chips de controle não soquetados antes de liberar o G-code à fresadora.
+* **Intertravamento de Fumos HEPA/Carvão e Efluente Zero:** Exibe o `PM2.5` inteiro da bancada (`<= 15 ug/m^3`), trava `heavyMetalEffluentUg == 0` e separa bandejas de dessoldagem pré-RoHS (com chumbo) dos lotes `Teta` `SAC305`/`SnCu` (`<= 1.000 ppm` Pb).
+* **Catálogo de Placas da Pilha e Fronteira Honesta de Silício:** Esquemas abertos verificados para `Zero` (portadoras `<= 12 W`, pen drives RFID de visita do `Zeta v3.6`), `Beta` (MPPT/BMS/motores), `Zeta v3.6` (controladores de trava Camada 2), `Rô` (diodos ópticos `VLAN 40`) e sensores `Qui`/`Iota`—sinalizando explicitamente o silício sub-`28 nm` como Comum Planetário Camada 2 (`RT-ECON-04`) com soquetes de reposição para `>= 20` anos.
+
+### 7.2 Diagrama do Console ***Bancada de Circuitos***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/circuitbench     [ESD SEGURO · OFFLINE]  [FUMO PM2.5: 12 ug/m^3]  |
++--------------------------------------+---------------------------------------+
+|  1. FRESA CNC SECA & REPARABILIDADE  |  2. RESGATE MU & VERIFICACAO IOTA     |
+|  Modo        : FRESA CNC ISOLAMENTO  |  Lote Testado: 40 pecas -> 32 OK      |
+|  Efluente    : 0 ug (TRAVADO)        |  Rendimento  : 8.000 bp (>=7000) OK   |
+|  Trilha Min  : 250 um (>=200 um) OK  |  Solda Teta  : SAC305 (500 ppm Pb) OK |
+|  Resina/DRM  : BANIDO (Loi 29)   OK  |  Pre-RoHS    : CAPELA ISOLADA APENAS  |
+|  [VALIDAR GERBER] [FRESAR PCB SECA]  |  [TESTE LCR/CURVA] [GUARDAR PECA OK]  |
++--------------------------------------+---------------------------------------+
+|  3. PORTADORAS SOQUETE & CLIMA IP65  |  4. TRIAGEM RO & FRONTEIRA SILICIO    |
+|  Vida Util   : >= 25 anos (>=20) OK  |  Auditoria RF/Potencia/Optica : OK    |
+|  MCU Soquete : OBRIGATORIO       OK  |  Implante Clandestino         : 0     |
+|  Verniz IP65 : BIOME-07/08/12 PRONTO |  Open-PDK (>=130nm): POLO R5 BIOME-04 |
+|  Alvos: Zero | Beta | Zeta | Ro      |  Sub-28nm EUV: COMUM PLANETARIO C2    |
+|  [APLICAR IP65] [GRAVAR BOOT ABERTO] |  [CAMARA RF RO] [ASSINAR LIVRO-CONT.] |
++--------------------------------------+---------------------------------------+
+```

@@ -101,3 +101,17 @@ $$R_{\text{personal,bp}} = \left\lfloor \frac{H_{\text{personal}} \times 10000}{
 1. **Fronteira Ética e Anti-Obsolescência Inalterável:** `ethicalVetoWindowMinS >= 259200`, `weaponsAndPlannedObsolescenceBanned == true`, `rightToRepairOpenSchematicRequired == true` e `toolLibraryRentalFeeBcc == 0`.
 2. **Recursão Limitada e Piso de Aptidão:** `recursiveBlueprintMaxDepth <= 8` e $\mathcal{F}_{\mathrm{alpha}} \ge 8000\,\mathrm{bp}$.
 3. **Quórum Anti-Captura:** A governança da oficina exige $N_s > R_i(t) + 2$, impedindo que qualquer grupo elimine a cota pessoal `R0`, cobre aluguel de ferramentas ou ignore o veto ético de 72 horas (`SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`).
+
+### 6.4 Provas Exatas em Inteiros de 64 Bits da `v3.6` ***Bancada de Circuitos***
+
+Todo lote de placas da ***Bancada de Circuitos*** (`LENS-ALPHA-CIRCUITBENCH`) valida estritamente em inteiros assinados de 64 bits seis travas inalteráveis de segurança, circularidade e integridade de hardware:
+
+1. **Piso de Efluente Zero de Metais Pesados e Geometria Reparável:**
+   $$E_{\text{heavy}} = 0\,\mu\mathrm{g}, \qquad w_{\text{trace}} \ge 200\,\mu\mathrm{m}, \qquad L_{\text{carrier}} \ge 20\,\mathrm{anos}$$
+2. **Envelope de Fumos de Bancada e Solda Reciclada Sem Chumbo:**
+   $$D_{\text{solder,pm25}} \le 15\,\mu\mathrm{g/m}^3, \qquad C_{\text{Pb}} \le 1000\,\mathrm{ppm}$$
+3. **Rendimento Exato em Inteiros de Ressurreição `Mu` $\to$ `Iota` (`>= 7.000 bp`):** Dados $N_{\text{tested}}$ componentes dessoldados de placas legadas aposentadas e $N_{\text{passed}}$ aprovados nos limites LCR, ESR e traçador de curvas do `Iota`:
+   $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{N_{\text{passed}} \times 10000}{N_{\text{tested}}} \right\rfloor \ge 7000$$
+   * **Verificação Prática:** A dessoldagem de um inversor solar legado fornece $N_{\text{tested}} = 40$ MOSFETs, indutores, reguladores e bornes com $N_{\text{passed}} = 32$ aprovados no `Iota`:
+     $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{32 \times 10000}{40} \right\rfloor = 8000\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{APROVADO})$$
+   * Combinado com `heavyMetalEffluentUg == 0`, `minHandRepairableTraceSpaceUm == 250 >= 200`, `benchSolderFumeMaxPm25UgM3 == 12 <= 15`, `thetaLeadFreeSolderMaxLeadPpm == 500 <= 1000`, `rhoHardwareImplantScreeningVerified == true` e `sub28nmSiliconHonestPlanetaryCommonsFlag == true`, a placa entra em serviço nos cenários `Zero`/`Beta`/`Zeta`/`Rô`/`Qui`; qualquer violação trava o processo (`ERR_CIRCUITBENCH_*`).

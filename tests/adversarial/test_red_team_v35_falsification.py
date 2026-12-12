@@ -34,6 +34,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_against_shacl_shape,
     validate_atrium_cluster_balance,
     validate_biome_profile_v50,
+    validate_circuitbench_board_fab,
     validate_red_team_dossier_v50,
     verify_chi_hplc_batch,
     verify_delta_holder_pasteurization,
@@ -667,6 +668,75 @@ class TestXiV36AtriumSpatialBalance(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c2:
             validate_atrium_cluster_balance(4, 5, 2, 0, 14, 3, True, 42, 2, 380)
         self.assertEqual(c2.exception.code, "ERR_ATRIUM_ACOUSTIC_BUFFER_TOO_LOW")
+
+
+class TestAlphaV36CircuitbenchBoardFab(unittest.TestCase):
+    """Executable tests for Scenario Alpha v3.6 Circuitbench (`LENS-ALPHA-CIRCUITBENCH`)."""
+
+    def test_alpha_v36_circuitbench_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_alpha_circuitbench_v36.jsonld")
+        for rel in [
+            "docs/scenarios/alpha_fabrication/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/alpha_fabrication/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/alpha_fabrication/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            cb_blocks = [b for b in blocks if b.get("@type") == "alpha:CircuitbenchElectronicBoardFabLedgerV50"]
+            self.assertEqual(len(cb_blocks), 1, f"Missing Circuitbench ledger in {rel}")
+            validate_against_shacl_shape(cb_blocks[0], shape)
+
+    def test_circuitbench_reference_dry_cnc_and_mu_salvage_batch_passes(self) -> None:
+        out = validate_circuitbench_board_fab(
+            tier1_dry_cnc_milling=True,
+            heavy_metal_effluent_ug=0,
+            min_trace_space_um=250,
+            potted_or_drm_locked=False,
+            salvaged_tested_count=40,
+            salvaged_passed_count=32,
+            iota_verified=True,
+            theta_solder_lead_ppm=500,
+            bench_fume_pm25_ug_m3=12,
+            socketed_carrier_design=True,
+            carrier_service_life_years=25,
+            ip65_conformal_supported=True,
+            rho_implant_screening_verified=True,
+            sub28nm_planetary_commons_flag=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["muSalvageYieldBp"], 8000)
+        self.assertEqual(out["heavyMetalEffluentUg"], 0)
+
+    def test_circuitbench_rejects_acid_effluent_unrepairable_trace_and_drm_potting(self) -> None:
+        # Non-zero heavy-metal etchant effluent is hard-rejected
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_circuitbench_board_fab(True, 5, 250, False, 40, 32, True, 500, 12, True, 25, True, True, True)
+        self.assertEqual(c1.exception.code, "ERR_CIRCUITBENCH_ZERO_EFFLUENT_VIOLATION")
+        # Sub-200 um trace/space layout is rejected
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_circuitbench_board_fab(True, 0, 125, False, 40, 32, True, 500, 12, True, 25, True, True, True)
+        self.assertEqual(c2.exception.code, "ERR_CIRCUITBENCH_UNREPAIRABLE_LAYOUT")
+        # Epoxy-potted or DRM-locked board is banned
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_circuitbench_board_fab(True, 0, 250, True, 40, 32, True, 500, 12, True, 25, True, True, True)
+        self.assertEqual(c3.exception.code, "ERR_CIRCUITBENCH_POTTED_OR_DRM_BANNED")
+
+    def test_circuitbench_enforces_fume_lead_rho_screening_and_honest_silicon_boundary(self) -> None:
+        # Exceeding 15 ug/m^3 HEPA/carbon bench fume ceiling is rejected
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_circuitbench_board_fab(True, 0, 250, False, 40, 32, True, 500, 19, True, 25, True, True, True)
+        self.assertEqual(c1.exception.code, "ERR_CIRCUITBENCH_FUME_PM25_EXCEEDED")
+        # Exceeding 1000 ppm lead in recycled Theta solder is rejected
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_circuitbench_board_fab(True, 0, 250, False, 40, 32, True, 1200, 12, True, 25, True, True, True)
+        self.assertEqual(c2.exception.code, "ERR_CIRCUITBENCH_SOLDER_LEAD_EXCEEDED")
+        # Skipping Rho hardware/RF implant screening is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_circuitbench_board_fab(True, 0, 250, False, 40, 32, True, 500, 12, True, 25, True, False, True)
+        self.assertEqual(c3.exception.code, "ERR_CIRCUITBENCH_IMPLANT_SCREENING_MISSING")
+        # Omitting the honest sub-28nm EUV Planetary Commons declaration is rejected
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_circuitbench_board_fab(True, 0, 250, False, 40, 32, True, 500, 12, True, 25, True, True, False)
+        self.assertEqual(c4.exception.code, "ERR_CIRCUITBENCH_HONEST_BOUNDARY_REQUIRED")
 
 
 if __name__ == "__main__":

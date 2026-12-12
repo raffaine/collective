@@ -52,9 +52,9 @@
       "col:critiqueId": "RT-ECON-04",
       "col:falsificationTestId": "FT-ECON-04",
       "col:severityBp": 9500,
-      "col:mitigatedCoverageBp": 7800,
-      "col:residualRiskBp": 2200,
-      "col:targetScenarioIds": ["SCN-ZERO", "SCN-CHI", "SCN-THETA", "SCN-OMEGA"],
+      "col:mitigatedCoverageBp": 8300,
+      "col:residualRiskBp": 1700,
+      "col:targetScenarioIds": ["SCN-ZERO", "SCN-ALPHA", "SCN-MU", "SCN-CHI", "SCN-THETA", "SCN-OMEGA"],
       "col:targetBiomeIds": ["BIOME-04", "BIOME-08", "BIOME-11"]
     },
     {
@@ -125,9 +125,9 @@
 * **Honest Admission:** Romantic neo-Luddite back-to-the-land movements often hand-wave away diabetes, trauma surgery, semiconductors, and cold-chain medicine until a community member actually falls critically ill and is rushed back to a legacy hospital.
 * **`v3.5` Architectural Counter-Proof:**
   1. **Staged Decoupling (`Omega`), Never Primitivist Isolationism:** `Scenario Omega` explicitly distinguishes **Tier-1 Sovereign Essentials** (housing, water, staple food, primary/trauma care, basic fabrication, repairable open hardware — targeted to `D_t <= 200 bp` locally) from **Tier-2 Planetary Commons** (semiconductor fabs, advanced imaging, complex biologics), which are **never** abandoned: `Epsilon` maintains lawful fiat/statutory trade and universal public-health integration (*SUS*, *RAMQ*) throughout Stages 1–4.
-  2. **Longevity & Modularity Slash High-Tech Demand by `80–90%` (`Zero`, `Alpha` *Kintsugi*, `Chi`):** By enforcing `15–30`-year repairable open-spec RISC-V/modular hardware (`Zero`), `Loi 29` right-to-repair (`Alpha`), and local `Chi` primary/preventive care + `HPLC`-verified generic/botanical compounding (`>= 9,950 bp` purity), the bioregion eliminates planned-obsolescence e-waste and reserves global high-tech manufacturing capacity exclusively for genuinely complex medical/scientific tools.
-  3. **Federated Regional Specialization (`BIOME-04` + `BIOME-08` + `Pi`):** Just as no single town builds an MRI today, `R5`/`R6` federated `Pi` Macro-Guilds pool continental resources (e.g., `NBIOME-04` quartz-silicon open-fab labs, regional teaching hospitals) rather than pretending a single block makes everything.
-* **Residual Risk & Honest Boundary (`2,200 bp`):** This is our **highest economic residual risk**: if the legacy global semiconductor or pharmaceutical supply chain collapses abruptly *before* federated `R5`/`R6` open-biologics and mature-node open-silicon fabs exist, local `v3.5` nodes can sustain `90%` of primary health and low-wattage computing (`20`-year spares), but advanced oncology, insulin synthesis, and sub-`28 nm` silicon remain exposed to planetary-scale disruption.
+  2. **Longevity, *Circuitbench* Board Fabrication & Modularity Slash High-Tech Demand by `80–90%` (`Zero`, `Alpha` *Circuitbench* & *Kintsugi*, `Mu`, `Chi`):** By pairing `15–30`-year socketed open-spec RISC-V hardware (`Zero`) with `Scenario Alpha` **`v3.6` *Circuitbench*** (`/l6/alpha/circuitbench` — dry zero-effluent CNC PCB isolation milling, `>= 200 um` hand-repairable trace rules, `Mu` $\to$ `Iota` verified component resurrection `>= 7,000 bp`, `Theta` recycled lead-free solder, `>= 20`-year carrier boards, and `Rho` hardware-implant screening) plus `Chi` `HPLC`-verified generic/botanical compounding (`>= 9,950 bp` purity), the bioregion eliminates planned-obsolescence e-waste and fabricates its own carrier, power, sensor, and optical-diode PCBs locally, reserving global high-tech manufacturing capacity exclusively for genuinely complex medical/scientific tools.
+  3. **Federated Regional Specialization (`BIOME-04` + `BIOME-08` + `Pi`):** Just as no single town builds an MRI today, `R5`/`R6` federated `Pi` Macro-Guilds pool continental resources (e.g., `BIOME-04`/`NBIOME-04` `>= 130 nm` open-PDK silicon labs, regional teaching hospitals) rather than pretending a single block makes everything.
+* **Residual Risk & Honest Boundary (`1,700 bp`):** While `v3.6` *Circuitbench* (`LENS-ALPHA-CIRCUITBENCH`) closes `80–90%` of carrier, power, and control-board dependency locally (`2,200 -> 1,700 bp`), an honest anti-utopian boundary remains (`sub28nmSiliconHonestPlanetaryCommonsFlag == true`): if legacy global semiconductor or pharmaceutical supply chains collapse abruptly *before* federated `R5`/`R6` open-biologics and mature-node open-silicon fabs exist, local nodes sustain `90%` of primary health and low-wattage computing (`20`-year socketed cold-spares), while advanced oncology, recombinant insulin synthesis, and sub-`28 nm` EUV lithography remain Tier-2 Planetary Commons exposed to planetary-scale disruption.
 * **Executable Falsification Test (`FT-ECON-04`):** Audit a `10`-year `BIOME-01`/`04`/`05` bioregion ledger separating Tier-1 local essentials from Tier-2 imported high-tech medical/compute consumables. **Pass condition:** `>= 8,000 bp` (`>= 80%`) of caloric, shelter, water, and routine primary-care demand resolves locally while `Epsilon` reserves `>= 100%` of required fiat/public-health coverage (plus `180`-day `Chi` essential-medicine buffer) for Tier-2 imports with zero unmet critical prescriptions.
 
 ---

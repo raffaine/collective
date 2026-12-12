@@ -1,0 +1,124 @@
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "alpha:shape.circuitbench_board_fab.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "alpha:CircuitbenchElectronicBoardFabLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-ALPHA-CIRCUITBENCH"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/alpha/circuitbench"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "tier1ChemicalFreeCncMillingDefault",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "heavyMetalEffluentUg",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "ug"
+    },
+    {
+      "sh:path": "minHandRepairableTraceSpaceUm",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 200,
+      "sh:minCount": 1,
+      "qudt:unit": "um"
+    },
+    {
+      "sh:path": "pottedOrDrmLockedBoardBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "muSalvageComponentIotaVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "muSalvageYieldMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 7000,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "thetaLeadFreeSolderMaxLeadPpm",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 1000,
+      "sh:minCount": 1,
+      "qudt:unit": "ppm"
+    },
+    {
+      "sh:path": "benchSolderFumeMaxPm25UgM3",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 15,
+      "sh:minCount": 1,
+      "qudt:unit": "ug/m3"
+    },
+    {
+      "sh:path": "socketedComputeCarrierDesignRequired",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "carrierBoardServiceLifeMinYears",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 20,
+      "sh:minCount": 1,
+      "qudt:unit": "yr"
+    },
+    {
+      "sh:path": "harshClimateIp65ConformalCoatingSupported",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "rhoHardwareImplantScreeningVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "sub28nmSiliconHonestPlanetaryCommonsFlag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

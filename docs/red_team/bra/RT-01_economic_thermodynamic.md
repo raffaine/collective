@@ -52,9 +52,9 @@
       "col:critiqueId": "RT-ECON-04",
       "col:falsificationTestId": "FT-ECON-04",
       "col:severityBp": 9500,
-      "col:mitigatedCoverageBp": 7800,
-      "col:residualRiskBp": 2200,
-      "col:targetScenarioIds": ["SCN-ZERO", "SCN-CHI", "SCN-THETA", "SCN-OMEGA"],
+      "col:mitigatedCoverageBp": 8300,
+      "col:residualRiskBp": 1700,
+      "col:targetScenarioIds": ["SCN-ZERO", "SCN-ALPHA", "SCN-MU", "SCN-CHI", "SCN-THETA", "SCN-OMEGA"],
       "col:targetBiomeIds": ["BIOME-04", "BIOME-08", "BIOME-11"]
     },
     {
@@ -125,9 +125,9 @@
 * **Admissão Honesta:** Movimentos românticos de "volta à terra" frequentemente ignoram diabetes, cirurgia de trauma, semicondutores e medicina de alta complexidade até que alguém da comunidade adoece gravemente e precisa correr para um hospital legado.
 * **Contraprova Arquitetural `v3.5`:**
   1. **Desacoplamento Escalonado (`Omega`), Jamais Isolacionismo Primitivista:** O `Cenário Omega` separa explicitamente **Essenciais Soberanos Nível 1** (moradia, água, alimentos base, atenção primária/trauma, fabricação básica e hardware aberto reparável — alvo `D_t <= 200 bp` local) de **Comuns Planetários Nível 2** (fábricas de semicondutores, imagem avançada, biológicos complexos), que **nunca** são abandonados: `Epsilon` mantém comércio estatutário legal e integração plena aos sistemas públicos de saúde (*SUS*, *RAMQ*) em todos os Estágios 1–4.
-  2. **Longevidade e Modularidade Cortam `80–90%` da Demanda de Alta Tecnologia (`Zero`, `Alpha` *Kintsugi*, `Chi`):** Ao impor hardware RISC-V/modular reparável por `15–30` anos (`Zero`), direito ao reparo (`Alpha`) e atenção primária preventiva + manipulação validada por `HPLC` (`>= 9.950 bp` de pureza em `Chi`), a biorregião elimina lixo eletrônico programado e reserva a capacidade industrial global para ferramentas médicas e científicas realmente complexas.
-  3. **Especialização Regional Federada (`BIOME-04` + `BIOME-08` + `Pi`):** Assim como nenhuma cidade isolada fabrica uma RM hoje, Macro-Guildas federadas `R5`/`R6` (`Pi`) somam escala continental (ex.: silício aberto em `NBIOME-04`, hospitais universitários regionais) em vez de fingir que um único quarteirão produz tudo.
-* **Risco Residual e Limite Honesto (`2.200 bp`):** Este é o nosso **maior risco econômico residual**: se as cadeias globais de semicondutores ou farmacêuticos colapsarem abruptamente *antes* que existam fábricas federadas `R5`/`R6` de biológicos abertos e silício de nó maduro, os nós `v3.5` locais sustentam `90%` da saúde primária e computação de baixo consumo (reservas para `20` anos), mas oncologia avançada, síntese de insulina e silício sub-`28 nm` seguem expostos a choques planetários.
+  2. **Longevidade, *Bancada de Circuitos* e Modularidade Cortam `80–90%` da Demanda de Alta Tecnologia (`Zero`, `Alpha` *Bancada de Circuitos* e *Kintsugi*, `Mu`, `Chi`):** Ao combinar hardware RISC-V/modular com soquete para `15–30` anos (`Zero`), a **`v3.6` *Bancada de Circuitos*** do `Cenário Alfa` (`/l6/alpha/circuitbench` — fresagem CNC a seco sem efluentes, trilhas manuais `>= 200 um`, resgate `Mu` $\to$ `Iota` `>= 7.000 bp`, solda sem chumbo reciclada `Teta`, portadoras de `>= 20` anos e triagem `Rô` contra implantes) e atenção primária + manipulação `HPLC` (`>= 9.950 bp` em `Chi`), a biorregião fabrica localmente suas próprias placas portadoras, de potência, sensores e diodos ópticos, reservando a escala global para ferramentas médicas/científicas complexas.
+  3. **Especialização Regional Federada (`BIOME-04` + `BIOME-08` + `Pi`):** Assim como nenhuma cidade isolada fabrica uma RM hoje, Macro-Guildas federadas `R5`/`R6` (`Pi`) somam escala continental (ex.: silício aberto `>= 130 nm` em `BIOME-04`/`NBIOME-04`, hospitais universitários regionais) em vez de fingir que um único quarteirão produz tudo.
+* **Risco Residual e Limite Honesto (`1.700 bp`):** Embora a `v3.6` *Bancada de Circuitos* (`LENS-ALPHA-CIRCUITBENCH`) reduza `80–90%` da dependência local de placas eletrônicas (`2.200 -> 1.700 bp`), permanece uma fronteira anti-utópica honesta (`sub28nmSiliconHonestPlanetaryCommonsFlag == true`): se cadeias globais de semicondutores ou farmacêuticos colapsarem abruptamente *antes* das fábricas federadas `R5`/`R6`, os nós sustentam `90%` da saúde primária e computação de baixo consumo (reservas frias em soquete para `20` anos), mas oncologia avançada, insulina recombinante e litografia EUV sub-`28 nm` seguem Comuns Planetários Nível 2 expostos a choques globais.
 * **Teste de Falsificação Executável (`FT-ECON-04`):** Auditar o Livro-Contábil de `10` anos de uma biorregião `BIOME-01`/`04`/`05` separando Essenciais Nível 1 locais de insumos médicos/computacionais Nível 2 importados. **Critério de aprovação:** `>= 8.000 bp` (`>= 80%`) das demandas de calorias, abrigo, água e atenção primária fecham localmente, enquanto `Epsilon` reserva `>= 100%` da cobertura fiduciária/pública necessária (mais estoque vital de `180` dias em `Chi`) para importações Nível 2 com zero prescrições críticas desatendidas.
 
 ---

@@ -1174,3 +1174,144 @@ alpha:ConvivialFabAndToolLibraryShape
         sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Night acoustic ceiling must be <= 380 cB."
     ] .
 ```
+
+### 5.3 `v3.6` ***Circuitbench*** Electronic Board Fabrication & Resurrection Ledger (`CircuitbenchElectronicBoardFabLedgerV50`)
+
+Closed-world JSON-LD ontology and W3C SHACL contract (`core/6_intent/shacl/shacl_alpha_circuitbench_v36.jsonld`) binding `Scenario Alpha` to `Scenario Zero`, `Scenario Mu`, `Scenario Theta`, `Scenario Iota`, and `Scenario Rho` for chemical-free CNC PCB milling, `>= 200 um` hand-repairable layout rules, `Mu` component salvage + `Iota` LCR/curve-tracer verification, `Theta` recycled lead-free solder, HEPA/carbon fume extraction (`<= 15 ug/m^3`), `>= 20`-year socketed carrier boards, `IP65` harsh-climate conformal coating, `Rho` unauthorized-implant screening, and the honest sub-`28 nm` Planetary Commons boundary (`RT-ECON-04` / `RT-TECH-03`):
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "consoleRoute": "alpha:consoleRoute",
+    "tier1ChemicalFreeCncMillingDefault": { "@id": "alpha:tier1ChemicalFreeCncMillingDefault", "@type": "xsd:boolean" },
+    "heavyMetalEffluentUg": { "@id": "alpha:heavyMetalEffluentUg", "@type": "xsd:integer" },
+    "minHandRepairableTraceSpaceUm": { "@id": "alpha:minHandRepairableTraceSpaceUm", "@type": "xsd:integer" },
+    "pottedOrDrmLockedBoardBanned": { "@id": "alpha:pottedOrDrmLockedBoardBanned", "@type": "xsd:boolean" },
+    "muSalvageComponentIotaVerified": { "@id": "alpha:muSalvageComponentIotaVerified", "@type": "xsd:boolean" },
+    "muSalvageYieldMinBp": { "@id": "alpha:muSalvageYieldMinBp", "@type": "xsd:integer" },
+    "thetaLeadFreeSolderMaxLeadPpm": { "@id": "alpha:thetaLeadFreeSolderMaxLeadPpm", "@type": "xsd:integer" },
+    "benchSolderFumeMaxPm25UgM3": { "@id": "alpha:benchSolderFumeMaxPm25UgM3", "@type": "xsd:integer" },
+    "socketedComputeCarrierDesignRequired": { "@id": "alpha:socketedComputeCarrierDesignRequired", "@type": "xsd:boolean" },
+    "carrierBoardServiceLifeMinYears": { "@id": "alpha:carrierBoardServiceLifeMinYears", "@type": "xsd:integer" },
+    "harshClimateIp65ConformalCoatingSupported": { "@id": "alpha:harshClimateIp65ConformalCoatingSupported", "@type": "xsd:boolean" },
+    "rhoHardwareImplantScreeningVerified": { "@id": "alpha:rhoHardwareImplantScreeningVerified", "@type": "xsd:boolean" },
+    "sub28nmSiliconHonestPlanetaryCommonsFlag": { "@id": "alpha:sub28nmSiliconHonestPlanetaryCommonsFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:CircuitbenchElectronicBoardFabLedgerV50",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-CIRCUITBENCH",
+  "consoleRoute": "/l6/alpha/circuitbench",
+  "tier1ChemicalFreeCncMillingDefault": true,
+  "heavyMetalEffluentUg": 0,
+  "minHandRepairableTraceSpaceUm": 250,
+  "pottedOrDrmLockedBoardBanned": true,
+  "muSalvageComponentIotaVerified": true,
+  "muSalvageYieldMinBp": 7500,
+  "thetaLeadFreeSolderMaxLeadPpm": 500,
+  "benchSolderFumeMaxPm25UgM3": 12,
+  "socketedComputeCarrierDesignRequired": true,
+  "carrierBoardServiceLifeMinYears": 25,
+  "harshClimateIp65ConformalCoatingSupported": true,
+  "rhoHardwareImplantScreeningVerified": true,
+  "sub28nmSiliconHonestPlanetaryCommonsFlag": true
+}
+```
+
+```turtle
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+alpha:CircuitbenchElectronicBoardFabShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:CircuitbenchElectronicBoardFabLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:tier1ChemicalFreeCncMillingDefault ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_ZERO_EFFLUENT_VIOLATION: Tier-1 local PCB fabrication must default to chemical-free CNC isolation milling."
+    ] ;
+    sh:property [
+        sh:path alpha:heavyMetalEffluentUg ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_CIRCUITBENCH_ZERO_EFFLUENT_VIOLATION: Heavy-metal etchant discharge must be strictly 0 ug."
+    ] ;
+    sh:property [
+        sh:path alpha:minHandRepairableTraceSpaceUm ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 200 ;
+        sh:message "ERR_CIRCUITBENCH_UNREPAIRABLE_LAYOUT: Trace/space clearance must be >= 200 um for hand repair."
+    ] ;
+    sh:property [
+        sh:path alpha:pottedOrDrmLockedBoardBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_POTTED_OR_DRM_BANNED: Potted or cryptographic-DRM-locked boards are constitutionally banned."
+    ] ;
+    sh:property [
+        sh:path alpha:muSalvageComponentIotaVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_SALVAGE_UNVERIFIED: Mu salvaged components must pass Iota LCR/curve-tracer verification."
+    ] ;
+    sh:property [
+        sh:path alpha:muSalvageYieldMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 7000 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_CIRCUITBENCH_SALVAGE_YIELD_LOW: Verified Mu component salvage yield must be >= 7000 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:thetaLeadFreeSolderMaxLeadPpm ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1000 ;
+        sh:message "ERR_CIRCUITBENCH_SOLDER_LEAD_EXCEEDED: Recycled Theta solder must remain <= 1000 ppm lead."
+    ] ;
+    sh:property [
+        sh:path alpha:benchSolderFumeMaxPm25UgM3 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 15 ;
+        sh:message "ERR_CIRCUITBENCH_FUME_PM25_EXCEEDED: Solder bench HEPA/carbon PM2.5 must remain <= 15 ug/m^3."
+    ] ;
+    sh:property [
+        sh:path alpha:socketedComputeCarrierDesignRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_SOCKETED_CARRIER_REQUIRED: Compute dies must mount via socketed/modular carriers."
+    ] ;
+    sh:property [
+        sh:path alpha:carrierBoardServiceLifeMinYears ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 20 ;
+        sh:message "ERR_CIRCUITBENCH_CARRIER_LIFE_SHORT: Carrier board target service life must be >= 20 years."
+    ] ;
+    sh:property [
+        sh:path alpha:harshClimateIp65ConformalCoatingSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_CONFORMAL_COATING_REQUIRED: Harsh-climate IP65 conformal coating must be supported."
+    ] ;
+    sh:property [
+        sh:path alpha:rhoHardwareImplantScreeningVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_IMPLANT_SCREENING_MISSING: Rho unauthorized hardware/RF implant screening is mandatory."
+    ] ;
+    sh:property [
+        sh:path alpha:sub28nmSiliconHonestPlanetaryCommonsFlag ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_HONEST_BOUNDARY_REQUIRED: Sub-28nm EUV silicon must be declared Tier-2 Planetary Commons."
+    ] .
+```

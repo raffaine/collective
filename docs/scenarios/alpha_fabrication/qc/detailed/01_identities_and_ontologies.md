@@ -980,3 +980,144 @@ alpha:ConvivialFabAndToolLibraryShape
         sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Le plafond acoustique nocturne doit etre <= 380 cB."
     ] .
 ```
+
+### 5.3 Grand Livre `v3.6` ***Établi-Circuit*** (*Circuitbench*, `CircuitbenchElectronicBoardFabLedgerV50`)
+
+Ontologie JSON-LD en monde fermé et contrat W3C SHACL (`core/6_intent/shacl/shacl_alpha_circuitbench_v36.jsonld`) reliant le `Scénario Alpha` à `Zéro`, `Mu`, `Thêta`, `Iota` et `Rhô` pour le fraisage CNC à sec sans effluent, les règles de réparation manuelle `>= 200 um`, la récupération `Mu` + validation LCR/courbes `Iota`, la brasure sans plomb recyclée `Thêta`, la hotte HEPA/charbon (`<= 15 ug/m^3`), les cartes porteuses sur support (`>= 20` ans), le vernis `IP65`, le criblage `Rhô` contre les implants non autorisés et la frontière honnête sous `28 nm` (`RT-ECON-04` / `RT-TECH-03`) :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "consoleRoute": "alpha:consoleRoute",
+    "tier1ChemicalFreeCncMillingDefault": { "@id": "alpha:tier1ChemicalFreeCncMillingDefault", "@type": "xsd:boolean" },
+    "heavyMetalEffluentUg": { "@id": "alpha:heavyMetalEffluentUg", "@type": "xsd:integer" },
+    "minHandRepairableTraceSpaceUm": { "@id": "alpha:minHandRepairableTraceSpaceUm", "@type": "xsd:integer" },
+    "pottedOrDrmLockedBoardBanned": { "@id": "alpha:pottedOrDrmLockedBoardBanned", "@type": "xsd:boolean" },
+    "muSalvageComponentIotaVerified": { "@id": "alpha:muSalvageComponentIotaVerified", "@type": "xsd:boolean" },
+    "muSalvageYieldMinBp": { "@id": "alpha:muSalvageYieldMinBp", "@type": "xsd:integer" },
+    "thetaLeadFreeSolderMaxLeadPpm": { "@id": "alpha:thetaLeadFreeSolderMaxLeadPpm", "@type": "xsd:integer" },
+    "benchSolderFumeMaxPm25UgM3": { "@id": "alpha:benchSolderFumeMaxPm25UgM3", "@type": "xsd:integer" },
+    "socketedComputeCarrierDesignRequired": { "@id": "alpha:socketedComputeCarrierDesignRequired", "@type": "xsd:boolean" },
+    "carrierBoardServiceLifeMinYears": { "@id": "alpha:carrierBoardServiceLifeMinYears", "@type": "xsd:integer" },
+    "harshClimateIp65ConformalCoatingSupported": { "@id": "alpha:harshClimateIp65ConformalCoatingSupported", "@type": "xsd:boolean" },
+    "rhoHardwareImplantScreeningVerified": { "@id": "alpha:rhoHardwareImplantScreeningVerified", "@type": "xsd:boolean" },
+    "sub28nmSiliconHonestPlanetaryCommonsFlag": { "@id": "alpha:sub28nmSiliconHonestPlanetaryCommonsFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:CircuitbenchElectronicBoardFabLedgerV50",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-CIRCUITBENCH",
+  "consoleRoute": "/l6/alpha/circuitbench",
+  "tier1ChemicalFreeCncMillingDefault": true,
+  "heavyMetalEffluentUg": 0,
+  "minHandRepairableTraceSpaceUm": 250,
+  "pottedOrDrmLockedBoardBanned": true,
+  "muSalvageComponentIotaVerified": true,
+  "muSalvageYieldMinBp": 7500,
+  "thetaLeadFreeSolderMaxLeadPpm": 500,
+  "benchSolderFumeMaxPm25UgM3": 12,
+  "socketedComputeCarrierDesignRequired": true,
+  "carrierBoardServiceLifeMinYears": 25,
+  "harshClimateIp65ConformalCoatingSupported": true,
+  "rhoHardwareImplantScreeningVerified": true,
+  "sub28nmSiliconHonestPlanetaryCommonsFlag": true
+}
+```
+
+```turtle
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+alpha:CircuitbenchElectronicBoardFabShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:CircuitbenchElectronicBoardFabLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:tier1ChemicalFreeCncMillingDefault ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_ZERO_EFFLUENT_VIOLATION: La fabrication locale Niveau 1 impose le fraisage CNC a sec sans acide par defaut."
+    ] ;
+    sh:property [
+        sh:path alpha:heavyMetalEffluentUg ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_CIRCUITBENCH_ZERO_EFFLUENT_VIOLATION: Le rejet de metaux lourds dans les effluents doit etre strictement 0 ug."
+    ] ;
+    sh:property [
+        sh:path alpha:minHandRepairableTraceSpaceUm ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 200 ;
+        sh:message "ERR_CIRCUITBENCH_UNREPAIRABLE_LAYOUT: Les pistes et espacements doivent etre >= 200 um pour la reparation manuelle."
+    ] ;
+    sh:property [
+        sh:path alpha:pottedOrDrmLockedBoardBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_POTTED_OR_DRM_BANNED: Les cartes noyees dans la resine ou verrouillees par DRM sont interdites (Loi 29)."
+    ] ;
+    sh:property [
+        sh:path alpha:muSalvageComponentIotaVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_SALVAGE_UNVERIFIED: Les composants recuperes de Mu doivent passer la verification LCR/courbes d'Iota."
+    ] ;
+    sh:property [
+        sh:path alpha:muSalvageYieldMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 7000 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_CIRCUITBENCH_SALVAGE_YIELD_LOW: Le rendement verifie de recuperation Mu doit etre >= 7000 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:thetaLeadFreeSolderMaxLeadPpm ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1000 ;
+        sh:message "ERR_CIRCUITBENCH_SOLDER_LEAD_EXCEEDED: La brasure recyclee Theta doit rester <= 1000 ppm de plomb."
+    ] ;
+    sh:property [
+        sh:path alpha:benchSolderFumeMaxPm25UgM3 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 15 ;
+        sh:message "ERR_CIRCUITBENCH_FUME_PM25_EXCEEDED: Les fumees de soudure sous hotte HEPA/charbon doivent rester <= 15 ug/m^3."
+    ] ;
+    sh:property [
+        sh:path alpha:socketedComputeCarrierDesignRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_SOCKETED_CARRIER_REQUIRED: Les puces de calcul doivent etre montees sur cartes porteuses a support."
+    ] ;
+    sh:property [
+        sh:path alpha:carrierBoardServiceLifeMinYears ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 20 ;
+        sh:message "ERR_CIRCUITBENCH_CARRIER_LIFE_SHORT: La duree de vie cible de la carte porteuse doit etre >= 20 ans."
+    ] ;
+    sh:property [
+        sh:path alpha:harshClimateIp65ConformalCoatingSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_CONFORMAL_COATING_REQUIRED: Le vernis de tropicalisation IP65 doit etre pris en charge."
+    ] ;
+    sh:property [
+        sh:path alpha:rhoHardwareImplantScreeningVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_IMPLANT_SCREENING_MISSING: Le criblage Rho contre les implants materiels/RF non autorises est obligatoire."
+    ] ;
+    sh:property [
+        sh:path alpha:sub28nmSiliconHonestPlanetaryCommonsFlag ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_HONEST_BOUNDARY_REQUIRED: Le silicium EUV sous 28 nm doit etre declare Commun Planetaire Niveau 2."
+    ] .
+```

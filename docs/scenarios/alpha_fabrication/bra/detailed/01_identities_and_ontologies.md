@@ -1181,3 +1181,144 @@ alpha:ConvivialFabAndToolLibraryShape
         sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Teto acustico noturno deve ser <= 380 cB."
     ] .
 ```
+
+### 5.3 Livro-Contábil `v3.6` da ***Bancada de Circuitos*** (*Circuitbench*, `CircuitbenchElectronicBoardFabLedgerV50`)
+
+Ontologia JSON-LD em mundo fechado e contrato W3C SHACL (`core/6_intent/shacl/shacl_alpha_circuitbench_v36.jsonld`) vinculando `Cenário Alfa` a `Zero`, `Mu`, `Teta`, `Iota` e `Rô` para fresagem CNC a seco sem descarte químico, regras de reparo manual `>= 200 um`, resgate de componentes `Mu` + verificação LCR/curvas `Iota`, solda sem chumbo reciclada `Teta`, exaustão HEPA/carvão (`<= 15 ug/m^3`), placas portadoras em soquete (`>= 20` anos), verniz conformal `IP65`, triagem `Rô` contra implantes clandestinos e a fronteira honesta sub-`28 nm` (`RT-ECON-04` / `RT-TECH-03`):
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "consoleRoute": "alpha:consoleRoute",
+    "tier1ChemicalFreeCncMillingDefault": { "@id": "alpha:tier1ChemicalFreeCncMillingDefault", "@type": "xsd:boolean" },
+    "heavyMetalEffluentUg": { "@id": "alpha:heavyMetalEffluentUg", "@type": "xsd:integer" },
+    "minHandRepairableTraceSpaceUm": { "@id": "alpha:minHandRepairableTraceSpaceUm", "@type": "xsd:integer" },
+    "pottedOrDrmLockedBoardBanned": { "@id": "alpha:pottedOrDrmLockedBoardBanned", "@type": "xsd:boolean" },
+    "muSalvageComponentIotaVerified": { "@id": "alpha:muSalvageComponentIotaVerified", "@type": "xsd:boolean" },
+    "muSalvageYieldMinBp": { "@id": "alpha:muSalvageYieldMinBp", "@type": "xsd:integer" },
+    "thetaLeadFreeSolderMaxLeadPpm": { "@id": "alpha:thetaLeadFreeSolderMaxLeadPpm", "@type": "xsd:integer" },
+    "benchSolderFumeMaxPm25UgM3": { "@id": "alpha:benchSolderFumeMaxPm25UgM3", "@type": "xsd:integer" },
+    "socketedComputeCarrierDesignRequired": { "@id": "alpha:socketedComputeCarrierDesignRequired", "@type": "xsd:boolean" },
+    "carrierBoardServiceLifeMinYears": { "@id": "alpha:carrierBoardServiceLifeMinYears", "@type": "xsd:integer" },
+    "harshClimateIp65ConformalCoatingSupported": { "@id": "alpha:harshClimateIp65ConformalCoatingSupported", "@type": "xsd:boolean" },
+    "rhoHardwareImplantScreeningVerified": { "@id": "alpha:rhoHardwareImplantScreeningVerified", "@type": "xsd:boolean" },
+    "sub28nmSiliconHonestPlanetaryCommonsFlag": { "@id": "alpha:sub28nmSiliconHonestPlanetaryCommonsFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:CircuitbenchElectronicBoardFabLedgerV50",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-CIRCUITBENCH",
+  "consoleRoute": "/l6/alpha/circuitbench",
+  "tier1ChemicalFreeCncMillingDefault": true,
+  "heavyMetalEffluentUg": 0,
+  "minHandRepairableTraceSpaceUm": 250,
+  "pottedOrDrmLockedBoardBanned": true,
+  "muSalvageComponentIotaVerified": true,
+  "muSalvageYieldMinBp": 7500,
+  "thetaLeadFreeSolderMaxLeadPpm": 500,
+  "benchSolderFumeMaxPm25UgM3": 12,
+  "socketedComputeCarrierDesignRequired": true,
+  "carrierBoardServiceLifeMinYears": 25,
+  "harshClimateIp65ConformalCoatingSupported": true,
+  "rhoHardwareImplantScreeningVerified": true,
+  "sub28nmSiliconHonestPlanetaryCommonsFlag": true
+}
+```
+
+```turtle
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+alpha:CircuitbenchElectronicBoardFabShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:CircuitbenchElectronicBoardFabLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:tier1ChemicalFreeCncMillingDefault ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_ZERO_EFFLUENT_VIOLATION: Fabricacao local Camada 1 exige fresagem CNC a seco sem acidos por padrao."
+    ] ;
+    sh:property [
+        sh:path alpha:heavyMetalEffluentUg ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_CIRCUITBENCH_ZERO_EFFLUENT_VIOLATION: Descarte de metais pesados em efluentes deve ser estritamente 0 ug."
+    ] ;
+    sh:property [
+        sh:path alpha:minHandRepairableTraceSpaceUm ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 200 ;
+        sh:message "ERR_CIRCUITBENCH_UNREPAIRABLE_LAYOUT: Trilha e espacamento minimos devem ser >= 200 um para reparo manual."
+    ] ;
+    sh:property [
+        sh:path alpha:pottedOrDrmLockedBoardBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_POTTED_OR_DRM_BANNED: Placas resinadas ou bloqueadas por DRM criptografico sao proibidas."
+    ] ;
+    sh:property [
+        sh:path alpha:muSalvageComponentIotaVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_SALVAGE_UNVERIFIED: Componentes resgatados do Mu exigem verificacao LCR/curvas do Iota."
+    ] ;
+    sh:property [
+        sh:path alpha:muSalvageYieldMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 7000 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_CIRCUITBENCH_SALVAGE_YIELD_LOW: Rendimento verificado de resgate Mu deve ser >= 7000 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:thetaLeadFreeSolderMaxLeadPpm ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 1000 ;
+        sh:message "ERR_CIRCUITBENCH_SOLDER_LEAD_EXCEEDED: Solda reciclada Teta deve manter <= 1000 ppm de chumbo."
+    ] ;
+    sh:property [
+        sh:path alpha:benchSolderFumeMaxPm25UgM3 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 15 ;
+        sh:message "ERR_CIRCUITBENCH_FUME_PM25_EXCEEDED: Fumos de solda sob HEPA/carvao devem permanecer <= 15 ug/m^3."
+    ] ;
+    sh:property [
+        sh:path alpha:socketedComputeCarrierDesignRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_SOCKETED_CARRIER_REQUIRED: Chips de computacao devem operar em placas portadoras com soquete."
+    ] ;
+    sh:property [
+        sh:path alpha:carrierBoardServiceLifeMinYears ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 20 ;
+        sh:message "ERR_CIRCUITBENCH_CARRIER_LIFE_SHORT: Vida util minima da placa portadora deve ser >= 20 anos."
+    ] ;
+    sh:property [
+        sh:path alpha:harshClimateIp65ConformalCoatingSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_CONFORMAL_COATING_REQUIRED: Verniz conformal IP65 para climas severos deve ser suportado."
+    ] ;
+    sh:property [
+        sh:path alpha:rhoHardwareImplantScreeningVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_IMPLANT_SCREENING_MISSING: Triagem Ro contra implantes clandestinos de hardware/RF e obrigatoria."
+    ] ;
+    sh:property [
+        sh:path alpha:sub28nmSiliconHonestPlanetaryCommonsFlag ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CIRCUITBENCH_HONEST_BOUNDARY_REQUIRED: Silicio sub-28nm EUV deve ser declarado Comum Planetario Camada 2."
+    ] .
+```

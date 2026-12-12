@@ -43,9 +43,9 @@
       "col:critiqueId": "RT-TECH-03",
       "col:falsificationTestId": "FT-TECH-03",
       "col:severityBp": 9000,
-      "col:mitigatedCoverageBp": 8600,
-      "col:residualRiskBp": 1400,
-      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA"],
+      "col:mitigatedCoverageBp": 8900,
+      "col:residualRiskBp": 1100,
+      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-11", "BIOME-12"]
     },
     {
@@ -112,9 +112,9 @@
 * **Admissão Honesta:** Inúmeros projetos de "aldeia inteligente" viram cemitérios de controladores solares corroídos e tablets mortos em `24` meses porque engenheiros automatizaram demais sistemas mecânicos simples sem reparabilidade local.
 * **Contraprova Arquitetural `v3.5`:**
   1. **Silêncio por Padrão e Contingência Mecânica/Papel (`Iota` + `Xi` + `BIOME-11`):** Todo laço vital (cozinha `Gamma`, barragem subterrânea e massa de terra `BIOME-08`, banheiro seco `Mu`, vertedouro mecânico `BIOME-11`, livros em papel de trapo `Iota` de `300` anos) **funciona `100%` com todos os computadores desligados da tomada**. A telemetria permanece `94%` `DORMANT` e de baixíssimo consumo (`<= 12 W`).
-  2. **Endurecimento Climático (`Theta` + `Alpha` *Kintsugi*):** Os manuais exigem caixas `IP65` com verniz conformal (`BIOME-07`/`08`/`12`), bronze ao silício `C65500` `Theta` e reparo modular *Kintsugi* `Alpha` com reservas de capacitores/MOSFETs padronizados para `20` anos.
+  2. **Endurecimento Climático e Regeneração de Placas na *Bancada de Circuitos* (`Alpha` *Bancada de Circuitos* e *Kintsugi* + `Mu` + `Theta`):** A **`v3.6` *Bancada de Circuitos*** (`/l6/alpha/circuitbench`) impõe trilhas reparáveis `>= 200 um`, bane placas resinadas ou com DRM, padroniza portadoras em soquete para `>= 20` anos com verniz conformal `IP65` removível (`BIOME-07`/`08`/`12`), combina bronze-silício marinho `C65500` e solda reciclada sem chumbo `Theta` (`<= 1.000 ppm` Pb) com resgate verificado `Mu` $\to$ `Iota` (`>= 7.000 bp`) e aplica triagem `Rô` contra implantes clandestinos de hardware/RF.
   3. **Zero Fator-Ônibus-1 (`Kappa` *Marca de Guilda*):** Nenhum console ou inversor crítico pode depender de um único técnico; `Kappa` exige `k >= 2` aprendizes locais treinados por subsistema crítico antes de aprovar o Estágio 2.
-* **Risco Residual e Limite Honesto (`1.400 bp`):** Células LiFePO4 (vida útil `10–15` anos) e eletrônica de potência envelhecem fisicamente e ainda exigem guildas regionais de recondicionamento (`BIOME-04`) e fundos de reposição periódica.
+* **Risco Residual e Limite Honesto (`1.100 bp`):** A *Bancada de Circuitos* reduz a fragilidade de placas eletrônicas de `1.400 -> 1.100 bp` via ressurreição local sem efluentes e verniz `IP65`, enquanto células LiFePO4 (`10–15` anos) e equipamentos elétricos não eletrônicos pesados (motores, transformadores, manobra) ainda envelhecem fisicamente e exigem guildas regionais `BIOME-04` e fundos de reposição.
 * **Teste de Falsificação Executável (`FT-TECH-03`):** Desligar `100%` dos nós computacionais `Zero`/`Camada 6` em um aglomerado simulado `BIOME-02`/`08`/`11` por `14` dias contínuos. **Critério de aprovação:** Água potável (`>= 25.000–40.000 mL/pessoa/dia`), conforto térmico passivo, saneamento UDDT, cozinha `Gamma` e registro em papel `Iota` seguem `100%` operacionais (`0` falha vital no apagão digital).
 
 ---

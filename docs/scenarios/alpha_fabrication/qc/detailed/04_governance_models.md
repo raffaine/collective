@@ -87,3 +87,17 @@ $$R_{\text{personal,bp}} = \left\lfloor \frac{H_{\text{personal}} \times 10000}{
 1. **Frontière éthique et anti-obsolescence inaltérable :** `ethicalVetoWindowMinS >= 259200`, `weaponsAndPlannedObsolescenceBanned == true`, `rightToRepairOpenSchematicRequired == true` et `toolLibraryRentalFeeBcc == 0`.
 2. **Récursion bornée et vigueur minimale :** `recursiveBlueprintMaxDepth <= 8` et $\mathcal{F}_{\mathrm{alpha}} \ge 8000\,\mathrm{bp}$.
 3. **Quorum anti-capture :** La gouvernance d'atelier impose $N_s > R_i(t) + 2$, empêchant toute clique d'abolir les créneaux personnels `R0`, de facturer le prêt d'outils ou de contourner le veto éthique de 72 heures (`SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`).
+
+### 5.4 Preuves exactes en entiers 64 bits de la `v3.6` ***Établi-Circuit***
+
+Chaque lot de cartes d'***Établi-Circuit*** (`LENS-ALPHA-CIRCUITBENCH`) s'exécute strictement en arithmétique entière signée 64 bits sur six verrous inaltérables de sécurité, de circularité et d'intégrité matérielle :
+
+1. **Plancher de rejet zéro de métaux lourds et géométrie réparable :**
+   $$E_{\text{heavy}} = 0\,\mu\mathrm{g}, \qquad w_{\text{trace}} \ge 200\,\mu\mathrm{m}, \qquad L_{\text{carrier}} \ge 20\,\mathrm{ans}$$
+2. **Enveloppe des fumées d'établi et brasure recyclée sans plomb :**
+   $$D_{\text{solder,pm25}} \le 15\,\mu\mathrm{g/m}^3, \qquad C_{\text{Pb}} \le 1000\,\mathrm{ppm}$$
+3. **Rendement entier exact de résurrection `Mu` $\to$ `Iota` (`>= 7 000 bp`) :** Soit $N_{\text{tested}}$ composants dessoudés de cartes héritées retirées du service et $N_{\text{passed}}$ validés dans les tolérances LCR, ESR et traceur de courbes d'`Iota` :
+   $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{N_{\text{passed}} \times 10000}{N_{\text{tested}}} \right\rfloor \ge 7000$$
+   * **Vérification numérique :** Le dessoudage d'un onduleur solaire retiré produit $N_{\text{tested}} = 40$ MOSFET, inductances, régulateurs et borniers dont $N_{\text{passed}} = 32$ réussissent la validation `Iota` :
+     $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{32 \times 10000}{40} \right\rfloor = 8000\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{VALIDE})$$
+   * Combiné à `heavyMetalEffluentUg == 0`, `minHandRepairableTraceSpaceUm == 250 >= 200`, `benchSolderFumeMaxPm25UgM3 == 12 <= 15`, `thetaLeadFreeSolderMaxLeadPpm == 500 <= 1000`, `rhoHardwareImplantScreeningVerified == true` et `sub28nmSiliconHonestPlanetaryCommonsFlag == true`, la carte est libérée vers `Zéro`/`Bêta`/`Zêta`/`Rhô`/`Chi` ; tout écart bloque la fabrication (`ERR_CIRCUITBENCH_*`).

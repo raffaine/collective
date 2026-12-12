@@ -52,9 +52,9 @@
       "col:critiqueId": "RT-ECON-04",
       "col:falsificationTestId": "FT-ECON-04",
       "col:severityBp": 9500,
-      "col:mitigatedCoverageBp": 7800,
-      "col:residualRiskBp": 2200,
-      "col:targetScenarioIds": ["SCN-ZERO", "SCN-CHI", "SCN-THETA", "SCN-OMEGA"],
+      "col:mitigatedCoverageBp": 8300,
+      "col:residualRiskBp": 1700,
+      "col:targetScenarioIds": ["SCN-ZERO", "SCN-ALPHA", "SCN-MU", "SCN-CHI", "SCN-THETA", "SCN-OMEGA"],
       "col:targetBiomeIds": ["BIOME-04", "BIOME-08", "BIOME-11"]
     },
     {
@@ -125,9 +125,9 @@
 * **Aveu honnête :** Des mouvements néo-luddites romantiques ont souvent escamoté le diabète, la chirurgie traumatologique, les semi-conducteurs et les soins lourds jusqu'au jour où un membre gravement malade doit être évacué d'urgence vers un hôpital conventionnel.
 * **Contre-preuve architecturale `v3.5` :**
   1. **Découplage gradué (`Omega`), jamais isolationnisme primitiviste :** Le `Scénario Omega` sépare nettement les **Essentiels Souverains Niveau 1** (logement, eau, aliments de base, soins primaires/trauma, fabrication courante, matériel ouvert réparable — cible `D_t <= 200 bp` locale) des **Communs Planétaires Niveau 2** (fonderies de puces, imagerie lourde, biologiques complexes), qui ne sont **jamais** abandonnés : `Epsilon` maintient échanges statutaires légaux et arrimage plein aux systèmes publics (*RAMQ*, *SUS*) sur les Stades 1 à 4.
-  2. **Longévité et modularité réduisent la demande haute technologie de `80–90 %` (`Zero`, `Alpha` *Kintsugi*, `Chi`) :** En imposant un matériel RISC-V/modulaire réparable `15–30` ans (`Zero`), la **Loi 29** (`Alpha`) et les soins préventifs + préparations vérifiées par `HPLC` (`>= 9 950 bp` de pureté dans `Chi`), la biorégion supprime l'obsolescence programmée et réserve la capacité industrielle mondiale aux véritables outils médicaux et scientifiques complexes.
-  3. **Spécialisation régionale fédérée (`BIOME-04` + `BIOME-08` + `Pi`) :** Comme aucune ville isolée ne bâtit un IRM aujourd'hui, les Macro-Guildes fédérées `R5`/`R6` (`Pi`) mutualisent à l'échelle continentale (silicium ouvert en `NBIOME-04`, hôpitaux universitaires régionaux).
-* **Risque résiduel et limite honnête (`2 200 bp`) :** C'est notre **risque économique résiduel le plus élevé** : si les chaînes mondiales de semi-conducteurs ou pharmaceutiques s'effondraient brutalement *avant* la mise en place de fonderies fédérées `R5`/`R6` de biologiques ouverts et de silicium mature, les nœuds `v3.5` soutiennent `90 %` des soins primaires et du calcul basse consommation (réserves `20` ans), mais l'oncologie lourde, la synthèse d'insuline et le silicium `< 28 nm` restent vulnérables aux chocs planétaires.
+  2. **Longévité, *Établi-Circuit* et modularité réduisent la demande haute technologie de `80–90 %` (`Zero`, `Alpha` *Établi-Circuit* et *Kintsugi*, `Mu`, `Chi`) :** En couplant un matériel RISC-V/modulaire sur support `15–30` ans (`Zero`), la **`v3.6` *Établi-Circuit*** d'`Alpha` (`/l6/alpha/circuitbench` — fraisage CNC à sec zéro effluent, pistes `>= 200 um` conformes à la **Loi 29**, résurrection `Mu` $\to$ `Iota` `>= 7 000 bp`, brasure sans plomb recyclée `Thêta`, cartes porteuses `>= 20` ans et criblage matériel `Rhô`) et les préparations `HPLC` (`>= 9 950 bp` dans `Chi`), la biorégion fabrique localement ses cartes porteuses, de puissance, capteurs et diodes optiques, réservant la capacité mondiale aux outils médicaux et scientifiques complexes.
+  3. **Spécialisation régionale fédérée (`BIOME-04` + `BIOME-08` + `Pi`) :** Comme aucune ville isolée ne bâtit un IRM aujourd'hui, les Macro-Guildes fédérées `R5`/`R6` (`Pi`) mutualisent à l'échelle continentale (silicium open-PDK `>= 130 nm` en `BIOME-04`/`NBIOME-04`, hôpitaux universitaires régionaux).
+* **Risque résiduel et limite honnête (`1 700 bp`) :** Bien qu'*Établi-Circuit* (`LENS-ALPHA-CIRCUITBENCH`) résorbe `80–90 %` de la dépendance locale aux cartes électroniques (`2 200 -> 1 700 bp`), une frontière anti-utopique honnête subsiste (`sub28nmSiliconHonestPlanetaryCommonsFlag == true`) : si les chaînes mondiales de semi-conducteurs ou pharmaceutiques s'effondraient brutalement *avant* les fonderies fédérées `R5`/`R6`, les nœuds soutiennent `90 %` des soins primaires et du calcul basse consommation (réserves froides sur support `20` ans), tandis que l'oncologie lourde, l'insuline recombinante et la lithographie EUV `< 28 nm` demeurent des Communs Planétaires Niveau 2 exposés aux chocs planétaires.
 * **Test de falsification exécutable (`FT-ECON-04`) :** Auditer le Grand Livre Thermodynamique sur `10` ans d'une biorégion `BIOME-01`/`04`/`05` séparant Essentiels Niveau 1 locaux et intrants médicaux/informatiques Niveau 2 importés. **Critère de réussite :** `>= 8 000 bp` (`>= 80 %`) des besoins caloriques, d'abri, d'eau et de soins primaires ferment localement, tandis qu'`Epsilon` sécurise `>= 100 %` de la couverture fiduciaire/publique requise (plus un tampon `Chi` de `180` jours) avec zéro ordonnance critique non servie.
 
 ---

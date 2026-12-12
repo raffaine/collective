@@ -1456,3 +1456,50 @@ A versão `v3.5` introduz duas intenções determinísticas de auditoria verific
   "rightToRepairOpenSchematicRequired": true
 }
 ```
+
+### 4.3 `CircuitbenchBoardFabAndSalvageIntent` (`v3.6` ***Bancada de Circuitos*** `/l6/alpha/circuitbench`)
+
+Emitida sempre que uma bancada eletrônica do `Cenário Alfa` fabrica uma placa portadora em soquete (`Zero`/`Beta`/`Zeta`/`Rô`/`Qui`) ou ressuscita componentes resgatados do `Mu`, validados na bancada LCR/curvas do `Iota`, montados com solda reciclada sem chumbo do `Teta` e aprovados na triagem de implantes do `Rô`:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "alpha:intentId",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "targetBoardClass": "alpha:targetBoardClass",
+    "fabricationMethod": "alpha:fabricationMethod",
+    "salvagedComponentsTestedCount": { "@id": "alpha:salvagedComponentsTestedCount", "@type": "xsd:integer" },
+    "salvagedComponentsPassedCount": { "@id": "alpha:salvagedComponentsPassedCount", "@type": "xsd:integer" },
+    "muSalvageYieldBp": { "@id": "alpha:muSalvageYieldBp", "@type": "xsd:integer" },
+    "minHandRepairableTraceSpaceUm": { "@id": "alpha:minHandRepairableTraceSpaceUm", "@type": "xsd:integer" },
+    "heavyMetalEffluentUg": { "@id": "alpha:heavyMetalEffluentUg", "@type": "xsd:integer" },
+    "thetaLeadFreeSolderMaxLeadPpm": { "@id": "alpha:thetaLeadFreeSolderMaxLeadPpm", "@type": "xsd:integer" },
+    "benchSolderFumeMaxPm25UgM3": { "@id": "alpha:benchSolderFumeMaxPm25UgM3", "@type": "xsd:integer" },
+    "carrierBoardServiceLifeMinYears": { "@id": "alpha:carrierBoardServiceLifeMinYears", "@type": "xsd:integer" },
+    "ip65ConformalCoatingApplied": { "@id": "alpha:ip65ConformalCoatingApplied", "@type": "xsd:boolean" },
+    "rhoHardwareImplantScreeningVerified": { "@id": "alpha:rhoHardwareImplantScreeningVerified", "@type": "xsd:boolean" },
+    "sub28nmSiliconHonestPlanetaryCommonsFlag": { "@id": "alpha:sub28nmSiliconHonestPlanetaryCommonsFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:CircuitbenchBoardFabAndSalvageIntent",
+  "intentId": "urn:collective:alpha:intent:circuitbench-fab:20261212-01",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-CIRCUITBENCH",
+  "targetBoardClass": "ZERO_CARRIER_AND_VLAN40_OPTICAL_DIODE",
+  "fabricationMethod": "TIER1_DRY_CNC_ISOLATION_MILLING",
+  "salvagedComponentsTestedCount": 40,
+  "salvagedComponentsPassedCount": 32,
+  "muSalvageYieldBp": 8000,
+  "minHandRepairableTraceSpaceUm": 250,
+  "heavyMetalEffluentUg": 0,
+  "thetaLeadFreeSolderMaxLeadPpm": 500,
+  "benchSolderFumeMaxPm25UgM3": 12,
+  "carrierBoardServiceLifeMinYears": 25,
+  "ip65ConformalCoatingApplied": true,
+  "rhoHardwareImplantScreeningVerified": true,
+  "sub28nmSiliconHonestPlanetaryCommonsFlag": true
+}
+```
