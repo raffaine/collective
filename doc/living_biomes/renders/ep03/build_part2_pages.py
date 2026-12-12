@@ -44,7 +44,7 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
         20, WARM_PAPER,
         [("shot_052.jpg", *T3[0], "center"), ("shot_053.jpg", *T3[1], "center"), ("shot_054.jpg", *T3[2], "center")],
         balloon_cmds("Same forty-eight hours of downtown contracts, except zero broker skim and zero fumes scarring anyone's lungs.", 995, 175, 765, 245, 25, 17)
-        + balloon_cmds("Welder takes morning dish shift alongside the coder. Nobody wipes a floor below anybody else.", 995, 865, 765, 935, 25, 18),
+        + balloon_cmds("Welder takes morning dish shift alongside the coder. Nobody wipes a floor below anybody else.", 985, 805, 635, 832, 25, 17),
     )
 
     # Page 21 (T3, WARM_PAPER)
@@ -59,7 +59,7 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
         22, WARM_PAPER,
         [("shot_058.jpg", *S2[0], "center"), ("shot_059.jpg", *S2[1], "center")],
         stamp_cmds("R3 DUWAMISH–LAKE WASHINGTON // FIRST HILL MEETS CEDAR ALLEY", 74, 118, 62, 15)
-        + balloon_cmds("Mateo told us you tucked the Seed Kit dry behind that porch post. Never guessed we'd find solar pergolas and a hot wash loop already singing.", 995, 245, 765, 345, 26, 17),
+        + balloon_cmds("Mateo told us you tucked the Seed Kit dry behind that porch post. Never guessed we'd find solar pergolas and a hot wash loop already singing.", 985, 195, 885, 315, 26, 17),
     )
 
     # Page 23 (T3, WARM_PAPER)
@@ -74,7 +74,7 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
         24, WARM_PAPER,
         [("shot_063.jpg", *S2[0], "center"), ("shot_064.jpg", *S2[1], "center")],
         stamp_cmds("ANONYMOUS DRUG CHECKING // SO-DO HPLC-FTIR LAB LINK", 74, 118, 56, 15)
-        + balloon_cmds("Six neighbors caught that warning before sunset. Nobody died behind a dumpster this week.", 1005, 1185, 775, 1295, 24, 18),
+        + balloon_cmds("Six neighbors caught that warning before sunset. Nobody died behind a dumpster this week.", 1005, 1185, 505, 1245, 24, 18),
     )
 
     # Page 25 (T3, WARM_PAPER)
@@ -88,8 +88,8 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
     emit(
         26, WARM_PAPER,
         [("shot_068.jpg", *S2[0], "center"), ("shot_069.jpg", *S2[1], "center")],
-        balloon_cmds("Prosecutor dropped the adult-court transfer motion. Zero state tracking dollars, zero juvenile scarlet letter.", 995, 235, 765, 345, 25, 17)
-        + balloon_cmds("Straight with the grain, son. Keep both hands ahead of the blade.", 1005, 1185, 785, 1295, 24, 18),
+        balloon_cmds("Prosecutor dropped the adult-court transfer motion. Zero state tracking dollars, zero juvenile scarlet letter.", 735, 175, 915, 295, 26, 16)
+        + balloon_cmds("Straight with the grain, son. Keep both hands ahead of the blade.", 985, 1185, 760, 1255, 24, 18),
     )
 
     # Page 27 (T3, WARM_PAPER)
@@ -139,9 +139,9 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
     # Page 33 (S2, WARM_PAPER)
     emit(
         33, WARM_PAPER,
-        [("shot_087.jpg", *S2[0], "center"), ("shot_088.jpg", *S2[1], "center")],
+        [("shot_087.jpg", *S2[0], "east"), ("shot_088.jpg", *S2[1], "center")],
         sfx_cmds("TAP-SCRATCH", 145, 845, 22, 354)
-        + balloon_cmds("Two whole summer-to-fall months with commercial exchange switched dead off. No sneakers ordered from downtown.", 255, 195, 435, 240, 24, 17),
+        + balloon_cmds("Two whole summer-to-fall months with commercial exchange switched dead off. No sneakers ordered from downtown.", 525, 175, 405, 245, 26, 16),
     )
 
     # Page 34 (S2, WARM_PAPER)
