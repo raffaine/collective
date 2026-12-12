@@ -1367,3 +1367,92 @@ Esta `ArtifactFabricationIntent` demonstra a fabricação multimodal do **`STAGE
   > *• **Modalidade 6 Vidro & Cerâmica (`Teta`/`Mi` $\to$ `Alfa`):** Conformando serpentinas de destilação em borossilicato 3.3 recozido, frascos `HPLC` e velas filtrantes cerâmicas para o **`Cenário Qui`**; potes de fermentação em grés com selo d'água, campânulas de pão e frascos de vidro retornáveis para o **`Cenário Gama`**; e azulejos vitrificados de casa de banho e vidros duplos isolantes para o **`Cenário Zeta` via `Cenário Xi`**.*
   > *• **Fibras Vivas Bidirecionais do `Cenário Gama` (`gammaAnimalOrVegetableFiberSourcedVerified: true`):** Recebendo lã de pastoreio rotativo, cera de abelha, lanolina, cânhamo, linho e fibra de bananeira de `Cenário Gama`/`Eta`/`Ni` para mantas térmicas feltradas, lonas enceradas e biocompósitos.*
   > *• **O Círculo `Zero` $\leftrightarrow$ `Alfa` (`zeroToAlphaDigitalGenesisVerified: true`, `alphaToZeroSubstrateReturnVerified: true`, `openSpiralBeyondDigitalClosureVerified: true`):** Começando no universo digital CAD/`SHACL`/`Oasis`/`CAM` do `Cenário Zero` e devolvendo placas `PCB` abertas, *cold-plates* CNC de cobre, lentes ópticas de vidro e carcaças do Kit Semente de volta ao `Cenário Zero`—permanecendo uma espiral ascendente aberta a serviço dos ecossistemas vivos, do ofício artesanal e da cultura."*
+
+
+---
+
+## 4. Intenções de Auditoria de Mundo Fechado `v3.5` (`@vocab: null`, Inteiros SI de 64 Bits)
+
+A versão `v3.5` introduz duas intenções determinísticas de auditoria verificadas localmente no console da oficina para certificar aproveitamento de retalhos, saúde preditiva de rolamentos, contenção de poeira PM2.5 HEPA, reserva pessoal `R0` e conformidade com a janela de veto ético de 72 horas.
+
+### 4.1 `ConvivialFabAndOffcutCribAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "alpha:intentId",
+    "nodeId": "alpha:nodeId",
+    "auditEpochS": { "@id": "alpha:auditEpochS", "@type": "xsd:integer" },
+    "stockInputAreaCm2": { "@id": "alpha:stockInputAreaCm2", "@type": "xsd:integer" },
+    "nestedPartsAreaCm2": { "@id": "alpha:nestedPartsAreaCm2", "@type": "xsd:integer" },
+    "salvagedOffcutAreaCm2": { "@id": "alpha:salvagedOffcutAreaCm2", "@type": "xsd:integer" },
+    "materialYieldBp": { "@id": "alpha:materialYieldBp", "@type": "xsd:integer" },
+    "weeklyBayHoursTotal": { "@id": "alpha:weeklyBayHoursTotal", "@type": "xsd:integer" },
+    "weeklyPersonalR0Hours": { "@id": "alpha:weeklyPersonalR0Hours", "@type": "xsd:integer" },
+    "personalR0ReserveMinBp": { "@id": "alpha:personalR0ReserveMinBp", "@type": "xsd:integer" },
+    "toolLibraryRentalFeeBcc": { "@id": "alpha:toolLibraryRentalFeeBcc", "@type": "xsd:integer" },
+    "anonymousRepairSanctuaryFeeBcc": { "@id": "alpha:anonymousRepairSanctuaryFeeBcc", "@type": "xsd:integer" },
+    "offcutSalvagePriorityEnabled": { "@id": "alpha:offcutSalvagePriorityEnabled", "@type": "xsd:boolean" },
+    "kintsugiRepairFirstEnabled": { "@id": "alpha:kintsugiRepairFirstEnabled", "@type": "xsd:boolean" },
+    "glassCeramicBioFiberLoopActive": { "@id": "alpha:glassCeramicBioFiberLoopActive", "@type": "xsd:boolean" },
+    "nodeFitnessMinBp": { "@id": "alpha:nodeFitnessMinBp", "@type": "xsd:integer" }
+  },
+  "@type": "alpha:ConvivialFabAndOffcutCribAuditIntent",
+  "intentId": "urn:collective:alpha:intent:fab-crib-audit:20261211-01",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "auditEpochS": 1797052800,
+  "stockInputAreaCm2": 28800,
+  "nestedPartsAreaCm2": 21600,
+  "salvagedOffcutAreaCm2": 4320,
+  "materialYieldBp": 9000,
+  "weeklyBayHoursTotal": 96,
+  "weeklyPersonalR0Hours": 18,
+  "personalR0ReserveMinBp": 1875,
+  "toolLibraryRentalFeeBcc": 0,
+  "anonymousRepairSanctuaryFeeBcc": 0,
+  "offcutSalvagePriorityEnabled": true,
+  "kintsugiRepairFirstEnabled": true,
+  "glassCeramicBioFiberLoopActive": true,
+  "nodeFitnessMinBp": 8650
+}
+```
+
+### 4.2 `ShopBearingDustAndEthicalVetoAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "alpha:intentId",
+    "nodeId": "alpha:nodeId",
+    "auditEpochS": { "@id": "alpha:auditEpochS", "@type": "xsd:integer" },
+    "spindleBearingMaxUgRms": { "@id": "alpha:spindleBearingMaxUgRms", "@type": "xsd:integer" },
+    "bayDustMaxUgPerM3": { "@id": "alpha:bayDustMaxUgPerM3", "@type": "xsd:integer" },
+    "bayPowerCeilingMw": { "@id": "alpha:bayPowerCeilingMw", "@type": "xsd:integer" },
+    "dayAcousticCeilingCb": { "@id": "alpha:dayAcousticCeilingCb", "@type": "xsd:integer" },
+    "nightAcousticCeilingCb": { "@id": "alpha:nightAcousticCeilingCb", "@type": "xsd:integer" },
+    "recursiveBlueprintMaxDepth": { "@id": "alpha:recursiveBlueprintMaxDepth", "@type": "xsd:integer" },
+    "ethicalVetoWindowMinS": { "@id": "alpha:ethicalVetoWindowMinS", "@type": "xsd:integer" },
+    "weaponsAndPlannedObsolescenceBanned": { "@id": "alpha:weaponsAndPlannedObsolescenceBanned", "@type": "xsd:boolean" },
+    "rightToRepairOpenSchematicRequired": { "@id": "alpha:rightToRepairOpenSchematicRequired", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:ShopBearingDustAndEthicalVetoAuditIntent",
+  "intentId": "urn:collective:alpha:intent:safety-veto-audit:20261211-01",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "auditEpochS": 1797052800,
+  "spindleBearingMaxUgRms": 1150000,
+  "bayDustMaxUgPerM3": 28,
+  "bayPowerCeilingMw": 3200000,
+  "dayAcousticCeilingCb": 780,
+  "nightAcousticCeilingCb": 340,
+  "recursiveBlueprintMaxDepth": 5,
+  "ethicalVetoWindowMinS": 259200,
+  "weaponsAndPlannedObsolescenceBanned": true,
+  "rightToRepairOpenSchematicRequired": true
+}
+```

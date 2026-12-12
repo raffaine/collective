@@ -57,7 +57,7 @@ flowchart TD
              id="Definitions_AlphaGenesis_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaDualDomainGenesisProcess" name="Gênese em Duplo Domínio da Oficina &amp; Biblioteca de Ferramentas do Cenário Alfa" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaDualDomainGenesisProcess" name="Gênese em Duplo Domínio da Oficina &amp; Biblioteca de Ferramentas do Cenário Alfa" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" closedWorldVocab="true" r0SanctuaryFloorBp="1500" />
     </extensionElements>
@@ -108,7 +108,7 @@ flowchart TD
              id="Definitions_AlphaThreeTierCascade_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaThreeTierCascadeProcess" name="Cascata de Adaptação de Plantas Paramétricas em 3 Níveis &amp; Ciclo de Deriva de Substrato" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaThreeTierCascadeProcess" name="Cascata de Adaptação de Plantas Paramétricas em 3 Níveis &amp; Ciclo de Deriva de Substrato" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" eStopMaxLatencyMs="5" />
     </extensionElements>
@@ -175,7 +175,7 @@ flowchart TD
              id="Definitions_AlphaEvolution_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaThreeAxisEvolutionProcess" name="Evolução em 3 Eixos &amp; Libertação de Hardware Estágio II/III do Cenário Alfa" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaThreeAxisEvolutionProcess" name="Evolução em 3 Eixos &amp; Libertação de Hardware Estágio II/III do Cenário Alfa" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_AlphaEvolution" name="Receber NodeEvolutionIntent" />
 
     <serviceTask id="Task_RunOasis10kCanary" name="Simular Atualização de Célula / Retrofit / Envelope por 10.000 Ticks no Oásis (Camada 1b, 0x01)"
@@ -216,7 +216,7 @@ flowchart TD
              id="Definitions_AlphaDecommission_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaSixGateDecommissionProcess" name="Descomissionamento do Nó Alfa em 6 Portões com Zero Lixo Eletrônico e Custódia Segura" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaSixGateDecommissionProcess" name="Descomissionamento do Nó Alfa em 6 Portões com Zero Lixo Eletrônico e Custódia Segura" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_AlphaDecommission" name="Receber NodeDecommissionIntent (Quórum &gt;= 7500 bp)" />
 
     <serviceTask id="Task_Gate1CustodyRecallAndRepairHandover" name="Portão 1: Recolher Todas as Ferramentas Portáteis do Domínio B em Comodato &amp; Repassar Reparos de Santuário Abertos"
@@ -294,7 +294,7 @@ flowchart TD
              id="Definitions_AlphaRecursiveCompositeBlueprint_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaRecursiveCompositeBlueprintProcess" name="Planta-como-Fluxo: Fabricação Composta Recursiva Multimodal (Polímero 3D + Madeira Pré-Cortada + Metal)" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaRecursiveCompositeBlueprintProcess" name="Planta-como-Fluxo: Fabricação Composta Recursiva Multimodal (Polímero 3D + Madeira Pré-Cortada + Metal)" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" enforceCribStorageVolumeGate="true" autoCatalogOffcuts="true" />
       <collective:visualArtifacts
@@ -405,7 +405,7 @@ flowchart TD
              id="Definitions_AlphaRestLoopBedAndMattress_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaRestLoopBedAndMattressCompositeProcess" name="Plantas Pareadas do Laço de Descanso: Cama Desmontável de Madeira Kigumi &amp; Colchão Modular Federado de Molas sem Cola" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaRestLoopBedAndMattressCompositeProcess" name="Plantas Pareadas do Laço de Descanso: Cama Desmontável de Madeira Kigumi &amp; Colchão Modular Federado de Molas sem Cola" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" glueMassMg="0" maxToolFreeDisassemblyTimeS="300" restLoopActuation="true" />
     </extensionElements>
@@ -740,6 +740,47 @@ Fluxo executável BPMN 2.0 que conecta a gênese digital CAD/`SHACL`/`Oasis` do 
 
     <bpmn:endEvent id="End_AutopoieticSpiralComplete" name="AlphaZeroAutopoieticFabricationCircleMontageV50 Registrada no Livro-Contábil (Espiral Ascendente Aberta para Gama/Eta, Capa/Fi, Lambda &amp; Iota/Pi)" />
     <bpmn:sequenceFlow id="Flow_GC05" sourceRef="Task_TelemetryLeachateThermalShockAndSpiralWitness" targetRef="End_AutopoieticSpiralComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+
+---
+
+## 3. Ciclo Executável Completo de Fabricação, Berço de Retalhos e Segurança `v3.5` (`AlphaFabOffcutCribAndSafetyLoopProcess`)
+
+O fluxo `v3.5` unifica travas anti-armamento e veto ético de 72 horas, encaixe prioritário em retalhos (`>= 8.500 bp`), vigilância preditiva de rolamentos (`<= 1.800.000 ug_rms`), contenção HEPA PM2.5 (`<= 50 ug/m^3`) e empréstimos NFC a `0 BCC` em um único processo BPMN 2.0 determinístico sem ponto flutuante executado estritamente em `/l6/alpha/workshop-crib-console`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+  <bpmn:process id="AlphaFabOffcutCribAndSafetyLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_ShopCribTrigger" name="Pedido de Corte Parametrico, Ticket Kintsugi ou Emprestimo NFC" />
+
+    <bpmn:serviceTask id="Task_ValidateAlphaShaclAndEthicalVeto" name="Validar alpha:ConvivialFabAndToolLibraryShape (weaponsAndPlannedObsolescenceBanned==true, ethicalVetoWindowMinS&gt;=259200)" />
+    <bpmn:exclusiveGateway id="Gate_EthicalAndAntiFeeValid" name="Biblioteca 0 BCC, Reserva R0 (&gt;=1500 bp) e Veto Etico Livres?" />
+    <bpmn:endEvent id="End_HaltEthicalOrFeeViolation" name="Parada: SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE" />
+
+    <bpmn:serviceTask id="Task_CheckOffcutCribAndYield" name="Priorizar Berco de Retalhos e Calcular Rendimento Inteiro (&gt;= 8500 bp)" />
+    <bpmn:serviceTask id="Task_MonitorBearingDustAndAcoustics" name="Monitorar Eixo (&lt;= 1800000 ug_rms), PM2.5 (&lt;= 50 ug/m^3), Potencia (&lt;= 4500000 mW) e Soneca Delta" />
+    <bpmn:exclusiveGateway id="Gate_ShopEnvelopeSafe" name="RMS Rolamento, HEPA PM2.5 e Acustica Nominais?" />
+    <bpmn:serviceTask id="Task_SafeRetractAndBoostHepa" name="Executar Retracao Z Segura, Acelerar Ciclone HEPA e Travar Eixo Pesado (FAB-01/FAB-02)" />
+
+    <bpmn:serviceTask id="Task_PublishWorkshopCribAudit" name="Indexar Sobras e Publicar Intencoes no Livro-Contabil e em /l6/alpha/workshop-crib-console (toolLibraryRentalFeeBcc == 0)" />
+    <bpmn:endEvent id="End_AlphaLoopComplete" name="Ciclo de Fabricacao Convivial, Retalhos e Biblioteca Verificado" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_ShopCribTrigger" targetRef="Task_ValidateAlphaShaclAndEthicalVeto" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateAlphaShaclAndEthicalVeto" targetRef="Gate_EthicalAndAntiFeeValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_EthicalAndAntiFeeValid" targetRef="End_HaltEthicalOrFeeViolation" name="Violacao Etica ou Taxa" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_EthicalAndAntiFeeValid" targetRef="Task_CheckOffcutCribAndYield" name="Travas Constitucionais Aprovadas" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_CheckOffcutCribAndYield" targetRef="Task_MonitorBearingDustAndAcoustics" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_MonitorBearingDustAndAcoustics" targetRef="Gate_ShopEnvelopeSafe" />
+    <bpmn:sequenceFlow id="Flow_6_Fault" sourceRef="Gate_ShopEnvelopeSafe" targetRef="Task_SafeRetractAndBoostHepa" name="Excursao Rolamento / Poeira / Soneca" />
+    <bpmn:sequenceFlow id="Flow_6_Ok" sourceRef="Gate_ShopEnvelopeSafe" targetRef="Task_PublishWorkshopCribAudit" name="Envelopes Nominais" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_SafeRetractAndBoostHepa" targetRef="Task_PublishWorkshopCribAudit" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_PublishWorkshopCribAudit" targetRef="End_AlphaLoopComplete" />
   </bpmn:process>
 </bpmn:definitions>
 ```

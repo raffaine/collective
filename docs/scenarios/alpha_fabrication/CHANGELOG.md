@@ -4,6 +4,17 @@ This log records why architectural changes were made across versions of `SCN-ALP
 
 ---
 
+## `v3.5` (2026-12-11) — Engineering Deep Dive: Convivial Fabrication, Offcut Crib Yield, Predictive Bearing/Dust Interlocks, 72h Ethical Veto & *Loi 29* Repair Hardening
+* **What Changed:** Completed the full tri-locale (`EN` / `PT-BR` / `FR-CA`) `v3.5` Engineering Deep Dive across all 24 `alpha_fabrication` files plus [docs/03_SCENARIOS.md](../../03_SCENARIOS.md) and [docs/SCENARIO_BIOMES.md](../../SCENARIO_BIOMES.md), kicking off **Wave B (`1/3`)**:
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §5):** Added `ConvivialFabAndOffcutCribLedgerV50`, `KintsugiAndModality6CircularLedgerV50`, and `alpha:ConvivialFabAndToolLibraryShape`, locking `toolLibraryRentalFeeBcc == 0`, `personalR0ReserveMinBp >= 1500`, `ethicalVetoWindowMinS >= 259200`, `recursiveBlueprintMaxDepth <= 8`, `spindleBearingMaxUgRms <= 1800000`, `bayDustMaxUgPerM3 <= 50`, `bayPowerCeilingMw <= 4500000`, `weaponsAndPlannedObsolescenceBanned == true`, `rightToRepairOpenSchematicRequired == true`, `anonymousRepairSanctuaryFeeBcc == 0`, `offcutSalvagePriorityEnabled == true`, `kintsugiRepairFirstEnabled == true`, `glassCeramicBioFiberLoopActive == true`, and `nodeFitnessMinBp >= 8000`.
+  2. **Closed-World Audit Intents (`02_semantic_intents.md` §4):** Added pure 64-bit integer (`@vocab: null`) `ConvivialFabAndOffcutCribAuditIntent` and `ShopBearingDustAndEthicalVetoAuditIntent`.
+  3. **Offline Shop & Tool-Library Console (`03_ui_ux_and_lenses.md` §6):** Added `/l6/alpha/workshop-crib-console`, a dust-sealed E-Ink station integrating `0 BCC` NFC tool checkout, offcut crib lookup, and live bearing/dust/nap gauges.
+  4. **Exact 64-Bit Integer Governance Proofs (`04_governance_models.md` §6 EN/PT-BR, §5 FR-CA):** Formalized integer proofs for offcut stock yield (`9,000 bp >= 8,500 bp`), predictive spindle bearing (`<= 1,800,000 ug_rms`) & PM2.5 (`<= 50 ug/m^3`) envelopes, personal `R0` reserve (`1,875 bp >= 1,500 bp`), and steward anti-capture ($N_s > R_i(t) + 2$).
+  5. **Executable BPMN 2.0 XML (`05_bpmn_workflows.md` §3):** Patched all pre-existing Alpha BPMN processes with `col:zeroFloatVerified="true"` and appended `AlphaFabOffcutCribAndSafetyLoopProcess`.
+  6. **Stage I Hardware BOM, Québec *Loi 29* Carapace & Runbooks (`06_layer7_providers_and_apis.md` §5–§7):** Specified the `IIS3DWB` spindle watch / `SPS30` cyclone HEPA / E-Ink NFC crib console / Modality 6 kiln BOM, mapped the Québec **Loi 29** right-to-repair & anti-obsolescence statute (`RLRQ c. P-40.1`), `CNESST`/`RSST`, `C-67.2`, `CSA C22.1`, and *Loi 25* carapace, and authored six operational runbooks (`FAB-01`–`FAB-06`).
+
+---
+
 ## `v3.3` (2026-11-21) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Dual-Domain Engineering Suite (`detailed/` & `bra/detailed/`)
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering the Horizon Council v3.2 binding table to Section 8) and created the 7-document Detailed Engineering Suite in both English ([detailed/README.md](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/detailed/README.md](./bra/detailed/README.md)).
 * **Key Architectural Additions Recorded in `v3.3`:**

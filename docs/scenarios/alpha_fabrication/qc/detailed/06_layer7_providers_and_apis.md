@@ -102,3 +102,64 @@ Le Scénario Alpha élimine les quatre pénalités des machines propriétaires d
 | **1. Domaine B — Bibliothèque d'outils et Café de réparation ($N_p$ et `R0_GUEST`)** | • **Prêt à usage / Commodat gratuit (`art. 2313–2326 C.c.Q.`)** et **Association non dotée de la personnalité morale (`art. 2186, 2267–2279 C.c.Q.`)** (ou OBNL Partie III, *Loi sur les compagnies*, `RLRQ`, c. C-38) : prêt non commercial d'outils corporels et entraide gratuite sans TPS/TVQ ni revenu imposable.<br>• **Droit à la réparation du Québec (*Projet de loi 29*, L.Q. 2023, c. 21 modifiant la *Loi sur la protection du consommateur*) :** Protège la disponibilité des pièces, renseignements de diagnostic, manuels et rétrofits contre l'obsolescence programmée et les verrous logiciels. |
 | **2. Domaine A — Atelier coopératif multi-baies ($N_s$)** | • **Coopérative de solidarité ou de travail (*Loi sur les coopératives*, `RLRQ`, c. C-67.2 ; *Loi sur l'économie sociale*, `RLRQ`, c. E-1.1.1) :** Facturation externe TPS/TVQ strictement confinée à `VLAN 40` et compte à la **Caisse d'économie solidaire Desjardins**.<br>• **Sécurité machine (`CNESST`, *Règlement sur la santé et la sécurité du travail* `RSST`, norme canadienne `CSA Z460` Maîtrise des énergies dangereuses) et `CSA O86` / `CCQ` (`RBQ`) :** Le verrouillage cryptographique double clé (`Scénario Kappa`), l'arrêt d'urgence `< 5 ms`, les contacteurs `LOTO` cadenassables et le captage de poussière dépassent les exigences réglementaires. |
 | **3. Local, machinerie lourde, confidentialité et langue** | • **Fiducie d'utilité sociale (`FUS`, `art. 1270–1298 C.c.Q.`) :** Patrimoine d'affectation sans propriétaire soustrayant le local montréalais (modèle **Milton-Parc**), les tours CNC et les outils à la spéculation immobilière (Porte 2 de fermeture).<br>• **`Loi 25` (`RLRQ`, c. P-39.1 / `CAI`) et Charte québécoise (`art. 5`) :** Zéro télémétrie sur `PersonalSlotIntent` en $R_0$ et zéro donnée personnelle sur `l6_l7.sock`.<br>• **Charte de la langue française (`Loi 101 / Loi 96`) :** Interfaces, fiches `LOTO` et consignes de sécurité intégralement disponibles en français québécois. |
+
+
+---
+
+## 5. Nomenclature matérielle Stade I `v3.5` (Veille roulements, cyclone HEPA, casier de chutes et console d'outillothèque)
+
+Toute l'instrumentation d'atelier Stade I du Scénario Alpha est robuste, en schéma ouvert, réparable sur place et garantit qualité d'air, sécurité mécanique et civilité acoustique :
+
+| Sous-système | Matériel Stade I ouvert / COTS | Spécification sécurité / circularité | Frontière |
+| :--- | :--- | :--- | :--- |
+| **Veille prédictive des roulements** | Accéléromètre MEMS 3 axes `IIS3DWB` sur la broche + DSP RMS entier local + relais contacteur DIN | Déclenche retrait sécuritaire et verrou d'entretien au-delà de `1 800 000 ug_rms` (`FAB-01`) | Baie CNC / Tour (`R2`) |
+| **Nœud d'extraction cyclone HEPA** | Capteur optique PM2.5 `SPS30` + cyclone acier double étage + extracteur HEPA H13 + registres automatiques | Maintient l'air `<= 50 ug/m^3` (`bayDustMaxUgPerM3 <= 50`) avec surrégime automatique (`FAB-02`) | Bois / Composites (`R2`) |
+| **Console hors ligne d'atelier et d'outillothèque** | Terminal E-Ink 10,3 po étanche + station NFC `ATECC608A` + hôte LAN RISC-V/ARM + lecteur QR de chutes | Sert `/l6/alpha/workshop-crib-console`, prêt `0 BCC`, créneaux `>= 1 500 bp` `R0` et file de veto 72 h | Entrée atelier (`R2`) |
+| **Casier indexé de chutes et métrologie** | Rayonnage cantilever numéroté + jauge optique d'épaisseur + imprimante libre d'étiquettes | Applique `offcutSalvagePriorityEnabled == true` et rendement `>= 8 500 bp` sur les coupes | Casier chutes (`R2`) |
+| **Contrôleur four Modalité 6 et presse biofibres** | Double thermocouple Type-K + interverrouillage SSR + fusible thermique mécanique + presse électro-hydraulique | Cuit verre borosilicaté `Chi`, céramiques `Gamma`/`Zeta` et biofibres sous `<= 4 500 000 mW` | Alcôve four (`R2`) |
+
+---
+
+## 6. Carapace québécoise (`FR-CA`) du droit à la réparation (*Loi 29*), sécurité industrielle, coopératives et vie privée
+
+Au Québec, le Scénario Alpha ancre ses invariants de droit à la réparation, anti-obsolescence, sécurité d'atelier et outillothèque gratuite dans les instruments statutaires de Couche 7 via le `Scénario Epsilon` :
+
+1. **Droit à la réparation et anti-obsolescence (**Loi 29**, `RLRQ c. P-40.1`) :** La **Loi 29** du Québec (*Loi protégeant les consommateurs contre l'obsolescence programmée et favorisant la durabilité, la réparabilité et l'entretien des biens*, modifiant la *Loi sur la protection du consommateur*, `RLRQ c. P-40.1`) soutient directement l'éthique *Kintsugi* d'Alpha (`kintsugiRepairFirstEnabled == true`), `weaponsAndPlannedObsolescenceBanned == true` et `rightToRepairOpenSchematicRequired == true` — imposant pièces de rechange, documentation de réparation et outils courants contre le verrouillage propriétaire.
+2. **Poussières, bruit et sécurité machine (`CNESST` / `RSST` `RLRQ c. S-2.1, r. 13`) :** L'extraction HEPA (`<= 50 ug/m^3`), la coupure prédictive des roulements (`<= 1 800 000 ug_rms`), le cadenassage et les plafonds acoustiques (`<= 850 cB` jour) satisfont et dépassent le *RSST* appliqué par la *CNESST*.
+3. **Bouclier d'outillothèque et de coopérative d'atelier (`RLRQ c. C-67.2`) :** Le prêt gratuit (`toolLibraryRentalFeeBcc == 0`) et les ateliers communautaires opèrent sous forme de *Coopérative de solidarité* sans but lucratif (`RLRQ c. C-67.2`) ou d'OBNL avec licences matérielles libres (`CERN-OHL-S-v2` / `GPLv3`).
+4. **Conformité électrique et fours (`CSA C22.1`) :** Les circuits `<= 4,5 kW`, interverrouillages SSR et protections différentielles respectent le *Code de construction du Québec — Chapitre V Électricité* (`CSA C22.1`).
+5. **Vie privée créative personnelle `R0` (*Loi 25*) :** Protège les plans de projets personnels et l'historique d'emprunt d'outils contre tout profilage sous la *Loi 25* (`RLRQ c. P-39.1`).
+
+---
+
+## 7. Procédures opérationnelles de terrain pour la fabrication et l'outillothèque (`FAB-01`–`FAB-06`)
+
+### `FAB-01` — Vibration des roulements dépassant `1 800 000 ug_rms` en cours de lot
+1. **Déclencheur :** Le capteur `IIS3DWB` relève `1 940 000 ug_rms > 1 800 000` durant un usinage CNC dans le bois franc.
+2. **Action automatisée :** Le contrôleur commande un retrait propre sur l'axe Z, arrête la broche sans briser la fraise, émet `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE` et bloque les passes lourdes sur `/l6/alpha/workshop-crib-console`.
+3. **Rétablissement :** Les responsables remplacent les roulements à contact oblique depuis le stock de réserve, vérifient un essai à vide (`<= 900 000 ug_rms`) et lèvent le verrou.
+
+### `FAB-02` — Poussière PM2.5 au-dessus de `50 ug/m^3` ou bouclier sieste Priorité `950` de `Delta`
+1. **Déclencheur :** `SPS30` relève `58 ug/m^3` au ponçage, OU le `Scénario Delta` active son bouclier acoustique de sieste Priorité `950`.
+2. **Action automatisée :** En pic de poussière, le cyclone HEPA passe à 100 % et met en pause les défonceuses jusqu'à retour `<= 35 ug/m^3` ; lors d'une sieste `Delta`, l'Hyperviseur de `Zeta` suspend les baies bruyantes tout en laissant ouverts outils manuels et imprimantes 3D.
+3. **Rétablissement :** Les responsables vident le bac cyclone, inspectent le préfiltre HEPA et reprennent dès la fin de la fenêtre de sieste.
+
+### `FAB-03` — Veto éthique de 72 heures levé contre un plan d'armement, de surveillance ou d'obsolescence programmée
+1. **Déclencheur :** Un membre signale une nomenclature paramétrique comme armement, matériel de surveillance dissimulé ou assemblage collé contre la réparation.
+2. **Action automatisée :** Le plan entre en gel obligatoire de `>= 259 200 s` (`72 h`, `ethicalVetoWindowMinS >= 259200`).
+3. **Résolution :** Si l'examen confirme l'armement ou l'obsolescence délibérée, SHACL rejette définitivement au Grand Livre Thermodynamique avec `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE` ; si seule la réparabilité pose problème, l'auteur remplace la colle par vis/assemblages (*Loi 29*) et soumet de nouveau.
+
+### `FAB-04` — Réparation urgente de fauteuil roulant, marchette ou poêle pour un non-membre (`R0_GUEST`)
+1. **Déclencheur :** Un voisin non membre arrive avec un frein de fauteuil roulant brisé, un joint de marchette ou un loquet de poêle cassé.
+2. **Action automatisée :** Émet `AnonymousRepairSanctuaryTicketV50` (`anonymousRepairSanctuaryFeeBcc == 0`), plaçant la réparation en tête d'établi *Kintsugi* avec les chutes d'aluminium/acier du casier sans interrogatoire d'adhésion.
+3. **Conclusion :** L'aide à la mobilité ou l'appareil reprend du service le jour même avec des notes ouvertes d'entretien.
+
+### `FAB-05` — Imbrication prioritaire sur chutes et lot circulaire Modalité 6 (Four / Biofibres)
+1. **Déclencheur :** Une équipe de quartier planifie 6 tablettes *Kigumi* (`Gamma`), des flacons borosilicatés (`Chi`) et des bacs en mycélium/chanvre.
+2. **Action automatisée :** Le compositeur paramétrique affecte d'abord 70 % des pièces aux chutes indexées (`offcutSalvagePriorityEnabled == true`), consigne un rendement `9 000 bp >= 8 500 bp` et regroupe la cuisson verre/céramique pour mutualiser la chaleur (`glassCeramicBioFiberLoopActive == true`).
+3. **Conclusion :** Les chutes `>= 400 cm^2` retournent étiquetées au casier ; la sciure alimente les chambres biochar `Mu`/`Zeta`.
+
+### `FAB-06` — Tentative de facturer des pénalités de retard ou d'abolir la réserve personnelle `R0` (`>= 1 500 bp`)
+1. **Déclencheur :** Une proposition tente d'instaurer des amendes de retard (`toolLibraryRentalFeeBcc > 0`) ou d'allouer 100 % des heures à la production civique, faisant chuter les créneaux `R0` sous `1 500 bp`.
+2. **Action automatisée :** La validation SHACL (`alpha:ConvivialFabAndToolLibraryShape`) bloque immédiatement avec `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`.
+3. **Résolution :** Le prêt d'outils reste à `0 BCC` (rappels amicaux via le `Scénario Psi`) et au moins `15 %` (`>= 1 500 bp`) du temps d'atelier hebdomadaire demeure protégé pour la création personnelle et l'art (pont *Revel*).

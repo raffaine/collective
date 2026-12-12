@@ -57,7 +57,7 @@ flowchart TD
              id="Definitions_AlphaGenesis_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaDualDomainGenesisProcess" name="Scenario Alpha Dual-Domain Workshop &amp; Tool Library Genesis" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaDualDomainGenesisProcess" name="Scenario Alpha Dual-Domain Workshop &amp; Tool Library Genesis" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" closedWorldVocab="true" r0SanctuaryFloorBp="1500" />
     </extensionElements>
@@ -108,7 +108,7 @@ flowchart TD
              id="Definitions_AlphaThreeTierCascade_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaThreeTierCascadeProcess" name="3-Tier Layer 4 Parametric Blueprint Adaptation Cascade &amp; Substrate Drift Loop" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaThreeTierCascadeProcess" name="3-Tier Layer 4 Parametric Blueprint Adaptation Cascade &amp; Substrate Drift Loop" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" eStopMaxLatencyMs="5" />
     </extensionElements>
@@ -175,7 +175,7 @@ flowchart TD
              id="Definitions_AlphaEvolution_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaThreeAxisEvolutionProcess" name="Scenario Alpha 3-Axis Evolution &amp; Stage II/III Hardware Liberation" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaThreeAxisEvolutionProcess" name="Scenario Alpha 3-Axis Evolution &amp; Stage II/III Hardware Liberation" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_AlphaEvolution" name="Receive NodeEvolutionIntent" />
 
     <serviceTask id="Task_RunOasis10kCanary" name="Simulate Proposed Workcell / Retrofit / Envelope Upgrade Across 10,000 Ticks in Oasis (Layer 1b, 0x01)"
@@ -216,7 +216,7 @@ flowchart TD
              id="Definitions_AlphaDecommission_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaSixGateDecommissionProcess" name="Scenario Alpha 6-Gate Zero-E-Waste &amp; Custody-Safe Node Decommission" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaSixGateDecommissionProcess" name="Scenario Alpha 6-Gate Zero-E-Waste &amp; Custody-Safe Node Decommission" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_AlphaDecommission" name="Receive NodeDecommissionIntent (&gt;= 7500 bp Quorum)" />
 
     <serviceTask id="Task_Gate1CustodyRecallAndRepairHandover" name="Gate 1: Recall All Checked-Out Domain B Portable Tools &amp; Hand Over Open Sanctuary Repairs"
@@ -294,7 +294,7 @@ flowchart TD
              id="Definitions_AlphaRecursiveCompositeBlueprint_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaRecursiveCompositeBlueprintProcess" name="Blueprint-as-Workflow: Recursive Multi-Modal Composite Fabrication (3D Polymer + Pre-Cut Wood + Metal)" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaRecursiveCompositeBlueprintProcess" name="Blueprint-as-Workflow: Recursive Multi-Modal Composite Fabrication (3D Polymer + Pre-Cut Wood + Metal)" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" enforceCribStorageVolumeGate="true" autoCatalogOffcuts="true" />
       <collective:visualArtifacts
@@ -405,7 +405,7 @@ flowchart TD
              id="Definitions_AlphaRestLoopBedAndMattress_v33"
              targetNamespace="https://schema.collective.org/v5/alpha/bpmn">
 
-  <process id="AlphaRestLoopBedAndMattressCompositeProcess" name="Rest-Loop Paired Blueprints: Knock-Down Kigumi Wood-Frame Bed &amp; Federated Glue-Free Spring Mattress" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="AlphaRestLoopBedAndMattressCompositeProcess" name="Rest-Loop Paired Blueprints: Knock-Down Kigumi Wood-Frame Bed &amp; Federated Glue-Free Spring Mattress" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" glueMassMg="0" maxToolFreeDisassemblyTimeS="300" restLoopActuation="true" />
     </extensionElements>
@@ -740,6 +740,47 @@ Executable BPMN 2.0 workflow linking `Scenario Zero`'s digital CAD/`SHACL`/`Oasi
 
     <bpmn:endEvent id="End_AutopoieticSpiralComplete" name="AlphaZeroAutopoieticFabricationCircleMontageV50 Committed (Open Upward Spiral to Gamma/Eta, Kappa/Phi, Lambda &amp; Iota/Pi)" />
     <bpmn:sequenceFlow id="Flow_GC05" sourceRef="Task_TelemetryLeachateThermalShockAndSpiralWitness" targetRef="End_AutopoieticSpiralComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+
+---
+
+## 3. `v3.5` Executable End-to-End Fabrication, Offcut Crib & Safety Loop (`AlphaFabOffcutCribAndSafetyLoopProcess`)
+
+The `v3.5` workflow unifies anti-weaponization & 72-hour ethical veto enforcement, offcut-first nesting (`>= 8,500 bp` yield), predictive spindle bearing RMS (`<= 1,800,000 ug_rms`), HEPA PM2.5 dust containment (`<= 50 ug/m^3`), and `0 BCC` NFC tool-library checkouts into a single deterministic, zero-float BPMN 2.0 process executed strictly on `/l6/alpha/workshop-crib-console`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+  <bpmn:process id="AlphaFabOffcutCribAndSafetyLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_ShopCribTrigger" name="Parametric Cut Request, Kintsugi Repair Ticket, or Tool Library NFC Checkout" />
+
+    <bpmn:serviceTask id="Task_ValidateAlphaShaclAndEthicalVeto" name="Validate alpha:ConvivialFabAndToolLibraryShape (weaponsAndPlannedObsolescenceBanned==true, ethicalVetoWindowMinS&gt;=259200)" />
+    <bpmn:exclusiveGateway id="Gate_EthicalAndAntiFeeValid" name="Zero-Fee Tool Library, R0 Reserve (&gt;=1500 bp), and Ethical Veto Clear?" />
+    <bpmn:endEvent id="End_HaltEthicalOrFeeViolation" name="Halt: SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE" />
+
+    <bpmn:serviceTask id="Task_CheckOffcutCribAndYield" name="Match Indexed Offcut Crib First and Compute Integer Material Yield (&gt;= 8500 bp)" />
+    <bpmn:serviceTask id="Task_MonitorBearingDustAndAcoustics" name="Monitor Spindle (&lt;= 1800000 ug_rms), PM2.5 (&lt;= 50 ug/m^3), Power (&lt;= 4500000 mW), and Delta Nap Shield" />
+    <bpmn:exclusiveGateway id="Gate_ShopEnvelopeSafe" name="Bearing RMS, HEPA PM2.5, and Acoustic Envelopes Nominal?" />
+    <bpmn:serviceTask id="Task_SafeRetractAndBoostHepa" name="Execute Safe Z-Retract, Boost Cyclone HEPA, and Lock Heavy Spindle (FAB-01/FAB-02)" />
+
+    <bpmn:serviceTask id="Task_PublishWorkshopCribAudit" name="Index Remaining Offcuts and Publish Audit Intents to /l6/alpha/workshop-crib-console (toolLibraryRentalFeeBcc == 0)" />
+    <bpmn:endEvent id="End_AlphaLoopComplete" name="Convivial Fabrication, Offcut Salvage, and Tool Library Cycle Verified" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_ShopCribTrigger" targetRef="Task_ValidateAlphaShaclAndEthicalVeto" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateAlphaShaclAndEthicalVeto" targetRef="Gate_EthicalAndAntiFeeValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_EthicalAndAntiFeeValid" targetRef="End_HaltEthicalOrFeeViolation" name="Ethical or Fee Violation" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_EthicalAndAntiFeeValid" targetRef="Task_CheckOffcutCribAndYield" name="Constitutional Locks Pass" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_CheckOffcutCribAndYield" targetRef="Task_MonitorBearingDustAndAcoustics" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_MonitorBearingDustAndAcoustics" targetRef="Gate_ShopEnvelopeSafe" />
+    <bpmn:sequenceFlow id="Flow_6_Fault" sourceRef="Gate_ShopEnvelopeSafe" targetRef="Task_SafeRetractAndBoostHepa" name="Bearing / Dust / Nap Excursion" />
+    <bpmn:sequenceFlow id="Flow_6_Ok" sourceRef="Gate_ShopEnvelopeSafe" targetRef="Task_PublishWorkshopCribAudit" name="All Envelopes Nominal" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_SafeRetractAndBoostHepa" targetRef="Task_PublishWorkshopCribAudit" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_PublishWorkshopCribAudit" targetRef="End_AlphaLoopComplete" />
   </bpmn:process>
 </bpmn:definitions>
 ```

@@ -38,3 +38,19 @@ Enquanto o [README Principal do Cenário Alfa](../README.md) apresenta a visão 
 2. **Fronteira de Mundo Fechado (`@vocab: null`):** Toda carga de intenção da Camada 6 rejeita propriedades JSON-LD não declaradas na fronteira do `col-gatewayd` e fixa um `@context` offline endereçado por conteúdo (`Context_CID`).
 3. **Privacidade Criativa $R_0$ Inviolável & Santuário de Reparo Emergencial Via 4 (`CCI-2`):** Agendamentos fora de pico via `PersonalSlotIntent` registram zero telemetria sobre a peça criada (contabilizando apenas exergia agregada do fuso em `J` e ticks discretos de desgaste de fresa), e reparos emergenciais de não-membros (`R0_GUEST`) são atendidos imediatamente a partir da Reserva de Estoque Material $R_0$ de `1.500 bp` sem exigência de documento ou saldo.
 4. **Respeito ao Hipervisor do Nó Envolvente Cego ao Domínio (`CCI-4`):** Tanto o `AlphaFabShopNode` quanto o `AlphaToolLibraryNode` obedecem às concessões físicas de fronteira (`EnvelopingBoundaryLeaseV50`: acústica em `cB`, elétrica em `mW`, térmica em `mK`, particulados em `ng_m3`), mantendo soberania interna sob os **Quatro Pilares Constitucionais**.
+
+
+---
+
+## 4. Índice de Módulos do Aprofundamento de Engenharia `v3.5`
+
+Cada módulo detalhado neste diretório foi elevado ao nível de engenharia `v3.5` sem ponto flutuante:
+
+| Módulo | Atualização de Engenharia `v3.5` | Artefatos Canônicos |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §5 | Travas SHACL de mundo fechado para fabricação convivial, retalhos, rolamentos/poeira e *Kintsugi*/Modalidade 6 | `ConvivialFabAndOffcutCribLedgerV50`, `KintsugiAndModality6CircularLedgerV50`, `alpha:ConvivialFabAndToolLibraryShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intenções de auditoria em inteiros de 64 bits (`@vocab: null`) para retalhos, vibração, poeira e veto ético | `ConvivialFabAndOffcutCribAuditIntent`, `ShopBearingDustAndEthicalVetoAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §6 | Console offline vedado contra poeira para biblioteca NFC, berço de retalhos e medidores ao vivo | `/l6/alpha/workshop-crib-console` |
+| [04_governance_models.md](./04_governance_models.md) §6 | Provas inteiras de rendimento de chapa, RMS de rolamento, PM2.5, cota `R0` e trava anti-armamento | `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`, `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §3 | XML BPMN 2.0 sem ponto flutuante em toda a suíte + ciclo completo de retalhos, segurança e veto ético | `AlphaFabOffcutCribAndSafetyLoopProcess` (mais os 6 fluxos `v3.3` endurecidos) |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | BOM Estágio I `IIS3DWB`/`SPS30`/HEPA/NFC, carapaça **Loi 29** & `CNESST` do Quebec e 6 manuais | `FAB-01`–`FAB-06` |

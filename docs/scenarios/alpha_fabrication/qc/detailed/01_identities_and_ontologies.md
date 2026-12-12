@@ -800,3 +800,183 @@ alpha:GlassCeramicAndBioFiberFabricationShape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```
+
+
+---
+
+## 5. Approfondissement d'ingénierie `v3.5` : Verrous SHACL en monde fermé pour fabrication conviviale, casier de chutes, sécurité roulements/poussières et *Kintsugi*
+
+Afin de garantir mathématiquement dans Le Grand Livre Thermodynamique qu'aucun atelier ni bibliothèque d'outils ne réintroduise de frais de location, d'armement, d'obsolescence programmée, d'exploitation sous poussières ou vibrations dangereuses ou de captation des créneaux personnels `R0`, la version `v3.5` lie deux profils en monde fermé (`@vocab: null`) en entiers 64 bits (`ConvivialFabAndOffcutCribLedgerV50` et `KintsugiAndModality6CircularLedgerV50`) à une forme canonique W3C `SHACL` (`alpha:ConvivialFabAndToolLibraryShape`).
+
+### 5.1 `ConvivialFabAndOffcutCribLedgerV50` et `KintsugiAndModality6CircularLedgerV50` (JSON-LD, Entiers SI 64 bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "fabProfile": "alpha:fabProfile",
+    "circularProfile": "alpha:circularProfile",
+    "nodeId": "alpha:nodeId",
+    "toolLibraryRentalFeeBcc": { "@id": "alpha:toolLibraryRentalFeeBcc", "@type": "xsd:integer" },
+    "personalR0ReserveMinBp": { "@id": "alpha:personalR0ReserveMinBp", "@type": "xsd:integer" },
+    "ethicalVetoWindowMinS": { "@id": "alpha:ethicalVetoWindowMinS", "@type": "xsd:integer" },
+    "recursiveBlueprintMaxDepth": { "@id": "alpha:recursiveBlueprintMaxDepth", "@type": "xsd:integer" },
+    "spindleBearingMaxUgRms": { "@id": "alpha:spindleBearingMaxUgRms", "@type": "xsd:integer" },
+    "bayDustMaxUgPerM3": { "@id": "alpha:bayDustMaxUgPerM3", "@type": "xsd:integer" },
+    "bayPowerCeilingMw": { "@id": "alpha:bayPowerCeilingMw", "@type": "xsd:integer" },
+    "weaponsAndPlannedObsolescenceBanned": { "@id": "alpha:weaponsAndPlannedObsolescenceBanned", "@type": "xsd:boolean" },
+    "rightToRepairOpenSchematicRequired": { "@id": "alpha:rightToRepairOpenSchematicRequired", "@type": "xsd:boolean" },
+    "anonymousRepairSanctuaryFeeBcc": { "@id": "alpha:anonymousRepairSanctuaryFeeBcc", "@type": "xsd:integer" },
+    "offcutSalvagePriorityEnabled": { "@id": "alpha:offcutSalvagePriorityEnabled", "@type": "xsd:boolean" },
+    "kintsugiRepairFirstEnabled": { "@id": "alpha:kintsugiRepairFirstEnabled", "@type": "xsd:boolean" },
+    "glassCeramicBioFiberLoopActive": { "@id": "alpha:glassCeramicBioFiberLoopActive", "@type": "xsd:boolean" },
+    "nodeFitnessMinBp": { "@id": "alpha:nodeFitnessMinBp", "@type": "xsd:integer" },
+    "dayAcousticCeilingCb": { "@id": "alpha:dayAcousticCeilingCb", "@type": "xsd:integer" },
+    "nightAcousticCeilingCb": { "@id": "alpha:nightAcousticCeilingCb", "@type": "xsd:integer" }
+  },
+  "@id": "urn:collective:alpha:node:atelier-chutes-01:v35-profile",
+  "@type": [
+    "alpha:ConvivialFabAndOffcutCribLedgerV50",
+    "alpha:KintsugiAndModality6CircularLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "fabProfile": {
+    "toolLibraryRentalFeeBcc": 0,
+    "personalR0ReserveMinBp": 1875,
+    "ethicalVetoWindowMinS": 259200,
+    "recursiveBlueprintMaxDepth": 8,
+    "spindleBearingMaxUgRms": 1150000,
+    "bayDustMaxUgPerM3": 28,
+    "bayPowerCeilingMw": 4500000,
+    "weaponsAndPlannedObsolescenceBanned": true,
+    "rightToRepairOpenSchematicRequired": true,
+    "anonymousRepairSanctuaryFeeBcc": 0
+  },
+  "circularProfile": {
+    "offcutSalvagePriorityEnabled": true,
+    "kintsugiRepairFirstEnabled": true,
+    "glassCeramicBioFiberLoopActive": true,
+    "nodeFitnessMinBp": 8650,
+    "dayAcousticCeilingCb": 850,
+    "nightAcousticCeilingCb": 380
+  }
+}
+```
+
+### 5.2 `alpha:ConvivialFabAndToolLibraryShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+
+alpha:ConvivialFabAndToolLibraryShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:ConvivialFabAndOffcutCribLedgerV50,
+                   alpha:KintsugiAndModality6CircularLedgerV50 ;
+    sh:closed false ;
+
+    # Verrous anti-armement, droit a la reparation et outillotheque gratuite
+    sh:property [
+        sh:path alpha:toolLibraryRentalFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: toolLibraryRentalFeeBcc doit valoir 0."
+    ] ;
+    sh:property [
+        sh:path alpha:anonymousRepairSanctuaryFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: anonymousRepairSanctuaryFeeBcc doit valoir 0."
+    ] ;
+    sh:property [
+        sh:path alpha:personalR0ReserveMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1500 ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: La reserve personnelle R0 doit etre >= 1500 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:ethicalVetoWindowMinS ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 259200 ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: La fenetre de veto ethique doit etre >= 259200 s (72 h)."
+    ] ;
+    sh:property [
+        sh:path alpha:weaponsAndPlannedObsolescenceBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: Armes et plans d'obsolescence programmee sont interdits."
+    ] ;
+    sh:property [
+        sh:path alpha:rightToRepairOpenSchematicRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: Les schemas ouverts et reparables sont obligatoires."
+    ] ;
+
+    # Verrous securite atelier, roulements/poussieres et circularite
+    sh:property [
+        sh:path alpha:recursiveBlueprintMaxDepth ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 8 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: La profondeur recursive du plan doit etre <= 8."
+    ] ;
+    sh:property [
+        sh:path alpha:spindleBearingMaxUgRms ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 1800000 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: La vibration du roulement doit rester <= 1800000 ug_rms."
+    ] ;
+    sh:property [
+        sh:path alpha:bayDustMaxUgPerM3 ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 50 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: La poussiere PM2.5 doit rester <= 50 ug/m^3."
+    ] ;
+    sh:property [
+        sh:path alpha:bayPowerCeilingMw ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 4500000 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: La puissance de la baie doit rester <= 4500000 mW."
+    ] ;
+    sh:property [
+        sh:path alpha:offcutSalvagePriorityEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: La priorite au casier de chutes doit rester active."
+    ] ;
+    sh:property [
+        sh:path alpha:kintsugiRepairFirstEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Le flux Kintsugi de reparation prioritaire doit rester actif."
+    ] ;
+    sh:property [
+        sh:path alpha:glassCeramicBioFiberLoopActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: La boucle Modalite 6 verre/ceramique/biofibres doit rester active."
+    ] ;
+    sh:property [
+        sh:path alpha:nodeFitnessMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: La vigueur autopoietique du noeud doit etre >= 8000 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:dayAcousticCeilingCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 850 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Le plafond acoustique diurne doit etre <= 850 cB."
+    ] ;
+    sh:property [
+        sh:path alpha:nightAcousticCeilingCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 380 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Le plafond acoustique nocturne doit etre <= 380 cB."
+    ] .
+```

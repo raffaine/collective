@@ -133,3 +133,37 @@ Para reduzir a barreira de projeto, inspeção e *fork* biorregional de plantas 
 * **Outliner $\leftrightarrow$ `RecursiveCompositeNodeV50` & Envelopes de Transporte do `Cenário Beta`:** Mapeia Coleções do Blender para ramos multimodais de fabricação (`TIMBER_JOINERY_WOOD`, `CNC_METALWORKING`, `ADDITIVE_3D_POLYMER`, `TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY`, `ELECTRONICS_MECHATRONICS`), mede poses de 3 estados (`Quadro 0: Montado`, `Quadro 10: Vista Explodida`, `Quadro 20: Desmontado Flat-Pack`) em inteiros exatos `um`/`cm^3`/`mg` e desenha sobreposições translúcidas em aramado das caixas do `Cenário Beta` (`CARGO_BIKE_EURO_TOTE_45KG`, `CARGO_BIKE_LONG_FLATPACK_60KG`, `ARTICULATED_TRIKE_TRAILER_180KG`).
 * **Editor Visual de Nós BPMN 2.0 (`AlphaWorkflowNodeTree`):** Compila grafos visuais diretamente em XML BPMN 2.0 executável na Camada 4 (`col:zeroFloatVerified="true"`, `col:daemon="col-execd"`, `col:daemon="col-telemetryd"`, portões de atalho `DEVELOPED_INTERMEDIATE` e substituições de macro Nível 2) com destaque bidirecional das peças 3D.
 * **Validação `SHACL` Zero-Float & Exportação `VisualArtifactBundleV50`:** Quantiza medidas vernaculares pelo Localizador SI de Borda, impõe `"stepAssetHostCamOnly": true` (`0 STEP` na WASM de `L1b`, com ponte opcional `build123d`/`FreeCAD` para CAM de bancada), renderiza cartões E-Ink de 1 bit (`400×300`) via Line Art / Freestyle, projeta planos de corte 2D `SVG` com retalhos `reCatalogedRemnantLotId` e oferece importação ida-e-volta com *fork* biorregional e visualização em destaque vermelho de **Diffs Semânticos por Deriva de Substrato (Estágio 5)** registrados no Livro-Contábil.
+
+
+---
+
+## 6. Console Offline de Oficina e Biblioteca de Ferramentas `v3.5` (`/l6/alpha/workshop-crib-console`)
+
+Montado ao lado da estante de retalhos e da bancada da biblioteca de ferramentas, `/l6/alpha/workshop-crib-console` opera como **terminal mural E-Ink / HTML5 estático vedado contra poeira** via LAN local, integrando listas paramétricas do *Collective Alpha Studio*, saúde preditiva de rolamentos, segurança HEPA e empréstimo de ferramentas a `0 BCC` sem nuvem.
+
+### 6.1 Controles de Chão de Oficina e Ergonomia Anti-Desperdício
+
+* **Leitor Prioridade Retalhos:** Antes de liberar chapas ou barras virgens, o console verifica a lista de cortes e destaca sobras compatíveis já catalogadas no berço de retalhos (`offcutSalvagePriorityEnabled == true`).
+* **Retirada NFC da Biblioteca (`0 BCC`):** Vizinhos encostam o crachá NFC para emprestar furadeiras, torquímetros ou multímetros sem aluguel nem multa por atraso (`toolLibraryRentalFeeBcc == 0`).
+* **Barra de Segurança e Envelope Acústico:** Exibe PM2.5 (`<= 50 ug/m^3`), RMS de rolamento (`<= 1.800.000 ug_rms`), potência da baia (`<= 4.500.000 mW`), teto acústico (`<= 850 cB` dia / `<= 380 cB` noite) e eventual pausa de soneca Prioridade `950` do `Delta`.
+
+### 6.2 Esboço do Console de Oficina e Biblioteca
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/workshop-crib-console   [LAN OFFLINE]   [AR HEPA: 28 ug/m^3 OK]   |
++--------------------------------------+---------------------------------------+
+|  1. SEGURANCA E WATCH PREDITIVO      |  2. BERCO DE RETALHOS E MODALIDADE 6  |
+|  RMS Eixo    : 1.150.000 ug_rms OK   |  Rendimento  : 9.000 bp (>=8500) OK   |
+|  Potencia    : 3.200.000 mW     OK   |  Retalho 1o  : ATIVADO                |
+|  Acustica    : 780 cB (Dia<=850)OK   |  Fila Kintsugi: 4 Ativos (0 BCC)      |
+|  Soneca Delta: LIVRE                 |  Forno / Biofibra: ATIVO              |
+|  [CHECAR RETALHOS]   [PARADA E-STOP] |  [Catalogar Sobra] [Reparo R0_GUEST]  |
++--------------------------------------+---------------------------------------+
+|  3. BIBLIOTECA E COTA PESSOAL R0     |  4. FILA DE VETO ETICO 72 HORAS       |
+|  Aluguel / Multa  : 0 BCC (TRAVADO)  |  Janela Veto : >= 259.200 s (72 h)    |
+|  Reserva R0       : 1.875 bp    OK   |  Armas / Obsolescencia : BANIDAS      |
+|  Aptidao do No    : 8.650 bp    OK   |  Esquemas Abertos (L29): OBRIGATORIO  |
+|  [NFC EMPRESTIMO] [RESERVAR R0]      |  [Inspecionar BOM] [Acionar Veto]     |
++--------------------------------------+---------------------------------------+
+```

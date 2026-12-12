@@ -100,3 +100,64 @@ To protect neighborhood tool libraries, Repair Cafés, and multi-bay fabrication
 | **1. Domain B Neighborhood Tool Library & Repair Café ($N_p$ & `R0_GUEST`)** | **Unincorporated Nonprofit Association (`UUNAA Section 6`) & Statutory Right-to-Repair Exemptions:** Private member-to-member tool sharing and gratuitous community repair sanctuary under Good Samaritan / non-commercial mutual-aid shields. | **Comodato Gratuito (Arts. 579 a 585 do Código Civil — Lei 10.406/2002) & Associação Civil (Art. 5º, XVIII da CF/88):** Empréstimo gratuito de coisas não fungíveis entre associados e mutirão de assistência comunitária sem natureza mercantil (`ICMS`/`ISS` isentos no ato não-mercantil). |
 | **2. Domain A Multi-Bay Fabrication & Retrofit Guild ($N_s$)** | **Worker / Producer Cooperative (`IRC Subchapter T`) + `OSHA 1910.212` Machine Guarding Compliance:** Hardware dual-key interlocks (`Pillar II BBS+`) and `< 5 ms` E-Stop contactors exceed statutory machine-guarding standards. | **Ato Cooperativo (Lei 5.764/1971 Art. 79 e Lei 12.690/2012) + Conformidade Integral `NR-10` e `NR-12`:** Os intertravamentos criptográficos de dupla chave (`Cenário Capa`), relés de segurança de duplo canal (`< 5 ms`) e exaustão monitorada de particulados cumprem e superam os requisitos técnicos de segurança em máquinas e equipamentos (`NR-12`). |
 | **3. Physical Workshop Land, Heavy Iron & Tool Endowment** | **Community Land Trust (`CLT`) & Perpetual Purpose Trust (`PPT`):** Holds land, heavy CNCs, and the Tool Library inventory under an anti-enclosure covenant (enforced at Gate 2 of `NodeDecommissionIntent`). | **Termo Territorial Coletivo (`TTC — Lei 13.465/2017`) & Patrimônio de Afetação Inalienável:** Blinda o galpão, o maquinário pesado e o acervo da Biblioteca de Ferramentas contra especulação imobiliária ou apropriação privada em caso de dissolução do nó. |
+
+
+---
+
+## 5. `v3.5` Stage I Hardware Bill of Materials (Predictive Spindle Watch, HEPA Cyclone, Offcut Crib & Tool-Library Console)
+
+All Stage I shop-floor instrumentation in Scenario Alpha is rugged, open-schematic, locally maintainable, and physically enforces air quality, vibration safety, and acoustic civility:
+
+| Subsystem | Stage I Open/COTS Hardware | Key Safety / Circular Spec | Boundary |
+| :--- | :--- | :--- | :--- |
+| **Predictive Spindle Bearing Watch** | `IIS3DWB` 3-axis MEMS vibration sensor bolted to spindle housing + local integer RMS DSP + DIN contactor relay | Triggers safe retract and maintenance lock if vibration exceeds `1,800,000 ug_rms` (`FAB-01`) | CNC / Lathe Bay (`R2`) |
+| **HEPA Cyclone Dust Extraction Node** | `SPS30` optical PM2.5 particulate sensor + two-stage steel cyclone + H13 HEPA cartridge blower + automatic blast gates | Holds shop air `<= 50 ug/m^3` (`bayDustMaxUgPerM3 <= 50`) with automated blower boost (`FAB-02`) | Wood / Composite Bay (`R2`) |
+| **Offline *Workshop Crib Console*** | Dust-sealed 10.3" E-Ink terminal + `ATECC608A` NFC tool-library dock + local RISC-V/ARM host + barcode/QR offcut scanner | Serves `/l6/alpha/workshop-crib-console`, `0 BCC` tool checkout, `>= 1,500 bp` `R0` slot booking, and 72h ethical veto queue | Shop Entry (`R2`) |
+| **Indexed Offcut Crib & Metrology Rack** | Cantilever sheet/bar rack with stenciled bin IDs + optical thickness gauge + open-hardware BOM label printer | Enforces `offcutSalvagePriorityEnabled == true` and `>= 8,500 bp` material yield across parametric cuts | Crib Bay (`R2`) |
+| **Modality 6 Kiln & Bio-Fiber Press Controller** | Dual Type-K thermocouple kiln controller + SSR interlock + mechanical thermal fuse + electric hydraulic bio-fiber press | Safely fires `Chi` borosilicate glass, `Gamma`/`Zeta` ceramics, and living-fiber composites within `<= 4,500,000 mW` bay ceiling | Kiln Alcove (`R2`) |
+
+---
+
+## 6. Québec (`FR-CA`) Right-to-Repair (*Loi 29*), Industrial Safety, Maker Co-op & Privacy Carapace
+
+In Québec, Scenario Alpha locks its right-to-repair, anti-obsolescence, shop-floor safety, and zero-fee tool-library invariants into statutory Layer 7 instruments maintained via `Scenario Epsilon`:
+
+1. **Statutory Right-to-Repair & Anti-Obsolescence (**Loi 29**, `RLRQ c. P-40.1`):** Québec's groundbreaking **Loi 29** (*Loi protégeant les consommateurs contre l'obsolescence programmée et favorisant la durabilité, la réparabilité et l'entretien des biens*, amending the *Loi sur la protection du consommateur*, `RLRQ c. P-40.1`) directly backs Scenario Alpha's *Kintsugi* repair-first ethic (`kintsugiRepairFirstEnabled == true`), `weaponsAndPlannedObsolescenceBanned == true`, and `rightToRepairOpenSchematicRequired == true`—compelling spare-parts availability, repair documentation, and standard-tool serviceability against proprietary manufacturer lock-in.
+2. **Shop Dust, Noise & Machine Safety (`CNESST` / `RSST` `RLRQ c. S-2.1, r. 13`):** Dust extraction (`<= 50 ug/m^3` HEPA), predictive bearing lockouts (`<= 1,800,000 ug_rms`), lockout-tagout (*cadenassage*), and acoustic ceilings (`<= 850 cB` day) meet and exceed Québec's *Règlement sur la santé et la sécurité du travail (`RSST`)* enforced by the *CNESST*.
+3. **Non-Profit Tool-Library & Maker Co-op Shield (`RLRQ c. C-67.2`):** Tool-library lending (`toolLibraryRentalFeeBcc == 0`) and community fabrication bays operate legally as a non-profit *Coopérative de solidarité* (`RLRQ c. C-67.2`) or OBNL *Atelier communautaire* with mutualized civil liability waivers and clear open-source hardware licensing (`CERN-OHL-S-v2` / `GPLv3`).
+4. **Electrical & Kiln Code Compliance (`CSA C22.1`):** High-draw `<= 4.5 kW` bay circuits, kiln SSR interlocks, and ground-fault protection conform to the *Code de construction du Québec — Chapitre V Électricité* (`CSA C22.1`).
+5. **Personal `R0` Creative Privacy (*Loi 25*):** Protects personal hobby project files and tool borrowing histories from profiling or third-party disclosure under Québec's *Loi 25* (`RLRQ c. P-39.1`).
+
+---
+
+## 7. Real-World Fabrication & Tool-Library Operational Runbooks (`FAB-01`–`FAB-06`)
+
+### `FAB-01` — Spindle Bearing Vibration Exceeds `1,800,000 ug_rms` Mid-Batch
+1. **Trigger:** The `IIS3DWB` spindle sensor logs `1,940,000 ug_rms > 1,800,000` during a hardwood CNC pass.
+2. **Automated Action:** Controller commands a clean Z-axis safe retract, stops the spindle cleanly without snapping the bit, emits `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE`, and locks out heavy roughing cycles on `/l6/alpha/workshop-crib-console`.
+3. **Steward Recovery:** Maintenance stewards swap the spindle angular-contact bearings from crib spares, run a 60-second idle spin test (`<= 900,000 ug_rms`), and clear the maintenance latch.
+
+### `FAB-02` — PM2.5 Shop Dust Exceeds `50 ug/m^3` or `Delta` Priority `950` Nap Shield Fires
+1. **Trigger:** `SPS30` detects `58 ug/m^3` during MDF/hardwood sanding, OR `Scenario Delta` engages its Priority `950` nap-window acoustic shield.
+2. **Automated Action:** On dust excursion, the cyclone HEPA extractor ramps to 100% and pauses dust-generating routers until air drops `<= 35 ug/m^3`; on `Delta` nap preemption, `Zeta`'s Enveloping Node Hypervisor pauses loud spindle bays while keeping silent hand-tool and 3D-printer bays open.
+3. **Recovery:** Stewards shake down the cyclone bin, inspect the HEPA pre-filter, and resume noisy passes once the nap window clears.
+
+### `FAB-03` — 72-Hour Ethical Design Veto Raised Against Dual-Use / Surveillance / Planned-Obsolescence Blueprint
+1. **Trigger:** Any participant flags a newly submitted parametric BOM as weaponizable, covert surveillance hardware, or deliberately sealed/glued against repair.
+2. **Automated Action:** The blueprint enters a mandatory `>= 259,200 s` (`72 h`) fabrication freeze (`ethicalVetoWindowMinS >= 259200`).
+3. **Resolution:** If peer review confirms weaponization or intentional unrepairability, SHACL permanently rejects the artifact with `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`; if repairability is fixable, the author replaces glue/proprietary fasteners with modular screws/joinery (*Loi 29* compliant) and resubmits.
+
+### `FAB-04` — Non-Member Crisis Wheelchair / Mobility-Aid / Stove Repair Walk-In (`R0_GUEST`)
+1. **Trigger:** A neighbor without prior membership arrives with a broken wheelchair brake lever, walker joint, or winter stove latch.
+2. **Automated Action:** Issues `AnonymousRepairSanctuaryTicketV50` (`anonymousRepairSanctuaryFeeBcc == 0`), bumping the repair to the front of the *Kintsugi* bench and pulling matching aluminum/steel remnants from the offcut crib with zero intake interrogation.
+3. **Completion:** The mobility aid or appliance returns to safe service the same afternoon with open repair notes for future upkeep.
+
+### `FAB-05` — Offcut Crib First-Fit Nesting & Modality 6 Kiln / Living-Fiber Circular Batch
+1. **Trigger:** A neighborhood team schedules production of 6 *Kigumi* pantry shelves (`Gamma`), borosilicate assay vials (`Chi`), and mycelium/hemp planters.
+2. **Automated Action:** The parametric composer matches 70% of parts to indexed crib remnants first (`offcutSalvagePriorityEnabled == true`), logs `9,000 bp >= 8,500 bp` material yield, and batches ceramic/glass kiln firing to share thermal ramp energy (`glassCeramicBioFiberLoopActive == true`).
+3. **Completion:** Remaining offcuts `>= 400 cm^2` are stenciled back into the crib; sawdust goes directly to `Scenario Mu`/`Zeta` biochar composting vaults.
+
+### `FAB-06` — Attempt to Charge Tool-Library Late Fees or Abolish the `>= 1,500 bp` Personal `R0` Hobby Reserve
+1. **Trigger:** A scheduling proposal tries to introduce late-return fines (`toolLibraryRentalFeeBcc > 0`) or consume 100% of weekly bay hours for civic production, cutting personal creative `R0` slots below `1,500 bp`.
+2. **Automated Action:** SHACL validation (`alpha:ConvivialFabAndToolLibraryShape`) halts the commit immediately with `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`.
+3. **Resolution:** Tool lending remains `0 BCC` (handled via friendly neighbor reminder nudges from `Scenario Psi`), and at least `15%` (`>= 1,500 bp`) of weekly shop time remains protected for joyful, unscheduled personal `R0` tinkering and art (`Revel` bridge).

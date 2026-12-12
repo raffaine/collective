@@ -37,3 +37,19 @@ While the main [Scenario Alpha README](../README.md) presents the conceptual vis
 2. **Closed-World Boundary (`@vocab: null`):** Every Layer 6 intent payload rejects undeclared JSON-LD properties at the `col-gatewayd` boundary and pins an offline content-addressed `@context` (`Context_CID`).
 3. **Inviolable $R_0$ Creative Privacy & Pathway 4 Crisis Repair Sanctuary (`CCI-2`):** Off-peak `PersonalSlotIntent` bookings log zero artifact telemetry (recording only aggregate spindle exergy `J` and discrete tool-wear ticks), and walk-in non-member crisis repairs (`R0_GUEST`) execute immediately from the node's `1,500 bp` $R_0$ Material Stock Reserve without identity or credit gates.
 4. **Domain-Blind Enveloping Node Hypervisor Respect (`CCI-4`):** Both `AlphaFabShopNode` and `AlphaToolLibraryNode` obey outer physical boundary leases (`EnvelopingBoundaryLeaseV50`: acoustic `cB`, electrical `mW`, thermal `mK`, particulate `ng_m3`) while retaining internal sovereignty under the **Four Constitutional Pillars**.
+
+
+---
+
+## 4. `v3.5` Engineering Deep Dive Module Index
+
+Every detailed module in this directory has been upgraded to `v3.5` zero-float engineering depth:
+
+| Module | `v3.5` Engineering Upgrade | Canonical Artifacts |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §5 | Closed-world convivial fabrication, offcut crib, bearing/dust, and *Kintsugi*/Modality 6 SHACL locks | `ConvivialFabAndOffcutCribLedgerV50`, `KintsugiAndModality6CircularLedgerV50`, `alpha:ConvivialFabAndToolLibraryShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Closed-world (`@vocab: null`) 64-bit integer offcut yield, vibration, dust, and ethical veto audit intents | `ConvivialFabAndOffcutCribAuditIntent`, `ShopBearingDustAndEthicalVetoAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §6 | Dust-sealed offline shop-floor E-Ink console for NFC tool checkout, offcut crib, and live safety gauges | `/l6/alpha/workshop-crib-console` |
+| [04_governance_models.md](./04_governance_models.md) §6 | Exact integer stock-yield, bearing RMS, PM2.5 dust, personal `R0` reserve, and anti-weaponization proofs | `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`, `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §3 | Zero-float hardened fabrication suite + end-to-end offcut crib, safety & ethical veto BPMN 2.0 XML | `AlphaFabOffcutCribAndSafetyLoopProcess` (plus all 6 hardened `v3.3` workflows) |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Stage I `IIS3DWB`/`SPS30`/HEPA/NFC BOM, Québec **Loi 29** right-to-repair & `CNESST` carapace, and 6 runbooks | `FAB-01`–`FAB-06` |

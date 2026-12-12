@@ -1001,3 +1001,183 @@ alpha:GlassCeramicAndBioFiberFabricationShape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```
+
+
+---
+
+## 5. Aprofundamento de Engenharia `v3.5`: Travas SHACL de Mundo Fechado para Fabricação Convivial, Retalhos, Rolamento/Poeira e *Kintsugi*
+
+Para garantir matematicamente no Livro-Contábil que nenhuma oficina ou biblioteca de ferramentas reintroduza taxas de empréstimo, armamentos, obsolescência programada, operação sob poeira ou vibração inseguras, ou captura do tempo pessoal de criação `R0`, a versão `v3.5` vincula dois perfis de mundo fechado (`@vocab: null`) em inteiros de 64 bits (`ConvivialFabAndOffcutCribLedgerV50` e `KintsugiAndModality6CircularLedgerV50`) à forma canônica W3C `SHACL` (`alpha:ConvivialFabAndToolLibraryShape`).
+
+### 5.1 `ConvivialFabAndOffcutCribLedgerV50` e `KintsugiAndModality6CircularLedgerV50` (JSON-LD, Inteiros SI de 64 Bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "fabProfile": "alpha:fabProfile",
+    "circularProfile": "alpha:circularProfile",
+    "nodeId": "alpha:nodeId",
+    "toolLibraryRentalFeeBcc": { "@id": "alpha:toolLibraryRentalFeeBcc", "@type": "xsd:integer" },
+    "personalR0ReserveMinBp": { "@id": "alpha:personalR0ReserveMinBp", "@type": "xsd:integer" },
+    "ethicalVetoWindowMinS": { "@id": "alpha:ethicalVetoWindowMinS", "@type": "xsd:integer" },
+    "recursiveBlueprintMaxDepth": { "@id": "alpha:recursiveBlueprintMaxDepth", "@type": "xsd:integer" },
+    "spindleBearingMaxUgRms": { "@id": "alpha:spindleBearingMaxUgRms", "@type": "xsd:integer" },
+    "bayDustMaxUgPerM3": { "@id": "alpha:bayDustMaxUgPerM3", "@type": "xsd:integer" },
+    "bayPowerCeilingMw": { "@id": "alpha:bayPowerCeilingMw", "@type": "xsd:integer" },
+    "weaponsAndPlannedObsolescenceBanned": { "@id": "alpha:weaponsAndPlannedObsolescenceBanned", "@type": "xsd:boolean" },
+    "rightToRepairOpenSchematicRequired": { "@id": "alpha:rightToRepairOpenSchematicRequired", "@type": "xsd:boolean" },
+    "anonymousRepairSanctuaryFeeBcc": { "@id": "alpha:anonymousRepairSanctuaryFeeBcc", "@type": "xsd:integer" },
+    "offcutSalvagePriorityEnabled": { "@id": "alpha:offcutSalvagePriorityEnabled", "@type": "xsd:boolean" },
+    "kintsugiRepairFirstEnabled": { "@id": "alpha:kintsugiRepairFirstEnabled", "@type": "xsd:boolean" },
+    "glassCeramicBioFiberLoopActive": { "@id": "alpha:glassCeramicBioFiberLoopActive", "@type": "xsd:boolean" },
+    "nodeFitnessMinBp": { "@id": "alpha:nodeFitnessMinBp", "@type": "xsd:integer" },
+    "dayAcousticCeilingCb": { "@id": "alpha:dayAcousticCeilingCb", "@type": "xsd:integer" },
+    "nightAcousticCeilingCb": { "@id": "alpha:nightAcousticCeilingCb", "@type": "xsd:integer" }
+  },
+  "@id": "urn:collective:alpha:node:oficina-retalhos-01:v35-profile",
+  "@type": [
+    "alpha:ConvivialFabAndOffcutCribLedgerV50",
+    "alpha:KintsugiAndModality6CircularLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "fabProfile": {
+    "toolLibraryRentalFeeBcc": 0,
+    "personalR0ReserveMinBp": 1875,
+    "ethicalVetoWindowMinS": 259200,
+    "recursiveBlueprintMaxDepth": 8,
+    "spindleBearingMaxUgRms": 1150000,
+    "bayDustMaxUgPerM3": 28,
+    "bayPowerCeilingMw": 4500000,
+    "weaponsAndPlannedObsolescenceBanned": true,
+    "rightToRepairOpenSchematicRequired": true,
+    "anonymousRepairSanctuaryFeeBcc": 0
+  },
+  "circularProfile": {
+    "offcutSalvagePriorityEnabled": true,
+    "kintsugiRepairFirstEnabled": true,
+    "glassCeramicBioFiberLoopActive": true,
+    "nodeFitnessMinBp": 8650,
+    "dayAcousticCeilingCb": 850,
+    "nightAcousticCeilingCb": 380
+  }
+}
+```
+
+### 5.2 `alpha:ConvivialFabAndToolLibraryShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+
+alpha:ConvivialFabAndToolLibraryShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:ConvivialFabAndOffcutCribLedgerV50,
+                   alpha:KintsugiAndModality6CircularLedgerV50 ;
+    sh:closed false ;
+
+    # Travas Anti-Armamento, Direito ao Reparo e Biblioteca Gratuita
+    sh:property [
+        sh:path alpha:toolLibraryRentalFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: toolLibraryRentalFeeBcc deve ser 0."
+    ] ;
+    sh:property [
+        sh:path alpha:anonymousRepairSanctuaryFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: anonymousRepairSanctuaryFeeBcc deve ser 0."
+    ] ;
+    sh:property [
+        sh:path alpha:personalR0ReserveMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1500 ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: Reserva pessoal R0 da oficina deve ser >= 1500 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:ethicalVetoWindowMinS ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 259200 ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: Janela de veto etico pre-producao deve ser >= 259200 s (72 h)."
+    ] ;
+    sh:property [
+        sh:path alpha:weaponsAndPlannedObsolescenceBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: Armas e projetos de obsolescencia programada sao banidos."
+    ] ;
+    sh:property [
+        sh:path alpha:rightToRepairOpenSchematicRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE: Esquemas abertos e reparaveis sao obrigatorios."
+    ] ;
+
+    # Travas de Seguranca de Oficina, Rolamentos/Poeira e Circularidade
+    sh:property [
+        sh:path alpha:recursiveBlueprintMaxDepth ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 8 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Profundidade recursiva da planta deve ser <= 8."
+    ] ;
+    sh:property [
+        sh:path alpha:spindleBearingMaxUgRms ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 1800000 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Vibracao do rolamento do eixo deve ser <= 1800000 ug_rms."
+    ] ;
+    sh:property [
+        sh:path alpha:bayDustMaxUgPerM3 ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 50 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Poeira PM2.5 da oficina deve ser <= 50 ug/m^3."
+    ] ;
+    sh:property [
+        sh:path alpha:bayPowerCeilingMw ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 4500000 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Potencia eletrica da baia deve ser <= 4500000 mW."
+    ] ;
+    sh:property [
+        sh:path alpha:offcutSalvagePriorityEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Prioridade ao berco de retalhos deve permanecer ativa."
+    ] ;
+    sh:property [
+        sh:path alpha:kintsugiRepairFirstEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Fluxo Kintsugi de reparo em primeiro lugar deve permanecer ativo."
+    ] ;
+    sh:property [
+        sh:path alpha:glassCeramicBioFiberLoopActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Circuito Modalidade 6 vidro/ceramica/biofibra deve permanecer ativo."
+    ] ;
+    sh:property [
+        sh:path alpha:nodeFitnessMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Aptidao autopoietica do no deve ser >= 8000 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:dayAcousticCeilingCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 850 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Teto acustico diurno deve ser <= 850 cB."
+    ] ;
+    sh:property [
+        sh:path alpha:nightAcousticCeilingCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 380 ;
+        sh:message "SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE: Teto acustico noturno deve ser <= 380 cB."
+    ] .
+```

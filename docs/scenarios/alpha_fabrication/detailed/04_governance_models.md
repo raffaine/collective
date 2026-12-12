@@ -68,3 +68,36 @@ When an Alpha Workshop & Tool Library operates inside a multi-use building, subu
 2. **Slow-Path Layer 5/6 Restorative Jurisprudence & Semantic Diff Precedents:**
    * If a workshop repeatedly triggers evening acoustic throttles while trying to fulfill urgent wheelchair/bicycle repairs, the conflict is escalated to a **Two-Node Restorative Circle** (`Scenario Iota`) between the Workshop Stewards and neighboring residential stewards (`Scenario Zeta`).
    * The resolution compiles directly into an updated **Semantic Diff Precedent** on the `EnvelopingBoundaryLeaseV50`—for example, authorizing a $+1{,}200\,\mathrm{cB}$ acoustic insulation retrofit funded jointly by the settlement commons and shifting heavy roughing passes to `10:00–16:00` solar peak hours.
+
+
+---
+
+## 6. `v3.5` Exact 64-Bit Signed Integer Governance Proofs
+
+Every offcut material yield bound, predictive bearing vibration limit, HEPA PM2.5 threshold, personal `R0` creative reserve, and ethical design veto lock in Scenario Alpha executes strictly in 64-bit signed integer arithmetic.
+
+### 6.1 Offcut Crib Material Yield & Salvage Priority (`>= 8,500 bp`)
+
+Given raw sheet or stock area $A_{\text{stock}}$ ($\mathrm{cm}^2$), nested finished parts area $A_{\text{parts}}$ ($\mathrm{cm}^2$), and usable remnant area returned to the indexed offcut crib $A_{\text{remnant}}$ ($\mathrm{cm}^2$), exact integer stock utilization is:
+
+$$\eta_{\text{yield,bp}} = \left\lfloor \frac{(A_{\text{parts}} + A_{\text{remnant}}) \times 10000}{A_{\text{stock}}} \right\rfloor \ge 8500$$
+
+* **Worked Verification:** Standard plywood sheet $A_{\text{stock}} = 28800\,\mathrm{cm}^2$ (`120 × 240 cm`), nested joinery parts $A_{\text{parts}} = 21600\,\mathrm{cm}^2$, indexed remnant returned to crib $A_{\text{remnant}} = 4320\,\mathrm{cm}^2$:
+  $$\eta_{\text{yield,bp}} = \left\lfloor \frac{(21600 + 4320) \times 10000}{28800} \right\rfloor = 9000\,\mathrm{bp} \ge 8500\,\mathrm{bp} \quad (\text{PASS})$$
+
+### 6.2 Predictive Bearing RMS, HEPA PM2.5 Dust & `>= 1,500 bp` Personal `R0` Bay Reserve
+
+The shop-floor controller enforces three simultaneous integer envelope checks alongside the weekly personal `R0` creative reserve floor:
+
+$$a_{\text{rms}} \le 1800000\,\mu\mathrm{g}_{\text{rms}}, \qquad D_{\text{pm25}} \le 50\,\mu\mathrm{g/m}^3, \qquad P_{\text{bay}} \le 4500000\,\mathrm{mW}$$
+
+$$R_{\text{personal,bp}} = \left\lfloor \frac{H_{\text{personal}} \times 10000}{H_{\text{total}}} \right\rfloor \ge 1500$$
+
+* **Worked Verification:** Spindle reading $1150000 \le 1800000\,\mu\mathrm{g}_{\text{rms}}$, dust $28 \le 50\,\mu\mathrm{g/m}^3$, draw $3200000 \le 4500000\,\mathrm{mW}$, and `18` personal `R0` hours out of `96` weekly bay hours $\implies \lfloor 18 \times 10000 / 96 \rfloor = 1875\,\mathrm{bp} \ge 1500\,\mathrm{bp}$ (`PASS`).
+* Exceeding `1,800,000 ug_rms` or `50 ug/m^3` fires `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE` and executes safe spindle retract (`FAB-01`/`FAB-02`).
+
+### 6.3 72-Hour Ethical Design Veto, Right-to-Repair & Steward Anti-Capture Lock
+
+1. **Unamendable Ethical & Anti-Obsolescence Boundary:** `ethicalVetoWindowMinS >= 259200`, `weaponsAndPlannedObsolescenceBanned == true`, `rightToRepairOpenSchematicRequired == true`, and `toolLibraryRentalFeeBcc == 0`.
+2. **Bounded Recursion & Fitness Floor:** `recursiveBlueprintMaxDepth <= 8` and $\mathcal{F}_{\mathrm{alpha}} \ge 8000\,\mathrm{bp}$.
+3. **Steward Anti-Capture Quorum:** Workshop governance enforces $N_s > R_i(t) + 2$, ensuring no shop steward clique can abolish personal `R0` hobby time, monetize tool rentals, or bypass the 72-hour ethical veto (`SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`).

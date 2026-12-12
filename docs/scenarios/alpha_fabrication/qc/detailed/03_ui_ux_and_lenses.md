@@ -124,3 +124,37 @@ Dans la constellation de Couche 6, ***La Lentille de l'Atelier*** (`alpha_fabric
 ## 5. Compagnon hors-ligne d'auteur 3D : *Collective Alpha Studio* (Extension Blender v4.2+)
 
 Extension GPLv3 disponible dans [**`tools/blender_alpha_studio/`**](../../../../../tools/blender_alpha_studio/README.md) ([`BUILD_INSTRUCTIONS.md`](../../../../../tools/blender_alpha_studio/BUILD_INSTRUCTIONS.md)) permettant la modélisation paramétrique en entiers SI, la superposition de gabarits de caisses `Scénario Bêta`, la compilation visuelle d'arbres `AlphaWorkflowNodeTree` vers BPMN 2.0 XML (`col:zeroFloatVerified="true"`), la vérification `SHACL` sans flottant et l'exportation `SVG` avec ré-inventoriage des chutes.
+
+
+---
+
+## 6. Console hors ligne d'atelier et d'outillothèque `v3.5` (`/l6/alpha/workshop-crib-console`)
+
+Montée près du casier de chutes et du comptoir de prêt d'outils, `/l6/alpha/workshop-crib-console` fonctionne comme **terminal mural E-Ink / HTML5 statique étanche aux poussières** sur LAN local, reliant les nomenclatures paramétriques de *Collective Alpha Studio*, l'état prédictif des roulements, l'air HEPA et le prêt d'outils à `0 BCC` sans compte infonuagique.
+
+### 6.1 Commandes d'atelier et ergonomie anti-gaspillage
+
+* **Station priorité chutes :** Avant d'entamer un panneau ou une barre neuve, la console vérifie la liste de découpe et met en évidence les chutes compatibles déjà indexées (`offcutSalvagePriorityEnabled == true`).
+* **Prêt NFC d'outillothèque (`0 BCC`) :** Les voisins badgent leur jeton NFC pour emprunter perceuses, clés dynamométriques ou multimètres sans frais de location ni pénalité de retard (`toolLibraryRentalFeeBcc == 0`).
+* **Barre de sécurité et enveloppe acoustique :** Affiche PM2.5 (`<= 50 ug/m^3`), RMS roulement (`<= 1 800 000 ug_rms`), puissance de baie (`<= 4 500 000 mW`), plafond acoustique (`<= 850 cB` jour / `<= 380 cB` nuit) et toute pause sieste Priorité `950` de `Delta`.
+
+### 6.2 Maquette de la console d'atelier et d'outillothèque
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/workshop-crib-console   [LAN HORS LIGNE] [AIR HEPA: 28 ug/m^3 OK] |
++--------------------------------------+---------------------------------------+
+|  1. SECURITE ET VEILLE PREDICTIVE    |  2. CASIER DE CHUTES ET MODALITE 6    |
+|  RMS Broche  : 1 150 000 ug_rms OK   |  Rendement   : 9 000 bp (>=8500) OK   |
+|  Puissance   : 3 200 000 mW     OK   |  Chutes 1er  : ACTIVE                 |
+|  Acoustique  : 780 cB (Jour<=850)OK  |  File Kintsugi: 4 actifs (0 BCC)      |
+|  Sieste Delta: DEGAGE                |  Four / Biofibres: ACTIF              |
+|  [VERIFIER CHUTES]  [ARRET URGENCE]  |  [Indexer chute] [Reparation R0_GUEST]|
++--------------------------------------+---------------------------------------+
+|  3. OUTILLOTHEQUE ET RESERVE R0      |  4. FILE DE VETO ETHIQUE 72 HEURES    |
+|  Location / Retard: 0 BCC (BLOQUE)   |  Fenetre veto: >= 259 200 s (72 h)    |
+|  Reserve R0       : 1 875 bp    OK   |  Armes / Obsolescence  : INTERDITES   |
+|  Vigueur du noeud : 8 650 bp    OK   |  Schemas ouverts (L29) : OBLIGATOIRE  |
+|  [PRET NFC OUTIL] [RESERVER R0]      |  [Examiner BOM] [Lever un veto]       |
++--------------------------------------+---------------------------------------+
+```

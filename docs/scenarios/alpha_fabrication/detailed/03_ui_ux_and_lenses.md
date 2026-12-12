@@ -133,3 +133,37 @@ To lower the barrier for designing, inspecting, and locally forking Sovereign St
 * **Outliner $\leftrightarrow$ `RecursiveCompositeNodeV50` & `Scenario Beta` Transit Overlays:** Maps Blender Collections to multi-modal fabrication branches (`TIMBER_JOINERY_WOOD`, `CNC_METALWORKING`, `ADDITIVE_3D_POLYMER`, `TEXTILE_AND_BIOCOMPOSITE_ASSEMBLY`, `ELECTRONICS_MECHATRONICS`), evaluates 3-state poses (`Frame 0: Assembled`, `Frame 10: Exploded`, `Frame 20: Flat-Pack`) into exact integer `um`/`cm^3`/`mg` envelopes, and renders translucent wireframe overlays of `Scenario Beta` cargo containers (`CARGO_BIKE_EURO_TOTE_45KG`, `CARGO_BIKE_LONG_FLATPACK_60KG`, `ARTICULATED_TRIKE_TRAILER_180KG`).
 * **Visual BPMN 2.0 Node Editor (`AlphaWorkflowNodeTree`):** Compiles visual node graphs directly into executable Layer 4 BPMN 2.0 XML (`col:zeroFloatVerified="true"`, `col:daemon="col-execd"`, `col:daemon="col-telemetryd"`, `DEVELOPED_INTERMEDIATE` short-circuit gateways, and Tier 2 macro-substitutions) with bi-directional 3D part highlighting.
 * **Zero-Float `SHACL` Preflight & `VisualArtifactBundleV50` Export:** Quantizes craft inputs via the Edge SI Localizer, enforces `"stepAssetHostCamOnly": true` (`0 STEP` in `L1b` WASM, with an optional headless `build123d`/`FreeCAD` `.step` sidecar for host CAM), renders 1-bit `400×300` E-Ink assembly cards via Line Art / Freestyle, projects kerf-aware 2D `SVG` cut-sheets with `reCatalogedRemnantLotId` offcuts, and supports round-trip bioregional forking and Stage 5 **Substrate Drift Semantic Diff** red-highlight overlays.
+
+
+---
+
+## 6. `v3.5` Offline Workshop & Tool-Library Console (`/l6/alpha/workshop-crib-console`)
+
+Mounted directly beside the offcut crib rack and tool-library checkout bench, `/l6/alpha/workshop-crib-console` runs as a dust-sealed **E-Ink / static HTML5 wall terminal** over local LAN, linking *Collective Alpha Studio* parametric BOMs, predictive spindle health, HEPA dust safety, and `0 BCC` tool borrowing without any cloud account.
+
+### 6.1 Shop-Floor Controls & Anti-Waste Ergonomics
+
+* **Offcut-First Scan Dock:** Before releasing virgin sheet/bar stock, stewards scan an incoming parametric cut list; the console highlights matching remnants in the indexed offcut crib (`offcutSalvagePriorityEnabled == true`).
+* **Tool Library NFC Tap-Out (`0 BCC`):** Neighbors tap an NFC token to borrow drills, sewing motors, torque wrenches, or multimeter kits with zero rental fee and zero late-fee debt (`toolLibraryRentalFeeBcc == 0`).
+* **Live Safety & Nap-Envelope Bar:** Displays integer PM2.5 (`<= 50 ug/m^3`), bearing RMS (`<= 1,800,000 ug_rms`), bay draw (`<= 4,500,000 mW`), acoustic ceiling (`<= 850 cB` day / `<= 380 cB` night), and any active `Delta` Priority `950` nap pause.
+
+### 6.2 Workshop & Tool-Library Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/workshop-crib-console   [OFFLINE LAN]   [HEPA AIR: 28 ug/m^3 OK]  |
++--------------------------------------+---------------------------------------+
+|  1. SHOP SAFETY & PREDICTIVE WATCH   |  2. OFFCUT CRIB & MODALITY 6 CIRCULAR |
+|  Spindle RMS : 1,150,000 ug_rms OK   |  Stock Yield : 9,000 bp (>=8500) OK   |
+|  Bay Power   : 3,200,000 mW     OK   |  Offcut First: ENABLED                |
+|  Acoustics   : 780 cB (Day<=850)OK   |  Kintsugi Queue: 4 Active (0 BCC)     |
+|  Delta Nap   : CLEAR                 |  Kiln / Bio-Fiber Loop: ACTIVE        |
+|  [CUT LIST OFFCUT CHECK] [E-STOP]    |  [Log Remnant] [R0_GUEST Repair Pass] |
++--------------------------------------+---------------------------------------+
+|  3. TOOL LIBRARY & PERSONAL R0 BAY   |  4. 72H ETHICAL DESIGN VETO QUEUE     |
+|  Rental / Late Fee : 0 BCC (LOCKED)  |  Veto Window : >= 259,200 s (72 h)    |
+|  Personal R0 Reserve: 1,875 bp  OK   |  Weapons / Obsolescence : BANNED      |
+|  Autopoietic Fitness: 8,650 bp  OK   |  Open Schematics (Loi 29): REQUIRED   |
+|  [TAP NFC CHECKOUT] [BOOK R0 SLOT]   |  [Inspect Pending BOM] [Raise Veto]   |
++--------------------------------------+---------------------------------------+
+```

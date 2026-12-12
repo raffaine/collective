@@ -38,3 +38,19 @@ Alors que le [README principal du Scénario Alpha](../README.md) expose la visio
 2. **Frontière monde fermé (`@vocab: null`) :** Toute propriété JSON-LD non déclarée est rejetée à la bordure `col-gatewayd` avec épinglage hors-ligne d'un `Context_CID`.
 3. **Confidentialité créative en $R_0$ et sanctuaire Chemin 4 (`CCI-2`) :** Aucune télémétrie d'objet sur `PersonalSlotIntent` ; réserve matérielle de `1 500 bp` dédiée aux réparations d'urgence sans pièce d'identité (`R0_GUEST`).
 4. **Respect aveugle au domaine de l'hyperviseur de nœud enveloppant (`CCI-4`) :** Baux physiques stricts (`cB`, `mW`, `mK`, `ng_m3`) compatibles avec les ruelles vertes et bâtiments résidentiels montréalais.
+
+
+---
+
+## 4. Index des modules de l'approfondissement d'ingénierie `v3.5`
+
+Chaque module détaillé de ce répertoire a été porté au niveau d'ingénierie `v3.5` sans virgule flottante :
+
+| Module | Mise à niveau d'ingénierie `v3.5` | Artefacts canoniques |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §5 | Verrous SHACL en monde fermé pour fabrication conviviale, chutes, roulements/poussières et *Kintsugi*/Modalité 6 | `ConvivialFabAndOffcutCribLedgerV50`, `KintsugiAndModality6CircularLedgerV50`, `alpha:ConvivialFabAndToolLibraryShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intentions d'audit en entiers 64 bits (`@vocab: null`) pour chutes, vibrations, poussières et veto éthique | `ConvivialFabAndOffcutCribAuditIntent`, `ShopBearingDustAndEthicalVetoAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §6 | Console murale E-Ink étanche aux poussières pour prêt NFC, casier de chutes et jauges de sécurité | `/l6/alpha/workshop-crib-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Preuves entières de rendement matière, RMS roulements, PM2.5, réserve `R0` et verrou anti-armement | `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`, `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §3 | XML BPMN 2.0 sans virgule flottante sur toute la suite + boucle chutes, sécurité et veto éthique | `AlphaFabOffcutCribAndSafetyLoopProcess` (plus les 6 flux `v3.3` durcis) |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Nomenclature Stade I `IIS3DWB`/`SPS30`/HEPA/NFC, carapace **Loi 29** & `CNESST` québécoise et 6 procédures | `FAB-01`–`FAB-06` |

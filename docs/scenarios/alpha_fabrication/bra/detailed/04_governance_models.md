@@ -68,3 +68,36 @@ Quando uma Oficina & Biblioteca de Ferramentas Alfa opera dentro de um edifício
 2. **Via Lenta — Jurisprudência Restaurativa de Camada 5/6 & Precedentes de Diff Semântico:**
    * Se a oficina acionar repetidamente reduções acústicas vespertinas ao tentar concluir consertos urgentes de cadeiras de rodas ou bicicletas de carga, o atrito é encaminhado a um **Círculo Restaurativo entre Dois Nós** (`Cenário Iota`) reunindo os Guardiões da Oficina e os guardiões residenciais vizinhos (`Cenário Zeta`).
    * O acordo compila-se diretamente em um **Precedente de Diff Semântico** atualizado na concessão `EnvelopingBoundaryLeaseV50`—por exemplo, autorizando um retrofit de isolamento acústico de $+1.200\,\mathrm{cB}$ custeado pelo comum do bairro e concentrando passes pesados de desbaste na janela solar de pico (`10:00–16:00`).
+
+
+---
+
+## 6. Provas Exatas de Governança em Inteiros de 64 Bits com Sinal (`v3.5`)
+
+Cada limite de rendimento de retalhos, vibração preditiva de rolamento, poeira PM2.5 HEPA, reserva pessoal `R0` e trava de veto ético no Cenário Alfa executa no Livro-Contábil estritamente em aritmética inteira de 64 bits.
+
+### 6.1 Rendimento do Berço de Retalhos e Prioridade de Reaproveitamento (`>= 8.500 bp`)
+
+Dada a área da chapa ou barra bruta $A_{\text{stock}}$ ($\mathrm{cm}^2$), a área das peças encaixadas $A_{\text{parts}}$ ($\mathrm{cm}^2$) e a área de sobra aproveitável devolvida ao berço indexado $A_{\text{remnant}}$ ($\mathrm{cm}^2$), o rendimento inteiro exato é:
+
+$$\eta_{\text{yield,bp}} = \left\lfloor \frac{(A_{\text{parts}} + A_{\text{remnant}}) \times 10000}{A_{\text{stock}}} \right\rfloor \ge 8500$$
+
+* **Verificação Numérica:** Chapa padrão $A_{\text{stock}} = 28800\,\mathrm{cm}^2$ (`120 × 240 cm`), peças $A_{\text{parts}} = 21600\,\mathrm{cm}^2$, retalho catalogado $A_{\text{remnant}} = 4320\,\mathrm{cm}^2$:
+  $$\eta_{\text{yield,bp}} = \left\lfloor \frac{(21600 + 4320) \times 10000}{28800} \right\rfloor = 9000\,\mathrm{bp} \ge 8500\,\mathrm{bp} \quad (\text{APROVADO})$$
+
+### 6.2 RMS Preditivo de Rolamento, Poeira PM2.5 HEPA e Reserva Pessoal `R0` (`>= 1.500 bp`)
+
+O controlador de oficina aplica simultaneamente três envelopes inteiros junto ao piso semanal de reserva pessoal `R0`:
+
+$$a_{\text{rms}} \le 1800000\,\mu\mathrm{g}_{\text{rms}}, \qquad D_{\text{pm25}} \le 50\,\mu\mathrm{g/m}^3, \qquad P_{\text{bay}} \le 4500000\,\mathrm{mW}$$
+
+$$R_{\text{personal,bp}} = \left\lfloor \frac{H_{\text{personal}} \times 10000}{H_{\text{total}}} \right\rfloor \ge 1500$$
+
+* **Verificação Numérica:** Leitura de eixo $1150000 \le 1800000\,\mu\mathrm{g}_{\text{rms}}$, poeira $28 \le 50\,\mu\mathrm{g/m}^3$, carga $3200000 \le 4500000\,\mathrm{mW}$ e `18` horas pessoais `R0` em `96` horas semanais $\implies \lfloor 18 \times 10000 / 96 \rfloor = 1875\,\mathrm{bp} \ge 1500\,\mathrm{bp}$ (`APROVADO`).
+* Ultrapassar `1.800.000 ug_rms` ou `50 ug/m^3` dispara `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE` e retrai o eixo com segurança (`FAB-01`/`FAB-02`).
+
+### 6.3 Veto Ético de 72 Horas, Direito ao Reparo e Trava Anti-Captura
+
+1. **Fronteira Ética e Anti-Obsolescência Inalterável:** `ethicalVetoWindowMinS >= 259200`, `weaponsAndPlannedObsolescenceBanned == true`, `rightToRepairOpenSchematicRequired == true` e `toolLibraryRentalFeeBcc == 0`.
+2. **Recursão Limitada e Piso de Aptidão:** `recursiveBlueprintMaxDepth <= 8` e $\mathcal{F}_{\mathrm{alpha}} \ge 8000\,\mathrm{bp}$.
+3. **Quórum Anti-Captura:** A governança da oficina exige $N_s > R_i(t) + 2$, impedindo que qualquer grupo elimine a cota pessoal `R0`, cobre aluguel de ferramentas ou ignore o veto ético de 72 horas (`SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`).

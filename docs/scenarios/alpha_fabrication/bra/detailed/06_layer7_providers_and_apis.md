@@ -100,3 +100,64 @@ Para proteger bibliotecas comunitárias de ferramentas, Cafés de Reparo e guild
 | **1. Domínio B: Biblioteca Comunitária de Ferramentas & Café de Reparo ($N_p$ & `R0_GUEST`)** | **Comodato Gratuito (Arts. 579 a 585 do Código Civil — Lei 10.406/2002) & Associação Civil (Art. 5º, XVIII da CF/88):** Empréstimo gratuito de ferramentas não fungíveis entre associados e mutirão de assistência comunitária/santuário de reparo sem natureza mercantil (`ICMS`/`ISS` não incidentes sobre o comodato gratuito e auxílio mútuo). | **Unincorporated Nonprofit Association (`UUNAA Section 6`) & Isenções Estatutárias de Direito-ao-Reparo (*Right-to-Repair*):** Compartilhamento privado de ferramentas entre membros e santuário gratuito de reparo comunitário sob proteção de auxílio mútuo não-comercial. |
 | **2. Domínio A: Guilda de Fabricação Multi-Baia & Retrofit ($N_s$)** | **Ato Cooperativo (Lei 5.764/1971 Art. 79 e Lei 12.690/2012) + Conformidade Integral `NR-10` e `NR-12`:** Os intertravamentos criptográficos de dupla chave (`Cenário Capa`), relés de segurança de duplo canal (`< 5 ms`), proteções físicas intertravadas e exaustão monitorada de particulados cumprem e superam os requisitos técnicos de segurança em máquinas e equipamentos (`NR-12`). | **Cooperativa de Trabalho / Produção (`IRC Subchapter T`) + Conformidade `OSHA 1910.212` (*Machine Guarding*):** Intertravamentos físicos de dupla chave (`Pilar II BBS+`) e contatores de parada `< 5 ms` superam os padrões estatutários de proteção de máquinas. |
 | **3. Solo do Galpão, Maquinário Pesado & Patrimônio de Ferramentas** | **Termo Territorial Coletivo (`TTC — Lei 13.465/2017`) & Patrimônio de Afetação Inalienável:** Blinda o galpão, o maquinário pesado e o acervo da Biblioteca de Ferramentas contra especulação imobiliária ou apropriação privada em caso de dissolução do nó (aplicado no Portão 2 do `NodeDecommissionIntent`). | **Community Land Trust (`CLT`) & Perpetual Purpose Trust (`PPT`):** Mantém o solo, as CNCs pesadas e o inventário da Biblioteca de Ferramentas sob pacto anticercamento perpétuo. |
+
+
+---
+
+## 5. Lista de Materiais de Hardware Estágio I `v3.5` (Monitoramento de Rolamentos, Ciclone HEPA, Berço de Retalhos e Console da Biblioteca)
+
+Toda instrumentação de oficina Estágio I no Cenário Alfa é robusta, de esquema aberto, localmente reparável e garante qualidade do ar, segurança mecânica e civilidade acústica:
+
+| Subsistema | Hardware Estágio I Aberto/COTS | Especificação de Segurança / Circularidade | Fronteira |
+| :--- | :--- | :--- | :--- |
+| **Vigilância Preditiva de Rolamento** | Acelerômetro MEMS 3 eixos `IIS3DWB` no cabeçote + DSP RMS inteiro local + relé contator DIN | Aciona retração segura e trava de manutenção acima de `1.800.000 ug_rms` (`FAB-01`) | Baia CNC / Torno (`R2`) |
+| **Nó de Extração de Poeira Ciclone HEPA** | Sensor óptico PM2.5 `SPS30` + ciclone de aço em dois estágios + exaustor HEPA H13 + comportas automáticas | Mantém ar da oficina `<= 50 ug/m^3` (`bayDustMaxUgPerM3 <= 50`) com reforço automático (`FAB-02`) | Marcenaria / Compósitos (`R2`) |
+| **Console Offline de Oficina e Biblioteca** | Terminal E-Ink 10,3" vedado + leitor NFC `ATECC608A` + host LAN RISC-V/ARM + leitor QR de retalhos | Hospeda `/l6/alpha/workshop-crib-console`, empréstimo `0 BCC`, reserva `>= 1.500 bp` `R0` e fila de veto 72 h | Entrada Oficina (`R2`) |
+| **Berço Indexado de Retalhos e Metrologia** | Estante cantilever com caixas numeradas + medidor óptico de espessura + impressora aberta de etiquetas | Impõe `offcutSalvagePriorityEnabled == true` e rendimento `>= 8.500 bp` nos cortes | Baia Retalhos (`R2`) |
+| **Controlador Forno Modalidade 6 e Prensa Biofibra** | Controlador duplo termopar Tipo-K + intertravamento SSR + fusível térmico mecânico + prensa eletro-hidráulica | Queima borossilicato `Chi`, cerâmicas `Gamma`/`Zeta` e biofibras dentro de `<= 4.500.000 mW` | Alcova Forno (`R2`) |
+
+---
+
+## 6. Carapaça Jurídica do Quebec (`FR-CA`) para Direito ao Reparo (*Loi 29*), Segurança Fabril, Cooperativas e Privacidade
+
+No Quebec, o Cenário Alfa ancora suas invariantes de direito ao reparo, anti-obsolescência, segurança em oficina e biblioteca gratuita de ferramentas em instrumentos estatutários de Camada 7 via `Cenário Epsilon`:
+
+1. **Direito ao Reparo e Anti-Obsolescência (**Loi 29**, `RLRQ c. P-40.1`):** A pioneira **Loi 29** do Quebec (*Loi protégeant les consommateurs contre l'obsolescence programmée et favorisant la durabilité, la réparabilité et l'entretien des biens*, alterando a *Loi sur la protection du consommateur*, `RLRQ c. P-40.1`) respalda diretamente a ética *Kintsugi* do Alfa (`kintsugiRepairFirstEnabled == true`), `weaponsAndPlannedObsolescenceBanned == true` e `rightToRepairOpenSchematicRequired == true` — exigindo disponibilidade de peças, manuais de reparo e uso de ferramentas padronizadas.
+2. **Poeira, Ruído e Segurança de Máquinas (`CNESST` / `RSST` `RLRQ c. S-2.1, r. 13`):** Extração HEPA (`<= 50 ug/m^3`), bloqueio preditivo de rolamentos (`<= 1.800.000 ug_rms`), *cadenassage* e tetos acústicos (`<= 850 cB` dia) cumprem e superam o *RSST* fiscalizado pela *CNESST*.
+3. **Escudo de Biblioteca de Ferramentas e Cooperativa Maker (`RLRQ c. C-67.2`):** O empréstimo gratuito (`toolLibraryRentalFeeBcc == 0`) e as oficinas comunitárias operam como *Coopérative de solidarité* sem fins lucrativos (`RLRQ c. C-67.2`) ou OBNL com licenciamento de hardware livre (`CERN-OHL-S-v2` / `GPLv3`).
+4. **Conformidade Elétrica e de Fornos (`CSA C22.1`):** Circuitos de `<= 4,5 kW`, intertravamentos SSR e proteção diferencial atendem ao *Code de construction du Québec — Chapitre V Électricité* (`CSA C22.1`).
+5. **Privacidade Criativa Pessoal `R0` (*Loi 25*):** Protege arquivos de projetos pessoais e históricos de empréstimo contra perfilamento sob a *Loi 25* (`RLRQ c. P-39.1`).
+
+---
+
+## 7. Manuais Operacionais de Campo de Fabricação e Biblioteca de Ferramentas (`FAB-01`–`FAB-06`)
+
+### `FAB-01` — Vibração do Rolamento do Eixo Excede `1.800.000 ug_rms` no Meio do Lote
+1. **Gatilho:** O sensor `IIS3DWB` registra `1.940.000 ug_rms > 1.800.000` durante usinagem CNC em madeira dura.
+2. **Ação Automatizada:** O controlador executa retração limpa no eixo Z, para o fuso sem quebrar a fresa, emite `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE` e bloqueia cortes pesados em `/l6/alpha/workshop-crib-console`.
+3. **Recuperação:** Guardiões substituem os rolamentos de contato angular com peças de estoque, validam giro em vazio (`<= 900.000 ug_rms`) e liberam a trava.
+
+### `FAB-02` — Poeira PM2.5 Excede `50 ug/m^3` ou Escudo de Soneca Prioridade `950` do `Delta` Dispara
+1. **Gatilho:** `SPS30` mede `58 ug/m^3` durante lixamento, OU o `Cenário Delta` aciona seu escudo acústico de soneca Prioridade `950`.
+2. **Ação Automatizada:** Em excesso de poeira, o ciclone HEPA acelera a 100% e pausa tupias até cair `<= 35 ug/m^3`; na soneca do `Delta`, o Hipervisor do `Zeta` pausa baias ruidosas mantendo abertas ferramentas manuais silenciosas e impressoras 3D.
+3. **Recuperação:** Guardiões esvaziam o balde do ciclone, verificam o pré-filtro HEPA e retomam após a liberação da soneca.
+
+### `FAB-03` — Veto Ético de 72 Horas Acionado Contra Projeto Armamentista, de Vigilância ou Obsolescência Programada
+1. **Gatilho:** Qualquer participante sinaliza uma planta paramétrica como armamentista, hardware de vigilância oculta ou colada propositalmente contra reparo.
+2. **Ação Automatizada:** O projeto entra em congelamento obrigatório de `>= 259.200 s` (`72 h`, `ethicalVetoWindowMinS >= 259200`).
+3. **Resolução:** Confirmado armamento ou obsolescência deliberada, o SHACL rejeita permanentemente no Livro-Contábil com `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`; se for apenas questão de reparabilidade, o autor troca colas por parafusos/encaixes (*Loi 29*) e reenvia.
+
+### `FAB-04` — Reparo Emergencial de Cadeira de Rodas, Andador ou Fogão para Não-Membro (`R0_GUEST`)
+1. **Gatilho:** Um vizinho sem cadastro chega com freio de cadeira de rodas quebrado, junta de andador solta ou trava de fogão danificada.
+2. **Ação Automatizada:** Emite `AnonymousRepairSanctuaryTicketV50` (`anonymousRepairSanctuaryFeeBcc == 0`), priorizando o reparo na bancada *Kintsugi* com retalhos de alumínio/aço do berço sem triagem invasiva.
+3. **Conclusão:** O equipamento volta ao uso seguro na mesma tarde com notas abertas de manutenção.
+
+### `FAB-05` — Encaixe Prioritário em Retalhos e Lote Circular Modalidade 6 (Forno / Biofibras)
+1. **Gatilho:** Uma equipe de bairro agenda 6 prateleiras *Kigumi* (`Gamma`), frascos de borossilicato (`Chi`) e vasos de micélio/cânhamo.
+2. **Ação Automatizada:** O compositor paramétrico casa 70% das peças com sobras catalogadas (`offcutSalvagePriorityEnabled == true`), registra rendimento `9.000 bp >= 8.500 bp` e agrupa a queima de vidro/cerâmica para compartilhar calor (`glassCeramicBioFiberLoopActive == true`).
+3. **Conclusão:** Sobras `>= 400 cm^2` retornam etiquetadas ao berço; serragem segue para câmaras de biochar `Mu`/`Zeta`.
+
+### `FAB-06` — Tentativa de Cobrar Multas na Biblioteca de Ferramentas ou Suprimir a Reserva Pessoal `R0` (`>= 1.500 bp`)
+1. **Gatilho:** Uma proposta tenta cobrar multas por atraso (`toolLibraryRentalFeeBcc > 0`) ou ocupar 100% das horas da oficina com produção cívica, derrubando horários criativos `R0` abaixo de `1.500 bp`.
+2. **Ação Automatizada:** O SHACL (`alpha:ConvivialFabAndToolLibraryShape`) bloqueia imediatamente com `SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`.
+3. **Resolução:** O empréstimo segue em `0 BCC` (com lembretes gentis via `Cenário Psi`) e ao menos `15%` (`>= 1.500 bp`) das horas semanais permanecem livres para criação pessoal e arte (`Folia` / *Revel*).

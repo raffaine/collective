@@ -54,3 +54,36 @@ Pour offrir aux nouveaux arrivants (`R_i(0) = 0`) une voie concrète et non mon�
 ### Jurisprudence spatiale à deux vitesses (Montréal / ruelle verte / triplex)
 1. **Voie rapide Couche 2 (`< 10 ms`) :** Plafond acoustique `<= 8 500 cB` le jour (`08 h–18 h`), `<= 5 000 cB` en soirée (`18 h–22 h`) et `<= 3 800 cB` la nuit (`22 h–08 h`) ; alimentation `4 500 000 mW` (ou `15 000 000 mW` Stade 3) sur bus `48V CC` avec îlotage `< 16 ms` en cas de verglas ; poussières `PM2,5/PM10 <= 50 000 ng/m³` verrouillées par pressostat de dépoussiéreur (`>= 1 200 Pa`).
 2. **Voie lente Couche 5/6 (Justice réparatrice *Équijustice* et Diffs sémantiques) :** Tout conflit récurrent avec les logements voisins (`Scénario Zêta`) passe par un cercle de médiation communautaire (`Scénario Psi` / *Équijustice*) qui compile un précédent exécutable (ex. financement collectif de panneaux acoustiques `+1 200 cB` et report des passes d'ébauche entre `10 h 00` et `16 h 00`).
+
+
+---
+
+## 5. Preuves exactes de gouvernance en entiers 64 bits signés (`v3.5`)
+
+Chaque borne de rendement des chutes, limite prédictive de vibration des roulements, seuil de poussières PM2.5 HEPA, réserve créative personnelle `R0` et verrou de veto éthique du Scénario Alpha s'exécute dans Le Grand Livre Thermodynamique strictement en arithmétique entière 64 bits.
+
+### 5.1 Rendement du casier de chutes et priorité au réemploi (`>= 8 500 bp`)
+
+Étant données la surface brute de panneau $A_{\text{stock}}$ ($\mathrm{cm}^2$), la surface des pièces imbriquées $A_{\text{parts}}$ ($\mathrm{cm}^2$) et la surface de chute réutilisable indexée au casier $A_{\text{remnant}}$ ($\mathrm{cm}^2$), le rendement entier exact vaut :
+
+$$\eta_{\text{yield,bp}} = \left\lfloor \frac{(A_{\text{parts}} + A_{\text{remnant}}) \times 10000}{A_{\text{stock}}} \right\rfloor \ge 8500$$
+
+* **Vérification numérique :** Panneau standard $A_{\text{stock}} = 28800\,\mathrm{cm}^2$ (`120 × 240 cm`), pièces $A_{\text{parts}} = 21600\,\mathrm{cm}^2$, chute répertoriée $A_{\text{remnant}} = 4320\,\mathrm{cm}^2$ :
+  $$\eta_{\text{yield,bp}} = \left\lfloor \frac{(21600 + 4320) \times 10000}{28800} \right\rfloor = 9000\,\mathrm{bp} \ge 8500\,\mathrm{bp} \quad (\text{CONFORME})$$
+
+### 5.2 RMS prédictif des roulements, poussières PM2.5 HEPA et réserve personnelle `R0` (`>= 1 500 bp`)
+
+Le contrôleur d'atelier applique simultanément trois enveloppes entières ainsi que le plancher hebdomadaire de créneaux personnels `R0` :
+
+$$a_{\text{rms}} \le 1800000\,\mu\mathrm{g}_{\text{rms}}, \qquad D_{\text{pm25}} \le 50\,\mu\mathrm{g/m}^3, \qquad P_{\text{bay}} \le 4500000\,\mathrm{mW}$$
+
+$$R_{\text{personal,bp}} = \left\lfloor \frac{H_{\text{personal}} \times 10000}{H_{\text{total}}} \right\rfloor \ge 1500$$
+
+* **Vérification numérique :** Broche à $1150000 \le 1800000\,\mu\mathrm{g}_{\text{rms}}$, poussières $28 \le 50\,\mu\mathrm{g/m}^3$, puissance $3200000 \le 4500000\,\mathrm{mW}$ et `18` heures personnelles `R0` sur `96` heures hebdomadaires $\implies \lfloor 18 \times 10000 / 96 \rfloor = 1875\,\mathrm{bp} \ge 1500\,\mathrm{bp}$ (`CONFORME`).
+* Tout dépassement de `1 800 000 ug_rms` ou `50 ug/m^3` émet `SCHEMA_VIOLATION_SHOP_SAFETY_OR_DUST_ENVELOPE` et déclenche un retrait sécuritaire de broche (`FAB-01`/`FAB-02`).
+
+### 5.3 Veto éthique de 72 heures, droit à la réparation et verrou anti-capture
+
+1. **Frontière éthique et anti-obsolescence inaltérable :** `ethicalVetoWindowMinS >= 259200`, `weaponsAndPlannedObsolescenceBanned == true`, `rightToRepairOpenSchematicRequired == true` et `toolLibraryRentalFeeBcc == 0`.
+2. **Récursion bornée et vigueur minimale :** `recursiveBlueprintMaxDepth <= 8` et $\mathcal{F}_{\mathrm{alpha}} \ge 8000\,\mathrm{bp}$.
+3. **Quorum anti-capture :** La gouvernance d'atelier impose $N_s > R_i(t) + 2$, empêchant toute clique d'abolir les créneaux personnels `R0`, de facturer le prêt d'outils ou de contourner le veto éthique de 72 heures (`SCHEMA_VIOLATION_WEAPONS_OR_PLANNED_OBSOLESCENCE`).
