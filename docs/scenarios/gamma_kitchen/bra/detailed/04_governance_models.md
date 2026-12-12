@@ -41,3 +41,34 @@ O Cenário Gama demonstra como duas comunidades de ofício distintas—**(B) A G
    * **Via Lenta (*Semantic Diff*):** Compila precedentes de horário e direção de vento (`10:00–14:00`) para manejo das caixas de larvas `BSFL` e reviramento de composto.
 2. **Domínio A — O Envelope da Cozinha Térrea (`Hipervisor Predial`):**
    * Impõe $\le 6.800\,\mathrm{cB}$ no preparo diurno / $\le 4.500\,\mathrm{cB}$ na madrugada dos padeiros (`04:30–06:30`), alimentador de $6.000.000\,\mathrm{mW}$ e recuperação hidrônica $+4.500\,\mathrm{mK}$.
+
+
+---
+
+## 4. Provas Exatas de Governança em Inteiros de 64 Bits com Sinal (`v3.5`)
+
+Cada reserva de despensa de 90 dias, piso incondicional `R0_GUEST`, limite térmico de higiene, teto de umidade contra micotoxinas e selo de solo vivo no Cenário Gama executa no Livro-Contábil estritamente em aritmética inteira de 64 bits.
+
+### 4.1 Reserva Hermética de 90 Dias e Piso de Refeições Abertas `R0_GUEST` (`>= 1.000 bp`)
+
+Dadas as quilocalorias secas armazenadas $E_{\text{larder,kcal}}$ para $N_{\text{diners}}$ moradores à base de $2200\,\mathrm{kcal/dia}$, mais os pratos abertos `R0_GUEST` $M_{\text{guest}}$ sobre $M_{\text{total}}$ refeições diárias:
+
+$$D_{\text{larder}} = \left\lfloor \frac{E_{\text{larder,kcal}}}{N_{\text{diners}} \times 2200} \right\rfloor \ge 90\,\mathrm{dias}, \qquad R_{\text{guest,bp}} = \left\lfloor \frac{M_{\text{guest}} \times 10000}{M_{\text{total}}} \right\rfloor \ge 1000$$
+
+* **Verificação Numérica:** Com $N_{\text{diners}} = 120$, $E_{\text{larder,kcal}} = 26400000\,\mathrm{kcal}$, $M_{\text{guest}} = 18$ e $M_{\text{total}} = 150$:
+  $$D_{\text{larder}} = \left\lfloor \frac{26400000}{264000} \right\rfloor = 100\,\mathrm{dias} \ge 90\,\mathrm{dias}, \qquad R_{\text{guest,bp}} = \left\lfloor \frac{180000}{150} \right\rfloor = 1200\,\mathrm{bp} \ge 1000\,\mathrm{bp} \quad (\text{APROVADO})$$
+
+### 4.2 Janela Térmica de Higiene (`74 °C` / `60 °C` / `<= 4 °C`) e Teto de Umidade de Grãos (`<= 1.200 bp`)
+
+Cada cuba de serviço e silo seco satisfaz continuamente quatro inequações inteiras:
+
+$$T_{\text{core}} \ge 347150\,\mathrm{mK}, \qquad T_{\text{hot}} \ge 333150\,\mathrm{mK}, \qquad T_{\text{cold}} \le 277150\,\mathrm{mK}, \qquad H_{\text{grain,bp}} \le 1200\,\mathrm{bp}$$
+
+* **Verificação Numérica:** Cocção central `349.150 mK` (`76,0 °C`), quente `337.150 mK` (`64,0 °C`), câmara fria `276.150 mK` (`+3,0 °C`), umidade `1.080 bp` (`10,8% <= 12,0%`) (`APROVADO`).
+* Qualquer desvio térmico encaminha a cuba com segurança à bioconversão BSFL (`FOOD-04`); umidade acima de `1.200 bp` aciona a recirculação solar dessecante (`FOOD-03`).
+
+### 4.3 Nutrição Incondicional, Selo de Solo Vivo e Trava Anti-Captura
+
+1. **Zero Barreiras à Comida:** `unconditionalMealFeeBcc == 0`, `allergenBbs64MaskActive == true` e `parallelPlantBasedParityActive == true`.
+2. **Solo Vivo e Integridade Agroecológica:** `silvopastureMinRestDays >= 35`, `humanEdibleGrainFedMg == 0`, `syntheticPesticideUg == 0`, `coverCropLivingSoilSealed == true` e $\mathcal{F}_{\mathrm{gamma}} \ge 8000\,\mathrm{bp}$.
+3. **Quórum Anti-Captura:** A governança de cozinha e horta exige $N_s > R_i(t) + 2$, impedindo qualquer grupo de cobrar por refeições, relaxar segurança de alérgenos, aplicar agrotóxicos ou abandonar solo descoberto (`SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN` / `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`).

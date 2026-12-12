@@ -37,3 +37,192 @@ Operando sobre o motor ontológico de 6 etapas do Cenário Zero e os invariantes
 * **Invariantes `SHACL` do Manejo Humanitário Integral, *Feijoada Completa* & Peixes de Biomas Fluviais/Marítimos (`agro:HumaneNoseToTailAndBiomeFishHarvestShape`):** Valida para `HumaneNoseToTailAndBiomeFishHarvestIntent` e `HumaneSilvopastureNoseToTailAndEthicalLeatherMontageV50`: arquétipo `biomeProteinArchetype` (`NOSE_TO_TAIL_FEIJOADA_SILVOPASTURE` | `RIVER_BIOME_PIRARUCU_TAMBAQUI_PIRAO` | `MARITIME_BIOME_MOQUECA_BIVALVE_LIONFISH` | `PASTORAL_GOAT_SHEEP_RABBIT_FOWL`), proibição de confinamento CAFO `cafoFactoryConfinementBanned == true`, `humanEdibleGrainFedMg == 0`, barreira inviolável de animais companheiros `companionAnimalFoodOrHideUseBanned == true`, abatedouro móvel no pasto sem transporte estressante `zeroLiveHaulSlaughterhouseTransportVerified == true` e `mobileOnPastureAbattoirUsed == true`, rodízio sazonal antitrauma (`Cenário Sigma`, `antiTraumaSeasonalRotationVerified == true`), aproveitamento integral `wholeAnimalNoseToTailUtilizationBp >= 9500`, separação pluralista por padrão nas lentes e cubas `GN 1/1` (`dietaryPluralismSeparateTrackVerified == true`, ex.: *Feijoada Vegana* paralela) e destinação integral do quinto quarto e couros/peles de peixe para o `Cenário Ni`, `Alfa`, `Lambda` e `Mi` (`fifthQuarterZeroWasteRoutedVerified == true`).
 
 *(O pacote completo `context_gamma_agro_hearth_v32.jsonld` e as formas declarativas `shacl_gamma_dual_domain_v32.jsonld` para ambos os domínios encontram-se na [Seção 3 da especificação em inglês](../../detailed/01_identities_and_ontologies.md)).*
+
+
+---
+
+## 3. Aprofundamento de Engenharia `v3.5`: Travas SHACL de Mundo Fechado para Cozinha Comunitária, Despensa de 90 Dias, Alérgenos `BBS+` e Agroecologia Keyline
+
+Para garantir matematicamente no Livro-Contábil que nenhuma cozinha comunitária ou horta agroecológica reintroduza barreiras de acesso à comida, manutenção térmica insegura, grãos com risco de micotoxinas, desvio de grãos comestíveis para ração, agrotóxicos sintéticos ou solo exposto, a versão `v3.5` vincula dois perfis de mundo fechado (`@vocab: null`) em inteiros de 64 bits (`CommunalHearthAndLarderLedgerV50` e `KeylineAgroecologyAndBsflLedgerV50`) à forma canônica W3C `SHACL` (`gamma:CommunalHearthAndKeylineAgroecologyShape`).
+
+### 3.1 `CommunalHearthAndLarderLedgerV50` e `KeylineAgroecologyAndBsflLedgerV50` (JSON-LD, Inteiros SI de 64 Bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "gamma": "https://w3id.org/collective/v1/gamma#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "hearthProfile": "gamma:hearthProfile",
+    "agroecologyProfile": "gamma:agroecologyProfile",
+    "nodeId": "gamma:nodeId",
+    "unconditionalMealFeeBcc": { "@id": "gamma:unconditionalMealFeeBcc", "@type": "xsd:integer" },
+    "r0GuestMealReserveMinBp": { "@id": "gamma:r0GuestMealReserveMinBp", "@type": "xsd:integer" },
+    "larderReserveMinDays": { "@id": "gamma:larderReserveMinDays", "@type": "xsd:integer" },
+    "aflatoxinMoistureCeilingBp": { "@id": "gamma:aflatoxinMoistureCeilingBp", "@type": "xsd:integer" },
+    "allergenBbs64MaskActive": { "@id": "gamma:allergenBbs64MaskActive", "@type": "xsd:boolean" },
+    "hearthMaxAcousticCb": { "@id": "gamma:hearthMaxAcousticCb", "@type": "xsd:integer" },
+    "hearthPowerCeilingMw": { "@id": "gamma:hearthPowerCeilingMw", "@type": "xsd:integer" },
+    "thermalPasteurizeCoreTempMk": { "@id": "gamma:thermalPasteurizeCoreTempMk", "@type": "xsd:integer" },
+    "hotHoldMinTempMk": { "@id": "gamma:hotHoldMinTempMk", "@type": "xsd:integer" },
+    "coldLarderMaxTempMk": { "@id": "gamma:coldLarderMaxTempMk", "@type": "xsd:integer" },
+    "parallelPlantBasedParityActive": { "@id": "gamma:parallelPlantBasedParityActive", "@type": "xsd:boolean" },
+    "silvopastureMinRestDays": { "@id": "gamma:silvopastureMinRestDays", "@type": "xsd:integer" },
+    "humanEdibleGrainFedMg": { "@id": "gamma:humanEdibleGrainFedMg", "@type": "xsd:integer" },
+    "syntheticPesticideUg": { "@id": "gamma:syntheticPesticideUg", "@type": "xsd:integer" },
+    "coverCropLivingSoilSealed": { "@id": "gamma:coverCropLivingSoilSealed", "@type": "xsd:boolean" },
+    "humaneNoseToTailZeroWasteActive": { "@id": "gamma:humaneNoseToTailZeroWasteActive", "@type": "xsd:boolean" },
+    "nodeFitnessMinBp": { "@id": "gamma:nodeFitnessMinBp", "@type": "xsd:integer" }
+  },
+  "@id": "urn:collective:gamma:node:cozinha-comum-01:v35-profile",
+  "@type": [
+    "gamma:CommunalHearthAndLarderLedgerV50",
+    "gamma:KeylineAgroecologyAndBsflLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrGammaHearthCommons01",
+  "hearthProfile": {
+    "unconditionalMealFeeBcc": 0,
+    "r0GuestMealReserveMinBp": 1200,
+    "larderReserveMinDays": 100,
+    "aflatoxinMoistureCeilingBp": 1080,
+    "allergenBbs64MaskActive": true,
+    "hearthMaxAcousticCb": 640,
+    "hearthPowerCeilingMw": 5400000,
+    "thermalPasteurizeCoreTempMk": 349150,
+    "hotHoldMinTempMk": 337150,
+    "coldLarderMaxTempMk": 276150,
+    "parallelPlantBasedParityActive": true
+  },
+  "agroecologyProfile": {
+    "silvopastureMinRestDays": 42,
+    "humanEdibleGrainFedMg": 0,
+    "syntheticPesticideUg": 0,
+    "coverCropLivingSoilSealed": true,
+    "humaneNoseToTailZeroWasteActive": true,
+    "nodeFitnessMinBp": 8850
+  }
+}
+```
+
+### 3.2 `gamma:CommunalHearthAndKeylineAgroecologyShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix gamma: <https://w3id.org/collective/v1/gamma#> .
+
+gamma:CommunalHearthAndKeylineAgroecologyShape
+    a sh:NodeShape ;
+    sh:targetClass gamma:CommunalHearthAndLarderLedgerV50,
+                   gamma:KeylineAgroecologyAndBsflLedgerV50 ;
+    sh:closed false ;
+
+    # Travas de Nutricao Incondicional e Privacidade de Alergenos
+    sh:property [
+        sh:path gamma:unconditionalMealFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN: unconditionalMealFeeBcc deve ser 0."
+    ] ;
+    sh:property [
+        sh:path gamma:r0GuestMealReserveMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1000 ;
+        sh:message "SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN: Reserva aberta R0_GUEST de refeicoes deve ser >= 1000 bp."
+    ] ;
+    sh:property [
+        sh:path gamma:allergenBbs64MaskActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN: Mascara BBS+ desvinculavel de 64 bits de alergenos deve permanecer ativa."
+    ] ;
+    sh:property [
+        sh:path gamma:parallelPlantBasedParityActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN: Paridade paralela de panela vegetal deve permanecer ativa."
+    ] ;
+
+    # Travas de Higiene Termica, Despensa 90d e Solo Vivo
+    sh:property [
+        sh:path gamma:larderReserveMinDays ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 90 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Reserva hermetica da despensa deve ser >= 90 dias."
+    ] ;
+    sh:property [
+        sh:path gamma:aflatoxinMoistureCeilingBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 1200 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Umidade de graos/mandioca deve permanecer <= 1200 bp (12,0%)."
+    ] ;
+    sh:property [
+        sh:path gamma:thermalPasteurizeCoreTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 347150 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Temperatura central de coccao deve ser >= 347150 mK (74,0 C)."
+    ] ;
+    sh:property [
+        sh:path gamma:hotHoldMinTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 333150 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Piso de manutencao a quente deve ser >= 333150 mK (60,0 C)."
+    ] ;
+    sh:property [
+        sh:path gamma:coldLarderMaxTempMk ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 277150 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Teto da camara fria deve ser <= 277150 mK (+4,0 C)."
+    ] ;
+    sh:property [
+        sh:path gamma:hearthMaxAcousticCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 680 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Envelope acustico da cozinha deve ser <= 680 cB."
+    ] ;
+    sh:property [
+        sh:path gamma:hearthPowerCeilingMw ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 6000000 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Potencia da cozinha deve permanecer <= 6000000 mW."
+    ] ;
+    sh:property [
+        sh:path gamma:silvopastureMinRestDays ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 35 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Descanso rotacional de silvipastagem deve ser >= 35 dias."
+    ] ;
+    sh:property [
+        sh:path gamma:humanEdibleGrainFedMg ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Graos comestiveis desviados para BSFL/racao devem ser 0 mg."
+    ] ;
+    sh:property [
+        sh:path gamma:syntheticPesticideUg ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Aplicacao de agrotoxicos sinteticos deve ser 0 ug."
+    ] ;
+    sh:property [
+        sh:path gamma:coverCropLivingSoilSealed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Portao 4 coverCropLivingSoilSealed deve permanecer verdadeiro."
+    ] ;
+    sh:property [
+        sh:path gamma:humaneNoseToTailZeroWasteActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Aproveitamento integral humanitario do quinto quarto deve permanecer ativo."
+    ] ;
+    sh:property [
+        sh:path gamma:nodeFitnessMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Aptidao autopoietica do no deve ser >= 8000 bp."
+    ] .
+```

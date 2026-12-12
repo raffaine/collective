@@ -74,3 +74,37 @@ Exibe o recebimento das caixas `GN 1/1` vindas d'***O Sítio Vivo / Homestead***
 
 * **Observatório de Evolução em Duplo Domínio (`/l6/gamma/evolution`):** Apresenta lado a lado as provas canário de $10.000\text{ ticks}$ no **Oasis (`Camada 1b`, `0x01`)** para o **Nó de Cultivo** ($\mathcal{F}_{\mathrm{cultivation}} = 9.480\,\mathrm{bp}$, carbono orgânico do solo $4{,}2\% \to 5{,}8\%$, autonomia hídrica $96{,}0\%$, sementes crioulas $98{,}0\%$, queda de $D_{\mathrm{agro}}: 46\% \to 9\%$) e para o **Nó da Cozinha** ($\mathcal{F}_{\mathrm{hearth}} = 9.520\,\mathrm{bp}$, reserva local de despensa de $110\text{ dias} \ge 90\text{ dias}$, queda de $D_{\mathrm{alimento}}: 54\% \to 18\%$).
 * **Lente de Descomissionamento em 6 Portões (`/l6/gamma/decommission`):** Impõe a **Selagem do Solo Vivo com Adubação Verde (`coverCropLivingSoilSealed == true`)** e replicação $r \ge 3$ das sementes crioulas ao descomissionar um Nó de Cultivo, e a **Transição de 100% dos Comensais / Hóspedes do Caminho 4** e **Transferência Zero-Aterro da Despensa** ao descomissionar um Nó da Cozinha.
+
+
+---
+
+## 6. Console Offline de Cozinha, Despensa e Passe de Alérgenos `v3.5` (`/l6/gamma/hearth-pantry-console`)
+
+Montado sobre o passa-pratos de inox e a porta da despensa seca, `/l6/gamma/hearth-pantry-console` opera como **display mural E-Ink / HTML5 estático IP65 à prova de respingos** em LAN local — entregando segurança térmica ao vivo, proteção desvinculável de alérgenos `BBS+` de 64 bits e hospitalidade incondicional a `0 BCC` sem caixa registradora nem pedido de documento.
+
+### 6.1 Ergonomia de Serviço, Alérgenos e Controles Sem Barreiras
+
+* **Leitor Desvinculável de Alérgenos `BBS+` 64 Bits:** Comensais encostam cartão pessoal ou tocam ícone colorido (amendoim, frutos do mar, glúten, lácteos, soja) sem revelar nome nem prontuário (`allergenBbs64MaskActive == true`); o console destaca cubas `GN 1/1` seguras e a panela gêmea vegana paralela (`parallelPlantBasedParityActive == true`).
+* **Faixa Ao Vivo PT1000 e Umidade de Grãos:** Exibe cocção central (`>= 347.150 mK` / `74 °C`), manutenção a quente (`>= 333.150 mK` / `60 °C`), câmara fria (`<= 277.150 mK` / `+4 °C`) e umidade hermética dos grãos (`<= 1.200 bp` / `12,0%`).
+* **Contador de Pratos Abertos `R0_GUEST`:** Mostra em tempo real a reserva aberta (`>= 1.000 bp`) servida incondicionalmente a qualquer pessoa com fome a `0 BCC` (`unconditionalMealFeeBcc == 0`).
+
+### 6.2 Esboço do Console de Cozinha, Despensa e Alérgenos
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/gamma/hearth-pantry-console  [LAN IP65 OFFLINE]   [REFEICAO: 0 BCC]     |
++--------------------------------------+---------------------------------------+
+|  1. HIGIENE TERMICA E ALERGENOS      |  2. DESPENSA 90 DIAS E R0_GUEST       |
+|  Coccao Core: 349.150 mK (76,0 C) OK |  Reserva Desp.  : 100 d (>=90 d)  OK  |
+|  Quente     : 337.150 mK (64,0 C) OK |  Umidade Graos  : 1.080 bp (<=1200)OK |
+|  Camara Fria: 276.150 mK (+3,0 C) OK |  Pratos R0_GUEST: 18 / 150 (1.200 bp) |
+|  Mascara BBS+ 64-bit : ATIVA         |  Panela Vegana  : PARALELA PRONTA     |
+|  [LER MASCARA BBS+] [REG. TEMP CUBA] |  [SERVIR R0_GUEST] [VENT. DESSEC.]    |
++--------------------------------------+---------------------------------------+
+|  3. AGROECOLOGIA KEYLINE E BSFL      |  4. ENVELOPE COZINHA E CALOR RESIDUAL |
+|  Descanso Pasto  : 42 d (>=35 d) OK  |  Potencia Fogao : 5.400.000 mW  OK    |
+|  Grao p/ BSFL    : 0 mg (TRAVADO)    |  Acustica       : 640 cB (<=680)OK    |
+|  Agrotoxico Sint.: 0 ug (TRAVADO)    |  Calor -> Zeta  : +4.500 mK ATIVO     |
+|  Solo Vivo Selado: COBERTURA OK      |  Aptidao do No  : 8.850 bp (>=8000)   |
++--------------------------------------+---------------------------------------+
+```

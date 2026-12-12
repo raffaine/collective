@@ -125,3 +125,37 @@ Le Scénario Gamma dessert son métabolisme agroculinaire en double domaine au m
 
 * **Observatoire d'évolution en double domaine (`/l6/gamma/evolution`) :** Affiche côte à côte les preuves du canari hivernal (`-25 °C`) et estival sur `10 000 ticks` dans **Oasis (`Couche 1b`, `0x01`)** pour le **Nœud de Culture** ($\mathcal{F}_{\mathrm{cultivation}} = 9\,480\,\mathrm{bp}$, carbone organique du sol `4,2 %` $\to$ `5,8 %`, autonomie pluviale/eaux grises `96,0 %`, semences patrimoniales `98,0 %`, $D_{\mathrm{agro}}: 46\,\% \to 9\,\%$) et le **Nœud de Cuisine** ($\mathcal{F}_{\mathrm{hearth}} = 9\,520\,\mathrm{bp}$, réserve de caveau et garde-manger `110 jours >= 90 jours`, $D_{\mathrm{food}}: 54\,\% \to 18\,\%$, autonomie de micro-réseau `48V CC` avec îlotage `< 16 ms`).
 * **Lentille de fermeture en 6 portes (`/l6/gamma/decommission`) :** Affiche la liste de contrôle dédiée à chaque domaine — imposant le **semis du couvert végétal hivernal (`coverCropLivingSoilSealed == true`)** et la réplication `r >= 3` des semences du patrimoine lors de la mise en jachère d'une parcelle, et le **transfert intégral des convives / invités Chemin 4 et du levain/caveau sans déchet** lors de la fermeture ou fusion d'une cuisine.
+
+
+---
+
+## 6. Console hors ligne de cuisine, garde-manger et passe-allergènes `v3.5` (`/l6/gamma/hearth-pantry-console`)
+
+Montée au-dessus du passe-plat en inox et de la porte du garde-manger sec, `/l6/gamma/hearth-pantry-console` fonctionne comme **écran mural E-Ink / HTML5 statique IP65 étanche aux éclaboussures** sur LAN local — assurant hygiène thermique en direct, protection d'allergènes `BBS+` 64 bits non corrélable et hospitalité inconditionnelle à `0 BCC` sans caisse ni contrôle d'identité.
+
+### 6.1 Ergonomie de service, allergènes et hospitalité sans barrière
+
+* **Lecteur non corrélable d'allergènes `BBS+` 64 bits :** Les convives badgent leur carte personnelle ou touchent un pictogramme couleur (arachides, crustacés, gluten, produits laitiers, soya) sans révéler nom ni dossier médical (`allergenBbs64MaskActive == true`) ; le passe met en évidence les bacs `GN 1/1` sûrs et la marmite jumelle végétalienne (`parallelPlantBasedParityActive == true`).
+* **Bandeau en direct PT1000 et humidité des grains :** Affiche la cuisson à cœur (`>= 347 150 mK` / `74 °C`), le maintien au chaud (`>= 333 150 mK` / `60 °C`), la chambre froide (`<= 277 150 mK` / `+4 °C`) et l'humidité hermétique des grains (`<= 1 200 bp` / `12,0 %`).
+* **Compteur de bols ouverts `R0_GUEST` :** Indique en temps réel la réserve ouverte (`>= 1 000 bp`) servie inconditionnellement à toute personne affamée à `0 BCC` (`unconditionalMealFeeBcc == 0`).
+
+### 6.2 Maquette de la console de cuisine, garde-manger et allergènes
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/gamma/hearth-pantry-console  [LAN IP65 HORS LIGNE]  [REPAS : 0 BCC]     |
++--------------------------------------+---------------------------------------+
+|  1. HYGIENE THERMIQUE ET ALLERGENES  |  2. GARDE-MANGER 90 J ET R0_GUEST     |
+|  Cuisson C. : 349 150 mK (76,0 C) OK |  Reserve Larder : 100 j (>=90 j)  OK  |
+|  Chaud      : 337 150 mK (64,0 C) OK |  Humidite Grains: 1 080 bp (<=1200)OK |
+|  Froid      : 276 150 mK (+3,0 C) OK |  Bols R0_GUEST  : 18 / 150 (1 200 bp) |
+|  Masque BBS+ 64 bits : ACTIF         |  Marmite Vegane : PARALLELE PRETE     |
+|  [LIRE MASQUE BBS+] [NOTER T BAC]    |  [SERVIR R0_GUEST] [VENT. DESHYD.]    |
++--------------------------------------+---------------------------------------+
+|  3. AGROECOLOGIE KEYLINE ET BSFL     |  4. ENVELOPPE CUISINE ET CHALEUR      |
+|  Repos Paturage : 42 j (>=35 j) OK   |  Puissance Four : 5 400 000 mW  OK    |
+|  Grains -> BSFL : 0 mg (BLOQUE)      |  Acoustique     : 640 cB (<=680)OK    |
+|  Pesticide Sint.: 0 ug (BLOQUE)      |  Chaleur -> Zeta: +4 500 mK ACTIF     |
+|  Sol Vivant     : COUVERT OK         |  Vigueur Noeud  : 8 850 bp (>=8000)   |
++--------------------------------------+---------------------------------------+
+```

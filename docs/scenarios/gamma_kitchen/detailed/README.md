@@ -33,3 +33,19 @@ This `detailed/` directory provides the executable engineering blueprints for **
 | **[04_governance_models.md](./04_governance_models.md)** | Multi-Scale Governance Models Across Cultivation & Hearth Nodes | • Unified voice $V_i(t) = 1 + R_i(t)$ inside $N_{s,\mathrm{cult}}$ (Cultivation Guild) and $N_{s,\mathrm{hearth}}$ (Dual-Loop Bakery) + stoichiometric peering between gardens and kitchens<br>• Hard Trophic & Agro-Ecological Invariants (`human_edible_grain_fed_mg == 0`, `syntheticPesticideUg == 0`, 100% open-pollinated *sementes crioulas*)<br>• Enveloping Hypervisor Two-Speed Jurisprudence for **Garden Plot Envelopes** and **Ground-Floor Hearth Envelopes** |
 | **[05_bpmn_workflows.md](./05_bpmn_workflows.md)** | Deterministic Layer 4 BPMN 2.0 Workflows (`col-execd`) | • `wf_gamma_cultivation_and_hearth_genesis_v32.bpmn` (Dual-Domain Turnkey Seeding & Stoichiometric Pairing)<br>• `wf_gamma_bed_to_pot_cascade_v32.bpmn` (Keyline Harvest in GN 1/1 Crates $\to$ 3-Tier Oven Cascade $\to$ Bigelow $F_0$ $\to$ BSFL/Compost Return)<br>• `wf_gamma_dual_domain_evolution_v32.bpmn` & `wf_gamma_dual_domain_decommission_v32.bpmn` |
 | **[06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md)** | Layer 7 Interfaces, LoRa/PID Retrofits, Seed Sovereignty & Legal Armor | • Stage I$\to$II LoRa soil-moisture / solar drip irrigation retrofits & open PID oven retrofits (`D7`)<br>• Bulk rock-dust/mineral, heritage seed & Gastronorm `GN 1/1` wholesale `GPO` APIs<br>• Cottage-food / farmers' market & Brazilian **`PNAE`/`PAA (Lei 11.947/2009)`** + **`Selo ARTE`** + **`PRONAF Agroecologia`** bill-zeroing ($\Phi_t \to 0$)<br>• Right-to-Garden, **`Lei de Sementes Crioulas (Lei 10.711/2003)`**, **`PNAPO / Orgânicos (Lei 10.831/2003)`**, & **`Lei das Cozinhas Solidárias (Lei 14.628/2023)`** armor |
+
+
+---
+
+## 3. `v3.5` Engineering Deep Dive Module Index
+
+Every detailed module in this directory has been upgraded to `v3.5` zero-float engineering depth:
+
+| Module | `v3.5` Engineering Upgrade | Canonical Artifacts |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §4 | Closed-world communal hearth, 90-day larder, `BBS+` allergen, and Keyline/BSFL SHACL locks | `CommunalHearthAndLarderLedgerV50`, `KeylineAgroecologyAndBsflLedgerV50`, `gamma:CommunalHearthAndKeylineAgroecologyShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §6 | Closed-world (`@vocab: null`) 64-bit integer hearth, thermal, grain-moisture, and Keyline audit intents | `CommunalHearthAndLarderAuditIntent`, `KeylinePastureBsflAndSoilAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §6 | Splashproof offline E-Ink pass console with `BBS+` allergen badges and live thermal/larder gauges | `/l6/gamma/hearth-pantry-console` |
+| [04_governance_models.md](./04_governance_models.md) §4 | Exact integer 90-day larder, `>= 1,000 bp` `R0_GUEST`, thermal/moisture, and living-soil proofs | `SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN`, `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | End-to-end zero-float hearth, allergen, thermal, and living-soil BPMN 2.0 XML loop | `GammaHearthAgroecologyAndLarderLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §3–§5 | Stage I hearth/PT1000/vault/BSFL BOM, Québec `MAPAQ`/`CPTAQ`/`B-3.1` carapace, and 6 runbooks | `FOOD-01`–`FOOD-06` |

@@ -50,3 +50,65 @@ Both **Domain B (The Cultivation Node)** and **Domain A (The Hearth & Bakery Nod
 | :--- | :--- | :--- |
 | **Cultivation Node: Right-to-Garden, Seed Sovereignty & Participatory Organic Certification (`OCS`/`SPG`)** | • **US / Global:** State **Right-to-Garden** & Urban Agriculture acts + **Open Source Seed Initiative (`OSSI`) Pledge** + USDA Small-Flock / Non-Commercial Silvopasture exemptions<br>• **Brazil (`bra/`):** **`Lei de Sementes — Salvaguarda das Sementes Crioulas (Art. 2º, XVI e Art. 8º, § 3º da Lei Federal nº 10.711/2003 — livre troca e multiplicação de sementes crioulas entre agricultores familiares/tradicionais)`** + **`Lei dos Orgânicos e Certificação Participativa OCS/SPG (Lei 10.831/2003 e Decreto 6.323/2007)`** + **`PNAPO (Decreto 7.794/2012)`** + **`IPTU Verde / Tema 174 STJ (ITR Agroecológico)`** | Hardware-signed `AgroPastoralBatchAttestation` logs (`humanEdibleGrainFedMg == 0`, `syntheticPesticideAndHerbicideUg == 0`, $\ge 30\text{-day}$ pasture rest) provide tamper-proof audit trails for Participatory Organic Guarantee Systems (`SPG`/`OCS`) without paying corporate certifier rents. |
 | **Hearth Node: Private Food-Club, *Cozinha Solidária* & Dietary Privacy (`zeroOutboundDietaryProfileVerified`)** | • **US / Global:** **UUNAA Section 6** private food club + **Good Samaritan Food Donation Act (`42 U.S.C. § 1791`)**<br>• **Brazil (`bra/`):** **`Lei das Cozinhas Solidárias (Lei Federal nº 14.628/2023)`** + **`RDC ANVISA nº 49/2013`** + **`Lei 14.016/2020`** + **`LGPD (Art. 11 da Lei 13.709/2018)`** | Proves at **Decommission Gate 5** that internal meal sharing is non-commercial mutual aid (`domesticCareTokenMinting == 0`) and that zero household dietary or seed-saver identity tables ever crossed `l6_l7.sock`. |
+
+
+---
+
+## 3. `v3.5` Stage I Hardware Bill of Materials (Splashproof Hearth Console, PT1000 Loggers, Hermetic Larder & BSFL/Keyline Kit)
+
+All Stage I kitchen and agroecological hardware in Scenario Gamma is washdown-rated, repairable, offline-first, and eliminates food waste and pesticide dependency:
+
+| Subsystem | Stage I Open/COTS Hardware | Key Food-Safety / Ecological Spec | Boundary |
+| :--- | :--- | :--- | :--- |
+| **Splashproof Hearth & Allergen Pass Console** | IP65 stainless-framed 10.3" E-Ink wall screen + `ATECC608A` NFC `BBS+` allergen pad + offline RISC-V/ARM host | Serves `/l6/gamma/hearth-pantry-console`, `0 BCC` open-bowl tracking, and unlinkable 64-bit allergen masks | Kitchen Pass (`R2`) |
+| **Multi-Probe PT1000 Thermal Logger** | Food-grade 316L stainless piercing probe + hot-well & cold-larder PT1000 loggers + local audible alarm | Verifies `>= 347,150 mK` (`74 °C`) core, `>= 333,150 mK` (`60 °C`) hot-hold, and `<= 277,150 mK` (`+4 °C`) cold larder | Prep / Larder (`R2`) |
+| **90-Day Hermetic Solar-Desiccant Grain Vault** | Food-grade HDPE/stainless oxygen-barrier drums + capacitive moisture probes + solar silica-gel desiccant fan | Maintains `>= 90` days dry calories at `<= 1,200 bp` (`12.0%`) moisture against aflatoxin (`FOOD-03`) | Dry Larder (`R2`) |
+| **`6.0 kW` Induction & Flue Waste-Heat Loop** | Commercial 3-zone induction range + stainless flue/hood coil heat-exchanger feeding `Zeta` bathhouse preheat | Holds `<= 6,000,000 mW` power and `<= 680 cB` acoustics while exporting `+4,500 mK` waste heat | Hearth Bay (`R2`) |
+| **BSFL Bioconversion & Keyline Soil Kit** | Self-harvesting vented Black Soldier Fly Larvae ramp bin + Irrometer soil tensiometers + portable solar electric-net paddock fencing | Converts scraps (`humanEdibleGrainFedMg == 0`), enforces `>= 35 d` pasture rest and `coverCropLivingSoilSealed == true` | Courtyard / Farm (`R2`/`R3`) |
+| **Standardized `GN 1/1` Stainless Tiffin Fleet** | Stackable 304 stainless `GN 1/1` pans, color-coded allergen lids (dedicated vegan/allergen-free sets), and `Beta` insulated crates | Eliminates single-use takeout packaging across `Beta` cargo-trike delivery loops | Circulation (`R2`) |
+
+---
+
+## 4. Québec (`FR-CA`) Food Hygiene (`MAPAQ`), Agricultural Land (`CPTAQ`), Humane Harvest & Solidarity Co-op Carapace
+
+In Québec, Scenario Gamma anchors communal nourishment, 90-day larders, and Keyline agroecology directly into statutory Layer 7 frameworks maintained via `Scenario Epsilon`:
+
+1. **Food Hygiene & Allergen Safety (*MAPAQ* — `RLRQ c. P-29`):** Communal kitchens operate under Québec's *Loi sur les produits alimentaires* (`RLRQ c. P-29`) and *Règlement sur les aliments*, pairing mandatory *MAPAQ* *Hygiène et salubrité alimentaires* training for kitchen stewards with deterministic `74 °C` core / `60 °C` hot-hold / `4 °C` cold-larder logs and strict allergen cross-contact isolation.
+2. **Permanent Farmland Protection (*CPTAQ* — `RLRQ c. P-41.1`):** Peri-urban Keyline agroforestry and rotational silvopasture leverage Québec's *Loi sur la protection du territoire et des activités agricoles* (`CPTAQ`, `RLRQ c. P-41.1`) alongside `FUS` land trusts (`Zeta`) to shield fertile living soil permanently from suburban sprawl.
+3. **Humane Silvopasture & Inspected Nose-to-Tail Harvest (`RLRQ c. B-3.1` & *MAPAQ* Abattoirs):** Ethical animal husbandry and fifth-quarter nose-to-tail traditions (*Tourtière*, *Cretons*, *Feijoada Completa* alongside parallel vegan twins) comply strictly with *Loi sur le bien-être et la sécurité de l'animal* (`RLRQ c. B-3.1`) and *MAPAQ*-inspected provincial abattoir / traceability rules (`humaneNoseToTailZeroWasteActive == true`).
+4. **Community Dining & CSA Solidarity Co-op (`RLRQ c. C-67.2`):** Shared kitchens and urban-rural farm baskets structure legally as a non-profit *Coopérative de solidarité* (`RLRQ c. C-67.2`) or OBNL *Cuisine collective* (aligned with Québec's *Regroupement des cuisines collectives — RCCQ*), keeping meals `0 BCC` internally (`unconditionalMealFeeBcc == 0`).
+5. **Unlinkable Dietary Privacy (*Loi 25*):** Protects diners' allergies and dietary needs via zero-identity 64-bit `BBS+` masks (`allergenBbs64MaskActive == true`) under Québec's *Loi 25* (`RLRQ c. P-39.1`).
+
+---
+
+## 5. Real-World Communal Hearth & Agroecology Operational Runbooks (`FOOD-01`–`FOOD-06`)
+
+### `FOOD-01` — Unannounced Hungry Walk-In or Family Arrives During Dinner Rush (`R0_GUEST`)
+1. **Trigger:** An unaffiliated neighbor or traveling family walks into the communal dining room during evening service.
+2. **Automated Action:** Stewards serve hot bowls immediately from the `>= 1,000 bp` standing `R0_GUEST` reserve at `0 BCC` (`unconditionalMealFeeBcc == 0`), checking allergens via tactile color cards with zero ID prompt and zero means-testing.
+3. **Follow-Up:** Diners are welcome to eat in peace, take a stainless tiffin for the road, or join washing-up purely if they wish (`domesticCareTokenMinting == 0` spirit).
+
+### `FOOD-02` — 64-Bit `BBS+` Allergen Mask Flags Severe Peanut / Shellfish / Gluten Guest at the Pass
+1. **Trigger:** A diner taps an unlinkable `BBS+` allergen card carrying severe anaphylaxis bits on `/l6/gamma/hearth-pantry-console`.
+2. **Automated Action:** The pass lights up the verified allergen-free `GN 1/1` pans and dedicated color-coded ladle set, routing the order to the cross-contact-free parallel twin station (`parallelPlantBasedParityActive == true`) without recording civil identity or health records.
+3. **Completion:** Two kitchen stewards double-check the tray label before handoff.
+
+### `FOOD-03` — Grain / Cassava Larder Moisture Climbs Above `1,200 bp` (`12.0%`) in Humid Weather
+1. **Trigger:** Capacitive drum probe logs `1,260 bp > 1,200 bp` during a humid summer week.
+2. **Automated Action:** Fires `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`, energizes the solar-desiccant recirculation loop to dry the vault back `<= 1,100 bp`, and places a hold tag on milling that bin.
+3. **Steward Recovery:** Stewards run a rapid aflatoxin lateral-flow strip before reopening the vault for sourdough or cassava flour milling.
+
+### `FOOD-04` — Cold-Larder Fridge Drifts Above `277,150 mK` (`+4.0 °C`) or Hot-Hold Drops Below `333,150 mK` (`60.0 °C`)
+1. **Trigger:** A PT1000 sensor detects a walk-in cooler gasket leak (`279,000 mK`) or steam-table heater trip (`330,000 mK`).
+2. **Automated Action:** Console locks the affected trays out of service (`SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`) and logs exact elapsed seconds in the danger zone.
+3. **Recovery:** Trays exceeding safe elapsed time divert immediately to the BSFL bioconversion bin (`humanEdibleGrainFedMg == 0` untouched, zero landfill, zero foodborne illness) while the gasket or heating element is repaired in `Scenario Alpha`.
+
+### `FOOD-05` — Silvopasture Paddock Rest Below `35 Days` or Bare-Soil Exposure Before Winter
+1. **Trigger:** Field log detects a paddock grazed `29` days ago (`< 35 days`) OR an autumn harvest bed left unseeded prior to frost.
+2. **Automated Action:** Blocks premature livestock transfer and flags Gate 4 `coverCropLivingSoilSealed` warning on the agroecology board.
+3. **Recovery:** Stewards rotate poultry/livestock onto a rested `>= 35 d` Keyline strip and broadcast winter rye/crimson clover cover crop to seal living roots before snow.
+
+### `FOOD-06` — Attempt to Charge Meal Fees, Feed Human-Edible Grain to BSFL, or Spray Synthetic Pesticides
+1. **Trigger:** A proposal attempts to introduce a meal fee (`unconditionalMealFeeBcc > 0`), buy feed corn for BSFL (`humanEdibleGrainFedMg > 0`), or spray synthetic herbicide (`syntheticPesticideUg > 0`).
+2. **Automated Action:** SHACL validation (`gamma:CommunalHearthAndKeylineAgroecologyShape`) halts the commit immediately with `SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN` / `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`.
+3. **Resolution:** Nourishment remains unconditional (`0 BCC`), BSFL feeds strictly on unavoidable kitchen scraps, and pest balance uses living-soil agroecological guilds.

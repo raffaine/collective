@@ -123,3 +123,37 @@ Scenario Gamma serves its dual-domain agro-culinary metabolism through three spe
 
 * **Dual-Domain Evolution Observatory (`/l6/gamma/evolution`):** Displays side-by-side 10,000-tick **Oasis (`Layer 1b`, `0x01`)** canary proofs for both the **Cultivation Node** ($\mathcal{F}_{\mathrm{cultivation}} = 9{,}480\,\mathrm{bp}$, topsoil organic carbon $4.2\% \to 5.8\%$, rainwater/greywater autonomy $96.0\%$, creole seed sovereignty $98.0\%$, $D_{\mathrm{agro}}: 46\% \to 9\%$) and the **Hearth Node** ($\mathcal{F}_{\mathrm{hearth}} = 9{,}520\,\mathrm{bp}$, local larder reserve $110\text{ days} \ge 90\text{-day}$ gate, $D_{\mathrm{food}}: 54\% \to 18\%$).
 * **6-Gate Decommission Ceremony Lens (`/l6/gamma/decommission`):** Renders the domain-specific 6-Gate checklist—enforcing **Cover-Crop Living-Soil Sealing (`coverCropLivingSoilSealed == true`)** and $r \ge 3$ Creole Seed Archival when a Cultivation Node enters fallow or vacates a plot, and enforcing **100% Diner / Pathway 4 Guest Handover** and **Zero-Landfill Larder Transfer** when a Hearth Node merges or closes.
+
+
+---
+
+## 6. `v3.5` Offline Hearth, Pantry & Allergen Pass Console (`/l6/gamma/hearth-pantry-console`)
+
+Mounted directly above the stainless kitchen pass-through and dry-larder vault door, `/l6/gamma/hearth-pantry-console` runs as a **splashproof IP65 E-Ink / static HTML5 wall display** over local LAN—delivering live thermal safety, unlinkable 64-bit `BBS+` allergen protection, and unconditional `0 BCC` hospitality with zero cash registers or ID checks.
+
+### 6.1 Pass-Through Ergonomics, Allergen Safety & Zero-Gatekeeping Controls
+
+* **Unlinkable 64-Bit `BBS+` Allergen Reader:** Diners tap a personal card or select a color-coded allergen tile (peanut, shellfish, gluten, dairy, soy) without revealing their name or medical chart (`allergenBbs64MaskActive == true`); the pass highlights safe `GN 1/1` trays and the parallel plant-based twin pot (`parallelPlantBasedParityActive == true`).
+* **Live PT1000 & Grain Moisture Strip:** Continuously displays core pasteurization (`>= 347,150 mK` / `74 °C`), hot-hold (`>= 333,150 mK` / `60 °C`), cold larder (`<= 277,150 mK` / `+4 °C`), and hermetic grain vault moisture (`<= 1,200 bp` / `12.0%`).
+* **Open `R0_GUEST` Bowl Counter:** Shows real-time standing open meals (`>= 1,000 bp` reserve) available unconditionally to any hungry neighbor or passerby at `0 BCC` (`unconditionalMealFeeBcc == 0`).
+
+### 6.2 Hearth, Pantry & Allergen Pass Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/gamma/hearth-pantry-console   [OFFLINE IP65 LAN]   [MEAL FEE: 0 BCC]    |
++--------------------------------------+---------------------------------------+
+|  1. THERMAL HYGIENE & ALLERGEN PASS  |  2. 90-DAY HERMETIC LARDER & R0_GUEST |
+|  Core Cook  : 349,150 mK (76.0 C) OK |  Larder Reserve : 100 d (>=90 d)  OK  |
+|  Hot-Hold   : 337,150 mK (64.0 C) OK |  Grain Moisture : 1,080 bp (<=1200)OK  |
+|  Cold Larder: 276,150 mK (+3.0 C) OK |  R0_GUEST Bowls : 18 / 150 (1,200 bp) |
+|  BBS+ 64-bit Allergen Mask : ACTIVE  |  Vegan Twin Pot : PARALLEL READY      |
+|  [SCAN ALLERGEN MASK] [LOG TRAY TEMP]|  [SERVE R0_GUEST] [DESICCANT FAN]     |
++--------------------------------------+---------------------------------------+
+|  3. KEYLINE AGROECOLOGY & BSFL LOOP  |  4. HEARTH ENVELOPE & WASTE-HEAT      |
+|  Silvopasture Rest : 42 d (>=35 d)OK |  Hearth Power   : 5,400,000 mW  OK    |
+|  Grain Fed to BSFL : 0 mg (LOCKED)   |  Acoustics      : 640 cB (<=680)OK    |
+|  Synthetic Pestic. : 0 ug (LOCKED)   |  Flue Heat->Zeta: +4,500 mK ACTIVE    |
+|  Living Soil Seal  : COVER CROP OK   |  Autopoietic Fit: 8,850 bp (>=8000)   |
++--------------------------------------+---------------------------------------+
+```

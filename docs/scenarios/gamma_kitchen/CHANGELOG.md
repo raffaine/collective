@@ -4,6 +4,17 @@ This log records why architectural changes were made across versions of `SCN-GAM
 
 ---
 
+## `v3.5` (2026-12-11) — Engineering Deep Dive: Unconditional Communal Hearth, 90-Day Hermetic Larder, `BBS+` Allergen Masks, Keyline Silvopasture & Living-Soil Hardening (Wave B 100% / All 25 Scenarios 100%)
+* **What Changed:** Completed the full tri-locale (`EN` / `PT-BR` / `FR-CA`) `v3.5` Engineering Deep Dive across all 24 `gamma_kitchen` files plus [docs/03_SCENARIOS.md](../../03_SCENARIOS.md) and [docs/SCENARIO_BIOMES.md](../../SCENARIO_BIOMES.md), completing **Wave B (`3/3` = 100%)** and all **25 Sovereign Scenarios (`25/25` = 100%)**:
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §4 EN/FR-CA, §3 PT-BR):** Added `CommunalHearthAndLarderLedgerV50`, `KeylineAgroecologyAndBsflLedgerV50`, and `gamma:CommunalHearthAndKeylineAgroecologyShape`, locking `unconditionalMealFeeBcc == 0`, `r0GuestMealReserveMinBp >= 1000`, `larderReserveMinDays >= 90`, `aflatoxinMoistureCeilingBp <= 1200`, `allergenBbs64MaskActive == true`, `hearthMaxAcousticCb <= 680`, `hearthPowerCeilingMw <= 6000000`, `thermalPasteurizeCoreTempMk >= 347150`, `hotHoldMinTempMk >= 333150`, `coldLarderMaxTempMk <= 277150`, `parallelPlantBasedParityActive == true`, `silvopastureMinRestDays >= 35`, `humanEdibleGrainFedMg == 0`, `syntheticPesticideUg == 0`, `coverCropLivingSoilSealed == true`, `humaneNoseToTailZeroWasteActive == true`, and `nodeFitnessMinBp >= 8000`.
+  2. **Closed-World Audit Intents (`02_semantic_intents.md` §6):** Added pure 64-bit integer (`@vocab: null`) `CommunalHearthAndLarderAuditIntent` and `KeylinePastureBsflAndSoilAuditIntent`.
+  3. **Offline Hearth & Allergen Pass Console (`03_ui_ux_and_lenses.md` §6):** Added `/l6/gamma/hearth-pantry-console`, a splashproof IP65 E-Ink display exposing 64-bit `BBS+` allergen masks, live `74 °C`/`60 °C`/`4 °C` probes, and `>= 1,000 bp` `R0_GUEST` bowls.
+  4. **Exact 64-Bit Integer Governance Proofs (`04_governance_models.md` §4):** Formalized integer proofs for the 90-day larder (`100 days >= 90 days`), open `R0_GUEST` reserve (`1,200 bp >= 1,000 bp`), thermal/moisture safety windows, and steward anti-capture ($N_s > R_i(t) + 2$).
+  5. **Executable BPMN 2.0 XML (`05_bpmn_workflows.md` §6):** Appended `GammaHearthAgroecologyAndLarderLoopProcess` (`col:zeroFloatVerified="true"`).
+  6. **Stage I Hardware BOM, Québec `MAPAQ`/`CPTAQ` Carapace & Runbooks (`06_layer7_providers_and_apis.md` §3–§5):** Specified the IP65 E-Ink pass console / PT1000 loggers / solar-desiccant 90-day vaults / `6.0 kW` induction + flue exchanger / BSFL-Keyline kit BOM, mapped the Québec `MAPAQ` (`P-29`), `CPTAQ` (`P-41.1`), `B-3.1`, `C-67.2`, and *Loi 25* carapace, and authored six operational runbooks (`FOOD-01`–`FOOD-06`).
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprint 2 (`BIOME-12` × `NBIOME-01`/`02`): Lateritic Soil Discipline & Humid-Climate Sealed Larder (`TropicalLateriteAndHumidLarderIntent`)
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` Sprint 2 surface extension `TropicalLateriteAndHumidLarderIntent` across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), pairing shallow-humus *Terra Preta*/laterite and fire-adapted *Cerrado* guilds with hermetic solar-desiccant cassava/grain vaults (`aflatoxinMoistureCeilingBp <= 1200`).
 

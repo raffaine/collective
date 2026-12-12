@@ -661,3 +661,92 @@ Lorsqu'une équipe fondatrice ($N_{s,\mathrm{cult}} = 4$ jardiniers de Rosemont�
   > *• **Portails éthiques et anti-trauma (`MAPAQ` / `RCCQ`) :** Vérifié `cafoFactoryConfinementBanned : true`, `humanEdibleGrainFedMg : 0`, `companionAnimalFoodOrHideUseBanned : true`, abattoir mobile sur pâturage (`zeroLiveHaulSlaughterhouseTransportVerified : true`), inspection vétérinaire `Scénario Chi` et rotation saisonnière anti-trauma volontaire `Scénario Sigma`.*
   > *• **Museau à la queue et biomes fluviaux/maritimes du Québec et d'Oasis :** Préparation du **ragoût de pattes de cochon**, des **cretons**, de la **tourtière du Lac-Saint-Jean** et de la **Feijoada Completa** de la diaspora brésilienne (oreilles, pieds, queue, joue, langue, épaule + *couve*, orange, *farofa*) aux côtés d'une **Feijoada végane aux champignons boréaux et racines fumées dans des bacs `GN 1/1` isolés** (`dietaryPluralismSeparateTrackVerified : true`), ainsi que des poissons du Saint-Laurent et de Gaspésie (*omble de fontaine*, *doré jaune*, *esturgeon*, *maquereau*, *morue*, *moules du Saint-Laurent*) et des plats fluviaux/maritimes d'Oasis (*pirarucu de casaca*, *tambaqui na brasa*, *moqueca*, *pirão* zéro déchet).*
   > *• **Remise zéro déchet du cinquième quartier :** Acheminement de 100 % des peaux et peaux de poisson vers le `Scénario Nu` (`0 mg Cr(VI)`/`PFAS`), colle de peau/corne/os vers `Lambda`/`Alpha`, et cendre osseuse/suif/calcium coquillier vers `Gamma`/`Chi`/`Mu`. »*
+
+
+---
+
+## 6. Intentions d'audit en monde fermé `v3.5` (`@vocab: null`, Entiers SI 64 bits)
+
+La version `v3.5` introduit deux intentions d'audit déterministes vérifiées localement sur la console de passe-plat et le carnet Keyline afin de prouver les repas inconditionnels à `0 BCC`, la réserve hermétique de `90 jours`, l'hygiène thermique, l'humidité des grains `<= 1 200 bp`, le repos de pâturage `>= 35 j` et le scellement sol vivant.
+
+### 6.1 `CommunalHearthAndLarderAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "gamma": "https://w3id.org/collective/v1/gamma#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "gamma:intentId",
+    "nodeId": "gamma:nodeId",
+    "auditEpochS": { "@id": "gamma:auditEpochS", "@type": "xsd:integer" },
+    "dinersServedDailyCount": { "@id": "gamma:dinersServedDailyCount", "@type": "xsd:integer" },
+    "larderStoredKcal": { "@id": "gamma:larderStoredKcal", "@type": "xsd:integer" },
+    "larderReserveMinDays": { "@id": "gamma:larderReserveMinDays", "@type": "xsd:integer" },
+    "mealsTotalToday": { "@id": "gamma:mealsTotalToday", "@type": "xsd:integer" },
+    "r0GuestMealsReservedToday": { "@id": "gamma:r0GuestMealsReservedToday", "@type": "xsd:integer" },
+    "r0GuestMealReserveMinBp": { "@id": "gamma:r0GuestMealReserveMinBp", "@type": "xsd:integer" },
+    "unconditionalMealFeeBcc": { "@id": "gamma:unconditionalMealFeeBcc", "@type": "xsd:integer" },
+    "aflatoxinMoistureCeilingBp": { "@id": "gamma:aflatoxinMoistureCeilingBp", "@type": "xsd:integer" },
+    "thermalPasteurizeCoreTempMk": { "@id": "gamma:thermalPasteurizeCoreTempMk", "@type": "xsd:integer" },
+    "hotHoldMinTempMk": { "@id": "gamma:hotHoldMinTempMk", "@type": "xsd:integer" },
+    "coldLarderMaxTempMk": { "@id": "gamma:coldLarderMaxTempMk", "@type": "xsd:integer" },
+    "hearthMaxAcousticCb": { "@id": "gamma:hearthMaxAcousticCb", "@type": "xsd:integer" },
+    "hearthPowerCeilingMw": { "@id": "gamma:hearthPowerCeilingMw", "@type": "xsd:integer" },
+    "allergenBbs64MaskActive": { "@id": "gamma:allergenBbs64MaskActive", "@type": "xsd:boolean" },
+    "parallelPlantBasedParityActive": { "@id": "gamma:parallelPlantBasedParityActive", "@type": "xsd:boolean" }
+  },
+  "@type": "gamma:CommunalHearthAndLarderAuditIntent",
+  "intentId": "urn:collective:gamma:intent:hearth-larder-audit:20261211-01",
+  "nodeId": "did:key:z6MkrGammaHearthCommons01",
+  "auditEpochS": 1797055200,
+  "dinersServedDailyCount": 120,
+  "larderStoredKcal": 26400000,
+  "larderReserveMinDays": 100,
+  "mealsTotalToday": 150,
+  "r0GuestMealsReservedToday": 18,
+  "r0GuestMealReserveMinBp": 1200,
+  "unconditionalMealFeeBcc": 0,
+  "aflatoxinMoistureCeilingBp": 1080,
+  "thermalPasteurizeCoreTempMk": 349150,
+  "hotHoldMinTempMk": 337150,
+  "coldLarderMaxTempMk": 276150,
+  "hearthMaxAcousticCb": 640,
+  "hearthPowerCeilingMw": 5400000,
+  "allergenBbs64MaskActive": true,
+  "parallelPlantBasedParityActive": true
+}
+```
+
+### 6.2 `KeylinePastureBsflAndSoilAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "gamma": "https://w3id.org/collective/v1/gamma#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "gamma:intentId",
+    "nodeId": "gamma:nodeId",
+    "auditEpochS": { "@id": "gamma:auditEpochS", "@type": "xsd:integer" },
+    "silvopastureMinRestDays": { "@id": "gamma:silvopastureMinRestDays", "@type": "xsd:integer" },
+    "kitchenScrapsToBsflMg": { "@id": "gamma:kitchenScrapsToBsflMg", "@type": "xsd:integer" },
+    "humanEdibleGrainFedMg": { "@id": "gamma:humanEdibleGrainFedMg", "@type": "xsd:integer" },
+    "syntheticPesticideUg": { "@id": "gamma:syntheticPesticideUg", "@type": "xsd:integer" },
+    "coverCropLivingSoilSealed": { "@id": "gamma:coverCropLivingSoilSealed", "@type": "xsd:boolean" },
+    "humaneNoseToTailZeroWasteActive": { "@id": "gamma:humaneNoseToTailZeroWasteActive", "@type": "xsd:boolean" },
+    "nodeFitnessMinBp": { "@id": "gamma:nodeFitnessMinBp", "@type": "xsd:integer" }
+  },
+  "@type": "gamma:KeylinePastureBsflAndSoilAuditIntent",
+  "intentId": "urn:collective:gamma:intent:keyline-soil-audit:20261211-01",
+  "nodeId": "did:key:z6MkrGammaHearthCommons01",
+  "auditEpochS": 1797055200,
+  "silvopastureMinRestDays": 42,
+  "kitchenScrapsToBsflMg": 48000000,
+  "humanEdibleGrainFedMg": 0,
+  "syntheticPesticideUg": 0,
+  "coverCropLivingSoilSealed": true,
+  "humaneNoseToTailZeroWasteActive": true,
+  "nodeFitnessMinBp": 8850
+}
+```

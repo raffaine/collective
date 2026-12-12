@@ -358,3 +358,42 @@ Executable BPMN 2.0 workflow enforcing zero-CAFO, zero-grain, on-pasture mobile 
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 6. `v3.5` Executable End-to-End Communal Hearth, 90-Day Larder & Keyline Loop (`GammaHearthAgroecologyAndLarderLoopProcess`)
+
+The `v3.5` workflow unifies `0 BCC` unconditional meals & `>= 1,000 bp` `R0_GUEST` open bowls, unlinkable 64-bit `BBS+` allergen masking, PT1000 thermal hygiene (`74 °C` / `60 °C` / `<= 4 °C`), `<= 1,200 bp` grain moisture monitoring, BSFL scrap bioconversion, and `>= 35 d` Keyline living-soil rotation into a single deterministic, zero-float BPMN 2.0 process executed strictly on `/l6/gamma/hearth-pantry-console`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/gamma">
+  <bpmn:process id="GammaHearthAgroecologyAndLarderLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_HearthPassTrigger" name="Meal Service Pass, R0_GUEST Arrival, Larder Moisture Check, or Pasture Rotation Tick" />
+
+    <bpmn:serviceTask id="Task_ValidateGammaShacl" name="Validate gamma:CommunalHearthAndKeylineAgroecologyShape (unconditionalMealFeeBcc==0, allergenBbs64MaskActive==true)" />
+    <bpmn:exclusiveGateway id="Gate_NoGatekeepingValid" name="Zero-Fee Meals, BBS+ Allergen Mask, and Vegan Twin Parity Valid?" />
+    <bpmn:endEvent id="End_HaltMealGatekeeping" name="Halt: SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN" />
+
+    <bpmn:serviceTask id="Task_AuditThermalLarderAndSoil" name="Verify Core (&gt;=347150 mK), Hot (&gt;=333150 mK), Cold (&lt;=277150 mK), Moisture (&lt;=1200 bp), Larder (&gt;=90 d), Rest (&gt;=35 d)" />
+    <bpmn:exclusiveGateway id="Gate_ThermalAndSoilSafe" name="Thermal Hygiene, Grain Moisture, and Living-Soil Invariants Nominal?" />
+    <bpmn:serviceTask id="Task_DivertToBsflOrDryVault" name="Divert Compromised Tray to BSFL / Activate Solar-Desiccant Fan / Seal Cover Crop (FOOD-03/04/05)" />
+
+    <bpmn:serviceTask id="Task_PublishHearthConsoleAudit" name="Publish Audit Intents to /l6/gamma/hearth-pantry-console (humanEdibleGrainFedMg==0, syntheticPesticideUg==0)" />
+    <bpmn:endEvent id="End_GammaLoopComplete" name="Unconditional Communal Hearth, 90-Day Larder, and Living-Soil Cycle Verified" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_HearthPassTrigger" targetRef="Task_ValidateGammaShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateGammaShacl" targetRef="Gate_NoGatekeepingValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_NoGatekeepingValid" targetRef="End_HaltMealGatekeeping" name="Gatekeeping or Allergen Violation" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_NoGatekeepingValid" targetRef="Task_AuditThermalLarderAndSoil" name="Hospitality Locks Pass" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_AuditThermalLarderAndSoil" targetRef="Gate_ThermalAndSoilSafe" />
+    <bpmn:sequenceFlow id="Flow_5_Remediate" sourceRef="Gate_ThermalAndSoilSafe" targetRef="Task_DivertToBsflOrDryVault" name="Thermal / Moisture / Soil Drift" />
+    <bpmn:sequenceFlow id="Flow_5_Ok" sourceRef="Gate_ThermalAndSoilSafe" targetRef="Task_PublishHearthConsoleAudit" name="All Bounds Nominal" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_DivertToBsflOrDryVault" targetRef="Task_PublishHearthConsoleAudit" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_PublishHearthConsoleAudit" targetRef="End_GammaLoopComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

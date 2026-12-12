@@ -33,3 +33,19 @@ Este diretório `bra/detailed/` fornece os projetos executáveis de engenharia p
 | **[04_governance_models.md](./04_governance_models.md)** | Modelos de Governança Multiescala entre Nós de Cultivo e Cozinhas | • Voz unificada $V_i(t) = 1 + R_i(t)$ dentro de $N_{s,\mathrm{cult}}$ (Guilda de Cultivo) e $N_{s,\mathrm{hearth}}$ (Padaria de Duplo Laço) + pareamento estequiométrico entre hortas e cozinhas<br>• Cláusulas pétreas agroecológicas (`human_edible_grain_fed_mg == 0`, `syntheticPesticideUg == 0`, 100% sementes crioulas)<br>• Jurisprudência de Duas Velocidades para **Envelopes de Parcela Agrícola** e **Envelopes de Cozinha Térrea** |
 | **[05_bpmn_workflows.md](./05_bpmn_workflows.md)** | Fluxos de Trabalho Determinísticos BPMN 2.0 na Camada 4 (`col-execd`) | • `wf_gamma_dual_domain_genesis_v32.bpmn` (Semeadura Turnkey em Duplo Domínio & Pareamento Estequiométrico)<br>• `wf_gamma_bed_to_pot_cascade_v32.bpmn` (Colheita Keyline em Caixas GN 1/1 $\to$ Cascata de Forno de 3 Níveis $\to$ Bigelow $F_0$ $\to$ Retorno BSFL/Composto)<br>• `wf_gamma_dual_domain_evolution_v32.bpmn` & `wf_gamma_dual_domain_decommission_v32.bpmn` |
 | **[06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md)** | Interfaces da Camada 7, Retrofits LoRa/PID, Sementes Crioulas & Carapaça Legal | • Retrofits LoRa de umidade do solo / irrigação solar e retrofits PID abertos para fornos (`D7`)<br>• Compras coletivas `GPO` de pós de rocha, sementes crioulas e cubas Gastronorm `GN 1/1`<br>• Vendas excedentes via **`PNAE`/`PAA (Lei 11.947/2009)`**, **`Selo ARTE`** e **`PRONAF Agroecologia`** até $\Phi_t = \text{R\$ } 0,00$<br>• Blindagem da **`Lei de Sementes Crioulas (Lei 10.711/2003)`**, **`Lei dos Orgânicos OCS/SPG (Lei 10.831/2003)`**, **`Lei das Cozinhas Solidárias (Lei 14.628/2023)`** e **`RDC ANVISA 49/2013`** |
+
+
+---
+
+## 3. Índice de Módulos do Aprofundamento de Engenharia `v3.5`
+
+Cada módulo detalhado neste diretório foi elevado ao nível de engenharia `v3.5` sem ponto flutuante:
+
+| Módulo | Atualização de Engenharia `v3.5` | Artefatos Canônicos |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §3 | Travas SHACL de mundo fechado para cozinha comunitária, despensa 90d, alérgenos `BBS+` e Keyline/BSFL | `CommunalHearthAndLarderLedgerV50`, `KeylineAgroecologyAndBsflLedgerV50`, `gamma:CommunalHearthAndKeylineAgroecologyShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §6 | Intenções de auditoria em inteiros de 64 bits (`@vocab: null`) para cozinha, térmica, grãos e pasto | `CommunalHearthAndLarderAuditIntent`, `KeylinePastureBsflAndSoilAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §6 | Console offline E-Ink à prova de respingos com crachás `BBS+` de alérgenos e sondas ao vivo | `/l6/gamma/hearth-pantry-console` |
+| [04_governance_models.md](./04_governance_models.md) §4 | Provas inteiras de despensa 90d, `>= 1.000 bp` `R0_GUEST`, térmica/umidade e solo vivo | `SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN`, `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | XML BPMN 2.0 sem ponto flutuante para ciclo completo cozinha, alérgenos, térmica e solo vivo | `GammaHearthAgroecologyAndLarderLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §3–§5 | BOM Estágio I cozinha/PT1000/silo/BSFL, carapaça `MAPAQ`/`CPTAQ`/`B-3.1` do Quebec e 6 manuais | `FOOD-01`–`FOOD-06` |

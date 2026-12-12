@@ -41,3 +41,34 @@ Scenario Gamma demonstrates how two distinct communities of craft—**(B) The Ag
    * **Slow-Path Semantic Diff Precedent Compilation:** If turning a `BSFL` or compost bay near an adjoining porch creates afternoon odor or acoustic friction, `col-execd` emits a **Layer 6 Semantic Diff** ballot proposing a compiled precedent: `+ Restrict BSFL harvest & compost turning to negative-pressure biochar vault hours (10:00–14:00) when wind vector is < 15 km/h`.
 2. **Domain A — The Ground-Floor Hearth Envelope (`Building Enveloping Hypervisor`):**
    * Enforces $\le 6{,}800\,\mathrm{cB}$ prep / $\le 4{,}500\,\mathrm{cB}$ early-morning (`04:30–06:30`) baker's quiet ceiling, $6{,}000{,}000\,\mathrm{mW}$ electrical feeder lease, and $+4{,}500\,\mathrm{mK}$ hydronic heat recovery under Fast-Path grease-hood/cold-chain preemption and Slow-Path diurnal mixer precedents.
+
+
+---
+
+## 4. `v3.5` Exact 64-Bit Signed Integer Governance Proofs
+
+Every 90-day larder buffer, unconditional `R0_GUEST` meal floor, thermal safety threshold, mycotoxin moisture ceiling, and living-soil seal in Scenario Gamma executes strictly in 64-bit signed integer arithmetic.
+
+### 4.1 90-Day Hermetic Larder Reserve & Unconditional `R0_GUEST` Meal Floor (`>= 1,000 bp`)
+
+Given stored dry-larder kilocalories $E_{\text{larder,kcal}}$ serving $N_{\text{diners}}$ residents at $2200\,\mathrm{kcal/day}$, plus open `R0_GUEST` bowls $M_{\text{guest}}$ out of $M_{\text{total}}$ daily meals:
+
+$$D_{\text{larder}} = \left\lfloor \frac{E_{\text{larder,kcal}}}{N_{\text{diners}} \times 2200} \right\rfloor \ge 90\,\mathrm{days}, \qquad R_{\text{guest,bp}} = \left\lfloor \frac{M_{\text{guest}} \times 10000}{M_{\text{total}}} \right\rfloor \ge 1000$$
+
+* **Worked Verification:** With $N_{\text{diners}} = 120$, $E_{\text{larder,kcal}} = 26400000\,\mathrm{kcal}$, $M_{\text{guest}} = 18$, and $M_{\text{total}} = 150$:
+  $$D_{\text{larder}} = \left\lfloor \frac{26400000}{264000} \right\rfloor = 100\,\mathrm{days} \ge 90\,\mathrm{days}, \qquad R_{\text{guest,bp}} = \left\lfloor \frac{180000}{150} \right\rfloor = 1200\,\mathrm{bp} \ge 1000\,\mathrm{bp} \quad (\text{PASS})$$
+
+### 4.2 Thermal Hygiene Window (`74 °C` / `60 °C` / `<= 4 °C`) & `<= 1,200 bp` Grain Aflatoxin Moisture Ceiling
+
+Every serving tray and dry-larder vault continuously satisfies four integer inequalities:
+
+$$T_{\text{core}} \ge 347150\,\mathrm{mK}, \qquad T_{\text{hot}} \ge 333150\,\mathrm{mK}, \qquad T_{\text{cold}} \le 277150\,\mathrm{mK}, \qquad H_{\text{grain,bp}} \le 1200\,\mathrm{bp}$$
+
+* **Worked Verification:** Core cook `349,150 mK` (`76.0 °C`), hot-hold `337,150 mK` (`64.0 °C`), cold larder `276,150 mK` (`+3.0 °C`), grain moisture `1,080 bp` (`10.8% <= 12.0%`) (`PASS`).
+* Any thermal breach diverts the tray cleanly to BSFL bioconversion (`FOOD-04`); any grain moisture above `1,200 bp` energizes the solar-desiccant recirculation loop (`FOOD-03`).
+
+### 4.3 Unconditional Nourishment, Living-Soil Seal & Steward Anti-Capture Lock
+
+1. **Zero Meal Gatekeeping:** `unconditionalMealFeeBcc == 0`, `allergenBbs64MaskActive == true`, and `parallelPlantBasedParityActive == true`.
+2. **Living Soil & Agroecological Integrity:** `silvopastureMinRestDays >= 35`, `humanEdibleGrainFedMg == 0`, `syntheticPesticideUg == 0`, `coverCropLivingSoilSealed == true`, and $\mathcal{F}_{\mathrm{gamma}} \ge 8000\,\mathrm{bp}$.
+3. **Steward Anti-Capture Quorum:** Hearth and farm stewardship enforces $N_s > R_i(t) + 2$, preventing any steward group from charging for meals, dropping allergen safety, spraying pesticides, or leaving bare soil on decommission (`SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN` / `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`).

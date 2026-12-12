@@ -357,3 +357,42 @@ Flux BPMN 2.0 exécutable imposant la récolte zéro-CAFO, zéro-grain par abatt
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 6. Boucle exécutable complète cuisine communautaire, garde-manger 90 jours et Keyline `v3.5` (`GammaHearthAgroecologyAndLarderLoopProcess`)
+
+Le flux `v3.5` réunit les repas inconditionnels à `0 BCC` et la réserve ouverte `>= 1 000 bp` `R0_GUEST`, les masques d'allergènes `BBS+` 64 bits non corrélables, l'hygiène thermique PT1000 (`74 °C` / `60 °C` / `<= 4 °C`), le suivi d'humidité des grains `<= 1 200 bp`, la bioconversion BSFL et la rotation sol vivant `>= 35 j` dans un unique processus BPMN 2.0 déterministe sans virgule flottante exécuté strictement sur `/l6/gamma/hearth-pantry-console`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/gamma">
+  <bpmn:process id="GammaHearthAgroecologyAndLarderLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_HearthPassTrigger" name="Service Passe-Plat, Arrivee R0_GUEST, Humidite Silo ou Rotation Paturage" />
+
+    <bpmn:serviceTask id="Task_ValidateGammaShacl" name="Valider gamma:CommunalHearthAndKeylineAgroecologyShape (unconditionalMealFeeBcc==0, allergenBbs64MaskActive==true)" />
+    <bpmn:exclusiveGateway id="Gate_NoGatekeepingValid" name="Repas 0 BCC, Masque BBS+ et Marmite Vegane Parallele Conformes?" />
+    <bpmn:endEvent id="End_HaltMealGatekeeping" name="Arret: SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN" />
+
+    <bpmn:serviceTask id="Task_AuditThermalLarderAndSoil" name="Verifier Coeur (&gt;=347150 mK), Chaud (&gt;=333150 mK), Froid (&lt;=277150 mK), Humidite (&lt;=1200 bp), Reserve (&gt;=90 j), Repos (&gt;=35 j)" />
+    <bpmn:exclusiveGateway id="Gate_ThermalAndSoilSafe" name="Hygiene Thermique, Humidite Grains et Sol Vivant Nominaux?" />
+    <bpmn:serviceTask id="Task_DivertToBsflOrDryVault" name="Detourner Bac vers BSFL / Activer Deshydratant Solaire / Sceller Couvert (FOOD-03/04/05)" />
+
+    <bpmn:serviceTask id="Task_PublishHearthConsoleAudit" name="Publier Intentions au Grand Livre Thermodynamique et sur /l6/gamma/hearth-pantry-console (humanEdibleGrainFedMg==0, syntheticPesticideUg==0)" />
+    <bpmn:endEvent id="End_GammaLoopComplete" name="Cycle Cuisine Communautaire Inconditionnelle, Garde-Manger 90j et Sol Vivant Verifie" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_HearthPassTrigger" targetRef="Task_ValidateGammaShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateGammaShacl" targetRef="Gate_NoGatekeepingValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_NoGatekeepingValid" targetRef="End_HaltMealGatekeeping" name="Infraction Acces ou Allergene" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_NoGatekeepingValid" targetRef="Task_AuditThermalLarderAndSoil" name="Verrous Hospitalite Conformes" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_AuditThermalLarderAndSoil" targetRef="Gate_ThermalAndSoilSafe" />
+    <bpmn:sequenceFlow id="Flow_5_Remediate" sourceRef="Gate_ThermalAndSoilSafe" targetRef="Task_DivertToBsflOrDryVault" name="Derive Thermique / Humidite / Sol" />
+    <bpmn:sequenceFlow id="Flow_5_Ok" sourceRef="Gate_ThermalAndSoilSafe" targetRef="Task_PublishHearthConsoleAudit" name="Bornes Nominales" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_DivertToBsflOrDryVault" targetRef="Task_PublishHearthConsoleAudit" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_PublishHearthConsoleAudit" targetRef="End_GammaLoopComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

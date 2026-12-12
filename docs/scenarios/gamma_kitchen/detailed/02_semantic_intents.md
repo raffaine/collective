@@ -689,3 +689,92 @@ This intent binds the Dual-Loop Bakery's 90-day ingredient bill of materials to 
   > *• **Humane & Anti-Trauma Gates:** Verified `cafoFactoryConfinementBanned: true`, `humanEdibleGrainFedMg: 0`, `companionAnimalFoodOrHideUseBanned: true`, on-pasture mobile abattoir (`zeroLiveHaulSlaughterhouseTransportVerified: true`), `Scenario Chi` veterinary hygiene sign-off, and voluntary seasonal `Scenario Sigma` anti-trauma rotation.*
   > *• **Nose-to-Tail & Oasis River/Maritime Biomes:** Staging Brazilian **Feijoada Completa** (ears, trotters, tail, cheek, tongue, shoulder + *couve*, orange, *farofa*) alongside a **separate `GN 1/1` Vegan Mushroom & Smoked-Root Feijoada** (`dietaryPluralismSeparateTrackVerified: true`), plus river/maritime biome dishes (*pirarucu de casaca*, *tambaqui na brasa*, *moqueca*, zero-waste *pirão*, restorative oysters/mussels/*sururu*, invasive *lionfish*).*
   > *• **Zero-Waste Fifth-Quarter Handoff:** Routing 100% of hides and fish skins to `Scenario Nu` (`0 mg Cr(VI)`/`PFAS`), hide glue/horn/bone to `Lambda`/`Alpha`, and bone-ash/tallow/shell calcium to `Gamma`/`Chi`/`Mu`."*
+
+
+---
+
+## 6. `v3.5` Closed-World Audit Intents (`@vocab: null`, Pure 64-Bit Integer SI)
+
+The `v3.5` release introduces two deterministic edge audit intents verified locally on the kitchen pass console and Keyline field log to prove unconditional `0 BCC` meals, `90-day` hermetic larder reserves, thermal hygiene, `<= 1,200 bp` grain moisture, `>= 35 d` pasture rest, and living-soil sealing.
+
+### 6.1 `CommunalHearthAndLarderAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "gamma": "https://w3id.org/collective/v1/gamma#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "gamma:intentId",
+    "nodeId": "gamma:nodeId",
+    "auditEpochS": { "@id": "gamma:auditEpochS", "@type": "xsd:integer" },
+    "dinersServedDailyCount": { "@id": "gamma:dinersServedDailyCount", "@type": "xsd:integer" },
+    "larderStoredKcal": { "@id": "gamma:larderStoredKcal", "@type": "xsd:integer" },
+    "larderReserveMinDays": { "@id": "gamma:larderReserveMinDays", "@type": "xsd:integer" },
+    "mealsTotalToday": { "@id": "gamma:mealsTotalToday", "@type": "xsd:integer" },
+    "r0GuestMealsReservedToday": { "@id": "gamma:r0GuestMealsReservedToday", "@type": "xsd:integer" },
+    "r0GuestMealReserveMinBp": { "@id": "gamma:r0GuestMealReserveMinBp", "@type": "xsd:integer" },
+    "unconditionalMealFeeBcc": { "@id": "gamma:unconditionalMealFeeBcc", "@type": "xsd:integer" },
+    "aflatoxinMoistureCeilingBp": { "@id": "gamma:aflatoxinMoistureCeilingBp", "@type": "xsd:integer" },
+    "thermalPasteurizeCoreTempMk": { "@id": "gamma:thermalPasteurizeCoreTempMk", "@type": "xsd:integer" },
+    "hotHoldMinTempMk": { "@id": "gamma:hotHoldMinTempMk", "@type": "xsd:integer" },
+    "coldLarderMaxTempMk": { "@id": "gamma:coldLarderMaxTempMk", "@type": "xsd:integer" },
+    "hearthMaxAcousticCb": { "@id": "gamma:hearthMaxAcousticCb", "@type": "xsd:integer" },
+    "hearthPowerCeilingMw": { "@id": "gamma:hearthPowerCeilingMw", "@type": "xsd:integer" },
+    "allergenBbs64MaskActive": { "@id": "gamma:allergenBbs64MaskActive", "@type": "xsd:boolean" },
+    "parallelPlantBasedParityActive": { "@id": "gamma:parallelPlantBasedParityActive", "@type": "xsd:boolean" }
+  },
+  "@type": "gamma:CommunalHearthAndLarderAuditIntent",
+  "intentId": "urn:collective:gamma:intent:hearth-larder-audit:20261211-01",
+  "nodeId": "did:key:z6MkrGammaHearthCommons01",
+  "auditEpochS": 1797055200,
+  "dinersServedDailyCount": 120,
+  "larderStoredKcal": 26400000,
+  "larderReserveMinDays": 100,
+  "mealsTotalToday": 150,
+  "r0GuestMealsReservedToday": 18,
+  "r0GuestMealReserveMinBp": 1200,
+  "unconditionalMealFeeBcc": 0,
+  "aflatoxinMoistureCeilingBp": 1080,
+  "thermalPasteurizeCoreTempMk": 349150,
+  "hotHoldMinTempMk": 337150,
+  "coldLarderMaxTempMk": 276150,
+  "hearthMaxAcousticCb": 640,
+  "hearthPowerCeilingMw": 5400000,
+  "allergenBbs64MaskActive": true,
+  "parallelPlantBasedParityActive": true
+}
+```
+
+### 6.2 `KeylinePastureBsflAndSoilAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "gamma": "https://w3id.org/collective/v1/gamma#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "gamma:intentId",
+    "nodeId": "gamma:nodeId",
+    "auditEpochS": { "@id": "gamma:auditEpochS", "@type": "xsd:integer" },
+    "silvopastureMinRestDays": { "@id": "gamma:silvopastureMinRestDays", "@type": "xsd:integer" },
+    "kitchenScrapsToBsflMg": { "@id": "gamma:kitchenScrapsToBsflMg", "@type": "xsd:integer" },
+    "humanEdibleGrainFedMg": { "@id": "gamma:humanEdibleGrainFedMg", "@type": "xsd:integer" },
+    "syntheticPesticideUg": { "@id": "gamma:syntheticPesticideUg", "@type": "xsd:integer" },
+    "coverCropLivingSoilSealed": { "@id": "gamma:coverCropLivingSoilSealed", "@type": "xsd:boolean" },
+    "humaneNoseToTailZeroWasteActive": { "@id": "gamma:humaneNoseToTailZeroWasteActive", "@type": "xsd:boolean" },
+    "nodeFitnessMinBp": { "@id": "gamma:nodeFitnessMinBp", "@type": "xsd:integer" }
+  },
+  "@type": "gamma:KeylinePastureBsflAndSoilAuditIntent",
+  "intentId": "urn:collective:gamma:intent:keyline-soil-audit:20261211-01",
+  "nodeId": "did:key:z6MkrGammaHearthCommons01",
+  "auditEpochS": 1797055200,
+  "silvopastureMinRestDays": 42,
+  "kitchenScrapsToBsflMg": 48000000,
+  "humanEdibleGrainFedMg": 0,
+  "syntheticPesticideUg": 0,
+  "coverCropLivingSoilSealed": true,
+  "humaneNoseToTailZeroWasteActive": true,
+  "nodeFitnessMinBp": 8850
+}
+```

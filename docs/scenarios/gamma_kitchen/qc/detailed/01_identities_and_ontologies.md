@@ -639,3 +639,192 @@ Dans les chaînes industrielles, l'agriculteur sème à l'aveugle pour des gross
   ]
 }
 ```
+
+
+---
+
+## 4. Approfondissement d'ingénierie `v3.5` : Verrous SHACL en monde fermé pour cuisine communautaire, garde-manger 90 jours, allergènes `BBS+` et agroécologie Keyline
+
+Afin de garantir mathématiquement dans Le Grand Livre Thermodynamique qu'aucune cuisine communautaire ni ferme agroécologique ne réintroduise de filtrage alimentaire, de maintien thermique dangereux, de stockage humide propice aux mycotoxines, de détournement de grains comestibles vers l'alimentation animale, de pesticides synthétiques ou de sols laissés à nu, la version `v3.5` lie deux profils en monde fermé (`@vocab: null`) en entiers 64 bits (`CommunalHearthAndLarderLedgerV50` et `KeylineAgroecologyAndBsflLedgerV50`) à une forme canonique W3C `SHACL` (`gamma:CommunalHearthAndKeylineAgroecologyShape`).
+
+### 4.1 `CommunalHearthAndLarderLedgerV50` et `KeylineAgroecologyAndBsflLedgerV50` (JSON-LD, Entiers SI 64 bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "gamma": "https://w3id.org/collective/v1/gamma#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "hearthProfile": "gamma:hearthProfile",
+    "agroecologyProfile": "gamma:agroecologyProfile",
+    "nodeId": "gamma:nodeId",
+    "unconditionalMealFeeBcc": { "@id": "gamma:unconditionalMealFeeBcc", "@type": "xsd:integer" },
+    "r0GuestMealReserveMinBp": { "@id": "gamma:r0GuestMealReserveMinBp", "@type": "xsd:integer" },
+    "larderReserveMinDays": { "@id": "gamma:larderReserveMinDays", "@type": "xsd:integer" },
+    "aflatoxinMoistureCeilingBp": { "@id": "gamma:aflatoxinMoistureCeilingBp", "@type": "xsd:integer" },
+    "allergenBbs64MaskActive": { "@id": "gamma:allergenBbs64MaskActive", "@type": "xsd:boolean" },
+    "hearthMaxAcousticCb": { "@id": "gamma:hearthMaxAcousticCb", "@type": "xsd:integer" },
+    "hearthPowerCeilingMw": { "@id": "gamma:hearthPowerCeilingMw", "@type": "xsd:integer" },
+    "thermalPasteurizeCoreTempMk": { "@id": "gamma:thermalPasteurizeCoreTempMk", "@type": "xsd:integer" },
+    "hotHoldMinTempMk": { "@id": "gamma:hotHoldMinTempMk", "@type": "xsd:integer" },
+    "coldLarderMaxTempMk": { "@id": "gamma:coldLarderMaxTempMk", "@type": "xsd:integer" },
+    "parallelPlantBasedParityActive": { "@id": "gamma:parallelPlantBasedParityActive", "@type": "xsd:boolean" },
+    "silvopastureMinRestDays": { "@id": "gamma:silvopastureMinRestDays", "@type": "xsd:integer" },
+    "humanEdibleGrainFedMg": { "@id": "gamma:humanEdibleGrainFedMg", "@type": "xsd:integer" },
+    "syntheticPesticideUg": { "@id": "gamma:syntheticPesticideUg", "@type": "xsd:integer" },
+    "coverCropLivingSoilSealed": { "@id": "gamma:coverCropLivingSoilSealed", "@type": "xsd:boolean" },
+    "humaneNoseToTailZeroWasteActive": { "@id": "gamma:humaneNoseToTailZeroWasteActive", "@type": "xsd:boolean" },
+    "nodeFitnessMinBp": { "@id": "gamma:nodeFitnessMinBp", "@type": "xsd:integer" }
+  },
+  "@id": "urn:collective:gamma:node:cuisine-commune-01:v35-profile",
+  "@type": [
+    "gamma:CommunalHearthAndLarderLedgerV50",
+    "gamma:KeylineAgroecologyAndBsflLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrGammaHearthCommons01",
+  "hearthProfile": {
+    "unconditionalMealFeeBcc": 0,
+    "r0GuestMealReserveMinBp": 1200,
+    "larderReserveMinDays": 100,
+    "aflatoxinMoistureCeilingBp": 1080,
+    "allergenBbs64MaskActive": true,
+    "hearthMaxAcousticCb": 640,
+    "hearthPowerCeilingMw": 5400000,
+    "thermalPasteurizeCoreTempMk": 349150,
+    "hotHoldMinTempMk": 337150,
+    "coldLarderMaxTempMk": 276150,
+    "parallelPlantBasedParityActive": true
+  },
+  "agroecologyProfile": {
+    "silvopastureMinRestDays": 42,
+    "humanEdibleGrainFedMg": 0,
+    "syntheticPesticideUg": 0,
+    "coverCropLivingSoilSealed": true,
+    "humaneNoseToTailZeroWasteActive": true,
+    "nodeFitnessMinBp": 8850
+  }
+}
+```
+
+### 4.2 `gamma:CommunalHearthAndKeylineAgroecologyShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix gamma: <https://w3id.org/collective/v1/gamma#> .
+
+gamma:CommunalHearthAndKeylineAgroecologyShape
+    a sh:NodeShape ;
+    sh:targetClass gamma:CommunalHearthAndLarderLedgerV50,
+                   gamma:KeylineAgroecologyAndBsflLedgerV50 ;
+    sh:closed false ;
+
+    # Verrous alimentation inconditionnelle et confidentialite allergenes
+    sh:property [
+        sh:path gamma:unconditionalMealFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN: unconditionalMealFeeBcc doit valoir 0."
+    ] ;
+    sh:property [
+        sh:path gamma:r0GuestMealReserveMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1000 ;
+        sh:message "SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN: La reserve ouverte R0_GUEST de repas doit etre >= 1000 bp."
+    ] ;
+    sh:property [
+        sh:path gamma:allergenBbs64MaskActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN: Le masque BBS+ 64 bits non correlable doit rester actif."
+    ] ;
+    sh:property [
+        sh:path gamma:parallelPlantBasedParityActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN: La parite parallele d'une marmite vegetale doit rester active."
+    ] ;
+
+    # Verrous hygiene thermique, garde-manger 90j et sol vivant
+    sh:property [
+        sh:path gamma:larderReserveMinDays ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 90 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: La reserve hermetique du garde-manger doit etre >= 90 jours."
+    ] ;
+    sh:property [
+        sh:path gamma:aflatoxinMoistureCeilingBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 1200 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: L'humidite des grains doit rester <= 1200 bp (12,0%)."
+    ] ;
+    sh:property [
+        sh:path gamma:thermalPasteurizeCoreTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 347150 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: La cuisson a coeur doit atteindre >= 347150 mK (74,0 C)."
+    ] ;
+    sh:property [
+        sh:path gamma:hotHoldMinTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 333150 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Le maintien au chaud doit rester >= 333150 mK (60,0 C)."
+    ] ;
+    sh:property [
+        sh:path gamma:coldLarderMaxTempMk ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 277150 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Le plafond chambre froide doit rester <= 277150 mK (+4,0 C)."
+    ] ;
+    sh:property [
+        sh:path gamma:hearthMaxAcousticCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 680 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: L'enveloppe acoustique cuisine doit rester <= 680 cB."
+    ] ;
+    sh:property [
+        sh:path gamma:hearthPowerCeilingMw ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 6000000 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: La puissance cuisine doit rester <= 6000000 mW."
+    ] ;
+    sh:property [
+        sh:path gamma:silvopastureMinRestDays ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 35 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Le repos rotationnel de sylvopaturage doit etre >= 35 jours."
+    ] ;
+    sh:property [
+        sh:path gamma:humanEdibleGrainFedMg ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Les grains comestibles detournes vers BSFL doivent valoir 0 mg."
+    ] ;
+    sh:property [
+        sh:path gamma:syntheticPesticideUg ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: L'application de pesticides synthetiques doit valoir 0 ug."
+    ] ;
+    sh:property [
+        sh:path gamma:coverCropLivingSoilSealed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: Porte 4 coverCropLivingSoilSealed doit rester vrai."
+    ] ;
+    sh:property [
+        sh:path gamma:humaneNoseToTailZeroWasteActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: La valorisation ethique zero dechet du cinquieme quartier doit rester active."
+    ] ;
+    sh:property [
+        sh:path gamma:nodeFitnessMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:message "SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING: La vigueur autopoietique du noeud doit etre >= 8000 bp."
+    ] .
+```

@@ -50,3 +50,65 @@ Le **Domaine B (Nœud de Culture)** et le **Domaine A (Nœud de Cuisine collecti
 | :--- | :--- | :--- |
 | **Nœud de Culture : Agriculture urbaine, poules urbaines, semences patrimoniales et `CARTV`** | • **Règlements d'arrondissement de la Ville de Montréal** (agriculture urbaine, ruelles vertes, poulaillers urbains sans coq conformes au plafond sonore `<= 520 cB` et à l'hygiène sans béton) + **Fiducie d'utilité sociale (`FUS`, `art. 1270 C.c.Q.`)** ou crédit de taxes agricoles `MAPAQ` pour les terrains nourriciers.<br>• **Exemption d'échange non commercial des semences patrimoniales** (*Loi sur les semences*) et documentation cryptographique compatible avec le **Conseil des appellations réservées et des termes valorisants (`CARTV`)** pour la certification biologique sans frais d'audit corporatifs. | Les journaux `AgroPastoralBatchAttestation` signés matériellement (`humanEdibleGrainFedMg == 0`, `syntheticPesticideAndHerbicideUg == 0`, `>= 30 jours` de repos) prouvent la régie biologique intégrale sans exposer les jardiniers. |
 | **Nœud de Cuisine : Cuisines collectives (`RCCQ`), don alimentaire (`C.c.Q.`) et confidentialité (`Loi 25` / `Loi 101`)** | • **Association non dotée de la personnalité morale (`art. 2186, 2267–2279 C.c.Q.`)** ou OBNL (Partie III, *Loi sur les compagnies*, `RLRQ`, c. C-38) sur le modèle du **Regroupement des cuisines collectives du Québec (`RCCQ`)**, et partage gratuit hors champ commercial de la ***Loi sur les produits alimentaires* (`MAPAQ`, `RLRQ`, c. P-29)**.<br>• **Exonération de responsabilité du donateur alimentaire de bonne foi (`art. 1471 C.c.Q.`)** appuyée par la preuve matérielle Bigelow $F_0$ et pH.<br>• **`Loi 25` (`CAI`) & Art. 5 Charte québécoise (`RLRQ`, c. C-12)** pour la confidentialité absolue des allergies ; **`Loi 101 / Loi 96`** pour les interfaces et étiquettes en français. | Prouve à la **Porte 5** que l'entraide culinaire interne est non marchande (`domesticCareTokenMinting == 0`) et que zéro table nominative de régimes alimentaires, d'allergies ou de semenciers n'a jamais traversé `l6_l7.sock` (`zeroOutboundDietaryProfileVerified == true`). |
+
+
+---
+
+## 3. Nomenclature matérielle Stade I `v3.5` (Console IP65 cuisine, sondes PT1000, silo hermétique et trousse BSFL/Keyline)
+
+Tout le matériel Stade I de cuisine et d'agroécologie du Scénario Gamma est lavable au jet, réparable, hors ligne d'abord et élimine gaspillage alimentaire et pesticides :
+
+| Sous-système | Matériel Stade I ouvert / COTS | Spécification salubrité / écologie | Frontière |
+| :--- | :--- | :--- | :--- |
+| **Console IP65 de cuisine et allergènes** | Écran E-Ink 10,3 po inox IP65 + lecteur NFC `ATECC608A` allergènes `BBS+` + hôte hors ligne RISC-V/ARM | Sert `/l6/gamma/hearth-pantry-console`, bols ouverts `0 BCC` et masques non corrélables 64 bits | Passe-plat (`R2`) |
+| **Enregistreur thermique multi-sondes PT1000** | Sonde inox 316L à piquer + sondes PT1000 bain-marie et chambre froide + alarme locale | Vérifie `>= 347 150 mK` (`74 °C`) cœur, `>= 333 150 mK` (`60 °C`) chaud et `<= 277 150 mK` (`+4 °C`) froid | Cuisine / Froid (`R2`) |
+| **Silo solaire déshydratant hermétique 90 jours** | Barils étanches à l'oxygène PEHD/inox + sondes capacitives d'humidité + ventilateur solaire au gel de silice | Maintient `>= 90` jours de calories sèches à `<= 1 200 bp` (`12,0 %`) contre les aflatoxines (`FOOD-03`) | Garde-manger (`R2`) |
+| **Induction `6,0 kW` et récupérateur de cheminée** | Cuisinière commerciale induction 3 zones + serpentin inox de hotte préchauffant les bains publics `Zeta` | Respecte `<= 6 000 000 mW` et `<= 680 cB` tout en exportant `+4 500 mK` de chaleur fatale | Cuisine (`R2`) |
+| **Trousse BSFL et sol vivant Keyline** | Bac ventilé auto-récolteur de larves de mouche soldat noire + tensiomètres de sol + filets solaires de pâturage | Valorise les restes (`humanEdibleGrainFedMg == 0`), impose `>= 35 j` de repos et `coverCropLivingSoilSealed == true` | Cour / Ferme (`R2`/`R3`) |
+| **Flotte standardisée de bacs inox `GN 1/1`** | Bacs inox 304 empilables `GN 1/1`, couvercles couleur allergènes/végane et caissons isothermes `Beta` | Supprime les contenants jetables sur les tournées vélo-cargo `Beta` | Circulation (`R2`) |
+
+---
+
+## 4. Carapace québécoise (`FR-CA`) d'hygiène alimentaire (`MAPAQ`), terres agricoles (`CPTAQ`), élevage éthique et coopératives
+
+Au Québec, le Scénario Gamma ancre la cuisine communautaire, le garde-manger de 90 jours et l'agroécologie Keyline directement dans les lois de Couche 7 via le `Scénario Epsilon` :
+
+1. **Hygiène alimentaire et allergènes (*MAPAQ* — `RLRQ c. P-29`) :** Les cuisines communautaires opèrent sous la *Loi sur les produits alimentaires* (`RLRQ c. P-29`) et le *Règlement sur les aliments*, combinant l'attestation obligatoire *MAPAQ* (*Hygiène et salubrité alimentaires*) des cuisiniers aux journaux déterministes `74 °C` / `60 °C` / `4 °C` et à l'isolement strict des allergènes.
+2. **Protection permanente du territoire agricole (*CPTAQ* — `RLRQ c. P-41.1`) :** L'agroforesterie Keyline et le sylvopâturage périurbain s'appuient sur la *Loi sur la protection du territoire et des activités agricoles* (`CPTAQ`, `RLRQ c. P-41.1`) et les `FUS` (`Zeta`) pour soustraire durablement les sols vivants à l'étalement urbain.
+3. **Sylvopâturage éthique et abattoirs inspectés (`RLRQ c. B-3.1` et *MAPAQ*) :** L'élevage respectueux et la valorisation du cinquième quartier (*Tourtière du Lac-Saint-Jean*, *Cretons*, *Feijoada Completa* avec marmites véganes jumelles) respectent strictement la *Loi sur le bien-être et la sécurité de l'animal* (`RLRQ c. B-3.1`) et la traçabilité d'abattoirs inspectés *MAPAQ* (`humaneNoseToTailZeroWasteActive == true`).
+4. **Cuisine collective et coopérative de solidarité (`RLRQ c. C-67.2`) :** Cuisines communes et paniers fermiers s'organisent en *Coopérative de solidarité* sans but lucratif (`RLRQ c. C-67.2`) ou en OBNL *Cuisine collective* (arrimé au *RCCQ*), maintenant les repas à `0 BCC` au Grand Livre Thermodynamique (`unconditionalMealFeeBcc == 0`).
+5. **Confidentialité alimentaire non corrélable (*Loi 25*) :** Protège allergies et régimes par masques `BBS+` 64 bits sans identité civile sous la *Loi 25* (`RLRQ c. P-39.1`).
+
+---
+
+## 5. Procédures opérationnelles de terrain pour la cuisine communautaire et l'agroécologie (`FOOD-01`–`FOOD-06`)
+
+### `FOOD-01` — Visiteur ou famille affamée arrivant sans préavis au souper (`R0_GUEST`)
+1. **Déclencheur :** Un voisin non membre ou une famille de passage entre dans la salle à manger pendant le service du soir.
+2. **Action automatisée :** L'équipe sert aussitôt des bols chauds depuis la réserve permanente `>= 1 000 bp` `R0_GUEST` à `0 BCC` (`unconditionalMealFeeBcc == 0`), en vérifiant les allergènes par cartes couleur sans pièce d'identité ni enquête de revenu.
+3. **Suivi :** Les convives mangent en paix, repartent avec une gamelle inox au besoin ou donnent un coup de main à la vaisselle uniquement s'ils le souhaitent.
+
+### `FOOD-02` — Masque `BBS+` 64 bits signalant une allergie grave arachides / crustacés / gluten
+1. **Déclencheur :** Un convive badge sa carte `BBS+` non corrélable portant des bits d'anaphylaxie sur `/l6/gamma/hearth-pantry-console`.
+2. **Action automatisée :** Le passe-plat illumine les bacs `GN 1/1` sûrs et les louches couleur dédiées, orientant le service vers le poste jumeau sans contamination croisée (`parallelPlantBasedParityActive == true`) sans enregistrer d'identité civile ni de dossier médical.
+3. **Conclusion :** Deux responsables contrevérifient l'étiquette du plateau avant la remise.
+
+### `FOOD-03` — Humidité des grains / manioc dépassant `1 200 bp` (`12,0 %`) par temps humide
+1. **Déclencheur :** La sonde capacitive relève `1 260 bp > 1 200 bp` durant une semaine humide.
+2. **Action automatisée :** Émet `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`, déclenche la recirculation solaire déshydratante jusqu'à retour `<= 1 100 bp` et suspend la mouture de ce baril.
+3. **Rétablissement :** Les responsables passent une bandelette rapide anti-aflatoxines avant de rouvrir le lot pour la boulangerie.
+
+### `FOOD-04` — Chambre froide au-dessus de `277 150 mK` (`+4,0 °C`) ou bain-marie sous `333 150 mK` (`60,0 °C`)
+1. **Déclencheur :** Une sonde PT1000 relève un joint de chambre froide défectueux (`279 000 mK`) ou un élément chauffant coupé (`330 000 mK`).
+2. **Action automatisée :** La console verrouille les bacs touchés hors service (`SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`) et consigne les secondes entières passées en zone de danger.
+3. **Rétablissement :** Les bacs ayant dépassé la fenêtre sûre partent aussitôt vers le bac BSFL (zéro enfouissement, zéro intoxication) pendant que le joint ou l'élément est réparé au `Scénario Alpha`.
+
+### `FOOD-05` — Repos de pâturage inférieur à `35 jours` ou sol laissé nu avant l'hiver
+1. **Déclencheur :** Le carnet de champ signale une parcelle pâturée il y a `29` jours (`< 35 jours`) OU une planche récoltée restée sans couvert avant le gel.
+2. **Action automatisée :** Bloque la rotation animale prématurée et affiche l'alerte Porte 4 `coverCropLivingSoilSealed`.
+3. **Rétablissement :** L'équipe dirige volailles ou animaux vers une bande Keyline reposée `>= 35 j` et sème seigle d'automne et trèfle incarnat pour sceller les racines vivantes avant la neige.
+
+### `FOOD-06` — Tentative de facturer les repas, donner des grains comestibles aux BSFL ou épandre des pesticides synthétiques
+1. **Déclencheur :** Une proposition vise à instaurer un tarif repas (`unconditionalMealFeeBcc > 0`), acheter du maïs pour les BSFL (`humanEdibleGrainFedMg > 0`) ou pulvériser un herbicide synthétique (`syntheticPesticideUg > 0`).
+2. **Action automatisée :** La validation SHACL (`gamma:CommunalHearthAndKeylineAgroecologyShape`) bloque immédiatement avec `SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN` / `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`.
+3. **Résolution :** La nourriture demeure inconditionnelle (`0 BCC`), les BSFL consomment exclusivement les restes inévitables et l'équilibre phytosanitaire repose sur les guildes de sol vivant.

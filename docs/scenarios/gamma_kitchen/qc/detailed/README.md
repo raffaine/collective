@@ -34,3 +34,19 @@ Ce répertoire `qc/detailed/` rassemble les spécifications d'ingénierie compl�
 | **[04_governance_models.md](./04_governance_models.md)** | Modèles de gouvernance multi-échelle en culture et cuisine | • Voix unifiée $V_i(t) = 1 + R_i(t)$ en $N_{s,\mathrm{cult}}$ et $N_{s,\mathrm{hearth}}$ + appariement stœchiométrique horizontal<br>• Invariants constitutionnels (`human_edible_grain_fed_mg == 0`, `syntheticPesticideUg == 0`, semences patrimoniales)<br>• Jurisprudence à deux vitesses des hyperviseurs d'enveloppe hivernale et sonore |
 | **[05_bpmn_workflows.md](./05_bpmn_workflows.md)** | Flux déterministes BPMN 2.0 XML en Couche 4 (`col-execd`) | • `wf_gamma_dual_domain_genesis_v32.bpmn` (genèse couplée et appariement `GN 1/1`)<br>• `wf_gamma_dual_domain_evolution_v32.bpmn` (canari hivernal Oasis `10 000 ticks`)<br>• `wf_gamma_dual_domain_decommission_v32.bpmn` (fermeture en 6 portes avec couvert végétal)<br>• `wf_gamma_french_bread_and_soup_pairing_v33.bpmn` (cascade four 3 niveaux + soupe aux pois) |
 | **[06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md)** | Interfaces Couche 7, rétrofits grand froid, `GPO` et carapace juridique québécoise | • Cintres LoRa/RISC-V Sodium-ion `-20 °C` et PID de fours (`D7`) + convergence `GN 1/1`<br>• Achats coopératifs `GPO` de grains entiers, sel marin des Îles et semences patrimoniales<br>• Ventes transitoires via coopérative de solidarité (`Loi sur les coopératives`), `MAPAQ`, `Équiterre` jusqu'à $\Phi_t = 0\text{ CAD}$<br>• Boucliers juridiques québécois (`C.c.Q. art. 2186, 1471`, `RCCQ`, `MAPAQ` `RLRQ`, `CARTV`, `Loi 25 / CAI`, `Loi 101`, règlements de Montréal) |
+
+
+---
+
+## 3. Index des modules de l'approfondissement d'ingénierie `v3.5`
+
+Chaque module détaillé de ce répertoire a été porté au niveau d'ingénierie `v3.5` sans virgule flottante :
+
+| Module | Mise à niveau d'ingénierie `v3.5` | Artefacts canoniques |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §4 | Verrous SHACL en monde fermé pour cuisine communautaire, garde-manger 90 j, `BBS+` et Keyline/BSFL | `CommunalHearthAndLarderLedgerV50`, `KeylineAgroecologyAndBsflLedgerV50`, `gamma:CommunalHearthAndKeylineAgroecologyShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §6 | Intentions d'audit en entiers 64 bits (`@vocab: null`) pour cuisine, thermique, grains et sol | `CommunalHearthAndLarderAuditIntent`, `KeylinePastureBsflAndSoilAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §6 | Console hors ligne E-Ink étanche aux éclaboussures avec masques `BBS+` et sondes en direct | `/l6/gamma/hearth-pantry-console` |
+| [04_governance_models.md](./04_governance_models.md) §4 | Preuves entières garde-manger 90 j, `>= 1 000 bp` `R0_GUEST`, thermique/humidité et sol vivant | `SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN`, `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | XML BPMN 2.0 sans virgule flottante pour boucle complète cuisine, allergènes, thermique et sol | `GammaHearthAgroecologyAndLarderLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §3–§5 | Nomenclature Stade I cuisine/PT1000/silo/BSFL, carapace `MAPAQ`/`CPTAQ`/`B-3.1` et 6 procédures | `FOOD-01`–`FOOD-06` |

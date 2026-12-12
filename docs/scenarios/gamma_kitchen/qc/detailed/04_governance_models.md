@@ -42,3 +42,34 @@ Le Scénario Gamma démontre comment deux communautés de pratique distinctes �
    * **Voie lente de compilation de précédents sémantiques :** Si le brassage d'un bac `BSFL` ou d'un composteur près d'une galerie cause une gêne olfactive l'après-midi, `col-execd` soumet un **Diff sémantique en Couche 6** proposant un précédent compilé : `+ Restreindre l'ouverture du bioréacteur BSFL et le retournement du compost aux heures de ventilation filtrée sur charbon (10 h 00–14 h 00) lorsque le vent est inférieur à 15 km/h`.
 2. **Domaine A — Enveloppe du foyer de rez-de-chaussée (`Hyperviseur d'immeuble / triplex`) :**
    * Applique `<= 6 800 cB` en cuisson / `<= 4 500 cB` tôt le matin (`04 h 30–06 h 30`) pour le pétrissage silencieux, un plafond électrique de `6 000 000 mW` sur bus `48V CC` (`120V/240V 60 Hz` à la frontière) et la récupération thermique `+4 500 mK` vers le préchauffage d'eau chaude sanitaire et les serres hivernales.
+
+
+---
+
+## 4. Preuves exactes de gouvernance en entiers 64 bits signés (`v3.5`)
+
+Chaque réserve de garde-manger de 90 jours, plancher inconditionnel `R0_GUEST`, seuil d'hygiène thermique, plafond d'humidité anti-mycotoxines et sceau sol vivant du Scénario Gamma s'exécute dans Le Grand Livre Thermodynamique strictement en arithmétique entière 64 bits.
+
+### 4.1 Réserve hermétique 90 jours et plancher de repas ouverts `R0_GUEST` (`>= 1 000 bp`)
+
+Étant données les kilocalories sèches stockées $E_{\text{larder,kcal}}$ pour $N_{\text{diners}}$ résidents sur une base de $2200\,\mathrm{kcal/jour}$, plus les bols ouverts `R0_GUEST` $M_{\text{guest}}$ sur $M_{\text{total}}$ repas quotidiens :
+
+$$D_{\text{larder}} = \left\lfloor \frac{E_{\text{larder,kcal}}}{N_{\text{diners}} \times 2200} \right\rfloor \ge 90\,\mathrm{jours}, \qquad R_{\text{guest,bp}} = \left\lfloor \frac{M_{\text{guest}} \times 10000}{M_{\text{total}}} \right\rfloor \ge 1000$$
+
+* **Vérification numérique :** Avec $N_{\text{diners}} = 120$, $E_{\text{larder,kcal}} = 26400000\,\mathrm{kcal}$, $M_{\text{guest}} = 18$ et $M_{\text{total}} = 150$ :
+  $$D_{\text{larder}} = \left\lfloor \frac{26400000}{264000} \right\rfloor = 100\,\mathrm{jours} \ge 90\,\mathrm{jours}, \qquad R_{\text{guest,bp}} = \left\lfloor \frac{180000}{150} \right\rfloor = 1200\,\mathrm{bp} \ge 1000\,\mathrm{bp} \quad (\text{CONFORME})$$
+
+### 4.2 Fenêtre d'hygiène thermique (`74 °C` / `60 °C` / `<= 4 °C`) et plafond d'humidité des grains (`<= 1 200 bp`)
+
+Chaque bac de service et silo hermétique vérifie en continu quatre inégalités entières :
+
+$$T_{\text{core}} \ge 347150\,\mathrm{mK}, \qquad T_{\text{hot}} \ge 333150\,\mathrm{mK}, \qquad T_{\text{cold}} \le 277150\,\mathrm{mK}, \qquad H_{\text{grain,bp}} \le 1200\,\mathrm{bp}$$
+
+* **Vérification numérique :** Cuisson à cœur `349 150 mK` (`76,0 °C`), chaud `337 150 mK` (`64,0 °C`), chambre froide `276 150 mK` (`+3,0 °C`), humidité grains `1 080 bp` (`10,8 % <= 12,0 %`) (`CONFORME`).
+* Toute dérive thermique détourne proprement le bac vers la bioconversion BSFL (`FOOD-04`) ; toute humidité `> 1 200 bp` active la boucle solaire déshydratante (`FOOD-03`).
+
+### 4.3 Alimentation inconditionnelle, sceau sol vivant et verrou anti-capture
+
+1. **Zéro filtrage alimentaire :** `unconditionalMealFeeBcc == 0`, `allergenBbs64MaskActive == true` et `parallelPlantBasedParityActive == true`.
+2. **Sol vivant et intégrité agroécologique :** `silvopastureMinRestDays >= 35`, `humanEdibleGrainFedMg == 0`, `syntheticPesticideUg == 0`, `coverCropLivingSoilSealed == true` et $\mathcal{F}_{\mathrm{gamma}} \ge 8000\,\mathrm{bp}$.
+3. **Quorum anti-capture :** La gouvernance cuisine/ferme impose $N_s > R_i(t) + 2$, empêchant tout groupe de tarifer les repas, de relâcher le contrôle allergènes, d'épandre des pesticides ou de laisser le sol nu au déclassement (`SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN` / `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING`).
