@@ -86,5 +86,9 @@ Episodes `02–14` follow the full *System Call: Genesis* scale (**54 Pages · 1
 - [`ep02_biome01_tower/01_part1_the_birth.md`](./ep02_biome01_tower/01_part1_the_birth.md) — Episode 02 Part 1 (`Pages 01–18`, `Shots 001–048`).
 - [`ep02_biome01_tower/02_part2_the_quiet_revolution.md`](./ep02_biome01_tower/02_part2_the_quiet_revolution.md) — Episode 02 Part 2 (`Pages 19–36`, `Shots 049–096`).
 - [`ep02_biome01_tower/03_part3_a_new_legacy.md`](./ep02_biome01_tower/03_part3_a_new_legacy.md) — Episode 02 Part 3 (`Pages 37–54`, `Shots 097–144`).
-- [`ep03_biome02_alley/visual_addendum.md`](./ep03_biome02_alley/visual_addendum.md) — Episode 03 (`BIOME-02` Cedar Alley Cottages) location bridge from Episode 02, character model sheets, `Mu`/`Chi`/`Psi` props, and 3-Part `#HEX` palette/song key.
-- [`ep03_biome02_alley/story_outline.md`](./ep03_biome02_alley/story_outline.md) — Episode 03 flexible 3-part visual beat outline held at scene level pending Episode 02 Mode B visual calibration.
+- [`ep03_biome02_alley/visual_addendum.md`](./ep03_biome02_alley/visual_addendum.md) — Episode 03 (`BIOME-02` Cedar Alley Cottages) location bridge from Episode 02 (`ep02` Shots `131` & `133` anchors + gifted Seed Kit continuity), character model sheets, `Mu`/`Chi`/`Psi` props, and 3-Part `#HEX` palette/song key.
+- [`ep03_biome02_alley/story_outline.md`](./ep03_biome02_alley/story_outline.md) — Episode 03 3-part narrative & beat outline incorporating First Hill's gifted Seed Kit handoff.
+- [`ep03_biome02_alley/production_manifest.md`](./ep03_biome02_alley/production_manifest.md) — Episode 03 canonical ingredient briefs (`10` sheets) and `54`-page / `144`-panel master render matrix.
+- [`ep03_biome02_alley/01_part1_the_birth.md`](./ep03_biome02_alley/01_part1_the_birth.md) — Episode 03 Part 1 (`Pages 01–18`, `Shots 001–048`).
+- [`ep03_biome02_alley/02_part2_the_quiet_revolution.md`](./ep03_biome02_alley/02_part2_the_quiet_revolution.md) — Episode 03 Part 2 (`Pages 19–36`, `Shots 049–096`).
+- [`ep03_biome02_alley/03_part3_a_new_legacy.md`](./ep03_biome02_alley/03_part3_a_new_legacy.md) — Episode 03 Part 3 (`Pages 37–54`, `Shots 097–144`).
