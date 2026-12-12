@@ -31,6 +31,6 @@ Tandis que [docs/scenarios/](../../scenarios/) spécifie chacun des 25 Scénario
 | **3** | **`BIOME-06`** | [Bassin rural profond et domaine régénéré](./BIOME-06_deep_rural_watershed.md) × `NBIOME-02`/`08` | Bassin Keyline de 400 ha avec sylvopâturage et nappe éponge | 🟢 Prêt (`v3.5`) |
 | **3** | **`BIOME-07`** | [Communs côtiers, estuariens, riverains et amphibies](./BIOME-07_coastal_amphibious.md) × `NBIOME-01`/`07`/`12` | Habitat sur pilotis et barges électriques | 🟢 Prêt (`v3.5`) |
 | **3** | **`BIOME-08`** | [Zones arides, semi-arides (*Sertão*) et oasis thermique](./BIOME-08_arid_sertao_oasis.md) × `NBIOME-03`/`04` | Barrage souterrain, *ollas*, UDDT et fonderie solaire | 🟢 Prêt (`v3.5`) |
-| **4** | **`BIOME-09`** | Caravane éphémère, essaim et camp de secours × `NBIOME-10`/`11`/`12` | Secours 72 h et pavillons *Kigumi* démontables | 🟡 Lot 4 |
-| **4** | **`BIOME-11`** | Forêt moderne — Village forestier régénératif × `NBIOME-07`/`09`/`10` | Ville ex-forestière à taillis sélectif, séchoirs solaires et micro-hydro | 🟡 Lot 4 |
-| **4** | **`BIOME-12`** | Forêt traditionnelle et territoire ancestral (`FPIC`) × `NBIOME-01`/`09` | Territoire autochtone/quilombola/RESEX (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟡 Lot 4 |
+| **4** | **`BIOME-09`** | [Caravane éphémère, essaim et camp de secours](./BIOME-09_ephemeral_caravan.md) × `NBIOME-10`/`11`/`12` | Secours 72 h et pavillons *Kigumi* démontables | 🟢 Prêt (`v3.5`) |
+| **4** | **`BIOME-11`** | [Forêt moderne — Village forestier régénératif](./BIOME-11_forest_modern.md) × `NBIOME-07`/`09`/`10` | Ville ex-forestière à taillis sélectif, séchoirs solaires et micro-hydro | 🟢 Prêt (`v3.5`) |
+| **4** | **`BIOME-12`** | [Forêt traditionnelle et territoire ancestral (`FPIC`)](./BIOME-12_forest_traditional_fpic.md) × `NBIOME-01`/`09` | Territoire autochtone/quilombola/RESEX (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟢 Prêt (`v3.5`) |

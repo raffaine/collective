@@ -31,6 +31,6 @@ Enquanto [docs/scenarios/](../../scenarios/) define cada um dos 25 Cenários Sob
 | **3** | **`BIOME-06`** | [Bacia Rural Profunda e Fazenda Regenerada](./BIOME-06_deep_rural_watershed.md) × `NBIOME-02`/`08` | Bacia Keyline de 400 ha com silvipastagem e recarga de aquífero | 🟢 Pronto (`v3.5`) |
 | **3** | **`BIOME-07`** | [Bioma Costeiro, Ribeirinho, Manguezal e Insular](./BIOME-07_coastal_amphibious.md) × `NBIOME-01`/`07`/`12` | Comuns anfíbios de palafitas e barcaças elétricas | 🟢 Pronto (`v3.5`) |
 | **3** | **`BIOME-08`** | [Semiárido (*Sertão*), Caatinga e Oásis Térmico](./BIOME-08_arid_sertao_oasis.md) × `NBIOME-03`/`04` | Oásis com barragem subterrânea, *ollas*, UDDT e fundição solar | 🟢 Pronto (`v3.5`) |
-| **4** | **`BIOME-09`** | Caravana Efêmera, Enxame e Campo de Desastres × `NBIOME-10`/`11`/`12` | Resposta em 72 h e caravana modular *Kigumi* | 🟡 Lote 4 |
-| **4** | **`BIOME-11`** | Floresta Moderna — Vila Florestal e Ex-Madeireira × `NBIOME-07`/`09`/`10` | Cidade ex-madeireira com manejo seletivo, estufas solares e micro-hidro | 🟡 Lote 4 |
-| **4** | **`BIOME-12`** | Floresta Tradicional e Território Ancestral (`FPIC`) × `NBIOME-01`/`09` | Território indígena/quilombola/RESEX (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟡 Lote 4 |
+| **4** | **`BIOME-09`** | [Caravana Efêmera, Enxame e Campo de Desastres](./BIOME-09_ephemeral_caravan.md) × `NBIOME-10`/`11`/`12` | Resposta em 72 h e caravana modular *Kigumi* | 🟢 Pronto (`v3.5`) |
+| **4** | **`BIOME-11`** | [Floresta Moderna — Vila Florestal e Ex-Madeireira](./BIOME-11_forest_modern.md) × `NBIOME-07`/`09`/`10` | Cidade ex-madeireira com manejo seletivo, estufas solares e micro-hidro | 🟢 Pronto (`v3.5`) |
+| **4** | **`BIOME-12`** | [Floresta Tradicional e Território Ancestral (`FPIC`)](./BIOME-12_forest_traditional_fpic.md) × `NBIOME-01`/`09` | Território indígena/quilombola/RESEX (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟢 Pronto (`v3.5`) |

@@ -31,6 +31,6 @@ While [docs/scenarios/](../scenarios/) defines each of the 25 Sovereign Scenario
 | **3** | **`BIOME-06`** | [Deep Rural Watershed & Regenerated Estate](./BIOME-06_deep_rural_watershed.md) × `NBIOME-02`/`08` | 400 ha Keyline silvopasture & aquifer-sponge basin | 🟢 Ready (`v3.5`) |
 | **3** | **`BIOME-07`** | [Coastal, Estuarine, Riparian & Amphibious Commons](./BIOME-07_coastal_amphibious.md) × `NBIOME-01`/`07`/`12` | Tidal/riverine stilt & electric barge commons | 🟢 Ready (`v3.5`) |
 | **3** | **`BIOME-08`** | [Arid, Semi-Arid (*Sertão*) & Thermal Oasis](./BIOME-08_arid_sertao_oasis.md) × `NBIOME-03`/`04` | Dryland sand-dam, *olla*, UDDT & solar-foundry oasis | 🟢 Ready (`v3.5`) |
-| **4** | **`BIOME-09`** | Ephemeral Caravan, Swarm & Disaster Field Camp × `NBIOME-10`/`11`/`12` | 72h black-start relief & modular *Kigumi* caravan | 🟡 Batch 4 |
-| **4** | **`BIOME-11`** | Forest Modern — Regenerative Forestry & Ex-Logging Town × `NBIOME-07`/`09`/`10` | Ex-timber town coppice, solar kilns & micro-hydro | 🟡 Batch 4 |
-| **4** | **`BIOME-12`** | Forest Traditional & Ancestral Territory (`FPIC`) × `NBIOME-01`/`09` | Sovereign Indigenous/*Quilombola*/*RESEX* (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟡 Batch 4 |
+| **4** | **`BIOME-09`** | [Ephemeral Caravan, Swarm & Disaster Field Camp](./BIOME-09_ephemeral_caravan.md) × `NBIOME-10`/`11`/`12` | 72h black-start relief & modular *Kigumi* caravan | 🟢 Ready (`v3.5`) |
+| **4** | **`BIOME-11`** | [Forest Modern — Regenerative Forestry & Ex-Logging Town](./BIOME-11_forest_modern.md) × `NBIOME-07`/`09`/`10` | Ex-timber town coppice, solar kilns & micro-hydro | 🟢 Ready (`v3.5`) |
+| **4** | **`BIOME-12`** | [Forest Traditional & Ancestral Territory (`FPIC`)](./BIOME-12_forest_traditional_fpic.md) × `NBIOME-01`/`09` | Sovereign Indigenous/*Quilombola*/*RESEX* (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟢 Ready (`v3.5`) |
