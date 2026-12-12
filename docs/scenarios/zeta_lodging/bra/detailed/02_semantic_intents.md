@@ -302,3 +302,98 @@ A versão `v3.5` introduz duas intenções determinísticas de auditoria avaliad
   "wasteHeatRecoveryActive": true
 }
 ```
+
+
+### 4.3 `R0ThresholdAccessAndAntiCaptivityIntent` (`v3.6` — Corte de Latão vs. Tranca Camada 2, Supressão de Carona e Check-in Duplo Opcional)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "zeta:intentId",
+    "suiteId": "zeta:suiteId",
+    "r0BrassLatchIsDigitalInfraCutOffOnly": { "@id": "zeta:r0BrassLatchIsDigitalInfraCutOffOnly", "@type": "xsd:boolean" },
+    "internalDigitalCutOffEngaged": { "@id": "zeta:internalDigitalCutOffEngaged", "@type": "xsd:boolean" },
+    "thresholdTailgatingOrForcedEntryDetected": { "@id": "zeta:thresholdTailgatingOrForcedEntryDetected", "@type": "xsd:boolean" },
+    "doorLockActuatorEngaged": { "@id": "zeta:doorLockActuatorEngaged", "@type": "xsd:boolean" },
+    "consensualDualOccupantCheckInActive": { "@id": "zeta:consensualDualOccupantCheckInActive", "@type": "xsd:boolean" },
+    "dualOccupantEphemeralTtlS": { "@id": "zeta:dualOccupantEphemeralTtlS", "@type": "xsd:integer" },
+    "r0PowerFailurePolicy": "zeta:r0PowerFailurePolicy",
+    "r0IndependentMechanicalAltEgressVerified": { "@id": "zeta:r0IndependentMechanicalAltEgressVerified", "@type": "xsd:boolean" }
+  },
+  "@type": "zeta:R0ThresholdAccessAndAntiCaptivityIntent",
+  "intentId": "urn:collective:zeta:intent:r0-access:20261212-01",
+  "suiteId": "urn:collective:zeta:suite:courtyard-01:r0-204",
+  "r0BrassLatchIsDigitalInfraCutOffOnly": true,
+  "internalDigitalCutOffEngaged": true,
+  "thresholdTailgatingOrForcedEntryDetected": false,
+  "doorLockActuatorEngaged": true,
+  "consensualDualOccupantCheckInActive": true,
+  "dualOccupantEphemeralTtlS": 43200,
+  "r0PowerFailurePolicy": "FAIL_OPEN",
+  "r0IndependentMechanicalAltEgressVerified": true
+}
+```
+
+### 4.4 `R1CasualGuestConstellationAndDataMigrationIntent` (`v3.6` — Wi-Fi `Beta`, Drive Portátil/RFID `Zero` e Habilitação em `R1` Fragmentado)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "zeta:intentId",
+    "r1VacancyLockPolicy": "zeta:r1VacancyLockPolicy",
+    "betaGuestWifiAutoProvisioned": { "@id": "zeta:betaGuestWifiAutoProvisioned", "@type": "xsd:boolean" },
+    "zeroPortableDriveRfidIssued": { "@id": "zeta:zeroPortableDriveRfidIssued", "@type": "xsd:boolean" },
+    "enablingOccupiedR1UnitId": "zeta:enablingOccupiedR1UnitId",
+    "linkedPeerR1UnitIds": "zeta:linkedPeerR1UnitIds",
+    "r1FragmentedOstensiveDoorMonitorsBanned": { "@id": "zeta:r1FragmentedOstensiveDoorMonitorsBanned", "@type": "xsd:boolean" },
+    "departureSafeDataMigrationCompleted": { "@id": "zeta:departureSafeDataMigrationCompleted", "@type": "xsd:boolean" },
+    "guestDriveCryptographicWipeMs": { "@id": "zeta:guestDriveCryptographicWipeMs", "@type": "xsd:integer" }
+  },
+  "@type": "zeta:R1CasualGuestConstellationAndDataMigrationIntent",
+  "intentId": "urn:collective:zeta:intent:r1-guest:20261212-01",
+  "r1VacancyLockPolicy": "LOCKED_ON_NON_OCCUPANCY",
+  "betaGuestWifiAutoProvisioned": true,
+  "zeroPortableDriveRfidIssued": true,
+  "enablingOccupiedR1UnitId": "urn:collective:zeta:unit:block-01:r1-living-2b",
+  "linkedPeerR1UnitIds": [
+    "urn:collective:zeta:unit:block-01:r1-kitchen-2d",
+    "urn:collective:zeta:unit:block-01:r1-bathhouse-1a"
+  ],
+  "r1FragmentedOstensiveDoorMonitorsBanned": true,
+  "departureSafeDataMigrationCompleted": true,
+  "guestDriveCryptographicWipeMs": 42
+}
+```
+
+### 4.5 `PathogenAndToxinOnlySanitationIntent` (`v3.6` — Roupa de Cama Limpa, Patógenos e Toxinas Apenas; Bagunça Humana Permitida)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "zeta:intentId",
+    "humanMessinessAllowed": { "@id": "zeta:humanMessinessAllowed", "@type": "xsd:boolean" },
+    "tidinessPolicingBanned": { "@id": "zeta:tidinessPolicingBanned", "@type": "xsd:boolean" },
+    "sanitationScopePathogensAndToxinsOnly": { "@id": "zeta:sanitationScopePathogensAndToxinsOnly", "@type": "xsd:boolean" },
+    "hygienicBeddingRotationDays": { "@id": "zeta:hygienicBeddingRotationDays", "@type": "xsd:integer" },
+    "pathogenOrMoldHazardCount": { "@id": "zeta:pathogenOrMoldHazardCount", "@type": "xsd:integer" },
+    "toxicElementOrVocHazardCount": { "@id": "zeta:toxicElementOrVocHazardCount", "@type": "xsd:integer" }
+  },
+  "@type": "zeta:PathogenAndToxinOnlySanitationIntent",
+  "intentId": "urn:collective:zeta:intent:sanitation-scope:20261212-01",
+  "humanMessinessAllowed": true,
+  "tidinessPolicingBanned": true,
+  "sanitationScopePathogensAndToxinsOnly": true,
+  "hygienicBeddingRotationDays": 14,
+  "pathogenOrMoldHazardCount": 0,
+  "toxicElementOrVocHazardCount": 0
+}
+```

@@ -539,3 +539,120 @@ zeta:DecommodifiedShelterAndBathhouseShape
         sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: Waste-heat recovery loop must remain active."
     ] .
 ```
+
+
+---
+
+### 6.3 `v3.6` `R0R1AccessAndPathogenSanitationLedgerV50` & `zeta:R0R1AccessAndPathogenSanitationShape`
+
+To lock the separation between the `R0` brass digital-infrastructure cut-off lever and Layer 2 door locks, enforce `FAIL_OPEN` vs. `FAIL_LOCKED_WITH_ALT_EGRESS`, protect fragmented `R1` corridors from ostensive surveillance, and separate pathogen/toxin hygiene from tidiness policing, `v3.6` appends the following closed-world JSON-LD ledger profile and W3C `SHACL` shape:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "zeta:nodeId",
+    "r0BrassLatchIsDigitalInfraCutOffOnly": { "@id": "zeta:r0BrassLatchIsDigitalInfraCutOffOnly", "@type": "xsd:boolean" },
+    "r0DoorLockLayer2CoupledReference": { "@id": "zeta:r0DoorLockLayer2CoupledReference", "@type": "xsd:boolean" },
+    "r0AutoLockSuppressedOnThresholdViolation": { "@id": "zeta:r0AutoLockSuppressedOnThresholdViolation", "@type": "xsd:boolean" },
+    "r0DualOccupantAntiCaptivityCheckInMode": "zeta:r0DualOccupantAntiCaptivityCheckInMode",
+    "r0DualOccupantEphemeralTtlS": { "@id": "zeta:r0DualOccupantEphemeralTtlS", "@type": "xsd:integer" },
+    "r0PowerFailurePolicy": "zeta:r0PowerFailurePolicy",
+    "r0IndependentMechanicalAltEgressVerified": { "@id": "zeta:r0IndependentMechanicalAltEgressVerified", "@type": "xsd:boolean" },
+    "r1VacancyLockPolicy": "zeta:r1VacancyLockPolicy",
+    "r1CasualGuestBetaWifiAndZeroDriveEnabled": { "@id": "zeta:r1CasualGuestBetaWifiAndZeroDriveEnabled", "@type": "xsd:boolean" },
+    "r1GuestDepartureDataMigrationAndWipeMs": { "@id": "zeta:r1GuestDepartureDataMigrationAndWipeMs", "@type": "xsd:integer" },
+    "r1FragmentedOstensiveDoorMonitorsBanned": { "@id": "zeta:r1FragmentedOstensiveDoorMonitorsBanned", "@type": "xsd:boolean" },
+    "r1OccupiedUnitEnablesPeerR1GuestAccess": { "@id": "zeta:r1OccupiedUnitEnablesPeerR1GuestAccess", "@type": "xsd:boolean" },
+    "humanMessinessAllowed": { "@id": "zeta:humanMessinessAllowed", "@type": "xsd:boolean" },
+    "tidinessPolicingBanned": { "@id": "zeta:tidinessPolicingBanned", "@type": "xsd:boolean" },
+    "sanitationScopePathogensAndToxinsOnly": { "@id": "zeta:sanitationScopePathogensAndToxinsOnly", "@type": "xsd:boolean" }
+  },
+  "@id": "urn:collective:zeta:node:courtyard-north-01:v36-r0-r1-access",
+  "@type": "zeta:R0R1AccessAndPathogenSanitationLedgerV50",
+  "nodeId": "did:key:z6MkrZetaCourtyardNorth01",
+  "r0BrassLatchIsDigitalInfraCutOffOnly": true,
+  "r0DoorLockLayer2CoupledReference": true,
+  "r0AutoLockSuppressedOnThresholdViolation": true,
+  "r0DualOccupantAntiCaptivityCheckInMode": "OPTIONAL_HIGHLY_RECOMMENDED",
+  "r0DualOccupantEphemeralTtlS": 43200,
+  "r0PowerFailurePolicy": "FAIL_OPEN",
+  "r0IndependentMechanicalAltEgressVerified": true,
+  "r1VacancyLockPolicy": "LOCKED_ON_NON_OCCUPANCY",
+  "r1CasualGuestBetaWifiAndZeroDriveEnabled": true,
+  "r1GuestDepartureDataMigrationAndWipeMs": 50,
+  "r1FragmentedOstensiveDoorMonitorsBanned": true,
+  "r1OccupiedUnitEnablesPeerR1GuestAccess": true,
+  "humanMessinessAllowed": true,
+  "tidinessPolicingBanned": true,
+  "sanitationScopePathogensAndToxinsOnly": true
+}
+```
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix zeta: <https://w3id.org/collective/v1/zeta#> .
+
+zeta:R0R1AccessAndPathogenSanitationShape
+    a sh:NodeShape ;
+    sh:targetClass zeta:R0R1AccessAndPathogenSanitationLedgerV50 ;
+    sh:closed false ;
+
+    sh:property [
+        sh:path zeta:r0BrassLatchIsDigitalInfraCutOffOnly ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_R0_BRASS_LATCH_MISBOUND: Brass latch/lever must remain a mechanical digital-infrastructure cut-off, not a door lock."
+    ] ;
+    sh:property [
+        sh:path zeta:r0AutoLockSuppressedOnThresholdViolation ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_R0_THRESHOLD_VIOLATION_LOCK_TRAP: Layer 2 door lock must suppress auto-lock when threshold tailgating or forced entry is detected."
+    ] ;
+    sh:property [
+        sh:path zeta:r0PowerFailurePolicy ;
+        sh:datatype xsd:string ;
+        sh:in ( "FAIL_OPEN" "FAIL_LOCKED_WITH_ALT_EGRESS" ) ;
+        sh:message "ERR_R0_POWER_FAILURE_POLICY_INVALID: Standard R0 must default to FAIL_OPEN; FAIL_LOCKED_WITH_ALT_EGRESS requires verified alternative mechanical egress."
+    ] ;
+    sh:property [
+        sh:path zeta:r1VacancyLockPolicy ;
+        sh:datatype xsd:string ;
+        sh:in ( "LOCKED_ON_NON_OCCUPANCY" "OPEN_COMMONS" ) ;
+        sh:message "ERR_R1_VACANCY_POLICY_INVALID: R1 vacancy lock policy must be governance-ratified (recommended default: LOCKED_ON_NON_OCCUPANCY)."
+    ] ;
+    sh:property [
+        sh:path zeta:r1FragmentedOstensiveDoorMonitorsBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_R1_OSTENSIVE_MONITOR_BANNED: Ostensive corridor door-monitors in fragmented R1 buildings are forbidden."
+    ] ;
+    sh:property [
+        sh:path zeta:r1OccupiedUnitEnablesPeerR1GuestAccess ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_R1_TRANSITIVE_ENABLER_REQUIRED: Any occupied R1 unit must be able to enable peer R1 guest access without corridor checkpoints."
+    ] ;
+    sh:property [
+        sh:path zeta:humanMessinessAllowed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_SANITATION_TIDINESS_POLICING_BANNED: Human messiness (unmade beds, cluttered shelves) is explicitly permitted."
+    ] ;
+    sh:property [
+        sh:path zeta:tidinessPolicingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_SANITATION_TIDINESS_POLICING_BANNED: Tidiness or aesthetic neatness policing is constitutionally forbidden."
+    ] ;
+    sh:property [
+        sh:path zeta:sanitationScopePathogensAndToxinsOnly ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_SANITATION_SCOPE_EXCEEDED: Sanitation scope is strictly limited to hygienic bedding, pathogens, and toxic hazards."
+    ] .
+```

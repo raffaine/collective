@@ -124,3 +124,11 @@ To keep every private residential door strictly **`R0_INTERIOR_DARK`** (zero scr
 |  [Post Voluntary Swap] [Toggle Off]  |  Steady Light Respite: <=300 cB  OK   |
 +--------------------------------------+---------------------------------------+
 ```
+
+
+### 4.3 `v3.6` `R0` Infrastructure Cut-Off vs. Layer 2 Lock, Casual Guest RFID Drive Migration & Non-Ostensive Fragmented `R1` UX
+
+* **Brass Lever (`R0`) = Digital Cut-Off, Not Door Lock:** Engraved clearly beside the bedroom threshold (`INFRA CUT-OFF`), flipping the heavy brass lever physically disconnects digital/telemetry buses (`R0_INTERIOR_DARK`). In reference Layer 2 deployments, flipping it also signals the separate door-lock actuator to engage automatically *unless* a threshold tailgating/forced-entry anomaly fires (preventing lock-in with an intruder); Stage 1 suites without electronic strikes simply use standard mechanical deadbolts.
+* **Casual `R1` Guest Welcome & Departure Data-Migration Ritual:** Tapping a guest RFID token on the `R1` vestibule slate (1) grants instant `Scenario Beta` guest network connectivity—eliminating awkward Wi-Fi password sharing—and (2) unlocks a portable `Scenario Zero` guest drive giving full offline access to the node's books, music, and tools. On checkout, a two-tap **Migration Ritual** exports any guest-created files safely to the guest's phone, laptop, or chosen cloud service, then cryptographically wipes (`<= 50 ms`) and releases the drive for the next visitor.
+* **Zero Ostensive Corridor Hardware in Fragmented `R1` Buildings:** Separate-unit `R1` kitchens, lounges, and bathrooms in mixed apartment blocks display zero surveillance domes, intercom fortresses, or flashing badge-readers in public hallways. Instead, an occupant already inside one `R1` unit taps once to grant quiet transitive guest access across all peer `R1` units (`r1OccupiedUnitEnablesPeerR1GuestAccess == true`), preserving neighborly warmth with non-participating tenants and passers-by.
+* **Sanitation Slate Scope (`Pathogens & Toxins Only`):** The laundry/hygiene tab explicitly notes *"Unmade beds and messy shelves are yours to keep"*—tracking only clean bedding rotation, mold/pest abatement, and toxin/VOC clearance.

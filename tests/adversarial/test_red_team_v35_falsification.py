@@ -24,6 +24,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     NodeGovernanceEngine,
     SovereignInvariantError,
     ValuenomicsLedger,
+    ZetaR0R1AccessController,
     assert_zero_floats,
     checked_continental_rollup,
     extract_json_blocks,
@@ -474,6 +475,141 @@ class TestRedTeamTechnicalFalsification(unittest.TestCase):
         dormant = node.waystation_enter_dormancy("bob")
         self.assertEqual(dormant.role, "DORMANT")
         self.assertTrue(dormant.key_active)
+
+
+class TestZetaV36R0R1AccessAndSanitation(unittest.TestCase):
+    """Executable tests for Scenario Zeta v3.6 R0/R1 access, anti-captivity, and pathogen-only sanitation."""
+
+    def test_zeta_v36_tri_locale_shacl_ledger_conformance(self) -> None:
+        shape = _load_shacl("shacl_zeta_r0_r1_access_v36.jsonld")
+        for rel in [
+            "docs/scenarios/zeta_lodging/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/zeta_lodging/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/zeta_lodging/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            v36_blocks = [b for b in blocks if b.get("@type") == "zeta:R0R1AccessAndPathogenSanitationLedgerV50"]
+            self.assertEqual(len(v36_blocks), 1, f"Missing v3.6 access ledger in {rel}")
+            validate_against_shacl_shape(v36_blocks[0], shape)
+
+    def test_r0_brass_cutoff_vs_l2_lock_and_tailgating_suppression(self) -> None:
+        ctrl = ZetaR0R1AccessController()
+        # Tailgating / forced entry suppresses Layer 2 auto-lock while brass switch still cuts digital infra
+        alert = ctrl.engage_r0_brass_infra_cutoff(
+            primary_occupant_id="did:peer:alice",
+            layer2_lock_installed=True,
+            threshold_violation_detected=True,
+        )
+        self.assertTrue(alert["brassLatchControlsDigitalInfraOnly"])
+        self.assertTrue(alert["digitalInfraCutOffEngaged"])
+        self.assertFalse(alert["layer2DoorLockEngaged"])
+        self.assertTrue(alert["autoLockSuppressed"])
+        self.assertTrue(alert["omicronThresholdDuressAlert"])
+
+    def test_r0_optional_dual_occupant_anti_captivity_and_clean_purge(self) -> None:
+        ctrl = ZetaR0R1AccessController()
+        res = ctrl.engage_r0_brass_infra_cutoff(
+            primary_occupant_id="did:peer:alice",
+            consensual_second_occupant_id="did:peer:bruno",
+            anti_captivity_opt_in=True,
+            dual_ttl_s=43_200,
+        )
+        self.assertTrue(res["layer2DoorLockEngaged"])
+        self.assertTrue(res["dualOccupantCheckInRecorded"])
+        self.assertEqual(res["dualOccupantEphemeralTtlS"], 43_200)
+        # Clean exit leaves 0 persisted IDs (Subpoena Sterility preserved)
+        cleared = ctrl.clear_r0_dual_occupant_on_clean_exit()
+        self.assertEqual(cleared["persistedOccupantIds"], 0)
+        self.assertTrue(cleared["subpoenaSterilityIntact"])
+
+    def test_r0_power_failure_fail_open_vs_enhanced_fail_locked_with_alt_egress(self) -> None:
+        std = ZetaR0R1AccessController(r0_power_failure_policy="FAIL_OPEN")
+        out_std = std.evaluate_r0_power_failure()
+        self.assertEqual(out_std["externalDoorState"], "UNLOCKED_FAIL_OPEN")
+        self.assertFalse(out_std["occupantTrapped"])
+
+        # Enhanced-safety FAIL_LOCKED without verified alt egress is hard-rejected
+        unsafe_refuge = ZetaR0R1AccessController(
+            r0_power_failure_policy="FAIL_LOCKED_WITH_ALT_EGRESS",
+            r0_independent_mechanical_alt_egress_verified=False,
+        )
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            unsafe_refuge.evaluate_r0_power_failure()
+        self.assertEqual(ctx.exception.code, "ERR_R0_FAIL_LOCKED_REQUIRES_MECHANICAL_ALT_EGRESS")
+
+        # With verified independent mechanical alt egress, external stays locked while occupant exits freely
+        safe_refuge = ZetaR0R1AccessController(
+            r0_power_failure_policy="FAIL_LOCKED_WITH_ALT_EGRESS",
+            r0_independent_mechanical_alt_egress_verified=True,
+        )
+        out_safe = safe_refuge.evaluate_r0_power_failure()
+        self.assertEqual(out_safe["externalDoorState"], "LOCKED_EXTERNAL_ONLY")
+        self.assertTrue(out_safe["independentMechanicalAltEgressAvailable"])
+        self.assertFalse(out_safe["occupantTrapped"])
+
+    def test_r1_casual_guest_wifi_zero_drive_migration_and_anti_ostensive_fragmented_r1(self) -> None:
+        ctrl = ZetaR0R1AccessController()
+        # Ostensive corridor monitors are banned in fragmented R1 units
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            ctrl.grant_r1_casual_guest_access(
+                occupied_enabling_r1_unit="unit-2b-living",
+                linked_peer_r1_units=["unit-2d-kitchen", "unit-1a-bath"],
+                ostensive_corridor_monitor_requested=True,
+            )
+        self.assertEqual(ctx.exception.code, "ERR_R1_OSTENSIVE_MONITOR_BANNED")
+
+        # Occupied R1 unit enables peer R1 guest access + Beta Wi-Fi + Zero RFID portable drive
+        grant = ctrl.grant_r1_casual_guest_access(
+            occupied_enabling_r1_unit="unit-2b-living",
+            linked_peer_r1_units=["unit-2d-kitchen", "unit-1a-bath"],
+        )
+        self.assertEqual(grant["r1VacancyLockPolicy"], "LOCKED_ON_NON_OCCUPANCY")
+        self.assertTrue(grant["betaGuestWifiProvisioned"])
+        self.assertTrue(grant["zeroPortableDriveRfidIssued"])
+        self.assertEqual(grant["ostensiveDoorMonitorsInstalled"], 0)
+        self.assertEqual(len(grant["enabledPeerR1Units"]), 2)
+
+        # Departure ritual exports guest data safely before <= 50 ms wipe and drive return
+        done = ctrl.complete_r1_guest_departure_migration(guest_data_migrated_safely=True, wipe_duration_ms=42)
+        self.assertTrue(done["portableDriveReturnedReady"])
+        self.assertEqual(done["residualGuestBytes"], 0)
+
+    def test_sanitation_allows_human_messiness_and_targets_pathogens_toxins_only(self) -> None:
+        ctrl = ZetaR0R1AccessController()
+        # Unmade bed + cluttered shelves => 0 citations, 0 remediation needed when hygienic
+        messy_ok = ctrl.audit_sanitation_pathogens_only(
+            unmade_bed=True,
+            cluttered_shelves=True,
+            bedding_age_days=7,
+            pathogen_or_mold_hazards=0,
+            toxic_or_voc_hazards=0,
+        )
+        self.assertTrue(messy_ok["humanMessinessIgnored"])
+        self.assertEqual(messy_ok["tidinessCitationsIssued"], 0)
+        self.assertFalse(messy_ok["sanitationRemediationRequired"])
+
+        # Attempting to police tidiness is hard-rejected
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            ctrl.audit_sanitation_pathogens_only(
+                unmade_bed=True,
+                cluttered_shelves=True,
+                bedding_age_days=5,
+                pathogen_or_mold_hazards=0,
+                toxic_or_voc_hazards=0,
+                tidiness_citation_requested=True,
+            )
+        self.assertEqual(ctx.exception.code, "ERR_SANITATION_TIDINESS_POLICING_BANNED")
+
+        # Actual mold/pathogen or overdue bedding triggers sanitation remediation
+        hazard = ctrl.audit_sanitation_pathogens_only(
+            unmade_bed=False,
+            cluttered_shelves=False,
+            bedding_age_days=21,
+            pathogen_or_mold_hazards=1,
+            toxic_or_voc_hazards=0,
+        )
+        self.assertTrue(hazard["sanitationRemediationRequired"])
+        self.assertTrue(hazard["beddingLaunderingDue"])
 
 
 if __name__ == "__main__":

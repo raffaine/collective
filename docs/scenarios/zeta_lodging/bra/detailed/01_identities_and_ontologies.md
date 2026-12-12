@@ -539,3 +539,120 @@ zeta:DecommodifiedShelterAndBathhouseShape
         sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: Circuito de recuperacao de calor residual deve permanecer ativo."
     ] .
 ```
+
+
+---
+
+### 6.3 `v3.6` `R0R1AccessAndPathogenSanitationLedgerV50` & `zeta:R0R1AccessAndPathogenSanitationShape`
+
+Para travar no Livro-Contábil a separação entre a alavanca mecânica de latão (corte digital `R0`) e a fechadura da Camada 2, impor `FAIL_OPEN` vs. `FAIL_LOCKED_WITH_ALT_EGRESS`, blindar corredores de `R1` fragmentados contra vigilância ostensiva e separar higiene biológica de policiamento estético, a `v3.6` incorpora o perfil JSON-LD em mundo fechado e a forma W3C `SHACL`:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "zeta:nodeId",
+    "r0BrassLatchIsDigitalInfraCutOffOnly": { "@id": "zeta:r0BrassLatchIsDigitalInfraCutOffOnly", "@type": "xsd:boolean" },
+    "r0DoorLockLayer2CoupledReference": { "@id": "zeta:r0DoorLockLayer2CoupledReference", "@type": "xsd:boolean" },
+    "r0AutoLockSuppressedOnThresholdViolation": { "@id": "zeta:r0AutoLockSuppressedOnThresholdViolation", "@type": "xsd:boolean" },
+    "r0DualOccupantAntiCaptivityCheckInMode": "zeta:r0DualOccupantAntiCaptivityCheckInMode",
+    "r0DualOccupantEphemeralTtlS": { "@id": "zeta:r0DualOccupantEphemeralTtlS", "@type": "xsd:integer" },
+    "r0PowerFailurePolicy": "zeta:r0PowerFailurePolicy",
+    "r0IndependentMechanicalAltEgressVerified": { "@id": "zeta:r0IndependentMechanicalAltEgressVerified", "@type": "xsd:boolean" },
+    "r1VacancyLockPolicy": "zeta:r1VacancyLockPolicy",
+    "r1CasualGuestBetaWifiAndZeroDriveEnabled": { "@id": "zeta:r1CasualGuestBetaWifiAndZeroDriveEnabled", "@type": "xsd:boolean" },
+    "r1GuestDepartureDataMigrationAndWipeMs": { "@id": "zeta:r1GuestDepartureDataMigrationAndWipeMs", "@type": "xsd:integer" },
+    "r1FragmentedOstensiveDoorMonitorsBanned": { "@id": "zeta:r1FragmentedOstensiveDoorMonitorsBanned", "@type": "xsd:boolean" },
+    "r1OccupiedUnitEnablesPeerR1GuestAccess": { "@id": "zeta:r1OccupiedUnitEnablesPeerR1GuestAccess", "@type": "xsd:boolean" },
+    "humanMessinessAllowed": { "@id": "zeta:humanMessinessAllowed", "@type": "xsd:boolean" },
+    "tidinessPolicingBanned": { "@id": "zeta:tidinessPolicingBanned", "@type": "xsd:boolean" },
+    "sanitationScopePathogensAndToxinsOnly": { "@id": "zeta:sanitationScopePathogensAndToxinsOnly", "@type": "xsd:boolean" }
+  },
+  "@id": "urn:collective:zeta:node:courtyard-north-01:v36-r0-r1-access",
+  "@type": "zeta:R0R1AccessAndPathogenSanitationLedgerV50",
+  "nodeId": "did:key:z6MkrZetaCourtyardNorth01",
+  "r0BrassLatchIsDigitalInfraCutOffOnly": true,
+  "r0DoorLockLayer2CoupledReference": true,
+  "r0AutoLockSuppressedOnThresholdViolation": true,
+  "r0DualOccupantAntiCaptivityCheckInMode": "OPTIONAL_HIGHLY_RECOMMENDED",
+  "r0DualOccupantEphemeralTtlS": 43200,
+  "r0PowerFailurePolicy": "FAIL_OPEN",
+  "r0IndependentMechanicalAltEgressVerified": true,
+  "r1VacancyLockPolicy": "LOCKED_ON_NON_OCCUPANCY",
+  "r1CasualGuestBetaWifiAndZeroDriveEnabled": true,
+  "r1GuestDepartureDataMigrationAndWipeMs": 50,
+  "r1FragmentedOstensiveDoorMonitorsBanned": true,
+  "r1OccupiedUnitEnablesPeerR1GuestAccess": true,
+  "humanMessinessAllowed": true,
+  "tidinessPolicingBanned": true,
+  "sanitationScopePathogensAndToxinsOnly": true
+}
+```
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix zeta: <https://w3id.org/collective/v1/zeta#> .
+
+zeta:R0R1AccessAndPathogenSanitationShape
+    a sh:NodeShape ;
+    sh:targetClass zeta:R0R1AccessAndPathogenSanitationLedgerV50 ;
+    sh:closed false ;
+
+    sh:property [
+        sh:path zeta:r0BrassLatchIsDigitalInfraCutOffOnly ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_R0_BRASS_LATCH_MISBOUND: A alavanca de latão controla o corte digital, não a tranca da porta."
+    ] ;
+    sh:property [
+        sh:path zeta:r0AutoLockSuppressedOnThresholdViolation ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_R0_THRESHOLD_VIOLATION_LOCK_TRAP: A fechadura da Camada 2 deve suprimir travamento automático diante de invasão/carona no limiar."
+    ] ;
+    sh:property [
+        sh:path zeta:r0PowerFailurePolicy ;
+        sh:datatype xsd:string ;
+        sh:in ( "FAIL_OPEN" "FAIL_LOCKED_WITH_ALT_EGRESS" ) ;
+        sh:message "ERR_R0_POWER_FAILURE_POLICY_INVALID: R0 padrão exige FAIL_OPEN; FAIL_LOCKED_WITH_ALT_EGRESS exige rota mecânica alternativa verificada."
+    ] ;
+    sh:property [
+        sh:path zeta:r1VacancyLockPolicy ;
+        sh:datatype xsd:string ;
+        sh:in ( "LOCKED_ON_NON_OCCUPANCY" "OPEN_COMMONS" ) ;
+        sh:message "ERR_R1_VACANCY_POLICY_INVALID: A política de trancamento em R1 deve ser ratificada (padrão recomendado: LOCKED_ON_NON_OCCUPANCY)."
+    ] ;
+    sh:property [
+        sh:path zeta:r1FragmentedOstensiveDoorMonitorsBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_R1_OSTENSIVE_MONITOR_BANNED: Monitores ostensivos de porta em corredores de R1 fragmentados são proibidos."
+    ] ;
+    sh:property [
+        sh:path zeta:r1OccupiedUnitEnablesPeerR1GuestAccess ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_R1_TRANSITIVE_ENABLER_REQUIRED: Qualquer unidade R1 ocupada deve poder habilitar acesso de convidados às demais unidades R1."
+    ] ;
+    sh:property [
+        sh:path zeta:humanMessinessAllowed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_SANITATION_TIDINESS_POLICING_BANNED: A bagunça humana cotidiana (cama desarrumada, prateleiras pessoais) é permitida."
+    ] ;
+    sh:property [
+        sh:path zeta:tidinessPolicingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_SANITATION_TIDINESS_POLICING_BANNED: Policiamento estético de arrumação é constitucionalmente proibido."
+    ] ;
+    sh:property [
+        sh:path zeta:sanitationScopePathogensAndToxinsOnly ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_SANITATION_SCOPE_EXCEEDED: O escopo sanitário limita-se a roupas de cama limpas, patógenos e toxinas."
+    ] .
+```

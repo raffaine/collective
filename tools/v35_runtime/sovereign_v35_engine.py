@@ -706,3 +706,171 @@ def simulate_oasis_5friend_threshold(
         "monthsToPayback": months_to_payback,
         "cashFlowPositiveAllHouseholds": monthly_savings > 0,
     }
+
+
+# ---------------------------------------------------------------------------
+# 5. Scenario Zeta v3.6 R0/R1 Access, Anti-Captivity & Pathogen-Only Sanitation
+# ---------------------------------------------------------------------------
+
+@dataclass
+class ZetaR0R1AccessController:
+    """
+    Executable v3.6 controller for Scenario Zeta R0/R1 access & sanitation boundaries:
+    - R0 brass latch = digital infrastructure cut-off (NOT door lock).
+    - Separate Layer 2 door lock auto-locks unless threshold tailgating/forced-entry fires.
+    - Optional (highly recommended) ephemeral 2-occupant anti-captivity check-in (<= 43,200 s TTL).
+    - Standard R0 defaults FAIL_OPEN on power loss; FAIL_LOCKED_WITH_ALT_EGRESS requires verified alt egress.
+    - R1 defaults LOCKED_ON_NON_OCCUPANCY (governance-configurable), provisions Beta Wi-Fi + Zero RFID drive
+      + safe departure data-migration/wipe, and bans ostensive corridor monitors in fragmented R1 buildings.
+    - Sanitation targets hygienic bedding, pathogens, and toxins only (human messiness explicitly allowed).
+    """
+
+    r0_power_failure_policy: str = "FAIL_OPEN"
+    r0_independent_mechanical_alt_egress_verified: bool = True
+    r1_vacancy_lock_policy: str = "LOCKED_ON_NON_OCCUPANCY"
+    ephemeral_dual_occupant_ids: Optional[Tuple[str, str]] = None
+    ephemeral_dual_occupant_ttl_s: int = 0
+    active_guest_drive_issued: bool = False
+
+    def engage_r0_brass_infra_cutoff(
+        self,
+        primary_occupant_id: str,
+        layer2_lock_installed: bool = True,
+        threshold_violation_detected: bool = False,
+        consensual_second_occupant_id: Optional[str] = None,
+        anti_captivity_opt_in: bool = True,
+        dual_ttl_s: int = 43_200,
+    ) -> Dict[str, Any]:
+        checked_i64(dual_ttl_s, "dual_ttl_s")
+        if dual_ttl_s < 60 or dual_ttl_s > 43_200:
+            raise SovereignInvariantError("ERR_DUAL_OCCUPANT_TTL_OUT_OF_RANGE")
+
+        # Mechanical brass lever always severs digital infrastructure regardless of lock state
+        digital_infra_cut_off = True
+
+        if threshold_violation_detected:
+            # Suppress auto-lock so occupant is never trapped inside with an intruder
+            return {
+                "brassLatchControlsDigitalInfraOnly": True,
+                "digitalInfraCutOffEngaged": digital_infra_cut_off,
+                "layer2DoorLockEngaged": False,
+                "autoLockSuppressed": True,
+                "omicronThresholdDuressAlert": True,
+                "dualOccupantCheckInRecorded": False,
+            }
+
+        dual_recorded = False
+        if consensual_second_occupant_id and anti_captivity_opt_in:
+            self.ephemeral_dual_occupant_ids = (primary_occupant_id, consensual_second_occupant_id)
+            self.ephemeral_dual_occupant_ttl_s = dual_ttl_s
+            dual_recorded = True
+
+        return {
+            "brassLatchControlsDigitalInfraOnly": True,
+            "digitalInfraCutOffEngaged": digital_infra_cut_off,
+            "layer2DoorLockEngaged": layer2_lock_installed,
+            "autoLockSuppressed": False,
+            "omicronThresholdDuressAlert": False,
+            "dualOccupantCheckInRecorded": dual_recorded,
+            "dualOccupantEphemeralTtlS": self.ephemeral_dual_occupant_ttl_s,
+        }
+
+    def clear_r0_dual_occupant_on_clean_exit(self) -> Dict[str, Any]:
+        self.ephemeral_dual_occupant_ids = None
+        self.ephemeral_dual_occupant_ttl_s = 0
+        return {"persistedOccupantIds": 0, "subpoenaSterilityIntact": True}
+
+    def evaluate_r0_power_failure(self) -> Dict[str, Any]:
+        if self.r0_power_failure_policy == "FAIL_OPEN":
+            return {"externalDoorState": "UNLOCKED_FAIL_OPEN", "occupantTrapped": False}
+        if self.r0_power_failure_policy == "FAIL_LOCKED_WITH_ALT_EGRESS":
+            if not self.r0_independent_mechanical_alt_egress_verified:
+                raise SovereignInvariantError(
+                    "ERR_R0_FAIL_LOCKED_REQUIRES_MECHANICAL_ALT_EGRESS",
+                    "Enhanced-safety FAIL_LOCKED requires verified independent mechanical exit route",
+                )
+            return {
+                "externalDoorState": "LOCKED_EXTERNAL_ONLY",
+                "independentMechanicalAltEgressAvailable": True,
+                "occupantTrapped": False,
+            }
+        raise SovereignInvariantError("ERR_R0_POWER_FAILURE_POLICY_INVALID")
+
+    def grant_r1_casual_guest_access(
+        self,
+        occupied_enabling_r1_unit: str,
+        linked_peer_r1_units: List[str],
+        ostensive_corridor_monitor_requested: bool = False,
+    ) -> Dict[str, Any]:
+        if ostensive_corridor_monitor_requested:
+            raise SovereignInvariantError(
+                "ERR_R1_OSTENSIVE_MONITOR_BANNED",
+                "Ostensive corridor door-monitors in fragmented R1 spaces are prohibited",
+            )
+        if not occupied_enabling_r1_unit:
+            raise SovereignInvariantError("ERR_R1_NO_OCCUPIED_ENABLER_UNIT")
+        self.active_guest_drive_issued = True
+        return {
+            "r1VacancyLockPolicy": self.r1_vacancy_lock_policy,
+            "betaGuestWifiProvisioned": True,
+            "zeroPortableDriveRfidIssued": True,
+            "enablingOccupiedR1Unit": occupied_enabling_r1_unit,
+            "enabledPeerR1Units": list(linked_peer_r1_units),
+            "ostensiveDoorMonitorsInstalled": 0,
+        }
+
+    def complete_r1_guest_departure_migration(
+        self,
+        guest_data_migrated_safely: bool,
+        wipe_duration_ms: int,
+    ) -> Dict[str, Any]:
+        checked_i64(wipe_duration_ms, "wipe_duration_ms")
+        if not guest_data_migrated_safely:
+            raise SovereignInvariantError(
+                "ERR_GUEST_DATA_MIGRATION_INCOMPLETE",
+                "Must allow guest to export generated files before wiping portable drive",
+            )
+        if wipe_duration_ms > 50:
+            raise SovereignInvariantError("ERR_GUEST_DRIVE_WIPE_LATENCY_EXCEEDED")
+        self.active_guest_drive_issued = False
+        return {
+            "guestDataMigratedSafely": True,
+            "cryptographicWipeMs": wipe_duration_ms,
+            "portableDriveReturnedReady": True,
+            "residualGuestBytes": 0,
+        }
+
+    def audit_sanitation_pathogens_only(
+        self,
+        unmade_bed: bool,
+        cluttered_shelves: bool,
+        bedding_age_days: int,
+        pathogen_or_mold_hazards: int,
+        toxic_or_voc_hazards: int,
+        tidiness_citation_requested: bool = False,
+    ) -> Dict[str, Any]:
+        for name, v in [
+            ("bedding_age_days", bedding_age_days),
+            ("pathogen_or_mold_hazards", pathogen_or_mold_hazards),
+            ("toxic_or_voc_hazards", toxic_or_voc_hazards),
+        ]:
+            checked_i64(v, name)
+        if tidiness_citation_requested:
+            raise SovereignInvariantError(
+                "ERR_SANITATION_TIDINESS_POLICING_BANNED",
+                "Unmade beds and cluttered shelves are explicitly permitted; sanitation targets pathogens/toxins only",
+            )
+        remediation_needed = (
+            bedding_age_days > 14
+            or pathogen_or_mold_hazards > 0
+            or toxic_or_voc_hazards > 0
+        )
+        return {
+            "humanMessinessIgnored": unmade_bed or cluttered_shelves,
+            "tidinessCitationsIssued": 0,
+            "sanitationRemediationRequired": remediation_needed,
+            "beddingLaunderingDue": bedding_age_days > 14,
+            "pathogenHazards": pathogen_or_mold_hazards,
+            "toxinHazards": toxic_or_voc_hazards,
+        }
+

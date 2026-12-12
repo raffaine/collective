@@ -122,3 +122,11 @@ Para manter cada porta residencial privada estritamente em **`R0_INTERIOR_DARK`*
 |  [Propor Troca] [Desligar Varanda]   |  Refugio Steady Light: <=300 cB  OK   |
 +--------------------------------------+---------------------------------------+
 ```
+
+
+### 4.3 `v3.6` Corte Digital `R0` vs. Fechadura da Camada 2, Migração de Drive RFID em `R1` e UX Não Ostensiva
+
+* **Alavanca de Latão (`R0`) = Corte Digital, Não Fechadura:** Gravada claramente junto à soleira (`CORTE DIGITAL`), a alavanca mecânica pesada desliga fisicamente barramentos digitais/telemetria (`R0_INTERIOR_DARK`). Na arquitetura de referência com Camada 2, acioná-la também comanda o travamento automático da fechadura separada *salvo se* uma anomalia de invasão/carona no limiar disparar (impedindo trancar o morador com o invasor); suítes de Estágio 1 sem atuadores eletrônicos usam ferrolhos mecânicos comuns.
+* **Boas-Vindas Casuais em `R1` e Ritual de Migração na Partida:** Aproximar o token RFID de convidado na placa do vestíbulo `R1` (1) entrega conectividade instantânea de rede `Cenário Beta`—eliminando o incômodo de ditar senhas de Wi-Fi—e (2) libera um drive portátil de convidado `Cenário Zero` dando acesso offline ao acervo local de livros, músicas e ferramentas. Na saída, o **Ritual de Migração** em dois toques copia arquivos gerados pelo visitante para seu celular, computador ou nuvem preferida, depois apaga criptograficamente (`<= 50 ms`) e devolve o drive para o próximo convidado.
+* **Zero Hardware Ostensivo de Corredor em `R1` Fragmentados:** Cozinhas, salas e banheiros `R1` em apartamentos separados de prédios mistos não exibem câmeras, interfones ostensivos nem leitores piscantes nos corredores. Um ocupante já presente em qualquer unidade `R1` habilita discretamente o acesso de convidados às demais unidades `R1` vinculadas (`r1OccupiedUnitEnablesPeerR1GuestAccess == true`), preservando cordialidade com vizinhos não participantes e transeuntes.
+* **Escopo da Aba de Saneamento (`Patógenos e Toxinas Apenas`):** A aba de lavanderia/higiene registra explicitamente *"Cama desarrumada e prateleiras bagunçadas são um direito seu"*—monitorando apenas troca higiênica de roupas de cama, eliminação de mofo/pragas e ausência de toxinas/COVs.

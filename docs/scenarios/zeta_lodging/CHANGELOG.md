@@ -69,3 +69,12 @@ This log records why architectural changes were made across versions of `SCN-ZET
   * Expanded `SCN-ZETA-LODGE` from an early narrow vignette into a complete macro-domain specification spanning Layers 1 through 7 and Layer 1b (Oasis 3D simulation).
   * Enforced strict 64-bit fixed-point SI integer arithmetic (`floats == []`) across all wire schemas and C++20 reference harnesses (`-std=c++20 -Wall -Wextra -Werror`).
   * Established 3-Stage Incremental Node Facility Blueprints (`Stage 1` household/suburban seed $\to$ `Stage 2` cooperative commercial shell $\to$ `Stage 3` CLT/PPT bioregional campus).
+
+
+---
+
+## `v3.6` — `R0`/`R1` Physical Access Semantics, Anti-Captivity Safety, Casual Guest Constellation Hospitality, Fragmented `R1` Anti-Ostensive Enabling & Pathogen-Only Sanitation
+* Clarified across all 6 detailed modules + README (`EN` / `PT-BR` / `FR-CA`) that the `R0` mechanical brass lever is strictly a **digital-infrastructure cut-off** (`r0BrassLatchIsDigitalInfraCutOffOnly == true`), separate from the Layer 2 reference door-lock actuator (with graceful Stage 1 mechanical fallback).
+* Added **threshold-violation lock suppression** (`r0AutoLockSuppressedOnThresholdViolation == true`, `SHLT-07`), optional (highly recommended) ephemeral **dual-occupant anti-captivity check-in** (`<= 43,200 s` TTL), and explicit power-failure policies (**`FAIL_OPEN`** default vs. **`FAIL_LOCKED_WITH_ALT_EGRESS`** gated on `r0IndependentMechanicalAltEgressVerified == true`).
+* Formalized lean **`R1` access** (recommended governance default `LOCKED_ON_NON_OCCUPANCY`), casual guest **`Beta` Wi-Fi + `Zero` portable drive/RFID constellation** + safe **Departure Data-Migration & Wipe Ritual** (`SHLT-08`), and **anti-ostensive fragmented `R1` peer enabling** (`r1FragmentedOstensiveDoorMonitorsBanned == true`, `r1OccupiedUnitEnablesPeerR1GuestAccess == true`).
+* Locked **pathogen- and toxin-only sanitation** (`humanMessinessAllowed == true`, `tidinessPolicingBanned == true`, `sanitationScopePathogensAndToxinsOnly == true`), explicitly welcoming ordinary human messiness while guaranteeing hygienic bedding and pathogen/toxin-free spaces.

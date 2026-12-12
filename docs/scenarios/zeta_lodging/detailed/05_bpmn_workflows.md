@@ -159,3 +159,46 @@ The `v3.5` workflow unifies `< 500 ms` safe-harbor sanctuary dispatch, *Porchlig
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+### 5.2 `v3.6` Executable `R0`/`R1` Access, Anti-Captivity & Casual Guest Data-Migration Workflow (`ZetaR0R1AccessAndGuestDataMigrationProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/zeta">
+  <bpmn:process id="ZetaR0R1AccessAndGuestDataMigrationProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_R0R1AccessEvent" name="R0 Brass Infra Switch Engaged, Power Failure, or R1 Casual Guest Arrival" />
+
+    <bpmn:exclusiveGateway id="Gate_AccessDomain" name="R0 Private Suite or R1 Shared Space?" />
+
+    <!-- R0 Branch: Brass Cut-Off != Door Lock, Tailgating Check, Anti-Captivity, Power Failure -->
+    <bpmn:serviceTask id="Task_R0EngageInfraCutOff" name="R0: Engage Mechanical Brass Digital-Infra Cut-Off (r0BrassLatchIsDigitalInfraCutOffOnly == true)" />
+    <bpmn:exclusiveGateway id="Gate_R0ThresholdViolation" name="Threshold Tailgating or Forced Entry Detected?" />
+    <bpmn:serviceTask id="Task_R0SuppressLockAndAlertOmicron" name="Suppress L2 Door Auto-Lock &amp; Fire Omicron Threshold Duress Alert (SHLT-07)" />
+    <bpmn:serviceTask id="Task_R0EngageL2LockAndOptionalDualCheckIn" name="Engage Separate L2 Door Lock &amp; Record Optional Ephemeral 2-Occupant Anti-Captivity Check-In (&lt;= 43200 s TTL)" />
+    <bpmn:serviceTask id="Task_R0PowerFailureMode" name="On Power Loss: Enforce FAIL_OPEN Default (or FAIL_LOCKED_WITH_ALT_EGRESS Only If Mechanical Alt Egress Verified)" />
+
+    <!-- R1 Branch: Lean Access, Fragmented Peer Enabler, Beta Wi-Fi + Zero Drive & Departure Migration -->
+    <bpmn:serviceTask id="Task_R1CheckPeerOrVacancyPolicy" name="R1: Apply Governance Vacancy Policy (Default LOCKED_ON_NON_OCCUPANCY) or Occupied-Unit Peer Enabler (Zero Ostensive Monitors)" />
+    <bpmn:serviceTask id="Task_R1ProvisionBetaWifiAndZeroDrive" name="R1 Guest: Provision Scenario Beta Wi-Fi &amp; Issue Scenario Zero Portable Drive + RFID Token" />
+    <bpmn:serviceTask id="Task_R1DepartureDataMigrationAndWipe" name="R1 Departure Ritual: Safely Migrate Guest-Generated Data to Personal Device/Cloud, Wipe Drive (&lt;= 50 ms) &amp; Return Drive (SHLT-08)" />
+
+    <bpmn:endEvent id="End_R0R1AccessComplete" name="R0 Safety &amp; Privacy or R1 Hospitality &amp; Drive Return Complete" />
+
+    <bpmn:sequenceFlow id="F1" sourceRef="Start_R0R1AccessEvent" targetRef="Gate_AccessDomain" />
+    <bpmn:sequenceFlow id="F2_R0" sourceRef="Gate_AccessDomain" targetRef="Task_R0EngageInfraCutOff" name="R0 Suite" />
+    <bpmn:sequenceFlow id="F2_R1" sourceRef="Gate_AccessDomain" targetRef="Task_R1CheckPeerOrVacancyPolicy" name="R1 Shared Space" />
+    <bpmn:sequenceFlow id="F3" sourceRef="Task_R0EngageInfraCutOff" targetRef="Gate_R0ThresholdViolation" />
+    <bpmn:sequenceFlow id="F4_Violation" sourceRef="Gate_R0ThresholdViolation" targetRef="Task_R0SuppressLockAndAlertOmicron" name="Violation Detected" />
+    <bpmn:sequenceFlow id="F4_Clean" sourceRef="Gate_R0ThresholdViolation" targetRef="Task_R0EngageL2LockAndOptionalDualCheckIn" name="Clean Entry" />
+    <bpmn:sequenceFlow id="F5" sourceRef="Task_R0EngageL2LockAndOptionalDualCheckIn" targetRef="Task_R0PowerFailureMode" />
+    <bpmn:sequenceFlow id="F6" sourceRef="Task_R0PowerFailureMode" targetRef="End_R0R1AccessComplete" />
+    <bpmn:sequenceFlow id="F7" sourceRef="Task_R0SuppressLockAndAlertOmicron" targetRef="End_R0R1AccessComplete" />
+    <bpmn:sequenceFlow id="F8" sourceRef="Task_R1CheckPeerOrVacancyPolicy" targetRef="Task_R1ProvisionBetaWifiAndZeroDrive" />
+    <bpmn:sequenceFlow id="F9" sourceRef="Task_R1ProvisionBetaWifiAndZeroDrive" targetRef="Task_R1DepartureDataMigrationAndWipe" />
+    <bpmn:sequenceFlow id="F10" sourceRef="Task_R1DepartureDataMigrationAndWipe" targetRef="End_R0R1AccessComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

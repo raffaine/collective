@@ -125,3 +125,11 @@ Afin de garder chaque porte résidentielle privée strictement **`R0_INTERIOR_DA
 |  [Proposer echange] [Eteindre]       |  Repit Steady Light: <=300 cB    OK   |
 +--------------------------------------+---------------------------------------+
 ```
+
+
+### 4.3 `v3.6` Coupe-circuit `R0` vs serrure Couche 2, migration de disque RFID invité `R1` et ergonomie non ostentatoire
+
+* **Levier en laiton (`R0`) = Coupe-circuit numérique, pas serrure :** Gravé clairement au seuil (`COUPURE NUMÉRIQUE`), le levier mécanique sectionne physiquement les bus numériques/télémétrie (`R0_INTERIOR_DARK`). Dans l'architecture de référence Couche 2, l'actionner commande aussi le verrouillage automatique de la serrure séparée *sauf si* une anomalie de talonnage ou d'effraction au seuil se déclenche (empêchant d'enfermer l'occupant avec un intrus) ; les logements de Stade 1 sans gâche électronique emploient des pênes purement mécaniques.
+* **Accueil invité `R1` et rituel de migration au départ :** Effleurer le jeton RFID invité sur la borne `R1` (1) ouvre instantanément le réseau invité `Scénario Beta` — éliminant la corvée de dicter le mot de passe Wi-Fi — et (2) délivre un disque portable invité `Scénario Zero` donnant accès hors ligne à la bibliothèque, musique et outils locaux. Au départ, le **rituel de migration** en deux touches transfère en sûreté les fichiers générés vers l'appareil personnel ou le nuage choisi par l'invité, puis efface cryptographiquement (`<= 50 ms`) et restitue le disque pour le visiteur suivant.
+* **Zéro matériel ostentatoire en corridor dans les `R1` fragmentés :** Cuisines, salons et salles de bain `R1` situés dans des logements distincts n'exposent ni dômes vidéo ni bornes clignotantes intimidantes dans les couloirs communs. Un occupant déjà présent dans une unité `R1` active discrètement l'accès invité aux autres unités `R1` reliées (`r1OccupiedUnitEnablesPeerR1GuestAccess == true`), préservant la confiance des voisins non participants et passants.
+* **Périmètre de l'onglet salubrité (`Pathogènes et toxines uniquement`) :** L'onglet lessive/hygiène rappelle explicitement *« Lit défait et étagères en vrac vous appartiennent »* — ne suivant que la rotation de literie propre, l'absence de moisissures/nuisibles et l'élimination des toxines/COV.

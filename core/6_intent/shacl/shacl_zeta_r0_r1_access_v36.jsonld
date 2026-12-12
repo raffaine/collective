@@ -1,0 +1,127 @@
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "zeta:shape.r0_r1_access_sanitation.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "zeta:R0R1AccessAndPathogenSanitationLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r0BrassLatchIsDigitalInfraCutOffOnly",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r0DoorLockLayer2CoupledReference",
+      "sh:datatype": "xsd:boolean",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r0AutoLockSuppressedOnThresholdViolation",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r0DualOccupantAntiCaptivityCheckInMode",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["OPTIONAL_HIGHLY_RECOMMENDED", "MANDATORY_BY_ASSEMBLY", "DISABLED_BY_OCCUPANT"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r0DualOccupantEphemeralTtlS",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 60,
+      "sh:maxInclusive": 43200,
+      "sh:minCount": 1,
+      "qudt:unit": "s"
+    },
+    {
+      "sh:path": "r0PowerFailurePolicy",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["FAIL_OPEN", "FAIL_LOCKED_WITH_ALT_EGRESS"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r0IndependentMechanicalAltEgressVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r1VacancyLockPolicy",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LOCKED_ON_NON_OCCUPANCY", "OPEN_COMMONS"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r1CasualGuestBetaWifiAndZeroDriveEnabled",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r1GuestDepartureDataMigrationAndWipeMs",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 50,
+      "sh:minCount": 1,
+      "qudt:unit": "ms"
+    },
+    {
+      "sh:path": "r1FragmentedOstensiveDoorMonitorsBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "r1OccupiedUnitEnablesPeerR1GuestAccess",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "humanMessinessAllowed",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "tidinessPolicingBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "sanitationScopePathogensAndToxinsOnly",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    }
+  ]
+}
