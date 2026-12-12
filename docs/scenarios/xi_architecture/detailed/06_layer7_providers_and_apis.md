@@ -50,3 +50,42 @@ To eliminate reliance on fossil-fueled diesel cranes, high-entropy commercial Po
 1. **Stage I — Scavenged Layer 7 Hardware & Transitional Materials (`D_t ~ 5,500 bp`):** Second-hand manual/electric chain hoists, commercial blower-door fans, and transitional low-carbon pozzolanic cement footings isolated from vendor clouds, with all structural design running offline on open-source FreeCAD/calculix integer `FEA` nodes (`Scenario Zero`).
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 1,800 bp`):** Open-source RISC-V load-cell and anemometer safety controllers (`Scenario Alpha`/`Zero`) retrofitted onto electric gin-pole hoists and hydraulic compressed earth block (`CEB`/`BTC`) presses, paired with `Scenario Theta` solar slaked-lime ($\mathrm{Ca(OH)_2}$) mortars replacing $80\%+$ of Portland cement.
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** 5-axis CNC *Kigumi* timber joinery mills (`Scenario Alpha` with `Scenario Theta` cast ductile-iron beds), solar-powered mobile electric timber cranes (`Scenario Beta`), automated `CEB` and hemp-lime mixers, and $100\%$ reversible biogenic structures—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero demolition waste across centuries.
+
+---
+
+## 5. `v3.5` Stage I Kigumi Barn-Raising, CEB/Hemp-Lime & Kintsugi Renter-Retrofit Hardware BOM
+
+A neighborhood node (`R2`) can bootstrap both Track-1 *Kigumi* micro-structures and Track-2 *Kintsugi* tenant retrofits using shared, repairable, open-hardware tooling pooled in `Scenario Beta`:
+
+| Subsystem | Bootstrap Tooling & Material Spec | Verification / Safety Metric |
+| :--- | :--- | :--- |
+| **Envelope Audit Kit** | Portable blower-door fan + digital manometer + handheld IR thermography camera + pinless timber moisture meter | `thermalEnvelopeGainMinBp >= 2500`; `timberMoistureMaxBp <= 1200` |
+| **Hoisting & Fall Arrest** | 2-ton manual/electric chain hoist + timber gin pole + `Kappa`-certified ANSI/CSA/NR-35 full-body harnesses, lanyards, and site anemometer | `siteWindGustKmh <= 35`; `kappaFallArrestVerified == true` |
+| **Earth & Bio-Masonry** | Open-source hydraulic or manual Compressed Earth Block (`CEB`) press + lime-hemp mixing drum + wooden slip-forms | Zero Portland-cement lock-in; vapor-open envelope |
+| **Kintsugi Portable Retrofit** | Twin-wall polycarbonate sheets + magnetic/EPDM compression perimeter strips + tension-rod thermal curtains + acoustic felt baffles | `renterSafeNonDestructiveRetrofitVerified == true` (`0` drill holes); `>= 10` yr service life |
+| **Steady Light Sensory Kit** | Constant-current pure-DC 24 V LED drivers (`0 Hz` ripple) + warm 2700 K strips + Class-2 sound-level meter | `pwmLightingFlickerHz == 0`; `sensoryDecompressionMaxCb <= 300` |
+| **Kigumi Joinery & Jigs** | Hardwood timber-framing mallets, slick chisels, hand planes, and `Scenario Alpha` CNC mortise-and-tenon router jigs | `metalFastenerCount == 0`; reversible peg disassembly |
+
+---
+
+## 6. Québec (`FR-CA`) Building Code, Heritage Retrofit & Tenant Right-to-Repair Carapace
+
+When operating in Québec under `Scenario Epsilon` (*Aegis* legal carapace), `Scenario Xi` bridges open-building innovation directly into provincial statutory pathways:
+
+1. **Mass-Timber & Alternative Structural Equivalency (*Code de construction du Québec — CCQ* & *RBQ*):** Non-standard nail-free *Kigumi* frames and hemp-lime (*béton de chanvre*) infill walls are submitted under the *Régie du bâtiment du Québec* (`RBQ`) alternative-measures pathway (*mesures différentes*, *Loi sur le bâtiment*, `RLRQ, c. B-1.1`), backed by integer `FEA` dossiers sealed by federated *Ordre des ingénieurs du Québec* (`OIQ`) and *Ordre des architectes du Québec* (`OAQ`) professionals (`structuralStampPoolRef`).
+2. **Tenant Non-Destructive Upgrades & Anti-Renoviction Shield (*Tribunal administratif du logement — TAL* & *Code civil du Québec*):** Portable *Kintsugi* storm windows, tension partitions, and pure-DC lighting strictly respect `C.c.Q. art. 1922–1935` (preserving the premises in good condition without structural alteration). When paired with `Epsilon` legal notices, tenants retain documented proof that energy retrofits are 100% removable, neutralizing bad-faith eviction or rent-spike pretexts before the `TAL`.
+3. **Statutory Right-to-Repair (*Loi 29*, *Loi sur la protection du consommateur*):** Community tool-library appliances, heat-recovery ventilators, and DC lighting drivers prioritize repairable designs enforceable under Québec's *Loi 29* anti-obsolescence and spare-parts availability mandates (`hardwareServiceLifeExtensionMinYears >= 10`).
+4. **Job-Site Fall-Arrest Compliance (*CNESST* — *Code de sécurité pour les travaux de construction*, `CSTC`):** Weekend barn-raising crews enforce *CNESST* fall protection (`>= 3 m` elevation), harness inspection logs (`kappaFallArrestVerified == true`), and automatic `35 km/h` crane/hoist wind lockouts (`BUILD-02`).
+
+---
+
+## 7. Six Real-World Building & Kintsugi Retrofit Runbooks (`BUILD-01`..`BUILD-06`)
+
+| Code | Field Trigger | Deterministic Protocol Response |
+| :--- | :--- | :--- |
+| **`BUILD-01`** | **Green / High-Moisture Timber Delivery (`> 1200 bp`)** | Pinless moisture probe logs `> 12.0%`. Layer 4 sets `cncMillingCleared = false`, blocking `Alpha` CNC cutting so mortise cheeks do not shrink or split after assembly. Stack returns to `Scenario Eta` solar kiln until verified `<= 1200 bp`. |
+| **`BUILD-02`** | **Wind Gusts (`> 35 km/h`) or Missing Fall-Arrest Tie-Off** | Site anemometer exceeds `35 km/h` or any climber lacks verified `Kappa` harness sign-off. Fast-Path L2 immediately locks hoist power, lowers suspended beams to cribbing, and pauses vertical assembly—zero schedule pressure overrides crew safety. |
+| **`BUILD-03`** | **Municipal Inspector Questions Nail-Free *Kigumi* or Hemp-Lime** | Steward exports the signed `Track1KigumiFeaAndBarnRaisingAuditIntent` and federated `OIQ`/`CREA`/`PE` stamp packet (`IBC § 104.11` / `CCQ` *mesures différentes* / `ABNT NBR 7190`), providing reproducible integer `FEA` (`>= 25000 bp`) and fire/vapor test sheets via `Scenario Epsilon`. |
+| **`BUILD-04`** | **Landlord Threatens Renoviction Over *Kintsugi* Upgrades** | Tenant presents time-stamped photo log and `Track2DarkInfillAndKintsugiRetrofitIntent` proving `renterSafeNonDestructiveRetrofitVerified == true` (`0` drilled holes, full reversibility). `Epsilon` activates `TAL` / `Lei 8.245/1991` / local tenant-protection counsel. |
+| **`BUILD-05`** | **Assembly Proposal Attempts to Regulate Interiors or Scan Track-2 Rooms** | Layer 4 SHACL validator (`xi:TwoTrackKigumiAndKintsugiShape`) immediately rejects the proposal with `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`. `track2InteriorInfillTelemetryEnabled == false` is constitutionally non-amendable by `R2` majority vote. |
+| **`BUILD-06`** | **Rapid Weekend Suite Split (*Kindred*) or Elder Accessibility (*Phi*/*Steady Light*)** | Neighborhood crew installs sound-isolated (`>= 560 cB` partition rating) accordion *Kigumi* divider, step-free threshold ramp, and `0 Hz` pure-DC lighting (`<= 300 cB` quiet alcove) completely offline—updating zero interior floorplan telemetry. |

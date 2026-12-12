@@ -112,3 +112,139 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. BPMN 2.0 Exécutable à Deux Voies Kigumi FEA & Rénovation Kintsugi `v3.5` (`XiTwoTrackKigumiFeaAndKintsugiRetrofitProcess`)
+
+Ce flux couple la fabrication structurelle `Support` et les portes de sécurité du levage Voie 1 (`feaSafetyFactorMinBp >= 25000`, `timberMoistureMaxBp <= 1200`, `siteWindGustKmh <= 35`, `kappaFallArrestVerified == true`) aux rénovations locatives portatives *Kintsugi* hors ligne Voie 2 (`track2InteriorInfillTelemetryEnabled == false`, `thermalEnvelopeGainMinBp >= 2500`).
+
+### 5.1 Topologie du Processus en Mermaid
+
+```mermaid
+flowchart LR
+    S(["Debut : Demande de Chantier ou Renovation"]) --> G1{"Choix de Voie"}
+    G1 -->|"Voie 1 Support"| T1["Valider Humidite Lot Eta <= 1200 bp & FEA Entiere >= 25000 bp"]
+    T1 --> G2{"FEA et Sechoir OK?"}
+    G2 -->|"Non (BUILD-01)"| R1["Retourner le Lot au Sechoir Solaire Eta / Bloquer CNC Alpha"]
+    G2 -->|"Oui"| T2["Usinage CNC Kigumi Alpha & Sceau OIQ/OAQ Epsilon"]
+    T2 --> G3{"Vent <= 35 km/h & Harnais Kappa OK?"}
+    G3 -->|"Non (BUILD-02)"| R2["Verrouillage Fast-Path L2 Palan / Pause Securite"]
+    G3 -->|"Oui"| T3["Levage Communautaire & Emettre Track1KigumiFeaAndBarnRaisingAuditIntent"]
+    G1 -->|"Voie 2 Kintsugi"| K1["Verrouiller R0_INTERIOR_DARK & Controle Zero Percage"]
+    K1 --> K2["Installer Kit Thermique Portatif / 0 Hz CC / <= 300 cB"]
+    K2 --> K3["Infiltrometrie >= 2500 bp & Emettre Track2DarkInfillAndKintsugiRetrofitIntent"]
+    T3 --> E(["Fin : Entree Verifiee au Grand Livre"])
+    K3 --> E
+```
+
+### 5.2 BPMN 2.0 XML Exécutable (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="XiTwoTrackKigumiAndKintsugiDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/xi#">
+
+  <bpmn:process
+      id="XiTwoTrackKigumiFeaAndKintsugiRetrofitProcess"
+      name="Processus Xi Deux Voies Kigumi FEA et Renovation Kintsugi"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_XiRequest" name="Demande Chantier Voie 1 ou Renovation Kintsugi Voie 2">
+      <bpmn:outgoing>Flow_StartToTrackSplit</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_TrackSplit" name="Voie 1 Support vs Voie 2 Kintsugi">
+      <bpmn:incoming>Flow_StartToTrackSplit</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToTrack1Audit</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToTrack2Privacy</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_VerifyFeaAndKiln" name="Verifier FEA Entiere (&gt;= 25000 bp) et Humidite (&lt;= 1200 bp)">
+      <bpmn:incoming>Flow_ToTrack1Audit</bpmn:incoming>
+      <bpmn:outgoing>Flow_FeaToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_FeaKilnGate" name="FEA et Humidite Conformes?">
+      <bpmn:incoming>Flow_FeaToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_KilnReject</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToCncAndStamp</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_ReturnToEtaKiln" name="BUILD-01 : Bloquer CNC Alpha et Retourner Bois au Sechoir Solaire Eta">
+      <bpmn:incoming>Flow_KilnReject</bpmn:incoming>
+      <bpmn:outgoing>Flow_KilnRejectEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_CncAndEpsilonStamp" name="Decoupe CNC Kigumi Alpha et Verification Sceau OIQ/OAQ Epsilon">
+      <bpmn:incoming>Flow_ToCncAndStamp</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToWindGate</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_WindAndKappaGate" name="Vent &lt;= 35 km/h et Harnais Antichute Kappa Verifie?">
+      <bpmn:incoming>Flow_ToWindGate</bpmn:incoming>
+      <bpmn:outgoing>Flow_HoistLockout</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToBarnRaising</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_HoistSafetyLockout" name="BUILD-02 : Verrouillage Fast-Path L2 Palan et Pause Securite">
+      <bpmn:incoming>Flow_HoistLockout</bpmn:incoming>
+      <bpmn:outgoing>Flow_HoistPauseEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_BarnRaisingAndLedger" name="Executer Levage et Emettre Track1KigumiFeaAndBarnRaisingAuditIntent">
+      <bpmn:incoming>Flow_ToBarnRaising</bpmn:incoming>
+      <bpmn:outgoing>Flow_Track1Done</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EnforceR0Dark" name="Verrouiller track2InteriorInfillTelemetryEnabled=false et Controle Non Destructif">
+      <bpmn:incoming>Flow_ToTrack2Privacy</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToKintsugiInstall</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_KintsugiAudit" name="Verifier Gain Thermique &gt;= 2500 bp, 0 Hz CC, &lt;= 300 cB et Emettre Track2DarkInfillAndKintsugiRetrofitIntent">
+      <bpmn:incoming>Flow_ToKintsugiInstall</bpmn:incoming>
+      <bpmn:outgoing>Flow_Track2Done</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_XiVerified" name="Entree Deux Voies Verifiee au Grand Livre">
+      <bpmn:incoming>Flow_Track1Done</bpmn:incoming>
+      <bpmn:incoming>Flow_Track2Done</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="End_XiSafetyHold" name="Arret Securitaire (Sechoir ou Verrou Palan)">
+      <bpmn:incoming>Flow_KilnRejectEnd</bpmn:incoming>
+      <bpmn:incoming>Flow_HoistPauseEnd</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToTrackSplit" sourceRef="Start_XiRequest" targetRef="Gw_TrackSplit"/>
+    <bpmn:sequenceFlow id="Flow_ToTrack1Audit" sourceRef="Gw_TrackSplit" targetRef="Task_VerifyFeaAndKiln"/>
+    <bpmn:sequenceFlow id="Flow_ToTrack2Privacy" sourceRef="Gw_TrackSplit" targetRef="Task_EnforceR0Dark"/>
+    <bpmn:sequenceFlow id="Flow_FeaToGw" sourceRef="Task_VerifyFeaAndKiln" targetRef="Gw_FeaKilnGate"/>
+    <bpmn:sequenceFlow id="Flow_KilnReject" sourceRef="Gw_FeaKilnGate" targetRef="Task_ReturnToEtaKiln">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">feaSafetyFactorMinBp &lt; 25000 || timberMoistureMaxBp &gt; 1200 || motherTreeSanctuaryEncroachmentCount &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_ToCncAndStamp" sourceRef="Gw_FeaKilnGate" targetRef="Task_CncAndEpsilonStamp">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">feaSafetyFactorMinBp &gt;= 25000 &amp;&amp; timberMoistureMaxBp &lt;= 1200 &amp;&amp; motherTreeSanctuaryEncroachmentCount == 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_KilnRejectEnd" sourceRef="Task_ReturnToEtaKiln" targetRef="End_XiSafetyHold"/>
+    <bpmn:sequenceFlow id="Flow_ToWindGate" sourceRef="Task_CncAndEpsilonStamp" targetRef="Gw_WindAndKappaGate"/>
+    <bpmn:sequenceFlow id="Flow_HoistLockout" sourceRef="Gw_WindAndKappaGate" targetRef="Task_HoistSafetyLockout">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">siteWindGustKmh &gt; 35 || kappaFallArrestVerified == false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_ToBarnRaising" sourceRef="Gw_WindAndKappaGate" targetRef="Task_BarnRaisingAndLedger">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">siteWindGustKmh &lt;= 35 &amp;&amp; kappaFallArrestVerified == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_HoistPauseEnd" sourceRef="Task_HoistSafetyLockout" targetRef="End_XiSafetyHold"/>
+    <bpmn:sequenceFlow id="Flow_Track1Done" sourceRef="Task_BarnRaisingAndLedger" targetRef="End_XiVerified"/>
+    <bpmn:sequenceFlow id="Flow_ToKintsugiInstall" sourceRef="Task_EnforceR0Dark" targetRef="Task_KintsugiAudit"/>
+    <bpmn:sequenceFlow id="Flow_Track2Done" sourceRef="Task_KintsugiAudit" targetRef="End_XiVerified"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

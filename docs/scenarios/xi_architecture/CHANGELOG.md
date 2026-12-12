@@ -4,6 +4,16 @@ This log records why architectural changes were made across versions of `SCN-XI-
 
 ---
 
+## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Closed-World Kigumi FEA, Track-2 Privacy & Kintsugi Retrofit Specs (`Wave D` 100% Complete)
+* **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `xi_architecture` documents, closing **100% of Wave D** (`Theta`, `Mu`, `Eta`, `Nu`, `Xi`).
+* **Key Architectural Additions Recorded in `v3.5`:**
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §4):** Added `@vocab: null` 64-bit integer SI classes `Track1KigumiFeaAndEnvelopeLedgerV50` and `Track2InfillPrivacyAndKintsugiRetrofitLedgerV50`, validated by `xi:TwoTrackKigumiAndKintsugiShape` (`feaSafetyFactorMinBp >= 25000`, `timberMoistureMaxBp <= 1200`, `motherTreeSanctuaryEncroachmentCount == 0`, `track2InteriorInfillTelemetryEnabled == false`, `r0ResidenceLocationAndIdentityStripped == true`, `renterSafeNonDestructiveRetrofitVerified == true`, `thermalEnvelopeGainMinBp >= 2500`, `pwmLightingFlickerHz == 0`, `sensoryDecompressionMaxCb <= 300`).
+  2. **Closed-World Semantic Intents (`02_semantic_intents.md` §6):** Added `Track1KigumiFeaAndBarnRaisingAuditIntent` and `Track2DarkInfillAndKintsugiRetrofitIntent` with zero floats (`floats == []`).
+  3. **Offline Console & Structural Governance Math (`03_ui_ux_and_lenses.md` §4, `04_governance_models.md` §5):** Specified `/l6/xi/kigumi-kintsugi-console` (E-Ink/HTML5 offline job-site and tenant retrofit console with `R0_INTERIOR_DARK` lock) alongside exact 64-bit integer `FEA` safety-factor floor division, *Kintsugi* envelope heat-loss reduction verification, and the `SCHEMA_VIOLATION_MORALISTIC_OVERREACH` constitutional non-interference proof.
+  4. **Executable BPMN 2.0, Hardware BOM, Québec Carapace & Field Runbooks (`05_bpmn_workflows.md` §5, `06_layer7_providers_and_apis.md` §5–§7):** Added `XiTwoTrackKigumiFeaAndKintsugiRetrofitProcess` (`col:zeroFloatVerified="true"`), the Stage I *Kigumi*/`CEB`/*Kintsugi* hardware BOM, the Québec (`FR-CA`) legal carapace (`CCQ`/`RBQ` *mesures différentes*, `OIQ`/`OAQ`, `TAL` / `C.c.Q. art. 1922–1935`, `Loi 29`, `CNESST`), and six field runbooks (`BUILD-01`..`BUILD-06`).
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3, 4 & 5 (`BIOME-02`, `BIOME-07`, `BIOME-08`, `NBIOME-11`): *Laje* Pergola, Amphibious *Palafita*, Earth-Mass *Badgir* & Permafrost *Kigumi* Hulls
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `LajeSolarShadeCanopyIntent` (`BIOME-02`), `AmphibiousPalafitaAndPontoonKigumiIntent` (`BIOME-07`), `EarthMassPassiveCoolingAndBadgirIntent` (`BIOME-08`), and `PermafrostElevatedKigumiHullIntent` (`NBIOME-11` thermosyphon-cooled elevated super-insulated *Kigumi* hulls preventing permafrost thaw) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 

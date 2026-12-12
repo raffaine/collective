@@ -43,3 +43,16 @@ Le Scénario Xi (`SCN-XI-ARCH`) gouverne comment la communauté québécoise con
 * **Invariant strict d'entiers SI 64 bits sur le fil :** Toutes les grandeurs utilisent des entiers signés de 64 bits (`int64_t`) en unités SI canoniques ou points de base (`mg`, `mm`, `cm3`, `mK`, `mW`, `Pa`, `cB`, `ms`, `s`, `bp`). Les types à virgule flottante sont rejetés à l'ingestion en Couche 6 (`ERR_FLOAT_PROHIBITED`).
 * **Verrou `FEA` entier Voie 1 et humidité du bois (`ERR_STRUCTURAL_FEA_BELOW_SAFETY_FACTOR` / `ERR_GREEN_TIMBER_MOISTURE_EXCEEDED`) :** `ParametricSupportBuildIntent` de Voie 1 exige `feaSafetyFactorMinBp >= 25000` (`2,50 x` sous charges de neige `CCQ / CSA O86`), `timberMoistureMaxBp <= 1200` (`12,0 %`) et `motherTreeSanctuaryEncroachmentCount == 0`.
 * **Non-ingérence intérieure Voie 2 ($R_0$) et plancher de télémétrie zéro (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`) :** `track2InteriorInfillTelemetryEnabled` est verrouillé en permanence à `false` ; toute proposition d'assemblée visant à réglementer ou numériser les intérieurs domestiques Voie 2 ($R_0$) est rejetée dès l'ingestion en Couche 6.
+
+---
+
+## 4. Index des Artefacts d'Ingénierie `v3.5`
+
+| Module | Section `v3.5` | Artefacts Canoniques et Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `Track1KigumiFeaAndEnvelopeLedgerV50`, `Track2InfillPrivacyAndKintsugiRetrofitLedgerV50`, `xi:TwoTrackKigumiAndKintsugiShape` (`feaSafetyFactorMinBp >= 25000`, `timberMoistureMaxBp <= 1200`, `track2InteriorInfillTelemetryEnabled == false`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §6 | `Track1KigumiFeaAndBarnRaisingAuditIntent`, `Track2DarkInfillAndKintsugiRetrofitIntent` (`@vocab: null`, SI entier 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console hors ligne E-Ink/HTML5 `/l6/xi/kigumi-kintsugi-console` pour `FEA` structurelle, rénovation *Kintsugi*, *Steady Light* (`0 Hz`, `<= 300 cB`) et verrou `R0_INTERIOR_DARK` |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Preuve entière 64 bits de sécurité `FEA` flexion/cisaillement, calcul de réduction thermique *Kintsugi* (`>= 2500 bp`) et preuve de non-ingérence `SCHEMA_VIOLATION_MORALISTIC_OVERREACH` Voie 2 |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `XiTwoTrackKigumiFeaAndKintsugiRetrofitProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Nomenclature Matérielle Stade I *Kigumi*/`CEB`/*Kintsugi*, Carapace Québec (`FR-CA`) `CCQ`/`RBQ`/`OIQ`/`TAL`/`Loi 29`/`CNESST` et 6 Guides de Terrain (`BUILD-01`..`BUILD-06`) |

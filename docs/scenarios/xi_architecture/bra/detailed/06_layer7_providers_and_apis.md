@@ -50,3 +50,42 @@ Para eliminar a dependência de guindastes a diesel, cimento Portland comercial 
 1. **Estágio I — Hardware Resgatado da Camada 7 & Materiais Transitórios (`D_t ~ 5.500 bp`):** Talhas manuais/elétricas usadas, ventiladores comerciais *blower-door* e sapatas transitórias de cimento pozolânico de baixo carbono isolados de nuvens de fabricantes, com todo o cálculo estrutural rodando offline em nós abertos FreeCAD/CalculiX de `FEA` inteiro (`Cenário Zero`).
 2. **Estágio II — Kits de Retrofit Híbridos com Direito ao Reparo (`D_t ~ 1.800 bp`):** Controladores abertos RISC-V de células de carga e anemômetros de segurança (`Cenário Alfa`/`Zero`) instalados em talhas elétricas e prensas hidráulicas de bloco de terra comprimida (`BTC`), combinados com argamassas de cal hidratada solar ($\mathrm{Ca(OH)_2}$) do `Cenário Teta` substituindo mais de $80\%$ do cimento Portland.
 3. **Estágio III — Frota Soberana Nativa de Especificação Aberta / Liberação Zero-Stat (`D_t -> 0 bp`):** Fresadoras CNC de 5 eixos para sambladuras *Kigumi* (`Cenário Alfa` com barramentos de ferro nodular fundidos no `Cenário Teta`), guindastes elétricos móveis abastecidos por energia solar (`Cenário Beta`), misturadores automatizados de `BTC` e cânhamo-cal, e estruturas biogênicas $100\%$ reversíveis—ensaiadas ao longo de **10.000 ticks no Oasis (`Camada 1b`, `0x01`)** com zero entulho de demolição ao longo dos séculos.
+
+---
+
+## 5. BOM de Hardware Estágio I — Mutirão Kigumi, CEB/Cânhamo-Cal e Retrofit Kintsugi `v3.5`
+
+Um nó de bairro (`R2`) pode iniciar tanto microestruturas *Kigumi* da Faixa 1 quanto retrofits *Kintsugi* para inquilinos na Faixa 2 usando ferramental compartilhado, reparável e aberto mantido no `Scenario Beta`:
+
+| Subsistema | Ferramental de Bootstrap e Especificação Material | Métrica de Verificação / Segurança |
+| :--- | :--- | :--- |
+| **Kit de Auditoria da Envoltória** | Ventilador *blower-door* portátil + manômetro digital + câmera termográfica IR portátil + medidor de umidade de madeira sem pinos | `thermalEnvelopeGainMinBp >= 2500`; `timberMoistureMaxBp <= 1200` |
+| **Içamento e Antiqueda** | Talha manual/elétrica de 2 toneladas + pau-de-carga de madeira + cintos paraquedistas certificados `Kappa` (NR-35/CSA/ANSI), talabartes e anemômetro de canteiro | `siteWindGustKmh <= 35`; `kappaFallArrestVerified == true` |
+| **Alvenaria de Terra e Bio-Cal** | Prensa aberta manual ou hidráulica de Blocos de Terra Comprimida (`CEB`) + misturador de cânhamo-cal + fôrmas deslizantes de madeira | Sem dependência de cimento Portland; envoltória respirável |
+| **Kit Portátil Kintsugi** | Chapas de policarbonato alveolar + tiras magnéticas/EPDM por compressão + cortinas térmicas em varão de tensão + painéis acústicos de feltro | `renterSafeNonDestructiveRetrofitVerified == true` (`0` furos); vida útil `>= 10` anos |
+| **Kit Sensorial Steady Light** | Drivers LED 24 V CC puro de corrente constante (`0 Hz` de ondulação) + fitas 2700 K + decibelímetro Classe 2 | `pwmLightingFlickerHz == 0`; `sensoryDecompressionMaxCb <= 300` |
+| **Carpintaria Kigumi e Gabaritos** | Macetes de madeira de lei, formões largos, plainas manuais e gabaritos de tupia/CNC `Scenario Alpha` para encaixes macho-e-fêmea | `metalFastenerCount == 0`; desmontagem reversível por cavilhas |
+
+---
+
+## 6. Carapaça Legal do Québec (`FR-CA`) — Código de Construção, Retrofit Patrimonial e Direito ao Reparo
+
+Ao operar no Québec sob o `Scenario Epsilon` (carapaça jurídica *Aegis*), o `Scenario Xi` conecta a construção aberta diretamente às vias estatutárias provinciais:
+
+1. **Equivalência Estrutural em Madeira Massiva (*Code de construction du Québec — CCQ* e *RBQ*):** Pórticos *Kigumi* sem pregos e paredes em *béton de chanvre* são protocolados pela via de medidas alternativas (*mesures différentes*) da *Régie du bâtiment du Québec* (`RBQ`, *Loi sur le bâtiment*, `RLRQ, c. B-1.1`), respaldados por dossiês `FEA` inteiros carimbados por profissionais federados da *Ordre des ingénieurs du Québec* (`OIQ`) e da *Ordre des architectes du Québec* (`OAQ`) (`structuralStampPoolRef`).
+2. **Melhorias Não-Destrutivas para Inquilinos e Escudo Anti-Renovicção (*Tribunal administratif du logement — TAL* e *Code civil du Québec*):** Sobrejanelas magnéticas *Kintsugi*, divisórias por tensão e iluminação CC pura cumprem estritamente o `C.c.Q. art. 1922–1935` (conservação do imóvel sem alteração estrutural). Combinados às notificações jurídicas do `Epsilon`, fornecem prova documentada de reversibilidade total, bloqueando pretextos de despejo ou aumento abusivo perante o `TAL`.
+3. **Direito Estatutário ao Reparo (*Loi 29*, *Loi sur la protection du consommateur*):** Equipamentos da biblioteca de ferramentas comunitária, recuperadores de calor e drivers CC priorizam projetos reparáveis exigíveis sob a *Loi 29* contra obsolescência programada (`hardwareServiceLifeExtensionMinYears >= 10`).
+4. **Conformidade Antiqueda em Canteiro (*CNESST* — *Code de sécurité pour les travaux de construction*, `CSTC`):** Equipes de mutirão aplicam proteção contra quedas *CNESST* (`>= 3 m`), registros de inspeção de cintos (`kappaFallArrestVerified == true`) e bloqueio automático de talhas a `35 km/h` (`BUILD-02`).
+
+---
+
+## 7. Seis Runbooks Operacionais de Obra e Retrofit Kintsugi (`BUILD-01`..`BUILD-06`)
+
+| Código | Gatilho de Campo | Resposta Determinística do Protocolo |
+| :--- | :--- | :--- |
+| **`BUILD-01`** | **Entrega de Madeira Verde / Alta Umidade (`> 1200 bp`)** | Medidor sem pinos registra `> 12,0%`. A Camada 4 define `cncMillingCleared = false`, bloqueando o corte CNC no `Alpha` para evitar retração ou trinca nas espigas após montagem. O lote retorna à estufa solar do `Scenario Eta` até verificar `<= 1200 bp`. |
+| **`BUILD-02`** | **Rajadas de Vento (`> 35 km/h`) ou Ausência de Ancoragem Antiqueda** | Anemômetro de canteiro excede `35 km/h` ou qualquer montador em altura não tem cinto `Kappa` validado. O Fast-Path L2 corta imediatamente a alimentação da talha, abaixa vigas suspensas sobre cavaletes e pausa o içamento—nenhum prazo supera a segurança da equipe. |
+| **`BUILD-03`** | **Fiscal Municipal Questiona *Kigumi* sem Pregos ou Cânhamo-Cal** | O zelador exporta o `Track1KigumiFeaAndBarnRaisingAuditIntent` assinado e o pacote de ART/carimbo federado `CREA`/`OIQ`/`PE` (`ABNT NBR 7190` / `CCQ` *mesures différentes* / `IBC § 104.11`), entregando prova `FEA` inteira reproduzível (`>= 25000 bp`) e laudos de fogo/vapor via `Scenario Epsilon`. |
+| **`BUILD-04`** | **Locador Ameaça Despejo/Renovicção por Retrofit *Kintsugi*** | O inquilino apresenta registro fotográfico com carimbo temporal e `Track2DarkInfillAndKintsugiRetrofitIntent` comprovando `renterSafeNonDestructiveRetrofitVerified == true` (`0` furos, reversibilidade integral). O `Epsilon` aciona assistência sob a `Lei 8.245/1991` / `TAL`. |
+| **`BUILD-05`** | **Proposta de Assembleia Tenta Regular Cores Interiores ou Escanear Cômodos da Faixa 2** | O validador SHACL da Camada 4 (`xi:TwoTrackKigumiAndKintsugiShape`) rejeita imediatamente a proposta com `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`. `track2InteriorInfillTelemetryEnabled == false` é constitucionalmente imutável por voto majoritário `R2`. |
+| **`BUILD-06`** | **Divisão Rápida de Suíte no Fim de Semana (*Kindred*) ou Acessibilidade Sênior (*Phi*/*Steady Light*)** | A equipe de bairro instala divisória sanfonada *Kigumi* isolada acusticamente (`>= 560 cB`), rampa sem degrau e iluminação CC pura `0 Hz` (alcova `<= 300 cB`) totalmente offline—gravando zero telemetria de planta interior no Livro-Contábil. |

@@ -51,3 +51,41 @@ Avant de lancer l'usinage CNC d'une charpente *Kigumi* Voie 1 et la corvée de l
 | [ COSIGNER AVEC CLES MATERIELLES : INGENIEUR OIQ/OAQ + ASSEMBLEE QUARTIER ]  |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Hors Ligne Structure Kigumi & Rénovation Kintsugi `v3.5` (`/l6/xi/kigumi-kintsugi-console`)
+
+Conçue pour les chantiers de levage poussiéreux et les trousses portatives de rénovation locative, `/l6/xi/kigumi-kintsugi-console` s'affiche en E-Ink/HTML5 sans dépendance externe sur Le Grand Livre Thermodynamique local (`L4`). Elle isole strictement les portes structurelles collectives Voie 1 (auditables publiquement) des rénovations locatives *Kintsugi* Voie 2 (verrouillées en `R0_INTERIOR_DARK`).
+
+```text
++------------------------------------------------------------------------------+
+| /l6/xi/kigumi-kintsugi-console             [E-INK HORS LIGNE | SI ENTIER]    |
++------------------------------------------------------------------------------+
+| VOIE 1 : PORTIQUE SUPPORT & LEVAGE (GRAND LIVRE STRUCTUREL PUBLIC)           |
+|  Portique : xi-kigumi-support-block-c-017   Lot Bois  : eta-kiln-epinette-89 |
+|  FEA Sec. : 28402 bp  (>= 25000 bp OK)      Humidite  : 1050 bp (<= 1200 OK) |
+|  Clous    : 0 metal   (100% Kigumi)         Arb.Mere  : 0 empietement        |
+|  Cloison  : 560 cB acoust. | 1800 mK delta  Sceau OIQ : epsilon-oiq-oaq-041  |
+|  Vent     : 18 km/h   (<= 35 km/h PALAN OK) Antichute : [VERIFIE - KAPPA]    |
+|  Classe   : Track1KigumiFeaAndEnvelopeLedgerV50                              |
++------------------------------------------------------------------------------+
+| VOIE 2 : RENOVATION KINTSUGI & SOUVERAINETE R0 (R0_INTERIOR_DARK)            |
+|  Trousse  : kintsugi-portable-thermal-kit-309                                |
+|  Telemetr.: track2InteriorInfillTelemetryEnabled = FALSE  [VERROU RIGIDE]    |
+|  ViePrivee: r0ResidenceLocationAndIdentityStripped = TRUE [ZERO PLAN]        |
+|  Locataire: renterSafeNonDestructiveRetrofitVerified = TRUE (0 percage)      |
+|  Bouclier : landlordRenovictionShieldActive = TRUE (TAL / C.c.Q. / Epsilon)  |
+|  GainTher.: 3125 bp perte reduite (>= 2500 bp OK : 4800 W -> 3300 W)         |
+|  SteadyLgt: pwmLightingFlickerHz = 0 Hz | sensoryDecompressionMaxCb = 285 cB |
+|  Classe   : Track2InfillPrivacyAndKintsugiRetrofitLedgerV50                  |
++------------------------------------------------------------------------------+
+| [1] Emettre Track1KigumiFeaAndBarnRaisingAuditIntent[2] Verrou Vent/Palan    |
+| [3] Emettre Track2DarkInfillAndKintsugiRetrofitIntent[4] Exporter Dossier OIQ|
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariants Rigides d'Interface
+- **Bouclier de Plan sans Télémétrie :** La console n'affiche, ne téléverse ni ne met en cache aucun plan de pièces intérieures, coordonnée de mobilier ou métrique d'occupation des unités Voie 2 ; aucun commutateur de télémétrie intérieure n'existe dans le DOM et toute tentative en Couche 4 est rejetée par `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`.
+- **Verrouillage Palan & CNC en Un Geste :** Toute humidité `> 1200 bp`, rafale `> 35 km/h` ou harnais antichute `Kappa` non vérifié désactive automatiquement les commandes de levage et d'usinage CNC `Alpha`, avec lien direct vers le guide opératoire (`BUILD-01` / `BUILD-02`).
+- **Accessibilité Neurodivergente et Aînée (*Steady Light* & *Phi*) :** Le mode E-Ink monochrome à fort contraste garantit `0 Hz` de scintillement d'écran et de grandes zones tactiles utilisables avec des gants de travail.

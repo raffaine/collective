@@ -42,3 +42,16 @@ Scenario Xi (`SCN-XI-ARCH`) governs how the settlement designs, engineers, retro
 * **Strict 64-Bit Integer SI Wire Invariant:** All quantities use 64-bit signed integers (`int64_t`) in canonical SI / basis-point units (`mg`, `mm`, `cm3`, `mK`, `mW`, `Pa`, `cB`, `ms`, `s`, `bp`). Floating-point types are rejected at Layer 6 ingestion (`ERR_FLOAT_PROHIBITED`).
 * **Track-1 Integer `FEA` & Timber Moisture Gate (`ERR_STRUCTURAL_FEA_BELOW_SAFETY_FACTOR` / `ERR_GREEN_TIMBER_MOISTURE_EXCEEDED`):** Track-1 `ParametricSupportBuildIntent` requires `feaSafetyFactorMinBp >= 25000` ($2.50\times$), `timberMoistureMaxBp <= 1200` ($12.0\%$), and `motherTreeSanctuaryEncroachmentCount == 0`.
 * **Track-2 $R_0$ Interior Non-Interference & Zero-Telemetry Floor (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`):** `track2InteriorInfillTelemetryEnabled` is permanently locked to `false`; any assembly proposal attempting to regulate or scan Track-2 $R_0$ household interiors is rejected at Layer 6 ingestion.
+
+---
+
+## 4. `v3.5` Deep-Dive Engineering Artifacts Index
+
+| Module | `v3.5` Section | Canonical Artifacts & Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `Track1KigumiFeaAndEnvelopeLedgerV50`, `Track2InfillPrivacyAndKintsugiRetrofitLedgerV50`, `xi:TwoTrackKigumiAndKintsugiShape` (`feaSafetyFactorMinBp >= 25000`, `timberMoistureMaxBp <= 1200`, `track2InteriorInfillTelemetryEnabled == false`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §6 | `Track1KigumiFeaAndBarnRaisingAuditIntent`, `Track2DarkInfillAndKintsugiRetrofitIntent` (`@vocab: null`, 64-bit integer SI, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | `/l6/xi/kigumi-kintsugi-console` offline E-Ink/HTML5 structural `FEA`, *Kintsugi* retrofit, *Steady Light* (`0 Hz`, `<= 300 cB`), and `R0_INTERIOR_DARK` privacy console |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer `FEA` bending/shear safety proof, *Kintsugi* thermal loss reduction math (`>= 2500 bp`), and `SCHEMA_VIOLATION_MORALISTIC_OVERREACH` Track-2 non-interference proof |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `XiTwoTrackKigumiFeaAndKintsugiRetrofitProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Stage I *Kigumi*/`CEB`/*Kintsugi* Hardware BOM, Québec (`FR-CA`) `CCQ`/`RBQ`/`OIQ`/`TAL`/`Loi 29`/`CNESST` Carapace, and 6 Field Runbooks (`BUILD-01`..`BUILD-06`) |

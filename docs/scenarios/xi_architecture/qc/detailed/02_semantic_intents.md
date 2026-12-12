@@ -364,3 +364,99 @@ Lorsqu'un foyer ou designer d'intérieur partage volontairement un aménagement 
 > **Lecture déterministe Stade 4 (`FR-CA` — Lentille *Kintsugi* `/l6/xi/kintsugi`) :**
 > * **Gain thermique sans dommage pour locataires :** Contre-fenêtres magnétiques `-25 °C` et panneaux amovibles offrent `3 200 bp` (`32 % >= 25 %`) de gain sans aucun trou ni perte de bail (`TAL` / `C.c.Q. art. 1922–1935`, `track2InteriorInfillTelemetryEnabled == false`).
 > * **Résurrection Droit à la réparation :** DRM retiré (`Loi 29`, `+12 ans` via `Alpha`/`Zéro`/`Thêta`), vélos/batteries électrifiés (`Bêta`) et textiles *fast fashion* raccommodés en *sashiko* (`Nu`/`Mu`).
+
+---
+
+## 6. Intentions Sémantiques en Monde Fermé `v3.5` (`Track1KigumiFeaAndBarnRaisingAuditIntent` & `Track2DarkInfillAndKintsugiRetrofitIntent`)
+
+Les deux intentions `v3.5` imposent une sémantique stricte en monde fermé (`@vocab: null`) et des unités SI entières 64 bits (`floats == []`), séparant la vérification structurelle collective (Voie 1) de la souveraineté intérieure domestique et des rénovations locatives portatives (Voie 2).
+
+### 6.1 `Track1KigumiFeaAndBarnRaisingAuditIntent`
+
+Émise avant l'usinage CNC du `Scenario Alpha` et avant le déverrouillage des palans de levage communautaire, certifiant les marges entières `FEA`, le séchage du bois, zéro empiètement sur les arbres-mères et l'autorisation vent/antichute sur chantier.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "xi": "https://w3id.org/collective/v1/xi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "xi:intentName", "@type": "xsd:string" },
+    "supportFrameId": { "@id": "xi:supportFrameId", "@type": "xsd:string" },
+    "timberOriginLotRef": { "@id": "xi:timberOriginLotRef", "@type": "xsd:string" },
+    "nominalBendingStrengthKpa": { "@id": "xi:nominalBendingStrengthKpa", "@type": "xsd:integer" },
+    "peakFactoredStressKpa": { "@id": "xi:peakFactoredStressKpa", "@type": "xsd:integer" },
+    "feaSafetyFactorMinBp": { "@id": "xi:feaSafetyFactorMinBp", "@type": "xsd:integer" },
+    "timberMoistureMaxBp": { "@id": "xi:timberMoistureMaxBp", "@type": "xsd:integer" },
+    "motherTreeSanctuaryEncroachmentCount": { "@id": "xi:motherTreeSanctuaryEncroachmentCount", "@type": "xsd:integer" },
+    "siteWindGustKmh": { "@id": "xi:siteWindGustKmh", "@type": "xsd:integer" },
+    "hoistWindSpeedLimitKmh": { "@id": "xi:hoistWindSpeedLimitKmh", "@type": "xsd:integer" },
+    "kappaFallArrestVerified": { "@id": "xi:kappaFallArrestVerified", "@type": "xsd:boolean" },
+    "cncMillingCleared": { "@id": "xi:cncMillingCleared", "@type": "xsd:boolean" },
+    "hoistLiftCleared": { "@id": "xi:hoistLiftCleared", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "xi:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:xi:intent:track1-fea-audit-2026-017",
+  "type": "xi:Track1KigumiFeaAndBarnRaisingAuditIntent",
+  "intentName": "Track1KigumiFeaAndBarnRaisingAuditIntent",
+  "supportFrameId": "xi-kigumi-support-block-c-017",
+  "timberOriginLotRef": "urn:collective:eta:kiln-lot-epinette-2026-089",
+  "nominalBendingStrengthKpa": 24000,
+  "peakFactoredStressKpa": 8450,
+  "feaSafetyFactorMinBp": 28402,
+  "timberMoistureMaxBp": 1050,
+  "motherTreeSanctuaryEncroachmentCount": 0,
+  "siteWindGustKmh": 18,
+  "hoistWindSpeedLimitKmh": 35,
+  "kappaFallArrestVerified": true,
+  "cncMillingCleared": true,
+  "hoistLiftCleared": true,
+  "issuedEpochSec": 1796948100
+}
+```
+
+### 6.2 `Track2DarkInfillAndKintsugiRetrofitIntent`
+
+Émise lorsqu'un foyer ou un locataire achève une rénovation thermique/sensorielle *Kintsugi* portative et non destructive ou publie un motif d'aménagement assaini Voie 2—certifiant cryptographiquement `track2InteriorInfillTelemetryEnabled == false` et zéro fuite d'identité $R_0$.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "xi": "https://w3id.org/collective/v1/xi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "xi:intentName", "@type": "xsd:string" },
+    "retrofitBundleId": { "@id": "xi:retrofitBundleId", "@type": "xsd:string" },
+    "r0PrivacyZone": { "@id": "xi:r0PrivacyZone", "@type": "xsd:string" },
+    "track2InteriorInfillTelemetryEnabled": { "@id": "xi:track2InteriorInfillTelemetryEnabled", "@type": "xsd:boolean" },
+    "r0ResidenceLocationAndIdentityStripped": { "@id": "xi:r0ResidenceLocationAndIdentityStripped", "@type": "xsd:boolean" },
+    "renterSafeNonDestructiveRetrofitVerified": { "@id": "xi:renterSafeNonDestructiveRetrofitVerified", "@type": "xsd:boolean" },
+    "landlordRenovictionShieldActive": { "@id": "xi:landlordRenovictionShieldActive", "@type": "xsd:boolean" },
+    "baselineHeatLossWatts": { "@id": "xi:baselineHeatLossWatts", "@type": "xsd:integer" },
+    "postRetrofitHeatLossWatts": { "@id": "xi:postRetrofitHeatLossWatts", "@type": "xsd:integer" },
+    "thermalEnvelopeGainMinBp": { "@id": "xi:thermalEnvelopeGainMinBp", "@type": "xsd:integer" },
+    "pwmLightingFlickerHz": { "@id": "xi:pwmLightingFlickerHz", "@type": "xsd:integer" },
+    "sensoryDecompressionMaxCb": { "@id": "xi:sensoryDecompressionMaxCb", "@type": "xsd:integer" },
+    "issuedEpochSec": { "@id": "xi:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:xi:intent:track2-kintsugi-2026-309",
+  "type": "xi:Track2DarkInfillAndKintsugiRetrofitIntent",
+  "intentName": "Track2DarkInfillAndKintsugiRetrofitIntent",
+  "retrofitBundleId": "kintsugi-portable-thermal-kit-309",
+  "r0PrivacyZone": "R0_INTERIOR_DARK",
+  "track2InteriorInfillTelemetryEnabled": false,
+  "r0ResidenceLocationAndIdentityStripped": true,
+  "renterSafeNonDestructiveRetrofitVerified": true,
+  "landlordRenovictionShieldActive": true,
+  "baselineHeatLossWatts": 4800,
+  "postRetrofitHeatLossWatts": 3300,
+  "thermalEnvelopeGainMinBp": 3125,
+  "pwmLightingFlickerHz": 0,
+  "sensoryDecompressionMaxCb": 285,
+  "issuedEpochSec": 1796948400
+}
+```

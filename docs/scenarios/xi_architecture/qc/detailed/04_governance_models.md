@@ -67,3 +67,42 @@ Lorsqu'un nœud `XiTrack1KigumiSupportAndBarnRaisingNode` ou `XiTrack2SovereignI
 | **Porte 4 : Archivage des lignées `FEA` Voie 1 et exportation portable des titres `BBS+`** | Tous les calculs `FEA` entiers Voie 1 et sceaux `OIQ` / `OAQ` sont épinglés dans les **Trois Bibliothèques Souveraines**, et les bâtisseurs exportent leurs titres de maîtrise portables `BBS+` (`Scénario Kappa`). |
 | **Porte 5 : Règlement à zéro du Grand Livre de Couche 3 et libération du bail d'enveloppe** | Tous les soldes `BCC` et $\lambda_{\mathrm{ERC}}$ de Couche 3 sont soldés à `0`, libérant le bail `EnvelopingBoundaryLeaseV50` du chantier. |
 | **Porte 6 : Fermeture des API de permis Couche 7 et effacement des clés `col-kmsd` en `< 100 ms`** | Tous les connecteurs municipaux externes de permis ferment ($\Phi_t = \text{0 CAD}$), et `col-kmsd` efface les clés de l'enclave matérielle en `< 100 ms`. |
+
+---
+
+## 5. Preuves Entières de Sécurité Structurelle FEA, Gain Thermique Kintsugi et Non-Ingérence Habraken `v3.5`
+
+Toutes les certifications structurelles, réductions de pertes thermiques d'enveloppe et frontières constitutionnelles Voie 1/Voie 2 du `Scenario Xi` s'exécutent en arithmétique entière exacte 64 bits signée (`0` flottant), assurant des empreintes binaires identiques entre contrôleurs de chantier basse consommation et nœuds fédérés d'audit d'ingénierie.
+
+### 5.1 Preuve Entière du Facteur de Sécurité FEA Kigumi Voie 1 (`feaSafetyFactorMinBp >= 25000`)
+
+Soit $F_b$ (`nominalBendingStrengthKpa`) la résistance admissible en flexion/cisaillement du bois d'œuvre classé en kilopascals (`kPa`), et soit $\sigma_{\text{peak}}$ (`peakFactoredStressKpa`) la contrainte pondérée maximale combinée (charges permanentes, vives, neige et séisme) calculée sur chaque joue d'appui tenon-mortaise en cellules entières d'éléments finis (`kPa`). Le facteur de sécurité en points de base ($10\,000\text{ bp} = 1{,}00\times$) emploie la division entière par défaut afin que tout arrondi reste conservateur :
+
+$$\text{SF}_{\text{bp}} = \left\lfloor \frac{F_b \times 10\,000}{\sigma_{\text{peak}}} \right\rfloor \ge 25\,000$$
+
+**Vérification Appliquée (`xi-kigumi-support-block-c-017`) :**
+- Poutre lamellée *Kigumi* en épinette/eucalyptus (`timberMoistureMaxBp = 1050 <= 1200`) : $F_b = 24\,000\text{ kPa}$, contrainte pondérée de pointe au joint $\sigma_{\text{peak}} = 8\,450\text{ kPa}$.
+- Numérateur entier : $24\,000 \times 10\,000 = 240\,000\,000$.
+- Division entière : $\lfloor 240\,000\,000 / 8\,450 \rfloor = 28\,402\text{ bp}$ ($2{,}8402\times \ge 2{,}5000\times$).
+- Résultat : **CONFORME** — débloque la file de coupe CNC `Alpha` et la vérification fédérée du sceau `OIQ`/`OAQ` (`structuralStampPoolRef`). Si `timberMoistureMaxBp > 1200`, le verrou anti-retrait et anti-fissuration fixe `cncMillingCleared = false` (`BUILD-01`).
+
+### 5.2 Preuve Entière de Réduction des Pertes Thermiques Kintsugi (`thermalEnvelopeGainMinBp >= 2500`)
+
+Avant et après la pose de contre-fenêtres magnétiques en polycarbonate, rideaux thermiques sur tringle à tension et coupe-froid sans perçage, un audit local par infiltromètre et écart thermique mesure les déperditions totales par conduction et infiltration en watts entiers ($W_{\text{base}}$, $W_{\text{post}}$) à un écart normalisé $\Delta T = 20\,000\text{ mK}$ ($20\text{ K}$) :
+
+$$\Delta H_{\text{bp}} = \left\lfloor \frac{(W_{\text{base}} - W_{\text{post}}) \times 10\,000}{W_{\text{base}}} \right\rfloor \ge 2\,500$$
+
+**Vérification Appliquée (`kintsugi-portable-thermal-kit-309`) :**
+- Déperdition hivernale initiale : $W_{\text{base}} = 4\,800\text{ W}$.
+- Déperdition après rénovation (0 perçage, 100 % amovible en fin de bail) : $W_{\text{post}} = 3\,300\text{ W}$.
+- Numérateur entier : $(4\,800 - 3\,300) \times 10\,000 = 15\,000\,000$.
+- Division entière : $\lfloor 15\,000\,000 / 4\,800 \rfloor = 3\,125\text{ bp}$ ($31{,}25\% \ge 25{,}00\%$).
+- Résultat : **CONFORME** — débloque le crédit d'outillothèque *Kintsugi* et inscrit une preuve anonymisée de gain énergétique dans Le Grand Livre Thermodynamique sans enregistrer aucune coordonnée du plan intérieur du logement.
+
+### 5.3 Preuve Constitutionnelle de Non-Ingérence (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`)
+
+Soit $\mathcal{J}(R_2)$ le domaine de compétence de l'assemblée du Nœud Enveloppant (`Scenario Pi`) et $\mathcal{D}(R_0)$ le domaine domestique d'aménagement Voie 2 (cloisons internes, décor, division de pièces, organisation familiale). Le `Scenario Xi` impose un invariant strict de disjonction en Couche 4 :
+
+$$\mathcal{J}(R_2) \cap \mathcal{D}(R_0) = \emptyset \quad \wedge \quad \text{track2InteriorInfillTelemetryEnabled} \equiv \text{false}$$
+
+Toute proposition d'assemblée, manifeste de capteur ou inspection de propriétaire tentant d'écrire `track2InteriorInfillTelemetryEnabled = true`, d'imposer une esthétique intérieure ou d'associer un identifiant domestique $R_0$ à un motif publié déclenche un rejet inconditionnel en Couche 4 (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`, voir `BUILD-05`).

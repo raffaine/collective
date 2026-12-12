@@ -66,3 +66,42 @@ When a `XiTrack1KigumiSupportAndBarnRaisingNode` or `XiTrack2SovereignInfillAndS
 | **Gate 4: Track-1 `FEA` Lineage Archival & Portable `BBS+` Credential Export** | All Track-1 integer `FEA` calculations and licensed `PE`/`CREA`/`CAU` structural stamps are pinned in the **Three Sovereign Libraries**, and builders export portable `BBS+` mastery credentials (`Scenario Kappa`). |
 | **Gate 5: Layer 3 Thermodynamic Ledger Settlement to Zero & Boundary Lease Release** | All Layer 3 `BCC` and $\lambda_{\mathrm{ERC}}$ balances settle to `0`, releasing the construction site's `EnvelopingBoundaryLeaseV50`. |
 | **Gate 6: Layer 7 Permit API Teardown & `< 100 ms` `col-kmsd` Key Zeroization** | All external Layer 7 municipal permit webhooks close ($\Phi_t = 0$), and `col-kmsd` zeroizes hardware enclave keys in `< 100 ms`. |
+
+---
+
+## 5. `v3.5` Integer FEA Structural Safety, Kintsugi Envelope Thermal Gain & Habraken Non-Interference Proofs
+
+All `Scenario Xi` structural certifications, envelope heat-loss reductions, and constitutional Track-1/Track-2 boundaries execute in exact 64-bit signed integer arithmetic (`0` floats) so that identical binary hashes verify identically on low-power field controllers and federated engineering audit nodes.
+
+### 5.1 Integer Track-1 Kigumi FEA Safety Factor Proof (`feaSafetyFactorMinBp >= 25000`)
+
+Let $F_b$ (`nominalBendingStrengthKpa`) be the graded structural timber allowable bending/shear capacity in kilopascals (`kPa`), and let $\sigma_{\text{peak}}$ (`peakFactoredStressKpa`) be the worst-case factored combined dead, live, snow, and seismic stress computed across every mortise-and-tenon bearing cheek in integer finite-element stress cells (`kPa`). The basis-point safety factor ($10\,000\text{ bp} = 1.00\times$) is computed via truncating floor division so rounding always errs toward structural conservatism:
+
+$$\text{SF}_{\text{bp}} = \left\lfloor \frac{F_b \times 10\,000}{\sigma_{\text{peak}}} \right\rfloor \ge 25\,000$$
+
+**Worked Verification (`xi-kigumi-support-block-c-017`):**
+- Spruce/eucalyptus laminated *Kigumi* beam (`timberMoistureMaxBp = 1050 <= 1200`): $F_b = 24\,000\text{ kPa}$, worst-case factored joint stress $\sigma_{\text{peak}} = 8\,450\text{ kPa}$.
+- Integer numerator: $24\,000 \times 10\,000 = 240\,000\,000$.
+- Floor division: $\lfloor 240\,000\,000 / 8\,450 \rfloor = 28\,402\text{ bp}$ ($2.8402\times \ge 2.5000\times$).
+- Result: **PASS** — clears `Alpha` CNC cutting queue and federated `OIQ`/`CREA`/`PE` stamp verification (`structuralStampPoolRef`). If `timberMoistureMaxBp > 1200`, an automatic shrinkage-cracking penalty sets `cncMillingCleared = false` (`BUILD-01`).
+
+### 5.2 Integer Kintsugi Envelope Thermal Loss Reduction Proof (`thermalEnvelopeGainMinBp >= 2500`)
+
+Before and after installing portable magnetic polycarbonate storm windows, tension-mounted thermal curtains, and gasket draft seals, a local blower-door + differential temperature audit measures whole-unit conductive/infiltration heat loss in integer watts ($W_{\text{base}}$, $W_{\text{post}}$) at standardized $\Delta T = 20\,000\text{ mK}$ ($20\text{ K}$):
+
+$$\Delta H_{\text{bp}} = \left\lfloor \frac{(W_{\text{base}} - W_{\text{post}}) \times 10\,000}{W_{\text{base}}} \right\rfloor \ge 2\,500$$
+
+**Worked Verification (`kintsugi-portable-thermal-kit-309`):**
+- Pre-retrofit winter draft loss: $W_{\text{base}} = 4\,800\text{ W}$.
+- Post-retrofit loss (0 drill holes, 100% removable upon lease end): $W_{\text{post}} = 3\,300\text{ W}$.
+- Integer numerator: $(4\,800 - 3\,300) \times 10\,000 = 15\,000\,000$.
+- Floor division: $\lfloor 15\,000\,000 / 4\,800 \rfloor = 3\,125\text{ bp}$ ($31.25\% \ge 25.00\%$).
+- Result: **PASS** — unlocks `Kintsugi` community tool-library credit and logs an anonymized energy gain proof without recording a single coordinate of the apartment's interior layout.
+
+### 5.3 Constitutional Non-Interference Proof (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`)
+
+Let $\mathcal{J}(R_2)$ be the jurisdiction set of the Enveloping Node assembly (`Scenario Pi`) and $\mathcal{D}(R_0)$ be the Track-2 domestic infill domain (interior walls, decor, room splits, sleeping arrangements, household composition). `Scenario Xi` enforces a hard disjointness invariant at Layer 4:
+
+$$\mathcal{J}(R_2) \cap \mathcal{D}(R_0) = \emptyset \quad \wedge \quad \text{track2InteriorInfillTelemetryEnabled} \equiv \text{false}$$
+
+Any governance proposal, sensor manifest, or landlord inspection workflow attempting to write `track2InteriorInfillTelemetryEnabled = true`, mandate interior aesthetics, or attach an $R_0$ household identifier to a published infill pattern triggers an unconditional Layer 4 rejection (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`, see `BUILD-05`).

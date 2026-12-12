@@ -50,3 +50,41 @@ Antes de liberar um pórtico estrutural *Kigumi* da Via 1 para corte CNC e mutir
 | [ CO-ASSINAR COM CHAVES FÍSICAS: ENG./ARQ. (ART/RRT) + ASSEMBLEIA DO BAIRRO ]|
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Offline Estrutural Kigumi & Retrofit Kintsugi `v3.5` (`/l6/xi/kigumi-kintsugi-console`)
+
+Projetado para canteiros de mutirão com poeira e kits portáteis de reforma de apartamentos, o `/l6/xi/kigumi-kintsugi-console` renderiza como superfície E-Ink/HTML5 sem dependências externas apoiada nos Livros-Contábeis locais da `L4`. Ele separa rigorosamente os portões estruturais coletivos da Faixa 1 (auditáveis publicamente) dos retrofits *Kintsugi* da Faixa 2 (travados em `R0_INTERIOR_DARK`).
+
+```text
++------------------------------------------------------------------------------+
+| /l6/xi/kigumi-kintsugi-console             [E-INK OFFLINE | SI INTEIRO]      |
++------------------------------------------------------------------------------+
+| FAIXA 1: PORTICO SUPPORT & MUTIRAO (LIVRO-CONTABIL ESTRUTURAL PUBLICO)       |
+|  Portico  : xi-kigumi-support-block-c-017   Lote Mad. : eta-kiln-eucal-089   |
+|  FEA Seg. : 28402 bp  (>= 25000 bp OK)      Umidade   : 1050 bp (<= 1200 OK) |
+|  Pregos   : 0 metais  (100% Kigumi)         Arv.Matriz: 0 invasoes           |
+|  Particao : 560 cB acustico | 1800 mK delta Carimbo   : epsilon-crea-oiq-041 |
+|  Vento    : 18 km/h   (<= 35 km/h TALHA OK) Antiqueda : [VERIFICADO - KAPPA] |
+|  Classe   : Track1KigumiFeaAndEnvelopeLedgerV50                              |
++------------------------------------------------------------------------------+
+| FAIXA 2: RETROFIT KINTSUGI & SOBERANIA R0 (R0_INTERIOR_DARK)                 |
+|  Kit ID   : kintsugi-portable-thermal-kit-309                                |
+|  Telemetr.: track2InteriorInfillTelemetryEnabled = FALSE  [TRAVA RIGIDA]     |
+|  Privacid.: r0ResidenceLocationAndIdentityStripped = TRUE [ZERO PLANTA]      |
+|  Inquilino: renterSafeNonDestructiveRetrofitVerified = TRUE (0 furos)        |
+|  Escudo   : landlordRenovictionShieldActive = TRUE (Lei 8.245 / TAL / Ep.)   |
+|  GanhoTer.: 3125 bp reducao termica (>= 2500 bp OK: 4800 W -> 3300 W)        |
+|  SteadyLgt: pwmLightingFlickerHz = 0 Hz | sensoryDecompressionMaxCb = 285 cB |
+|  Classe   : Track2InfillPrivacyAndKintsugiRetrofitLedgerV50                  |
++------------------------------------------------------------------------------+
+| [1] Emitir Track1KigumiFeaAndBarnRaisingAuditIntent [2] Bloqueio Vento/Talha |
+| [3] Emitir Track2DarkInfillAndKintsugiRetrofitIntent[4] Exportar Dossie CREA |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariantes Rígidos de Interface
+- **Escudo de Planta sem Telemetria:** O console nunca renderiza, envia ou armazena em cache plantas de cômodos internos, coordenadas de mobiliário ou métricas de ocupação de unidades da Faixa 2; não existe botão para ativar telemetria interior no DOM e qualquer tentativa na Camada 4 é rejeitada com `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`.
+- **Bloqueio de Talha e CNC em Um Toque:** Qualquer leitura de umidade `> 1200 bp`, rajada de vento `> 35 km/h` ou cinto antiqueda `Kappa` não verificado desabilita automaticamente os botões de içamento e usinagem CNC no `Alpha`, exibindo atalho direto para o runbook (`BUILD-01` / `BUILD-02`).
+- **Acessibilidade Neurodivergente e Sênior (*Steady Light* e *Phi*):** O modo E-Ink monocromático de alto contraste garante `0 Hz` de cintilação de tela e alvos táteis amplos operáveis com luvas de obra.

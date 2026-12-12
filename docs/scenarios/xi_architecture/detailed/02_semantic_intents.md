@@ -363,3 +363,99 @@ When a household or interior designer voluntarily shares a functional interior l
 > **Stage 4 Deterministic Read-Back (`EN-US` — *Kintsugi* Lens `/l6/xi/kintsugi`):**
 > * **Renter-Safe Thermal Gain:** Magnetic storm-window inserts & portable exterior shade screens yield `3,200 bp` (`32% >= 25%`) thermal gain with zero permanent damage (`renterSafeNonDestructiveRetrofitVerified == true`, `landlordRenovictionShieldActive == true`, `track2InteriorInfillTelemetryEnabled == false`).
 > * **Right-to-Repair Resurrection:** Appliance/laptop DRM stripped (`+12 yr` service life via `Alpha`/`Zero`/`Theta`), legacy bike/pack electrified (`Beta`), and fast-fashion textiles visibly mended & upcycled (`Nu`/`Mu`).
+
+---
+
+## 6. `v3.5` Deep-Dive Closed-World Semantic Intents (`Track1KigumiFeaAndBarnRaisingAuditIntent` & `Track2DarkInfillAndKintsugiRetrofitIntent`)
+
+Both `v3.5` intents enforce strict `@vocab: null` closed-world semantics and 64-bit signed integer SI units (`floats == []`), separating collective structural verification (Track 1) from household interior sovereignty and portable tenant retrofits (Track 2).
+
+### 6.1 `Track1KigumiFeaAndBarnRaisingAuditIntent`
+
+Emitted before `Scenario Alpha` CNC milling and before weekend barn-raising hoists unlock, certifying integer `FEA` safety margins, timber dryness, zero mother-tree encroachment, and live site wind/fall-arrest clearance.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "xi": "https://w3id.org/collective/v1/xi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "xi:intentName", "@type": "xsd:string" },
+    "supportFrameId": { "@id": "xi:supportFrameId", "@type": "xsd:string" },
+    "timberOriginLotRef": { "@id": "xi:timberOriginLotRef", "@type": "xsd:string" },
+    "nominalBendingStrengthKpa": { "@id": "xi:nominalBendingStrengthKpa", "@type": "xsd:integer" },
+    "peakFactoredStressKpa": { "@id": "xi:peakFactoredStressKpa", "@type": "xsd:integer" },
+    "feaSafetyFactorMinBp": { "@id": "xi:feaSafetyFactorMinBp", "@type": "xsd:integer" },
+    "timberMoistureMaxBp": { "@id": "xi:timberMoistureMaxBp", "@type": "xsd:integer" },
+    "motherTreeSanctuaryEncroachmentCount": { "@id": "xi:motherTreeSanctuaryEncroachmentCount", "@type": "xsd:integer" },
+    "siteWindGustKmh": { "@id": "xi:siteWindGustKmh", "@type": "xsd:integer" },
+    "hoistWindSpeedLimitKmh": { "@id": "xi:hoistWindSpeedLimitKmh", "@type": "xsd:integer" },
+    "kappaFallArrestVerified": { "@id": "xi:kappaFallArrestVerified", "@type": "xsd:boolean" },
+    "cncMillingCleared": { "@id": "xi:cncMillingCleared", "@type": "xsd:boolean" },
+    "hoistLiftCleared": { "@id": "xi:hoistLiftCleared", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "xi:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:xi:intent:track1-fea-audit-2026-017",
+  "type": "xi:Track1KigumiFeaAndBarnRaisingAuditIntent",
+  "intentName": "Track1KigumiFeaAndBarnRaisingAuditIntent",
+  "supportFrameId": "xi-kigumi-support-block-c-017",
+  "timberOriginLotRef": "urn:collective:eta:kiln-lot-spruce-2026-089",
+  "nominalBendingStrengthKpa": 24000,
+  "peakFactoredStressKpa": 8450,
+  "feaSafetyFactorMinBp": 28402,
+  "timberMoistureMaxBp": 1050,
+  "motherTreeSanctuaryEncroachmentCount": 0,
+  "siteWindGustKmh": 18,
+  "hoistWindSpeedLimitKmh": 35,
+  "kappaFallArrestVerified": true,
+  "cncMillingCleared": true,
+  "hoistLiftCleared": true,
+  "issuedEpochSec": 1796948100
+}
+```
+
+### 6.2 `Track2DarkInfillAndKintsugiRetrofitIntent`
+
+Emitted when a household or tenant completes a portable, non-destructive *Kintsugi* thermal/sensory retrofit or publishes a scrubbed Track-2 infill layout—cryptographically certifying `track2InteriorInfillTelemetryEnabled == false` and zero $R_0$ identity leakage.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "xi": "https://w3id.org/collective/v1/xi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "xi:intentName", "@type": "xsd:string" },
+    "retrofitBundleId": { "@id": "xi:retrofitBundleId", "@type": "xsd:string" },
+    "r0PrivacyZone": { "@id": "xi:r0PrivacyZone", "@type": "xsd:string" },
+    "track2InteriorInfillTelemetryEnabled": { "@id": "xi:track2InteriorInfillTelemetryEnabled", "@type": "xsd:boolean" },
+    "r0ResidenceLocationAndIdentityStripped": { "@id": "xi:r0ResidenceLocationAndIdentityStripped", "@type": "xsd:boolean" },
+    "renterSafeNonDestructiveRetrofitVerified": { "@id": "xi:renterSafeNonDestructiveRetrofitVerified", "@type": "xsd:boolean" },
+    "landlordRenovictionShieldActive": { "@id": "xi:landlordRenovictionShieldActive", "@type": "xsd:boolean" },
+    "baselineHeatLossWatts": { "@id": "xi:baselineHeatLossWatts", "@type": "xsd:integer" },
+    "postRetrofitHeatLossWatts": { "@id": "xi:postRetrofitHeatLossWatts", "@type": "xsd:integer" },
+    "thermalEnvelopeGainMinBp": { "@id": "xi:thermalEnvelopeGainMinBp", "@type": "xsd:integer" },
+    "pwmLightingFlickerHz": { "@id": "xi:pwmLightingFlickerHz", "@type": "xsd:integer" },
+    "sensoryDecompressionMaxCb": { "@id": "xi:sensoryDecompressionMaxCb", "@type": "xsd:integer" },
+    "issuedEpochSec": { "@id": "xi:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:xi:intent:track2-kintsugi-2026-309",
+  "type": "xi:Track2DarkInfillAndKintsugiRetrofitIntent",
+  "intentName": "Track2DarkInfillAndKintsugiRetrofitIntent",
+  "retrofitBundleId": "kintsugi-portable-thermal-kit-309",
+  "r0PrivacyZone": "R0_INTERIOR_DARK",
+  "track2InteriorInfillTelemetryEnabled": false,
+  "r0ResidenceLocationAndIdentityStripped": true,
+  "renterSafeNonDestructiveRetrofitVerified": true,
+  "landlordRenovictionShieldActive": true,
+  "baselineHeatLossWatts": 4800,
+  "postRetrofitHeatLossWatts": 3300,
+  "thermalEnvelopeGainMinBp": 3125,
+  "pwmLightingFlickerHz": 0,
+  "sensoryDecompressionMaxCb": 285,
+  "issuedEpochSec": 1796948400
+}
+```

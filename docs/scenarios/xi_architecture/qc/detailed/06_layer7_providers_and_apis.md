@@ -51,3 +51,42 @@ Pour éliminer toute dépendance aux grues diesel, au ciment Portland commercial
 1. **Stade I — Matériel récupéré de Couche 7 et matériaux transitoires (`D_t ~ 5 500 bp`) :** Palans électriques/manuels d'occasion, ventilateurs d'infiltrométrie *blower-door* commerciaux et semelles transitoires en ciment pouzzolanique bas carbone isolés des nuages manufacturiers, avec l'ensemble des calculs structuraux tournant hors ligne sur les nœuds ouverts FreeCAD/CalculiX `FEA` entiers (`Scénario Zéro`).
 2. **Stade II — Kits de rétrofit hybrides avec droit à la réparation (`D_t ~ 1 800 bp`) :** Contrôleurs libres RISC-V pour cellules de charge et anémomètres de sécurité (`Scénario Alpha`/`Zéro`) montés sur chèvres de levage électriques et presses hydrauliques de blocs de terre comprimée (`BTC`), couplés aux mortiers de chaux éteinte solaire ($\mathrm{Ca(OH)_2}$) du `Scénario Thêta` remplaçant plus de `80 %` du ciment Portland.
 3. **Stade III — Flotte souveraine native de spécification ouverte / Libération Zero-Stat (`D_t -> 0 bp`) :** Fraiseuses CNC 5 axes pour assemblages *Kigumi* (`Scénario Alpha` avec bâtis en fonte ductile coulés au `Scénario Thêta`), grues électriques mobiles sur batteries grand froid (`Scénario Bêta`), malaxeurs automatisés de `BTC` et chanvre-chaux, et bâtiments biogéniques `100 %` démontables — éprouvés sur **`10 000` ticks dans Oasis (`Couche 1b`, `0x01`)** avec zéro débris d'enfouissement sur plusieurs siècles.
+
+---
+
+## 5. Nomenclature Matérielle Stade I — Levage Kigumi, CEB/Chanvre-Chaux et Rénovation Kintsugi `v3.5`
+
+Un nœud de quartier (`R2`) peut amorcer à la fois les micro-structures *Kigumi* Voie 1 et les rénovations locatives *Kintsugi* Voie 2 grâce à un outillage mutualisé, réparable et ouvert géré dans le `Scenario Beta` :
+
+| Sous-système | Outillage d'Amorçage et Spécification Matérielle | Métrique de Vérification / Sécurité |
+| :--- | :--- | :--- |
+| **Trousse d'Audit d'Enveloppe** | Infiltromètre portatif (*blower-door*) + manomètre numérique + caméra thermique IR + humidimètre à bois sans broches | `thermalEnvelopeGainMinBp >= 2500` ; `timberMoistureMaxBp <= 1200` |
+| **Levage et Antichute** | Palan manuel/électrique 2 tonnes + mât de charge en bois + harnais complets certifiés `Kappa` (CSA/CNESST), longes et anémomètre de chantier | `siteWindGustKmh <= 35` ; `kappaFallArrestVerified == true` |
+| **Terre et Bio-Maçonnerie** | Presse ouverte manuelle ou hydraulique à Blocs de Terre Comprimée (`CEB`) + malaxeur chanvre-chaux + coffrages glissants en bois | Zéro dépendance au ciment Portland ; enveloppe perspirante |
+| **Trousse Portative Kintsugi** | Plaques de polycarbonate alvéolaire + bandes magnétiques/EPDM à compression + rideaux thermiques sur tringle à tension + baffles acoustiques en feutre | `renterSafeNonDestructiveRetrofitVerified == true` (`0` perçage) ; durée de vie `>= 10` ans |
+| **Trousse Sensorielle Steady Light** | Pilotes DEL 24 V CC pur à courant constant (`0 Hz` d'ondulation) + rubans 2700 K + sonomètre Classe 2 | `pwmLightingFlickerHz == 0` ; `sensoryDecompressionMaxCb <= 300` |
+| **Charpente Kigumi et Gabarits** | Maillets de bois franc, ciseaux larges, rabots manuels et gabarits de défonceuse/CNC `Scenario Alpha` pour tenons-mortaises | `metalFastenerCount == 0` ; démontage réversible par chevilles |
+
+---
+
+## 6. Carapace Juridique Québec (`FR-CA`) — Code de Construction, Rénovation Patrimoniale et Droit à la Réparation
+
+Lorsqu'il opère au Québec sous le `Scenario Epsilon` (carapace juridique *Aegis*), le `Scenario Xi` relie directement la construction ouverte aux voies statutaires provinciales :
+
+1. **Équivalence Bois Massif et Mesures Différentes (*Code de construction du Québec — CCQ* et *RBQ*) :** Les portiques *Kigumi* sans clous et murs en béton de chanvre sont déposés selon la procédure de *mesures différentes* de la *Régie du bâtiment du Québec* (`RBQ`, *Loi sur le bâtiment*, `RLRQ, c. B-1.1`), appuyés par des dossiers `FEA` entiers scellés par des membres fédérés de l'*Ordre des ingénieurs du Québec* (`OIQ`) et de l'*Ordre des architectes du Québec* (`OAQ`) (`structuralStampPoolRef`).
+2. **Améliorations Locatives Non Destructives et Bouclier Anti-Rénoviction (*Tribunal administratif du logement — TAL* et *Code civil du Québec*) :** Les contre-fenêtres magnétiques *Kintsugi*, cloisons sur tension et éclairages CC purs respectent strictement les `art. 1922–1935 C.c.Q.` (usage prudent sans altération structurelle). Associés aux avis `Epsilon`, ils fournissent devant le `TAL` la preuve documentée d'une réversibilité totale, neutralisant les prétextes de rénoviction ou de hausse abusive.
+3. **Droit Statutaire à la Réparation (*Loi 29*, *Loi sur la protection du consommateur*) :** Les appareils d'outillothèque, ventilateurs récupérateurs de chaleur et pilotes DEL CC privilégient la réparabilité exigible en vertu de la *Loi 29* contre l'obsolescence programmée (`hardwareServiceLifeExtensionMinYears >= 10`).
+4. **Sécurité Antichute sur Chantier (*CNESST* — *Code de sécurité pour les travaux de construction*, `CSTC`) :** Les équipes de levage appliquent la protection antichute *CNESST* (`>= 3 m`), les registres d'inspection de harnais (`kappaFallArrestVerified == true`) et le verrouillage automatique des palans au-delà de `35 km/h` (`BUILD-02`).
+
+---
+
+## 7. Six Guides Opératoires de Chantier et Rénovation Kintsugi (`BUILD-01`..`BUILD-06`)
+
+| Code | Déclencheur de Terrain | Réponse Déterministe du Protocole |
+| :--- | :--- | :--- |
+| **`BUILD-01`** | **Livraison de Bois Vert / Trop Humide (`> 1200 bp`)** | L'humidimètre sans broches relève `> 12,0 %`. La Couche 4 fixe `cncMillingCleared = false`, bloquant l'usinage CNC `Alpha` afin d'éviter retrait et fendillement des tenons. Le lot retourne au séchoir solaire `Scenario Eta` jusqu'à validation `<= 1200 bp`. |
+| **`BUILD-02`** | **Rafales de Vent (`> 35 km/h`) ou Harnais Antichute Non Attaché** | L'anémomètre dépasse `35 km/h` ou un travailleur en hauteur n'a pas de validation `Kappa`. Le Fast-Path L2 coupe immédiatement l'alimentation du palan, repose les poutres sur cales et met le levage en pause—aucun échéancier ne prime sur la sécurité. |
+| **`BUILD-03`** | **Inspecteur Municipal Questionne le *Kigumi* Sans Clous ou le Chanvre-Chaux** | L'intendant exporte le `Track1KigumiFeaAndBarnRaisingAuditIntent` signé et le dossier scellé `OIQ`/`OAQ` (`CCQ` *mesures différentes* / `IBC § 104.11` / `ABNT NBR 7190`), livrant la preuve `FEA` entière reproductible (`>= 25000 bp`) et les fiches feu/vapeur via `Scenario Epsilon`. |
+| **`BUILD-04`** | **Propriétaire Menace de Rénoviction Suite à une Rénovation *Kintsugi*** | Le locataire présente le journal photo horodaté et le `Track2DarkInfillAndKintsugiRetrofitIntent` prouvant `renterSafeNonDestructiveRetrofitVerified == true` (`0` perçage, réversibilité complète). `Epsilon` active la défense devant le `TAL` (`C.c.Q. art. 1922–1935`). |
+| **`BUILD-05`** | **Proposition d'Assemblée Tentant d'Imposer des Couleurs ou de Numériser la Voie 2** | Le validateur SHACL Couche 4 (`xi:TwoTrackKigumiAndKintsugiShape`) rejette immédiatement la proposition avec `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`. `track2InteriorInfillTelemetryEnabled == false` est constitutionnellement inamendable par vote majoritaire `R2`. |
+| **`BUILD-06`** | **Division Rapide de Suite en Fin de Semaine (*Kindred*) ou Accessibilité Aînés (*Phi*/*Steady Light*)** | L'équipe de quartier pose une cloison accordéon *Kigumi* isolée (`>= 560 cB`), une rampe sans seuil et un éclairage CC pur `0 Hz` (alcôve `<= 300 cB`) entièrement hors ligne—inscrivant zéro télémétrie de plan intérieur dans Le Grand Livre Thermodynamique. |

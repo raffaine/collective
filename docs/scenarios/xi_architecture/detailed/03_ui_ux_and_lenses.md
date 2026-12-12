@@ -50,3 +50,41 @@ Before releasing a Track-1 *Kigumi* structural frame for CNC milling and communi
 | [ CO-SIGN WITH HARDWARE KEYS: PE/CREA/CAU ENGINEER + NEIGHBORHOOD ASSEMBLY ] |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. `v3.5` Offline Kigumi Structural & Kintsugi Retrofit Console (`/l6/xi/kigumi-kintsugi-console`)
+
+Designed for dust-prone barn-raising job sites and apartment retrofit kits, `/l6/xi/kigumi-kintsugi-console` renders as a zero-dependency E-Ink/HTML5 surface backed by local `L4` ledgers. It separates collective Track-1 structural gates (publicly auditable) from Track-2 *Kintsugi* tenant retrofits (hard-locked to `R0_INTERIOR_DARK`).
+
+```text
++------------------------------------------------------------------------------+
+| /l6/xi/kigumi-kintsugi-console             [OFFLINE E-INK | ZERO-FLOAT SI]   |
++------------------------------------------------------------------------------+
+| TRACK 1: SUPPORT FRAME & BARN-RAISING (PUBLIC STRUCTURAL LEDGER)             |
+|  Frame ID : xi-kigumi-support-block-c-017   Timber Lot: eta-kiln-spruce-089  |
+|  FEA Safe : 28402 bp  (>= 25000 bp PASS)    Moisture  : 1050 bp (<= 1200 OK) |
+|  Fasteners: 0 nails   (100% Kigumi)         MotherTree: 0 encroachments      |
+|  Partition: 560 cB acoustic | 1800 mK delta Stamp Pool: epsilon-oiq-crea-041 |
+|  Site Wind: 18 km/h   (<= 35 km/h HOIST OK) FallArrest: [VERIFIED - KAPPA]   |
+|  Class    : Track1KigumiFeaAndEnvelopeLedgerV50                              |
++------------------------------------------------------------------------------+
+| TRACK 2: KINTSUGI TENANT RETROFIT & R0 SOVEREIGNTY (R0_INTERIOR_DARK)        |
+|  Bundle ID: kintsugi-portable-thermal-kit-309                                |
+|  Telemetry: track2InteriorInfillTelemetryEnabled = FALSE  [HARD-LOCKED]      |
+|  Privacy  : r0ResidenceLocationAndIdentityStripped = TRUE [ZERO FLOORPLAN]   |
+|  RenterSaf: renterSafeNonDestructiveRetrofitVerified = TRUE (0 drill holes)  |
+|  Shield   : landlordRenovictionShieldActive = TRUE (TAL / Lei 8.245 / Ep.)   |
+|  ThermGain: 3125 bp heat-loss cut (>= 2500 bp PASS: 4800 W -> 3300 W)        |
+|  SteadyLgt: pwmLightingFlickerHz = 0 Hz | sensoryDecompressionMaxCb = 285 cB |
+|  Class    : Track2InfillPrivacyAndKintsugiRetrofitLedgerV50                  |
++------------------------------------------------------------------------------+
+| [1] Emit Track1KigumiFeaAndBarnRaisingAuditIntent   [2] Wind/Hoist Lockout   |
+| [3] Emit Track2DarkInfillAndKintsugiRetrofitIntent  [4] Export Stamp Dossier |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Hard UI Invariants
+- **Zero-Telemetry Floorplan Shield:** The console never renders, uploads, or caches interior room layouts, furniture coordinates, or occupancy metrics for Track-2 units; toggling interior telemetry is absent from the DOM and rejected at Layer 4 with `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`.
+- **Single-Tap Hoist & CNC Lockout:** Any moisture reading `> 1200 bp`, wind gust `> 35 km/h`, or unverified `Kappa` fall-arrest harness automatically switches the hoist and `Alpha` CNC dispatch buttons to disabled state with a plain-language remediation link (`BUILD-01` / `BUILD-02`).
+- **Neurodivergent & Elder Accessibility (*Steady Light* & *Phi*):** Default high-contrast monochrome E-Ink mode guarantees `0 Hz` backlight flicker and large tactile touch targets usable with work gloves.

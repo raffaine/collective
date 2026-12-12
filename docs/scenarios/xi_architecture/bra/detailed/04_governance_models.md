@@ -66,3 +66,42 @@ Quando um `XiTrack1KigumiSupportAndBarnRaisingNode` ou `XiTrack2SovereignInfillA
 | **Portão 4: Arquivamento da Linhagem `FEA` da Via 1 & Exportação Portátil de Credenciais `BBS+`** | Todos os memoriais inteiros `FEA` da Via 1 e carimbos `ART`/`RRT` (`CREA`/`CAU`) são fixados nas **Três Bibliotecas Soberanas**, e os construtores exportam credenciais portáteis `BBS+` (`Cenário Capa`). |
 | **Portão 5: Liquidação a Zero no Livro-Contábil Termodinâmico da Camada 3 & Liberação de Fronteira** | Todos os saldos `BCC` e $\lambda_{\mathrm{ERC}}$ no Livro-Contábil da Camada 3 são liquidados a `0`, liberando a concessão `EnvelopingBoundaryLeaseV50`. |
 | **Portão 6: Desativação de APIs de Alvará da Camada 7 & Zeragem de Chaves no `col-kmsd` em `< 100 ms`** | Todos os webhooks externos de protocolo municipal na Camada 7 são encerrados ($\Phi_t = 0$), e o `col-kmsd` executa a zeragem criptográfica em hardware em `< 100 ms`. |
+
+---
+
+## 5. Provas Inteiras de Segurança Estrutural FEA, Ganho Térmico Kintsugi e Não-Interferência Habraken `v3.5`
+
+Todas as certificações estruturais, reduções de perda térmica da envoltória e fronteiras constitucionais Faixa 1/Faixa 2 do `Scenario Xi` executam em aritmética inteira exata de 64 bits com sinal (`0` floats), garantindo que hashes binários idênticos sejam verificados tanto em controladores de canteiro de baixa potência quanto nos nós federados de auditoria de engenharia.
+
+### 5.1 Prova Inteira do Fator de Segurança FEA Kigumi na Faixa 1 (`feaSafetyFactorMinBp >= 25000`)
+
+Seja $F_b$ (`nominalBendingStrengthKpa`) a capacidade resistente admissível de flexão/cisalhamento da madeira estrutural classificada em quilopascals (`kPa`), e seja $\sigma_{\text{peak}}$ (`peakFactoredStressKpa`) a tensão combinada majorada de pior caso (peso próprio, sobrecarga, vento e sismo) calculada em cada face de apoio de encaixe macho-e-fêmea nas células inteiras de elementos finitos (`kPa`). O fator de segurança em pontos-base ($10\,000\text{ bp} = 1{,}00\times$) utiliza divisão inteira truncada (piso) para que todo arredondamento seja sempre conservador:
+
+$$\text{SF}_{\text{bp}} = \left\lfloor \frac{F_b \times 10\,000}{\sigma_{\text{peak}}} \right\rfloor \ge 25\,000$$
+
+**Verificação Aplicada (`xi-kigumi-support-block-c-017`):**
+- Viga laminada *Kigumi* de eucalipto/espruce (`timberMoistureMaxBp = 1050 <= 1200`): $F_b = 24\,000\text{ kPa}$, tensão majorada de pico na junta $\sigma_{\text{peak}} = 8\,450\text{ kPa}$.
+- Numerador inteiro: $24\,000 \times 10\,000 = 240\,000\,000$.
+- Divisão inteira (piso): $\lfloor 240\,000\,000 / 8\,450 \rfloor = 28\,402\text{ bp}$ ($2{,}8402\times \ge 2{,}5000\times$).
+- Resultado: **APROVADO** — libera a fila de corte CNC no `Alpha` e a validação federada de ART/carimbo `CREA`/`OIQ` (`structuralStampPoolRef`). Caso `timberMoistureMaxBp > 1200`, a trava automática contra retração e fissuração define `cncMillingCleared = false` (`BUILD-01`).
+
+### 5.2 Prova Inteira de Redução de Perda Térmica Kintsugi (`thermalEnvelopeGainMinBp >= 2500`)
+
+Antes e depois da instalação de sobrejanelas magnéticas em policarbonato, cortinas térmicas por tensão e vedações de frestas, uma auditoria local de *blower-door* e diferencial térmico mede a perda térmica total por condução e infiltração em watts inteiros ($W_{\text{base}}$, $W_{\text{post}}$) no diferencial padronizado $\Delta T = 20\,000\text{ mK}$ ($20\text{ K}$):
+
+$$\Delta H_{\text{bp}} = \left\lfloor \frac{(W_{\text{base}} - W_{\text{post}}) \times 10\,000}{W_{\text{base}}} \right\rfloor \ge 2\,500$$
+
+**Verificação Aplicada (`kintsugi-portable-thermal-kit-309`):**
+- Perda térmica pré-retrofit: $W_{\text{base}} = 4\,800\text{ W}$.
+- Perda pós-retrofit (0 furos na alvenaria, 100% removível ao fim do contrato): $W_{\text{post}} = 3\,300\text{ W}$.
+- Numerador inteiro: $(4\,800 - 3\,300) \times 10\,000 = 15\,000\,000$.
+- Divisão inteira (piso): $\lfloor 15\,000\,000 / 4\,800 \rfloor = 3\,125\text{ bp}$ ($31{,}25\% \ge 25{,}00\%$).
+- Resultado: **APROVADO** — libera créditos na biblioteca comunitária de ferramentas *Kintsugi* e grava prova anonimizada de ganho energético no Livro-Contábil sem registrar uma única coordenada da planta interior do apartamento.
+
+### 5.3 Prova Constitucional de Não-Interferência (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`)
+
+Seja $\mathcal{J}(R_2)$ o conjunto de jurisdição da assembleia do Nó Envolvente (`Scenario Pi`) e $\mathcal{D}(R_0)$ o domínio doméstico de preenchimento da Faixa 2 (paredes internas, decoração, divisões de cômodos, arranjos de convivência). O `Scenario Xi` impõe um invariante rígido de disjunção na Camada 4:
+
+$$\mathcal{J}(R_2) \cap \mathcal{D}(R_0) = \emptyset \quad \wedge \quad \text{track2InteriorInfillTelemetryEnabled} \equiv \text{false}$$
+
+Qualquer proposta de governança, manifesto de sensor ou rotina de vistoria de locador que tente gravar `track2InteriorInfillTelemetryEnabled = true`, ditar estética interior ou vincular um identificador doméstico $R_0$ a um padrão publicado dispara rejeição incondicional na Camada 4 (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`, ver `BUILD-05`).

@@ -267,3 +267,156 @@ flowchart LR
 4. **Estágio 4 — Ratificação pelo Grupo de Trabalho sob $V_i(t) = 1 + R_i(t)$ & Fixação Offline de `Context_CID`:** O grupo de trabalho biorregional de edificação aberta, carpintaria estrutural e arquitetura bioclimática ratifica o esquema sob $V_i(t) = 1 + R_i(t)$ (impondo $N_s > R_i(t) + 2$), fixando o `Context_CID` imutável nas **Três Bibliotecas Soberanas** para verificação $100\%$ offline.
 5. **Estágio 5 — Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") & Descompilação Ascendente de *Substrate Drift*:** Ontologias ratificadas compilam descendentemente para guardas BPMN de CNC/mutirão da Camada 4, equações $\lambda_{\mathrm{ERC}}$ de carbono incorporado do Livro-Contábil da Camada 3 e cortes de segurança de talhas/anemômetros da Camada 2. Uma vez estável, a ontologia entra em **Equilíbrio Dormente ("A Assíntota $\TeX$")** com zero sobrecarga de governança até que uma **Deriva de Substrato (*Substrate Drift*)** física (ex.: uma nova viga laminada estrutural de bambu gigante ou traço pozolânico exigindo atualização dos módulos inteiros de cisalhamento `FEA`) dispare uma **Proposta de Diferencial Semântico** descompilada de volta à Camada 6.
 6. **Estágio 6 — Ranqueamento Termodinâmico Estigmérgico & Apelidos `@context` Sem Quebra:** Gabaritos de encaixes *Kigumi* e paredes que maximizam o isolamento acústico/térmico (`cB`, `mK`), a velocidade de montagem em mutirão e a reversibilidade sem desperdício sobem estigmergicamente no catálogo das Bibliotecas Soberanas, enquanto nomes legados permanecem solucionáveis via apelidos `@context` sem quebra.
+
+---
+
+## 4. Ontologias em Mundo Fechado e Validação SHACL `v3.5` (`Track1KigumiFeaAndEnvelopeLedgerV50` e `Track2InfillPrivacyAndKintsugiRetrofitLedgerV50`)
+
+Para assegurar que os pórticos estruturais `Support` da Faixa 1 de Habraken (encaixes *Kigumi* sem pregos, vedações em `CEB`/cânhamo-cal e partições do Nó Envolvente) mantenham margens de segurança inteiras verificadas enquanto os interiores `Infill` da Faixa 2 permaneçam soberanos e opacos (`R0_INTERIOR_DARK`), o `Scenario Xi` (`v3.5`) define duas classes de Livro-Contábil em mundo fechado (`@vocab: null`) validadas por uma forma SHACL unificada.
+
+### 4.1 `Track1KigumiFeaAndEnvelopeLedgerV50` (JSON-LD, Mundo Fechado)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "xi": "https://w3id.org/collective/v1/xi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "supportFrameId": { "@id": "xi:supportFrameId", "@type": "xsd:string" },
+    "envelopingNodeId": { "@id": "xi:envelopingNodeId", "@type": "xsd:string" },
+    "timberOriginLotRef": { "@id": "xi:timberOriginLotRef", "@type": "xsd:string" },
+    "feaSafetyFactorMinBp": { "@id": "xi:feaSafetyFactorMinBp", "@type": "xsd:integer" },
+    "timberMoistureMaxBp": { "@id": "xi:timberMoistureMaxBp", "@type": "xsd:integer" },
+    "motherTreeSanctuaryEncroachmentCount": { "@id": "xi:motherTreeSanctuaryEncroachmentCount", "@type": "xsd:integer" },
+    "metalFastenerCount": { "@id": "xi:metalFastenerCount", "@type": "xsd:integer" },
+    "partitionAcousticIsolationMinCb": { "@id": "xi:partitionAcousticIsolationMinCb", "@type": "xsd:integer" },
+    "envelopeThermalDeltaMaxMk": { "@id": "xi:envelopeThermalDeltaMaxMk", "@type": "xsd:integer" },
+    "hoistWindSpeedLimitKmh": { "@id": "xi:hoistWindSpeedLimitKmh", "@type": "xsd:integer" },
+    "kappaFallArrestVerified": { "@id": "xi:kappaFallArrestVerified", "@type": "xsd:boolean" },
+    "structuralStampPoolRef": { "@id": "xi:structuralStampPoolRef", "@type": "xsd:string" },
+    "recordedEpochSec": { "@id": "xi:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:xi:track1:frame-2026-q4-017",
+  "type": "xi:Track1KigumiFeaAndEnvelopeLedgerV50",
+  "supportFrameId": "xi-kigumi-support-block-c-017",
+  "envelopingNodeId": "urn:collective:r2:watershed-tiete-node-04",
+  "timberOriginLotRef": "urn:collective:eta:kiln-lot-eucalyptus-2026-089",
+  "feaSafetyFactorMinBp": 28400,
+  "timberMoistureMaxBp": 1050,
+  "motherTreeSanctuaryEncroachmentCount": 0,
+  "metalFastenerCount": 0,
+  "partitionAcousticIsolationMinCb": 560,
+  "envelopeThermalDeltaMaxMk": 1800,
+  "hoistWindSpeedLimitKmh": 35,
+  "kappaFallArrestVerified": true,
+  "structuralStampPoolRef": "urn:collective:epsilon:stamp-crea-oiq-2026-041",
+  "recordedEpochSec": 1796947200
+}
+```
+
+### 4.2 `Track2InfillPrivacyAndKintsugiRetrofitLedgerV50` (JSON-LD, Mundo Fechado)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "xi": "https://w3id.org/collective/v1/xi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "retrofitBundleId": { "@id": "xi:retrofitBundleId", "@type": "xsd:string" },
+    "r0PrivacyZone": { "@id": "xi:r0PrivacyZone", "@type": "xsd:string" },
+    "track2InteriorInfillTelemetryEnabled": { "@id": "xi:track2InteriorInfillTelemetryEnabled", "@type": "xsd:boolean" },
+    "r0ResidenceLocationAndIdentityStripped": { "@id": "xi:r0ResidenceLocationAndIdentityStripped", "@type": "xsd:boolean" },
+    "renterSafeNonDestructiveRetrofitVerified": { "@id": "xi:renterSafeNonDestructiveRetrofitVerified", "@type": "xsd:boolean" },
+    "landlordRenovictionShieldActive": { "@id": "xi:landlordRenovictionShieldActive", "@type": "xsd:boolean" },
+    "thermalEnvelopeGainMinBp": { "@id": "xi:thermalEnvelopeGainMinBp", "@type": "xsd:integer" },
+    "hardwareServiceLifeExtensionMinYears": { "@id": "xi:hardwareServiceLifeExtensionMinYears", "@type": "xsd:integer" },
+    "pwmLightingFlickerHz": { "@id": "xi:pwmLightingFlickerHz", "@type": "xsd:integer" },
+    "sensoryDecompressionMaxCb": { "@id": "xi:sensoryDecompressionMaxCb", "@type": "xsd:integer" },
+    "recordedEpochSec": { "@id": "xi:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:xi:track2:kintsugi-2026-q4-309",
+  "type": "xi:Track2InfillPrivacyAndKintsugiRetrofitLedgerV50",
+  "retrofitBundleId": "kintsugi-portable-thermal-kit-309",
+  "r0PrivacyZone": "R0_INTERIOR_DARK",
+  "track2InteriorInfillTelemetryEnabled": false,
+  "r0ResidenceLocationAndIdentityStripped": true,
+  "renterSafeNonDestructiveRetrofitVerified": true,
+  "landlordRenovictionShieldActive": true,
+  "thermalEnvelopeGainMinBp": 3120,
+  "hardwareServiceLifeExtensionMinYears": 15,
+  "pwmLightingFlickerHz": 0,
+  "sensoryDecompressionMaxCb": 285,
+  "recordedEpochSec": 1796947800
+}
+```
+
+### 4.3 Forma de Validação SHACL Unificada (`xi:TwoTrackKigumiAndKintsugiShape`)
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xi:  <https://w3id.org/collective/v1/xi#> .
+
+xi:TwoTrackKigumiAndKintsugiShape
+    a sh:NodeShape ;
+    sh:targetClass xi:Track1KigumiFeaAndEnvelopeLedgerV50 ,
+                   xi:Track2InfillPrivacyAndKintsugiRetrofitLedgerV50 ;
+    sh:property [
+        sh:path xi:feaSafetyFactorMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 25000 ;
+        sh:message "O fator de segurança FEA Kigumi da Faixa 1 deve ser >= 25000 bp (2,50x)."
+    ] ;
+    sh:property [
+        sh:path xi:timberMoistureMaxBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 1200 ;
+        sh:message "A umidade da madeira seca em estufa deve ser <= 1200 bp (12,0%) antes da usinagem CNC."
+    ] ;
+    sh:property [
+        sh:path xi:motherTreeSanctuaryEncroachmentCount ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Nenhuma invasão aos santuários de árvores-matrizes do Scenario Eta é permitida."
+    ] ;
+    sh:property [
+        sh:path xi:track2InteriorInfillTelemetryEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue false ;
+        sh:message "SCHEMA_VIOLATION_MORALISTIC_OVERREACH: A telemetria interior R0 da Faixa 2 deve permanecer desativada."
+    ] ;
+    sh:property [
+        sh:path xi:r0ResidenceLocationAndIdentityStripped ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Padrões de preenchimento sanitizados da Faixa 2 devem remover toda identidade e localização R0."
+    ] ;
+    sh:property [
+        sh:path xi:renterSafeNonDestructiveRetrofitVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Retrofits Kintsugi para inquilinos devem ser 100% reversíveis e não-destrutivos."
+    ] ;
+    sh:property [
+        sh:path xi:thermalEnvelopeGainMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 2500 ;
+        sh:message "O retrofit térmico Kintsugi verificado deve atingir >= 2500 bp (25,0%) de redução de perda térmica."
+    ] ;
+    sh:property [
+        sh:path xi:pwmLightingFlickerHz ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Retrofits sensoriais Steady Light exigem 0 Hz de cintilação PWM (iluminação CC pura)."
+    ] ;
+    sh:property [
+        sh:path xi:sensoryDecompressionMaxCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 300 ;
+        sh:message "Alcovas silenciosas Steady Light devem manter piso acústico <= 300 cB (30,0 dB)."
+    ] .
+```
