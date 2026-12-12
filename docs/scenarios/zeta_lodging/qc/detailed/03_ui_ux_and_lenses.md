@@ -91,3 +91,37 @@ Affiche :
 | **Température du bassin nordique** | `bathhousePoolTempMk` (`mK`) | `40,0 °C` (`313 150 mK`) | `104,0 °F` (`313 150 mK`) | Chaleur résiduelle + `DWHR` |
 | **Volume lot *Kigumi* / biocharbon** | `storageVolumeCm3` ($\mathrm{cm}^3$) | `320,0 L` (`320 000 cm³`) | Caisse norme triporteur `Bêta` | Vérifié contre caisson `Bêta` |
 | **Masse lot *Kigumi* / biocharbon** | `transportMassMg` ($\mathrm{mg}$) | `195,00 kg` (`195 000 000 mg`) | `429,9 lb` (`195 000 000 mg`) | Vérifié contre charge utile `Bêta` |
+
+
+---
+
+## 4. Console hors ligne de vestibule `v3.5` (`/l6/zeta/vestibule-bathhouse-console`)
+
+Afin de garder chaque porte résidentielle privée strictement **`R0_INTERIOR_DARK`** (zéro écran, microphone, compteur intelligent ou capteur de présence dans les logements), toute la coordination numérique du Scénario Zeta réside sur une unique **console murale E-Ink / HTML5 statique** à faible luminosité installée dans le vestibule commun du rez-de-chaussée et l'antichambre des bains publics, servie en `HTTP/LAN` local sans dépendance infonuagique.
+
+### 4.1 Frontière physique et architecture `R0` sans écran
+
+* **Emplacement :** Boîtier encastré en laiton et chêne près des boîtes aux lettres de la cour et du comptoir à serviettes des bains (`0` émetteur RF orienté vers les chambres ; liaison filaire Ethernet/CAN-bus vers la salle mécanique).
+* **Commandes tactiles physiques :** Bouton poussoir mécanique de remise de clé sanctuaire (`< 500 ms`, relié au solénoïde local `ATECC608A` avec batterie de secours LiFePO4 24 V opérationnelle lors des pannes de réseau), interrupteur physique ambré *Porchlight* (`hostVoluntaryPorchlightToggleSovereign == true`) et levier mécanique rouge pour le ventilateur CC de secours de la chambre de biochar.
+* **Garde-fous anti-plateforme :** Zéro notation étoilée, zéro palmarès d'occupation, zéro numériseur de pièce d'identité et zéro écran de loyer (`internalRentBcc == 0`, `starRatingAndHostReviewEconomyBanned == true`).
+
+### 4.2 Maquette de la console de vestibule
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/zeta/vestibule-bathhouse-console   [LAN HORS LIGNE] [R0 INTERIEUR:NOIR] |
++--------------------------------------+---------------------------------------+
+|  1. SANCTUAIRE REFUGE (<500 ms)      |  2. BAINS PUBLICS REGENERATIFS        |
+|  Reserve permanente: 3 / 41 (731 bp) |  Bassin hydro : 313 150 mK (40 C) OK  |
+|  [ ACTIONNER LE LOQUET EN LAITON ]   |  Sauna cedre  : 358 150 mK (85 C) OK  |
+|  Sans ID | Sans tri | Bain + Repas   |  DWHR cuivre  : 6 000 bp (>=5500) OK  |
+|  Pont Refuge: Scenarios Omicron/Phi  |  HRT marais   : 311 040 s (86,4h) OK  |
+|                                      |  Chambre biochar: -32 Pa (<=-25)  OK  |
++--------------------------------------+---------------------------------------+
+|  3. PORCHLIGHT ET ECHANGES           |  4. HYPERVISEUR ENVELOPPANT ET PONTS  |
+|  Anneau volontaire actif: 3 foyers   |  Plafond nocturne: 4 000 cB      OK   |
+|  Eviction / Reduction forcee: BANNI  |  Alertes L2 voie rapide: 0 active     |
+|  Marge sous-location: 0 BCC          |  Kindred / Wildkin / Kintsugi: PRET   |
+|  [Proposer echange] [Eteindre]       |  Repit Steady Light: <=300 cB    OK   |
++--------------------------------------+---------------------------------------+
+```

@@ -202,3 +202,104 @@ Exécute `PorchlightDwellingSwapAndConvivialHospitalityMontageV50` via ***Lanter
 | **Palier 1 : Mise à l'échelle paramétrique automatique** | Baisse de chaleur résiduelle `Scénario Zéro`/`Gamma`, vague de froid à `-25 °C` (`248 150 mK`) ou bascule nocturne à `22 h 00` (`nightQuietCeilingCb: 4000`). | Module automatiquement les tampons des thermopompes grand froid `R290` et réservoirs solaires-thermiques pour maintenir les bassins de bains à `313 150 mK` (`40,0 °C`) tout en garantissant les `43 MJ/jour` de chaque logement, et abaisse les plafonds acoustiques `EnvelopingBoundaryLeaseV50` des nœuds-enfants à $\le 4\,000\,\mathrm{cB}$. |
 | **Palier 2 : Re-cloisonnement *Kigumi* et débordement d'hospitalité entre îlots** | Agrandissement d'un ménage (naissance `Delta` ou arrivée d'un aîné `Phi`), émancipation jeunesse (`Tau`) ou afflux hivernal de pairs tout en préservant intacte la réserve de refuge $\ge 500\,\mathrm{bp}$. | Planifie un déplacement de cloisons amovibles *Kigumi* (`Scénario Xi`/`Alpha`) et un transport par triporteur `Scénario Bêta` (`storageVolumeCm3`, `transportMassMg`), ou dirige les visiteurs fédérés vers un îlot voisin de ruelle verte (`ZetaDecommodifiedShelterNode`). |
 | **Palier 3 : Blocage dur de contrainte vraie, préemption L2 Voie rapide et Diff sémantique L6** | 1. Rupture de conduite par le gel, dégât d'eau ou alarme incendie (`priority: 999`).<br/>2. Pression du caveau au biocharbon $> -25\,\mathrm{Pa}$ ou `HRT` du marais $< 259\,200\,\mathrm{s}$ (`72 h`).<br/>3. Toute tentative d'installer un capteur en $R_0$ (`r0InteriorSensorsPermitted == true`), d'exiger un loyer (`internalRentBcc > 0`) ou d'entamer la réserve de refuge $\ge 500\,\mathrm{bp}$. | **1. Action matérielle Voie rapide L2 `< 10 ms` et rejet SHACL :** Déclenche l'override de pompe et fermeture de vanne maîtresse (`priority: 999`), enclenche le ventilateur CC redondant du caveau, dévie les eaux grises vers le bassin tampon ou rejette le JSON-LD invalide.<br/>**2. Diff sémantique ascendant en Couche 6 :** Affiche un Diff sémantique sur *La Lentille de l'hyperviseur de nœud enveloppant* pour examen par l'assemblée des résidents. |
+
+
+---
+
+## 4. Intentions d'audit en monde fermé `v3.5` (`@vocab: null`, Entiers SI 64 bits)
+
+La version `v3.5` introduit deux intentions d'audit déterministes évaluées directement sur le nœud de périphérie du vestibule (strictement à l'extérieur des logements `R0_INTERIOR_DARK`) afin de prouver l'anti-rentisme, la disponibilité des sanctuaires, le rendement thermique du récupérateur en cuivre (`DWHR`), le temps de rétention hydraulique (`HRT`) de 72 heures du marais filtrant souterrain et le confinement en pression négative de la chambre de compostage.
+
+### 4.1 `DecommodifiedShelterAndPorchlightAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "zeta:intentId",
+    "nodeId": "zeta:nodeId",
+    "auditEpochS": { "@id": "zeta:auditEpochS", "@type": "xsd:integer" },
+    "occupiedSuitesCount": { "@id": "zeta:occupiedSuitesCount", "@type": "xsd:integer" },
+    "standingRefugeSuitesCount": { "@id": "zeta:standingRefugeSuitesCount", "@type": "xsd:integer" },
+    "standingRefugeReserveMinBp": { "@id": "zeta:standingRefugeReserveMinBp", "@type": "xsd:integer" },
+    "safeHarborKeyDispenseMaxMs": { "@id": "zeta:safeHarborKeyDispenseMaxMs", "@type": "xsd:integer" },
+    "internalRentBcc": { "@id": "zeta:internalRentBcc", "@type": "xsd:integer" },
+    "subleaseProfitMarkupBcc": { "@id": "zeta:subleaseProfitMarkupBcc", "@type": "xsd:integer" },
+    "dailyUtilityBaselineMj": { "@id": "zeta:dailyUtilityBaselineMj", "@type": "xsd:integer" },
+    "r0InteriorSensorsPermitted": { "@id": "zeta:r0InteriorSensorsPermitted", "@type": "xsd:boolean" },
+    "forcedDownsizingOrEmptyNesterEvictionBanned": { "@id": "zeta:forcedDownsizingOrEmptyNesterEvictionBanned", "@type": "xsd:boolean" },
+    "starRatingAndHostReviewEconomyBanned": { "@id": "zeta:starRatingAndHostReviewEconomyBanned", "@type": "xsd:boolean" },
+    "landlordEvictionAndUnannouncedEntryBanned": { "@id": "zeta:landlordEvictionAndUnannouncedEntryBanned", "@type": "xsd:boolean" },
+    "soloAndAsexualSovereigntyProtected": { "@id": "zeta:soloAndAsexualSovereigntyProtected", "@type": "xsd:boolean" },
+    "companionAnimalInclusiveDwellingSupported": { "@id": "zeta:companionAnimalInclusiveDwellingSupported", "@type": "xsd:boolean" },
+    "activePorchlightSwapRingSize": { "@id": "zeta:activePorchlightSwapRingSize", "@type": "xsd:integer" },
+    "nightQuietCeilingCb": { "@id": "zeta:nightQuietCeilingCb", "@type": "xsd:integer" }
+  },
+  "@type": "zeta:DecommodifiedShelterAndPorchlightAuditIntent",
+  "intentId": "urn:collective:zeta:intent:shelter-audit:20261211-01",
+  "nodeId": "did:key:z6MkrZetaCourtyardNorth01",
+  "auditEpochS": 1797048000,
+  "occupiedSuitesCount": 38,
+  "standingRefugeSuitesCount": 3,
+  "standingRefugeReserveMinBp": 731,
+  "safeHarborKeyDispenseMaxMs": 390,
+  "internalRentBcc": 0,
+  "subleaseProfitMarkupBcc": 0,
+  "dailyUtilityBaselineMj": 44,
+  "r0InteriorSensorsPermitted": false,
+  "forcedDownsizingOrEmptyNesterEvictionBanned": true,
+  "starRatingAndHostReviewEconomyBanned": true,
+  "landlordEvictionAndUnannouncedEntryBanned": true,
+  "soloAndAsexualSovereigntyProtected": true,
+  "companionAnimalInclusiveDwellingSupported": true,
+  "activePorchlightSwapRingSize": 3,
+  "nightQuietCeilingCb": 4000
+}
+```
+
+### 4.2 `BathhouseDwhrWetlandAndVaultAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "zeta:intentId",
+    "nodeId": "zeta:nodeId",
+    "auditEpochS": { "@id": "zeta:auditEpochS", "@type": "xsd:integer" },
+    "coldMainsTempMk": { "@id": "zeta:coldMainsTempMk", "@type": "xsd:integer" },
+    "showerDrainTempMk": { "@id": "zeta:showerDrainTempMk", "@type": "xsd:integer" },
+    "preheatedSupplyTempMk": { "@id": "zeta:preheatedSupplyTempMk", "@type": "xsd:integer" },
+    "dwhrEfficiencyMinBp": { "@id": "zeta:dwhrEfficiencyMinBp", "@type": "xsd:integer" },
+    "bathhousePoolTempMk": { "@id": "zeta:bathhousePoolTempMk", "@type": "xsd:integer" },
+    "cedarSaunaTempMk": { "@id": "zeta:cedarSaunaTempMk", "@type": "xsd:integer" },
+    "wetlandEffectivePoreVolumeL": { "@id": "zeta:wetlandEffectivePoreVolumeL", "@type": "xsd:integer" },
+    "dailyGreywaterInflowL": { "@id": "zeta:dailyGreywaterInflowL", "@type": "xsd:integer" },
+    "wetlandHrtMinS": { "@id": "zeta:wetlandHrtMinS", "@type": "xsd:integer" },
+    "compostVaultMaxPressurePa": { "@id": "zeta:compostVaultMaxPressurePa", "@type": "xsd:integer" },
+    "redundantExhaustBlowerReady": { "@id": "zeta:redundantExhaustBlowerReady", "@type": "xsd:boolean" },
+    "domesticCareTokenMinting": { "@id": "zeta:domesticCareTokenMinting", "@type": "xsd:integer" },
+    "wasteHeatRecoveryActive": { "@id": "zeta:wasteHeatRecoveryActive", "@type": "xsd:boolean" }
+  },
+  "@type": "zeta:BathhouseDwhrWetlandAndVaultAuditIntent",
+  "intentId": "urn:collective:zeta:intent:bathhouse-audit:20261211-01",
+  "nodeId": "did:key:z6MkrZetaCourtyardNorth01",
+  "auditEpochS": 1797048000,
+  "coldMainsTempMk": 283150,
+  "showerDrainTempMk": 311150,
+  "preheatedSupplyTempMk": 299950,
+  "dwhrEfficiencyMinBp": 6000,
+  "bathhousePoolTempMk": 313150,
+  "cedarSaunaTempMk": 358150,
+  "wetlandEffectivePoreVolumeL": 18000,
+  "dailyGreywaterInflowL": 5000,
+  "wetlandHrtMinS": 311040,
+  "compostVaultMaxPressurePa": -32,
+  "redundantExhaustBlowerReady": true,
+  "domesticCareTokenMinting": 0,
+  "wasteHeatRecoveryActive": true
+}
+```

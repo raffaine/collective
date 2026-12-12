@@ -77,7 +77,7 @@ flowchart TD
 
 ### Fragment XML BPMN 2.0 exécutable (`ZetaThermodynamicBathhouseProcess`)
 ```xml
-<bpmn:process id="ZetaThermodynamicBathhouseProcess" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" isExecutable="true">
+<bpmn:process id="ZetaThermodynamicBathhouseProcess" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" isExecutable="true" col:zeroFloatVerified="true">
   <bpmn:startEvent id="Start_BathhouseCycle" name="BathhouseAndLaundrySlotIntent ou tournee technique hebdomadaire 15 min"/>
   <bpmn:serviceTask id="Task_CaptureWasteHeatAndDwhr" name="Domaine B : Capter chaleur residuelle et verifier DWHR cuivre (dwhrEfficiencyMinBp &gt;= 5500)"/>
   <bpmn:serviceTask id="Task_MaintainHydrotherapyPools" name="Domaine B et Sigma : Maintenir bassins a 313 150 mK et serviettes Scenario Nu (internalRentBcc == 0)"/>
@@ -114,4 +114,49 @@ Compile `PorchlightDwellingSwapAndHospitalityIntent` (`PorchlightDwellingSwapAnd
   <bpmn:parallelGateway id="Join_PhysicalAndConvivialExecution" name="Transition Lanterne de Galerie verifiee"/>
   <bpmn:endEvent id="End_PorchlightSettled" name="Echange de logements demarchandise, accueil reciproque ou bail partage sans surprime de Stade 1 actif"/>
 </bpmn:process>
+```
+
+
+---
+
+## 5. Boucle exécutable complète logement, *Porchlight* et bains publics `v3.5` (`ZetaShelterPorchlightAndBathhouseLoopProcess`)
+
+Le flux `v3.5` réunit la remise de clé sanctuaire en `< 500 ms`, les échanges anti-spéculatifs *Porchlight*, la vérification thermique `DWHR` en cuivre, le contrôle du `HRT` de 72 heures du marais filtrant et la bascule redondante de pression négative de la chambre de biochar dans un unique processus BPMN 2.0 déterministe sans virgule flottante exécuté strictement sur le nœud de périphérie du vestibule (`R0_INTERIOR_DARK` préservé).
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/zeta">
+  <bpmn:process id="ZetaShelterPorchlightAndBathhouseLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_VestibuleTrigger" name="Declencheur Sanctuaire Vestibule, Echange Porchlight ou Audit des Bains" />
+
+    <bpmn:serviceTask id="Task_VerifyShaclShelterAndR0Dark" name="Valider zeta:DecommodifiedShelterAndBathhouseShape (internalRentBcc==0, r0InteriorSensorsPermitted==false)" />
+    <bpmn:exclusiveGateway id="Gate_LandlordOrSurveillanceCheck" name="Anti-Rentisme et R0_INTERIOR_DARK Conformes?" />
+    <bpmn:endEvent id="End_HaltLandlordViolation" name="Arret: SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE" />
+
+    <bpmn:exclusiveGateway id="Gate_SanctuaryFastPath" name="Loquet Physique Sanctuaire Actionne?" />
+    <bpmn:serviceTask id="Task_DispenseBrassKeyUnder500ms" name="Remettre Cle Physique en Laiton (&lt;= 500 ms, 0 Piece d'Identite) depuis Reserve &gt;= 500 bp" />
+
+    <bpmn:serviceTask id="Task_AuditDwhrWetlandAndVault" name="Calculer DWHR Entier (&gt;= 5500 bp), HRT Marais (&gt;= 259200 s) et Pression Chambre (&lt;= -25 Pa)" />
+    <bpmn:exclusiveGateway id="Gate_BathhouseAndVaultSafe" name="Thermique, HRT Marais et Pression Negative Nominaux?" />
+    <bpmn:serviceTask id="Task_EngageStandbyBlowerOrSurgeWeir" name="Enclencher Ventilateur CC 24V Redondant / Deversoir Citerne (SHLT-01)" />
+
+    <bpmn:serviceTask id="Task_CommitZeroRentLedgerAndConsole" name="Publier Intentions au Grand Livre Thermodynamique et sur /l6/zeta/vestibule-bathhouse-console (domesticCareTokenMinting == 0)" />
+    <bpmn:endEvent id="End_ZetaLoopComplete" name="Cycle de Logement Demarchandise et Bains Regeneratifs Verifie" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_VestibuleTrigger" targetRef="Task_VerifyShaclShelterAndR0Dark" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_VerifyShaclShelterAndR0Dark" targetRef="Gate_LandlordOrSurveillanceCheck" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_LandlordOrSurveillanceCheck" targetRef="End_HaltLandlordViolation" name="Infraction Detectee" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_LandlordOrSurveillanceCheck" targetRef="Gate_SanctuaryFastPath" name="Verrou Constitutionnel Conforme" />
+    <bpmn:sequenceFlow id="Flow_4_Sanctuary" sourceRef="Gate_SanctuaryFastPath" targetRef="Task_DispenseBrassKeyUnder500ms" name="Sanctuaire Declenche" />
+    <bpmn:sequenceFlow id="Flow_4_Routine" sourceRef="Gate_SanctuaryFastPath" targetRef="Task_AuditDwhrWetlandAndVault" name="Audit ou Echange Courant" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_DispenseBrassKeyUnder500ms" targetRef="Task_AuditDwhrWetlandAndVault" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_AuditDwhrWetlandAndVault" targetRef="Gate_BathhouseAndVaultSafe" />
+    <bpmn:sequenceFlow id="Flow_7_Fault" sourceRef="Gate_BathhouseAndVaultSafe" targetRef="Task_EngageStandbyBlowerOrSurgeWeir" name="Derive Detectee" />
+    <bpmn:sequenceFlow id="Flow_7_Ok" sourceRef="Gate_BathhouseAndVaultSafe" targetRef="Task_CommitZeroRentLedgerAndConsole" name="Bornes Nominales" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_EngageStandbyBlowerOrSurgeWeir" targetRef="Task_CommitZeroRentLedgerAndConsole" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_CommitZeroRentLedgerAndConsole" targetRef="End_ZetaLoopComplete" />
+  </bpmn:process>
+</bpmn:definitions>
 ```

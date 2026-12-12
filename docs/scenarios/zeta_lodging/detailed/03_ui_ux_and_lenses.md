@@ -90,3 +90,37 @@ Displays:
 | **Bathhouse Soaking Pool Temp** | `bathhousePoolTempMk` ($\mathrm{mK}$) | $40{,}0\,^\circ\mathrm{C}$ ($313.150\,\mathrm{mK}$) | $104.0\,^\circ\mathrm{F}$ ($313,150\,\mathrm{mK}$) | Waste-heat + `DWHR` fed |
 | **Kigumi / Biochar Lot Volume** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $320{,}0\,\mathrm{L}$ ($320.000\,\mathrm{cm}^3$) | $11.30\,\mathrm{ft}^3$ ($320,000\,\mathrm{cm}^3$) | Checked against `Beta` cargo-trike bay |
 | **Kigumi / Biochar Lot Mass** | `transportMassMg` ($\mathrm{mg}$) | $195{,}00\,\mathrm{kg}$ ($195.000.000\,\mathrm{mg}$) | $429.90\,\mathrm{lb}$ ($195,000,000\,\mathrm{mg}$) | Checked against `Beta` payload limit |
+
+
+---
+
+## 4. `v3.5` Offline Vestibule Console (`/l6/zeta/vestibule-bathhouse-console`)
+
+To keep every private residential door strictly **`R0_INTERIOR_DARK`** (zero screens, microphones, smart meters, or occupancy sensors inside suites), all digital coordination for Scenario Zeta lives on a single low-glare **E-Ink / static HTML5 wall console** mounted in the shared ground-floor vestibule and bathhouse ante-room, served over local `HTTP/LAN` with zero cloud dependency.
+
+### 4.1 Physical Boundary & Screenless-`R0` Architecture
+
+* **Placement:** Recessed brass-and-oak enclosure beside the courtyard mailboxes and bathhouse towel rack (`0` RF transmitters directed into bedrooms; hardwired Ethernet/CAN-bus to the building mechanical room).
+* **Tactile Overrides:** Physical key-dispense push-button (`< 500 ms` brass sanctuary latch, wired directly to local `ATECC608A` solenoid with 24 V LiFePO4 backup so it works during grid blackouts), physical *Porchlight* warm-amber LED toggle (`hostVoluntaryPorchlightToggleSovereign == true`), and a manual red mechanical pull-switch for the backup biochar vault DC exhaust fan.
+* **Anti-Platform Guardrails:** Zero resident star ratings, zero occupancy leaderboards, zero guest ID scanners, and zero rent/billing screens (`internalRentBcc == 0`, `starRatingAndHostReviewEconomyBanned == true`).
+
+### 4.2 Vestibule Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/zeta/vestibule-bathhouse-console   [OFFLINE LAN]  [R0 INTERIOR: DARK]   |
++--------------------------------------+---------------------------------------+
+|  1. SAFE-HARBOR SANCTUARY (<500 ms)  |  2. REGENERATIVE BATHHOUSE LIVE       |
+|  Standing Reserve: 3 / 41 (731 bp)   |  Hydro Pool : 313,150 mK (40.0 C) OK  |
+|  [ PRESS PHYSICAL BRASS LATCH ]      |  Cedar Sauna: 358,150 mK (85.0 C) OK  |
+|  No ID | No Intake | Hot Bath + Meal |  Copper DWHR: 6,000 bp (>=5500)  OK   |
+|  Refuge Bridge: Scenario Omicron/Phi |  Wetland HRT: 311,040 s (86.4 h) OK   |
+|                                      |  Biochar Vault: -32 Pa (<=-25)   OK   |
++--------------------------------------+---------------------------------------+
+|  3. PORCHLIGHT SWAPS & HOSPITALITY   |  4. ENVELOPING HYPERVISOR & BRIDGES   |
+|  Active Voluntary Swap Ring: 3 homes |  Night Quiet Ceiling: 4,000 cB (OK)   |
+|  Empty-Nester Eviction: BANNED       |  Fast-Path L2 Hazards: 0 Active       |
+|  Sublease Profit Markup: 0 BCC       |  Kindred / Wildkin / Kintsugi: READY  |
+|  [Post Voluntary Swap] [Toggle Off]  |  Steady Light Respite: <=300 cB  OK   |
++--------------------------------------+---------------------------------------+
+```

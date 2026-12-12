@@ -33,3 +33,19 @@ Alors que le [README principal du Scénario Zêta](../README.md) présente la vi
 | **Module 04** | [04_governance_models.md](./04_governance_models.md) | **Gouvernance multi-échelle, $V_i(t) = 1 + R_i(t)$, théorème anti-propriétaire ($B=1$) et jurisprudence à deux vitesses :** Calcul en points de base de la maison seule ($N_s = 1$) aux îlots de triplex ($N_s > R_i(t) + 2$), planchers immuables (`internalRentBcc == 0`, `r0InteriorSensorsPermitted == false`, `standingRefugeReserveMinBp >= 500`), aptitude $\mathcal{F}_{\mathrm{node}}$ et canaris Oasis `10 000` ticks. |
 | **Module 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | **Flux de travail BPMN 2.0 exécutables en Couche 4 et montages inter-scénarios :** Diagrammes Mermaid et XML BPMN 2.0 sans flottants pour le cycle de vie bi-domaine, le montage d'habitation adaptative et d'enveloppe (`AdaptiveShelterAndHospitalityMontageV50`) et le montage thermodynamique des bains (`ThermodynamicBathhouseAndNutrientMontageV50`). |
 | **Module 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | **Verrouillages antispéculatifs Couche 7 (`FUS art. 1270 C.c.Q.`, `FECHIMM`, `§ 1974.1 C.c.Q.`), ponts `RLRQ, c. Q-2, r. 22 / NSF-41` et libération Stade III :** Pare-feu zéro fuite `l6_l7.sock`, coupure automatique à $\Phi_t = 0\text{ CAD}$ sur `VLAN 40`, actes de `FUS`, conformité `MELCCFP` / `RBQ` / `Loi 25` et libération Stade I$\to$III ($D_t \to 0\,\mathrm{bp}$). |
+
+
+---
+
+## 3. Index des modules de l'approfondissement d'ingénierie `v3.5`
+
+Chaque module détaillé de ce répertoire a été porté au niveau d'ingénierie `v3.5` sans virgule flottante :
+
+| Module | Mise à niveau d'ingénierie `v3.5` | Artefacts canoniques |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Verrous SHACL en monde fermé pour le logement, *Porchlight*, `DWHR` et marais/chambre | `DecommodifiedShelterAndPorchlightLedgerV50`, `RegenerativeBathhouseAndWetlandLedgerV50`, `zeta:DecommodifiedShelterAndBathhouseShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intentions d'audit en entiers 64 bits (`@vocab: null`) pour abri et bains publics | `DecommodifiedShelterAndPorchlightAuditIntent`, `BathhouseDwhrWetlandAndVaultAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Kiosque hors ligne de vestibule strictement hors des portes `R0_INTERIOR_DARK` | `/l6/zeta/vestibule-bathhouse-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Preuves entières exactes `DWHR`, `HRT` 72 h, pression négative et verrou anti-rentisme | `SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`, `SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §5 | XML BPMN 2.0 sans virgule flottante pour bains publics et boucle complète abri/*Porchlight* | `ZetaThermodynamicBathhouseProcess`, `ZetaShelterPorchlightAndBathhouseLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Nomenclature Stade I vestibule/bains, carapace québécoise `FUS`/`TAL`/`Q-2, r. 22` et 6 procédures | `SHLT-01`–`SHLT-06` |

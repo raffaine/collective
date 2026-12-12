@@ -51,3 +51,44 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{shel
 | **2. Simultaneous Climate-Evacuee Pathway 4 Walk-In + `Omicron` Safe-Harbor Exit** | 8 non-member storm evacuees (`Scenario Upsilon`) and 2 `Scenario Omicron` safe-harbor survivors request immediate sanctuary suites at tick `5,100`. | Vestibule key dispenser issues `< 500 ms` brass keys (`internalRentBcc == 0`); Tier 2 opens overflow guest suites in the adjacent sister courtyard block while keeping the $\ge 500\,\mathrm{bp}$ Safe-Harbor buffer replenished. |
 | **3. Primary Compost-Vault Blower Fault** | Primary DC exhaust fan on Biochar Vault #02 degrades, causing pressure to drift from `-32 Pa` toward `-26 Pa`. | At `-26 Pa` ($\le -25\,\mathrm{Pa}$), redundant secondary brushless DC blower engages automatically, restoring `-34 Pa` with zero odor excursion and scheduling a `Scenario Alpha`/`Kappa` fan replacement. |
 | **4. Transitional `VLAN 40` Eco-Cabin $\Phi_t = 0$ Monthly Threshold Reached** | On day 14 of the month, external eco-retreat cabin bookings cover the remaining $\$0$ / $\text{R\$ } 0{,}00$ county property tax / mortgage obligation ($\Phi_t = 0$). | Layer 5/7 gateway automatically closes external commercial booking calendars for the remainder of the month, returning 100% of perimeter cabins to free federated peer hospitality. |
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Signed Integer Governance Proofs
+
+Every safety, thermal, hydraulic, and anti-landlordism invariant in Scenario Zeta is evaluated deterministically using pure 64-bit signed integer floor division (`\lfloor \cdot \rfloor`), preventing floating-point drift across heterogeneous vestibule controllers.
+
+### 5.1 Copper Drain-Water Heat Recovery (`DWHR`) Thermal Efficiency (`>= 5,500 bp`)
+
+Given cold municipal mains temperature $T_{\text{cold}}$ (in $\mathrm{mK}$), falling shower drain temperature $T_{\text{drain}}$ ($\mathrm{mK}$), and counterflow-preheated supply temperature $T_{\text{preheat}}$ ($\mathrm{mK}$), the exact integer thermal capture efficiency in basis points is:
+
+$$\eta_{\text{DWHR,bp}} = \left\lfloor \frac{(T_{\text{preheat}} - T_{\text{cold}}) \times 10000}{T_{\text{drain}} - T_{\text{cold}}} \right\rfloor \ge 5500$$
+
+* **Worked Verification:** With winter mains $T_{\text{cold}} = 283150\,\mathrm{mK}$ ($10.0\,^\circ\mathrm{C}$), shower drain $T_{\text{drain}} = 311150\,\mathrm{mK}$ ($38.0\,^\circ\mathrm{C}$), and copper coil preheat $T_{\text{preheat}} = 299950\,\mathrm{mK}$ ($26.8\,^\circ\mathrm{C}$):
+  $$\eta_{\text{DWHR,bp}} = \left\lfloor \frac{(299950 - 283150) \times 10000}{311150 - 283150} \right\rfloor = \left\lfloor \frac{16800 \times 10000}{28000} \right\rfloor = 6000\,\mathrm{bp} \ge 5500\,\mathrm{bp} \quad (\text{PASS})$$
+* If $\eta_{\text{DWHR,bp}} < 5500$, the node emits `SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION` and schedules vinegar descaling of the copper helix without interrupting warm shower service.
+
+### 5.2 Subsurface Constructed Wetland `HRT` (`>= 259,200 s`) & Negative-Pressure Biochar Vault (`<= -25 Pa`)
+
+Given effective subsurface gravel/reed bed pore volume $V_{\text{pore}}$ (in $\mathrm{L}$) and metered daily bathhouse/laundry greywater inflow $Q_{\text{daily}}$ ($\mathrm{L/day}$), the exact integer Hydraulic Retention Time (in seconds) is:
+
+$$\text{HRT}_{\text{s}} = \left\lfloor \frac{V_{\text{pore}} \times 86400}{Q_{\text{daily}}} \right\rfloor \ge 259200 \quad (72\,\mathrm{hours})$$
+
+paired simultaneously with differential vault pressure:
+
+$$P_{\text{vault,Pa}} \le -25\,\mathrm{Pa}$$
+
+* **Worked Verification:** With $V_{\text{pore}} = 18000\,\mathrm{L}$ serving $Q_{\text{daily}} = 5000\,\mathrm{L/day}$ and vault manometer reading $P_{\text{vault,Pa}} = -32\,\mathrm{Pa}$:
+  $$\text{HRT}_{\text{s}} = \left\lfloor \frac{18000 \times 86400}{5000} \right\rfloor = 311040\,\mathrm{s}\;(86.4\,\mathrm{h}) \ge 259200\,\mathrm{s}, \quad -32\,\mathrm{Pa} \le -25\,\mathrm{Pa} \quad (\text{PASS})$$
+* If $\text{HRT}_{\text{s}} < 259200$, excess surge flow automatically diverts to the subterranean retention cistern before reaching the reed bed; if $P_{\text{vault,Pa}} > -25\,\mathrm{Pa}$, the redundant brushless DC exhaust blower engages immediately (`SHLT-01`).
+
+### 5.3 Anti-Landlordism, `R0_INTERIOR_DARK` & Standing Refuge Constitutional Lock (`SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`)
+
+For any building node with $N_{\text{total}}$ suites and $N_{\text{refuge}}$ standing safe-harbor suites, the Layer 4 Enveloping Hypervisor enforces all four invariants simultaneously on every commit:
+
+1. **Zero Rent & Zero Sublease Markup:** `internalRentBcc == 0` AND `subleaseProfitMarkupBcc == 0`.
+2. **Dark Interior Boundary:** `r0InteriorSensorsPermitted == false` AND `landlordEvictionAndUnannouncedEntryBanned == true`.
+3. **Standing Refuge Reserve:**
+   $$R_{\text{refuge,bp}} = \left\lfloor \frac{N_{\text{refuge}} \times 10000}{N_{\text{total}}} \right\rfloor \ge 500 \quad \text{(e.g. }\lfloor 3 \times 10000 / 41 \rfloor = 731\,\mathrm{bp} \ge 500\,\mathrm{bp}\text{)}$$
+4. **Steward Anti-Capture Quorum:** Building maintenance and bathhouse stewardship must satisfy $N_s > R_i(t) + 2$, ensuring no maintenance steward, facilities committee, or founding resident coalition can unilaterally alter lease boundaries, revoke refuge suites, or introduce interior telemetry. Any violation triggers an immediate hard halt (`SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`).

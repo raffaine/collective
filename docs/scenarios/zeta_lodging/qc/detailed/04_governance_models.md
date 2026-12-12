@@ -52,3 +52,44 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{shel
 | **2. Panne verglas massive + arrivée simultanée Voie 4 et sortie `§ 1974.1 C.c.Q.`** | Lors d'une tempête de verglas (`Scénario Upsilon`, îlotage `< 16 ms` actif), `8` sinistrés sans courant (`R0_GUEST`) et `2` personnes en sortie Havre de paix (`Scénario Omicron`) demandent un refuge au tick `5 100`. | Le distributeur du vestibule délivre des clés en laiton en `< 500 ms` (`internalRentBcc == 0`, compagnons animaux accueillis) ; le Palier 2 ouvre les suites d'hôtes d'un îlot voisin tout en gardant intact le tampon refuge $\ge 500\,\mathrm{bp}$. |
 | **3. Défaillance du ventilateur principal du caveau au biocharbon** | Le ventilateur CC principal du caveau #02 ralentit sous le givre, faisant remonter la pression de `-32 Pa` vers `-26 Pa`. | À `-26 Pa` ($\le -25\,\mathrm{Pa}$), le ventilateur CC redondant s'enclenche automatiquement, ramenant la dépression à `-34 Pa` sans aucune fuite d'odeur et ouvrant un billet de remplacement `Scénario Alpha`/`Kappa`. |
 | **4. Atteinte du seuil mensuel $\Phi_t = 0\text{ CAD}$ des cabines transitoires `VLAN 40`** | Le 14e jour du mois, les séjours externes des cabines périphériques couvrent l'intégralité du solde résiduel d'emprunt/taxes foncières ($\Phi_t = 0\text{ CAD}$). | La passerelle L5/L7 ferme automatiquement les calendriers marchands externes pour le reste du mois et restitue `100 %` des cabines à l'hospitalité fédérée gratuite entre pairs. |
+
+
+---
+
+## 5. Preuves exactes de gouvernance en entiers 64 bits signés (`v3.5`)
+
+Chaque invariant de sécurité, de thermodynamique, d'hydraulique et d'anti-rentisme du Scénario Zeta est évalué de manière déterministe dans Le Grand Livre Thermodynamique par division entière exacte 64 bits avec partie entière inférieure (`\lfloor \cdot \rfloor`), éliminant toute dérive à virgule flottante entre contrôleurs de vestibule hétérogènes.
+
+### 5.1 Rendement thermique du récupérateur de chaleur sur drain en cuivre (`DWHR` `>= 5 500 bp`)
+
+Étant donné la température d'eau froide municipale $T_{\text{cold}}$ (en $\mathrm{mK}$), la température d'écoulement de douche $T_{\text{drain}}$ ($\mathrm{mK}$) et la température d'eau préchauffée à contre-courant $T_{\text{preheat}}$ ($\mathrm{mK}$), le rendement thermique entier exact en points de base vaut :
+
+$$\eta_{\text{DWHR,bp}} = \left\lfloor \frac{(T_{\text{preheat}} - T_{\text{cold}}) \times 10000}{T_{\text{drain}} - T_{\text{cold}}} \right\rfloor \ge 5500$$
+
+* **Vérification numérique :** Avec une conduite hivernale à $T_{\text{cold}} = 283150\,\mathrm{mK}$ ($10,0\,^\circ\mathrm{C}$), un drain de douche à $T_{\text{drain}} = 311150\,\mathrm{mK}$ ($38,0\,^\circ\mathrm{C}$) et un préchauffage en serpentin de cuivre à $T_{\text{preheat}} = 299950\,\mathrm{mK}$ ($26,8\,^\circ\mathrm{C}$) :
+  $$\eta_{\text{DWHR,bp}} = \left\lfloor \frac{(299950 - 283150) \times 10000}{311150 - 283150} \right\rfloor = \left\lfloor \frac{16800 \times 10000}{28000} \right\rfloor = 6000\,\mathrm{bp} \ge 5500\,\mathrm{bp} \quad (\text{CONFORME})$$
+* Si $\eta_{\text{DWHR,bp}} < 5500$, le nœud émet `SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION` et planifie un détartrage au vinaigre de l'hélice en cuivre sans interrompre les douches chaudes.
+
+### 5.2 `HRT` du marais filtrant souterrain (`>= 259 200 s`) et chambre de biochar en pression négative (`<= -25 Pa`)
+
+Étant donné le volume poreux effectif du lit souterrain de gravier et roseaux $V_{\text{pore}}$ (en $\mathrm{L}$) et le débit journalier mesuré d'eaux grises $Q_{\text{daily}}$ ($\mathrm{L/jour}$), le temps de rétention hydraulique entier exact (en secondes) vaut :
+
+$$\text{HRT}_{\text{s}} = \left\lfloor \frac{V_{\text{pore}} \times 86400}{Q_{\text{daily}}} \right\rfloor \ge 259200 \quad (72\,\mathrm{heures})$$
+
+vérifié simultanément avec la pression différentielle de la chambre :
+
+$$P_{\text{vault,Pa}} \le -25\,\mathrm{Pa}$$
+
+* **Vérification numérique :** Avec $V_{\text{pore}} = 18000\,\mathrm{L}$ desservant $Q_{\text{daily}} = 5000\,\mathrm{L/jour}$ et un manomètre de chambre à $P_{\text{vault,Pa}} = -32\,\mathrm{Pa}$ :
+  $$\text{HRT}_{\text{s}} = \left\lfloor \frac{18000 \times 86400}{5000} \right\rfloor = 311040\,\mathrm{s}\;(86,4\,\mathrm{h}) \ge 259200\,\mathrm{s}, \quad -32\,\mathrm{Pa} \le -25\,\mathrm{Pa} \quad (\text{CONFORME})$$
+* Si $\text{HRT}_{\text{s}} < 259200$, le surplus de pointe est dérivé automatiquement vers la citerne souterraine tampon avant le lit filtrant ; si $P_{\text{vault,Pa}} > -25\,\mathrm{Pa}$, le ventilateur d'extraction CC sans balais redondant s'enclenche aussitôt (`SHLT-01`).
+
+### 5.3 Verrou constitutionnel anti-rentisme, `R0_INTERIOR_DARK` et réserve de sanctuaire (`SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`)
+
+Pour tout immeuble comptant $N_{\text{total}}$ logements et $N_{\text{refuge}}$ suites permanentes de sanctuaire, l'Hyperviseur Enveloppant de Couche 4 impose simultanément quatre invariants à chaque validation :
+
+1. **Zéro loyer et zéro marge de sous-location :** `internalRentBcc == 0` ET `subleaseProfitMarkupBcc == 0`.
+2. **Frontière intérieure obscure :** `r0InteriorSensorsPermitted == false` ET `landlordEvictionAndUnannouncedEntryBanned == true`.
+3. **Réserve permanente de sanctuaire :**
+   $$R_{\text{refuge,bp}} = \left\lfloor \frac{N_{\text{refuge}} \times 10000}{N_{\text{total}}} \right\rfloor \ge 500 \quad \text{(p. ex. }\lfloor 3 \times 10000 / 41 \rfloor = 731\,\mathrm{bp} \ge 500\,\mathrm{bp}\text{)}$$
+4. **Quorum anti-capture de l'entretien :** La gouvernance de l'entretien du bâtiment et des bains exige $N_s > R_i(t) + 2$, empêchant tout concierge, comité d'immeuble ou coalition fondatrice de modifier unilatéralement les limites d'usage, de retirer des suites refuges ou d'installer une télémétrie intérieure. Toute infraction déclenche un arrêt immédiat (`SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`).

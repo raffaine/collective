@@ -51,3 +51,44 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{shel
 | **2. Acolhimento Simultâneo Via 4 de Evacuados Climáticos + Saída `Omicron`** | 8 evacuados de tempestade (`Scenario Upsilon`) e 2 sobreviventes de saída de Porto Seguro (`Scenario Omicron`) solicitam suítes de santuário no tick `5.100`. | Dispensador do vestíbulo entrega chaves de latão em `< 500 ms` (`internalRentBcc == 0` no Livro-Contábil); Nível 2 abre suítes na quadra-pátio irmã adjacente mantendo a reserva $\ge 500\,\mathrm{bp}$ recomposta. |
 | **3. Falha no Exaustor Primário da Câmara de Biocarvão** | Exaustor CC primário da Câmara #02 degrada, fazendo a pressão subir de `-32 Pa` para `-26 Pa`. | Em `-26 Pa` ($\le -25\,\mathrm{Pa}$), o exaustor CC brushless secundário redundante entra em operação automaticamente, restaurando `-34 Pa` com zero odor e agendando substituição junto ao `Scenario Alpha`/`Kappa`. |
 | **4. Atingimento do Limiar Mensal $\Phi_t = \text{R\$ } 0{,}00$ nas Cabanas `VLAN 40`** | No dia 14 do mês, as reservas externas das cabanas ecológicas perimetrais cobrem a parcela residual de $\text{R\$ } 0{,}00$ de encargos externos ($\Phi_t = 0$). | O gateway L5/L7 fecha automaticamente o calendário de reservas comerciais externas pelo restante do mês, devolvendo 100% das cabanas à hospitalidade gratuita entre nós pares. |
+
+
+---
+
+## 5. Provas Exatas de Governança em Inteiros de 64 Bits com Sinal (`v3.5`)
+
+Cada invariante de segurança, termodinâmica, hidráulica e anti-rentismo no Cenário Zeta é avaliado deterministicamente no Livro-Contábil usando divisão inteira exata de 64 bits com piso (`\lfloor \cdot \rfloor`), impedindo deriva de ponto flutuante entre controladores heterogêneos de vestíbulo.
+
+### 5.1 Eficiência Térmica do Recuperador de Calor de Dreno em Cobre (`DWHR` `>= 5.500 bp`)
+
+Dada a temperatura da rede fria $T_{\text{cold}}$ (em $\mathrm{mK}$), a temperatura da água descendente do chuveiro $T_{\text{drain}}$ ($\mathrm{mK}$) e a temperatura de suprimento pré-aquecido em contracorrente $T_{\text{preheat}}$ ($\mathrm{mK}$), a eficiência térmica inteira exata em pontos-base é:
+
+$$\eta_{\text{DWHR,bp}} = \left\lfloor \frac{(T_{\text{preheat}} - T_{\text{cold}}) \times 10000}{T_{\text{drain}} - T_{\text{cold}}} \right\rfloor \ge 5500$$
+
+* **Verificação Numérica:** Com água fria de entrada $T_{\text{cold}} = 283150\,\mathrm{mK}$ ($10,0\,^\circ\mathrm{C}$), dreno de banho $T_{\text{drain}} = 311150\,\mathrm{mK}$ ($38,0\,^\circ\mathrm{C}$) e pré-aquecimento na serpentina de cobre $T_{\text{preheat}} = 299950\,\mathrm{mK}$ ($26,8\,^\circ\mathrm{C}$):
+  $$\eta_{\text{DWHR,bp}} = \left\lfloor \frac{(299950 - 283150) \times 10000}{311150 - 283150} \right\rfloor = \left\lfloor \frac{16800 \times 10000}{28000} \right\rfloor = 6000\,\mathrm{bp} \ge 5500\,\mathrm{bp} \quad (\text{APROVADO})$$
+* Se $\eta_{\text{DWHR,bp}} < 5500$, o nó emite `SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION` e agenda descalcificação com vinagre na hélice de cobre sem interromper os banhos quentes.
+
+### 5.2 `HRT` de Zona Úmida Construída Subsuperficial (`>= 259.200 s`) e Câmara de Biochar em Pressão Negativa (`<= -25 Pa`)
+
+Dado o volume efetivo de poros do leito subsuperficial de brita e juncos $V_{\text{pore}}$ (em $\mathrm{L}$) e a vazão diária medida de águas cinzas $Q_{\text{daily}}$ ($\mathrm{L/dia}$), o Tempo de Retenção Hidráulica inteiro exato (em segundos) é:
+
+$$\text{HRT}_{\text{s}} = \left\lfloor \frac{V_{\text{pore}} \times 86400}{Q_{\text{daily}}} \right\rfloor \ge 259200 \quad (72\,\mathrm{horas})$$
+
+verificado simultaneamente com a pressão diferencial da câmara:
+
+$$P_{\text{vault,Pa}} \le -25\,\mathrm{Pa}$$
+
+* **Verificação Numérica:** Com $V_{\text{pore}} = 18000\,\mathrm{L}$ atendendo $Q_{\text{daily}} = 5000\,\mathrm{L/dia}$ e manômetro da câmara em $P_{\text{vault,Pa}} = -32\,\mathrm{Pa}$:
+  $$\text{HRT}_{\text{s}} = \left\lfloor \frac{18000 \times 86400}{5000} \right\rfloor = 311040\,\mathrm{s}\;(86,4\,\mathrm{h}) \ge 259200\,\mathrm{s}, \quad -32\,\mathrm{Pa} \le -25\,\mathrm{Pa} \quad (\text{APROVADO})$$
+* Se $\text{HRT}_{\text{s}} < 259200$, o excesso de pico desvia automaticamente para a cisterna subterrânea de retenção antes do leito de raízes; se $P_{\text{vault,Pa}} > -25\,\mathrm{Pa}$, o exaustor DC sem escovas redundante entra imediatamente (`SHLT-01`).
+
+### 5.3 Trava Constitucional Anti-Rentismo, `R0_INTERIOR_DARK` e Reserva de Refúgio (`SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`)
+
+Para qualquer edifício com $N_{\text{total}}$ unidades e $N_{\text{refuge}}$ suítes permanentes de porto seguro, o Hipervisor Envolvente da Camada 4 impõe simultaneamente quatro invariantes a cada registro:
+
+1. **Zero Aluguel e Zero Ágio de Sublocação:** `internalRentBcc == 0` E `subleaseProfitMarkupBcc == 0`.
+2. **Fronteira Interior Escura:** `r0InteriorSensorsPermitted == false` E `landlordEvictionAndUnannouncedEntryBanned == true`.
+3. **Reserva Permanente de Refúgio:**
+   $$R_{\text{refuge,bp}} = \left\lfloor \frac{N_{\text{refuge}} \times 10000}{N_{\text{total}}} \right\rfloor \ge 500 \quad \text{(ex.: }\lfloor 3 \times 10000 / 41 \rfloor = 731\,\mathrm{bp} \ge 500\,\mathrm{bp}\text{)}$$
+4. **Quórum Anti-Captura de Zeladoria:** A governança de manutenção predial e casa de banhos exige $N_s > R_i(t) + 2$, garantindo que nenhum zelador, comitê predial ou coalizão fundadora possa alterar limites de uso, revogar suítes de refúgio ou introduzir telemetria interior. Qualquer violação dispara parada rígida (`SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`).

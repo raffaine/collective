@@ -340,3 +340,202 @@ zeta:PorchlightDwellingSwapAndHospitalityShape a sh:NodeShape ;
         sh:message "Janela alvo de estadia reciproca deve ficar entre 1 e 90 dias (renovavel por consentimento mutuo)."
     ] .
 ```
+
+
+---
+
+## 6. Aprofundamento de Engenharia `v3.5`: Travas SHACL de Mundo Fechado para Moradia, *Luz de Varanda*, Casa de Banhos e `R0_INTERIOR_DARK`
+
+Para garantir matematicamente no Livro-Contábil que nenhum nó habitacional regrida para rentismo imobiliário, vigilância IoT em quartos privados, despejo de moradores por redução compulsória de área ou descarte insalubre de águas cinzas/compostagem, a versão `v3.5` vincula dois perfis de mundo fechado (`@vocab: null`) em inteiros de 64 bits (`DecommodifiedShelterAndPorchlightLedgerV50` e `RegenerativeBathhouseAndWetlandLedgerV50`) a uma forma canônica W3C `SHACL` (`zeta:DecommodifiedShelterAndBathhouseShape`).
+
+### 6.1 `DecommodifiedShelterAndPorchlightLedgerV50` e `RegenerativeBathhouseAndWetlandLedgerV50` (JSON-LD, Inteiros SI de 64 Bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zeta": "https://w3id.org/collective/v1/zeta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "shelterProfile": "zeta:shelterProfile",
+    "bathhouseProfile": "zeta:bathhouseProfile",
+    "nodeId": "zeta:nodeId",
+    "internalRentBcc": { "@id": "zeta:internalRentBcc", "@type": "xsd:integer" },
+    "subleaseProfitMarkupBcc": { "@id": "zeta:subleaseProfitMarkupBcc", "@type": "xsd:integer" },
+    "r0InteriorSensorsPermitted": { "@id": "zeta:r0InteriorSensorsPermitted", "@type": "xsd:boolean" },
+    "standingRefugeReserveMinBp": { "@id": "zeta:standingRefugeReserveMinBp", "@type": "xsd:integer" },
+    "safeHarborKeyDispenseMaxMs": { "@id": "zeta:safeHarborKeyDispenseMaxMs", "@type": "xsd:integer" },
+    "dailyUtilityBaselineMj": { "@id": "zeta:dailyUtilityBaselineMj", "@type": "xsd:integer" },
+    "forcedDownsizingOrEmptyNesterEvictionBanned": { "@id": "zeta:forcedDownsizingOrEmptyNesterEvictionBanned", "@type": "xsd:boolean" },
+    "starRatingAndHostReviewEconomyBanned": { "@id": "zeta:starRatingAndHostReviewEconomyBanned", "@type": "xsd:boolean" },
+    "landlordEvictionAndUnannouncedEntryBanned": { "@id": "zeta:landlordEvictionAndUnannouncedEntryBanned", "@type": "xsd:boolean" },
+    "soloAndAsexualSovereigntyProtected": { "@id": "zeta:soloAndAsexualSovereigntyProtected", "@type": "xsd:boolean" },
+    "companionAnimalInclusiveDwellingSupported": { "@id": "zeta:companionAnimalInclusiveDwellingSupported", "@type": "xsd:boolean" },
+    "dwhrEfficiencyMinBp": { "@id": "zeta:dwhrEfficiencyMinBp", "@type": "xsd:integer" },
+    "bathhousePoolTempMk": { "@id": "zeta:bathhousePoolTempMk", "@type": "xsd:integer" },
+    "cedarSaunaTempMk": { "@id": "zeta:cedarSaunaTempMk", "@type": "xsd:integer" },
+    "wetlandHrtMinS": { "@id": "zeta:wetlandHrtMinS", "@type": "xsd:integer" },
+    "compostVaultMaxPressurePa": { "@id": "zeta:compostVaultMaxPressurePa", "@type": "xsd:integer" },
+    "domesticCareTokenMinting": { "@id": "zeta:domesticCareTokenMinting", "@type": "xsd:integer" },
+    "wasteHeatRecoveryActive": { "@id": "zeta:wasteHeatRecoveryActive", "@type": "xsd:boolean" }
+  },
+  "@id": "urn:collective:zeta:node:patio-norte-01:v35-profile",
+  "@type": [
+    "zeta:DecommodifiedShelterAndPorchlightLedgerV50",
+    "zeta:RegenerativeBathhouseAndWetlandLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrZetaCourtyardNorth01",
+  "shelterProfile": {
+    "internalRentBcc": 0,
+    "subleaseProfitMarkupBcc": 0,
+    "r0InteriorSensorsPermitted": false,
+    "standingRefugeReserveMinBp": 550,
+    "safeHarborKeyDispenseMaxMs": 420,
+    "dailyUtilityBaselineMj": 44,
+    "forcedDownsizingOrEmptyNesterEvictionBanned": true,
+    "starRatingAndHostReviewEconomyBanned": true,
+    "landlordEvictionAndUnannouncedEntryBanned": true,
+    "soloAndAsexualSovereigntyProtected": true,
+    "companionAnimalInclusiveDwellingSupported": true
+  },
+  "bathhouseProfile": {
+    "dwhrEfficiencyMinBp": 6000,
+    "bathhousePoolTempMk": 313150,
+    "cedarSaunaTempMk": 358150,
+    "wetlandHrtMinS": 311040,
+    "compostVaultMaxPressurePa": -32,
+    "domesticCareTokenMinting": 0,
+    "wasteHeatRecoveryActive": true
+  }
+}
+```
+
+### 6.2 `zeta:DecommodifiedShelterAndBathhouseShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix zeta: <https://w3id.org/collective/v1/zeta#> .
+
+zeta:DecommodifiedShelterAndBathhouseShape
+    a sh:NodeShape ;
+    sh:targetClass zeta:DecommodifiedShelterAndPorchlightLedgerV50,
+                   zeta:RegenerativeBathhouseAndWetlandLedgerV50 ;
+    sh:closed false ;
+
+    # Travas Anti-Rentismo e R0_INTERIOR_DARK
+    sh:property [
+        sh:path zeta:internalRentBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: internalRentBcc deve ser igual a 0."
+    ] ;
+    sh:property [
+        sh:path zeta:subleaseProfitMarkupBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: subleaseProfitMarkupBcc no Estagio 1 deve ser igual a 0."
+    ] ;
+    sh:property [
+        sh:path zeta:r0InteriorSensorsPermitted ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue false ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: R0_INTERIOR_DARK proibe sensores no interior residencial."
+    ] ;
+    sh:property [
+        sh:path zeta:standingRefugeReserveMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 500 ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: Reserva permanente de refugio deve ser >= 500 bp."
+    ] ;
+    sh:property [
+        sh:path zeta:safeHarborKeyDispenseMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 500 ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: Latencia da chave de latao de porto seguro deve ser <= 500 ms."
+    ] ;
+    sh:property [
+        sh:path zeta:dailyUtilityBaselineMj ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 43 ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: Piso diario incondicional de utilidades deve ser >= 43 MJ."
+    ] ;
+    sh:property [
+        sh:path zeta:forcedDownsizingOrEmptyNesterEvictionBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: Reducao forcada ou despejo de ninho vazio e constitucionalmente banido."
+    ] ;
+    sh:property [
+        sh:path zeta:starRatingAndHostReviewEconomyBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: Economia comercial de estrelas e avaliacoes de anfitrioes e banida."
+    ] ;
+    sh:property [
+        sh:path zeta:landlordEvictionAndUnannouncedEntryBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: Despejo locaticio e entrada sem aviso em R0 sao banidos."
+    ] ;
+    sh:property [
+        sh:path zeta:soloAndAsexualSovereigntyProtected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: Soberania de moradia solo e assexual deve permanecer protegida."
+    ] ;
+    sh:property [
+        sh:path zeta:companionAnimalInclusiveDwellingSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE: Moradia inclusiva para animais de companhia deve permanecer garantida."
+    ] ;
+
+    # Travas da Casa de Banhos Regenerativa, DWHR e Zona Umida/Camara
+    sh:property [
+        sh:path zeta:dwhrEfficiencyMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 5500 ;
+        sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: Eficiencia DWHR de cobre deve ser >= 5500 bp."
+    ] ;
+    sh:property [
+        sh:path zeta:bathhousePoolTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 313150 ;
+        sh:maxInclusive 313150 ;
+        sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: Piscina de hidroterapia deve travar em 313150 mK (40,0 C)."
+    ] ;
+    sh:property [
+        sh:path zeta:cedarSaunaTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 358150 ;
+        sh:maxInclusive 358150 ;
+        sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: Sauna de cedro deve travar em 358150 mK (85,0 C)."
+    ] ;
+    sh:property [
+        sh:path zeta:wetlandHrtMinS ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 259200 ;
+        sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: HRT da zona umida construida deve ser >= 259200 s (72 h)."
+    ] ;
+    sh:property [
+        sh:path zeta:compostVaultMaxPressurePa ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive -25 ;
+        sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: Camara de biochar/estruvita deve manter pressao <= -25 Pa."
+    ] ;
+    sh:property [
+        sh:path zeta:domesticCareTokenMinting ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: Cuidado domestico e hospitalidade da casa de banhos devem cunhar 0 tokens."
+    ] ;
+    sh:property [
+        sh:path zeta:wasteHeatRecoveryActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION: Circuito de recuperacao de calor residual deve permanecer ativo."
+    ] .
+```

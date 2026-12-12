@@ -32,3 +32,19 @@ A suíte de engenharia detalhada do **Cenário Zeta (`SCN-ZETA-LODGE`)** especif
 | **Módulo 04** | [04_governance_models.md](./04_governance_models.md) | Matriz de governança policêntrica ($V_i(t) = 1 + R_i(t)$), prevenção matemática ao poder de senhorio ($B=1$ por morador), Jurisprudência de Duas Velocidades, equação de 5 pilares $\mathcal{F}_{\mathrm{node}}$ e canário Oasis de 10.000 ticks. |
 | **Módulo 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | 3 fluxos executáveis BPMN 2.0: Ciclo de Vida Autopoiético do Nó, Montagem de Moradia Adaptativa Kigumi & Hipervisor Envolvente (`AdaptiveShelterAndHospitalityMontageV50`), e Montagem Termodinâmica da Casa de Banhos & Ciclo de Nutrientes (`ThermodynamicBathhouseAndNutrientMontageV50`). |
 | **Módulo 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Firewall `R0_INTERIOR_DARK` em `l6_l7.sock`, pontes com `TTC (Lei 13.465/2017)` / `CDRU` / `Bem de Família (Lei 8.009/1990)`, `Tema 174 STJ (ITR Agroecológico)` / `IPTU Verde`, `ABNT NBR 13969` e desligamento automático `VLAN 40` em $\Phi_t = \text{R\$ } 0{,}00$ ($D_t \to 0\,\mathrm{bp}$). |
+
+
+---
+
+## 3. Índice de Módulos do Aprofundamento de Engenharia `v3.5`
+
+Cada módulo detalhado neste diretório foi elevado ao nível de engenharia `v3.5` sem ponto flutuante:
+
+| Módulo | Atualização de Engenharia `v3.5` | Artefatos Canônicos |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Travas SHACL de mundo fechado para moradia, *Luz de Varanda*, `DWHR` e zona úmida/câmara | `DecommodifiedShelterAndPorchlightLedgerV50`, `RegenerativeBathhouseAndWetlandLedgerV50`, `zeta:DecommodifiedShelterAndBathhouseShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intenções de auditoria em inteiros de 64 bits (`@vocab: null`) para abrigo e casa de banhos | `DecommodifiedShelterAndPorchlightAuditIntent`, `BathhouseDwhrWetlandAndVaultAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Quiosque offline de vestíbulo estritamente fora das portas `R0_INTERIOR_DARK` | `/l6/zeta/vestibule-bathhouse-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Provas inteiras exatas de `DWHR`, `HRT` de 72 h, pressão negativa e trava anti-rentismo | `SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`, `SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §5 | XML BPMN 2.0 sem ponto flutuante para casa de banhos e ciclo completo de abrigo/*Luz de Varanda* | `ZetaThermodynamicBathhouseProcess`, `ZetaShelterPorchlightAndBathhouseLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | BOM Estágio I de vestíbulo/banhos, carapaça `FUS`/`TAL`/`Q-2, r. 22` do Quebec e 6 manuais | `SHLT-01`–`SHLT-06` |

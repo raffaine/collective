@@ -88,3 +88,37 @@ Exibe o score de 5 pilares $\mathcal{F}_{\mathrm{node}} \in [0, 10.000\,\mathrm{
 | **Temp. da Piscina de Imersão** | `bathhousePoolTempMk` ($\mathrm{mK}$) | $40{,}0\,^\circ\mathrm{C}$ ($313.150\,\mathrm{mK}$) | $104.0\,^\circ\mathrm{F}$ ($313,150\,\mathrm{mK}$) | Aquecida por calor residual + `DWHR` |
 | **Volume de Lote Kigumi / Biocarvão** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $320{,}0\,\mathrm{L}$ ($320.000\,\mathrm{cm}^3$) | $11.30\,\mathrm{ft}^3$ ($320,000\,\mathrm{cm}^3$) | Verificado contra baú do triciclo `Beta` |
 | **Massa de Lote Kigumi / Biocarvão** | `transportMassMg` ($\mathrm{mg}$) | $195{,}00\,\mathrm{kg}$ ($195.000.000\,\mathrm{mg}$) | $429.90\,\mathrm{lb}$ ($195,000,000\,\mathrm{mg}$) | Verificado contra carga útil do `Beta` |
+
+
+---
+
+## 4. Console Offline de Vestíbulo `v3.5` (`/l6/zeta/vestibule-bathhouse-console`)
+
+Para manter cada porta residencial privada estritamente em **`R0_INTERIOR_DARK`** (zero telas, microfones, medidores inteligentes ou sensores de presença dentro das unidades), toda a coordenação digital do Cenário Zeta reside em um único **console mural E-Ink / HTML5 estático** de baixo brilho montado no vestíbulo térreo comum e na antecâmara da casa de banhos, servido via `HTTP/LAN` local sem dependência de nuvem.
+
+### 4.1 Fronteira Física e Arquitetura `R0` Sem Telas
+
+* **Localização:** Gabinete embutido em latão e madeira ao lado das caixas postais do pátio e do armário de toalhas da casa de banhos (`0` transmissores RF voltados aos quartos; conexão cabeada Ethernet/CAN-bus até a casa de máquinas).
+* **Comandos Táteis Físicos:** Botão mecânico de entrega de chave de santuário (`< 500 ms`, acionando solenoide local `ATECC608A` com bateria reserva LiFePO4 24 V para operar mesmo em apagões), chave física âmbar *Luz de Varanda* (`hostVoluntaryPorchlightToggleSovereign == true`) e alavanca mecânica vermelha para o exaustor DC reserva da câmara de biochar.
+* **Travas Anti-Plataforma:** Zero notas com estrelas, zero rankings de ocupação, zero leitores de documento de hóspedes e zero telas de cobrança de aluguel (`internalRentBcc == 0`, `starRatingAndHostReviewEconomyBanned == true`).
+
+### 4.2 Esboço do Console de Vestíbulo
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/zeta/vestibule-bathhouse-console   [LAN OFFLINE]  [R0 INTERIOR: DARK]   |
++--------------------------------------+---------------------------------------+
+|  1. SANTUARIO PORTO SEGURO (<500 ms) |  2. CASA DE BANHOS REGENERATIVA       |
+|  Reserva Permanente: 3 / 41 (731 bp) |  Hidroterapia: 313.150 mK (40 C) OK   |
+|  [ ACIONAR TRAVA FISICA DE LATAO ]   |  Sauna Cedro : 358.150 mK (85 C) OK   |
+|  Sem RG | Sem Triagem | Banho+Prato  |  DWHR Cobre  : 6.000 bp (>=5500) OK   |
+|  Ponte Refugio: Cenarios Omicron/Phi |  HRT Zona Um.: 311.040 s (86,4h) OK   |
+|                                      |  Camara Biochar: -32 Pa (<=-25)  OK   |
++--------------------------------------+---------------------------------------+
+|  3. LUZ DE VARANDA E TROCAS          |  4. HIPERVISOR ENVOLVENTE E PONTES    |
+|  Anel Voluntario Ativo: 3 lares      |  Teto Noturno Acustico: 4.000 cB OK   |
+|  Reducao Forcada/Despejo: BANIDO     |  Riscos L2 Via Rapida: 0 Ativos       |
+|  Agio de Sublocacao: 0 BCC           |  Kindred / Wildkin / Kintsugi: PRONTO |
+|  [Propor Troca] [Desligar Varanda]   |  Refugio Steady Light: <=300 cB  OK   |
++--------------------------------------+---------------------------------------+
+```

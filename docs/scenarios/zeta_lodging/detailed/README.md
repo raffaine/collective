@@ -32,3 +32,19 @@ While the main [Scenario Zeta README](../README.md) presents the conceptual visi
 | **Module 04** | [04_governance_models.md](./04_governance_models.md) | **Scale-Adaptive Governance, $V_i(t) = 1 + R_i(t)$, Anti-Landlordism ($B=1$) & Two-Speed Jurisprudence:** Exact basis-point voting math across solo cottages ($N_s = 1$), co-housing manors ($N_s = 2\text{–}12$), and multi-story courtyard blocks ($N_s > R_i(t) + 2$); immutable constitutional floors (`internalRentBcc == 0`, `r0InteriorSensorsPermitted == false`, `standingRefugeReserveMinBp >= 500`); 5-pillar fitness $\mathcal{F}_{\mathrm{node}}$; and 10,000-tick Oasis (`Layer 1b`, `0x01`) stress canary. |
 | **Module 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | **Executable Layer 4 BPMN 2.0 Workflows & Cross-Scenario Montages:** Float-free BPMN 2.0 XML and Mermaid diagrams for Dual-Domain Node Lifecycle, the Adaptive Life-Stage Housing & Two-Speed Enveloping Hypervisor Montage (`AdaptiveShelterAndHospitalityMontageV50`), and the Thermodynamic Waste-Heat Bathhouse & Closed-Loop Nutrient Montage (`ThermodynamicBathhouseAndNutrientMontageV50`). |
 | **Module 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | **Layer 7 Anti-Speculative Land Locks (`CLT` / `TTC Lei 13.465/17`), `STJ Tema 174 / NSF-41` Bridges & Stage III Liberation:** Zero-roster-leakage `l6_l7.sock` firewall, transitional eco-lodge $\Phi_t = 0$ auto-shutoff (`VLAN 40`), statutory `CLT`/`TTC`/`CDRU` deeds, `NBR 13969` / `NSF-41` greywater/compost compliance, and Stage I $\to$ III liberation ($D_t \to 0\,\mathrm{bp}$). |
+
+
+---
+
+## 3. `v3.5` Engineering Deep Dive Module Index
+
+Every detailed module in this directory has been upgraded to `v3.5` zero-float engineering depth:
+
+| Module | `v3.5` Engineering Upgrade | Canonical Artifacts |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Closed-world shelter, *Porchlight*, bathhouse `DWHR`, and wetland/vault SHACL locks | `DecommodifiedShelterAndPorchlightLedgerV50`, `RegenerativeBathhouseAndWetlandLedgerV50`, `zeta:DecommodifiedShelterAndBathhouseShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Closed-world (`@vocab: null`) 64-bit integer shelter and bathhouse audit intents | `DecommodifiedShelterAndPorchlightAuditIntent`, `BathhouseDwhrWetlandAndVaultAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Offline vestibule wall kiosk strictly outside `R0_INTERIOR_DARK` residential doors | `/l6/zeta/vestibule-bathhouse-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Exact integer `DWHR` efficiency, 72-hour wetland `HRT`, vault pressure, and anti-landlordism proofs | `SCHEMA_VIOLATION_LANDLORDISM_OR_R0_SURVEILLANCE`, `SCHEMA_VIOLATION_BATHHOUSE_THERMAL_OR_SANITATION` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §5 | Zero-float hardened bathhouse + end-to-end shelter/*Porchlight*/sanctuary BPMN 2.0 XML | `ZetaThermodynamicBathhouseProcess`, `ZetaShelterPorchlightAndBathhouseLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Stage I vestibule & bathhouse BOM, Québec `FUS`/`TAL`/`Q-2, r. 22` carapace, and 6 runbooks | `SHLT-01`–`SHLT-06` |
