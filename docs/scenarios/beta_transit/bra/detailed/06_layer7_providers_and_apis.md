@@ -145,3 +145,65 @@ O Cenário Beta atua ombro a ombro com o `Cenário Alfa` para libertar os veícu
 | **3. Artéria 3 (Domínio B): Microgrid CC Compartilhado $48\,\mathrm{V}/380\,\mathrm{V}$ & Interligação Solar/Baterias** | **Marco Legal da Geração Distribuída (Lei 14.300/2022 & REN ANEEL 1.000/2021 — `EMUC` / Cooperativa de Geração Compartilhada):** Conformidade técnica integral com **`ABNT NBR 16149`** e **`PRODIST Módulo 3`**, com seccionamento galvânico físico em `< 5 ms` pela Alavanca Vermelha Mecânica. | **Uniform Conservation Easement Act (`UCEA`) Utility Easements + Ilhamento Galvânico `IEEE 1547` / `UL 1741`:** A Alavanca Vermelha (`< 5 ms`) e contatores de estado sólido impedem qualquer injeção reversa não autorizada na rede CA municipal. |
 | **4. Artéria 4 (Domínio B): Cisternas Pluviais, Jardins Filtrantes de 72h & Piso de $\ge 80\%$ de Água no Rio** | **Política Nacional de Recursos Hídricos (Lei das Águas — Lei 9.433/1997) & Reúso Agrícola Local:** O piso travado em hardware de $\ge 8.000\,\mathrm{bp}$ ($80\%$) de vazão natural preservada no córrego para a piracema supera com folga as exigências de vazão ecológica mínima ($Q_{7,10}$ / $Q_{90}$) dos Comitês de Bacia Hidrográfica. | **Dedicação de Vazão Ecológica (*Instream Flow*) & Licenças de Reúso de Águas Cinzas:** O piso travado em hardware de $\ge 8.000\,\mathrm{bp}$ ($80\%$) supera as exigências estatutárias de vazão ambiental. |
 | **5. Artéria 5 (Domínios A, B & C): Malha Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ de Bairro, Provedor Comunitário Cooperativo Multi-WAN / *Peering* no `IX.br`, Malha `LoRa 915 MHz` Reticulum, Fibra Escura & *Sneakernet* DTN no Guidão** | **Chassi Brasileiro em 3 Estágios de Compartilhamento Wi-Fi Comunitário, Provedor Comunitário `SCM-Dispensado` & Peering no `IX.br` (`PTTMetro`):**<br>• *Estágio 1 (Rateio de Fibra & Malha Wi-Fi de Quadra):* **Rateio Associativo de Despesas sem Fins Lucrativos (Art. 53 CC) + `Marco Civil da Internet (Lei nº 12.965/2014, Art. 18)`** (*"O provedor de conexão à internet não será responsabilizado civilmente por danos decorrentes de conteúdo gerado por terceiros"*), blindado por túneis `WireGuard` + `DoH` contra inspeção profunda de pacotes (`DPI`).<br>• *Estágio 2 (Provedor Comunitário / Cooperativo Isento de Outorga):* **`ANATEL Resolução nº 680/2017` e `Resolução nº 614/2013 (Art. 10-A — Dispensa de Outorga de SCM para redes de até 5.000 acessos utilizando equipamentos de radiação restrita e/ou meios confinados)`**, exigindo apenas cadastro declaratório eletrônico simples no sistema `Mosaico` da ANATEL (custo zero de outorga de telecomunicações para atender até $5.000$ domicílios via malha `OpenWRT` Wi-Fi 6E/7, enlaces de $60\,\mathrm{GHz}$, fibra escura e `LoRa 915 MHz`).<br>• *Estágio 3 (Provedor Cooperativo Autônomo no `IX.br`):* **Sistema Autônomo (`ASN` junto ao `NIC.br / Registro.br`)** com *peering* `BGP` direto nos **Pontos de Troca de Tráfego do `IX.br` (`PTTMetro`)** para trânsito IP atacadista a uma fração do preço de varejo. | **Chassi EUA/Global em 3 Estágios para Provedor Comunitário Cooperativo (`WISP`) & Safe-Harbor:**<br>• *Estágio 1 (Rateio de Fibra & Malha Wi-Fi de Vizinhança):* **UUNAA Section 6 Cooperative Expense-Sharing + `47 U.S.C. § 230` & DMCA `17 U.S.C. § 512(a)` Transitory Digital Network Conduit Safe-Harbor** (imunizando o nó cooperativo contra responsabilidade civil por tráfego de terceiros ou `R0_GUEST`, com túneis `WireGuard` cegando o `DPI` das operadoras).<br>• *Estágio 2 (Provedor Comunitário WISP Isento de Licença):* **Espectro Não Licenciado `FCC Part 15` ($902\text{–}928\,\mathrm{MHz}$ LoRa, $5\,\mathrm{GHz}$, $6\,\mathrm{GHz}$, $24\,\mathrm{GHz}$, $60\,\mathrm{GHz}$ `802.11ay`) + Servidões Cooperativas de Fibra Escura `UCEA`** (seguindo o modelo da **NYC Mesh**, **Guifi.net** e **B4RN**).<br>• *Estágio 3 (Provedor Cooperativo Autônomo):* **Cooperativa de Telecomunicações `Subchapter T` + `ASN BGP` (`ARIN`/`RIPE`)** com *peering* direto em **Internet Exchange Points (`IXPs`)** regionais. |
+
+
+---
+
+## 5. Lista de Materiais de Hardware Estágio I `v3.5` (Alavanca Vermelha, Totem Braille, Açude *Nascente* e Diodo `VLAN 40`)
+
+Cada unidade de hardware Estágio I no Cenário Beta é à prova de intempéries, livre de GPS, reparável em campo e garante fisicamente segurança, conservação ecológica da água e privacidade dos passageiros:
+
+| Subsistema | Hardware Estágio I Aberto/COTS | Especificação de Segurança / Soberania | Fronteira |
+| :--- | :--- | :--- | :--- |
+| **Contator Alavanca Vermelha `< 5 ms`** | Alavanca mecânica robusta + contator industrial de ação direta (`IEC 60947`) em série com o barramento de tração/interconexão | Corta potência de tração ou microrrede em `<= 5 ms` (`redLeverNoTransitCutoffMaxMs <= 5`) sem sobreposição por software | Depósito / Rua (`R2`) |
+| **Totem Braille `0 mW` / E-Ink `Piper TTS`** | Placa Braille em alumínio anodizado + tela solar E-Ink 13,3" + alto-falante `Piper TTS` offline RISC-V/ARM + botão tátil | Hospeda `/l6/beta/depot-totem-console` com despacho acessível `0 BCC` sem celular | Parada (`R2`) |
+| **Bicicleta Cargueira Sem GPS e Caixa Fria** | Triciclo elétrico 48 V LiFePO4 (`0` módulos GPS, bolsa Faraday) + caixa eutética `GN 1/1` a vácuo + registrador PT1000 | Mantém `[274.150, 278.150] mK` (`+1..+5 °C`) em rotas de `150 kg` / `240.000 cm^3` (`gpsTrackingHardwareInstalled == false`) | Frota (`R2`) |
+| **Nó Hídrico *Nascente* Nível 1 e Açude** | Medidor ultrassônico de vazão fluvial + comporta motorizada inox + filtro cerâmico/UV-C de chuva + transdutor de cisterna | Garante `ecologicalRiverWeirMinBp >= 8000` (`>= 80%` vazão viva) e escala do auto-nó Nível 1 à bacia | Artéria 3 (`R2`/`R3`) |
+| **Diodo Óptico `L7-BETA-GTFS-05` `VLAN 40`** | Diodo de dados em fibra SFP somente-TX / somente-RX em ponte na `VLAN 40` isolada | Ingere horários GTFS municipais com saída de telemetria fisicamente impossível (`gtfsReadOnlyDiodeVlan == 40`) | Rack Borda (`R2`) |
+| **Interconexão Microrrede e Relé `3.000 bp`** | Banco LiFePO4 48 V / 40 kWh + BMS aberto CAN + contator anti-ilhamento | Protege reserva vital `>= 3.000 bp` para cadeia fria `Chi`, repetidoras LoRa/DTN e travas `Zeta` | Energia Depósito (`R2`) |
+
+---
+
+## 6. Carapaça Jurídica do Quebec (`FR-CA`) para as Cinco Artérias (Energia, Transporte, Água e Privacidade)
+
+No Quebec, o Cenário Beta traduz todas as cinco artérias metabólicas em instrumentos legais vinculantes de Camada 7 via `Cenário Epsilon`:
+
+1. **Interconexão e Anti-Ilhamento (*Hydro-Québec* e `CSA C22.3`):** Bancos solares/LiFePO4 integram-se à *Option de mesurage net* da *Hydro-Québec* e à norma `CSA C22.3 No. 9` para ilhamento seguro em tempestades de gelo preservando a reserva vital `>= 3.000 bp`.
+2. **Bicicletas Cargueiras e Acessibilidade (*SAAQ* / `RLRQ c. C-24.2`):** Triciclos assistidos sem GPS cumprem o *Code de la sécurité routière* (`RLRQ c. C-24.2`, `<= 500 W`, `<= 32 km/h`) enquanto veículos acessíveis fazem ponte com o *Transport adapté* municipal a `0 BCC`.
+3. **Açude Ecológico e Gestão Hídrica *Nascente* (`RLRQ c. Q-2`):** Captações fluviais cumprem a *Loi sur la qualité de l'environnement* (`Q-2`) e o *Règlement sur le prélèvement des eaux*, superando os pisos legais com a trava ecológica `>= 8.000 bp`.
+4. **Diodo de Transporte Público (`ARTM` / `STM` / `RTC` via `VLAN 40`):** Ingere dados GTFS abertos estritamente em mão única pelo diodo `L7-BETA-GTFS-05` `VLAN 40`, sincronizando bicicletas cargueiras com metrô, REM, ônibus e balsas.
+5. **Privacidade do Passageiro (*Loi 25*):** Respalda `gpsTrackingHardwareInstalled == false` e `biometricTransitGateBanned == true` sob a *Loi 25* (`RLRQ c. P-39.1`), barrando coleta de localização de usuários.
+
+---
+
+## 7. Manuais Operacionais de Campo das Cinco Artérias e *Nascente* (`TRNS-01`–`TRNS-06`)
+
+### `TRNS-01` — Acionamento da Alavanca Vermelha `No-Transit` Corta Veículo / Interconexão em `< 5 ms`
+1. **Gatilho:** Um guardião ou pedestre puxa a Alavanca Vermelha mecânica em `/l6/beta/depot-totem-console` durante risco viário ou alerta protetivo `Omicron`/`Psi`.
+2. **Ação Automatizada:** O contator físico abre em `4 ms <= 5 ms`, cortando tração autônoma e exportação de energia sem possibilidade de destravamento remoto.
+3. **Recuperação:** Dois guardiões inspecionam fisicamente o corredor e rearmam manualmente o trinco mecânico.
+
+### `TRNS-02` — Vazão do Rio Cai Rumo ao Piso Ecológico `8.000 bp` em Estiagem
+1. **Gatilho:** O sensor ultrassônico fluvial indica que a captação derrubaria o fluxo ecológico abaixo de `8.000 bp` (`80%`).
+2. **Ação Automatizada:** O controlador emite `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` no Livro-Contábil, fecha a comporta motorizada até restabelecer `>= 8.000 bp` e comuta o abastecimento para cisternas *Nascente* Nível 1 e protocolo de seca `Upsilon`.
+3. **Recuperação:** A derivação só retoma gradualmente após chuvas recomporem a margem fluvial.
+
+### `TRNS-03` — Passageiro Cadeirante ou Cego Aciona Totem Braille `0 mW` (`0 BCC`)
+1. **Gatilho:** Um morador cego ou cadeirante aperta o botão Braille na parada sem usar smartphone.
+2. **Ação Automatizada:** Despacha o triciclo/van calma acessível (`<= 510 cB`) mais próximo da reserva `R0_GUEST` (`>= 1.500 bp`) a `0 BCC`, anunciando o tempo de chegada via `Piper TTS` offline.
+3. **Conclusão:** Embarque por rampa mecânica com zero catraca, zero documento e zero rastro GPS.
+
+### `TRNS-04` — Caixa Térmica de Rota Cargueira Sobe Acima de `278.150 mK` (`+5,0 °C`)
+1. **Gatilho:** O registrador PT1000 mede `278.600 mK` (`+5,45 °C`) no meio da entrega para `Gamma` ou `Chi`.
+2. **Ação Automatizada:** Dispara `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` no visor E-Ink do guidão e direciona ao depósito mais próximo (`<= 600 m`) para troca de placa eutética congelada.
+3. **Recuperação:** A cozinha `Gamma` ou clínica `Chi` audita a curva térmica inteira antes do recebimento; lotes comprometidos vão para quarentena.
+
+### `TRNS-05` — Apagão da Rede Aciona Ilhamento LiFePO4 (`SoC >= 3.000 bp`)
+1. **Gatilho:** Queda da rede pública durante tempestade faz o banco LiFePO4 recuar até `3.000 bp` (`30%`).
+2. **Ação Automatizada:** O relé `CSA C22.3` ilha o depósito, corta recargas recreativas e preserva os `3.000 bp` estritamente para cadeia fria `Chi`, repetidoras LoRa/DTN `Beta` e travas de refúgio `Zeta`.
+3. **Recuperação:** Ressincronização automática após 5 minutos de rede estável.
+
+### `TRNS-06` — Tentativa de Instalar GPS na Frota ou Abrir Telemetria Bidirecional na `VLAN 40`
+1. **Gatilho:** Alguém propõe rastreadores GPS celulares nos triciclos ou substituir o diodo unidirecional `VLAN 40` por API bidirecional em nuvem.
+2. **Ação Automatizada:** O SHACL (`beta:FiveArteryTransitAndWellspringShape`) bloqueia imediatamente com `SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` (`gpsTrackingHardwareInstalled == false`, `gtfsReadOnlyDiodeVlan == 40`).
+3. **Resolução:** A logística usa estritamente check-in/check-out anônimo por NFC nos depósitos e ingestão unidirecional `VLAN 40`, preservando 100% de anonimato.

@@ -57,7 +57,7 @@ flowchart TD
              id="Definitions_BetaGenesis_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaDualDomainGenesisProcess" name="Gênese em Duplo Domínio das Cinco Artérias do Cenário Beta" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaDualDomainGenesisProcess" name="Gênese em Duplo Domínio das Cinco Artérias do Cenário Beta" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" closedWorldVocab="true" instreamFlowFloorBp="8000" redLeverMaxMs="5" />
     </extensionElements>
@@ -108,7 +108,7 @@ flowchart TD
              id="Definitions_BetaMilkRun_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaMultiModalMilkRunProcess" name="Empacotamento Milk-Run Volumétrico/Massa Multimodal, Cascata de 3 Níveis &amp; Custódia HTLC" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaMultiModalMilkRunProcess" name="Empacotamento Milk-Run Volumétrico/Massa Multimodal, Cascata de 3 Níveis &amp; Custódia HTLC" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" minLoadFactorBp="6000" coldChainMinMk="275150" coldChainMaxMk="277150" hotHoldMinMk="333150" />
     </extensionElements>
@@ -183,7 +183,7 @@ flowchart TD
              id="Definitions_BetaDecommission_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaSixGateDecommissionProcess" name="Descomissionamento do Nó Beta em 6 Portões Seguro para as Artérias e Sem Custódia Órfã" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaSixGateDecommissionProcess" name="Descomissionamento do Nó Beta em 6 Portões Seguro para as Artérias e Sem Custódia Órfã" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_BetaDecommission" name="Receber NodeDecommissionIntent (Quórum &gt;= 7500 bp)" />
 
     <serviceTask id="Task_Gate1CompleteInFlightHtlcAndSanctuaryRuns" name="Portão 1: Concluir Todas as Entregas HTLC em Trânsito &amp; Repassar Agendamentos de Mobilidade R0_GUEST do Santuário"
@@ -239,7 +239,7 @@ flowchart TD
              id="Definitions_BetaPassengerMobility_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaPassengerMobilityAndAccessibilityProcess" name="Domínio C: Mobilidade Convivial de Passageiros, Prioridade de Acessibilidade &amp; Bicicletário Sem GPS" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaPassengerMobilityAndAccessibilityProcess" name="Domínio C: Mobilidade Convivial de Passageiros, Prioridade de Acessibilidade &amp; Bicicletário Sem GPS" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" fareBccCharged="0" gpsTrackingHardwareAllowed="false" maxRampSlopeBp="833" maxStepGapUm="15000" />
     </extensionElements>
@@ -335,7 +335,7 @@ flowchart TD
              id="Definitions_BetaFreeRoamingMontage_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaFreeRoamingExcursionMontageProcess" name="Concessão de Veículo para Livre Vagar &amp; Montagem Trans-Cenários de Excursão (Beta + Alfa + Gama + Eta)" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaFreeRoamingExcursionMontageProcess" name="Concessão de Veículo para Livre Vagar &amp; Montagem Trans-Cenários de Excursão (Beta + Alfa + Gama + Eta)" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" roamPrivacyMode="ROAM_FREE_ZERO_GPS_TELEMETRY_R0" faradayGnssSwitchState="PHYSICALLY_OPEN_CIRCUIT" />
     </extensionElements>
@@ -476,4 +476,49 @@ flowchart TD
     <sequenceFlow id="Flow_WS_5c" sourceRef="Task_Tier3BioregionalWatershed" targetRef="End_WellspringActive" />
   </process>
 </definitions>
+```
+
+
+---
+
+## 8. Ciclo Executável Completo das Cinco Artérias, *Nascente* e Alavanca Vermelha `v3.5` (`BetaFiveArteryWellspringAndNoTransitLoopProcess`)
+
+O fluxo `v3.5` unifica despacho acessível sem GPS (`0 BCC`), cortes físicos pela Alavanca Vermelha `< 5 ms`, proteção ecológica do açude fluvial (`>= 8.000 bp`), ilhamento de bateria LiFePO4 (`>= 3.000 bp`) e cadeia fria `[274.150, 278.150] mK` em um único processo BPMN 2.0 determinístico sem ponto flutuante executado estritamente em `/l6/beta/depot-totem-console`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/beta">
+  <bpmn:process id="BetaFiveArteryWellspringAndNoTransitLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_DepotTotemTrigger" name="Chamado Braille, Despacho Cargueiro, Medidor Acude ou Alavanca Vermelha" />
+
+    <bpmn:serviceTask id="Task_ValidateBetaShacl" name="Validar beta:FiveArteryTransitAndWellspringShape (gpsTrackingHardwareInstalled==false, gtfsReadOnlyDiodeVlan==40)" />
+    <bpmn:exclusiveGateway id="Gate_AntiSurveillanceValid" name="Frota Sem GPS, Acesso 0 BCC e Diodo VLAN 40 Validos?" />
+    <bpmn:endEvent id="End_HaltTransitSurveillance" name="Parada: SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION" />
+
+    <bpmn:exclusiveGateway id="Gate_RedLeverPulled" name="Alavanca Vermelha Fisica No-Transit Puxada?" />
+    <bpmn:serviceTask id="Task_HardwareCutoffUnder5ms" name="Abrir Contator Direto Tracao/Interconexao (&lt;= 5 ms, TRNS-01)" />
+
+    <bpmn:serviceTask id="Task_AuditWeirSocAndColdChain" name="Verificar Acude (&gt;= 8000 bp), SoC Bateria (&gt;= 3000 bp), Carga e Caixa Fria [274150, 278150] mK" />
+    <bpmn:exclusiveGateway id="Gate_ArteryBoundsNominal" name="Vazao Acude, SoC Apagao e Cadeia Fria Nominais?" />
+    <bpmn:serviceTask id="Task_CloseSluiceIslandOrSwapIce" name="Fechar Comporta / Ilhar Microrrede / Trocar Placa Eutetica (TRNS-02/04/05)" />
+
+    <bpmn:serviceTask id="Task_PublishDepotTotemAudit" name="Publicar Intencoes no Livro-Contabil, em /l6/beta/depot-totem-console e Piper TTS (singleRiderAccessibilityFeeBcc == 0)" />
+    <bpmn:endEvent id="End_BetaLoopComplete" name="Ciclo Cinco Arterias, Acude Nascente e No-Transit Verificado" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_DepotTotemTrigger" targetRef="Task_ValidateBetaShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateBetaShacl" targetRef="Gate_AntiSurveillanceValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_AntiSurveillanceValid" targetRef="End_HaltTransitSurveillance" name="Violacao Vigilancia ou Exclusao" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_AntiSurveillanceValid" targetRef="Gate_RedLeverPulled" name="Travas de Privacidade Aprovadas" />
+    <bpmn:sequenceFlow id="Flow_4_Cut" sourceRef="Gate_RedLeverPulled" targetRef="Task_HardwareCutoffUnder5ms" name="Alavanca Puxada" />
+    <bpmn:sequenceFlow id="Flow_4_Run" sourceRef="Gate_RedLeverPulled" targetRef="Task_AuditWeirSocAndColdChain" name="Despacho Normal" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_HardwareCutoffUnder5ms" targetRef="Task_PublishDepotTotemAudit" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_AuditWeirSocAndColdChain" targetRef="Gate_ArteryBoundsNominal" />
+    <bpmn:sequenceFlow id="Flow_7_Protect" sourceRef="Gate_ArteryBoundsNominal" targetRef="Task_CloseSluiceIslandOrSwapIce" name="Excursao Arteria" />
+    <bpmn:sequenceFlow id="Flow_7_Ok" sourceRef="Gate_ArteryBoundsNominal" targetRef="Task_PublishDepotTotemAudit" name="Todas Arterias Nominais" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_CloseSluiceIslandOrSwapIce" targetRef="Task_PublishDepotTotemAudit" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_PublishDepotTotemAudit" targetRef="End_BetaLoopComplete" />
+  </bpmn:process>
+</bpmn:definitions>
 ```

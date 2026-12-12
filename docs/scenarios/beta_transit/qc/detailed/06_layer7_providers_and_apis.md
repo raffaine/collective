@@ -100,3 +100,53 @@ La transformation d'une flotte de quartier vers l'autonomie hivernale complète 
 | **3. Mobilité partagée & accessibilité** | *Loi assurant l'exercice des droits des personnes handicapées en vue de leur intégration scolaire, professionnelle et sociale* (RLRQ, c. E-20.1), *Loi concernant le transport rémunéré de personnes par automobile* (RLRQ, c. T-11.2, exclusion du transport bénévole/entraide à `0 CAD`), *art. 1974.1 C.c.Q.* (logement/mobilité sûre `< 500 ms`). | Légitime l'entraide de quartier non lucrative sans permis de taxi commercial tout en ancrant l'obligation d'accessibilité universelle (`<= 15 000 um` d'écart quai-plancher) et le refus absolu de traçage GPS. |
 | **4. Réseaux communautaires & données** | *Loi sur la protection des renseignements personnels dans le secteur privé* (`Loi 25`, RLRQ, c. P-39.1), exemptions de réseautage communautaire du `CRTC`, spectre exempt de licence `ISDE Canada` (`CNR-210` / `CNR-247`), pairage ouvert au `QIX` Montréal, *Charte de la langue française* (`Loi 101`). | Garantit qu'aucune donnée nominative ni trace d'itinéraire n'existe à fuiter (minimisation absolue par architecture) et protège les liaisons radio de ruelle en français québécois authentique. |
 | **5. Réparation mécanique & coopérative** | *Loi sur les coopératives* (RLRQ, c. C-67.2 — statut de coopérative de solidarité `Scénario Epsilon`), *Loi sur la santé et la sécurité du travail* (`CNESST` / `CSA Z460` pour le cadenassage `LOTO` Levier rouge), *Loi sur le droit d'auteur* (art. 31.1 et exceptions d'interopérabilité/diagnostic pour réparation `Open-BMS`/`VESC`), *Loi sur les normes du travail* (RLRQ, c. N-1.1). | Protège le droit de réparer et de rétro-concevoir les contrôleurs propriétaires en panne, sécurise les ateliers mécaniques par cadenassage `LOTO` matériel, et encadre proprement les livraisons circulaires consignées avec versement intégral au livreur. |
+
+
+---
+
+## 6. Nomenclature matérielle Stade I `v3.5` et complément carapace québécoise (Levier Rouge, totem braille, seuil *Source Vive* et diode `VLAN 40`)
+
+En appui direct à la carapace québécoise exposée à la section 5 (`Hydro-Québec` *Mesurage net* / `CSA C22.3`, `SAAQ` `RLRQ c. C-24.2`, `Q-2` prélèvement d'eau, flux ouverts `ARTM`/`STM`/`RTC` sur `VLAN 40` et *Loi 25*), la version `v3.5` verrouille la nomenclature matérielle Stade I des cinq artères :
+
+| Sous-système | Matériel Stade I ouvert / COTS | Spécification sécurité / souveraineté | Frontière |
+| :--- | :--- | :--- | :--- |
+| **Contacteur Levier Rouge `< 5 ms`** | Levier mécanique robuste + contacteur industriel à action directe (`IEC 60947`) en série sur le bus traction/interconnexion | Coupe la puissance en `<= 5 ms` (`redLeverNoTransitCutoffMaxMs <= 5`) sans contournement logiciel | Dépôt / Rue (`R2`) |
+| **Totem braille `0 mW` / E-Ink `Piper TTS`** | Plaque braille aluminium anodisé + écran solaire E-Ink 13,3 po + haut-parleur `Piper TTS` hors ligne + bouton tactile | Sert `/l6/beta/depot-totem-console` avec appel accessible `0 BCC` sans téléphone intelligent | Arrêt (`R2`) |
+| **Vélo-cargo sans GPS et caisson froid** | Triporteur 48 V LiFePO4 (`0` module GPS, pochette Faraday) + caisson eutectique `GN 1/1` sous vide + sonde PT1000 | Maintient `[274 150, 278 150] mK` (`+1..+5 °C`) sur tournées `150 kg` / `240 000 cm^3` (`gpsTrackingHardwareInstalled == false`) | Flotte (`R2`) |
+| **Nœud *Source Vive* Palier 1 et seuil fluvial** | Jauge ultrasonique de débit fluvial + vanne motorisée inox + filtre céramique/UV-C pluie + capteur de citerne | Applique `ecologicalRiverWeirMinBp >= 8000` (`>= 80 %` débit vivant) et relie Palier 1 au bassin versant | Artère 3 (`R2`/`R3`) |
+| **Diode optique `L7-BETA-GTFS-05` `VLAN 40`** | Diode matérielle fibre SFP émission seule / réception seule sur `VLAN 40` isolé | Ingère les horaires GTFS `ARTM`/`STM`/`RTC` avec fuite sortante physiquement impossible (`gtfsReadOnlyDiodeVlan == 40`) | Baie périphérie (`R2`) |
+| **Interconnexion microréseau et relais `3 000 bp`** | Banc LiFePO4 48 V / 40 kWh + BMS ouvert CAN + contacteur anti-îlotage `CSA C22.3` | Protège la réserve vitale `>= 3 000 bp` pour chaîne du froid `Chi`, relais LoRa/DTN et loquets `Zeta` | Énergie dépôt (`R2`) |
+
+---
+
+## 7. Procédures opérationnelles de terrain pour les cinq artères et *Source Vive* (`TRNS-01`–`TRNS-06`)
+
+### `TRNS-01` — Levier Rouge physique `No-Transit` coupant véhicule autonome / interconnexion en `< 5 ms`
+1. **Déclencheur :** Un responsable ou piéton tire le Levier Rouge mécanique sur `/l6/beta/depot-totem-console` lors d'un danger de voirie ou d'une alerte `Omicron`/`Psi`.
+2. **Action automatisée :** Le contacteur matériel s'ouvre en `4 ms <= 5 ms`, coupant traction autonome et exportation d'énergie sans déverrouillage logiciel distant.
+3. **Rétablissement :** Deux responsables inspectent physiquement le corridor et réarment manuellement le loquet mécanique.
+
+### `TRNS-02` — Baisse du débit fluvial vers le plancher écologique `8 000 bp` en sécheresse
+1. **Déclencheur :** La jauge ultrasonique indique que la prise d'eau ferait chuter le débit réservé sous `8 000 bp` (`80 %`).
+2. **Action automatisée :** Le contrôleur consigne `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` au Grand Livre Thermodynamique, ferme la vanne motorisée jusqu'au retour à `>= 8 000 bp` et bascule sur les citernes *Source Vive* Palier 1 et le protocole sécheresse `Upsilon`.
+3. **Rétablissement :** La dérivation reprend graduellement uniquement après retour confirmé du débit amont.
+
+### `TRNS-03` — Passager en fauteuil roulant ou non-voyant actionnant le totem braille `0 mW` (`0 BCC`)
+1. **Déclencheur :** Un résident aveugle ou en fauteuil roulant presse le bouton braille à l'arrêt sans téléphone.
+2. **Action automatisée :** Envoie le triporteur ou la navette calme accessible (`<= 510 cB`) la plus proche depuis la réserve `R0_GUEST` (`>= 1 500 bp`) à `0 BCC`, annonçant l'arrivée par `Piper TTS` hors ligne.
+3. **Conclusion :** Embarquement par rampe mécanique sans titre payant, sans pièce d'identité et sans trace GPS.
+
+### `TRNS-04` — Dérive du caisson isotherme au-dessus de `278 150 mK` (`+5,0 °C`) en tournée `Gamma` / `Chi`
+1. **Déclencheur :** La sonde PT1000 relève `278 600 mK` (`+5,45 °C`) en milieu de parcours estival.
+2. **Action automatisée :** Émet `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` sur l'écran E-Ink du guidon et dirige le cycliste vers le dépôt le plus proche (`<= 600 m`) pour remplacer l'accumulateur eutectique.
+3. **Rétablissement :** La cuisine `Gamma` ou la clinique `Chi` contrôle la courbe thermique entière avant acceptation ; tout lot compromis passe en quarantaine.
+
+### `TRNS-05` — Panne du réseau public déclenchant l'îlotage LiFePO4 (`SoC >= 3 000 bp`)
+1. **Déclencheur :** Une panne verglas isole le quartier et la batterie LiFePO4 approche `3 000 bp` (`30 %`).
+2. **Action automatisée :** Le relais `CSA C22.3` îlote proprement le dépôt, déleste les charges non essentielles et réserve les `3 000 bp` strictement à la chaîne du froid `Chi`, aux relais LoRa/DTN `Beta` et aux loquets sanctuaires `Zeta`.
+3. **Rétablissement :** Resynchronisation automatique après 5 minutes de tension et fréquence stables.
+
+### `TRNS-06` — Tentative d'installer des traceurs GPS ou d'ouvrir une télémétrie bidirectionnelle sur `VLAN 40`
+1. **Déclencheur :** Une proposition vise à poser des puces GPS cellulaires sur les vélos-cargos ou à remplacer la diode `VLAN 40` par une API infonuagique bidirectionnelle.
+2. **Action automatisée :** La validation SHACL (`beta:FiveArteryTransitAndWellspringShape`) bloque immédiatement avec `SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` (`gpsTrackingHardwareInstalled == false`, `gtfsReadOnlyDiodeVlan == 40`).
+3. **Résolution :** La coordination repose exclusivement sur les pointages NFC anonymes aux dépôts et l'ingestion unidirectionnelle `VLAN 40`, préservant 100 % d'anonymat des usagers.

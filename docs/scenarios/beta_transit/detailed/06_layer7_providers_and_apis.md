@@ -145,3 +145,65 @@ Scenario Beta works hand-in-hand with `Scenario Alpha` to liberate transit vehic
 | **3. Artery 3 (Domain B): Shared $48\,\mathrm{V}/380\,\mathrm{V}$ DC Microgrid & Solar/Battery Intertie** | **Uniform Conservation Easement Act (`UCEA`) Cross-Lot Utility Easements + `IEEE 1547` / `UL 1741` Galvanic Islanding:** Mechanical Red-Lever (`< 5 ms`) and solid-state contactors prevent any backfeed into municipal AC lines. | **Marco Legal da Geração Distribuída (Lei 14.300/2022 & REN ANEEL 1.000/2021 — `EMUC` / Cooperativa de Geração Compartilhada):** Conformidade técnica integral com **`ABNT NBR 16149`** e **`PRODIST Módulo 3`**, com seccionamento galvânico físico em `< 5 ms` pela Alavanca Vermelha. |
 | **4. Artery 4 (Domain B): Rainwater Cisterns, 72h Greywater Reed-Beds & $\ge 80\%$ River Flow Floor** | **Prior-Appropriation / Riparian Instream Flow Dedication & Onsite Greywater Reuse Permits:** Hardware-locked $\ge 8{,}000\,\mathrm{bp}$ ($80\%$) instream flow floor exceeds statutory environmental flow mandates. | **Política Nacional de Recursos Hídricos (Lei das Águas — Lei 9.433/1997) & Reúso Agrícola Local:** O piso travado em hardware de $\ge 80\%$ de vazão natural preservada no córrego supera com folga as exigências de vazão ecológica ($Q_{7,10}$ / $Q_{90}$) dos Comitês de Bacia Hidrográfica. |
 | **5. Artery 5 (Domains A, B & C): Neighborhood Wi-Fi 6E/7 & $60\,\mathrm{GHz}$ Mesh Sharing, Multi-WAN Cooperative WISP / `IXP` Peering, $915\,\mathrm{MHz}$ LoRa Reticulum, Dark Fiber & Handlebar DTN Sneakernet** | **3-Stage US/Global Cooperative WISP & Safe-Harbor Carapace:**<br>• *Stage 1 (Neighborhood Wi-Fi Cost-Sharing Pod):* **UUNAA Section 6 Cooperative Expense-Sharing + `47 U.S.C. § 230` & DMCA `17 U.S.C. § 512(a)` Transitory Digital Network Conduit Safe-Harbor** (immunizing the cooperative node from civil liability for third-party or `R0_GUEST` traffic, while multi-hop `WireGuard` blinds upstream ISP DPI).<br>• *Stage 2 (License-Exempt Community WISP):* **FCC Part 15 Unlicensed Spectrum ($902\text{–}928\,\mathrm{MHz}$ LoRa, $5\,\mathrm{GHz}$, $6\,\mathrm{GHz}$, $24\,\mathrm{GHz}$, $60\,\mathrm{GHz}$ `802.11ay`) + `UCEA` / Cooperative Utility Dark-Fiber Easements** (following the **NYC Mesh** / **Guifi.net** / **B4RN** commons network model with zero spectrum license fees).<br>• *Stage 3 (Autonomous Cooperative ISP):* **`Subchapter T` Telecom Cooperative + `ARIN`/`RIPE` Autonomous System Number (`BGP ASN`)** peering directly at regional **Internet Exchange Points (`IXPs`)** for wholesale transit. | **Chassi Brasileiro em 3 Estágios de Compartilhamento Wi-Fi Comunitário, Provedor Comunitário `SCM-Dispensado` & Peering no `IX.br` (`PTTMetro`):**<br>• *Estágio 1 (Rateio de Fibra & Malha Wi-Fi de Quadra):* **Rateio Associativo de Despesas sem Fins Lucrativos (Art. 53 CC) + `Marco Civil da Internet (Lei nº 12.965/2014, Art. 18)`** (*"O provedor de conexão à internet não será responsabilizado civilmente por danos decorrentes de conteúdo gerado por terceiros"*), blindado por túneis `WireGuard` + `DoH` contra inspeção profunda de pacotes (`DPI`).<br>• *Estágio 2 (Provedor Comunitário / Cooperativo Isento de Outorga):* **`ANATEL Resolução nº 680/2017` e `Resolução nº 614/2013 (Art. 10-A — Dispensa de Outorga de SCM para redes de até 5.000 acessos utilizando equipamentos de radiação restrita e/ou meios confinados)`**, exigindo apenas cadastro declaratório eletrônico simples no sistema `Mosaico` da ANATEL (custo zero de outorga de telecomunicações para atender até $5.000$ domicílios via malha `OpenWRT` Wi-Fi 6E/7, enlaces de $60\,\mathrm{GHz}$, fibra escura e `LoRa 915 MHz`).<br>• *Estágio 3 (Provedor Cooperativo Autônomo no `IX.br`):* **Sistema Autônomo (`ASN` junto ao `NIC.br / Registro.br`)** com *peering* `BGP` direto nos **Pontos de Troca de Tráfego do `IX.br` (`PTTMetro`)** para trânsito IP atacadista a uma fração do preço de varejo. |
+
+
+---
+
+## 5. `v3.5` Stage I Hardware Bill of Materials (Red-Lever Contactor, Braille Totem, *Wellspring* Weir & `VLAN 40` Diode)
+
+Every Stage I hardware unit in Scenario Beta is weatherproof, GPS-free, field-serviceable, and physically enforces safety, ecological water conservation, and rider privacy:
+
+| Subsystem | Stage I Open/COTS Hardware | Key Safety / Sovereignty Spec | Boundary |
+| :--- | :--- | :--- | :--- |
+| **`< 5 ms` Red-Lever `No-Transit` Contactor** | Heavy mechanical pull-lever + direct-acting industrial DC/AC safety contactor (`IEC 60947`) wired inline with vehicle/intertie bus | Cuts traction or microgrid power in `<= 5 ms` (`redLeverNoTransitCutoffMaxMs <= 5`) with zero software bypass | Depot / Street (`R2`) |
+| **`0 mW` Braille / E-Ink `Piper TTS` Totem** | Embossed anodized aluminum Braille legend + solar-powered 13.3" E-Ink screen + offline RISC-V/ARM `Piper TTS` speaker + tactile call button | Serves `/l6/beta/depot-totem-console` with `0 BCC` single-rider accessibility dispatch and zero smartphone requirement | Transit Stop (`R2`) |
+| **GPS-Free Cargo-Trike & Cold-Chain Box** | 48 V LiFePO4 pedal-assist cargo-trike (`0` GPS modules, Faraday pouch for roaming) + vacuum-insulated `GN 1/1` eutectic box + PT1000 logger | Holds `[274,150, 278,150] mK` (`+1..+5 °C`) across `150 kg` / `240,000 cm^3` milk-runs (`gpsTrackingHardwareInstalled == false`) | Fleet (`R2`) |
+| ***Wellspring* Tier-1 & River Weir Node** | Submersible ultrasonic river-stage gauge + stainless motorized intake sluice + ceramic/UV-C rainwater purifier + cistern pressure transducer | Enforces `ecologicalRiverWeirMinBp >= 8000` (`>= 80%` living river flow) and scales from Tier-1 self-node to watershed mesh | Artery 3 (`R2`/`R3`) |
+| **`L7-BETA-GTFS-05` `VLAN 40` Optical Diode** | Unidirectional SFP fiber TX-only / RX-only hardware data diode bridged onto isolated `VLAN 40` | Ingests municipal GTFS transit schedules with physically impossible outbound telemetry (`gtfsReadOnlyDiodeVlan == 40`) | Edge Rack (`R2`) |
+| **Microgrid Intertie & `3,000 bp` SoC Relay** | 48 V / 40 kWh LiFePO4 battery bank + open-BMS CAN controller + anti-islanding transfer contactor | Protects `>= 3,000 bp` blackout lifeline reserve for `Chi` cold-chain, LoRa/DTN repeaters, and `Zeta` latches | Depot Power (`R2`) |
+
+---
+
+## 6. Québec (`FR-CA`) Five-Artery Energy, Transit, Water & Privacy Carapace
+
+In Québec, Scenario Beta maps all five metabolic arteries directly into binding statutory Layer 7 instruments maintained via `Scenario Epsilon`:
+
+1. **Microgrid & Anti-Islanding Intertie (*Hydro-Québec* & `CSA C22.3`):** Depot solar/LiFePO4 banks interface cleanly with *Hydro-Québec*'s net-metering (*Option de mesurage net*) and `CSA C22.3 No. 9` anti-islanding relay rules so neighborhood microgrids isolate safely during ice-storm grid blackouts while preserving the `>= 3,000 bp` lifeline SoC reserve.
+2. **E-Cargo-Bikes & Paratransit Accessibility (*SAAQ* / `RLRQ c. C-24.2`):** GPS-free pedal-assist cargo-trikes conform to Québec's *Code de la sécurité routière* (`RLRQ c. C-24.2`, `<= 500 W` motor, `<= 32 km/h` assist) while accessible shuttles bridge cleanly to municipal paratransit (*Transport adapté*) without fare gates (`singleRiderAccessibilityFeeBcc == 0`).
+3. **Ecological River Weir & *Wellspring* Water Stewardship (`RLRQ c. Q-2`):** River micro-hydro/irrigation intakes strictly respect Québec's *Loi sur la qualité de l'environnement* (`Q-2`) and *Règlement sur le prélèvement des eaux et leur protection*, exceeding statutory instream flow floors via the `>= 8,000 bp` ecological weir lock.
+4. **Public Transit Feed Diode (`ARTM` / `STM` / `RTC` via `VLAN 40`):** Ingests open provincial GTFS/GTFS-RT arrival feeds strictly one-way through the `L7-BETA-GTFS-05` `VLAN 40` hardware diode, harmonizing local cargo-trikes with regional metro, REM, bus, and ferry lines.
+5. **Rider Privacy Shield (*Loi 25*):** Backs `gpsTrackingHardwareInstalled == false` and `biometricTransitGateBanned == true` under Québec's *Loi 25* (`RLRQ c. P-39.1`), prohibiting location harvesting of commuters and volunteers.
+
+---
+
+## 7. Real-World Five-Artery Transit & *Wellspring* Operational Runbooks (`TRNS-01`–`TRNS-06`)
+
+### `TRNS-01` — Physical Red-Lever `No-Transit` Pull Cuts Autonomous Vehicle / Intertie in `< 5 ms`
+1. **Trigger:** A steward or pedestrian pulls the mechanical Red Lever on `/l6/beta/depot-totem-console` during a street hazard or `Omicron`/`Psi` protective alert.
+2. **Automated Action:** Direct hardware contactor opens in `4 ms <= 5 ms`, dropping autonomous vehicle traction and intertie export immediately with zero remote software override.
+3. **Recovery:** Two verified depot stewards inspect the corridor physically, verify clearance, and manually reset the mechanical latch.
+
+### `TRNS-02` — River Flow Drops Toward `8,000 bp` Ecological Weir Floor During Summer Drought
+1. **Trigger:** Ultrasonic river-stage sensor detects discharge falling so diversion would drop ecological pass-through below `8,000 bp` (`80%`).
+2. **Automated Action:** Controller fires `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` and closes the motorized intake sluice until river pass-through returns `>= 8,000 bp`, shifting neighborhood water supply to *Wellspring* Tier-1 rainwater cisterns and `Scenario Upsilon` drought buffering.
+3. **Recovery:** Diversion resumes gradually only after rainfall restores verified upstream stage margin.
+
+### `TRNS-03` — Single-Rider Wheelchair / Blind Commuter Presses Tactile Braille `0 mW` Totem (`0 BCC`)
+1. **Trigger:** A blind or wheelchair-using resident presses the embossed Braille call button at a street totem with no smartphone.
+2. **Automated Action:** Dispatches the nearest calm-cabin (`<= 510 cB`) accessible trike/shuttle from the `>= 1,500 bp` `R0_GUEST` reserve at `0 BCC`, announcing live ETA via local offline `Piper TTS` audio.
+3. **Completion:** Rider boards cleanly via the mechanical ramp with zero fare card, zero ID scan, and zero GPS breadcrumb.
+
+### `TRNS-04` — Cold-Chain Cargo-Trike Box Drifts Above `278,150 mK` (`+5.0 °C`) During `Gamma` / `Chi` Milk-Run
+1. **Trigger:** PT1000 cargo logger reads `278,600 mK` (`+5.45 °C`) mid-route on a summer afternoon.
+2. **Automated Action:** Fires `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` on the trike's E-Ink handlebar display and routes the rider to the nearest depot bay (`<= 600 m`) for a pre-frozen eutectic phase-change pack swap.
+3. **Recovery:** Receiver (`Gamma` kitchen or `Chi` clinic) inspects the continuous integer thermal curve before accepting custody; compromised perishable vials quarantine automatically.
+
+### `TRNS-05` — Grid Blackout Triggers Depot LiFePO4 Islanding (`SoC >= 3,000 bp` Floor)
+1. **Trigger:** Municipal utility grid drops during an ice storm and depot LiFePO4 storage declines toward `3,000 bp` (`30%`).
+2. **Automated Action:** Anti-islanding relay isolates cleanly under `CSA C22.3`, shedding recreational EV charging while locking the remaining `3,000 bp` strictly for `Chi` medical refrigeration, `Beta` LoRa/DTN mesh repeaters, and `Zeta` safe-harbor latches.
+3. **Recovery:** Re-synchronization with the grid occurs automatically after 5 minutes of stable utility voltage/frequency.
+
+### `TRNS-06` — Attempt to Install Fleet GPS Trackers or Open Bidirectional Telemetry Across `VLAN 40`
+1. **Trigger:** A logistics volunteer proposes installing cellular GPS pucks on cargo-trikes or replacing the unidirectional `VLAN 40` GTFS diode with a two-way cloud API.
+2. **Automated Action:** SHACL validation (`beta:FiveArteryTransitAndWellspringShape`) halts the commit immediately with `SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` (`gpsTrackingHardwareInstalled == false`, `gtfsReadOnlyDiodeVlan == 40`).
+3. **Resolution:** Depot coordination relies strictly on anonymous check-in/check-out NFC tallies at hubs and one-way `VLAN 40` schedule ingestion—preserving 100% rider anonymity.

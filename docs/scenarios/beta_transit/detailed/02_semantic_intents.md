@@ -505,3 +505,92 @@ Bridges starting self-reliant apartments or starter lots (`TIER_1_SELF_NODE_APAR
   > *"Activating ***Wellspring*** (`/l6/beta/wellspring`, `LENS-BETA-ETA-WELLSPRING`) at `TIER_1_SELF_NODE_APARTMENT_OR_LOT` (ready to snap into `TIER_2` neighborhood Artery 3 mesh and `TIER_3` `Scenario Eta` living watershed):*
   > *• **Potable Sovereignty:** `450 L` (`450,000 mL`) sealed first-flush cistern + gravity ceramic/carbon/UV-C filter verified at `0` coliforms and `0 ug/L` lead/PFAS (`25 L/person/day` reserve; zero utility-shutoff vulnerability).*
   > *• **Biocompatible Cascade & Ecological Flow:** `0 mg` PFAS soaps enable greywater garden reuse; `8,500 bp` (`85% >= 80%`) instream ecological flow floor protected."*
+
+
+---
+
+## 4. `v3.5` Closed-World Audit Intents (`@vocab: null`, Pure 64-Bit Integer SI)
+
+The `v3.5` release introduces two deterministic edge audit intents verified locally on the depot and street transit totem to prove `< 5 ms` Red-Lever readiness, GPS-free fleet integrity, `>= 8,000 bp` river weir conservation, `>= 3,000 bp` blackout SoC floor, and insulated cold-chain milk-run compliance.
+
+### 4.1 `FiveArteryMobilityAndNoTransitAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "beta:intentId",
+    "nodeId": "beta:nodeId",
+    "auditEpochS": { "@id": "beta:auditEpochS", "@type": "xsd:integer" },
+    "singleRiderAccessibilityFeeBcc": { "@id": "beta:singleRiderAccessibilityFeeBcc", "@type": "xsd:integer" },
+    "gpsTrackingHardwareInstalled": { "@id": "beta:gpsTrackingHardwareInstalled", "@type": "xsd:boolean" },
+    "biometricTransitGateBanned": { "@id": "beta:biometricTransitGateBanned", "@type": "xsd:boolean" },
+    "redLeverNoTransitCutoffMaxMs": { "@id": "beta:redLeverNoTransitCutoffMaxMs", "@type": "xsd:integer" },
+    "r0GuestTransitReserveMinBp": { "@id": "beta:r0GuestTransitReserveMinBp", "@type": "xsd:integer" },
+    "calmCabinMaxAcousticCb": { "@id": "beta:calmCabinMaxAcousticCb", "@type": "xsd:integer" },
+    "depotMaxAcousticCb": { "@id": "beta:depotMaxAcousticCb", "@type": "xsd:integer" },
+    "gtfsReadOnlyDiodeVlan": { "@id": "beta:gtfsReadOnlyDiodeVlan", "@type": "xsd:integer" },
+    "nodeFitnessMinBp": { "@id": "beta:nodeFitnessMinBp", "@type": "xsd:integer" }
+  },
+  "@type": "beta:FiveArteryMobilityAndNoTransitAuditIntent",
+  "intentId": "urn:collective:beta:intent:mobility-notransit-audit:20261211-01",
+  "nodeId": "did:key:z6MkrBetaDepotArtery01",
+  "auditEpochS": 1797054000,
+  "singleRiderAccessibilityFeeBcc": 0,
+  "gpsTrackingHardwareInstalled": false,
+  "biometricTransitGateBanned": true,
+  "redLeverNoTransitCutoffMaxMs": 4,
+  "r0GuestTransitReserveMinBp": 1600,
+  "calmCabinMaxAcousticCb": 510,
+  "depotMaxAcousticCb": 780,
+  "gtfsReadOnlyDiodeVlan": 40,
+  "nodeFitnessMinBp": 8700
+}
+```
+
+### 4.2 `WellspringWeirMicrogridAndColdChainAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "beta:intentId",
+    "nodeId": "beta:nodeId",
+    "auditEpochS": { "@id": "beta:auditEpochS", "@type": "xsd:integer" },
+    "riverTotalFlowLs": { "@id": "beta:riverTotalFlowLs", "@type": "xsd:integer" },
+    "wellspringDiversionFlowLs": { "@id": "beta:wellspringDiversionFlowLs", "@type": "xsd:integer" },
+    "ecologicalRiverWeirMinBp": { "@id": "beta:ecologicalRiverWeirMinBp", "@type": "xsd:integer" },
+    "batteryStoredWh": { "@id": "beta:batteryStoredWh", "@type": "xsd:integer" },
+    "batteryCapacityWh": { "@id": "beta:batteryCapacityWh", "@type": "xsd:integer" },
+    "microgridBatterySocMinBp": { "@id": "beta:microgridBatterySocMinBp", "@type": "xsd:integer" },
+    "cargoStorageVolumeCm3": { "@id": "beta:cargoStorageVolumeCm3", "@type": "xsd:integer" },
+    "cargoTransportMassMg": { "@id": "beta:cargoTransportMassMg", "@type": "xsd:integer" },
+    "coldChainMeasuredTempMk": { "@id": "beta:coldChainMeasuredTempMk", "@type": "xsd:integer" },
+    "coldChainMinTempMk": { "@id": "beta:coldChainMinTempMk", "@type": "xsd:integer" },
+    "coldChainMaxTempMk": { "@id": "beta:coldChainMaxTempMk", "@type": "xsd:integer" },
+    "wellspringTier1SelfNodeSupported": { "@id": "beta:wellspringTier1SelfNodeSupported", "@type": "xsd:boolean" },
+    "wellspringWatershedCascadeActive": { "@id": "beta:wellspringWatershedCascadeActive", "@type": "xsd:boolean" }
+  },
+  "@type": "beta:WellspringWeirMicrogridAndColdChainAuditIntent",
+  "intentId": "urn:collective:beta:intent:wellspring-coldchain-audit:20261211-01",
+  "nodeId": "did:key:z6MkrBetaDepotArtery01",
+  "auditEpochS": 1797054000,
+  "riverTotalFlowLs": 2500,
+  "wellspringDiversionFlowLs": 375,
+  "ecologicalRiverWeirMinBp": 8500,
+  "batteryStoredWh": 18000,
+  "batteryCapacityWh": 40000,
+  "microgridBatterySocMinBp": 4500,
+  "cargoStorageVolumeCm3": 168000,
+  "cargoTransportMassMg": 87000000,
+  "coldChainMeasuredTempMk": 276150,
+  "coldChainMinTempMk": 274150,
+  "coldChainMaxTempMk": 278150,
+  "wellspringTier1SelfNodeSupported": true,
+  "wellspringWatershedCascadeActive": true
+}
+```

@@ -62,3 +62,35 @@ Quando o `BetaTransitDepotNode` e o `BetaArteryIntertieNode` operam em vias comp
   * *Polígono de Meio-Fio:* Largura máxima de doca limitada a `curbLoadingPolygonMaxWidthUm <= 2.400.000` ($2{,}40\,\mathrm{m}$) para manter calçadas e rotas de cadeiras de rodas $100\%$ desobstruídas.
 * **Via Lenta — Jurisprudência Restaurativa de Camada 5/6 & Precedentes de Diff Semântico:**
   * Se o carregamento matinal das rotas *milk-run* gerar congestionamento próximo à cozinha do `Cenário Gama` ou à ciranda do `Cenário Delta`, um **Círculo Restaurativo entre Dois Nós** (`Cenário Iota`) compila um **Precedente de Diff Semântico** vinculante na concessão `EnvelopingBoundaryLeaseV50` (ex.: deslocando o transporte pesado de madeira pré-cortada e metais do `Cenário Alfa` para a janela solar de meio-dia `10:30–14:30`).
+
+
+---
+
+## 5. Provas Exatas de Governança em Inteiros de 64 Bits com Sinal (`v3.5`)
+
+Cada comporta ecológica de rio, reserva SoC de apagão da microrrede, limite de carga de bicicleta cargueira, janela de cadeia fria e invariante da Alavanca Vermelha `< 5 ms` no Cenário Beta executa no Livro-Contábil estritamente em aritmética inteira de 64 bits.
+
+### 5.1 Conservação Ecológica do Açude Fluvial (`>= 8.000 bp`) e Piso SoC de Apagão (`>= 3.000 bp`)
+
+Dadas a vazão total do rio $Q_{\text{river}}$ ($\mathrm{L/s}$), a derivação *Nascente*/micro-hidro $Q_{\text{divert}}$ ($\mathrm{L/s}$), a energia armazenada na bateria LiFePO4 $E_{\text{soc}}$ ($\mathrm{Wh}$) e a capacidade nominal $E_{\text{cap}}$ ($\mathrm{Wh}$):
+
+$$W_{\text{eco,bp}} = \left\lfloor \frac{(Q_{\text{river}} - Q_{\text{divert}}) \times 10000}{Q_{\text{river}}} \right\rfloor \ge 8000, \qquad \text{SoC}_{\text{bp}} = \left\lfloor \frac{E_{\text{soc}} \times 10000}{E_{\text{cap}}} \right\rfloor \ge 3000$$
+
+* **Verificação Numérica:** Com $Q_{\text{river}} = 2500\,\mathrm{L/s}$, $Q_{\text{divert}} = 375\,\mathrm{L/s}$, $E_{\text{soc}} = 18000\,\mathrm{Wh}$ e $E_{\text{cap}} = 40000\,\mathrm{Wh}$:
+  $$W_{\text{eco,bp}} = \left\lfloor \frac{2125 \times 10000}{2500} \right\rfloor = 8500\,\mathrm{bp} \ge 8000\,\mathrm{bp}, \qquad \text{SoC}_{\text{bp}} = \left\lfloor \frac{18000 \times 10000}{40000} \right\rfloor = 4500\,\mathrm{bp} \ge 3000\,\mathrm{bp} \quad (\text{APROVADO})$$
+* Se $W_{\text{eco,bp}} < 8000$, a comporta de captação fecha automaticamente (`TRNS-02`); se $\text{SoC}_{\text{bp}} < 3000$, cargas não essenciais são cortadas para preservar energia vital `Chi`/`Beta`/`Zeta` (`TRNS-05`).
+
+### 5.2 Envelope Volumétrico/Máxico de Rota Cargueira e Cadeia Fria (`[274.150, 278.150] mK`)
+
+Para um triciclo carregado com $k$ caixas de volume $V_k$ ($\mathrm{cm}^3$) e massa $M_k$ ($\mathrm{mg}$), a saída é liberada se e somente se:
+
+$$\sum_k V_k \le V_{\max,\text{cm}^3}, \qquad \sum_k M_k \le M_{\max,\text{mg}}, \qquad 274150 \le T_{\text{box,mK}} \le 278150$$
+
+* **Verificação Numérica:** Seis caixas `GN 1/1` (`28.000 cm^3` e `14.500.000 mg` cada) em triciclo de `240.000 cm^3` / `150.000.000 mg` (`150 kg`) com caixa térmica a `276.150 mK` (`+3,0 °C`):
+  $$\sum V_k = 168000 \le 240000\,\mathrm{cm}^3, \qquad \sum M_k = 87000000 \le 150000000\,\mathrm{mg}, \qquad 276150 \in [274150, 278150] \quad (\text{APROVADO})$$
+
+### 5.3 Frota Sem GPS, Alavanca Vermelha `< 5 ms` e Trava Constitucional Anti-Captura
+
+1. **Zero Vigilância de Passageiros:** `gpsTrackingHardwareInstalled == false`, `biometricTransitGateBanned == true`, `gtfsReadOnlyDiodeVlan == 40` e `singleRiderAccessibilityFeeBcc == 0`.
+2. **Supremacia do Veto Físico:** `redLeverNoTransitCutoffMaxMs <= 5` e `r0GuestTransitReserveMinBp >= 1500`.
+3. **Quórum Anti-Captura:** A governança das artérias exige $N_s > R_i(t) + 2$, impedindo qualquer operador de instalar GPS na frota, cobrar tarifa de acessibilidade ou drenar vazão ecológica (`SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` / `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN`).

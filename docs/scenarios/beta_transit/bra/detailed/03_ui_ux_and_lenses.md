@@ -149,3 +149,37 @@ O Cenário Beta projeta sua superfície humana da Camada 6 em duas lentes especi
    * Quatro botões físicos grandes de membrana ($\ge 64 \times 64\,\mathrm{px}$ equivalentes) permitem ao mensageiro usando luvas sob chuva avançar paradas, ouvir instruções de voz offline (`Piper TTS`) e confirmar entregas humanitárias `R0_GUEST` sem tocar em tela capacitiva.
 4. **Totem de Parada em Braille Tátil & E-Ink Biestável com Botão Físico de Chamada Acessível (Domínio C):**
    * Instalado em cada abrigo de parada do bairro e píer fluvial. Alimentado por pequeno painel solar no teto e supercapacitor (`0 mW` de consumo estático no E-Ink), conta com diagramas táteis em alto-relevo e legendas em Braille, botão de anúncio sonoro direcional offline (`Piper TTS`) para passageiros cegos ou com baixa visão, botão físico tipo cogumelo **"Chamar Micro-Van Acessível com Rampa / Saída Segura"** (sem exigir smartphone, aplicativo ou documento) e trava NFC para liberar as *bakfiets*/e-bikes/cadeiras de rodas sem GPS no bicicletário anexo.
+
+
+---
+
+## 5. Totem Offline de Depósito e Trânsito em Braille `v3.5` (`/l6/beta/depot-totem-console`)
+
+Instalado nos depósitos de bicicletas cargueiras e paradas de bairro, `/l6/beta/depot-totem-console` combina **tela solar E-Ink / HTML5 estática** à prova de chuva, placas **Braille `0 mW`**, áudio falado offline **`Piper TTS`** e uma **Alavanca Vermelha mecânica `< 5 ms` `No-Transit`** — garantindo mobilidade acessível e sem GPS sem exigir celular nem catracas.
+
+### 5.1 Acessibilidade Tátil, Diodo `VLAN 40` e Controles da Alavanca Vermelha
+
+* **Botão de Acessibilidade Passageiro Solo (`0 BCC`):** Aciona triciclo com rampa ou transporte calmo (`<= 510 cB`) sem tarifa nem documento, anunciando previsão de chegada por `Piper TTS` local (`singleRiderAccessibilityFeeBcc == 0`, `biometricTransitGateBanned == true`).
+* **Alavanca Vermelha Física `< 5 ms` `No-Transit`:** Interrompe em hardware a alimentação de veículos autônomos e da interconexão (`redLeverNoTransitCutoffMaxMs <= 5`) sempre que houver risco viário ou veto protetivo `Omicron`/`Psi`.
+* **Painel GTFS Somente-Leitura `VLAN 40`:** Exibe horários do transporte público ingeridos estritamente pelo diodo óptico unidirecional `L7-BETA-GTFS-05` (`gtfsReadOnlyDiodeVlan == 40`), impedindo saída de telemetria de passageiros.
+
+### 5.2 Esboço do Totem de Depósito e Trânsito em Braille
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/beta/depot-totem-console  [OFFLINE + DIODO VLAN40]   [GPS: 0 / BANIDO]  |
++--------------------------------------+---------------------------------------+
+|  1. MOBILIDADE E ACESSIBILIDADE      |  2. ACUDE NASCENTE E SOC MICRORREDE   |
+|  Acesso Passageiro : 0 BCC (PRONTO)  |  Vazao Ecologica : 8.500 bp (>=8000)  |
+|  Reserva R0_GUEST  : 1.600 bp OK     |  Nivel Nascente  : N1 -> Bacia Viva   |
+|  Cabine Calma      : 510 cB (<=550)  |  Bateria LiFePO4 : 4.500 bp (>=3000)  |
+|  Braille+Piper TTS : ATIVO           |  Acustica Dep.   : 780 cB (<=820) OK  |
+|  [CHAMADO BRAILLE]  [GTFS VLAN 40]   |  [ILHAR MICRORREDE] [STATUS ACUDE]    |
++--------------------------------------+---------------------------------------+
+|  3. ROTA CARGUEIRA CADEIA FRIA       |  4. VETO FISICO ALAVANCA <5 ms        |
+|  Volume Carga  : 168.000 cm^3 OK     |  Corte Hardware  : 4 ms (<=5 ms) OK   |
+|  Massa Carga   : 87.000.000 mg OK    |  Catraca Biomet. : BANIDA             |
+|  Caixa Termica : 276.150 mK (+3,0 C) |  Aptidao do No   : 8.700 bp (>=8000)  |
+|  [DESPACHAR BIKE] [TROCAR GELO]      |  [ PUXAR ALAVANCA VERMELHA: CORTE ]   |
++--------------------------------------+---------------------------------------+
+```

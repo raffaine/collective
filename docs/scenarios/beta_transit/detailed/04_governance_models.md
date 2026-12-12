@@ -62,3 +62,35 @@ When `BetaTransitDepotNode` and `BetaArteryIntertieNode` operate across shared m
   * *Curb Polygon Footprint:* Loading dock footprint bounded strictly within `curbLoadingPolygonMaxWidthUm <= 2,400,000` ($2.40\,\mathrm{m}$) so pedestrian greenways and wheelchair paths remain $100\%$ unobstructed.
 * **Slow-Path Layer 5/6 Restorative Jurisprudence & Semantic Diff Precedents:**
   * If morning milk-run staging creates curb congestion near a `Scenario Gamma` hearth or `Scenario Delta` nursery, a **Two-Node Restorative Circle** (`Scenario Iota`) compiles a binding **Semantic Diff Precedent** into `EnvelopingBoundaryLeaseV50` (e.g., staggering heavy `Scenario Alpha` timber/metal backhauls to `10:30–14:30` midday solar peak).
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Signed Integer Governance Proofs
+
+Every ecological river weir gate, depot microgrid blackout SoC reserve, cargo-trike packing bound, cold-chain temperature window, and `< 5 ms` Red-Lever invariant in Scenario Beta executes strictly in 64-bit signed integer arithmetic.
+
+### 5.1 Ecological River Weir Conservation (`>= 8,000 bp`) & Microgrid Blackout SoC Floor (`>= 3,000 bp`)
+
+Given total river discharge $Q_{\text{river}}$ ($\mathrm{L/s}$), micro-hydro/*Wellspring* diversion $Q_{\text{divert}}$ ($\mathrm{L/s}$), stored LiFePO4 battery energy $E_{\text{soc}}$ ($\mathrm{Wh}$), and nominal pack capacity $E_{\text{cap}}$ ($\mathrm{Wh}$):
+
+$$W_{\text{eco,bp}} = \left\lfloor \frac{(Q_{\text{river}} - Q_{\text{divert}}) \times 10000}{Q_{\text{river}}} \right\rfloor \ge 8000, \qquad \text{SoC}_{\text{bp}} = \left\lfloor \frac{E_{\text{soc}} \times 10000}{E_{\text{cap}}} \right\rfloor \ge 3000$$
+
+* **Worked Verification:** With $Q_{\text{river}} = 2500\,\mathrm{L/s}$, $Q_{\text{divert}} = 375\,\mathrm{L/s}$, $E_{\text{soc}} = 18000\,\mathrm{Wh}$, and $E_{\text{cap}} = 40000\,\mathrm{Wh}$:
+  $$W_{\text{eco,bp}} = \left\lfloor \frac{2125 \times 10000}{2500} \right\rfloor = 8500\,\mathrm{bp} \ge 8000\,\mathrm{bp}, \qquad \text{SoC}_{\text{bp}} = \left\lfloor \frac{18000 \times 10000}{40000} \right\rfloor = 4500\,\mathrm{bp} \ge 3000\,\mathrm{bp} \quad (\text{PASS})$$
+* If $W_{\text{eco,bp}} < 8000$, the intake sluice closes automatically (`TRNS-02`); if $\text{SoC}_{\text{bp}} < 3000$, non-critical depot charging sheds immediately to preserve `Chi`/`Beta`/`Zeta` lifeline power (`TRNS-05`).
+
+### 5.2 Volumetric/Mass Milk-Run Packing Envelope & Cold-Chain Window (`[274,150, 278,150] mK`)
+
+For a cargo-trike loaded with $k$ crates of volume $V_k$ ($\mathrm{cm}^3$) and mass $M_k$ ($\mathrm{mg}$), dispatch clears if and only if:
+
+$$\sum_k V_k \le V_{\max,\text{cm}^3}, \qquad \sum_k M_k \le M_{\max,\text{mg}}, \qquad 274150 \le T_{\text{box,mK}} \le 278150$$
+
+* **Worked Verification:** Six `GN 1/1` insulated crates (`28,000 cm^3` and `14,500,000 mg` each) on a `240,000 cm^3` / `150,000,000 mg` (`150 kg`) trike with box temp `276,150 mK` (`+3.0 °C`):
+  $$\sum V_k = 168000 \le 240000\,\mathrm{cm}^3, \qquad \sum M_k = 87000000 \le 150000000\,\mathrm{mg}, \qquad 276150 \in [274150, 278150] \quad (\text{PASS})$$
+
+### 5.3 GPS-Free Fleet, `< 5 ms` Red-Lever & Steward Anti-Capture Constitutional Lock
+
+1. **Zero Rider Surveillance:** `gpsTrackingHardwareInstalled == false`, `biometricTransitGateBanned == true`, `gtfsReadOnlyDiodeVlan == 40`, and `singleRiderAccessibilityFeeBcc == 0`.
+2. **Physical Veto Supremacy:** `redLeverNoTransitCutoffMaxMs <= 5` and `r0GuestTransitReserveMinBp >= 1500`.
+3. **Steward Anti-Capture Quorum:** Depot and artery stewardship enforces $N_s > R_i(t) + 2$, preventing any operator from installing fleet GPS trackers, charging accessibility fares, or draining ecological river flow (`SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` / `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN`).

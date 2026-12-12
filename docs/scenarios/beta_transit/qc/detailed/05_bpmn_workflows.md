@@ -40,7 +40,7 @@ flowchart TD
 <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
              id="BetaDualDomainGenesisDefinitions"
              targetNamespace="https://collectif.quebec/bpmn/beta">
-  <process id="BetaDualDomainGenesisProcess" name="Genèse double domaine Scénario Bêta" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaDualDomainGenesisProcess" name="Genèse double domaine Scénario Bêta" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_Genesis" name="Demande de mise en service Bêta" />
     <serviceTask id="Task_ValidateBailment" name="Valider dépôt gratuit et commodat 0 CAD (art. 2280 / 2313 C.c.Q.)" />
     <userTask id="Task_AnchorFUS" name="Sceller ancre topologique FUS et polygones No-Transit" />
@@ -86,7 +86,7 @@ flowchart TD
 <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
              id="BetaMultiModalMilkRunDefinitions"
              targetNamespace="https://collectif.quebec/bpmn/beta">
-  <process id="BetaMultiModalMilkRunProcess" name="Tournée multimodale et chaîne de froid HTLC" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaMultiModalMilkRunProcess" name="Tournée multimodale et chaîne de froid HTLC" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_MilkRun" name="Lot prêt au quai Gamma / Alpha" />
     <serviceTask id="Task_IntegerCVRP" name="Calculer routage CVRP entier (cm3 et mg, équilibre essieux)" />
     <exclusiveGateway id="Gate_RoadTier" name="Évaluation palier routier hivernal" />
@@ -125,7 +125,7 @@ Lorsqu'une coopérative ferme une artère ou restitue un local loué, l'extincti
 <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
              id="BetaSixGateDecommissionDefinitions"
              targetNamespace="https://collectif.quebec/bpmn/beta">
-  <process id="BetaSixGateDecommissionProcess" name="Déclassement à six portes Scénario Bêta" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaSixGateDecommissionProcess" name="Déclassement à six portes Scénario Bêta" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_Decom" name="Vote de fermeture artère (N_s > R_i + 2)" />
     <serviceTask id="Gate1_HTLC" name="Porte 1 : Clôturer tous les HTLC ouverts et revenir en R0_GUEST" />
     <userTask id="Gate2_RedLever" name="Porte 2 : Tirer Leviers rouges (&lt; 5 ms) et rétablir 10 000 bp de débit rivière" />
@@ -155,7 +155,7 @@ Arbitre l'appétit de déplacement local entre le partage entre pairs sans GPS (
 <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
              id="BetaPassengerMobilityDefinitions"
              targetNamespace="https://collectif.quebec/bpmn/beta">
-  <process id="BetaPassengerMobilityAndAccessibilityProcess" name="Mobilité sans GPS et priorité accessibilité" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaPassengerMobilityAndAccessibilityProcess" name="Mobilité sans GPS et priorité accessibilité" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_Mob" name="Appui bouton totem Braille / requête locale sans ID" />
     <exclusiveGateway id="Gate_Mode" name="Type d'appétit émis ?" />
     <serviceTask id="Task_SharedCustody" name="Traiter SharedMobilityCustodyIntent (vérifier gpsTrackingHardware == false)" />
@@ -184,7 +184,7 @@ Assemble de manière éphémère (`72 h` / `259 200 s`) un convoi inter-scénari
 <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
              id="BetaFreeRoamingDefinitions"
              targetNamespace="https://collectif.quebec/bpmn/beta">
-  <process id="BetaFreeRoamingExcursionMontageProcess" name="Montage ConvivialExcursionMontageV50 hors-réseau" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaFreeRoamingExcursionMontageProcess" name="Montage ConvivialExcursionMontageV50 hors-réseau" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_Roam" name="Proposition d'excursion ConvivialExcursionMontageV50" />
     <serviceTask id="Task_CombineV50" name="Assembler modules Beta + Alpha + Gamma + Eta (0 CAD, max 259 200 s)" />
     <userTask id="Task_OpenFaraday" name="Vérifier sectionneur Faraday GNSS / cellulaire sur OPEN_CIRCUIT" />
@@ -298,4 +298,49 @@ Orchestre l'exploration hors ligne en solo ou en groupe des paysages naturels qu
     <sequenceFlow id="Flow_WS_5c" sourceRef="Task_Tier3BioregionalWatershed" targetRef="End_WellspringActive" />
   </process>
 </definitions>
+```
+
+
+---
+
+## 8. Boucle exécutable complète des cinq artères, *Source Vive* et Levier Rouge `v3.5` (`BetaFiveArteryWellspringAndNoTransitLoopProcess`)
+
+Le flux `v3.5` réunit l'appel accessible sans GPS (`0 BCC`), la coupure physique par Levier Rouge `< 5 ms`, la protection écologique du seuil fluvial (`>= 8 000 bp`), l'îlotage batterie LiFePO4 (`>= 3 000 bp`) et les tournées froides `[274 150, 278 150] mK` dans un unique processus BPMN 2.0 déterministe sans virgule flottante exécuté strictement sur `/l6/beta/depot-totem-console`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/beta">
+  <bpmn:process id="BetaFiveArteryWellspringAndNoTransitLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_DepotTotemTrigger" name="Appel Braille, Depart Cargo, Jauge Seuil ou Levier Rouge" />
+
+    <bpmn:serviceTask id="Task_ValidateBetaShacl" name="Valider beta:FiveArteryTransitAndWellspringShape (gpsTrackingHardwareInstalled==false, gtfsReadOnlyDiodeVlan==40)" />
+    <bpmn:exclusiveGateway id="Gate_AntiSurveillanceValid" name="Flotte Sans GPS, Acces 0 BCC et Diode VLAN 40 Conformes?" />
+    <bpmn:endEvent id="End_HaltTransitSurveillance" name="Arret: SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION" />
+
+    <bpmn:exclusiveGateway id="Gate_RedLeverPulled" name="Levier Rouge Physique No-Transit Actionne?" />
+    <bpmn:serviceTask id="Task_HardwareCutoffUnder5ms" name="Ouvrir Contacteur Direct Traction/Interconnexion (&lt;= 5 ms, TRNS-01)" />
+
+    <bpmn:serviceTask id="Task_AuditWeirSocAndColdChain" name="Verifier Seuil (&gt;= 8000 bp), SoC Batterie (&gt;= 3000 bp), Charge et Caisson [274150, 278150] mK" />
+    <bpmn:exclusiveGateway id="Gate_ArteryBoundsNominal" name="Debit Seuil, SoC Panne et Chaine du Froid Nominaux?" />
+    <bpmn:serviceTask id="Task_CloseSluiceIslandOrSwapIce" name="Fermer Vanne / Iloter Microreseau / Changer Accu Eutectique (TRNS-02/04/05)" />
+
+    <bpmn:serviceTask id="Task_PublishDepotTotemAudit" name="Publier Intentions au Grand Livre Thermodynamique, sur /l6/beta/depot-totem-console et Piper TTS (singleRiderAccessibilityFeeBcc == 0)" />
+    <bpmn:endEvent id="End_BetaLoopComplete" name="Cycle Cinq Arteres, Seuil Source Vive et No-Transit Verifie" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_DepotTotemTrigger" targetRef="Task_ValidateBetaShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateBetaShacl" targetRef="Gate_AntiSurveillanceValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_AntiSurveillanceValid" targetRef="End_HaltTransitSurveillance" name="Infraction Surveillance ou Exclusion" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_AntiSurveillanceValid" targetRef="Gate_RedLeverPulled" name="Verrous Vie Privee Conformes" />
+    <bpmn:sequenceFlow id="Flow_4_Cut" sourceRef="Gate_RedLeverPulled" targetRef="Task_HardwareCutoffUnder5ms" name="Levier Rouge Tire" />
+    <bpmn:sequenceFlow id="Flow_4_Run" sourceRef="Gate_RedLeverPulled" targetRef="Task_AuditWeirSocAndColdChain" name="Service Normal" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_HardwareCutoffUnder5ms" targetRef="Task_PublishDepotTotemAudit" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_AuditWeirSocAndColdChain" targetRef="Gate_ArteryBoundsNominal" />
+    <bpmn:sequenceFlow id="Flow_7_Protect" sourceRef="Gate_ArteryBoundsNominal" targetRef="Task_CloseSluiceIslandOrSwapIce" name="Derive Artere" />
+    <bpmn:sequenceFlow id="Flow_7_Ok" sourceRef="Gate_ArteryBoundsNominal" targetRef="Task_PublishDepotTotemAudit" name="Toutes Arteres Nominales" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_CloseSluiceIslandOrSwapIce" targetRef="Task_PublishDepotTotemAudit" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_PublishDepotTotemAudit" targetRef="End_BetaLoopComplete" />
+  </bpmn:process>
+</bpmn:definitions>
 ```

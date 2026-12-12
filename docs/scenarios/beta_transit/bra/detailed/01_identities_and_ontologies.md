@@ -579,3 +579,175 @@ beta:WellspringWaterSovereigntyShape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```
+
+
+---
+
+## 6. Aprofundamento de Engenharia `v3.5`: Travas SHACL de Mundo Fechado para Cinco Artérias, Alavanca `< 5 ms`, Açude *Nascente* e Diodo `VLAN 40`
+
+Para garantir matematicamente no Livro-Contábil que nenhum depósito de trânsito, interconexão de microrrede ou nó hídrico *Nascente* reintroduza rastreamento GPS de passageiros, catracas biométricas, captação predatória de rios, esgotamento da reserva de apagão ou quebras de cadeia fria, a versão `v3.5` vincula dois perfis de mundo fechado (`@vocab: null`) em inteiros de 64 bits (`FiveArteryMobilityAndNoTransitLedgerV50` e `WellspringWaterAndColdChainLedgerV50`) à forma canônica W3C `SHACL` (`beta:FiveArteryTransitAndWellspringShape`).
+
+### 6.1 `FiveArteryMobilityAndNoTransitLedgerV50` e `WellspringWaterAndColdChainLedgerV50` (JSON-LD, Inteiros SI de 64 Bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "mobilityProfile": "beta:mobilityProfile",
+    "wellspringProfile": "beta:wellspringProfile",
+    "nodeId": "beta:nodeId",
+    "singleRiderAccessibilityFeeBcc": { "@id": "beta:singleRiderAccessibilityFeeBcc", "@type": "xsd:integer" },
+    "gpsTrackingHardwareInstalled": { "@id": "beta:gpsTrackingHardwareInstalled", "@type": "xsd:boolean" },
+    "redLeverNoTransitCutoffMaxMs": { "@id": "beta:redLeverNoTransitCutoffMaxMs", "@type": "xsd:integer" },
+    "r0GuestTransitReserveMinBp": { "@id": "beta:r0GuestTransitReserveMinBp", "@type": "xsd:integer" },
+    "calmCabinMaxAcousticCb": { "@id": "beta:calmCabinMaxAcousticCb", "@type": "xsd:integer" },
+    "depotMaxAcousticCb": { "@id": "beta:depotMaxAcousticCb", "@type": "xsd:integer" },
+    "microgridBatterySocMinBp": { "@id": "beta:microgridBatterySocMinBp", "@type": "xsd:integer" },
+    "gtfsReadOnlyDiodeVlan": { "@id": "beta:gtfsReadOnlyDiodeVlan", "@type": "xsd:integer" },
+    "nodeFitnessMinBp": { "@id": "beta:nodeFitnessMinBp", "@type": "xsd:integer" },
+    "ecologicalRiverWeirMinBp": { "@id": "beta:ecologicalRiverWeirMinBp", "@type": "xsd:integer" },
+    "coldChainMinTempMk": { "@id": "beta:coldChainMinTempMk", "@type": "xsd:integer" },
+    "coldChainMaxTempMk": { "@id": "beta:coldChainMaxTempMk", "@type": "xsd:integer" },
+    "wellspringTier1SelfNodeSupported": { "@id": "beta:wellspringTier1SelfNodeSupported", "@type": "xsd:boolean" },
+    "wellspringWatershedCascadeActive": { "@id": "beta:wellspringWatershedCascadeActive", "@type": "xsd:boolean" },
+    "biometricTransitGateBanned": { "@id": "beta:biometricTransitGateBanned", "@type": "xsd:boolean" }
+  },
+  "@id": "urn:collective:beta:node:deposito-arteria-01:v35-profile",
+  "@type": [
+    "beta:FiveArteryMobilityAndNoTransitLedgerV50",
+    "beta:WellspringWaterAndColdChainLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrBetaDepotArtery01",
+  "mobilityProfile": {
+    "singleRiderAccessibilityFeeBcc": 0,
+    "gpsTrackingHardwareInstalled": false,
+    "redLeverNoTransitCutoffMaxMs": 4,
+    "r0GuestTransitReserveMinBp": 1600,
+    "calmCabinMaxAcousticCb": 510,
+    "depotMaxAcousticCb": 780,
+    "microgridBatterySocMinBp": 4500,
+    "gtfsReadOnlyDiodeVlan": 40,
+    "nodeFitnessMinBp": 8700
+  },
+  "wellspringProfile": {
+    "ecologicalRiverWeirMinBp": 8500,
+    "coldChainMinTempMk": 274150,
+    "coldChainMaxTempMk": 278150,
+    "wellspringTier1SelfNodeSupported": true,
+    "wellspringWatershedCascadeActive": true,
+    "biometricTransitGateBanned": true
+  }
+}
+```
+
+### 6.2 `beta:FiveArteryTransitAndWellspringShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix beta: <https://w3id.org/collective/v1/beta#> .
+
+beta:FiveArteryTransitAndWellspringShape
+    a sh:NodeShape ;
+    sh:targetClass beta:FiveArteryMobilityAndNoTransitLedgerV50,
+                   beta:WellspringWaterAndColdChainLedgerV50 ;
+    sh:closed false ;
+
+    # Travas Anti-Vigilancia, Acessibilidade e Corte Alavanca Vermelha
+    sh:property [
+        sh:path beta:singleRiderAccessibilityFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION: singleRiderAccessibilityFeeBcc deve ser 0."
+    ] ;
+    sh:property [
+        sh:path beta:gpsTrackingHardwareInstalled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue false ;
+        sh:message "SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION: Rastreadores GPS na frota sao constitucionalmente banidos."
+    ] ;
+    sh:property [
+        sh:path beta:biometricTransitGateBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION: Catracas biometricas de transporte sao banidas."
+    ] ;
+    sh:property [
+        sh:path beta:redLeverNoTransitCutoffMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 5 ;
+        sh:message "SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION: Corte fisico Alavanca Vermelha No-Transit deve ser <= 5 ms."
+    ] ;
+    sh:property [
+        sh:path beta:r0GuestTransitReserveMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1500 ;
+        sh:message "SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION: Reserva aberta R0_GUEST de transito deve ser >= 1500 bp."
+    ] ;
+    sh:property [
+        sh:path beta:gtfsReadOnlyDiodeVlan ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 40 ;
+        sh:maxInclusive 40 ;
+        sh:message "SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION: Fluxo GTFS externo deve atravessar diodo somente-leitura VLAN 40."
+    ] ;
+    sh:property [
+        sh:path beta:calmCabinMaxAcousticCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 550 ;
+        sh:message "SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION: Teto acustico da cabine calma deve ser <= 550 cB."
+    ] ;
+    sh:property [
+        sh:path beta:depotMaxAcousticCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 820 ;
+        sh:message "SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION: Teto acustico do deposito deve ser <= 820 cB."
+    ] ;
+
+    # Travas Acude Ecologico Nascente, SoC da Microrrede e Cadeia Fria
+    sh:property [
+        sh:path beta:ecologicalRiverWeirMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:message "SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN: Vazao ecologica do acude fluvial deve ser >= 8000 bp."
+    ] ;
+    sh:property [
+        sh:path beta:microgridBatterySocMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 3000 ;
+        sh:message "SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN: Reserva SoC de bateria para apagao deve ser >= 3000 bp."
+    ] ;
+    sh:property [
+        sh:path beta:coldChainMinTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 274150 ;
+        sh:message "SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN: Piso da cadeia fria deve ser >= 274150 mK (+1,0 C)."
+    ] ;
+    sh:property [
+        sh:path beta:coldChainMaxTempMk ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 278150 ;
+        sh:message "SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN: Teto da cadeia fria deve ser <= 278150 mK (+5,0 C)."
+    ] ;
+    sh:property [
+        sh:path beta:wellspringTier1SelfNodeSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN: Soberania hidrica Nascente Nivel 1 para auto-nos deve permanecer ativa."
+    ] ;
+    sh:property [
+        sh:path beta:wellspringWatershedCascadeActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN: Cascata Nascente para Aguas Calmas deve permanecer ativa."
+    ] ;
+    sh:property [
+        sh:path beta:nodeFitnessMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:message "SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN: Aptidao autopoietica do no deve ser >= 8000 bp."
+    ] .
+```

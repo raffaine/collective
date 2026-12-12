@@ -43,3 +43,19 @@ Enquanto o [README Principal do Cenário Beta](../README.md) apresenta a visão 
 2. **Fronteira de Mundo Fechado (`@vocab: null`):** Toda intenção da Camada 6 rejeita propriedades JSON-LD não declaradas no `col-gatewayd` e fixa um `@context` offline endereçado por conteúdo (`Context_CID`).
 3. **Pisos Constitucionais Ecológicos & de Sobrevivência (`CCI-2`):** As válvulas de captação do rio/córrego são intertravadas em hardware para preservar $\ge 8.000\,\mathrm{bp}$ ($80\%$) da vazão natural para a piracema; as reservas domésticas de bateria (`SoC_bp >= 3.000 bp`) e cisterna potável em $R_0$ jamais podem ser drenadas pelo microgrid vizinho; toda casa possui uma Alavanca Vermelha Mecânica `< 5 ms`; e o **Santuário de Mobilidade & Entrega Emergencial Via 4 (`R0_GUEST`)** opera sem qualquer trava de identidade ou saldo.
 4. **Respeito ao Hipervisor do Nó Envolvente Cego ao Domínio (`CCI-4`):** Tanto o `BetaTransitDepotNode` quanto o `BetaArteryIntertieNode` obedecem às concessões de Via Pública & Pátio de Recarga (`EnvelopingBoundaryLeaseV50`: acústica em `cB`, alimentador em `mW`, polígono de meio-fio em `mm`), preservando a soberania espacial `No-Transit` das quadras constituintes.
+
+
+---
+
+## 4. Índice de Módulos do Aprofundamento de Engenharia `v3.5`
+
+Cada módulo detalhado neste diretório foi elevado ao nível de engenharia `v3.5` sem ponto flutuante:
+
+| Módulo | Atualização de Engenharia `v3.5` | Artefatos Canônicos |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Travas SHACL de mundo fechado para cinco artérias, alavanca `< 5 ms`, frota sem GPS e *Nascente* | `FiveArteryMobilityAndNoTransitLedgerV50`, `WellspringWaterAndColdChainLedgerV50`, `beta:FiveArteryTransitAndWellspringShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intenções de auditoria em inteiros de 64 bits (`@vocab: null`) para mobilidade, açude, SoC e cadeia fria | `FiveArteryMobilityAndNoTransitAuditIntent`, `WellspringWeirMicrogridAndColdChainAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §5 | Totem offline Braille `0 mW` / E-Ink solar `Piper TTS` de depósito e rua | `/l6/beta/depot-totem-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Provas inteiras de vazão ecológica (`>= 8000 bp`), SoC (`>= 3000 bp`) e empacotamento cargueiro | `SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION`, `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §8 | XML BPMN 2.0 sem ponto flutuante em toda a suíte + ciclo completo cinco artérias/*Nascente* | `BetaFiveArteryWellspringAndNoTransitLoopProcess` (mais os 5 fluxos `v3.3` endurecidos) |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | BOM Estágio I alavanca/totem/açude/`VLAN 40`, carapaça das cinco artérias do Quebec e 6 manuais | `TRNS-01`–`TRNS-06` |

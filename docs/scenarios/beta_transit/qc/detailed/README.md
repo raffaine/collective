@@ -41,3 +41,19 @@ Alors que le [README principal du Scénario Bêta](../README.md) expose la visio
 2. **Frontière monde fermé (`@vocab: null`) :** Tout champ JSON-LD non déclaré est rejeté à la bordure `col-gatewayd` avec épinglage hors-ligne d'un `Context_CID`.
 3. **Planchers écologiques et de survie constitutionnels (`CCI-2`) :** Prise d'eau verrouillée matériellement pour préserver `>= 8 000 bp` (`80 %`) du débit naturel ; réserve domestique `R0` verrouillée (`SoC_bp >= 3 000 bp`) ; Levier rouge `< 5 ms` dans chaque foyer ; zéro suivi GPS en Domaine C ; gratuité totale (`0 BCC` / `0 CAD`) pour l'entraide interne et l'accueil Chemin 4 (`R0_GUEST`).
 4. **Respect aveugle au domaine de l'hyperviseur de nœud enveloppant (`CCI-4`) :** Baux physiques de voirie et de borne (`cB`, `mW`, `mm`) respectant la souveraineté `No-Transit` des ruelles vertes et blocs résidentiels.
+
+
+---
+
+## 4. Index des modules de l'approfondissement d'ingénierie `v3.5`
+
+Chaque module détaillé de ce répertoire a été porté au niveau d'ingénierie `v3.5` sans virgule flottante :
+
+| Module | Mise à niveau d'ingénierie `v3.5` | Artefacts canoniques |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Verrous SHACL en monde fermé pour cinq artères, levier `< 5 ms`, flotte sans GPS et *Source Vive* | `FiveArteryMobilityAndNoTransitLedgerV50`, `WellspringWaterAndColdChainLedgerV50`, `beta:FiveArteryTransitAndWellspringShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intentions d'audit en entiers 64 bits (`@vocab: null`) pour mobilité, seuil, SoC et chaîne du froid | `FiveArteryMobilityAndNoTransitAuditIntent`, `WellspringWeirMicrogridAndColdChainAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §6 | Totem hors ligne braille `0 mW` / E-Ink solaire `Piper TTS` de dépôt et de rue | `/l6/beta/depot-totem-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Preuves entières de débit écologique (`>= 8000 bp`), SoC (`>= 3000 bp`) et chargement vélo-cargo | `SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION`, `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §8 | XML BPMN 2.0 sans virgule flottante sur toute la suite + boucle cinq artères/*Source Vive* | `BetaFiveArteryWellspringAndNoTransitLoopProcess` (plus les 5 flux `v3.3` durcis) |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §6–§7 | Nomenclature Stade I levier/totem/seuil/`VLAN 40`, complément carapace Québec et 6 procédures | `TRNS-01`–`TRNS-06` |

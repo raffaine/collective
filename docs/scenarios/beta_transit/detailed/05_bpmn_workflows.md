@@ -57,7 +57,7 @@ flowchart TD
              id="Definitions_BetaGenesis_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaDualDomainGenesisProcess" name="Scenario Beta Dual-Domain Five-Artery Logistics &amp; Microgrid Genesis" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaDualDomainGenesisProcess" name="Scenario Beta Dual-Domain Five-Artery Logistics &amp; Microgrid Genesis" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" closedWorldVocab="true" instreamFlowFloorBp="8000" redLeverMaxMs="5" />
     </extensionElements>
@@ -108,7 +108,7 @@ flowchart TD
              id="Definitions_BetaMilkRun_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaMultiModalMilkRunProcess" name="Multi-Modal Volumetric/Mass Milk-Run Packing, 3-Tier Cascade &amp; HTLC Cold-Chain Custody" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaMultiModalMilkRunProcess" name="Multi-Modal Volumetric/Mass Milk-Run Packing, 3-Tier Cascade &amp; HTLC Cold-Chain Custody" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" minLoadFactorBp="6000" coldChainMinMk="275150" coldChainMaxMk="277150" hotHoldMinMk="333150" />
     </extensionElements>
@@ -183,7 +183,7 @@ flowchart TD
              id="Definitions_BetaDecommission_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaSixGateDecommissionProcess" name="Scenario Beta 6-Gate Artery-Safe &amp; Zero-Stranded-Custody Decommission" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaSixGateDecommissionProcess" name="Scenario Beta 6-Gate Artery-Safe &amp; Zero-Stranded-Custody Decommission" isExecutable="true" col:zeroFloatVerified="true">
     <startEvent id="Start_BetaDecommission" name="Receive NodeDecommissionIntent (&gt;= 7500 bp Quorum)" />
 
     <serviceTask id="Task_Gate1CompleteInFlightHtlcAndSanctuaryRuns" name="Gate 1: Complete All In-Flight HTLC Cargo Deliveries &amp; Hand Over Open R0_GUEST Sanctuary Mobility Schedules"
@@ -239,7 +239,7 @@ flowchart TD
              id="Definitions_BetaPassengerMobility_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaPassengerMobilityAndAccessibilityProcess" name="Domain C Convivial Passenger Mobility, Accessibility Priority Override &amp; GPS-Free Active Crib" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaPassengerMobilityAndAccessibilityProcess" name="Domain C Convivial Passenger Mobility, Accessibility Priority Override &amp; GPS-Free Active Crib" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" fareBccCharged="0" gpsTrackingHardwareAllowed="false" maxRampSlopeBp="833" maxStepGapUm="15000" />
     </extensionElements>
@@ -335,7 +335,7 @@ flowchart TD
              id="Definitions_BetaFreeRoamingMontage_v33"
              targetNamespace="https://schema.collective.org/v5/beta/bpmn">
 
-  <process id="BetaFreeRoamingExcursionMontageProcess" name="Cross-Scenario Free-Roaming Vehicle Lease &amp; Excursion Montage (Beta + Alpha + Gamma + Eta)" isExecutable="true">
+  <process xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="BetaFreeRoamingExcursionMontageProcess" name="Cross-Scenario Free-Roaming Vehicle Lease &amp; Excursion Montage (Beta + Alpha + Gamma + Eta)" isExecutable="true" col:zeroFloatVerified="true">
     <extensionElements>
       <collective:invariants floatAllowed="false" roamPrivacyMode="ROAM_FREE_ZERO_GPS_TELEMETRY_R0" faradayGnssSwitchState="PHYSICALLY_OPEN_CIRCUIT" />
     </extensionElements>
@@ -476,4 +476,49 @@ flowchart TD
     <sequenceFlow id="Flow_WS_5c" sourceRef="Task_Tier3BioregionalWatershed" targetRef="End_WellspringActive" />
   </process>
 </definitions>
+```
+
+
+---
+
+## 8. `v3.5` Executable End-to-End Five-Artery, *Wellspring* & Red-Lever Loop (`BetaFiveArteryWellspringAndNoTransitLoopProcess`)
+
+The `v3.5` workflow unifies GPS-free accessibility dispatch (`0 BCC`), `< 5 ms` physical Red-Lever `No-Transit` cutoffs, `>= 8,000 bp` ecological river weir protection, `>= 3,000 bp` blackout LiFePO4 SoC islanding, and `[274,150, 278,150] mK` cargo milk-runs into a single deterministic, zero-float BPMN 2.0 process executed strictly on `/l6/beta/depot-totem-console`.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/beta">
+  <bpmn:process id="BetaFiveArteryWellspringAndNoTransitLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_DepotTotemTrigger" name="Braille Accessibility Call, Milk-Run Dispatch, Weir Gauge, or Red-Lever Pull" />
+
+    <bpmn:serviceTask id="Task_ValidateBetaShacl" name="Validate beta:FiveArteryTransitAndWellspringShape (gpsTrackingHardwareInstalled==false, gtfsReadOnlyDiodeVlan==40)" />
+    <bpmn:exclusiveGateway id="Gate_AntiSurveillanceValid" name="GPS-Free Fleet, Zero-Fare Access, and VLAN 40 Diode Valid?" />
+    <bpmn:endEvent id="End_HaltTransitSurveillance" name="Halt: SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION" />
+
+    <bpmn:exclusiveGateway id="Gate_RedLeverPulled" name="Physical Red-Lever No-Transit Pulled?" />
+    <bpmn:serviceTask id="Task_HardwareCutoffUnder5ms" name="Open Direct Traction/Intertie Contactor (&lt;= 5 ms, TRNS-01)" />
+
+    <bpmn:serviceTask id="Task_AuditWeirSocAndColdChain" name="Verify Weir (&gt;= 8000 bp), Battery SoC (&gt;= 3000 bp), Packing, and Cold Box [274150, 278150] mK" />
+    <bpmn:exclusiveGateway id="Gate_ArteryBoundsNominal" name="Weir Flow, Blackout SoC, and Cold-Chain Nominal?" />
+    <bpmn:serviceTask id="Task_CloseSluiceIslandOrSwapIce" name="Close Weir Sluice / Island Microgrid / Swap Eutectic Pack (TRNS-02/04/05)" />
+
+    <bpmn:serviceTask id="Task_PublishDepotTotemAudit" name="Publish Audit Intents to /l6/beta/depot-totem-console and Piper TTS (singleRiderAccessibilityFeeBcc == 0)" />
+    <bpmn:endEvent id="End_BetaLoopComplete" name="Five-Artery Mobility, Wellspring Weir, and No-Transit Cycle Verified" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_DepotTotemTrigger" targetRef="Task_ValidateBetaShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateBetaShacl" targetRef="Gate_AntiSurveillanceValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_AntiSurveillanceValid" targetRef="End_HaltTransitSurveillance" name="Surveillance or Exclusion Violation" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_AntiSurveillanceValid" targetRef="Gate_RedLeverPulled" name="Privacy Locks Pass" />
+    <bpmn:sequenceFlow id="Flow_4_Cut" sourceRef="Gate_RedLeverPulled" targetRef="Task_HardwareCutoffUnder5ms" name="Red Lever Pulled" />
+    <bpmn:sequenceFlow id="Flow_4_Run" sourceRef="Gate_RedLeverPulled" targetRef="Task_AuditWeirSocAndColdChain" name="Normal Dispatch" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_HardwareCutoffUnder5ms" targetRef="Task_PublishDepotTotemAudit" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_AuditWeirSocAndColdChain" targetRef="Gate_ArteryBoundsNominal" />
+    <bpmn:sequenceFlow id="Flow_7_Protect" sourceRef="Gate_ArteryBoundsNominal" targetRef="Task_CloseSluiceIslandOrSwapIce" name="Artery Excursion" />
+    <bpmn:sequenceFlow id="Flow_7_Ok" sourceRef="Gate_ArteryBoundsNominal" targetRef="Task_PublishDepotTotemAudit" name="All Arteries Nominal" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_CloseSluiceIslandOrSwapIce" targetRef="Task_PublishDepotTotemAudit" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_PublishDepotTotemAudit" targetRef="End_BetaLoopComplete" />
+  </bpmn:process>
+</bpmn:definitions>
 ```

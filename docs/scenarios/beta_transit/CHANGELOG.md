@@ -4,6 +4,17 @@ This log records why architectural changes were made across versions of `SCN-BET
 
 ---
 
+## `v3.5` (2026-12-11) — Engineering Deep Dive: Five-Artery Logistics, GPS-Free Mobility, `< 5 ms` Red-Lever, *Wellspring* Weir & `VLAN 40` Diode Hardening
+* **What Changed:** Completed the full tri-locale (`EN` / `PT-BR` / `FR-CA`) `v3.5` Engineering Deep Dive across all 24 `beta_transit` files plus [docs/03_SCENARIOS.md](../../03_SCENARIOS.md) and [docs/SCENARIO_BIOMES.md](../../SCENARIO_BIOMES.md), advancing **Wave B (`2/3`)**:
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §6):** Added `FiveArteryMobilityAndNoTransitLedgerV50`, `WellspringWaterAndColdChainLedgerV50`, and `beta:FiveArteryTransitAndWellspringShape`, locking `singleRiderAccessibilityFeeBcc == 0`, `gpsTrackingHardwareInstalled == false`, `redLeverNoTransitCutoffMaxMs <= 5`, `r0GuestTransitReserveMinBp >= 1500`, `calmCabinMaxAcousticCb <= 550`, `depotMaxAcousticCb <= 820`, `microgridBatterySocMinBp >= 3000`, `gtfsReadOnlyDiodeVlan == 40`, `ecologicalRiverWeirMinBp >= 8000`, `coldChainMinTempMk >= 274150`, `coldChainMaxTempMk <= 278150`, `wellspringTier1SelfNodeSupported == true`, `wellspringWatershedCascadeActive == true`, `biometricTransitGateBanned == true`, and `nodeFitnessMinBp >= 8000`.
+  2. **Closed-World Audit Intents (`02_semantic_intents.md` §4):** Added pure 64-bit integer (`@vocab: null`) `FiveArteryMobilityAndNoTransitAuditIntent` and `WellspringWeirMicrogridAndColdChainAuditIntent`.
+  3. **Offline Depot & Braille Transit Totem (`03_ui_ux_and_lenses.md` §5 EN/PT-BR, §6 FR-CA):** Added `/l6/beta/depot-totem-console`, combining `0 mW` Braille plates, solar E-Ink, offline `Piper TTS`, `< 5 ms` Red-Lever contactor, and `VLAN 40` GTFS diode.
+  4. **Exact 64-Bit Integer Governance Proofs (`04_governance_models.md` §5):** Formalized integer proofs for ecological river weir flow (`8,500 bp >= 8,000 bp`), blackout SoC floor (`4,500 bp >= 3,000 bp`), cargo-trike packing (`168,000 cm^3`, `87,000,000 mg`, `276,150 mK`), and steward anti-capture ($N_s > R_i(t) + 2$).
+  5. **Executable BPMN 2.0 XML (`05_bpmn_workflows.md` §8):** Patched all 5 pre-existing Beta BPMN processes across EN/PT-BR/FR-CA with `col:zeroFloatVerified="true"` and appended `BetaFiveArteryWellspringAndNoTransitLoopProcess`.
+  6. **Stage I Hardware BOM, Québec Carapace & Runbooks (`06_layer7_providers_and_apis.md` §5–§7 EN/PT-BR, §6–§7 FR-CA):** Specified the `< 5 ms` Red-Lever / Braille `Piper TTS` totem / GPS-free cargo-trike / *Wellspring* weir / `VLAN 40` diode BOM, mapped the Québec *Hydro-Québec* `CSA C22.3`, `SAAQ` (`C-24.2`), `Q-2`, `ARTM`/`STM` `VLAN 40`, and *Loi 25* carapace, and authored six operational runbooks (`TRNS-01`–`TRNS-06`).
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprints 1, 3, 4 & 5 (`BIOME-02`, `BIOME-07`, `BIOME-08`, `NBIOME-10`/`11`): Alley Micro-Logistics, Wind-Electric Maritime, Fog-Nets & Polar Wind / Montane Cableways
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `NarrowAlleyMicroLogisticsIntent` (`BIOME-02`), `WindElectricMaritimeAndBrackishDesalinationIntent` (`BIOME-07` × `NBIOME-12`), `FogNetHarvestAndSubsurfaceCisternIntent` (`BIOME-08` × `NBIOME-03`/`04`), and `PolarWindThermalAndMontaneCablewayIntent` (`NBIOME-11` `-50 °C` polar-night wind/thermal banks & `NBIOME-10` `50–65%` gravity-regen aerial cableways) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 

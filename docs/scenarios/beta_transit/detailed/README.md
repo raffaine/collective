@@ -42,3 +42,19 @@ While the main [Scenario Beta README](../README.md) presents the conceptual visi
 2. **Closed-World Boundary (`@vocab: null`):** Every Layer 6 intent rejects undeclared JSON-LD fields at `col-gatewayd` and pins an offline content-addressed `@context` (`Context_CID`).
 3. **Constitutional Ecological & Survival Floors (`CCI-2`):** River/spring intake valves are hardware-interlocked to preserve $\ge 8{,}000\,\mathrm{bp}$ ($80\%$) natural instream flow; household $R_0$ battery (`SoC_bp >= 3,000 bp`) and potable cistern reserves can never be drained by peer interties; every home has a `< 5 ms` Mechanical Red-Lever Disconnect; and **Pathway 4 Crisis Mobility & Courier Sanctuary (`R0_GUEST`)** operates with zero identity or credit gates.
 4. **Domain-Blind Enveloping Node Hypervisor Respect (`CCI-4`):** Both `BetaTransitDepotNode` and `BetaArteryIntertieNode` obey outer Street Lane & Charging Depot capability leases (`EnvelopingBoundaryLeaseV50`: acoustic `cB`, feeder `mW`, curb polygon `mm`) while preserving constituent neighborhood `No-Transit` spatial sovereignty.
+
+
+---
+
+## 4. `v3.5` Engineering Deep Dive Module Index
+
+Every detailed module in this directory has been upgraded to `v3.5` zero-float engineering depth:
+
+| Module | `v3.5` Engineering Upgrade | Canonical Artifacts |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Closed-world five-artery transit, `< 5 ms` red-lever, GPS-free fleet, and *Wellspring* SHACL locks | `FiveArteryMobilityAndNoTransitLedgerV50`, `WellspringWaterAndColdChainLedgerV50`, `beta:FiveArteryTransitAndWellspringShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Closed-world (`@vocab: null`) 64-bit integer mobility, weir, battery SoC, and cold-chain audit intents | `FiveArteryMobilityAndNoTransitAuditIntent`, `WellspringWeirMicrogridAndColdChainAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §5 | Offline `0 mW` Braille / solar E-Ink `Piper TTS` depot & street transit totem | `/l6/beta/depot-totem-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Exact integer river weir (`>= 8000 bp`), blackout SoC (`>= 3000 bp`), and milk-run packing proofs | `SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION`, `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §8 | Zero-float hardened five-artery suite + end-to-end mobility/*Wellspring*/red-lever BPMN 2.0 XML | `BetaFiveArteryWellspringAndNoTransitLoopProcess` (plus all 5 hardened `v3.3` workflows) |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Stage I red-lever/totem/weir/`VLAN 40` diode BOM, Québec five-artery carapace, and 6 runbooks | `TRNS-01`–`TRNS-06` |

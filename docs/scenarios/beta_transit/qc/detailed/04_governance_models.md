@@ -55,3 +55,35 @@ La Couche 5 ne confie ni la sécurité physique immédiate à des votes en assem
 - **Voie lente réparatrice (*Scénario Iota* / *Équijustice Montréal*)** :
   - Lorsqu'un désaccord survient sur l'horaire d'un quai, un bac mal rangé, l'usure prématurée d'une remorque ou une divergence sur un polygone `No-Transit`, aucune amende pécuniaire ni exclusion automatique n'est prononcée.
   - Le différend est transmis par paquet chiffré au cercle de justice réparatrice communautaire (*Scénario Iota*, s'inspirant des pratiques d'Équijustice au Québec et des cercles de concertation locale). L'accord issu de la médiation compile un **diff sémantique local** (*Semantic Diff*) mis à jour dans le règlement numérique du nœud de quartier — transformant chaque friction en règle de cohabitation plus sage pour les sept générations à venir.
+
+
+---
+
+## 5. Preuves exactes de gouvernance en entiers 64 bits signés (`v3.5`)
+
+Chaque vanne écologique de rivière, réserve SoC de microréseau, limite de chargement de vélo-cargo, fenêtre de chaîne du froid et invariant du Levier Rouge `< 5 ms` du Scénario Bêta s'exécute dans Le Grand Livre Thermodynamique strictement en arithmétique entière 64 bits.
+
+### 5.1 Conservation écologique du seuil fluvial (`>= 8 000 bp`) et plancher SoC de panne (`>= 3 000 bp`)
+
+Étant donnés le débit fluvial total $Q_{\text{river}}$ ($\mathrm{L/s}$), la dérivation *Source Vive*/micro-hydro $Q_{\text{divert}}$ ($\mathrm{L/s}$), l'énergie batterie LiFePO4 stockée $E_{\text{soc}}$ ($\mathrm{Wh}$) et la capacité nominale $E_{\text{cap}}$ ($\mathrm{Wh}$) :
+
+$$W_{\text{eco,bp}} = \left\lfloor \frac{(Q_{\text{river}} - Q_{\text{divert}}) \times 10000}{Q_{\text{river}}} \right\rfloor \ge 8000, \qquad \text{SoC}_{\text{bp}} = \left\lfloor \frac{E_{\text{soc}} \times 10000}{E_{\text{cap}}} \right\rfloor \ge 3000$$
+
+* **Vérification numérique :** Avec $Q_{\text{river}} = 2500\,\mathrm{L/s}$, $Q_{\text{divert}} = 375\,\mathrm{L/s}$, $E_{\text{soc}} = 18000\,\mathrm{Wh}$ et $E_{\text{cap}} = 40000\,\mathrm{Wh}$ :
+  $$W_{\text{eco,bp}} = \left\lfloor \frac{2125 \times 10000}{2500} \right\rfloor = 8500\,\mathrm{bp} \ge 8000\,\mathrm{bp}, \qquad \text{SoC}_{\text{bp}} = \left\lfloor \frac{18000 \times 10000}{40000} \right\rfloor = 4500\,\mathrm{bp} \ge 3000\,\mathrm{bp} \quad (\text{CONFORME})$$
+* Si $W_{\text{eco,bp}} < 8000$, la vanne de prise se ferme automatiquement (`TRNS-02`) ; si $\text{SoC}_{\text{bp}} < 3000$, les charges non essentielles sont délestées pour préserver l'énergie vitale `Chi`/`Beta`/`Zeta` (`TRNS-05`).
+
+### 5.2 Enveloppe volumétrique/massique de tournée cargo et chaîne du froid (`[274 150, 278 150] mK`)
+
+Pour un vélo-cargo chargé de $k$ bacs de volume $V_k$ ($\mathrm{cm}^3$) et masse $M_k$ ($\mathrm{mg}$), le départ est validé si et seulement si :
+
+$$\sum_k V_k \le V_{\max,\text{cm}^3}, \qquad \sum_k M_k \le M_{\max,\text{mg}}, \qquad 274150 \le T_{\text{box,mK}} \le 278150$$
+
+* **Vérification numérique :** Six bacs `GN 1/1` (`28 000 cm^3` et `14 500 000 mg` chacun) sur un triporteur de `240 000 cm^3` / `150 000 000 mg` (`150 kg`) avec caisson à `276 150 mK` (`+3,0 °C`) :
+  $$\sum V_k = 168000 \le 240000\,\mathrm{cm}^3, \qquad \sum M_k = 87000000 \le 150000000\,\mathrm{mg}, \qquad 276150 \in [274150, 278150] \quad (\text{CONFORME})$$
+
+### 5.3 Flotte sans GPS, Levier Rouge `< 5 ms` et verrou constitutionnel anti-capture
+
+1. **Zéro surveillance des usagers :** `gpsTrackingHardwareInstalled == false`, `biometricTransitGateBanned == true`, `gtfsReadOnlyDiodeVlan == 40` et `singleRiderAccessibilityFeeBcc == 0`.
+2. **Suprématie du veto physique :** `redLeverNoTransitCutoffMaxMs <= 5` et `r0GuestTransitReserveMinBp >= 1500`.
+3. **Quorum anti-capture :** L'intendance des artères impose $N_s > R_i(t) + 2$, empêchant tout exploitant d'installer des traceurs GPS, de facturer l'accessibilité ou d'assécher le débit écologique (`SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` / `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN`).

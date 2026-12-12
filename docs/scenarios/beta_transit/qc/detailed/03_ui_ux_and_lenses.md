@@ -166,3 +166,37 @@ L'accès aux artères Bêta n'exige jamais la possession d'un téléphone intell
 - **Boîte de porche à double validation NFC (`ATECC608A + sonde PT100`)** : Coffre isolé fixé à l'entrée du triplex ou de la cuisine collective (`Scénario Gamma`). Le triporteur et le destinataire touchent successivement la pastille `NFC` pour régler le `HTLC` local uniquement si la sonde interne `PT100` atteste l'intervalle thermique (`[275 150, 277 150] mK` en froid ou `>= 333 150 mK` en chaud). En cas d'écart thermique ou de boîte entrouverte, le colis passe en quarantaine pour inspection (`Scénario Mu`).
 - **Boutons tactiles gros format pour mitaines (`>= 64x64 px`)** : Sur le guidon des triporteurs et sur les bornes extérieures, chaque commande critique (remise `NFC`, bascule `Mode Silencieux <= 12 km/h`, priorité accessibilité, frein de parcage) possède une touche physique à course longue scellée `IP67` contre la gadoue et le verglas.
 - **Totem d'abri en Braille avec batterie sodium-ion (`-20 °C`) et synthèse vocale locale `fr-CA`** : Aux coins des rues principales et aux sorties du réseau `STM`/`REM`, un potelet autonome alimenté par cellule sodium-ion résistante au gel (`-20 °C`) offre un bouton champignon de rappel de navette, une plaque Braille en relief conforme aux normes québécoises d'accessibilité universelle, ainsi qu'une sortie audio `Piper TTS` en français québécois clair sans connexion Internet.
+
+
+---
+
+## 6. Totem hors ligne de dépôt et de transport en braille `v3.5` (`/l6/beta/depot-totem-console`)
+
+Installé aux dépôts de vélos-cargos et arrêts de quartier, `/l6/beta/depot-totem-console` associe un **écran solaire E-Ink / HTML5 statique** étanche, des plaques **braille `0 mW`**, la synthèse vocale hors ligne **`Piper TTS`** et un **Levier Rouge mécanique `< 5 ms` `No-Transit`** — offrant une mobilité accessible et sans GPS sans téléphone intelligent ni portique.
+
+### 6.1 Accessibilité tactile, diode `VLAN 40` et commande Levier Rouge
+
+* **Bouton d'accessibilité passager solo (`0 BCC`) :** Appelle un triporteur à rampe ou une navette calme (`<= 510 cB`) sans tarif ni pièce d'identité, annonçant l'arrivée par `Piper TTS` local (`singleRiderAccessibilityFeeBcc == 0`, `biometricTransitGateBanned == true`).
+* **Levier Rouge physique `< 5 ms` `No-Transit` :** Coupe matériellement l'alimentation des véhicules autonomes et de l'interconnexion (`redLeverNoTransitCutoffMaxMs <= 5`) dès qu'un danger ou une protection `Omicron`/`Psi` survient.
+* **Bandeau GTFS lecture seule `VLAN 40` :** Affiche les horaires du transport collectif (`ARTM`/`STM`/`RTC`) ingérés strictement par la diode optique unidirectionnelle `L7-BETA-GTFS-05` (`gtfsReadOnlyDiodeVlan == 40`), bloquant toute fuite de télémétrie.
+
+### 6.2 Maquette du totem de dépôt et de transport en braille
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/beta/depot-totem-console [HORS LIGNE + DIODE VLAN40] [GPS: 0 / INTERDIT]|
++--------------------------------------+---------------------------------------+
+|  1. MOBILITE ET ACCESSIBILITE        |  2. SEUIL SOURCE VIVE ET SOC BATTERIE |
+|  Acces passager    : 0 BCC (PRET)    |  Debit ecologique: 8 500 bp (>=8000)  |
+|  Reserve R0_GUEST  : 1 600 bp OK     |  Palier Source V.: P1 -> Bassin Vivant|
+|  Cabine calme      : 510 cB (<=550)  |  Batterie LiFePO4: 4 500 bp (>=3000)  |
+|  Braille+Piper TTS : ACTIF           |  Acoustique depot: 780 cB (<=820) OK  |
+|  [APPEL BRAILLE]    [GTFS VLAN 40]   |  [ILOTER RESEAU]   [ETAT SEUIL]       |
++--------------------------------------+---------------------------------------+
+|  3. TOURNEE CARGO CHAINE DU FROID    |  4. VETO PHYSIQUE LEVIER ROUGE <5 ms  |
+|  Volume charge : 168 000 cm^3 OK     |  Coupure materiel: 4 ms (<=5 ms) OK   |
+|  Masse chargee : 87 000 000 mg OK    |  Portique biomet.: INTERDIT           |
+|  Caisson froid : 276 150 mK (+3,0 C) |  Vigueur noeud   : 8 700 bp (>=8000)  |
+|  [DEPART CARGO] [CHANGER ACCU FROID] |  [ TIRER LEVIER ROUGE : COUPURE ]     |
++--------------------------------------+---------------------------------------+
+```

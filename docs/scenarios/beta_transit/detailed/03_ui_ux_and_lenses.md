@@ -149,3 +149,37 @@ Scenario Beta projects its Layer 6 human surface across two specialized lenses a
    * Four oversized physical membrane buttons ($\ge 64 \times 64\,\mathrm{px}$ equivalent tactile targets) allow a courier wearing winter rain gloves to cycle stops, trigger offline `Piper TTS` turn-by-turn audio read-backs, and confirm `R0_GUEST` humanitarian drop-offs without touching a capacitive screen.
 4. **Tactile Braille & Bistable E-Ink Passenger Stop Totem with Physical Priority Call Button (Domain C):**
    * Installed at every neighborhood shelter stop and river pier. Powered by a small rooftop PV panel and supercapacitor (`0 mW` E-Ink static draw), featuring raised tactile route diagrams and Grade 2 Braille labels, an offline `Piper TTS` directional audio announcement button for blind/low-vision riders, a physical **"Request Accessible Kneeling Shuttle / Safe-Exit Ride"** mushroom button (requiring zero smartphone, zero app, and zero ID), and an NFC unlock latch for the adjacent GPS-free *bakfiets*/e-bike/wheelchair crib.
+
+
+---
+
+## 5. `v3.5` Offline Five-Artery Depot & Braille Transit Totem (`/l6/beta/depot-totem-console`)
+
+Mounted at neighborhood cargo-trike hubs and transit stops, `/l6/beta/depot-totem-console` combines a weatherproof **solar E-Ink / static HTML5 screen**, embossed **`0 mW` Braille plates**, offline **`Piper TTS` spoken audio**, and a mechanical **`< 5 ms` Red-Lever `No-Transit` contactor**—delivering accessible, GPS-free mobility with zero smartphones or fare gates required.
+
+### 5.1 Tactile Accessibility, `VLAN 40` Diode & Red-Lever Controls
+
+* **Single-Rider Accessibility Push-Button (`0 BCC`):** Summons a calm-cabin (`<= 510 cB`) wheelchair-ramp trike or accessible shuttle with zero fare and zero ID, speaking arrival ETAs locally via `Piper TTS` (`singleRiderAccessibilityFeeBcc == 0`, `biometricTransitGateBanned == true`).
+* **Physical `< 5 ms` Red-Lever `No-Transit` Contactor:** Cuts autonomous vehicle and intertie power directly in hardware (`redLeverNoTransitCutoffMaxMs <= 5`) whenever an `Omicron`/`Psi` protective override or pedestrian hazard is triggered.
+* **`VLAN 40` Read-Only GTFS Ticker:** Displays live public-transit connections (metro/bus/ferry) ingested strictly through the unidirectional `L7-BETA-GTFS-05` optical diode (`gtfsReadOnlyDiodeVlan == 40`), preventing any outbound rider telemetry.
+
+### 5.2 Depot & Braille Transit Totem Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/beta/depot-totem-console   [OFFLINE + VLAN40 DIODE]   [GPS: 0 / BANNED] |
++--------------------------------------+---------------------------------------+
+|  1. PASSENGER MOBILITY & ACCESS      |  2. WELLSPRING WEIR & MICROGRID SOC   |
+|  Single-Rider Access : 0 BCC (READY) |  Ecological Weir : 8,500 bp (>=8000)  |
+|  R0_GUEST Reserve    : 1,600 bp OK   |  Wellspring Tier : Tier-1 -> Watershed|
+|  Calm Cabin Acoustics: 510 cB (<=550)|  LiFePO4 SoC     : 4,500 bp (>=3000)  |
+|  Braille + Piper TTS : ACTIVE        |  Depot Acoustics : 780 cB (<=820) OK  |
+|  [PRESS BRAILLE CALL] [GTFS VLAN 40] |  [ISLAND MICROGRID] [WEIR STATUS]     |
++--------------------------------------+---------------------------------------+
+|  3. COLD-CHAIN CARGO MILK-RUN        |  4. PHYSICAL <5ms RED-LEVER VETO      |
+|  Packed Volume : 168,000 cm^3 OK     |  Cutoff Latency  : 4 ms (<=5 ms) OK   |
+|  Packed Mass   : 87,000,000 mg OK    |  Biometric Gates : BANNED             |
+|  Cold Box Temp : 276,150 mK (+3.0 C) |  Autopoietic Fit.: 8,700 bp (>=8000)  |
+|  [DISPATCH TRIKE] [SWAP ICE PACK]    |  [ PULL RED LEVER: HARDWARE CUTOFF ]  |
++--------------------------------------+---------------------------------------+
+```
