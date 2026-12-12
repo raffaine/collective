@@ -52,3 +52,42 @@ Para eliminar a dependência de espectrômetros laboratoriais proprietários blo
 1. **Estágio I — Hardware de Camada 7 Resgatado (`D_t ~ 5,100 bp`):** Balanças analíticas de segunda mão, medidores de pH, microscópios ópticos e impressoras a laser comerciais isolados das nuvens de fabricantes atrás do `col-gatewayd`, lendo espelhos locais `IPFS`/`IPLD` do Kiwix/Alexandria.
 2. **Estágio II — Kits Híbridos de Retrofit Direito-ao-Reparo (`D_t ~ 1,600 bp`):** Interfaces de aquisição de dados RISC-V / STM32 de código aberto (`Cenário Alpha`/`Zero`) instaladas em balanças analíticas, espectrofotômetros e banhos termostáticos de calibração para impor portões de deriva $\le 50\,\mathrm{bp}$ em hardware via Modbus/USB sem software proprietário de PC.
 3. **Estágio III — Frota Soberana Open-Spec Nativa / Libertação Zero-Stat (`D_t -> 0 bp`):** Bancadas metrológicas isoladas contra vibração de granito/ferro dúctil fundidas localmente (`Cenário Theta`), espectrômetros ópticos e potenciostatos open-spec (`Cenário Alpha`/`Zero`), vidraria de borossilicato 3.3 do `Cenário Theta` e batedores de papel de trapo Hollander e prensas de encadernação costurada Smyth fabricados localmente produzindo livros-texto de 300 anos — ensaiados ao longo de **10.000 ticks no Oasis (`Camada 1b`, `0x01`)** com zero dependências externas.
+
+---
+
+## 5. BOM de Hardware Estágio I — Laboratório de Metrologia, Espelho Alexandria e Oficina de Papel `v3.5`
+
+Um nó epistêmico de bairro (`R2`) inicia ciência cidadã calibrada, estudo offline no *Socratic Tutor* e publicação circular em papel de trapo com hardware aberto durável e reparável:
+
+| Subsistema | Ferramental de Bootstrap e Especificação Material | Métrica de Verificação / Segurança |
+| :--- | :--- | :--- |
+| **Cofre de Calibração Metrológica** | Jogo de pesos-padrão inox OIML Classe F1/M1 + balança analítica 0,01 g + soluções tampão INMETRO/NIST pH 4,00/7,00/10,00 + banho térmico PT100 | `instrumentCalibrationDriftMaxBp <= 50` |
+| **Instrumentos de Bancada Open-Firmware** | Espectrofotômetro UV/Vis de hardware aberto + microscópio trinocular + vidraria borossilicato (`Scenario Theta`) | Logs de calibração CID reproduzíveis; `0` dependência de nuvem |
+| **Host Offline Alexandria & Socratic Tutor** | Espelho NVMe/ZFS *air-gapped* (`IPFS`/`IPLD` + pacotes SciELO/arXiv/Kiwix limpos) + servidor LLM open-weight local (sessões `R0` somente em RAM) + terminais E-Ink | `studentQueryR0PrivateVerified == true`; `0` transcrições persistidas |
+| **Oficina de Papel 3 Camadas & Encadernação** | Batedor Hollander de bancada (trapos de linho/algodão `Scenario Nu` + palha `Scenario Gamma`) + forma e deckle de madeira + prensa de parafuso + bastidor de costura Smyth + tintas vegetais | `chlorineBleachMassMg == 0`; Camada 3 `pH 7500..8500 mpH` |
+| **Hidropulper Cego Não Observado** | Cuba desagregadora em aço inox com chave temporizadora mecânica, água morna + barrilha e zero câmeras/leitores NFC/RFID | `zeroInspectionPrivatePaperPulpingVerified == true`; `blindPulperCycleMaxSec <= 60` |
+
+---
+
+## 6. Carapaça Legal do Québec (`FR-CA`) — Ciência Aberta, Educação, Arquivo e Anti-Biopirataria
+
+Ao operar no Québec sob o `Scenario Epsilon` (carapaça *Aegis*), o `Scenario Iota` alinha investigação aberta, encadernação arquivística e proteção contra biopirataria à legislação provincial e federal:
+
+1. **Círculos Multi-Idade e Equivalência Educacional (*Loi sur l'instruction publique — LIP*, `RLRQ, c. I-13.3` e *Règlement sur l'enseignement à la maison*, `DEM`):** Círculos de Investigação (*Wayfinder* + *Socratic Tutor*) apresentam planos anuais (*projet d'apprentissage*) atendendo à *Direction de l'enseignement à la maison* (`DEM`), mantendo todos os registros socráticos individuais `R0` voláteis e privados.
+2. **Permanência Arquivística e Depósito Legal (*Bibliothèque et Archives nationales du Québec — BAnQ*):** Volumes de Camada 3 de 300 anos atendem às normas livres de ácido da *BAnQ* (`ISO 9706`, `pH 7.500–8.500 mpH`) para depósito legal voluntário, enquanto livros mortais de Camada 2 exibem avisos explícitos de consentimento.
+3. **Rastreabilidade Metrológica (*Conseil national de recherches Canada — CNRC / INM*):** Padrões primários regionais $R_4$ rastreiam-se diretamente ao *CNRC* (*Institut national de métrologie*), propagando exatidão `<= 50 bp` às bancadas de bairro.
+4. **Minimização de Dados de Estudantes (*Loi 25* — *Loi sur la protection des renseignements personnels*):** Sessões *Socratic Tutor* apenas em RAM `R0` e destruição sem inspeção no Hidropulper Cego superam estruturalmente as exigências da *Loi 25* de privacidade por padrão e direito ao esquecimento.
+5. **Estado da Técnica Defensivo e `FPIC` Indígena Anti-Biopirataria (*OPIC / CIPO* e *UNDRIP / Loi 15*):** Publicações datadas de *Prior Art* (`Planetary Lighthouse`) bloqueiam apropriação por patentes perante o *OPIC* (*Office de la propriété intellectuelle du Canada*), enquanto `AncestralBiopiracyAirGapVaultIntent` protege a soberania `FPIC`/`OCAP®` sem exportar saberes sagrados.
+
+---
+
+## 7. Seis Runbooks Reais de Laboratório, Investigação e Encadernação (`LAB-01`..`LAB-06`)
+
+| Código | Gatilho de Campo | Resposta Determinística do Protocolo |
+| :--- | :--- | :--- |
+| **`LAB-01`** | **Deriva de Calibração Excede `50 bp` no Meio do Ensaio** | Conferência em peso-padrão ou tampão de pH calcula `D_bp > 50` (ex.: `68 bp`). A Camada 4 bloqueia a ingestão (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`) e abre rotina guiada de recalibração de 10 minutos antes de vincular novas medições ao CID do ensaio. |
+| **`LAB-02`** | **Ensaio de Alto Destaque Produz Resultado Nulo ou Negativo (`p >= 100 bp`)** | Após $N \ge 3$ nós confirmarem ausência de efeito significativo (`pValueBp = 3400`), `col-commonsd` publica o resultado nulo com destaque pleno (`10.000 bp`) na Biblioteca de Alexandria e no `Almanac`, poupando bacias irmãs de repetir o impasse. |
+| **`LAB-03`** | **Proposta de Patógeno de Uso Duplo, Gene-Drive ou Química Armamentável** | O Círculo Bicameral de Ética/Biossegurança e a Câmara dos Comuns acionam o `Protocol of Refusal` (`dualUsePathogenOrWeaponVetoActive == true`). Chaves de bancada e reagentes travam imediatamente, sem via de contorno. |
+| **`LAB-04`** | **Pai, Mãe ou Zelador Exige Transcrição Privada do *Socratic Tutor* de um Adolescente** | A Camada 4 impõe `studentQueryR0PrivateVerified == true` e `zeroNodeOrPeerTranscriptPersistenceVerified == true` (fronteira `R0` de desenvolvimento do *Wayfinder*). Como as consultas existem apenas em RAM volátil e somem ao encerrar, não há histórico para entregar. |
+| **`LAB-05`** | **Tentativa de Arquivar Cartas ou Diários Camada 2 em Camada 3 sem Consentimento** | O portão de Consentimento em Segunda Camada (`secondLayerConsentAndReviewBeforePromotionRequired == true`) bloqueia a impressão arquivística. Se o autor vivo ou o testamento vital *Hearthstone* acionar destruição, os papéis entram no Hidropulper Cego (`<= 60 s`) e retornam limpos como polpa anônima de Camada 1. |
+| **`LAB-06`** | **Empresa Externa Tenta Patentear Descoberta Botânica ou Ferramenta Comunitária** | `AncestralBiopiracyAirGapVaultIntent` mantém linhagens ancestrais estritamente *air-gapped* enquanto `col-commonsd` emite provas criptográficas de *Prior Art* (`Planetary Lighthouse` / `SISGEN` / `INPI Art. 11` / `OPIC`), invalidando reivindicações de novidade patenteária. |

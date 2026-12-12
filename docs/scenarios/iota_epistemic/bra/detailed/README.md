@@ -42,3 +42,16 @@ O Cenário Iota (`SCN-IOTA-EPISTEMIC`) é a espinha dorsal científica, metroló
 * **Invariante Estrita de Inteiros SI de 64 Bits no Fio:** Todas as grandezas utilizam inteiros assinados de 64 bits (`int64_t`) em unidades SI canônicas ou pontos-base (`mg`, `mm`, `cm3`, `mK`, `mpH`, `mW`, `cB`, `ms`, `s`, `bp`). Tipos de ponto flutuante são rejeitados na ingestão da Camada 6 (`ERR_FLOAT_PROHIBITED`).
 * **Trava de Deriva Metrológica $\le 50\,\mathrm{bp}$ (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`):** Observações de sensores experimentais são bloqueadas de entrar em um `ReplicationDatasetAttestation` se `instrumentCalibrationDriftMaxBp > 50` ($> 0{,}5\%$).
 * **Replicação $N \ge 3$ & Paridade de Resultados Nulos (`ERR_INSUFFICIENT_REPLICATION_NODES`):** Constantes ontológicas em `https://w3id.org/collective/v1/` não podem ser modificadas a menos que `independentReplicationNodeCountN >= 3` e `nullResultPublicationParityVerified == true`.
+
+---
+
+## 4. Índice de Artefatos de Engenharia `v3.5`
+
+| Módulo | Seção `v3.5` | Artefatos Canônicos e Invariantes |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `MetrologyDriftAndReplicationLedgerV50`, `SocraticInquiryAndThreeTierPaperLedgerV50`, `iota:MetrologySocraticAndPaperShape` (`instrumentCalibrationDriftMaxBp <= 50`, `independentReplicationNodeCountN >= 3`, `studentQueryR0PrivateVerified == true`, `blindPulperCycleMaxSec <= 60`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §4 | `MetrologyCalibrationAndNullParityAuditIntent`, `SocraticInquiryAndBlindPulperAuditIntent` (`@vocab: null`, SI inteiro 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console offline E-Ink/HTML5 `/l6/iota/epistemic-bench-console` para deriva metrológica, paridade nula $N \ge 3$, privacidade `R0` do *Socratic Tutor* e Hidropulper Cego |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Prova inteira 64 bits de deriva metrológica (`<= 50 bp`), ponderação de paridade nula $N \ge 3$ (`10.000 bp`) e invariantes de Consentimento em Segunda Camada / não-persistência `R0` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `IotaMetrologyReplicationAndThreeTierPaperProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | BOM de Hardware Estágio I Laboratório/Alexandria/Encadernação, Carapaça do Québec (`FR-CA`) `LIP`/`DEM`/`BAnQ`/`CNRC`/`Loi 25`/`OPIC`/`FPIC` e 6 Runbooks (`LAB-01`..`LAB-06`) |

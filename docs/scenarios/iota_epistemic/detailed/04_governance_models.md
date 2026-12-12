@@ -66,3 +66,35 @@ When an `IotaEpistemicMetrologyAndReplicationNode` or `IotaAlexandriaCommonsAndR
 | **Gate 4: Zero-Retention Audit of $R_0$ Student Inquiry Transcripts & `BBS+` Export** | Storage audit confirms `retainedR0StudentInquiryTranscriptsCount == 0`, and researchers/librarians export portable `BBS+` credentials (`Scenario Kappa`). |
 | **Gate 5: Layer 3 Thermodynamic Ledger Settlement to Zero & Boundary Release** | All Layer 3 `BCC` and $\lambda_{\mathrm{ERC}}$ balances settle to `0`, releasing the `4,500 cB` `EnvelopingBoundaryLeaseV50`. |
 | **Gate 6: Layer 7 Literature/Prior-Art API Teardown & `< 100 ms` `col-kmsd` Zeroization** | All external Layer 7 ingestion sockets close ($\Phi_t = 0$), and `col-kmsd` zeroizes hardware enclave keys in `< 100 ms`. |
+
+---
+
+## 5. `v3.5` Integer Metrology Drift, $N \ge 3$ Null-Result Parity & Epistemic Privacy Proofs
+
+All `Scenario Iota` calibration gates, multi-node replication canonizations, and learner/paper privacy guarantees execute in exact 64-bit signed integer arithmetic (`0` floats) so independent watershed labs verify identical hashes without floating-point divergence.
+
+### 5.1 Integer Metrology Calibration Drift Gate (`instrumentCalibrationDriftMaxBp <= 50`)
+
+Let $m_{\text{ref}}$ (`referenceValueMg`, or canonical integer reference in `mpH` / `mK`) be the certified primary/secondary reference standard, and let $m_{\text{obs}}$ (`observedValueMg`) be the bench instrument's reading. To ensure rounding never hides excessive drift, relative drift in basis points ($10\,000\text{ bp} = 100\%$) uses **ceiling integer division**:
+
+$$D_{\text{bp}} = \left\lceil \frac{|m_{\text{obs}} - m_{\text{ref}}| \times 10\,000}{m_{\text{ref}}} \right\rceil = \left\lfloor \frac{|m_{\text{obs}} - m_{\text{ref}}| \times 10\,000 + m_{\text{ref}} - 1}{m_{\text{ref}}} \right\rfloor \le 50$$
+
+**Worked Verification (`oiml-f1-100g-004`, $m_{\text{ref}} = 100\,000\text{ mg}$):**
+- **Passing bench check:** $m_{\text{obs}} = 100\,032\text{ mg} \implies |m_{\text{obs}} - m_{\text{ref}}| = 32\text{ mg}$. Ceiling division: $\lfloor (32 \times 10\,000 + 99\,999) / 100\,000 \rfloor = \lfloor 419\,999 / 100\,000 \rfloor = 4\text{ bp}$ (or floor `3 bp`; both $\le 50\text{ bp}$). Result: **PASS** — unlocks `datasetIngestionCleared = true`.
+- **Failing bench check (`LAB-01`):** $m_{\text{obs}} = 100\,680\text{ mg} \implies |m_{\text{obs}} - m_{\text{ref}}| = 680\text{ mg} \implies D_{\text{bp}} = 68\text{ bp} > 50\text{ bp}$. Result: **BLOCK** (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`) — diverts directly to a 10-minute recalibration routine.
+
+### 5.2 $N \ge 3$ Replication & 100% Null-Result Publication Parity Proof
+
+Let $N$ (`independentReplicationNodeCountN`) be the count of geographically distinct nodes running a pre-registered protocol with $D_{\text{bp}} \le 50$. Ontological parameter updates to `https://w3id.org/collective/v1/` require $N \ge 3$ and $p_{\text{bp}} < 100$, whereas publication prominence weight $W_{\text{pub}}$ in the Alexandria Commons and `Almanac` is strictly invariant to outcome polarity:
+
+$$W_{\text{pub}}(p_{\text{bp}} < 100) \equiv W_{\text{pub}}(p_{\text{bp}} \ge 100) \equiv 10\,000\text{ bp} \qquad \forall N \ge 3$$
+
+Thus a 3-node null trial (`pValueBp = 3400 >= 100`, e.g., proving a proposed biochar blend yielded zero crop improvement in acidic clay) is canonized at full `10,000 bp` visibility so sister watersheds never waste a season repeating the failed hypothesis (`LAB-02`).
+
+### 5.3 Constitutional Privacy & Second-Layer Consent Invariant (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`)
+
+Let $\mathcal{Q}(R_0)$ be a learner's private *Socratic Tutor* inquiry stream (including youth under *Wayfinder*) and $\mathcal{P}_2$ be any Tier-2 mortal paper artifact (love letters, personal journals, outdated manuals). Layer 4 enforces:
+
+$$\text{Persist}_{R_1..R_5}(\mathcal{Q}(R_0)) = \emptyset \quad \wedge \quad \text{Promote}(\mathcal{P}_2 \to \mathcal{P}_3) \implies \text{SecondLayerConsent}(\text{Authors} \cup \text{Subjects}) = \text{true}$$
+
+Any attempt by a parent, steward, or assembly to read `R0` Socratic logs or promote Tier-2 personal papers without active Second-Layer Consent triggers an immediate Layer 4 rejection (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`, see `LAB-04` and `LAB-05`).

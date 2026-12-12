@@ -42,3 +42,16 @@ Scenario Iota (`SCN-IOTA-EPISTEMIC`) is the scientific, metrological, pedagogica
 * **Strict 64-Bit Integer SI Wire Invariant:** All quantities use 64-bit signed integers (`int64_t`) in canonical SI / basis-point units (`mg`, `mm`, `cm3`, `mK`, `mpH`, `mW`, `cB`, `ms`, `s`, `bp`). Floating-point types are rejected at Layer 6 ingestion (`ERR_FLOAT_PROHIBITED`).
 * **$\le 50\,\mathrm{bp}$ Metrology Drift Gate (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`):** Experimental sensor observations are blocked from entering a `ReplicationDatasetAttestation` if `instrumentCalibrationDriftMaxBp > 50` ($> 0.5\%$).
 * **$N \ge 3$ Replication & Null-Result Parity (`ERR_INSUFFICIENT_REPLICATION_NODES`):** Ontological constants in `https://w3id.org/collective/v1/` cannot be modified unless `independentReplicationNodeCountN >= 3` and `nullResultPublicationParityVerified == true`.
+
+---
+
+## 4. `v3.5` Deep-Dive Engineering Artifacts Index
+
+| Module | `v3.5` Section | Canonical Artifacts & Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `MetrologyDriftAndReplicationLedgerV50`, `SocraticInquiryAndThreeTierPaperLedgerV50`, `iota:MetrologySocraticAndPaperShape` (`instrumentCalibrationDriftMaxBp <= 50`, `independentReplicationNodeCountN >= 3`, `studentQueryR0PrivateVerified == true`, `blindPulperCycleMaxSec <= 60`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §4 | `MetrologyCalibrationAndNullParityAuditIntent`, `SocraticInquiryAndBlindPulperAuditIntent` (`@vocab: null`, 64-bit integer SI, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | `/l6/iota/epistemic-bench-console` offline E-Ink/HTML5 metrology drift, $N \ge 3$ null parity, *Socratic Tutor* `R0` privacy & Blind Hydropulper bench console |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer metrology drift proof (`<= 50 bp`), $N \ge 3$ null-result parity weighting (`10,000 bp`), and Second-Layer Consent / `R0` non-persistence invariants |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `IotaMetrologyReplicationAndThreeTierPaperProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Stage I Lab/Alexandria/Bindery Hardware BOM, Québec (`FR-CA`) `LIP`/`DEM`/`BAnQ`/`CNRC`/`Loi 25`/`OPIC`/`FPIC` Carapace, and 6 Field Runbooks (`LAB-01`..`LAB-06`) |

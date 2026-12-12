@@ -53,3 +53,41 @@ Avant de canoniser une mise à jour empirique d'un paramètre partagé dans les 
 | [ COSIGNER AVEC CLES MATERIELLES POUR METTRE A JOUR BIBLIOTHEQUES ET PHARE ] |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Hors Ligne de Métrologie, Socratic Tutor et Atelier Papier `v3.5` (`/l6/iota/epistemic-bench-console`)
+
+Conçue en E-Ink/HTML5 sans dépendance externe pour les laboratoires humides, salles de lecture et ateliers de papier chiffon, `/l6/iota/epistemic-bench-console` réunit l'étalonnage empirique public et la parité des résultats nuls $N \ge 3$ avec la confidentialité volatile `R0` du *Socratic Tutor* et le recyclage anonyme au Pulpeur Aveugle.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/iota/epistemic-bench-console           [E-INK HORS LIGNE | SI ENTIER]    |
++------------------------------------------------------------------------------+
+| DOMAINE A : PORTE DE DERIVE METROLOGIQUE & PARITE NULLE N >= 3               |
+|  Essai ID : iota-trial-watershed-biochar-114 Etalon  : cnrc-f1-100g-004      |
+|  Ref / Obs: 100000 mg / 100032 mg            Derive  : 3 bp (<= 50 bp OK)    |
+|  Cohorte N: 3 noeuds independants (>= 3 OK)  Valeur-p: 3400 bp (RESULT. NUL) |
+|  Parite   : nullResultPublicationParityVerified = TRUE (Poids : 10000 bp)    |
+|  Biosec.  : dualUsePathogenOrWeaponVetoActive = TRUE   CoffreAirGap : PRET   |
+|  Classe   : MetrologyDriftAndReplicationLedgerV50                            |
++------------------------------------------------------------------------------+
+| DOMAINE B : SOCRATIC TUTOR (R0 PRIVE) & PAPIER 3 NIVEAUX / PULPEUR AVEUGLE   |
+|  Methode  : socraticInquiryOverDirectAnswersEnforced = TRUE (0 reponse prete)|
+|  Mentors  : aiTeachingOrMentorReplacementForbidden = TRUE  (Humain d'abord)  |
+|  Simulate.: oasisSingleGodToolMythRejected = TRUE (Zero / L7 Libre d'abord)  |
+|  ViePrivee: studentQueryR0PrivateVerified = TRUE | 0 Transcription sur Noeud |
+|  NiveauPap: TIER_3_ARCHIVAL_300YR_RAG_PAPER  pH: 8100 mpH | Chlore : 0 mg    |
+|  Consent. : secondLayerConsentAndReviewBeforePromotionRequired = TRUE        |
+|  Pulpeur  : zeroInspectionPrivatePaperPulpingVerified = TRUE (48 s <= 60 s)  |
+|  Classe   : SocraticInquiryAndThreeTierPaperLedgerV50                        |
++------------------------------------------------------------------------------+
+| [1] Emettre MetrologyCalibrationAndNullParityAuditIntent [2] Etalonner       |
+| [3] Emettre SocraticInquiryAndBlindPulperAuditIntent     [4] Pont Guildmark  |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariants Rigides d'Interface
+- **Parité Visuelle Stricte des Résultats Nuls :** Les cohortes positives (`pValueBp < 100`) et nulles/négatives (`pValueBp >= 100`) s'affichent avec une typographie, un emplacement et un poids `Almanac` identiques (`10000 bp`), supprimant le biais de tiroir à la source.
+- **Tampon Socratic Tutor Volatile Sans Persistance :** La vue `/l6/iota/socratic-tutor` s'exécute exclusivement en mémoire volatile `R0` ; fermer l'onglet ou verrouiller la liseuse E-Ink efface immédiatement le tampon sans aucune écriture sur le nœud ni chez les pairs (`zeroNodeOrPeerTranscriptPersistenceVerified == true`).
+- **Mode Pulpeur Non Observé :** La station du Pulpeur Aveugle ne comporte qu'un interrupteur mécanique et un minuteur `< 60 s`—aucune caméra, aucun lecteur NFC/code-barres et aucune invite d'authentification.

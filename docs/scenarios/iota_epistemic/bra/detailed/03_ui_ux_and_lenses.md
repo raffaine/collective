@@ -51,3 +51,41 @@ Antes de canonizar uma atualização empírica de parâmetro nas **Três Bibliot
 | [ CO-ASSINAR COM CHAVES FÍSICAS PARA ATUALIZAR BIBLIOTECAS E PUBLICAR ARTE ] |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Offline de Metrologia, Socratic Tutor e Bancada de Papel `v3.5` (`/l6/iota/epistemic-bench-console`)
+
+Construído como console E-Ink/HTML5 sem dependências externas para laboratórios, salas de leitura e oficinas de papel de trapo, o `/l6/iota/epistemic-bench-console` combina calibração empírica pública e paridade de resultados nulos $N \ge 3$ com a privacidade volátil `R0` do *Socratic Tutor* e o descarte anônimo no Hidropulper Cego.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/iota/epistemic-bench-console           [E-INK OFFLINE | SI INTEIRO]      |
++------------------------------------------------------------------------------+
+| DOMINIO A: PORTAO DE DERIVA METROLOGICA & PARIDADE NULA N >= 3               |
+|  Ensaio ID: iota-trial-watershed-biochar-114 Padrao  : inmetro-f1-100g-004   |
+|  Ref / Obs: 100000 mg / 100032 mg            Deriva  : 3 bp (<= 50 bp OK)    |
+|  Coorte N : 3 nos independentes (>= 3 OK)    Valor-p : 3400 bp (RESULT. NULO)|
+|  Paridade : nullResultPublicationParityVerified = TRUE (Peso: 10000 bp)      |
+|  Biosseg. : dualUsePathogenOrWeaponVetoActive = TRUE   CofreAirGap: PRONTO   |
+|  Classe   : MetrologyDriftAndReplicationLedgerV50                            |
++------------------------------------------------------------------------------+
+| DOMINIO B: SOCRATIC TUTOR (R0 PRIVADO) & PAPEL 3 CAMADAS / HIDROPULPER CEGO  |
+|  Guia     : socraticInquiryOverDirectAnswersEnforced = TRUE (0 atalho facil) |
+|  Mentores : aiTeachingOrMentorReplacementForbidden = TRUE  (Humano Primeiro) |
+|  Simulador: oasisSingleGodToolMythRejected = TRUE (Zero / L7 OSS Primeiro)   |
+|  Privacid.: studentQueryR0PrivateVerified = TRUE | 0 Transcricoes no No      |
+|  CamadaPap: TIER_3_ARCHIVAL_300YR_RAG_PAPER  pH: 8100 mpH | Cloro: 0 mg      |
+|  Consent. : secondLayerConsentAndReviewBeforePromotionRequired = TRUE        |
+|  Pulper   : zeroInspectionPrivatePaperPulpingVerified = TRUE (48 s <= 60 s)  |
+|  Classe   : SocraticInquiryAndThreeTierPaperLedgerV50                        |
++------------------------------------------------------------------------------+
+| [1] Emitir MetrologyCalibrationAndNullParityAuditIntent [2] Calibrar Padrao  |
+| [3] Emitir SocraticInquiryAndBlindPulperAuditIntent     [4] Ponte Guildmark  |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariantes Rígidos de Interface
+- **Paridade Visual Estrita de Resultados Nulos:** Coortes positivas (`pValueBp < 100`) e nulas/negativas (`pValueBp >= 100`) são exibidas com tipografia, posição e peso de difusão idênticos (`10000 bp`) no `Almanac`, eliminando o viés de engavetamento diretamente na interface.
+- **Buffer Volátil sem Persistência do Socratic Tutor:** A visão `/l6/iota/socratic-tutor` roda exclusivamente em memória volátil `R0`; fechar a aba ou bloquear o leitor E-Ink zera imediatamente o histórico de perguntas sem gravar um único byte no armazenamento do nó ou em pares (`zeroNodeOrPeerTranscriptPersistenceVerified == true`).
+- **Modo Pulper Não Observado:** A estação do Hidropulper Cego expõe apenas chave mecânica de partida e temporizador `< 60 s`—sem câmera, sem leitor NFC/código de barras e sem tela de identificação.

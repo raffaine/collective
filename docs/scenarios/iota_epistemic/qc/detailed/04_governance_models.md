@@ -67,3 +67,35 @@ Lorsqu'un `IotaEpistemicMetrologyAndReplicationNode` ou `IotaAlexandriaCommonsAn
 | **Portail 4 : Audit de non-rétention des transcriptions d'enquête en $R_0$ et exportation `BBS+`** | L'audit du stockage confirme `retainedR0StudentInquiryTranscriptsCount == 0`, et les chercheurs et bibliothécaires exportent leurs justificatifs portables `BBS+` (`Scénario Kappa`). |
 | **Portail 5 : Règlement à zéro du Grand Livre Thermodynamique de Couche 3 et libération du bail** | Tous les soldes `BCC` et $\lambda_{\mathrm{ERC}}$ de Couche 3 sont soldés à `0`, libérant l'`EnvelopingBoundaryLeaseV50` à `4 500 cB`. |
 | **Portail 6 : Fermeture des API de revues et d'état de la technique Couche 7 et mise à zéro `col-kmsd` en `< 100 ms`** | Tous les connecteurs externes d'ingestion de revues et de dépôt d'état de la technique se ferment ($\Phi_t = 0\text{ CAD}$), et `col-kmsd` efface en matériel les clés d'enclave en `< 100 ms`. |
+
+---
+
+## 5. Preuves Entières de Dérive Métrologique, Parité des Résultats Nuls $N \ge 3$ et Confidentialité Épistémique `v3.5`
+
+Toutes les portes d'étalonnage, canonisations de réplication multi-nœuds et garanties de confidentialité des apprenants et papiers du `Scenario Iota` s'exécutent en arithmétique entière exacte 64 bits signée (`0` flottant), assurant des empreintes identiques d'un laboratoire de bassin versant à l'autre.
+
+### 5.1 Porte Entière de Dérive d'Étalonnage Métrologique (`instrumentCalibrationDriftMaxBp <= 50`)
+
+Soit $m_{\text{ref}}$ (`referenceValueMg`, ou étalon entier canonique en `mpH` / `mK`) l'étalon primaire/secondaire certifié, et soit $m_{\text{obs}}$ (`observedValueMg`) la lecture de l'instrument de paillasse. Afin qu'aucun arrondi ne masque une dérive excessive, la dérive relative en points de base ($10\,000\text{ bp} = 100\%$) utilise la **division entière par excès** :
+
+$$D_{\text{bp}} = \left\lceil \frac{|m_{\text{obs}} - m_{\text{ref}}| \times 10\,000}{m_{\text{ref}}} \right\rceil = \left\lfloor \frac{|m_{\text{obs}} - m_{\text{ref}}| \times 10\,000 + m_{\text{ref}} - 1}{m_{\text{ref}}} \right\rfloor \le 50$$
+
+**Vérification Appliquée (`cnrc-f1-100g-004`, $m_{\text{ref}} = 100\,000\text{ mg}$) :**
+- **Contrôle conforme :** $m_{\text{obs}} = 100\,032\text{ mg} \implies |m_{\text{obs}} - m_{\text{ref}}| = 32\text{ mg}$. Division par excès : $\lfloor (32 \times 10\,000 + 99\,999) / 100\,000 \rfloor = \lfloor 419\,999 / 100\,000 \rfloor = 4\text{ bp}$ (ou plancher `3 bp` ; tous deux $\le 50\text{ bp}$). Résultat : **CONFORME** — débloque `datasetIngestionCleared = true`.
+- **Contrôle bloqué (`LAB-01`) :** $m_{\text{obs}} = 100\,680\text{ mg} \implies |m_{\text{obs}} - m_{\text{ref}}| = 680\text{ mg} \implies D_{\text{bp}} = 68\text{ bp} > 50\text{ bp}$. Résultat : **BLOQUÉ** (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`) — redirige immédiatement vers un réétalonnage de 10 minutes.
+
+### 5.2 Preuve de Réplication $N \ge 3$ et Parité à 100 % des Résultats Nuls
+
+Soit $N$ (`independentReplicationNodeCountN`) le nombre de nœuds géographiquement distincts exécutant un protocole préenregistré avec $D_{\text{bp}} \le 50$. La mise à jour des paramètres ontologiques de `https://w3id.org/collective/v1/` exige $N \ge 3$ et $p_{\text{bp}} < 100$, tandis que le poids de mise en avant $W_{\text{pub}}$ dans la Bibliothèque d'Alexandrie et `Almanac` est strictement invariant à la polarité du résultat :
+
+$$W_{\text{pub}}(p_{\text{bp}} < 100) \equiv W_{\text{pub}}(p_{\text{bp}} \ge 100) \equiv 10\,000\text{ bp} \qquad \forall N \ge 3$$
+
+Ainsi, un essai nul répliqué sur 3 nœuds (`pValueBp = 3400 >= 100`, par exemple démontrant qu'un mélange de biochar n'améliore pas le rendement en argile acide) est canonisé avec une visibilité pleine de `10 000 bp`, évitant aux bassins voisins de gaspiller une saison (`LAB-02`).
+
+### 5.3 Invariant Constitutionnel de Confidentialité et Consentement de Deuxième Couche (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`)
+
+Soit $\mathcal{Q}(R_0)$ le flux privé de questions d'un apprenant dans *Socratic Tutor* (y compris les jeunes sous *Wayfinder*) et $\mathcal{P}_2$ tout artefact papier mortel de Niveau 2 (lettres d'amour, journaux intimes, manuels transitoires). La Couche 4 impose :
+
+$$\text{Persist}_{R_1..R_5}(\mathcal{Q}(R_0)) = \emptyset \quad \wedge \quad \text{Promote}(\mathcal{P}_2 \to \mathcal{P}_3) \implies \text{SecondLayerConsent}(\text{Authors} \cup \text{Subjects}) = \text{true}$$
+
+Toute tentative d'un parent, intendant ou assemblée de lire des journaux socratiques `R0` ou de promouvoir des papiers personnels Niveau 2 sans Consentement actif de Deuxième Couche déclenche un rejet immédiat en Couche 4 (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`, voir `LAB-04` et `LAB-05`).

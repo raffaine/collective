@@ -182,3 +182,140 @@ flowchart LR
     D["NodeDecommissionIntent (Descomissionamento Limpo de 6 Portões)\n1. Replicação >=3 Nós de Alexandria | 2. Neutralização de Reagentes\n3. Dotação Zero-Desperdício de Padrões/Livros | 4. 0 Logs R0 Estudantis e BBS+ | 5. L3=0 | 6. KMS <100ms"]
     G --> E --> D
 ```
+
+---
+
+## 5. BPMN 2.0 Executável de Metrologia, Replicação e Papel em Três Camadas `v3.5` (`IotaMetrologyReplicationAndThreeTierPaperProcess`)
+
+Este fluxo integra o portão de deriva `<= 50 bp`, a recusa de biossegurança e a publicação com paridade nula $N \ge 3$ do Domínio A à fronteira `R0` privada do *Socratic Tutor*, ao Consentimento em Segunda Camada e ao descarte anônimo `< 60 s` no Hidropulper Cego do Domínio B.
+
+### 5.1 Topologia do Processo em Mermaid
+
+```mermaid
+flowchart LR
+    S(["Inicio: Ensaio de Lab ou Pedido de Papel/Consulta"]) --> G1{"Ramo de Dominio"}
+    G1 -->|"Dominio A Lab"| A1["Validar Veto Biosseguranca & Deriva <= 50 bp"]
+    A1 --> G2{"Deriva <= 50 bp e Seguro?"}
+    G2 -->|"Nao (LAB-01/LAB-03)"| R1["Bloquear Ingestao: Recalibracao 10 min ou Protocolo de Recusa"]
+    G2 -->|"Sim"| A2["Agregar N >= 3 Nos Independentes (Paridade Positiva ou Nula)"]
+    A2 --> A3["Emitir MetrologyCalibrationAndNullParityAuditIntent (Peso 10000 bp)"]
+    G1 -->|"Dominio B Papel/Tutor"| B1["Travar Privacidade R0 Volatil & Consentimento 2a Camada"]
+    B1 --> G3{"Promover Camada 3 ou Retornar ao Circulo?"}
+    G3 -->|"Promover (Consent. OK)"| B2["Imprimir Papel Trapo 300 Anos (pH 7500..8500 mpH, 0 mg Cl)"]
+    G3 -->|"Retornar / Destruir (LAB-05)"| B3["Hidropulper Cego Nao Observado <= 60 s -> Polpa Camada 1"]
+    B2 --> B4["Emitir SocraticInquiryAndBlindPulperAuditIntent"]
+    B3 --> B4
+    A3 --> E(["Fim: Registro Verificado no Livro-Contabil"])
+    B4 --> E
+```
+
+### 5.2 BPMN 2.0 XML Executável (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="IotaMetrologyAndThreeTierPaperDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/iota#">
+
+  <bpmn:process
+      id="IotaMetrologyReplicationAndThreeTierPaperProcess"
+      name="Processo Iota de Metrologia, Replicacao e Papel em Tres Camadas"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_IotaRequest" name="Pedido de Ensaio de Laboratorio ou Papel/Consulta">
+      <bpmn:outgoing>Flow_StartToDomain</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_DomainSplit" name="Dominio A Metrologia vs Dominio B Socratic/Papel">
+      <bpmn:incoming>Flow_StartToDomain</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToMetrologyCheck</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToPaperPrivacy</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_CheckDriftAndBiosafety" name="Verificar Deriva &lt;= 50 bp e Protocolo de Recusa Biosseguranca">
+      <bpmn:incoming>Flow_ToMetrologyCheck</bpmn:incoming>
+      <bpmn:outgoing>Flow_MetrologyToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_DriftAndSafetyGate" name="Calibracao e Biosseguranca Aprovadas?">
+      <bpmn:incoming>Flow_MetrologyToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_LabBlock</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToReplication</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_RecalibrateOrVeto" name="LAB-01/LAB-03: Bloquear Ingestao, Recalibrar ou Aplicar Veto Biosseguranca">
+      <bpmn:incoming>Flow_LabBlock</bpmn:incoming>
+      <bpmn:outgoing>Flow_LabHoldEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_PublishNullParityCohort" name="Agregar N &gt;= 3 Nos e Emitir MetrologyCalibrationAndNullParityAuditIntent">
+      <bpmn:incoming>Flow_ToReplication</bpmn:incoming>
+      <bpmn:outgoing>Flow_LabDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_LockR0AndCheckConsent" name="Travar Privacidade Volatil R0 e Portao de Consentimento 2a Camada">
+      <bpmn:incoming>Flow_ToPaperPrivacy</bpmn:incoming>
+      <bpmn:outgoing>Flow_PaperToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_PaperRoute" name="Promocao Camada 3 (Consentida) vs Retorno Hidropulper Cego">
+      <bpmn:incoming>Flow_PaperToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToTier3Print</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToBlindPulper</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_PrintTier3Archival" name="Imprimir Papel de Trapo 300 Anos (pH 7500..8500 mpH, 0 mg Cloro)">
+      <bpmn:incoming>Flow_ToTier3Print</bpmn:incoming>
+      <bpmn:outgoing>Flow_Tier3ToAudit</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_BlindHydropulper" name="LAB-05: Hidropulper Cego Nao Observado (&lt;= 60 s) para Polpa Camada 1">
+      <bpmn:incoming>Flow_ToBlindPulper</bpmn:incoming>
+      <bpmn:outgoing>Flow_PulperToAudit</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EmitSocraticPulperAudit" name="Emitir SocraticInquiryAndBlindPulperAuditIntent">
+      <bpmn:incoming>Flow_Tier3ToAudit</bpmn:incoming>
+      <bpmn:incoming>Flow_PulperToAudit</bpmn:incoming>
+      <bpmn:outgoing>Flow_PaperDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_IotaVerified" name="Registro Epistemico Verificado no Livro-Contabil">
+      <bpmn:incoming>Flow_LabDone</bpmn:incoming>
+      <bpmn:incoming>Flow_PaperDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="End_IotaBlocked" name="Parada Segura (Recalibracao ou Veto Biosseguranca)">
+      <bpmn:incoming>Flow_LabHoldEnd</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToDomain" sourceRef="Start_IotaRequest" targetRef="Gw_DomainSplit"/>
+    <bpmn:sequenceFlow id="Flow_ToMetrologyCheck" sourceRef="Gw_DomainSplit" targetRef="Task_CheckDriftAndBiosafety"/>
+    <bpmn:sequenceFlow id="Flow_ToPaperPrivacy" sourceRef="Gw_DomainSplit" targetRef="Task_LockR0AndCheckConsent"/>
+    <bpmn:sequenceFlow id="Flow_MetrologyToGw" sourceRef="Task_CheckDriftAndBiosafety" targetRef="Gw_DriftAndSafetyGate"/>
+    <bpmn:sequenceFlow id="Flow_LabBlock" sourceRef="Gw_DriftAndSafetyGate" targetRef="Task_RecalibrateOrVeto">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">instrumentCalibrationDriftMaxBp &gt; 50 || dualUsePathogenOrWeaponVetoActive == false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_ToReplication" sourceRef="Gw_DriftAndSafetyGate" targetRef="Task_PublishNullParityCohort">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">instrumentCalibrationDriftMaxBp &lt;= 50 &amp;&amp; independentReplicationNodeCountN &gt;= 3 &amp;&amp; dualUsePathogenOrWeaponVetoActive == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_LabHoldEnd" sourceRef="Task_RecalibrateOrVeto" targetRef="End_IotaBlocked"/>
+    <bpmn:sequenceFlow id="Flow_LabDone" sourceRef="Task_PublishNullParityCohort" targetRef="End_IotaVerified"/>
+    <bpmn:sequenceFlow id="Flow_PaperToGw" sourceRef="Task_LockR0AndCheckConsent" targetRef="Gw_PaperRoute"/>
+    <bpmn:sequenceFlow id="Flow_ToTier3Print" sourceRef="Gw_PaperRoute" targetRef="Task_PrintTier3Archival">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">secondLayerConsentAndReviewBeforePromotionRequired == true &amp;&amp; chlorineBleachMassMg == 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_ToBlindPulper" sourceRef="Gw_PaperRoute" targetRef="Task_BlindHydropulper">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">zeroInspectionPrivatePaperPulpingVerified == true &amp;&amp; blindPulperCycleMaxSec &lt;= 60</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_Tier3ToAudit" sourceRef="Task_PrintTier3Archival" targetRef="Task_EmitSocraticPulperAudit"/>
+    <bpmn:sequenceFlow id="Flow_PulperToAudit" sourceRef="Task_BlindHydropulper" targetRef="Task_EmitSocraticPulperAudit"/>
+    <bpmn:sequenceFlow id="Flow_PaperDone" sourceRef="Task_EmitSocraticPulperAudit" targetRef="End_IotaVerified"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

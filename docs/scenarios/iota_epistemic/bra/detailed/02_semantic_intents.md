@@ -516,3 +516,93 @@ Toda intenção emitida por `IotaEpistemicMetrologyAndReplicationNode` (Domínio
   }
 }
 ```
+
+---
+
+## 4. Intenções Semânticas em Mundo Fechado `v3.5` (`MetrologyCalibrationAndNullParityAuditIntent` e `SocraticInquiryAndBlindPulperAuditIntent`)
+
+Ambas as intenções `v3.5` impõem semântica estrita em mundo fechado (`@vocab: null`) e unidades SI inteiras de 64 bits (`floats == []`), certificando a integridade metrológica/replicativa ao lado da investigação *Socratic Tutor* privada em `R0` e da reciclagem anônima no Hidropulper Cego.
+
+### 4.1 `MetrologyCalibrationAndNullParityAuditIntent`
+
+Emitida antes de admitir observações de laboratório ou campo em uma coorte $N \ge 3$ e ao publicar resultados convergentes positivos ou nulos/negativos nas Três Bibliotecas Soberanas e no `Almanac`.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "iota": "https://w3id.org/collective/v1/iota#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "iota:intentName", "@type": "xsd:string" },
+    "trialRegistryId": { "@id": "iota:trialRegistryId", "@type": "xsd:string" },
+    "referenceValueMg": { "@id": "iota:referenceValueMg", "@type": "xsd:integer" },
+    "observedValueMg": { "@id": "iota:observedValueMg", "@type": "xsd:integer" },
+    "instrumentCalibrationDriftMaxBp": { "@id": "iota:instrumentCalibrationDriftMaxBp", "@type": "xsd:integer" },
+    "independentReplicationNodeCountN": { "@id": "iota:independentReplicationNodeCountN", "@type": "xsd:integer" },
+    "pValueBp": { "@id": "iota:pValueBp", "@type": "xsd:integer" },
+    "nullResultPublicationParityVerified": { "@id": "iota:nullResultPublicationParityVerified", "@type": "xsd:boolean" },
+    "publicationProminenceWeightBp": { "@id": "iota:publicationProminenceWeightBp", "@type": "xsd:integer" },
+    "dualUsePathogenOrWeaponVetoActive": { "@id": "iota:dualUsePathogenOrWeaponVetoActive", "@type": "xsd:boolean" },
+    "datasetIngestionCleared": { "@id": "iota:datasetIngestionCleared", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "iota:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:iota:intent:metrology-audit-2026-114",
+  "type": "iota:MetrologyCalibrationAndNullParityAuditIntent",
+  "intentName": "MetrologyCalibrationAndNullParityAuditIntent",
+  "trialRegistryId": "iota-trial-watershed-biochar-114",
+  "referenceValueMg": 100000,
+  "observedValueMg": 100032,
+  "instrumentCalibrationDriftMaxBp": 3,
+  "independentReplicationNodeCountN": 3,
+  "pValueBp": 3400,
+  "nullResultPublicationParityVerified": true,
+  "publicationProminenceWeightBp": 10000,
+  "dualUsePathogenOrWeaponVetoActive": true,
+  "datasetIngestionCleared": true,
+  "issuedEpochSec": 1796952000
+}
+```
+
+### 4.2 `SocraticInquiryAndBlindPulperAuditIntent`
+
+Emitida para verificar a fronteira volátil `R0` de uma sessão do *Socratic Tutor*, o roteamento de simuladores de domínio e o Consentimento em Segunda Camada ou descarte `< 60 s` no Hidropulper Cego sem persistir uma única palavra das consultas privadas ou folhas trituradas.
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "iota": "https://w3id.org/collective/v1/iota#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "iota:intentName", "@type": "xsd:string" },
+    "sessionAuditId": { "@id": "iota:sessionAuditId", "@type": "xsd:string" },
+    "socraticInquiryOverDirectAnswersEnforced": { "@id": "iota:socraticInquiryOverDirectAnswersEnforced", "@type": "xsd:boolean" },
+    "aiTeachingOrMentorReplacementForbidden": { "@id": "iota:aiTeachingOrMentorReplacementForbidden", "@type": "xsd:boolean" },
+    "oasisSingleGodToolMythRejected": { "@id": "iota:oasisSingleGodToolMythRejected", "@type": "xsd:boolean" },
+    "l7OpenSourceAndFreeToolPreferenceEnforced": { "@id": "iota:l7OpenSourceAndFreeToolPreferenceEnforced", "@type": "xsd:boolean" },
+    "studentQueryR0PrivateVerified": { "@id": "iota:studentQueryR0PrivateVerified", "@type": "xsd:boolean" },
+    "zeroNodeOrPeerTranscriptPersistenceVerified": { "@id": "iota:zeroNodeOrPeerTranscriptPersistenceVerified", "@type": "xsd:boolean" },
+    "secondLayerConsentAndReviewBeforePromotionRequired": { "@id": "iota:secondLayerConsentAndReviewBeforePromotionRequired", "@type": "xsd:boolean" },
+    "zeroInspectionPrivatePaperPulpingVerified": { "@id": "iota:zeroInspectionPrivatePaperPulpingVerified", "@type": "xsd:boolean" },
+    "blindPulperCycleMaxSec": { "@id": "iota:blindPulperCycleMaxSec", "@type": "xsd:integer" },
+    "issuedEpochSec": { "@id": "iota:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:iota:intent:socratic-pulper-audit-2026-208",
+  "type": "iota:SocraticInquiryAndBlindPulperAuditIntent",
+  "intentName": "SocraticInquiryAndBlindPulperAuditIntent",
+  "sessionAuditId": "socratic-pulper-check-208",
+  "socraticInquiryOverDirectAnswersEnforced": true,
+  "aiTeachingOrMentorReplacementForbidden": true,
+  "oasisSingleGodToolMythRejected": true,
+  "l7OpenSourceAndFreeToolPreferenceEnforced": true,
+  "studentQueryR0PrivateVerified": true,
+  "zeroNodeOrPeerTranscriptPersistenceVerified": true,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "blindPulperCycleMaxSec": 48,
+  "issuedEpochSec": 1796952300
+}
+```

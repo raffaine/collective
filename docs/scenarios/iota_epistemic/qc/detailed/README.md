@@ -43,3 +43,16 @@ Le Scénario Iota (`SCN-IOTA-EPISTEMIC`) forme l'épine dorsale scientifique, m�
 * **Invariant filaire strict SI entier 64 bits :** Toutes les quantités utilisent des entiers signés 64 bits (`int64_t`) dans les unités SI ou points de base canoniques (`mg`, `mm`, `cm3`, `mK`, `mpH`, `mW`, `cB`, `ms`, `s`, `bp`). Les types à virgule flottante sont rejetés dès l'ingestion en Couche 6 (`ERR_FLOAT_PROHIBITED`).
 * **Porte de dérive métrologique $\le 50\,\mathrm{bp}$ (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`) :** Les observations de capteurs expérimentaux sont bloquées avant d'entrer dans une `ReplicationDatasetAttestation` si `instrumentCalibrationDriftMaxBp > 50` ($> 0,5\,\%$).
 * **Réplication $N \ge 3$ et parité des résultats nuls (`ERR_INSUFFICIENT_REPLICATION_NODES`) :** Les constantes ontologiques dans `https://w3id.org/collective/v1/` ne peuvent être modifiées à moins que `independentReplicationNodeCountN >= 3` et `nullResultPublicationParityVerified == true`.
+
+---
+
+## 4. Index des Artefacts d'Ingénierie `v3.5`
+
+| Module | Section `v3.5` | Artefacts Canoniques et Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `MetrologyDriftAndReplicationLedgerV50`, `SocraticInquiryAndThreeTierPaperLedgerV50`, `iota:MetrologySocraticAndPaperShape` (`instrumentCalibrationDriftMaxBp <= 50`, `independentReplicationNodeCountN >= 3`, `studentQueryR0PrivateVerified == true`, `blindPulperCycleMaxSec <= 60`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §4 | `MetrologyCalibrationAndNullParityAuditIntent`, `SocraticInquiryAndBlindPulperAuditIntent` (`@vocab: null`, SI entier 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console hors ligne E-Ink/HTML5 `/l6/iota/epistemic-bench-console` pour dérive métrologique, parité nulle $N \ge 3$, confidentialité `R0` du *Socratic Tutor* et Pulpeur Aveugle |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Preuve entière 64 bits de dérive métrologique (`<= 50 bp`), pondération de parité nulle $N \ge 3$ (`10 000 bp`) et invariants de Consentement de Deuxième Couche / non-persistance `R0` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `IotaMetrologyReplicationAndThreeTierPaperProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Nomenclature Matérielle Stade I Labo/Alexandrie/Reliure, Carapace Québec (`FR-CA`) `LIP`/`DEM`/`BAnQ`/`CNRC`/`Loi 25`/`OPIC`/`CLPE` et 6 Guides Opératoires (`LAB-01`..`LAB-06`) |

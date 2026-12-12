@@ -52,3 +52,42 @@ To eliminate reliance on DRM-locked proprietary laboratory spectrometers, cloud-
 1. **Stage I — Scavenged Layer 7 Hardware (`D_t ~ 5,100 bp`):** Second-hand analytical balances, pH meters, optical microscopes, and commercial laser printers isolated from vendor clouds behind `col-gatewayd`, reading local `IPFS`/`IPLD` Kiwix/Alexandria mirrors.
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 1,600 bp`):** Open-source RISC-V / STM32 data-acquisition interfaces (`Scenario Alpha`/`Zero`) retrofitted onto analytical balances, spectrophotometers, and thermostatic calibration baths to enforce hardware $\le 50\,\mathrm{bp}$ drift gates over Modbus/USB without proprietary PC software.
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** Locally cast granite/ductile-iron vibration-isolated metrology benches (`Scenario Theta`), open-spec optical spectrometers and potentiostats (`Scenario Alpha`/`Zero`), `Scenario Theta` borosilicate 3.3 labware, and locally fabricated Hollander rag-paper beaters and Smyth-sewn bookbinding presses producing 300-year textbooks—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero external dependencies.
+
+---
+
+## 5. `v3.5` Stage I Wet-Lab Metrology, Alexandria Mirror & Three-Tier Paper Bindery Hardware BOM
+
+A neighborhood epistemic node (`R2`) bootstraps calibrated citizen science, offline *Socratic Tutor* study, and circular rag-paper publishing with durable, repairable open hardware:
+
+| Subsystem | Bootstrap Tooling & Material Spec | Verification / Safety Metric |
+| :--- | :--- | :--- |
+| **Metrology Calibration Vault** | OIML Class F1/M1 stainless reference weight set + 0.01 g analytical balance + NIST/INMETRO pH 4.00/7.00/10.00 reference buffers + PT100 ice-point bath | `instrumentCalibrationDriftMaxBp <= 50` |
+| **Open-Firmware Bench Instruments** | Open-hardware visible/UV spectrophotometer + trinocular brightfield/darkfield microscope + borosilicate glassware (`Scenario Theta`) | Reproducible CID calibration logs; `0` cloud lock-in |
+| **Offline Alexandria & Socratic Host** | Air-gapped ZFS/NVMe storage mirror (`IPFS`/`IPLD` + Kiwix/SciELO/arXiv detox bundles) + local open-weight LLM server (RAM-only `R0` sessions) + E-Ink terminals | `studentQueryR0PrivateVerified == true`; `0` persisted transcripts |
+| **Three-Tier Paper Mill & Bindery** | Tabletop Hollander rag beater (`Scenario Nu` linen/cotton + `Scenario Gamma` straw) + hardwood mould & deckle + screw standing press + Smyth sewing frame + soy/carbon inks | `chlorineBleachMassMg == 0`; Tier 3 `pH 7500..8500 mpH` |
+| **Unobserved Blind Hydropulper** | Food-grade stainless wet-pulper vat with mechanical timer switch, warm water + soda ash feed, and zero cameras/NFC/RFID readers | `zeroInspectionPrivatePaperPulpingVerified == true`; `blindPulperCycleMaxSec <= 60` |
+
+---
+
+## 6. Québec (`FR-CA`) Open-Science, Education, Archival & Anti-Biopiracy Carapace
+
+Operating in Québec under `Scenario Epsilon` (*Aegis* carapace), `Scenario Iota` aligns open inquiry, archival bookcraft, and biopiracy protection with provincial and federal law:
+
+1. **Cooperative Multi-Age Inquiry & Homeschool Alignment (*Loi sur l'instruction publique — LIP*, `RLRQ, c. I-13.3` & *Règlement sur l'enseignement à la maison*, `DEM`):** Multi-age Inquiry Circles (*Wayfinder* + *Socratic Tutor*) submit annual project summaries (`projet d'apprentissage`) fulfilling *Direction de l'enseignement à la maison* (`DEM`) equivalence requirements while keeping all individual learner `R0` Socratic logs non-persistent and private.
+2. **Archival Permanence & Cultural Deposit (*Bibliothèque et Archives nationales du Québec — BAnQ*):** Tier-3 300-year rag-paper editions meet *BAnQ* acid-free permanence norms (`ISO 9706`, `pH 7,500–8,500 mpH`) for voluntary legal deposit (*dépôt légal*), while Tier-2 mortal books carry explicit non-archival consent notices.
+3. **Metrology Traceability (*Conseil national de recherches Canada — CNRC / INM*):** Regional $R_4$ primary calibration weights and thermometers trace directly to *CNRC* (*Institut national de métrologie*) standards, cascading `<= 50 bp` accuracy to neighborhood benches.
+4. **Student & Citizen Data Minimization (*Loi 25* — *Loi sur la protection des renseignements personnels*):** Volatile-only `R0` *Socratic Tutor* sessions and zero-inspection Blind Hydropulper disposal structurally exceed Québec's *Loi 25* privacy-by-default and right-to-erasure obligations.
+5. **Defensive Prior Art & Indigenous `FPIC` Anti-Biopiracy (*OPIC / CIPO* & *UNDRIP / Loi 15*):** Timestamped `Planetary Lighthouse` prior-art disclosures block corporate patent enclosure before *OPIC* (*Office de la propriété intellectuelle du Canada*), while `AncestralBiopiracyAirGapVaultIntent` honors Inuit and First Nations `FPIC` (`OCAP®` sovereignty) without exporting sacred ecological knowledge.
+
+---
+
+## 7. Six Real-World Lab, Inquiry & Bindery Runbooks (`LAB-01`..`LAB-06`)
+
+| Code | Field Trigger | Deterministic Protocol Response |
+| :--- | :--- | :--- |
+| **`LAB-01`** | **Instrument Calibration Drift Exceeds `50 bp` Mid-Trial** | Reference weight or pH buffer check computes `D_bp > 50` (e.g., `68 bp`). Layer 4 rejects dataset admission (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`) and routes the operator to a 10-minute standard recalibration before any further observations can bind to the trial CID. |
+| **`LAB-02`** | **High-Profile Trial Produces a Null or Negative Result (`p >= 100 bp`)** | After $N \ge 3$ independent nodes confirm no significant effect (`pValueBp = 3400`), `col-commonsd` publishes the null finding at full `10,000 bp` prominence in Alexandria Commons and `Almanac`, sparing sister watersheds from repeating the dead end. |
+| **`LAB-03`** | **Dual-Use Pathogen, Gene-Drive, or Weaponizable Chemistry Proposal** | Bicameral Ethics & Biosafety Circle and Commons Chamber trigger the hard `Protocol of Refusal` (`dualUsePathogenOrWeaponVetoActive == true`). Wet-lab bench keys and reagent access lock immediately; zero override path exists. |
+| **`LAB-04`** | **Parent or Steward Demands a Teen's Private *Socratic Tutor* Transcript** | Layer 4 enforces `studentQueryR0PrivateVerified == true` and `zeroNodeOrPeerTranscriptPersistenceVerified == true` (*Wayfinder* developmental `R0` boundary). Because transcripts exist only in volatile session RAM and vanish on close, zero surveillance record exists to surrender. |
+| **`LAB-05`** | **Attempt to Archive Living Person's Tier-2 Letters or Diaries to Tier-3 Without Consent** | Second-Layer Consent gate (`secondLayerConsentAndReviewBeforePromotionRequired == true`) blocks archival printing. If the living author or a *Hearthstone* living will invokes destruction, the papers enter the unobserved Blind Hydropulper (`<= 60 s`) and return cleanly as anonymous Tier-1 slurry. |
+| **`LAB-06`** | **External Corporation Attempts to Patent Community Botanical or Tool Discovery** | `AncestralBiopiracyAirGapVaultIntent` keeps sacred Indigenous lineages strictly air-gapped while `col-commonsd` publishes zero-knowledge cryptographic `Prior Art` timestamps (`Planetary Lighthouse` / `SISGEN` / `OPIC` / `INPI`), invalidating patent novelty claims worldwide. |

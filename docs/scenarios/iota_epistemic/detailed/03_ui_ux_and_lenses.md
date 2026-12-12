@@ -51,3 +51,41 @@ Before canonizing an empirical update to a shared parameter in the **Three Sover
 | [ CO-SIGN WITH HARDWARE KEYS TO UPDATE SOVEREIGN LIBRARIES & PUBLISH ART ]   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. `v3.5` Offline Metrology, Socratic Tutor & Three-Tier Paper Bench Console (`/l6/iota/epistemic-bench-console`)
+
+Built as a zero-dependency E-Ink/HTML5 console for wet-labs, reading rooms, and rag-paper binderies, `/l6/iota/epistemic-bench-console` pairs public empirical calibration and $N \ge 3$ null-result parity with volatile-only `R0` *Socratic Tutor* privacy and unobserved Blind Hydropulper disposal.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/iota/epistemic-bench-console           [OFFLINE E-INK | ZERO-FLOAT SI]   |
++------------------------------------------------------------------------------+
+| DOMAIN A: METROLOGY DRIFT GATE & N >= 3 NULL-RESULT PARITY                   |
+|  Trial ID : iota-trial-watershed-biochar-114 Ref Std : oiml-f1-100g-004      |
+|  Ref / Obs: 100000 mg / 100032 mg            Drift   : 3 bp (<= 50 bp PASS)  |
+|  Cohort N : 3 independent nodes (>= 3 OK)    p-Value : 3400 bp (NULL RESULT) |
+|  Parity   : nullResultPublicationParityVerified = TRUE (Weight: 10000 bp)    |
+|  Biosafety: dualUsePathogenOrWeaponVetoActive = TRUE   AirGapVault: READY    |
+|  Class    : MetrologyDriftAndReplicationLedgerV50                            |
++------------------------------------------------------------------------------+
+| DOMAIN B: SOCRATIC TUTOR (R0 PRIVATE) & THREE-TIER PAPER / BLIND PULPER      |
+|  Guidance : socraticInquiryOverDirectAnswersEnforced = TRUE (0 spoon-feed)   |
+|  Mentors  : aiTeachingOrMentorReplacementForbidden = TRUE  (Human-First)     |
+|  SimBridge: oasisSingleGodToolMythRejected = TRUE (Zero / OSS-First L7)      |
+|  Privacy  : studentQueryR0PrivateVerified = TRUE | 0 Node/Peer Transcripts   |
+|  PaperTier: TIER_3_ARCHIVAL_300YR_RAG_PAPER  pH: 8100 mpH | Chlorine: 0 mg   |
+|  Consent  : secondLayerConsentAndReviewBeforePromotionRequired = TRUE        |
+|  Pulper   : zeroInspectionPrivatePaperPulpingVerified = TRUE (48 s <= 60 s)  |
+|  Class    : SocraticInquiryAndThreeTierPaperLedgerV50                        |
++------------------------------------------------------------------------------+
+| [1] Emit MetrologyCalibrationAndNullParityAuditIntent  [2] Launch Calibration|
+| [3] Emit SocraticInquiryAndBlindPulperAuditIntent      [4] Guildmark Handoff |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Hard UI Invariants
+- **Strict Null-Result Visual Parity:** Positive (`pValueBp < 100`) and null/negative (`pValueBp >= 100`) cohorts render in identical typography, placement, and `Almanac` feed weight (`10000 bp`), eliminating file-drawer bias from the interface itself.
+- **Zero-Persistence Socratic Session Buffer:** The `/l6/iota/socratic-tutor` view runs exclusively inside volatile `R0` memory; closing the tab or locking the E-Ink reader immediately zeros the inquiry buffer with zero writes to node storage or peer logs (`zeroNodeOrPeerTranscriptPersistenceVerified == true`).
+- **Unobserved Pulper Mode:** The Blind Hydropulper station provides only a mechanical start switch and `< 60 s` timer readout—no camera, no barcode/NFC scanner, and no user login prompt.

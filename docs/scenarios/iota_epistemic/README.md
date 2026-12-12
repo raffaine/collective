@@ -147,3 +147,22 @@ To guarantee that pre-registered empirical science, the **$\le 50\,\mathrm{bp}$ 
 
 * **`BIOME-12` × `NBIOME-01`/`NBIOME-02` (Ancestral Forests, Tropical Moist & *Cerrado*) — Air-Gapped Anti-Biopiracy `Prior Art` & `SISGEN` Vault (`AncestralBiopiracyAirGapVaultIntent`):** Protects traditional botanical, mycological, and oral-ecological knowledge inside strictly air-gapped, non-exportable `R0` vaults (`publicRegistryExportForbidden == true`, community-only Shamir keys). Emits solely zero-knowledge cryptographic `Prior Art` existence timestamps (`SISGEN` / Nagoya Protocol compliant) to block pharmaceutical or agritech patent enclosure without ever exposing sacred or proprietary lineages to Layer 7 or external Collective nodes.
 * **`NBIOME-11` & `NBIOME-10` (Polar Cryosphere & High-Altitude Montane) — Indigenous Cryospheric Sovereignty & Montane Seed Arks (`CryosphereSovereigntyAndMontaneSeedArkIntent`):** Couples Inuit, Sámi, and Northern First Nations `FPIC` cryosphere stewardship (`fpicAncestralOptInOnlyVerified == true`, `Scenario Phi` elder ice-knowledge parity) with passively cooled high-altitude Andean, Alpine, and Himalayan heirloom tuber/grain seed arks held under zero-patent community custody.
+
+---
+
+## 9. `v3.5` Deep-Dive Engineering Hardening — Closed-World Metrology, Socratic Tutor Privacy & Three-Tier Paper Specs
+
+To harden Wave E's scientific, pedagogical, and archival backbone alongside `Scenario Epsilon` (*Aegis* carapace) and `Scenario Pi` (*Agora* guild governance), `Scenario Iota` (`v3.5`) delivers executable, integer-safe, zero-float specifications across six coupled engineering layers:
+
+1. **Closed-World JSON-LD & SHACL Ontologies ([`01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md)):**
+   - Introduces `MetrologyDriftAndReplicationLedgerV50` (`instrumentCalibrationDriftMaxBp <= 50`, `independentReplicationNodeCountN >= 3`, `nullResultPublicationParityVerified == true`, `dualUsePathogenOrWeaponVetoActive == true`, `publicRegistryExportForbidden`) and `SocraticInquiryAndThreeTierPaperLedgerV50` (`socraticInquiryOverDirectAnswersEnforced == true`, `aiTeachingOrMentorReplacementForbidden == true`, `studentQueryR0PrivateVerified == true`, `zeroNodeOrPeerTranscriptPersistenceVerified == true`, `secondLayerConsentAndReviewBeforePromotionRequired == true`, `zeroInspectionPrivatePaperPulpingVerified == true`, `blindPulperCycleMaxSec <= 60`, `chlorineBleachMassMg == 0`), validated by `iota:MetrologySocraticAndPaperShape`.
+2. **Closed-World Semantic Intents ([`02_semantic_intents.md`](./detailed/02_semantic_intents.md)):**
+   - Adds `@vocab: null` 64-bit integer SI envelopes for `MetrologyCalibrationAndNullParityAuditIntent` and `SocraticInquiryAndBlindPulperAuditIntent` (`floats == []`).
+3. **Offline Metrology, Socratic Tutor & Paper Bench Console ([`03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md)):**
+   - Specifies `/l6/iota/epistemic-bench-console`, an E-Ink/HTML5 lab and reading-room surface displaying `<= 50 bp` calibration drift status, $N \ge 3$ positive/null replication parity, `R0`-private *Socratic Tutor* session locks, pluggable simulation routing (`Scenario Zero` / open-source-first Layer 7), and Three-Tier Paper / Blind Hydropulper `< 60 s` readiness.
+4. **Integer Metrology Drift, $N \ge 3$ Null Parity & Privacy Proofs ([`04_governance_models.md`](./detailed/04_governance_models.md)):**
+   - Formalizes exact 64-bit integer calibration drift verification (`<= 50 bp`), $N \ge 3$ cross-node convergence with `10,000 bp` equal null-result publication weight, and constitutional Second-Layer Consent / `R0` transcript non-persistence guarantees.
+5. **Executable Metrology & Three-Tier Paper BPMN 2.0 ([`05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md)):**
+   - Adds `IotaMetrologyReplicationAndThreeTierPaperProcess` (`col:zeroFloatVerified="true"`), uniting the `<= 50 bp` drift gate and $N \ge 3$ positive/null replication workflow with Second-Layer Consent promotion and unobserved `< 60 s` Blind Hydropulper disposal.
+6. **Stage I Lab/Bindery BOM, Québec Carapace & Operational Runbooks ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)):**
+   - Delivers a bootstrap metrology/Alexandria/bindery hardware BOM, the Québec (`FR-CA`) legal carapace (`LIP`/`DEM`, `BAnQ`, `CNRC`/`INM`, `Loi 25`, `OPIC`/`CIPO`, `UNDRIP`/`FPIC`), and six real-world lab & library runbooks (`LAB-01`..`LAB-06`).

@@ -341,3 +341,168 @@ flowchart LR
 4. **Stage 4 — Working-Group Ratification under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional Epistemic & Metrology Guild ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` across all **Three Sovereign Libraries** for 100% offline verification.
 5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward Substrate Drift Decompilation:** Ratified ontologies compile downward into Layer 4 BPMN guards and Layer 3 $\lambda_{\mathrm{ERC}}$ constants. Mature physical and mathematical ontologies enter **Dormant Equilibrium ("The $\TeX$ Asymptote")**—remaining 100% protected by the $B=1$ civic floor even after decades of zero edits ($\dot{r}_i(\tau) \to 0$)—until empirical **Substrate Drift** ($N \ge 3$ nodes measuring a shifted microclimatic or material constant) triggers an upward **Semantic Diff Proposal** decompiled back into Layer 6.
 6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Replicated protocols and datasets (both positive and null) rise stigmergically in the Alexandria catalog based on empirical replication count and thermodynamic savings, while legacy property names remain permanently resolvable via non-breaking `@context` aliases.
+
+---
+
+## 4. `v3.5` Deep-Dive Closed-World Ontologies & SHACL Enforcement (`MetrologyDriftAndReplicationLedgerV50` & `SocraticInquiryAndThreeTierPaperLedgerV50`)
+
+To bind scientific metrology (`<= 50 bp` calibration drift, $N \ge 3$ independent replication with 100% null-result parity, biosafety refusal, and air-gapped anti-biopiracy protection) together with `R0`-private *Socratic Tutor* inquiry and the Three-Tier Paper / Blind Hydropulper lifecycle, `Scenario Iota` (`v3.5`) defines two closed-world (`@vocab: null`) ledger classes validated by a unified SHACL shape.
+
+### 4.1 `MetrologyDriftAndReplicationLedgerV50` (JSON-LD, Closed-World)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "iota": "https://w3id.org/collective/v1/iota#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "trialRegistryId": { "@id": "iota:trialRegistryId", "@type": "xsd:string" },
+    "referenceStandardRef": { "@id": "iota:referenceStandardRef", "@type": "xsd:string" },
+    "referenceValueMg": { "@id": "iota:referenceValueMg", "@type": "xsd:integer" },
+    "observedValueMg": { "@id": "iota:observedValueMg", "@type": "xsd:integer" },
+    "instrumentCalibrationDriftMaxBp": { "@id": "iota:instrumentCalibrationDriftMaxBp", "@type": "xsd:integer" },
+    "independentReplicationNodeCountN": { "@id": "iota:independentReplicationNodeCountN", "@type": "xsd:integer" },
+    "pValueBp": { "@id": "iota:pValueBp", "@type": "xsd:integer" },
+    "nullResultPublicationParityVerified": { "@id": "iota:nullResultPublicationParityVerified", "@type": "xsd:boolean" },
+    "publicationProminenceWeightBp": { "@id": "iota:publicationProminenceWeightBp", "@type": "xsd:integer" },
+    "dualUsePathogenOrWeaponVetoActive": { "@id": "iota:dualUsePathogenOrWeaponVetoActive", "@type": "xsd:boolean" },
+    "publicRegistryExportForbidden": { "@id": "iota:publicRegistryExportForbidden", "@type": "xsd:boolean" },
+    "recordedEpochSec": { "@id": "iota:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:iota:metrology:trial-2026-q4-114",
+  "type": "iota:MetrologyDriftAndReplicationLedgerV50",
+  "trialRegistryId": "iota-trial-watershed-biochar-114",
+  "referenceStandardRef": "urn:collective:iota:std:oiml-f1-100g-004",
+  "referenceValueMg": 100000,
+  "observedValueMg": 100032,
+  "instrumentCalibrationDriftMaxBp": 3,
+  "independentReplicationNodeCountN": 3,
+  "pValueBp": 42,
+  "nullResultPublicationParityVerified": true,
+  "publicationProminenceWeightBp": 10000,
+  "dualUsePathogenOrWeaponVetoActive": true,
+  "publicRegistryExportForbidden": false,
+  "recordedEpochSec": 1796950800
+}
+```
+
+### 4.2 `SocraticInquiryAndThreeTierPaperLedgerV50` (JSON-LD, Closed-World)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "iota": "https://w3id.org/collective/v1/iota#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "binderyBatchId": { "@id": "iota:binderyBatchId", "@type": "xsd:string" },
+    "paperLifecycleTier": { "@id": "iota:paperLifecycleTier", "@type": "xsd:string" },
+    "socraticInquiryOverDirectAnswersEnforced": { "@id": "iota:socraticInquiryOverDirectAnswersEnforced", "@type": "xsd:boolean" },
+    "aiTeachingOrMentorReplacementForbidden": { "@id": "iota:aiTeachingOrMentorReplacementForbidden", "@type": "xsd:boolean" },
+    "studentQueryR0PrivateVerified": { "@id": "iota:studentQueryR0PrivateVerified", "@type": "xsd:boolean" },
+    "zeroNodeOrPeerTranscriptPersistenceVerified": { "@id": "iota:zeroNodeOrPeerTranscriptPersistenceVerified", "@type": "xsd:boolean" },
+    "secondLayerConsentAndReviewBeforePromotionRequired": { "@id": "iota:secondLayerConsentAndReviewBeforePromotionRequired", "@type": "xsd:boolean" },
+    "zeroInspectionPrivatePaperPulpingVerified": { "@id": "iota:zeroInspectionPrivatePaperPulpingVerified", "@type": "xsd:boolean" },
+    "blindPulperCycleMaxSec": { "@id": "iota:blindPulperCycleMaxSec", "@type": "xsd:integer" },
+    "paperPhMpH": { "@id": "iota:paperPhMpH", "@type": "xsd:integer" },
+    "chlorineBleachMassMg": { "@id": "iota:chlorineBleachMassMg", "@type": "xsd:integer" },
+    "recordedEpochSec": { "@id": "iota:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:iota:paper:batch-2026-q4-208",
+  "type": "iota:SocraticInquiryAndThreeTierPaperLedgerV50",
+  "binderyBatchId": "alexandria-rag-tier3-208",
+  "paperLifecycleTier": "TIER_3_ARCHIVAL_300YR_RAG_PAPER",
+  "socraticInquiryOverDirectAnswersEnforced": true,
+  "aiTeachingOrMentorReplacementForbidden": true,
+  "studentQueryR0PrivateVerified": true,
+  "zeroNodeOrPeerTranscriptPersistenceVerified": true,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "zeroInspectionPrivatePaperPulpingVerified": true,
+  "blindPulperCycleMaxSec": 48,
+  "paperPhMpH": 8100,
+  "chlorineBleachMassMg": 0,
+  "recordedEpochSec": 1796951400
+}
+```
+
+### 4.3 Unified SHACL Validation Shape (`iota:MetrologySocraticAndPaperShape`)
+
+```turtle
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix iota: <https://w3id.org/collective/v1/iota#> .
+
+iota:MetrologySocraticAndPaperShape
+    a sh:NodeShape ;
+    sh:targetClass iota:MetrologyDriftAndReplicationLedgerV50 ,
+                   iota:SocraticInquiryAndThreeTierPaperLedgerV50 ;
+    sh:property [
+        sh:path iota:instrumentCalibrationDriftMaxBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 50 ;
+        sh:message "ERR_METROLOGY_DRIFT_EXCEEDS_50BP: Instrument drift must be <= 50 bp (0.50%)."
+    ] ;
+    sh:property [
+        sh:path iota:independentReplicationNodeCountN ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 3 ;
+        sh:message "ERR_INSUFFICIENT_REPLICATION_NODES: Canonization requires N >= 3 independent nodes."
+    ] ;
+    sh:property [
+        sh:path iota:nullResultPublicationParityVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Null and negative results must receive 100% equal publication parity."
+    ] ;
+    sh:property [
+        sh:path iota:dualUsePathogenOrWeaponVetoActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Hard Biosafety & Dual-Use Protocol of Refusal must remain active."
+    ] ;
+    sh:property [
+        sh:path iota:socraticInquiryOverDirectAnswersEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Socratic Tutor must guide via inquiry rather than dumping direct easy answers."
+    ] ;
+    sh:property [
+        sh:path iota:aiTeachingOrMentorReplacementForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Socratic Tutor must never claim to replace human mentors."
+    ] ;
+    sh:property [
+        sh:path iota:studentQueryR0PrivateVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION: Learner inquiry logs stay strictly R0 private."
+    ] ;
+    sh:property [
+        sh:path iota:zeroNodeOrPeerTranscriptPersistenceVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Zero learner Socratic transcripts may persist on node or peer storage."
+    ] ;
+    sh:property [
+        sh:path iota:secondLayerConsentAndReviewBeforePromotionRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Tier-2 renewal or Tier-3 archival promotion requires Second-Layer Consent & Review."
+    ] ;
+    sh:property [
+        sh:path iota:blindPulperCycleMaxSec ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 60 ;
+        sh:message "Unobserved Blind Hydropulper wet-destruction must complete within <= 60 seconds."
+    ] ;
+    sh:property [
+        sh:path iota:chlorineBleachMassMg ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Zero chlorine bleach is permitted across all three paper lifecycle tiers."
+    ] .
+```

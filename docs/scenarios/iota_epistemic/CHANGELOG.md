@@ -4,6 +4,16 @@ This log records why architectural changes were made across versions of `SCN-IOT
 
 ---
 
+## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Closed-World Metrology, Socratic Tutor Privacy & Three-Tier Paper Specs
+* **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `iota_epistemic` documents.
+* **Key Architectural Additions Recorded in `v3.5`:**
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §4):** Added `@vocab: null` 64-bit integer SI classes `MetrologyDriftAndReplicationLedgerV50` and `SocraticInquiryAndThreeTierPaperLedgerV50`, validated by `iota:MetrologySocraticAndPaperShape` (`instrumentCalibrationDriftMaxBp <= 50`, `independentReplicationNodeCountN >= 3`, `nullResultPublicationParityVerified == true`, `dualUsePathogenOrWeaponVetoActive == true`, `socraticInquiryOverDirectAnswersEnforced == true`, `aiTeachingOrMentorReplacementForbidden == true`, `studentQueryR0PrivateVerified == true`, `zeroNodeOrPeerTranscriptPersistenceVerified == true`, `secondLayerConsentAndReviewBeforePromotionRequired == true`, `blindPulperCycleMaxSec <= 60`, `chlorineBleachMassMg == 0`).
+  2. **Closed-World Semantic Intents (`02_semantic_intents.md` §4):** Added `MetrologyCalibrationAndNullParityAuditIntent` and `SocraticInquiryAndBlindPulperAuditIntent` with zero floats (`floats == []`).
+  3. **Offline Console & Epistemic Governance Math (`03_ui_ux_and_lenses.md` §4, `04_governance_models.md` §5):** Specified `/l6/iota/epistemic-bench-console` (E-Ink/HTML5 metrology, *Socratic Tutor* `R0` privacy & Blind Hydropulper console) alongside ceiling-integer metrology drift proof (`<= 50 bp`), `10,000 bp` null-result publication parity proof, and `SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION` non-persistence / Second-Layer Consent proofs.
+  4. **Executable BPMN 2.0, Hardware BOM, Québec Carapace & Field Runbooks (`05_bpmn_workflows.md` §5, `06_layer7_providers_and_apis.md` §5–§7):** Added `IotaMetrologyReplicationAndThreeTierPaperProcess` (`col:zeroFloatVerified="true"`), the Stage I metrology/Alexandria/bindery hardware BOM, the Québec (`FR-CA`) legal carapace (`LIP`/`DEM`, `BAnQ`, `CNRC`/`INM`, `Loi 25`, `OPIC`/`CIPO`, `UNDRIP`/`FPIC`), and six field runbooks (`LAB-01`..`LAB-06`).
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprints 2 & 5 (`BIOME-12`, `NBIOME-11`/`10`): Air-Gapped Anti-Biopiracy Vault (`AncestralBiopiracyAirGapVaultIntent`) & Cryosphere Sovereignty / Montane Seed Arks (`CryosphereSovereigntyAndMontaneSeedArkIntent`)
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `AncestralBiopiracyAirGapVaultIntent` (`BIOME-12` × `NBIOME-01`/`02` air-gapped Shamir `Prior Art`/`SISGEN` vaults) and `CryosphereSovereigntyAndMontaneSeedArkIntent` (`NBIOME-11`/`10` Inuit/Sámi/First Nations `FPIC` cryosphere stewardship & high-altitude heirloom seed arks) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 

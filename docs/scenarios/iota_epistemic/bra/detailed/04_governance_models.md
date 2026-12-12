@@ -66,3 +66,35 @@ Quando um `IotaEpistemicMetrologyAndReplicationNode` ou `IotaAlexandriaCommonsAn
 | **Portão 4: Auditoria de Retenção Zero de Transcrições de Investigação Estudantil $R_0$ e Exportação `BBS+`** | Auditoria de armazenamento confirma `retainedR0StudentInquiryTranscriptsCount == 0`, e pesquisadores/bibliotecários exportam credenciais portáteis `BBS+` (`Cenário Kappa`). |
 | **Portão 5: Liquidação a Zero no Livro-Contábil Termodinâmico de Camada 3 e Liberação de Fronteira** | Todos os saldos de `BCC` e $\lambda_{\mathrm{ERC}}$ de Camada 3 liquidam a `0`, liberando a `EnvelopingBoundaryLeaseV50` de `4,500 cB`. |
 | **Portão 6: Desmontagem de APIs de Literatura/Estado da Técnica da Camada 7 e Zeroização `< 100 ms` do `col-kmsd`** | Todos os soquetes externos de ingestão de Camada 7 fecham ($\Phi_t = 0$), e o `col-kmsd` zera as chaves de enclave de hardware em `< 100 ms`. |
+
+---
+
+## 5. Provas Inteiras de Deriva Metrológica, Paridade de Resultados Nulos $N \ge 3$ e Privacidade Epistêmica `v3.5`
+
+Todos os portões de calibração, canonizações de replicação multinó e garantias de privacidade de aprendizes e papéis do `Scenario Iota` executam em aritmética inteira exata de 64 bits com sinal (`0` floats), assegurando que laboratórios independentes de bacias distintas verifiquem hashes idênticos sem divergência de ponto flutuante.
+
+### 5.1 Portão Inteiro de Deriva de Calibração Metrológica (`instrumentCalibrationDriftMaxBp <= 50`)
+
+Seja $m_{\text{ref}}$ (`referenceValueMg`, ou padrão inteiro canônico em `mpH` / `mK`) o padrão de referência primário/secundário certificado, e seja $m_{\text{obs}}$ (`observedValueMg`) a leitura do instrumento de bancada. Para impedir que arredondamentos ocultem deriva excessiva, a deriva relativa em pontos-base ($10\,000\text{ bp} = 100\%$) utiliza **divisão inteira por teto**:
+
+$$D_{\text{bp}} = \left\lceil \frac{|m_{\text{obs}} - m_{\text{ref}}| \times 10\,000}{m_{\text{ref}}} \right\rceil = \left\lfloor \frac{|m_{\text{obs}} - m_{\text{ref}}| \times 10\,000 + m_{\text{ref}} - 1}{m_{\text{ref}}} \right\rfloor \le 50$$
+
+**Verificação Aplicada (`inmetro-f1-100g-004`, $m_{\text{ref}} = 100\,000\text{ mg}$):**
+- **Verificação aprovada:** $m_{\text{obs}} = 100\,032\text{ mg} \implies |m_{\text{obs}} - m_{\text{ref}}| = 32\text{ mg}$. Divisão por teto: $\lfloor (32 \times 10\,000 + 99\,999) / 100\,000 \rfloor = \lfloor 419\,999 / 100\,000 \rfloor = 4\text{ bp}$ (ou piso `3 bp`; ambos $\le 50\text{ bp}$). Resultado: **APROVADO** — libera `datasetIngestionCleared = true`.
+- **Verificação bloqueada (`LAB-01`):** $m_{\text{obs}} = 100\,680\text{ mg} \implies |m_{\text{obs}} - m_{\text{ref}}| = 680\text{ mg} \implies D_{\text{bp}} = 68\text{ bp} > 50\text{ bp}$. Resultado: **BLOQUEADO** (`ERR_METROLOGY_DRIFT_EXCEEDS_50BP`) — desvia imediatamente para rotina de recalibração de 10 minutos.
+
+### 5.2 Prova de Replicação $N \ge 3$ e Paridade 100% de Resultados Nulos
+
+Seja $N$ (`independentReplicationNodeCountN`) o número de nós geograficamente distintos executando um protocolo pré-registrado com $D_{\text{bp}} \le 50$. Atualizações de parâmetros ontológicos em `https://w3id.org/collective/v1/` exigem $N \ge 3$ e $p_{\text{bp}} < 100$, ao passo que o peso de destaque de publicação $W_{\text{pub}}$ na Biblioteca de Alexandria e no `Almanac` é estritamente invariante à polaridade do resultado:
+
+$$W_{\text{pub}}(p_{\text{bp}} < 100) \equiv W_{\text{pub}}(p_{\text{bp}} \ge 100) \equiv 10\,000\text{ bp} \qquad \forall N \ge 3$$
+
+Assim, um ensaio nulo replicado em 3 nós (`pValueBp = 3400 >= 100`, por exemplo provando que determinada mistura de biocarvão não gerou ganho em argila ácida) é canonizado com visibilidade plena de `10.000 bp`, evitando que bacias irmãs desperdicem uma safra repetindo um beco sem saída (`LAB-02`).
+
+### 5.3 Invariante Constitucional de Privacidade e Consentimento em Segunda Camada (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`)
+
+Seja $\mathcal{Q}(R_0)$ o fluxo privado de perguntas de um aprendiz no *Socratic Tutor* (incluindo jovens sob *Wayfinder*) e $\mathcal{P}_2$ qualquer artefato de papel mortal de Camada 2 (cartas de amor, diários pessoais, manuais transitórios). A Camada 4 impõe:
+
+$$\text{Persist}_{R_1..R_5}(\mathcal{Q}(R_0)) = \emptyset \quad \wedge \quad \text{Promote}(\mathcal{P}_2 \to \mathcal{P}_3) \implies \text{SecondLayerConsent}(\text{Authors} \cup \text{Subjects}) = \text{true}$$
+
+Qualquer tentativa de pais, zeladores ou assembleias de ler registros socráticos `R0` ou promover papéis pessoais da Camada 2 sem Consentimento ativo em Segunda Camada dispara rejeição imediata na Camada 4 (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`, ver `LAB-04` e `LAB-05`).
