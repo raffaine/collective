@@ -4,7 +4,8 @@
 * **Architectural Foundation:** [COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md](./COUNCIL_GUIDANCE_SOVEREIGN_STACK_AND_BOOKS.md) · [OASIS_GDD.md](./OASIS_GDD.md)
 * **Macro Ecological Counterpart (`Horizons: Towns` & `Horizons: Earth`):** [HORIZONS_NATURAL_BIOMES.md — Planetary Natural Biomes (`NBIOME-01`..`NBIOME-12`) Orthogonal to Built Habitats (`BIOME-01`..`12`)](./HORIZONS_NATURAL_BIOMES.md) · [HORIZONS_SCENARIOS.md](./HORIZONS_SCENARIOS.md)
 * **Built Archetypes Covered:** `BIOME-01`..`BIOME-12` (*12 Canonical Habitat Archetypes*)
-* **Status:** `v3.4` Baseline Taxonomy, Five-Flow Metabolic Profiles, `BiomeAdaptationProfileV50` Overlay Contract, Layer 6 Lens Constellation Sync & 1–5 Off-the-Shelf Biome Readiness Scale
+* **Off-the-Shelf Deployment Playbooks (`v3.5`, Tri-Locale):** [docs/biomes/README.md](./biomes/README.md) · [🇧🇷 PT-BR](./biomes/bra/README.md) · [🇨🇦 FR-CA](./biomes/qc/README.md)
+* **Status:** `v3.5` Baseline Taxonomy, Five-Flow Metabolic Profiles, `BiomeAdaptationProfileV50` Overlay Contract, Layer 6 Lens Constellation Sync, 1–5 Readiness Scale & Full Tri-Locale Deployment Playbooks (`docs/biomes/`)
 
 ---
 
