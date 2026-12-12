@@ -40,3 +40,63 @@
 ## 4. Démantèlement propre au déclassement (Mise à zéro `< 100 ms`)
 
 Lorsqu'un `NodeDecommissionIntent` atteint la **Porte 6** (après relais des cohortes actives vers des mentors `T4` pairs, exportation des portefeuilles `BBS+` et clôture `Phi_t = 0 CAD`), le démon `l6_l7.sock` ferme toute liaison externe et `col-kmsd` détruit en `< 100 ms` toutes les clés `Ed25519`/`X25519` locales.
+
+
+---
+
+## 5. Nomenclature matérielle Stade I `v3.5` (Interverrouillage `<= 200 cm`, console d'établi et métrologie de jury aveugle)
+
+Tout le matériel d'atelier Stade I du Scénario Kappa est étanche aux poussières, réparable, hors ligne d'abord et conçu pour garantir la sécurité physique de l'apprenti sans surveillance scolaire infonuagique :
+
+| Sous-système | Matériel Stade I ouvert / COTS | Spécification sécurité / vie privée | Frontière |
+| :--- | :--- | :--- | :--- |
+| **Interverrouillage double UWB/BLE `<= 200 cm`** | Émetteur-récepteur de distance DW3000 UWB + BLE + contacteur industriel DIN (`IEC 60947-4-1`) + arrêt coup-de-poing | Applique $d_{\text{cm}}^2 \le 40000\,\mathrm{cm}^2$ et coupe l'alimentation en `<= 50 ms` (`hardwareInterlockShutdownMaxMs <= 50`) | Baie à risque (`R2`) |
+| **Console hors ligne d'établi *Guildmark*** | Écran E-Ink 10,3 po étanche + station NFC double `ATECC608A` (mentor + apprenti) + hôte LAN hors ligne RISC-V/ARM | Sert `/l6/kappa/guildmark-bench-console`, cosignature Niveau 1 et jury aveugle `3-de-3` | Établi (`R2`) |
+| **Cahier local `R0` BKT et carte ZKP** | Liseuse E-Ink personnelle `R0` / téléphone hors ligne ou carte à puce NFC (`BBS+` ZKP) | Calcule BKT en entiers localement (`r0BktWorkbookLocalOnly == true`) ; émet des preuves non corrélables (`zkpCredentialUnlinkable == true`) | Apprenti (`R0`) |
+| **Trousse métrologique jury aveugle `3-de-3`** | Pied à coulisse 0,01 mm, capteur de charge 1 kN, mégohmmètre 500 V et étiquettes numérotées anonymes | Permet l'inspection physique objective par `>= 3` artisans indépendants sans dévoiler l'identité civile | Banc jury (`R2`) |
+| **Sonomètre de baie sans enregistrement** | Sonomètre Classe 2 sans enregistrement (sortie scalaire entière `cB` uniquement) | Maintient `trainingBayMaxAcousticCb <= 7500` et respecte la pause Priorité `950` de `Delta` | Atelier (`R2`) |
+
+---
+
+## 6. Carapace québécoise (`FR-CA`) des métiers spécialisés, apprentissage, reconnaissance des acquis (`RAC`) et sécurité au travail
+
+Au Québec, le Scénario Kappa relie la maîtrise *Guildmark* sans dette directement aux qualifications provinciales reconnues et à la sécurité statutaire en atelier via le `Scénario Epsilon` :
+
+1. **Carapace d'apprentissage construction et industrie (`CCQ` `RLRQ c. R-20` et `PAMT`) :** Les baies de menuiserie, électricité, plomberie et métallerie arriment heures supervisées et chefs-d'œuvre physiques à la *Commission de la construction du Québec (`CCQ`)* (`RLRQ c. R-20`) et au **Programme d'apprentissage en milieu de travail (`PAMT`)** / *Certificat de qualification professionnelle* d'*Emploi-Québec* — permettant d'obtenir les cartes légales externes en parallèle des preuves ZKP internes (`tuitionAndApprenticeshipDebtBcc == 0`).
+2. **Reconnaissance des acquis et reconversion (`RAC`) :** Relie `ExLoggerRestorativeSilvicultureTrackIntent` et les métiers polymathes au dispositif public de **Reconnaissance des acquis et des compétences (`RAC`)** des *CÉGEPs* et *Centres de services scolaires*, créditant l'expérience terrain réelle sans renvoyer les travailleurs déplacés sur des bancs élémentaires humiliants (`exWorkerZeroShameRetrainingSupported == true`).
+3. **Sécurité des machines (`CNESST` / `LSST` `RLRQ c. S-2.1`) :** Respecte et dépasse la *Loi sur la santé et la sécurité du travail (`LSST`)* (`RLRQ c. S-2.1`) et le *RSST* en matière de cadenassage, protecteurs mécaniques, bruit (`<= 7 500 cB`) et proximité continue du mentor (`<= 200 cm`, coupure `<= 50 ms`).
+4. **Vie privée des apprenants (*Loi 25*) :** Consolide `r0BktWorkbookLocalOnly == true` et `zkpCredentialUnlinkable == true` sous la *Loi 25* (`RLRQ c. P-39.1`), interdisant le profilage scolaire centralisé et la captation de données par des plateformes commerciales.
+
+---
+
+## 7. Procédures opérationnelles de terrain pour l'apprentissage et l'atelier (`APPR-01`–`APPR-06`)
+
+### `APPR-01` — Le mentor s'éloigne au-delà de `200 cm` durant une coupe au tour ou à la scie
+1. **Déclencheur :** Pendant qu'un apprenti Niveau 1 utilise la scie sur table ou le tour, le mentor recule chercher une règle ($d^2 = 46 800\,\mathrm{cm}^2 > 40 000\,\mathrm{cm}^2$).
+2. **Action automatisée :** Le relais DW3000 UWB/BLE coupe le contacteur DIN en `32 ms <= 50 ms`, active le frein de broche et affiche une pause ambrée neutre sur `/l6/kappa/guildmark-bench-console`.
+3. **Rétablissement :** Le mentor revient sous `<= 200 cm`, vérifie le dégagement de la pièce et badge de nouveau la station NFC double pour reprendre — zéro blâme, zéro blessure.
+
+### `APPR-02` — Apprenti débutant ($R_i(0) = 0$) cosignant sa première réparation Stade II
+1. **Déclencheur :** Un nouveau venu à `R_i(0) = 0` souhaite apprendre le rebobinage moteur ou le dévoilage de roue de vélo.
+2. **Action automatisée :** Les outils manuels Niveau 0 s'ouvrent immédiatement à `0 BCC` (`tuitionAndApprenticeshipDebtBcc == 0`) ; pour les machines motorisées, un mentor badge son jeton `Guildmark` avec celui de l'apprenti (`coldStartMentorCoSignEnabled == true`), autorisant l'usage supervisé Niveau 1.
+3. **Conclusion :** La réparation réelle validée construit une capacité empirique (`R_i > 0`) au Grand Livre Thermodynamique sans dette ni liste d'attente bureaucratique.
+
+### `APPR-03` — Jury aveugle physique `3-de-3` et émission d'un *Sceau de Guilde* ZKP non corrélable
+1. **Déclencheur :** Un apprenti dépose une pièce numérotée (p. ex. assemblage *Kigumi* ou carte BMS soudée) sur le banc du jury.
+2. **Action automatisée :** Trois artisans indépendants (`capstonePeerJuryMinCount >= 3`) contrôlent les tolérances avec la trousse métrologique sans connaître le nom de l'auteur et signent avec leurs clés `ATECC608A`.
+3. **Conclusion :** La console émet un *Sceau de Guilde* (*Guildmark*) ZKP BBS+ non corrélable directement sur la carte `R0` de l'apprenant (`zkpCredentialUnlinkable == true`), ouvrant l'accès autonome dans les ateliers pairs.
+
+### `APPR-04` — Parcours de reconversion sans stigmate pour ex-bûcheron / travailleur industriel
+1. **Déclencheur :** Un travailleur forestier ou de scierie cherche une transition hors coupe à blanc vers la sylviculture sélective et la charpenterie *Kigumi*.
+2. **Action automatisée :** `ExLoggerRestorativeSilvicultureTrackIntent` reconnaît directement sa maîtrise sécuritaire de la tronçonneuse et des engins (`exWorkerZeroShameRetrainingSupported == true`), évitant les cours débutants et le reliant aux mentors sylvicoles (`Eta`/`Xi`) et conseillers `RAC`.
+3. **Conclusion :** Le travailleur accède rapidement à un rôle digne de co-mentor sans dette ni déclassement.
+
+### `APPR-05` — Manuel d'amorçage Couche 7 utilisé sans mentor local (`<= 5 000 bp`)
+1. **Déclencheur :** Un hameau isolé doit réparer une roue Pelton micro-hydro ou un onduleur solaire libre sans mentor certifié sur place.
+2. **Action automatisée :** L'apprenant interroge le *Tuteur Socratique* du `Scénario Iota` (`socraticInquiryNoAnswerSpoiling == true`, modèles ouverts privilégiés `openSourceModelPreferred == true`), s'exerce sur simulateur de domaine ou dans le `Scénario Zero` et consigne un savoir provisoire plafonné à `l7ColdBootEpistemicDiscountBp <= 5000`.
+3. **Graduation :** Avant la mise sous tension haute énergie, deux artisans distants du maillage valident photos et mesures (`Epsilon`) pour lever le verrou de sécurité empirique.
+
+### `APPR-06` — Tentative de facturer des frais de scolarité ou téléverser le cahier BKT `R0` vers un serveur central
+1. **Déclencheur :** Une proposition tente d'instaurer des frais de formation (`tuitionAndApprenticeshipDebtBcc > 0`) ou de synchroniser les courbes BKT personnelles vers un serveur analytique central (`r0BktWorkbookLocalOnly == false`).
+2. **Action automatisée :** La validation SHACL (`kappa:DebtFreeGuildmarkAndWorkshopSafetyShape`) bloque immédiatement la transaction avec `SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE`.
+3. **Résolution :** L'apprentissage demeure strictement sans dette (`0 BCC`) et chaque apprenant conserve la garde locale souveraine de ses essais et progrès en `R0`.

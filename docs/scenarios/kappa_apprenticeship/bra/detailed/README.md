@@ -32,3 +32,19 @@ A suíte de engenharia detalhada do **Cenário Capa (`SCN-KAPPA-APPRENTICE`)** e
 | **Módulo 04** | [04_governance_models.md](./04_governance_models.md) | Matriz de governança policêntrica ($V_i(t) = 1 + R_i(t)$), pisos constitucionais imutáveis (`tuitionFeeBcc == 0`, `publicMistakeTelemetryPermitted == false`, `omicronKinshipOverlapCount == 0`), incentivos anti-monopólio do saber no Livro-Contábil, equação de 5 pilares $\mathcal{F}_{\mathrm{node}}$ e canário Oasis de 10.000 ticks. |
 | **Módulo 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | 3 fluxos executáveis BPMN 2.0: Ciclo de Vida Autopoiético do Nó, Montagem de Aprendizagem Polímata & Curiosidade Juvenil (`PolymathicApprenticeshipMontageV50`), e Montagem de Banca `3-de-3` Anti-Nepotismo & Destravamento `BBS+` em `< 50 ms` (`CapstoneAndToolSovereigntyMontageV50`). |
 | **Módulo 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Firewall de privacidade do aprendiz em `l6_l7.sock`, pontes com `Art. 41 da LDB (Lei 9.394/1996 — Rede Certific / IFs / SENAI)`, auditorias zero-knowledge `NR-10` / `NR-12`, calibração `INMETRO / RBC` e roteiro Estágio I $\to$ III (`OpenLOTO-50ms`, $D_t \to 0\,\mathrm{bp}$). |
+
+
+---
+
+## 3. Índice de Módulos do Aprofundamento de Engenharia `v3.5`
+
+Cada módulo detalhado neste diretório foi elevado ao nível de engenharia `v3.5` sem ponto flutuante:
+
+| Módulo | Atualização de Engenharia `v3.5` | Artefatos Canônicos |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Travas SHACL de mundo fechado para *Guildmark* sem dívida, BKT `R0`, trava `<= 200 cm` e banca `3-de-3` | `DebtFreeGuildmarkAndBktLedgerV50`, `SocraticBridgeAndWorkshopSafetyLedgerV50`, `kappa:DebtFreeGuildmarkAndWorkshopSafetyShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intenções de auditoria em inteiros de 64 bits (`@vocab: null`) para aprendizagem, trava e banca | `DebtFreeGuildmarkAndBktAuditIntent`, `WorkshopTetherInterlockAndCapstoneAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Console offline de bancada E-Ink com base NFC dupla e leitura ao vivo da trava `<= 200 cm` | `/l6/kappa/guildmark-bench-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Provas inteiras de corte por distância quadrada, atualização BKT inteira em `R0` e trava anti-dívida | `SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE`, `SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | XML BPMN 2.0 sem ponto flutuante para banca cega e ciclo completo *Guildmark*/trava | `KappaCapstoneAndToolSovereigntyProcess`, `KappaGuildmarkTetherAndCapstoneLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | BOM Estágio I trava UWB/BLE e metrologia, carapaça `CCQ`/`PAMT`/`RAC`/`CNESST` do Quebec e 6 manuais | `APPR-01`–`APPR-06` |

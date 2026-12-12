@@ -4,6 +4,17 @@ This log records why architectural changes were made across versions of `SCN-KAP
 
 ---
 
+## `v3.5` (2026-12-11) — Engineering Deep Dive: Debt-Free *Guildmark*, `<= 200 cm` Mentor Tether Interlock, Local `R0` Integer BKT & `3-of-3` Blind Capstone Hardening
+* **What Changed:** Completed the full tri-locale (`EN` / `PT-BR` / `FR-CA`) `v3.5` Engineering Deep Dive across all 24 `kappa_apprenticeship` files plus [docs/03_SCENARIOS.md](../../03_SCENARIOS.md) and [docs/SCENARIO_BIOMES.md](../../SCENARIO_BIOMES.md), completing **Wave C (`4/4` = 100%)**:
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §6):** Added `DebtFreeGuildmarkAndBktLedgerV50`, `SocraticBridgeAndWorkshopSafetyLedgerV50`, and `kappa:DebtFreeGuildmarkAndWorkshopSafetyShape`, locking `tuitionAndApprenticeshipDebtBcc == 0`, `tuitionAndMentorshipFeeBcc == 0`, `mentorShadowTetherMaxCm <= 200`, `capstonePeerJuryMinCount >= 3`, `zkpCredentialUnlinkable == true`, `r0BktWorkbookLocalOnly == true`, `commercialCredentialGatekeepingBanned == true`, `coldStartMentorCoSignEnabled == true`, `exWorkerZeroShameRetrainingSupported == true`, `socraticInquiryNoAnswerSpoiling == true`, `openSourceModelPreferred == true`, `trainingBayMaxAcousticCb <= 7500`, `hardwareInterlockShutdownMaxMs <= 50`, and `l7ColdBootEpistemicDiscountBp <= 5000`.
+  2. **Closed-World Audit Intents (`02_semantic_intents.md` §4):** Added pure 64-bit integer (`@vocab: null`) `DebtFreeGuildmarkAndBktAuditIntent` and `WorkshopTetherInterlockAndCapstoneAuditIntent`.
+  3. **Offline Bench Console (`03_ui_ux_and_lenses.md` §4):** Added `/l6/kappa/guildmark-bench-console`, a dust-sealed shop-floor E-Ink station with dual-NFC dock, live `<= 200 cm` tether readout, and `3-of-3` blind capstone sign-off.
+  4. **Exact 64-Bit Integer Governance Proofs (`04_governance_models.md` §5):** Formalized float-free squared-distance tether cutoff ($d_{\text{cm}}^2 \le 40000\,\mathrm{cm}^2$, $t_{\text{estop}} \le 50\,\mathrm{ms}$), pure 64-bit integer local `R0` BKT updates (`5000 -> 8181 -> 8544 bp`), and guild anti-capture quorum ($N_s > R_i(t) + 2$).
+  5. **Executable BPMN 2.0 XML (`05_bpmn_workflows.md` §6):** Patched `KappaCapstoneAndToolSovereigntyProcess` with `col:zeroFloatVerified="true"` and appended `KappaGuildmarkTetherAndCapstoneLoopProcess`.
+  6. **Stage I Hardware BOM, Québec Carapace & Runbooks (`06_layer7_providers_and_apis.md` §5–§7):** Specified the DW3000 UWB/BLE tether interlock / dual-NFC bench console / blind metrology kit / non-recording SPL BOM, mapped the Québec `CCQ` (`R-20`), `PAMT`, *CÉGEP* `RAC`, `CNESST`/`LSST` (`S-2.1`), and *Loi 25* carapace, and authored six operational runbooks (`APPR-01`–`APPR-06`).
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprints 3 & 5 (`BIOME-07` & `BIOME-11`): Oceanic Navigation (`MaritimeNavigationAndSeamanshipGuildIntent`) & Ex-Logger Silviculture Retraining (`ExLoggerRestorativeSilvicultureTrackIntent`)
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `MaritimeNavigationAndSeamanshipGuildIntent` (`BIOME-07` × `NBIOME-12`) and `ExLoggerRestorativeSilvicultureTrackIntent` (`BIOME-11` × `NBIOME-08`/`09` zero-shame ***Guildmark*** transition for ex-loggers/millhands/miners into selective coppice & *Kigumi* sawmilling) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 

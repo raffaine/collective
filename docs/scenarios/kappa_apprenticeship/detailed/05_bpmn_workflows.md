@@ -86,7 +86,7 @@ flowchart TD
 
 ### Executable BPMN 2.0 XML Fragment (`KappaCapstoneAndToolSovereigntyProcess`)
 ```xml
-<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="KappaCapstoneAndToolSovereigntyProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="KappaCapstoneAndToolSovereigntyProcess" isExecutable="true" col:zeroFloatVerified="true">
   <bpmn:startEvent id="Start_CapstoneRequest" name="Candidate Proves localBktMasteryBp &gt;= 9500 in R0"/>
   <bpmn:serviceTask id="Task_VerifyOmicronZeroKinOverlap" name="Scenario Omicron: Verify omicronKinshipOverlapCount == 0 Across 3 Examiners &amp; Candidate"/>
   <bpmn:serviceTask id="Task_VerifyTestPieceMetrology" name="Scenario Alpha: Verify Fabricated Test-Piece Tolerances (storageVolumeCm3, transportMassMg)"/>
@@ -192,6 +192,52 @@ Executable BPMN 2.0 workflow driving ***Guildmark*** (`/l6/kappa/guildmark`): in
 
     <bpmn:endEvent id="End_GuildmarkCredentialIssued" name="Guildmark T2-T4 Unlinkable BBS+ Credential Issued &amp; Synced Optionally to Almanac" />
     <bpmn:sequenceFlow id="gm5" sourceRef="Task_MintUnlinkableBbsPlusToPocketDrive" targetRef="End_GuildmarkCredentialIssued" />
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+
+---
+
+## 6. `v3.5` Executable End-to-End *Guildmark*, Tether & Blind Capstone Loop (`KappaGuildmarkTetherAndCapstoneLoopProcess`)
+
+The `v3.5` workflow unifies debt-free & `R0`-private BKT locks, float-free `<= 200 cm` dual-key mentor tether interlocks (`<= 50 ms` E-stop), `3-of-3` blind physical capstone verification, and unlinkable BBS+ ZKP *Guildmark* minting into a single deterministic, zero-float BPMN 2.0 process executed strictly on the offline workshop bench console.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/kappa">
+  <bpmn:process id="KappaGuildmarkTetherAndCapstoneLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_WorkshopBenchTrigger" name="Dual-NFC Mentor/Apprentice Check-In, Tether Heartbeat, or Blind Capstone Submission" />
+
+    <bpmn:serviceTask id="Task_ValidateKappaShacl" name="Validate kappa:DebtFreeGuildmarkAndWorkshopSafetyShape (tuitionAndApprenticeshipDebtBcc==0, r0BktWorkbookLocalOnly==true)" />
+    <bpmn:exclusiveGateway id="Gate_DebtAndPrivacyValid" name="Zero-Debt and Local R0 BKT Locks Valid?" />
+    <bpmn:endEvent id="End_HaltDebtOrSurveillance" name="Halt: SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE" />
+
+    <bpmn:serviceTask id="Task_CheckUwbTetherSquaredDist" name="Evaluate d_cm^2 = dx^2 + dy^2 &lt;= 40000 cm^2 and Bay Acoustics &lt;= 7500 cB" />
+    <bpmn:exclusiveGateway id="Gate_TetherWithin200Cm" name="Mentor Tether Within &lt;= 200 cm?" />
+    <bpmn:serviceTask id="Task_TripContactorUnder50ms" name="Drop DIN Contactor and Engage Spindle Brake (&lt;= 50 ms, APPR-01)" />
+
+    <bpmn:serviceTask id="Task_Verify3Of3BlindCapstone" name="Verify &gt;= 3 Independent Blind Artisan ATECC608A Signatures and Mint Unlinkable ZKP Guildmark" />
+    <bpmn:exclusiveGateway id="Gate_CapstoneComplete" name="3-of-3 Blind Metrology and ZKP Guildmark Verified?" />
+    <bpmn:endEvent id="End_HaltTetherOrCapstoneViolation" name="Halt: SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY" />
+
+    <bpmn:serviceTask id="Task_PublishBenchConsoleAudit" name="Publish Audit Intents to /l6/kappa/guildmark-bench-console (tuitionAndMentorshipFeeBcc == 0)" />
+    <bpmn:endEvent id="End_KappaLoopComplete" name="Debt-Free Guildmark, Tether Safety, and Local R0 BKT Cycle Verified" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_WorkshopBenchTrigger" targetRef="Task_ValidateKappaShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateKappaShacl" targetRef="Gate_DebtAndPrivacyValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_DebtAndPrivacyValid" targetRef="End_HaltDebtOrSurveillance" name="Debt or Surveillance Detected" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_DebtAndPrivacyValid" targetRef="Task_CheckUwbTetherSquaredDist" name="Invariants Pass" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_CheckUwbTetherSquaredDist" targetRef="Gate_TetherWithin200Cm" />
+    <bpmn:sequenceFlow id="Flow_5_Trip" sourceRef="Gate_TetherWithin200Cm" targetRef="Task_TripContactorUnder50ms" name="d^2 &gt; 40000 cm^2" />
+    <bpmn:sequenceFlow id="Flow_5_Ok" sourceRef="Gate_TetherWithin200Cm" targetRef="Task_Verify3Of3BlindCapstone" name="Tether Armed" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_TripContactorUnder50ms" targetRef="Task_PublishBenchConsoleAudit" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_Verify3Of3BlindCapstone" targetRef="Gate_CapstoneComplete" />
+    <bpmn:sequenceFlow id="Flow_8_Fail" sourceRef="Gate_CapstoneComplete" targetRef="End_HaltTetherOrCapstoneViolation" name="Jury Integrity Fail" />
+    <bpmn:sequenceFlow id="Flow_8_Ok" sourceRef="Gate_CapstoneComplete" targetRef="Task_PublishBenchConsoleAudit" name="Guildmark Verified" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_PublishBenchConsoleAudit" targetRef="End_KappaLoopComplete" />
   </bpmn:process>
 </bpmn:definitions>
 ```

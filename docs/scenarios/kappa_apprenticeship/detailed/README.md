@@ -32,3 +32,19 @@ While the main [Scenario Kappa README](../README.md) presents the conceptual vis
 | **Module 04** | [04_governance_models.md](./04_governance_models.md) | **Scale-Adaptive Governance, $V_i(t) = 1 + R_i(t)$, Anti-Nepotism Invariants & Mentor Recognition:** Exact basis-point voting math across solo learners ($N_s = 1$), neighborhood garage guilds ($N_s = 2\text{–}8$), and bioregional polytechnical commons; immutable constitutional floors (`tuitionFeeBcc == 0`, `publicMistakeTelemetryPermitted == false`, `omicronKinshipOverlapCount == 0`, `localBktMasteryBp >= 9500`); 5-pillar fitness $\mathcal{F}_{\mathrm{node}}$; and 10,000-tick Oasis (`Layer 1b`, `0x01`) stress canary. |
 | **Module 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | **Executable Layer 4 BPMN 2.0 Workflows & Cross-Scenario Montages:** Float-free BPMN 2.0 XML and Mermaid diagrams for Dual-Domain Node Lifecycle, the 5-Scenario Polymathic Apprenticeship & Youth Curiosity Montage (`PolymathicApprenticeshipMontageV50`), and the 3-of-3 Nepotism-Proof Capstone & `< 50 ms` `BBS+` Tool-Unlock Montage (`CapstoneAndToolSovereigntyMontageV50`). |
 | **Module 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | **Layer 7 Licensure Portability, `LDB Art. 41 / NR-12 / OSHA` Bridges & Stage III Hardware Liberation:** Zero-mistake-leakage `l6_l7.sock` firewall, one-way competency certification export (`LDB Art. 41` / journeyman trade credits), zero-knowledge `NR-10`/`NR-12`/`OSHA` safety audits, and Stage I $\to$ III hardware liberation ($D_t \to 0\,\mathrm{bp}$). |
+
+
+---
+
+## 3. `v3.5` Engineering Deep Dive Module Index
+
+Every detailed module in this directory has been upgraded to `v3.5` zero-float engineering depth:
+
+| Module | `v3.5` Engineering Upgrade | Canonical Artifacts |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Closed-world debt-free *Guildmark*, `R0` BKT, `<= 200 cm` tether, and `3-of-3` capstone SHACL locks | `DebtFreeGuildmarkAndBktLedgerV50`, `SocraticBridgeAndWorkshopSafetyLedgerV50`, `kappa:DebtFreeGuildmarkAndWorkshopSafetyShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Closed-world (`@vocab: null`) 64-bit integer apprenticeship, tether, and capstone audit intents | `DebtFreeGuildmarkAndBktAuditIntent`, `WorkshopTetherInterlockAndCapstoneAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Offline shop-floor E-Ink bench console with dual-NFC dock and live `<= 200 cm` tether status | `/l6/kappa/guildmark-bench-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Exact integer squared-distance tether cutoff, pure integer `R0` BKT update, and anti-debt proofs | `SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE`, `SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | Zero-float hardened capstone + end-to-end *Guildmark*/tether/jury BPMN 2.0 XML | `KappaCapstoneAndToolSovereigntyProcess`, `KappaGuildmarkTetherAndCapstoneLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Stage I UWB/BLE tether & metrology BOM, Québec `CCQ`/`PAMT`/`RAC`/`CNESST` carapace, and 6 runbooks | `APPR-01`–`APPR-06` |

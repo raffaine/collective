@@ -303,3 +303,94 @@ Conduz a certificação `T1` $\to$ `T4` desde a passagem conceitual sem vazament
 | **Nível 1: Escalonamento Paramétrico Automático** | Alerta Anti-Martírio do `Scenario Sigma` indica concentração de especialistas $> 4.000\,\mathrm{bp}$ em guilda crítica, ou aumento de matrículas nos laços de curiosidade juvenil. | Publica automaticamente vagas `MentorshipFellowshipOffer`, reserva horas adicionais na baia de treinamento do `Scenario Alpha` (envelope `7.500 cB`) e lotes de insumos de peças de teste (`storageVolumeCm3`, `transportMassMg`), e agrupa novatos `T1` em duplas sob coleira `BLE` $\le 2.000\,\mathrm{mm}$. |
 | **Nível 2: Despacho Inter-Assentamentos de Examinador Visitante, Sábio Emérito `Phi` & Reserva Descontada L7 de Partida a Frio** | Um candidato em nó pequeno ou solo atinge `localBktMasteryBp >= 9500`, mas os mentores locais compartilham pacto domiciliar no `Scenario Omicron` (`omicronKinshipOverlapCount > 0`) ou ainda não existem em um nó recém-fundado isolado (`coldBootLocalMentorShortageVerified == true`). | Primeiro consulta nós pareados $R_2 / R_3$, Sábios Eméritos do `Scenario Phi` (`T4_Emeritus_Sage`) ou mestres itinerantes do `Scenario Tau` Caminho 3 para montar uma banca nativa `3-de-3` (`collectiveNativeTrustPreferredOverL7 == true`). Somente se nenhum examinador do Coletivo puder alcançar o nó durante a partida a frio, o Domínio B emite um `ProvisionalL7KnowHowAttestationV50` estritamente descontado (`<= 6.000 bp`, validade `<= 90 dias`, `0 bp` de bônus de voto) enfileirado para graduação via `CollectiveEmpiricalTrustGraduationIntent`. |
 | **Nível 3: Bloqueio Rígido de Restrição Física & Diff Semântico Ascendente L6** | 1. Distância da coleira `BLE` mentor-aprendiz `T1` excede $2.000\,\mathrm{mm}$ (`mentorTetherMaxDistanceMm > 2000`).<br/>2. Banca com `omicronKinshipOverlapCount > 0` ou `localBktMasteryBp < 9500`.<br/>3. Janela `recencyWindowS` expirada em máquina `T2/T3` de alto risco.<br/>4. Tentativa de cobrar mensalidade (`tuitionFeeBcc > 0`) ou exportar erros de $R_0$. | **1. Pausa Imediata do Fuso em `< 10 ms` & Rejeição no Parser:** Desenergiza suavemente o contator `ARMED_SUPERVISED` para espera segura, bloqueia a emissão da credencial ou redireciona o operador para um ensaio calmo de 15 minutos no `Oasis`.<br/>**2. Diff Semântico Ascendente L6:** Descompila a violação exata na lousa E-Ink da bancada. |
+
+
+---
+
+## 4. Intenções de Auditoria de Mundo Fechado `v3.5` (`@vocab: null`, Inteiros SI de 64 Bits)
+
+A versão `v3.5` introduz duas intenções determinísticas de auditoria verificadas localmente no console de bancada da oficina para comprovar acesso sem dívida estudantil, privacidade BKT estrita em `R0`, corte por trava de proximidade `<= 200 cm` e verificação física cega `3-de-3`.
+
+### 4.1 `DebtFreeGuildmarkAndBktAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "kappa": "https://w3id.org/collective/v1/kappa#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "kappa:intentId",
+    "nodeId": "kappa:nodeId",
+    "auditEpochS": { "@id": "kappa:auditEpochS", "@type": "xsd:integer" },
+    "tuitionAndApprenticeshipDebtBcc": { "@id": "kappa:tuitionAndApprenticeshipDebtBcc", "@type": "xsd:integer" },
+    "tuitionAndMentorshipFeeBcc": { "@id": "kappa:tuitionAndMentorshipFeeBcc", "@type": "xsd:integer" },
+    "activeApprenticesCount": { "@id": "kappa:activeApprenticesCount", "@type": "xsd:integer" },
+    "activeMentorsCount": { "@id": "kappa:activeMentorsCount", "@type": "xsd:integer" },
+    "r0BktPriorBp": { "@id": "kappa:r0BktPriorBp", "@type": "xsd:integer" },
+    "r0BktPosteriorBp": { "@id": "kappa:r0BktPosteriorBp", "@type": "xsd:integer" },
+    "r0BktNextMasteryBp": { "@id": "kappa:r0BktNextMasteryBp", "@type": "xsd:integer" },
+    "zkpCredentialUnlinkable": { "@id": "kappa:zkpCredentialUnlinkable", "@type": "xsd:boolean" },
+    "r0BktWorkbookLocalOnly": { "@id": "kappa:r0BktWorkbookLocalOnly", "@type": "xsd:boolean" },
+    "commercialCredentialGatekeepingBanned": { "@id": "kappa:commercialCredentialGatekeepingBanned", "@type": "xsd:boolean" },
+    "coldStartMentorCoSignEnabled": { "@id": "kappa:coldStartMentorCoSignEnabled", "@type": "xsd:boolean" },
+    "exWorkerZeroShameRetrainingSupported": { "@id": "kappa:exWorkerZeroShameRetrainingSupported", "@type": "xsd:boolean" }
+  },
+  "@type": "kappa:DebtFreeGuildmarkAndBktAuditIntent",
+  "intentId": "urn:collective:kappa:intent:guildmark-bkt-audit:20261211-01",
+  "nodeId": "did:key:z6MkrKappaGuildHall01",
+  "auditEpochS": 1797051600,
+  "tuitionAndApprenticeshipDebtBcc": 0,
+  "tuitionAndMentorshipFeeBcc": 0,
+  "activeApprenticesCount": 12,
+  "activeMentorsCount": 5,
+  "r0BktPriorBp": 5000,
+  "r0BktPosteriorBp": 8181,
+  "r0BktNextMasteryBp": 8544,
+  "zkpCredentialUnlinkable": true,
+  "r0BktWorkbookLocalOnly": true,
+  "commercialCredentialGatekeepingBanned": true,
+  "coldStartMentorCoSignEnabled": true,
+  "exWorkerZeroShameRetrainingSupported": true
+}
+```
+
+### 4.2 `WorkshopTetherInterlockAndCapstoneAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "kappa": "https://w3id.org/collective/v1/kappa#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "kappa:intentId",
+    "nodeId": "kappa:nodeId",
+    "auditEpochS": { "@id": "kappa:auditEpochS", "@type": "xsd:integer" },
+    "mentorDeltaXCm": { "@id": "kappa:mentorDeltaXCm", "@type": "xsd:integer" },
+    "mentorDeltaYCm": { "@id": "kappa:mentorDeltaYCm", "@type": "xsd:integer" },
+    "mentorSquaredDistanceCm2": { "@id": "kappa:mentorSquaredDistanceCm2", "@type": "xsd:integer" },
+    "mentorShadowTetherMaxCm": { "@id": "kappa:mentorShadowTetherMaxCm", "@type": "xsd:integer" },
+    "hardwareInterlockShutdownMaxMs": { "@id": "kappa:hardwareInterlockShutdownMaxMs", "@type": "xsd:integer" },
+    "measuredEstopLatencyMs": { "@id": "kappa:measuredEstopLatencyMs", "@type": "xsd:integer" },
+    "capstonePeerJuryMinCount": { "@id": "kappa:capstonePeerJuryMinCount", "@type": "xsd:integer" },
+    "trainingBayMaxAcousticCb": { "@id": "kappa:trainingBayMaxAcousticCb", "@type": "xsd:integer" },
+    "l7ColdBootEpistemicDiscountBp": { "@id": "kappa:l7ColdBootEpistemicDiscountBp", "@type": "xsd:integer" },
+    "socraticInquiryNoAnswerSpoiling": { "@id": "kappa:socraticInquiryNoAnswerSpoiling", "@type": "xsd:boolean" },
+    "openSourceModelPreferred": { "@id": "kappa:openSourceModelPreferred", "@type": "xsd:boolean" }
+  },
+  "@type": "kappa:WorkshopTetherInterlockAndCapstoneAuditIntent",
+  "intentId": "urn:collective:kappa:intent:tether-capstone-audit:20261211-01",
+  "nodeId": "did:key:z6MkrKappaGuildHall01",
+  "auditEpochS": 1797051600,
+  "mentorDeltaXCm": 120,
+  "mentorDeltaYCm": 90,
+  "mentorSquaredDistanceCm2": 22500,
+  "mentorShadowTetherMaxCm": 200,
+  "hardwareInterlockShutdownMaxMs": 50,
+  "measuredEstopLatencyMs": 32,
+  "capstonePeerJuryMinCount": 3,
+  "trainingBayMaxAcousticCb": 7100,
+  "l7ColdBootEpistemicDiscountBp": 5000,
+  "socraticInquiryNoAnswerSpoiling": true,
+  "openSourceModelPreferred": true
+}
+```

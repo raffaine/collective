@@ -40,3 +40,63 @@ Across both coupled domains (`KappaApprenticeshipGuildNode` and `KappaSafetyInte
 ## 4. Clean Decommission Teardown (`< 100 ms` Zeroization)
 
 When a `NodeDecommissionIntent` reaches **Gate 6** (after all active apprentice cohorts are handed over and all earned `T1`–`T4` `BBS+` credentials are exported to learners' self-held wallets), the `l6_l7.sock` daemon unbinds all external certification webhooks ($\Phi_t = 0$), and `col-kmsd` executes a deterministic `< 100 ms` cryptographic zeroization of all node `Ed25519`/`X25519` private keys.
+
+
+---
+
+## 5. `v3.5` Stage I Hardware Bill of Materials (`<= 200 cm` Tether Interlock, Bench Console & Blind Capstone Metrology)
+
+All Stage I training-bay hardware in Scenario Kappa is dust-sealed, repairable, offline-first, and built to enforce physical apprentice safety without cloud student surveillance:
+
+| Subsystem | Stage I Open/COTS Hardware | Key Safety / Privacy Spec | Boundary |
+| :--- | :--- | :--- | :--- |
+| **`<= 200 cm` UWB/BLE Dual-Key Tether Interlock** | DW3000 UWB + BLE ranging transceiver + industrial DIN-rail safety contactor (`IEC 60947-4-1`) + mushroom E-stop | Enforces $d_{\text{cm}}^2 \le 40000\,\mathrm{cm}^2$ and cuts spindle power in `<= 50 ms` (`hardwareInterlockShutdownMaxMs <= 50`) | Hazardous Bay (`R2`) |
+| **Offline *Guildmark* Bench Console** | Dust-sealed 10.3" E-Ink panel + dual `ATECC608A` NFC dock (mentor + apprentice) + offline RISC-V/ARM LAN host | Serves `/l6/kappa/guildmark-bench-console`, Tier-1 dual-key co-signing, and `3-of-3` blind capstone verification | Workshop Bench (`R2`) |
+| **Local `R0` BKT Workbook & ZKP Key Card** | Learner-owned `R0` E-Ink reader / offline phone or NFC smartcard (`BBS+` ZKP capable) | Computes integer BKT locally (`r0BktWorkbookLocalOnly == true`); exports unlinkable proofs (`zkpCredentialUnlinkable == true`) | Learner (`R0`) |
+| **Blind `3-of-3` Capstone Metrology Kit** | Mitutoyo/open-spec 0.01 mm vernier caliper, 1 kN calibration load cell, 500 V insulation resistance tester, and numbered blind work-piece tags | Enables objective physical inspection by `>= 3` independent guild artisans without exposing learner civil identity | Jury Bench (`R2`) |
+| **Non-Recording Bay SPL Monitor** | Class-2 non-recording SPL meter (integer `cB` scalar output only) | Enforces `trainingBayMaxAcousticCb <= 7500` and respects `Delta` Priority `950` nap-window throttles | Training Bay (`R2`) |
+
+---
+
+## 6. Québec (`FR-CA`) Skilled Trades, Apprenticeship, Prior-Learning Recognition (`RAC`) & Workplace Safety Carapace
+
+In Québec, Scenario Kappa bridges debt-free *Guildmark* mastery directly into recognized provincial trade credentials and statutory shop-floor safety anchored through `Scenario Epsilon`:
+
+1. **Construction & Industrial Apprenticeship Carapace (`CCQ` `RLRQ c. R-20` & `PAMT`):** Trade bays in carpentry, electrical, plumbing, and metalwork align logged supervised hours and physical capstones with the *Commission de la construction du Québec (`CCQ`)* (`RLRQ c. R-20`) and *Emploi-Québec*'s **Programme d'apprentissage en milieu de travail (`PAMT`)** / *Certificat de qualification professionnelle*—enabling apprentices to earn external statutory licensure alongside unlinkable internal *Guildmark* ZKP credentials (`tuitionAndApprenticeshipDebtBcc == 0`).
+2. **Prior-Learning & Ex-Worker Recognition (`RAC`):** Bridges `ExLoggerRestorativeSilvicultureTrackIntent` and polymathic craft mastery into Québec's public **Reconnaissance des acquis et des compétences (`RAC`)** offered by *CÉGEPs* and *Centres de services scolaires*, granting credit for real field experience without forcing displaced workers through redundant or patronizing introductory classrooms (`exWorkerZeroShameRetrainingSupported == true`).
+3. **Shop-Floor Machine Safety (`CNESST` / `LSST` `RLRQ c. S-2.1`):** Satisfies and exceeds Québec's *Loi sur la santé et la sécurité du travail (`LSST`)* (`RLRQ c. S-2.1`) and *Règlement sur la santé et la sécurité du travail (`RSST`)* on lockout-tagout (*cadenassage*), physical machine guarding, hearing protection (`<= 7,500 cB`), and continuous mentor proximity (`<= 200 cm`, `<= 50 ms` cutoff) for beginners.
+4. **Learner Data Privacy (*Loi 25*):** Enforces `r0BktWorkbookLocalOnly == true` and `zkpCredentialUnlinkable == true` under Québec's *Loi 25* (`RLRQ c. P-39.1`), barring centralized academic profiling or third-party edtech data harvesting.
+
+---
+
+## 7. Real-World Apprenticeship & Workshop Operational Runbooks (`APPR-01`–`APPR-06`)
+
+### `APPR-01` — Mentor Steps Beyond `200 cm` During Active Lathe / Table-Saw Cut
+1. **Trigger:** While a Tier-1 apprentice operates a table saw or lathe, the mentor steps back to grab a ruler (`d^2 = 46,800 cm^2 > 40,000 cm^2`).
+2. **Automated Action:** The DW3000 UWB/BLE safety relay drops the DIN-rail contactor in `32 ms <= 50 ms`, engaging the spindle brake and displaying a neutral amber pause icon on `/l6/kappa/guildmark-bench-console`.
+3. **Recovery:** The mentor returns within `<= 200 cm`, confirms workpiece clearance, and co-taps the dual NFC dock to resume cleanly—zero blame, zero injury.
+
+### `APPR-02` — Cold-Start Apprentice ($R_i(0) = 0$) Co-Signs First Stage II Repair Task
+1. **Trigger:** A newcomer with `R_i(0) = 0` wants to learn appliance motor rewinding or bicycle hub truing.
+2. **Automated Action:** Tier-0 hand tools open immediately with `0 BCC` fee (`tuitionAndApprenticeshipDebtBcc == 0`); for powered bench tooling, a mentor taps their `Guildmark` badge alongside the apprentice's badge (`coldStartMentorCoSignEnabled == true`), unlocking Tier-1 supervised operation.
+3. **Completion:** Completing the verified real-world repair builds empirical stewardship capability (`R_i > 0`) without tuition debt or bureaucratic waitlists.
+
+### `APPR-03` — `3-of-3` Blind Physical Capstone Jury Verification & Unlinkable `ZKP` *Guildmark* Minting
+1. **Trigger:** An apprentice submits a numbered physical capstone (e.g., mortise-and-tenon *Kigumi* joint or reflowed open-hardware BMS board) to the jury bench.
+2. **Automated Action:** Three independent guild artisans (`capstonePeerJuryMinCount >= 3`) measure tolerances using the metrology kit without knowing the maker's name and tap their `ATECC608A` keys.
+3. **Completion:** The bench console mints an unlinkable BBS+ ZKP *Guildmark* directly onto the learner's `R0` card (`zkpCredentialUnlinkable == true`), unlocking solo unsupervised machine privileges across peered workshops.
+
+### `APPR-04` — Ex-Logger / Displaced Industrial Worker Zero-Shame Transition Track
+1. **Trigger:** A veteran forestry or mill worker arrives seeking transition out of clear-cut extraction into selective coppice forestry and *Kigumi* timber joinery.
+2. **Automated Action:** `ExLoggerRestorativeSilvicultureTrackIntent` credits verified mechanical/chainsaw safety directly (`exWorkerZeroShameRetrainingSupported == true`), skipping novice drills while pairing the worker with ecological silviculture mentors (`Eta`/`Xi`) and Québec `RAC` advisors.
+3. **Completion:** The worker transitions rapidly into dignified, debt-free peer-mentoring status rather than starting at the bottom of an institutional hierarchy.
+
+### `APPR-05` — Layer 7 Cold-Boot Manual Used When No Local Mentor Exists (`<= 5,000 bp` Discount)
+1. **Trigger:** A remote hamlet needs to repair a micro-hydro Pelton runner or open-source solar inverter with zero local certified mentors.
+2. **Automated Action:** The learner queries `Scenario Iota`'s *Socratic Tutor* (`socraticInquiryNoAnswerSpoiling == true`, preferring open-source models `openSourceModelPreferred == true`), rehearses in an open domain simulator or `Scenario Zero`, and logs provisional cold-boot know-how capped at `l7ColdBootEpistemicDiscountBp <= 5000`.
+3. **Graduation:** Before high-energy live energizing, two remote peered guild artisans review photos/metrology over the federation mesh (`Epsilon`) to clear the empirical safety gate.
+
+### `APPR-06` — Attempt to Charge Tuition Debt or Upload Apprentice `R0` BKT Logs to a Central Server
+1. **Trigger:** A committee proposal attempts to introduce a training fee (`tuitionAndApprenticeshipDebtBcc > 0`) or sync learners' personal BKT mastery curves to a shared guild analytics server (`r0BktWorkbookLocalOnly == false`).
+2. **Automated Action:** SHACL validation (`kappa:DebtFreeGuildmarkAndWorkshopSafetyShape`) immediately halts the commit with `SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE`.
+3. **Resolution:** Guild education remains strictly debt-free (`0 BCC`) and learners retain sovereign local custody over every mistake and practice step inside `R0`.

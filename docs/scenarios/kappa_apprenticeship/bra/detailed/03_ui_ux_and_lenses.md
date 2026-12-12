@@ -130,3 +130,37 @@ Unifica o **`Cenário Iota`** (comum epistemológico vivo) e o **`Cenário Capa`
 | **Janela de Recência** | `recencyWindowS` ($\mathrm{s}$) | `180 dias` ($15.552.000\,\mathrm{s}$) | `180 days` ($15,552,000\,\mathrm{s}$) | Congelada em Licença-Cuidado `Sigma` |
 | **Volume da Peça de Teste** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $16{,}2\,\mathrm{L}$ ($16.200\,\mathrm{cm}^3$) | $0.57\,\mathrm{ft}^3$ ($16,200\,\mathrm{cm}^3$) | Rastreado no almoxarifado `Alpha` |
 | **Massa da Peça de Teste** | `transportMassMg` ($\mathrm{mg}$) | $12{,}80\,\mathrm{kg}$ ($12.800.000\,\mathrm{mg}$) | $28.22\,\mathrm{lb}$ ($12,800,000\,\mathrm{mg}$) | Verificado contra carga útil do `Beta` |
+
+
+---
+
+## 4. Console Offline de Bancada *Guildmark* `v3.5` (`/l6/kappa/guildmark-bench-console`)
+
+Para manter o aprendizado prático, livre de dívidas e imune à vigilância de plataformas acadêmicas centralizadas, toda coordenação de chão de oficina no Cenário Kappa opera em um **Console de Bancada E-Ink / HTML5 estático** vedado contra poeira montado junto ao painel de intertravamento da baia, funcionando estritamente em LAN local sem nuvem.
+
+### 4.1 Segurança de Oficina e Arquitetura BKT Privada em `R0`
+
+* **Base NFC Dupla Mentor/Aprendiz:** Pareia o crachá `Guildmark` do mentor (`R_mentor > 0`) com o do aprendiz em partida a frio (`R_apprentice(0) = 0`), liberando o contator da máquina apenas enquanto o elo UWB/BLE do mentor permanecer em `<= 200 cm` (`hardwareInterlockShutdownMaxMs <= 50`).
+* **Ranhura de Banca Cega `3-de-3`:** Recebe três assinaturas independentes `ATECC608A` de artesãos contra o código físico da peça (encaixe, solda, placa ou viga) sem revelar a identidade civil do aprendiz, emitindo credencial ZKP BBS+ desvinculável (`zkpCredentialUnlinkable == true`).
+* **Sincronização Local BKT em `R0`:** Aprendizes puxam perguntas investigativas do *Tutor Socrático* do `Cenário Iota` (`socraticInquiryNoAnswerSpoiling == true`) enquanto suas pontuações Bayesianas ficam 100% no dispositivo pessoal `R0` (`r0BktWorkbookLocalOnly == true`).
+
+### 4.2 Esboço do Console de Bancada *Guildmark*
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/kappa/guildmark-bench-console   [LAN OFFLINE]   [BKT R0: SO LOCAL]      |
++--------------------------------------+---------------------------------------+
+|  1. INTERTRAVAMENTO DUPLO DE ELO     |  2. BANCA CEGA FISICA 3-DE-3          |
+|  Raio Elo do Mentor   : <= 200 cm    |  Assinaturas     : 3 / 3 Verificadas  |
+|  Dist. Quadrada d^2   : 22.500 cm^2  |  Modo Credencial : ZKP Desvinculavel  |
+|  Corte E-Stop         : 32 ms (<=50) |  Mensalidade     : 0 BCC (TRAVADO)    |
+|  Acustica da Baia     : 7.100 cB OK  |  Trilha Ex-Setor : SEM ESTIGMA PRONTA |
+|  [TOCAR NFC MENTOR + APRENDIZ]       |  [ASSINAR BANCA CEGA] [EMITIR ZKP]    |
++--------------------------------------+---------------------------------------+
+|  3. PONTE SOCRATICA E PARTIDA A FRIO |  4. MATRIZ DE CAPACIDADE (PILAR II)   |
+|  Tutor Socratico Iota : SO INDAGACAO |  Nivel 0 Manuais : ACESSO LIVRE       |
+|  Peso Partida a Frio  : <= 5.000 bp  |  Nivel 1 Duplo   : COASSINATURA ATIVA |
+|  Preferencia Modelos  : CODIGO ABERTO|  Ponte RAC/PAMT  : QUEBEC PRONTO      |
+|  [Abrir Simulador / Cenario Zero]    |  [Exportar Caderno BKT Local R0]      |
++--------------------------------------+---------------------------------------+
+```

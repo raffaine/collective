@@ -523,3 +523,167 @@ kappa:GuildmarkEmbodiedCertificationShape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```
+
+
+---
+
+## 6. Aprofundamento de Engenharia `v3.5`: Travas SHACL de Mundo Fechado para *Guildmark* Sem Dívida, BKT em `R0`, Trava `<= 200 cm` e Banca `3-de-3`
+
+Para garantir matematicamente no Livro-Contábil que nenhuma guilda de aprendizagem reintroduza dívida estudantil, vigilância centralizada de histórico escolar, operação insegura de maquinário sem supervisor ou inflação de diplomas sem verificação física, a versão `v3.5` vincula dois perfis de mundo fechado (`@vocab: null`) em inteiros de 64 bits (`DebtFreeGuildmarkAndBktLedgerV50` e `SocraticBridgeAndWorkshopSafetyLedgerV50`) à forma canônica W3C `SHACL` (`kappa:DebtFreeGuildmarkAndWorkshopSafetyShape`).
+
+### 6.1 `DebtFreeGuildmarkAndBktLedgerV50` e `SocraticBridgeAndWorkshopSafetyLedgerV50` (JSON-LD, Inteiros SI de 64 Bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "kappa": "https://w3id.org/collective/v1/kappa#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "guildmarkProfile": "kappa:guildmarkProfile",
+    "workshopSafetyProfile": "kappa:workshopSafetyProfile",
+    "nodeId": "kappa:nodeId",
+    "tuitionAndApprenticeshipDebtBcc": { "@id": "kappa:tuitionAndApprenticeshipDebtBcc", "@type": "xsd:integer" },
+    "tuitionAndMentorshipFeeBcc": { "@id": "kappa:tuitionAndMentorshipFeeBcc", "@type": "xsd:integer" },
+    "mentorShadowTetherMaxCm": { "@id": "kappa:mentorShadowTetherMaxCm", "@type": "xsd:integer" },
+    "capstonePeerJuryMinCount": { "@id": "kappa:capstonePeerJuryMinCount", "@type": "xsd:integer" },
+    "zkpCredentialUnlinkable": { "@id": "kappa:zkpCredentialUnlinkable", "@type": "xsd:boolean" },
+    "r0BktWorkbookLocalOnly": { "@id": "kappa:r0BktWorkbookLocalOnly", "@type": "xsd:boolean" },
+    "commercialCredentialGatekeepingBanned": { "@id": "kappa:commercialCredentialGatekeepingBanned", "@type": "xsd:boolean" },
+    "coldStartMentorCoSignEnabled": { "@id": "kappa:coldStartMentorCoSignEnabled", "@type": "xsd:boolean" },
+    "exWorkerZeroShameRetrainingSupported": { "@id": "kappa:exWorkerZeroShameRetrainingSupported", "@type": "xsd:boolean" },
+    "socraticInquiryNoAnswerSpoiling": { "@id": "kappa:socraticInquiryNoAnswerSpoiling", "@type": "xsd:boolean" },
+    "openSourceModelPreferred": { "@id": "kappa:openSourceModelPreferred", "@type": "xsd:boolean" },
+    "trainingBayMaxAcousticCb": { "@id": "kappa:trainingBayMaxAcousticCb", "@type": "xsd:integer" },
+    "hardwareInterlockShutdownMaxMs": { "@id": "kappa:hardwareInterlockShutdownMaxMs", "@type": "xsd:integer" },
+    "l7ColdBootEpistemicDiscountBp": { "@id": "kappa:l7ColdBootEpistemicDiscountBp", "@type": "xsd:integer" }
+  },
+  "@id": "urn:collective:kappa:node:oficina-guilda-01:v35-profile",
+  "@type": [
+    "kappa:DebtFreeGuildmarkAndBktLedgerV50",
+    "kappa:SocraticBridgeAndWorkshopSafetyLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrKappaGuildHall01",
+  "guildmarkProfile": {
+    "tuitionAndApprenticeshipDebtBcc": 0,
+    "tuitionAndMentorshipFeeBcc": 0,
+    "mentorShadowTetherMaxCm": 200,
+    "capstonePeerJuryMinCount": 3,
+    "zkpCredentialUnlinkable": true,
+    "r0BktWorkbookLocalOnly": true,
+    "commercialCredentialGatekeepingBanned": true,
+    "coldStartMentorCoSignEnabled": true,
+    "exWorkerZeroShameRetrainingSupported": true
+  },
+  "workshopSafetyProfile": {
+    "socraticInquiryNoAnswerSpoiling": true,
+    "openSourceModelPreferred": true,
+    "trainingBayMaxAcousticCb": 7500,
+    "hardwareInterlockShutdownMaxMs": 50,
+    "l7ColdBootEpistemicDiscountBp": 5000
+  }
+}
+```
+
+### 6.2 `kappa:DebtFreeGuildmarkAndWorkshopSafetyShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix kappa: <https://w3id.org/collective/v1/kappa#> .
+
+kappa:DebtFreeGuildmarkAndWorkshopSafetyShape
+    a sh:NodeShape ;
+    sh:targetClass kappa:DebtFreeGuildmarkAndBktLedgerV50,
+                   kappa:SocraticBridgeAndWorkshopSafetyLedgerV50 ;
+    sh:closed false ;
+
+    # Travas Anti-Divida, ZKP Desvinculavel e Privacidade BKT em R0
+    sh:property [
+        sh:path kappa:tuitionAndApprenticeshipDebtBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE: tuitionAndApprenticeshipDebtBcc deve ser 0."
+    ] ;
+    sh:property [
+        sh:path kappa:tuitionAndMentorshipFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE: tuitionAndMentorshipFeeBcc deve ser 0."
+    ] ;
+    sh:property [
+        sh:path kappa:zkpCredentialUnlinkable ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE: Credenciais ZKP Guildmark devem permanecer desvinculaveis."
+    ] ;
+    sh:property [
+        sh:path kappa:r0BktWorkbookLocalOnly ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE: Caderno BKT deve permanecer estritamente local em R0."
+    ] ;
+    sh:property [
+        sh:path kappa:commercialCredentialGatekeepingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE: Reserva comercial de credenciais e constitucionalmente banida."
+    ] ;
+    sh:property [
+        sh:path kappa:coldStartMentorCoSignEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE: Coassinatura de mentor para iniciantes R_i=0 deve permanecer ativa."
+    ] ;
+    sh:property [
+        sh:path kappa:exWorkerZeroShameRetrainingSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE: Trilhas de transicao sem estigma para trabalhadores deslocados devem permanecer ativas."
+    ] ;
+
+    # Travas de Proximidade Fisica, Banca Cega 3-de-3 e Ponte Socratica
+    sh:property [
+        sh:path kappa:mentorShadowTetherMaxCm ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 200 ;
+        sh:message "SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY: Raio da trava de proximidade do mentor deve ser <= 200 cm."
+    ] ;
+    sh:property [
+        sh:path kappa:capstonePeerJuryMinCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 3 ;
+        sh:message "SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY: Banca cega fisica exige >= 3 artesaos independentes."
+    ] ;
+    sh:property [
+        sh:path kappa:socraticInquiryNoAnswerSpoiling ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY: Lente digital deve provocar investigacao sem substituir mentores humanos."
+    ] ;
+    sh:property [
+        sh:path kappa:openSourceModelPreferred ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY: Modelos abertos e gratuitos devem ter preferencia na Camada 7."
+    ] ;
+    sh:property [
+        sh:path kappa:trainingBayMaxAcousticCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 7500 ;
+        sh:message "SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY: Teto acustico da baia de treino deve ser <= 7500 cB."
+    ] ;
+    sh:property [
+        sh:path kappa:hardwareInterlockShutdownMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 50 ;
+        sh:message "SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY: Latencia de corte do intertravamento deve ser <= 50 ms."
+    ] ;
+    sh:property [
+        sh:path kappa:l7ColdBootEpistemicDiscountBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 5000 ;
+        sh:message "SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY: Peso provisorio de partida a frio Camada 7 deve ser <= 5000 bp."
+    ] .
+```

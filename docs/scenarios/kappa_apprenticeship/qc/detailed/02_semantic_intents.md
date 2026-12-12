@@ -303,3 +303,94 @@ Pilote la certification `T1` $\to$ `T4` depuis un relais conceptuel sans fuite i
 | **Niveau 1 : Mise à l'échelle paramétrique automatique** | Alerte anti-martyrdom `Scénario Sigma` (`> 4 000 bp`) sur une compétence critique (ex. couplage micro-réseau `< 16 ms` ou pasteurisateur `Delta`), ou hausse d'inscriptions jeunesse. | Publie aussitôt `MentorshipFellowshipOffer`, réserve des heures d'atelier (`7 500 cB`) et lots de matière (`storageVolumeCm3`, `transportMassMg`), et groupe les novices `T1` par grappes de 2-sur-1 sous longe `<= 2 000 mm`. |
 | **Niveau 2 : Examinateur itinérant & repli escompté L7** | Candidat atteint `>= 9 500 bp`, mais les mentors locaux partagent un pacte `Omicron` ou font défaut sur un nœud isolé (`coldBootLocalMentorShortageVerified == true`). | Dépêche d'abord un aîné `Phi` ou artisan itinérant `Tau` Voie 3 des nœuds pairs `R_2/R_3` (`collectiveNativeTrustPreferredOverL7 == true`). Seulement en absence totale de pairs locaux, délivre un `ProvisionalL7KnowHowAttestationV50` escompté (`<= 6 000 bp`, `<= 90 j`, `0 bp` vote) en attente de graduation empirique. |
 | **Niveau 3 : Blocage dur de contrainte réelle & Diff sémantique L6** | 1. Longe `T1 > 2 000 mm`.<br/>2. Jury avec `omicronKinshipOverlapCount > 0` ou `BKT < 9 500 bp`.<br/>3. Fenêtre de fraîcheur expirée.<br/>4. Tentative d'imposer frais de scolarité (`> 0`) ou fuite des erreurs `R_0`. | **1. Arrêt matériel `< 10 ms` & Rejet validateur :** Coupe le contacteur `ARMED_SUPERVISED`, bloque le diplôme népotique ou redirige vers un rappel calme `Oasis` de 15 minutes.<br/>**2. Diff sémantique ascendant Couche 6 :** Affiche l'écart physique ou constitutionnel exact sur l'ardoise d'établi. |
+
+
+---
+
+## 4. Intentions d'audit en monde fermé `v3.5` (`@vocab: null`, Entiers SI 64 bits)
+
+La version `v3.5` introduit deux intentions d'audit déterministes vérifiées localement sur la console d'établi afin de prouver l'accès sans dette étudiante, la confidentialité BKT stricte en `R0`, la coupure d'interverrouillage `<= 200 cm` et l'évaluation physique aveugle `3-de-3`.
+
+### 4.1 `DebtFreeGuildmarkAndBktAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "kappa": "https://w3id.org/collective/v1/kappa#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "kappa:intentId",
+    "nodeId": "kappa:nodeId",
+    "auditEpochS": { "@id": "kappa:auditEpochS", "@type": "xsd:integer" },
+    "tuitionAndApprenticeshipDebtBcc": { "@id": "kappa:tuitionAndApprenticeshipDebtBcc", "@type": "xsd:integer" },
+    "tuitionAndMentorshipFeeBcc": { "@id": "kappa:tuitionAndMentorshipFeeBcc", "@type": "xsd:integer" },
+    "activeApprenticesCount": { "@id": "kappa:activeApprenticesCount", "@type": "xsd:integer" },
+    "activeMentorsCount": { "@id": "kappa:activeMentorsCount", "@type": "xsd:integer" },
+    "r0BktPriorBp": { "@id": "kappa:r0BktPriorBp", "@type": "xsd:integer" },
+    "r0BktPosteriorBp": { "@id": "kappa:r0BktPosteriorBp", "@type": "xsd:integer" },
+    "r0BktNextMasteryBp": { "@id": "kappa:r0BktNextMasteryBp", "@type": "xsd:integer" },
+    "zkpCredentialUnlinkable": { "@id": "kappa:zkpCredentialUnlinkable", "@type": "xsd:boolean" },
+    "r0BktWorkbookLocalOnly": { "@id": "kappa:r0BktWorkbookLocalOnly", "@type": "xsd:boolean" },
+    "commercialCredentialGatekeepingBanned": { "@id": "kappa:commercialCredentialGatekeepingBanned", "@type": "xsd:boolean" },
+    "coldStartMentorCoSignEnabled": { "@id": "kappa:coldStartMentorCoSignEnabled", "@type": "xsd:boolean" },
+    "exWorkerZeroShameRetrainingSupported": { "@id": "kappa:exWorkerZeroShameRetrainingSupported", "@type": "xsd:boolean" }
+  },
+  "@type": "kappa:DebtFreeGuildmarkAndBktAuditIntent",
+  "intentId": "urn:collective:kappa:intent:guildmark-bkt-audit:20261211-01",
+  "nodeId": "did:key:z6MkrKappaGuildHall01",
+  "auditEpochS": 1797051600,
+  "tuitionAndApprenticeshipDebtBcc": 0,
+  "tuitionAndMentorshipFeeBcc": 0,
+  "activeApprenticesCount": 12,
+  "activeMentorsCount": 5,
+  "r0BktPriorBp": 5000,
+  "r0BktPosteriorBp": 8181,
+  "r0BktNextMasteryBp": 8544,
+  "zkpCredentialUnlinkable": true,
+  "r0BktWorkbookLocalOnly": true,
+  "commercialCredentialGatekeepingBanned": true,
+  "coldStartMentorCoSignEnabled": true,
+  "exWorkerZeroShameRetrainingSupported": true
+}
+```
+
+### 4.2 `WorkshopTetherInterlockAndCapstoneAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "kappa": "https://w3id.org/collective/v1/kappa#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "kappa:intentId",
+    "nodeId": "kappa:nodeId",
+    "auditEpochS": { "@id": "kappa:auditEpochS", "@type": "xsd:integer" },
+    "mentorDeltaXCm": { "@id": "kappa:mentorDeltaXCm", "@type": "xsd:integer" },
+    "mentorDeltaYCm": { "@id": "kappa:mentorDeltaYCm", "@type": "xsd:integer" },
+    "mentorSquaredDistanceCm2": { "@id": "kappa:mentorSquaredDistanceCm2", "@type": "xsd:integer" },
+    "mentorShadowTetherMaxCm": { "@id": "kappa:mentorShadowTetherMaxCm", "@type": "xsd:integer" },
+    "hardwareInterlockShutdownMaxMs": { "@id": "kappa:hardwareInterlockShutdownMaxMs", "@type": "xsd:integer" },
+    "measuredEstopLatencyMs": { "@id": "kappa:measuredEstopLatencyMs", "@type": "xsd:integer" },
+    "capstonePeerJuryMinCount": { "@id": "kappa:capstonePeerJuryMinCount", "@type": "xsd:integer" },
+    "trainingBayMaxAcousticCb": { "@id": "kappa:trainingBayMaxAcousticCb", "@type": "xsd:integer" },
+    "l7ColdBootEpistemicDiscountBp": { "@id": "kappa:l7ColdBootEpistemicDiscountBp", "@type": "xsd:integer" },
+    "socraticInquiryNoAnswerSpoiling": { "@id": "kappa:socraticInquiryNoAnswerSpoiling", "@type": "xsd:boolean" },
+    "openSourceModelPreferred": { "@id": "kappa:openSourceModelPreferred", "@type": "xsd:boolean" }
+  },
+  "@type": "kappa:WorkshopTetherInterlockAndCapstoneAuditIntent",
+  "intentId": "urn:collective:kappa:intent:tether-capstone-audit:20261211-01",
+  "nodeId": "did:key:z6MkrKappaGuildHall01",
+  "auditEpochS": 1797051600,
+  "mentorDeltaXCm": 120,
+  "mentorDeltaYCm": 90,
+  "mentorSquaredDistanceCm2": 22500,
+  "mentorShadowTetherMaxCm": 200,
+  "hardwareInterlockShutdownMaxMs": 50,
+  "measuredEstopLatencyMs": 32,
+  "capstonePeerJuryMinCount": 3,
+  "trainingBayMaxAcousticCb": 7100,
+  "l7ColdBootEpistemicDiscountBp": 5000,
+  "socraticInquiryNoAnswerSpoiling": true,
+  "openSourceModelPreferred": true
+}
+```

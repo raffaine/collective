@@ -126,3 +126,37 @@ Suit les 5 piliers (`S_safety`, `S_mastery`, `S_anti_martyr`, `S_somatic`, `S_so
 | **Fenêtre de fraîcheur** | `recencyWindowS` (`s`) | `180 jours` (`15 552 000 s`) | `180 days` (`15 552 000 s`) | Gelée durant congé de soin `Sigma` |
 | **Volume pièce d'épreuve** | `storageVolumeCm3` (`cm³`) | `16,2 L` (`16 200 cm³`) | `0,57 pi³` (`16 200 cm³`) | Suivi dans réserve `Alpha` |
 | **Masse pièce d'épreuve** | `transportMassMg` (`mg`) | `12,80 kg` (`12 800 000 mg`) | `28,22 lb` (`12 800 000 mg`) | Validée sur charge utile `Beta` |
+
+
+---
+
+## 4. Console hors ligne d'établi *Guildmark* `v3.5` (`/l6/kappa/guildmark-bench-console`)
+
+Pour maintenir un apprentissage pratique, sans dette et exempt de surveillance scolaire centralisée, toute la coordination d'atelier du Scénario Kappa s'exécute sur une **Console d'établi E-Ink / HTML5 statique** étanche aux poussières montée près du panneau d'interverrouillage, fonctionnant strictement sur LAN local sans dépendance infonuagique.
+
+### 4.1 Sécurité d'atelier et architecture BKT privée en `R0`
+
+* **Station NFC double mentor/apprenti :** Jumele le jeton `Guildmark` du mentor (`R_mentor > 0`) à celui de l'apprenti débutant (`R_apprentice(0) = 0`), n'alimentant le contacteur machine que tant que le lien UWB/BLE du mentor reste à `<= 200 cm` (`hardwareInterlockShutdownMaxMs <= 50`).
+* **Fente de jury aveugle `3-de-3` :** Reçoit trois signatures indépendantes `ATECC608A` d'artisans sur l'identifiant matériel de la pièce (assemblage, soudure, circuit ou poutre) sans dévoiler l'identité civile de l'apprenti, délivrant une preuve ZKP BBS+ non corrélable (`zkpCredentialUnlinkable == true`).
+* **Synchronisation locale BKT en `R0` :** Les apprenants tirent des pistes socratiques du *Tuteur Socratique* du `Scénario Iota` (`socraticInquiryNoAnswerSpoiling == true`) tandis que leurs scores bayésiens restent 100 % sur leur appareil personnel `R0` (`r0BktWorkbookLocalOnly == true`).
+
+### 4.2 Maquette de la console d'établi *Guildmark*
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/kappa/guildmark-bench-console   [LAN HORS LIGNE] [BKT R0: LOCAL SEUL]   |
++--------------------------------------+---------------------------------------+
+|  1. INTERVERROUILLAGE DOUBLE LIEN    |  2. JURY AVEUGLE PHYSIQUE 3-DE-3      |
+|  Rayon lien mentor    : <= 200 cm    |  Signatures jury : 3 / 3 Verifiees    |
+|  Distance carree d^2  : 22 500 cm^2  |  Mode preuve     : ZKP Non Correlable |
+|  Coupure arret urgence: 32 ms (<=50) |  Frais / Dette   : 0 BCC (VERROUILLE) |
+|  Acoustique baie      : 7 100 cB OK  |  Reconversion    : SANS STIGMATE PRET |
+|  [BADGER NFC MENTOR + APPRENTI]      |  [SIGNER JURY AVEUGLE] [EMETTRE ZKP]  |
++--------------------------------------+---------------------------------------+
+|  3. PONT SOCRATIQUE ET AMORCAGE      |  4. MATRICE DE CAPACITE (PILIER II)   |
+|  Tuteur Socratique    : ENQUETE SEULE|  Niveau 0 Mains  : ACCES LIBRE        |
+|  Poids provisoire L7  : <= 5 000 bp  |  Niveau 1 Double : COSIGNATURE ACTIVE |
+|  Modeles privilegies  : CODE OUVERT  |  Pont RAC / PAMT : QUEBEC PRET        |
+|  [Lancer Simulateur / Scenario Zero] |  [Exporter Cahier BKT Local R0]       |
++--------------------------------------+---------------------------------------+
+```

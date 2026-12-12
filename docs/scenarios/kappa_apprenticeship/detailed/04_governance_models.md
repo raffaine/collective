@@ -51,3 +51,37 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{safe
 | **3. Anti-Martyrdom Specialist Bottleneck Alert** | Only two stewards in the settlement hold `T3` Holder milk-pasteurizer calibration credentials (`5,000 bp > 4,000 bp` concentration). | Domain A automatically emits a priority `MentorshipFellowshipOffer` (`tuitionFeeBcc == 0`); three `T1` apprentices complete `Oasis` drills and Stage II `OpenHolder-625` retrofits, dropping concentration to `2,000 bp`. |
 | **4. Steward Returns from 90-Day `Scenario Delta` Postpartum Cocoon** | A `T3` machinist returns after a `7,776,000 s` (90-day) `Scenario Sigma` Dual-Freeze Care Leave. | Recency timer was frozen at day 0 of Care Leave (`\dot{R}_i = 0`); credential remains valid without penalty, with an optional calm 15-minute `Oasis` warm-up drill available. |
 | **5. Cold-Start Node Uses Layer 7 Electrician License Backup & Graduates Empirically** | A founding Wave A node (`N_s = 2`, 0 local `T3`/`T4` electrical mentors) cold-boots a licensed electrician via `ProvisionalL7ColdBootCapabilityIntent` (`5,500 bp` confidence, `4,500 bp` L7 discount, `0 bp` voting bonus), who then completes `3` metrology-/telemetry-verified zero-fault `Scenario Tau` commissioning jobs and receives `2` non-kin visiting steward co-signs. | Provisional unlock requires `localBktMasteryBp >= 9500` first, blocks solo Capstone minting during probation, freezes immediately if any Layer 2 safety trip occurs, and cleanly promotes to `10,000 bp` `NATIVE_COLLECTIVE_VERIFIED` (`l7EpistemicDiscountBp: 0`, $D_{\mathrm{cred}} \to 0\,\mathrm{bp}$) via `CollectiveEmpiricalTrustGraduationIntent`. |
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Signed Integer Governance Proofs
+
+Every proximity interlock boundary, local `R0` Bayesian Knowledge Tracing (`BKT`) mastery update, provisional Layer 7 cold-boot epistemic discount, and debt-free guild lock in Scenario Kappa executes in pure 64-bit signed integer arithmetic.
+
+### 5.1 Float-Free `<= 200 cm` Dual-Key Mentor Tether & `<= 50 ms` Interlock Cutoff
+
+Measured in signed integer centimeters $(\Delta x_{\text{cm}}, \Delta y_{\text{cm}})$ between the mentor's UWB/BLE fob and the machine spindle controller, the power contactor remains energized if and only if:
+
+$$d_{\text{cm}}^2 = \Delta x_{\text{cm}}^2 + \Delta y_{\text{cm}}^2 \le 200^2 = 40000\,\mathrm{cm}^2, \qquad t_{\text{estop}} \le 50\,\mathrm{ms}$$
+
+* **Worked Armed Case:** $(\Delta x_{\text{cm}}, \Delta y_{\text{cm}}) = (120, 90) \implies d_{\text{cm}}^2 = 14400 + 8100 = 22500\,\mathrm{cm}^2 \le 40000\,\mathrm{cm}^2$ (`INTERLOCK_ARMED`).
+* **Worked Trip Case:** Mentor steps back to $(180, 120) \implies d_{\text{cm}}^2 = 32400 + 14400 = 46800\,\mathrm{cm}^2 > 40000\,\mathrm{cm}^2 \implies$ safety contactor cuts power in $32\,\mathrm{ms} \le 50\,\mathrm{ms}$ (`APPR-01`).
+
+### 5.2 Pure 64-Bit Integer Local `R0` Bayesian Knowledge Tracing (`BKT`) Update (`0..10,000 bp`)
+
+Executed strictly inside the apprentice's personal `R0` device (`r0BktWorkbookLocalOnly == true`), given prior mastery $P_{\text{prior}}$, slip rate $P_{\text{slip}}$, guess rate $P_{\text{guess}}$, and learning transition $P_{\text{learn}}$ (all integer basis points in $[0, 10000]$), a successful practice observation updates mastery without floating-point arithmetic:
+
+$$P_{\text{post,bp}} = \left\lfloor \frac{P_{\text{prior}} \times (10000 - P_{\text{slip}}) \times 10000}{P_{\text{prior}} \times (10000 - P_{\text{slip}}) + (10000 - P_{\text{prior}}) \times P_{\text{guess}}} \right\rfloor$$
+
+$$P_{\text{next,bp}} = P_{\text{post,bp}} + \left\lfloor \frac{(10000 - P_{\text{post,bp}}) \times P_{\text{learn}}}{10000} \right\rfloor$$
+
+* **Worked Verification:** With $P_{\text{prior}} = 5000$, $P_{\text{slip}} = 1000$, $P_{\text{guess}} = 2000$, $P_{\text{learn}} = 2000$:
+  $$P_{\text{post,bp}} = \left\lfloor \frac{5000 \times 9000 \times 10000}{45000000 + 10000000} \right\rfloor = \left\lfloor \frac{450000000000}{55000000} \right\rfloor = 8181\,\mathrm{bp}$$
+  $$P_{\text{next,bp}} = 8181 + \left\lfloor \frac{1819 \times 2000}{10000} \right\rfloor = 8181 + 363 = 8544\,\mathrm{bp} \quad (\text{PASS, 0 FLOATS})$$
+
+### 5.3 Anti-Debt, `3-of-3` Blind Capstone & Guild Anti-Capture Lock
+
+1. **Zero Debt & Unlinkable Mastery:** `tuitionAndApprenticeshipDebtBcc == 0`, `tuitionAndMentorshipFeeBcc == 0`, `zkpCredentialUnlinkable == true`, and `r0BktWorkbookLocalOnly == true`.
+2. **Epistemic Integrity:** Physical capstones require `capstonePeerJuryMinCount >= 3` blind artisan signatures; Layer 7 cold-boot manuals without a local mentor remain discounted to `l7ColdBootEpistemicDiscountBp <= 5000` until empirically confirmed (`APPR-05`).
+3. **Steward Anti-Capture Quorum:** Guild stewardship requires $N_s > R_i(t) + 2$, barring any master artisan clique from introducing tuition fees, gatekeeping displaced workers, or bypassing the `<= 200 cm` safety interlock (`SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE` / `SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY`).

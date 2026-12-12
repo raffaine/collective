@@ -30,3 +30,19 @@ Alors que le [Scénario Kappa (`qc/README.md`)](../README.md) présente la visio
 | **Module 04** | [04_governance_models.md](./04_governance_models.md) | **Gouvernance multi-échelle, `V_i(t) = 1 + R_i(t)`, Anti-népotisme & Asymétrie épistémique :** Planchers constitutionnels immuables, incitatifs anti-rétention pour mentors `T4`, règle stricte du secours provisoire Couche 7 (`<= 6 000 bp`), équation d'aptitude à 5 piliers `F_node` et canari Oasis `10 000 ticks`. |
 | **Module 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | **Flux BPMN v2.0 exécutables en Couche 4 & Montages inter-scénarios :** Diagrammes Mermaid et XML BPMN v2.0 pour le cycle bido-domaine, l'apprentissage polymathique, le jury 3-sur-3 + contacteur `BBS+ < 50 ms`, et le flux `KappaL7ColdBootAndEmpiricalGraduationProcess`. |
 | **Module 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | **Passerelles Couche 7 (`RAC / CCQ / Emploi-Québec`, `CNESST / CSA Z460`, `CNRC`) & Libération matérielle Stade III :** Pare-feu `l6_l7.sock` zéro mouchardage d'erreur, coffre `R_0` des ordres/syndicats québécois, audits sans divulgation et feuille de route Stades I->III (`D_t -> 0 bp`). |
+
+
+---
+
+## 3. Index des modules de l'approfondissement d'ingénierie `v3.5`
+
+Chaque module détaillé de ce répertoire a été porté au niveau d'ingénierie `v3.5` sans virgule flottante :
+
+| Module | Mise à niveau d'ingénierie `v3.5` | Artefacts canoniques |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Verrous SHACL en monde fermé pour *Guildmark* sans dette, BKT `R0`, lien `<= 200 cm` et jury `3-de-3` | `DebtFreeGuildmarkAndBktLedgerV50`, `SocraticBridgeAndWorkshopSafetyLedgerV50`, `kappa:DebtFreeGuildmarkAndWorkshopSafetyShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intentions d'audit en entiers 64 bits (`@vocab: null`) pour apprentissage, verrouillage et jury | `DebtFreeGuildmarkAndBktAuditIntent`, `WorkshopTetherInterlockAndCapstoneAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Console hors ligne d'établi E-Ink avec station NFC double et statut en direct `<= 200 cm` | `/l6/kappa/guildmark-bench-console` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Preuves entières de coupure au carré, mise à jour BKT entière en `R0` et verrou anti-dette | `SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE`, `SCHEMA_VIOLATION_TETHER_OR_CAPSTONE_INTEGRITY` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | XML BPMN 2.0 sans virgule flottante pour chef-d'œuvre et boucle *Guildmark*/interverrouillage | `KappaCapstoneAndToolSovereigntyProcess`, `KappaGuildmarkTetherAndCapstoneLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Nomenclature Stade I UWB/BLE et métrologie, carapace `CCQ`/`PAMT`/`RAC`/`CNESST` et 6 procédures | `APPR-01`–`APPR-06` |

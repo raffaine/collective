@@ -132,3 +132,37 @@ Unifies **`Scenario Iota`** (living epistemological commons) and **`Scenario Kap
 | **Recency Refresher Window** | `recencyWindowS` ($\mathrm{s}$) | `180 dias` ($15.552.000\,\mathrm{s}$) | `180 days` ($15,552,000\,\mathrm{s}$) | Frozen during `Sigma` Care Leave |
 | **Test-Piece Storage Volume** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $16{,}2\,\mathrm{L}$ ($16.200\,\mathrm{cm}^3$) | $0.57\,\mathrm{ft}^3$ ($16,200\,\mathrm{cm}^3$) | Tracked in `Alpha` material crib |
 | **Test-Piece Transport Mass** | `transportMassMg` ($\mathrm{mg}$) | $12{,}80\,\mathrm{kg}$ ($12.800.000\,\mathrm{mg}$) | $28.22\,\mathrm{lb}$ ($12,800,000\,\mathrm{mg}$) | Checked against `Beta` payload limit |
+
+
+---
+
+## 4. `v3.5` Offline *Guildmark* Bench Console (`/l6/kappa/guildmark-bench-console`)
+
+To keep learning hands-on, debt-free, and free from centralized LMS surveillance, all workshop-floor coordination in Scenario Kappa runs on a rugged, dust-sealed **E-Ink / static HTML5 Bench Console** mounted beside the training bay power interlock panel, operating strictly over local LAN with zero cloud dependency.
+
+### 4.1 Shop-Floor Safety & `R0`-Private BKT Architecture
+
+* **Dual-Key Mentor/Apprentice NFC Dock:** Pairs a mentor's verified `Guildmark` badge (`R_mentor > 0`) with a cold-start apprentice's badge (`R_apprentice(0) = 0`), arming the bay contactor only while the mentor's UWB/BLE tether remains within `<= 200 cm` (`hardwareInterlockShutdownMaxMs <= 50`).
+* **Blind `3-of-3` Capstone Sign-Off Slot:** Accepts three independent guild-artisan `ATECC608A` signatures against a physical work-piece ID (joinery, weld, PCB, or structural beam) without exposing the learner's civil identity, minting an unlinkable BBS+ ZKP *Guildmark* credential (`zkpCredentialUnlinkable == true`).
+* **Local `R0` BKT Workbook Sync:** Learners pull inquiry prompts from `Scenario Iota`'s *Socratic Tutor* (`socraticInquiryNoAnswerSpoiling == true`) while their Bayesian Knowledge Tracing mastery scores stay 100% inside their personal `R0` device (`r0BktWorkbookLocalOnly == true`).
+
+### 4.2 *Guildmark* Bench Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/kappa/guildmark-bench-console   [OFFLINE LAN]   [R0 BKT: LOCAL ONLY]    |
++--------------------------------------+---------------------------------------+
+|  1. DUAL-KEY TETHER INTERLOCK        |  2. 3-OF-3 BLIND CAPSTONE JURY        |
+|  Mentor Tether Radius : <= 200 cm    |  Jury Signatures : 3 / 3 Verified     |
+|  Live Squared Dist d^2: 22,500 cm^2  |  Credential Mode : Unlinkable ZKP     |
+|  E-Stop Cutoff Latency: 32 ms (<=50) |  Tuition / Debt  : 0 BCC (LOCKED)     |
+|  Bay Acoustics        : 7,100 cB OK  |  Ex-Worker Track : ZERO-SHAME READY   |
+|  [TAP MENTOR + APPRENTICE NFC]       |  [SIGN BLIND CAPSTONE] [MINT ZKP]     |
++--------------------------------------+---------------------------------------+
+|  3. SOCRATIC BRIDGE & COLD-BOOT      |  4. WORK CAPABILITY MATRIX (PILLAR II)|
+|  Iota Socratic Tutor  : INQUIRY ONLY |  Tier-0 Hand Tools : OPEN ACCESS      |
+|  L7 Cold-Boot Weight  : <= 5,000 bp  |  Tier-1 Dual-Key   : CO-SIGN ACTIVE   |
+|  Model Preference     : OPEN-SOURCE  |  RAC / PAMT Bridge : QUEBEC READY     |
+|  [Launch Domain Sim / Scenario Zero] |  [Export Local R0 BKT Workbook]       |
++--------------------------------------+---------------------------------------+
+```
