@@ -61,7 +61,7 @@ sequenceDiagram
 
 ### Fragmento XML Executável BPMN 2.0 (`DeltaPerinatalCocoonMontageProcess`)
 ```xml
-<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="DeltaPerinatalCocoonMontageProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="DeltaPerinatalCocoonMontageProcess" isExecutable="true" col:zeroFloatVerified="true">
   <bpmn:startEvent id="Start_OneSignCocoon" name="PostpartumCocoonIntent ou Via 4 R0_GUEST Assinado"/>
   <bpmn:parallelGateway id="Fork_5ScenarioMontage" name="Distribuir PostpartumCocoonMontageV50"/>
 
@@ -143,7 +143,7 @@ flowchart TD
 
 ### Fragmento XML Executável BPMN 2.0 (`DeltaChildSovereigntyGraduationAndSpontaneousCareProcess`)
 ```xml
-<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="DeltaChildSovereigntyGraduationAndSpontaneousCareProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="DeltaChildSovereigntyGraduationAndSpontaneousCareProcess" isExecutable="true" col:zeroFloatVerified="true">
   <bpmn:startEvent id="Start_ChildMilestoneOrSpontaneousCare" name="SpontaneousCareLiberationIntent ou ChildAutonomyGraduationIntent Assinado"/>
   <bpmn:serviceTask id="Task_VerifyTwoAdultSpontaneousCare" name="TrustedCareRovingPodV50: Despachar TWILIGHT_POD_HEARTH ou TWO_STEWARD_HOME_VISIT (N_adults &gt;= 2, 0 BCC)"/>
   <bpmn:serviceTask id="Task_Stage2OmicronKinExpansion" name="Estagio II (Scenario Omicron): Expandir Anel Intergeracional de Livre Circulacao"/>
@@ -176,4 +176,51 @@ flowchart TD
   <bpmn:sequenceFlow id="Flow_WF_6" sourceRef="Task_EnforceGraduatedAutonomyAndPortfolio" targetRef="Task_TabulaRasaMajorityZeroization"/>
   <bpmn:sequenceFlow id="Flow_WF_7" sourceRef="Task_TabulaRasaMajorityZeroization" targetRef="End_WayfinderYouthAgency"/>
 </bpmn:process>
+```
+
+
+---
+
+## 6. Ciclo Executável Completo Perinatal, Creche e *Desbravador* `v3.5` (`DeltaPerinatalPodAndWayfinderLoopProcess`)
+
+O fluxo `v3.5` unifica verificações de pasteurização Holder e cadeia fria de leite humano doado, presença NFC de dois adultos, razões ponderadas bebês/crianças, escudo acústico de soneca Prioridade `950` e pactos antiautoritários *Desbravador* em um único processo BPMN 2.0 determinístico sem ponto flutuante executado estritamente no painel sem câmeras do berçário.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/delta">
+  <bpmn:process id="DeltaPerinatalPodAndWayfinderLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_NurseryBoardTick" name="Registro NFC Duplo, Lote de Leite Holder, Soneca ou Gatilho Desbravador" />
+
+    <bpmn:serviceTask id="Task_ValidateDeltaShacl" name="Validar delta:PerinatalChildcareAndWayfinderShape (surveillanceCamerasBanned==true, domesticCareTokenMinting==0)" />
+    <bpmn:exclusiveGateway id="Gate_AntiSurveillanceValid" name="Travas Zero-Camera, Zero-Token e Antiautoritarias Validas?" />
+    <bpmn:endEvent id="End_HaltChildSafetyViolation" name="Parada: SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE" />
+
+    <bpmn:serviceTask id="Task_VerifyTwoAdultsAndRatios" name="Verificar N_adults &gt;= 2 NFC e Carga Ponderada &lt;= N_adults * 10000 bp (Prioridade 950 &lt;= 4000 cB)" />
+    <bpmn:exclusiveGateway id="Gate_PodRatiosNominal" name="Piso de Dois Adultos e Razoes Ponderadas Nominais?" />
+    <bpmn:serviceTask id="Task_HoldOpenSightlineAndPingStandby" name="Manter Patio Visibilidade Aberta e Chamar Guardiao Reserva (CHLD-01)" />
+
+    <bpmn:serviceTask id="Task_AuditHolderMilkAndFreezer" name="Verificar Retencao Holder (&gt;= 335650 mK x &gt;= 1800 s) e Freezer [253150, 255150] mK" />
+    <bpmn:exclusiveGateway id="Gate_MilkColdChainValid" name="Retencao Termica do Leite e Freezer Nominais?" />
+    <bpmn:serviceTask id="Task_QuarantineMilkBatchAndRefill" name="Quarentenar Lote (SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON) e Pedir Reserva Par (CHLD-02)" />
+
+    <bpmn:serviceTask id="Task_PublishNurseryBoardStatus" name="Publicar Intencoes no Livro-Contabil e em /l6/delta/nursery-wayfinder-board (domesticCareTokenMinting == 0)" />
+    <bpmn:endEvent id="End_DeltaLoopComplete" name="Ciclo de Santuario Perinatal, Creche Sem Cameras e Desbravador Verificado" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_NurseryBoardTick" targetRef="Task_ValidateDeltaShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateDeltaShacl" targetRef="Gate_AntiSurveillanceValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_AntiSurveillanceValid" targetRef="End_HaltChildSafetyViolation" name="Violacao Vigilancia ou Coercao" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_AntiSurveillanceValid" targetRef="Task_VerifyTwoAdultsAndRatios" name="Travas Constitucionais Aprovadas" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_VerifyTwoAdultsAndRatios" targetRef="Gate_PodRatiosNominal" />
+    <bpmn:sequenceFlow id="Flow_5_Hold" sourceRef="Gate_PodRatiosNominal" targetRef="Task_HoldOpenSightlineAndPingStandby" name="Reserva Necessaria" />
+    <bpmn:sequenceFlow id="Flow_5_Ok" sourceRef="Gate_PodRatiosNominal" targetRef="Task_AuditHolderMilkAndFreezer" name="Dois Adultos Verificados" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_HoldOpenSightlineAndPingStandby" targetRef="Task_AuditHolderMilkAndFreezer" />
+    <bpmn:sequenceFlow id="Flow_7" sourceRef="Task_AuditHolderMilkAndFreezer" targetRef="Gate_MilkColdChainValid" />
+    <bpmn:sequenceFlow id="Flow_8_Quar" sourceRef="Gate_MilkColdChainValid" targetRef="Task_QuarantineMilkBatchAndRefill" name="Deriva Termica" />
+    <bpmn:sequenceFlow id="Flow_8_Ok" sourceRef="Gate_MilkColdChainValid" targetRef="Task_PublishNurseryBoardStatus" name="Janela Termica Aprovada" />
+    <bpmn:sequenceFlow id="Flow_9" sourceRef="Task_QuarantineMilkBatchAndRefill" targetRef="Task_PublishNurseryBoardStatus" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_PublishNurseryBoardStatus" targetRef="End_DeltaLoopComplete" />
+  </bpmn:process>
+</bpmn:definitions>
 ```

@@ -124,3 +124,37 @@ Toutes les grandeurs humaines des lentilles sont converties à la bordure Couche
 | **Assainissement des couches** | `diaperSanitationTempMinMk` (`mK`) | `>= 71,0 °C` (`344 150 mK`) | `>= 159,8 °F` (`344 150 mK`) | `>= 344 150 mK` + ozone aquatique |
 | **Bouclier acoustique de sieste** | `napAcousticCeilingCb` (`cB`) | `<= 40,0 dBA` (`4 000 cB`) | `<= 40,0 dBA` (`4 000 cB`) | Voie rapide priorité `950` |
 | **Volume & masse du bac Euro** | `storageVolumeCm3` / `transportMassMg` | `38,4 L` / `12,50 kg` | `1,36 pi³` / `27,56 lb` | Validé sur triporteur d'hiver `Beta` |
+
+
+---
+
+## 4. Tableau hors ligne sans caméra de pouponnière et *Éclaireur* `v3.5` (`/l6/delta/nursery-wayfinder-board`)
+
+La sécurité des enfants dans le Scénario Delta repose sur **l'architecture, les lignes de vue ouvertes et la présence cryptographique de deux adultes — jamais sur des caméras**. Toute coordination s'effectue sur un tableau mural E-Ink / HTML5 statique monté dans le vestibule de la pouponnière, jumelé à un panneau tactile en bois pour les ententes participatives *Éclaireur* (*Wayfinder*, 7–18 ans).
+
+### 4.1 Conception sans caméra et commandes tactiles
+
+* **Station NFC de présence double :** Deux lecteurs `ATECC608A` incrustés dans le bois vérifient la présence continue d'au moins `>= 2` adultes autorisés (`twoAdultPresenceRequired == true`) avant le passage en mode halte-garderie active.
+* **Commutateur acoustique de sieste Priorité `950` :** Un cadran mécanique en laiton active le bouclier acoustique `<= 4 000 cB` (`napEnvelopePriority == 950`), avisant automatiquement par LAN local les ateliers voisins (`Alpha`/`Zeta`) de suspendre les outils bruyants durant la sieste.
+* **Panneau jeunesse participatif *Éclaireur* :** Les jeunes de 7 à 18 ans co-choisissent leurs rôles domestiques et quêtes artisanales `Kappa` — remplaçant ordres autoritaires, cris et confiscations punitives d'écrans (`authoritarianPunishmentAndYellingBanned == true`, `domesticCareTokenMinting == 0`).
+
+### 4.2 Maquette du tableau de pouponnière et *Éclaireur*
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/delta/nursery-wayfinder-board   [LAN HORS LIGNE] [CAMERAS: 0 / BANNIES] |
++--------------------------------------+---------------------------------------+
+|  1. HALTE DEUX ADULTES ET RATIOS     |  2. COCON PERINATAL ET BANQUE DE LAIT |
+|  Adultes NFC presents : 2 (>=2) OK   |  Cocons 90j actifs  : 2 (0 BCC)       |
+|  Nourrissons (<=3/ad.): 2            |  Lot Holder min.    : 335 800 mK OK   |
+|  Tout-petits (<=5/ad.): 5            |  Maintien Holder    : 1 860 s    OK   |
+|  Charge ponderee      : 16 666 bp OK |  Congelateur (-20..-18): 254 150 mK OK|
+|  [BADGER NFC ADULTE]  [CUEILLETTE]   |  Couches lavables   : 335 150 mK OK   |
++--------------------------------------+---------------------------------------+
+|  3. BOUCLIER SIESTE (PRIORITE 950)   |  4. AGENCE JEUNESSE ECLAIREUR (7-18)  |
+|  Mesure acoustique: 3 600 cB (<=4000)|  Ententes jeunesse  : 6 actives       |
+|  Temp. pouponniere: 294 150 mK (21C) |  Cris / punitions   : INTERDITS       |
+|  Frein atelier    : PRET             |  Emission de jetons : 0               |
+|  [ACTIVER SIESTE]  [CARTE ALLERGIES] |  [Co-creer roles] [Quetes Kappa]      |
++--------------------------------------+---------------------------------------+
+```

@@ -247,3 +247,96 @@ Bâtit la passerelle des **7 à 18 ans** (`YouthAgencyAndGraduatedSovereigntyMon
 | **Niveau 1 : Mise à l'échelle paramétrique automatique** | Naissance multiple (jumeaux/triplés) ou vague saisonnière hivernale de cocons. | Multiplie les portions de soupe et bouillons `Gamma` (`15 000 bp` à `20 000 bp`, soit `1,5x` à `2x`), double les bacs Euro de couches `71,0 °C` du `Scénario Beta` (`storageVolumeCm3`, `transportMassMg`) et ouvre des alcôves de sieste tout en gardant `N_adults >= 2` et `somme w_i <= 40 000 * N_adults`. |
 | **Niveau 2 : Relève de pairs, parenté choisie & aînés** | Un gardien déclare une indisposition (`Scénario Sigma`) ou un `EmergencyCareFlare` survient près de la capacité maximale. | Interroge l'anneau local **Gardiens de garde & Aînés conteurs `Scénario Phi`** (`BBS+` `TIER_2`) à moins de 15 minutes à pied ou en triporteur, ou dirige des préscolaires (`5 000 bp`) vers une halte forestière `Delta` voisine. |
 | **Niveau 3 : Blocage dur de contrainte réelle & Diff sémantique L6** | 1. Chute sous `N_adults = 2` ou charge `> 40 000 * N_adults`.<br/>2. Eau du robinet `> 311 150 mK` (`38,0 °C`) ou `CO2 > 1 000 ppm`.<br/>3. Chute Holder sous `335 650 mK` (`62,5 °C`) pendant `1 800 s`.<br/>4. Jeton de cueillette absent de l'anneau `Omicron`. | **1. Verrouillage matériel immédiat :** Déclenche l'avertisseur `RELIEF_REQUIRED` sur l'ardoise de vestibule (relève en `< 60 s`), ferme l'électrovanne anti-brûlure, met le lot de lait en quarantaine ou garde la porte magnétique verrouillée.<br/>**2. Diff sémantique ascendant Couche 6 :** Décompile l'écart physique exact en message français clair sur l'ardoise e-ink. |
+
+
+---
+
+## 4. Intentions d'audit en monde fermé `v3.5` (`@vocab: null`, Entiers SI 64 bits)
+
+La version `v3.5` ajoute deux intentions d'audit déterministes évaluées localement sur le tableau sans caméra de la pouponnière afin de certifier la pasteurisation Holder du lait maternel donné, les bornes de chaîne du froid, la présence NFC de deux adultes, les ratios pondérés nourrissons/tout-petits et la participation jeunesse anti-autoritaire *Éclaireur* (*Wayfinder*).
+
+### 4.1 `PerinatalCocoonAndDonorMilkAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "delta": "https://w3id.org/collective/v1/delta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "delta:intentId",
+    "nodeId": "delta:nodeId",
+    "auditEpochS": { "@id": "delta:auditEpochS", "@type": "xsd:integer" },
+    "activePostpartumCocoonsCount": { "@id": "delta:activePostpartumCocoonsCount", "@type": "xsd:integer" },
+    "postpartumCocoonDurationDays": { "@id": "delta:postpartumCocoonDurationDays", "@type": "xsd:integer" },
+    "holderMeasuredMinTempMk": { "@id": "delta:holderMeasuredMinTempMk", "@type": "xsd:integer" },
+    "holderPasteurizationTempMk": { "@id": "delta:holderPasteurizationTempMk", "@type": "xsd:integer" },
+    "holderPasteurizationHoldS": { "@id": "delta:holderPasteurizationHoldS", "@type": "xsd:integer" },
+    "milkFreezerMeasuredTempMk": { "@id": "delta:milkFreezerMeasuredTempMk", "@type": "xsd:integer" },
+    "milkFreezerMinTempMk": { "@id": "delta:milkFreezerMinTempMk", "@type": "xsd:integer" },
+    "milkFreezerMaxTempMk": { "@id": "delta:milkFreezerMaxTempMk", "@type": "xsd:integer" },
+    "clothDiaperSanitizeTempMk": { "@id": "delta:clothDiaperSanitizeTempMk", "@type": "xsd:integer" },
+    "perinatalSanctuaryFeeBcc": { "@id": "delta:perinatalSanctuaryFeeBcc", "@type": "xsd:integer" },
+    "domesticCareTokenMinting": { "@id": "delta:domesticCareTokenMinting", "@type": "xsd:integer" }
+  },
+  "@type": "delta:PerinatalCocoonAndDonorMilkAuditIntent",
+  "intentId": "urn:collective:delta:intent:perinatal-milk-audit:20261211-01",
+  "nodeId": "did:key:z6MkrDeltaNurseryOak01",
+  "auditEpochS": 1797050400,
+  "activePostpartumCocoonsCount": 2,
+  "postpartumCocoonDurationDays": 90,
+  "holderMeasuredMinTempMk": 335800,
+  "holderPasteurizationTempMk": 335650,
+  "holderPasteurizationHoldS": 1860,
+  "milkFreezerMeasuredTempMk": 254150,
+  "milkFreezerMinTempMk": 253150,
+  "milkFreezerMaxTempMk": 255150,
+  "clothDiaperSanitizeTempMk": 335150,
+  "perinatalSanctuaryFeeBcc": 0,
+  "domesticCareTokenMinting": 0
+}
+```
+
+### 4.2 `ChildcarePodAndWayfinderAgencyAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "delta": "https://w3id.org/collective/v1/delta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "delta:intentId",
+    "nodeId": "delta:nodeId",
+    "auditEpochS": { "@id": "delta:auditEpochS", "@type": "xsd:integer" },
+    "verifiedNfcAdultsPresent": { "@id": "delta:verifiedNfcAdultsPresent", "@type": "xsd:integer" },
+    "infantsPresentCount": { "@id": "delta:infantsPresentCount", "@type": "xsd:integer" },
+    "toddlersPresentCount": { "@id": "delta:toddlersPresentCount", "@type": "xsd:integer" },
+    "weightedCapacityLoadBp": { "@id": "delta:weightedCapacityLoadBp", "@type": "xsd:integer" },
+    "twoAdultPresenceRequired": { "@id": "delta:twoAdultPresenceRequired", "@type": "xsd:boolean" },
+    "surveillanceCamerasBanned": { "@id": "delta:surveillanceCamerasBanned", "@type": "xsd:boolean" },
+    "napWindowMaxAcousticCb": { "@id": "delta:napWindowMaxAcousticCb", "@type": "xsd:integer" },
+    "nurseryAmbientTempMk": { "@id": "delta:nurseryAmbientTempMk", "@type": "xsd:integer" },
+    "napEnvelopePriority": { "@id": "delta:napEnvelopePriority", "@type": "xsd:integer" },
+    "authoritarianPunishmentAndYellingBanned": { "@id": "delta:authoritarianPunishmentAndYellingBanned", "@type": "xsd:boolean" },
+    "youthParticipatoryCovenantActive": { "@id": "delta:youthParticipatoryCovenantActive", "@type": "xsd:boolean" },
+    "activeWayfinderYouthCount": { "@id": "delta:activeWayfinderYouthCount", "@type": "xsd:integer" },
+    "domesticCareTokenMinting": { "@id": "delta:domesticCareTokenMinting", "@type": "xsd:integer" }
+  },
+  "@type": "delta:ChildcarePodAndWayfinderAgencyAuditIntent",
+  "intentId": "urn:collective:delta:intent:pod-wayfinder-audit:20261211-01",
+  "nodeId": "did:key:z6MkrDeltaNurseryOak01",
+  "auditEpochS": 1797050400,
+  "verifiedNfcAdultsPresent": 2,
+  "infantsPresentCount": 2,
+  "toddlersPresentCount": 5,
+  "weightedCapacityLoadBp": 16666,
+  "twoAdultPresenceRequired": true,
+  "surveillanceCamerasBanned": true,
+  "napWindowMaxAcousticCb": 3600,
+  "nurseryAmbientTempMk": 294150,
+  "napEnvelopePriority": 950,
+  "authoritarianPunishmentAndYellingBanned": true,
+  "youthParticipatoryCovenantActive": true,
+  "activeWayfinderYouthCount": 6,
+  "domesticCareTokenMinting": 0
+}
+```

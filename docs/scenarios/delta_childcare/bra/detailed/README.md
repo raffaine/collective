@@ -32,3 +32,19 @@ A suíte de engenharia detalhada do **Cenário Delta (`SCN-DELTA-CHILD`)** espec
 | **Módulo 04** | [04_governance_models.md](./04_governance_models.md) | Matriz de governança policêntrica ($V_i(t) = 1 + R_i(t)$), pisos constitucionais imutáveis ($N_{\mathrm{adults}} \ge 2$, `domesticCareTokenMinting == 0`), integração de reputação a partir do zero ($R_i(0) = 0$), equação de 5 pilares $\mathcal{F}_{\mathrm{node}}$ e canário Oasis de 10.000 ticks. |
 | **Módulo 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | 3 fluxos executáveis BPMN 2.0: Ciclo de Vida Autopoiético do Nó, Montagem do Casulo Pós-Parto de 90 Dias (`PostpartumCocoonMontageV50`) + Banco de Leite/Fraldas, e Sessão da Ciranda Infantil com Retirada Criptográfica de Parentesco `Omicron`. |
 | **Módulo 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Firewall de privacidade infantil em `l6_l7.sock`, pontes com `rBLH-BR / Fiocruz (RDC ANVISA 171/2006)`, `SUS / Caderneta da Criança / PNI`, Vigilância Sanitária (`VISA / ECA`), roteiro de libertação Estágio I $\to$ III ($D_t \to 0\,\mathrm{bp}$) e zeragem `< 100 ms`. |
+
+
+---
+
+## 3. Índice de Módulos do Aprofundamento de Engenharia `v3.5`
+
+Cada módulo detalhado neste diretório foi elevado ao nível de engenharia `v3.5` sem ponto flutuante:
+
+| Módulo | Atualização de Engenharia `v3.5` | Artefatos Canônicos |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Travas SHACL de mundo fechado para casulo perinatal, banco de leite Holder, creche sem câmeras e *Desbravador* | `PerinatalCocoonAndMilkBankLedgerV50`, `CameraFreePodAndWayfinderLedgerV50`, `delta:PerinatalChildcareAndWayfinderShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intenções de auditoria em inteiros de 64 bits (`@vocab: null`) para casulo, leite e *Desbravador* | `PerinatalCocoonAndDonorMilkAuditIntent`, `ChildcarePodAndWayfinderAgencyAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Painel E-Ink sem câmeras com registro NFC duplo e cartões colaborativos *Desbravador* | `/l6/delta/nursery-wayfinder-board` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Provas inteiras de retenção Holder, razão ponderada bebês/crianças e trava anti-vigilância | `SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE`, `SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | XML BPMN 2.0 sem ponto flutuante para casulo, graduação e ciclo completo *Desbravador* | `DeltaPerinatalCocoonMontageProcess`, `DeltaChildSovereigntyGraduationAndSpontaneousCareProcess`, `DeltaPerinatalPodAndWayfinderLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | BOM Estágio I NFC duplo/PT1000, carapaça `S-0.1`/`CPE`/`Héma-Québec`/`LPJ` do Quebec e 6 manuais | `CHLD-01`–`CHLD-06` |

@@ -41,3 +41,19 @@ While the main [Scenario Delta README](../README.md) presents the conceptual vis
 2. **Closed-World Boundary (`@vocab: null`):** Every Layer 6 intent rejects undeclared JSON-LD properties at `col-gatewayd` and pins an offline content-addressed `@context` (`Context_CID`).
 3. **Unamendable Pediatric & Care Constitutional Floors (`CCI-2`):** Every play pod enforces $N_{\mathrm{adults}} \ge 2$ hardware NFC co-presence and age-weighted child load $\sum w_i \le 40{,}000 \cdot N_{\mathrm{adults}}$; optical cameras and audio microphones are physically forbidden inside nurseries (`opticalAndAudioSensorsPermitted == false`); care is never tokenized or billed (`domesticCareTokenMinting == 0`); and **Pathway 4 Crisis Perinatal & Childcare Sanctuary (`R0_GUEST`)** operates with zero identity or credit gates.
 4. **Priority `950` Enveloping Node Hypervisor Shield (`CCI-4`):** The Nursery Wing holds priority `950` inside the building's `EnvelopingBoundaryLeaseV50`, automatically preempting or throttling adjacent noisy workshop (`Scenario Alpha`) or transit (`Scenario Beta`) leases during nap windows (`<= 4,000 cB`).
+
+
+---
+
+## 4. `v3.5` Engineering Deep Dive Module Index
+
+Every detailed module in this directory has been upgraded to `v3.5` zero-float engineering depth:
+
+| Module | `v3.5` Engineering Upgrade | Canonical Artifacts |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Closed-world perinatal cocoon, Holder milk-bank, camera-free pod, and *Wayfinder* SHACL locks | `PerinatalCocoonAndMilkBankLedgerV50`, `CameraFreePodAndWayfinderLedgerV50`, `delta:PerinatalChildcareAndWayfinderShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Closed-world (`@vocab: null`) 64-bit integer perinatal, milk cold-chain, and *Wayfinder* audit intents | `PerinatalCocoonAndDonorMilkAuditIntent`, `ChildcarePodAndWayfinderAgencyAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Camera-free E-Ink nursery foyer board with dual-NFC check-in and collaborative *Wayfinder* cards | `/l6/delta/nursery-wayfinder-board` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Exact integer Holder thermal hold, weighted infant/toddler capacity ratio, and anti-surveillance proofs | `SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE`, `SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | Zero-float hardened perinatal/sovereignty + end-to-end cocoon/pod/*Wayfinder* BPMN 2.0 XML | `DeltaPerinatalCocoonMontageProcess`, `DeltaChildSovereigntyGraduationAndSpontaneousCareProcess`, `DeltaPerinatalPodAndWayfinderLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Stage I dual-NFC & PT1000 Holder BOM, Québec `S-0.1`/`CPE`/`Héma-Québec`/`LPJ` carapace, and 6 runbooks | `CHLD-01`–`CHLD-06` |

@@ -4,6 +4,17 @@ This log records why architectural changes were made across versions of `SCN-DEL
 
 ---
 
+## `v3.5` (2026-12-11) — Engineering Deep Dive: 90-Day Postpartum Cocoons, Holder-Pasteurized Donor Milk, Camera-Free Two-Adult Pods & *Wayfinder* Youth Agency Hardening
+* **What Changed:** Completed the full tri-locale (`EN` / `PT-BR` / `FR-CA`) `v3.5` Engineering Deep Dive across all 24 `delta_childcare` files plus [docs/03_SCENARIOS.md](../../03_SCENARIOS.md) and [docs/SCENARIO_BIOMES.md](../../SCENARIO_BIOMES.md):
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §6):** Added `PerinatalCocoonAndMilkBankLedgerV50`, `CameraFreePodAndWayfinderLedgerV50`, and `delta:PerinatalChildcareAndWayfinderShape`, locking `postpartumCocoonDurationDays >= 90`, `holderPasteurizationTempMk == 335650`, `holderPasteurizationHoldS >= 1800`, `milkFreezerMinTempMk >= 253150`, `milkFreezerMaxTempMk <= 255150`, `clothDiaperSanitizeTempMk >= 333150`, `domesticCareTokenMinting == 0`, `twoAdultPresenceRequired == true`, `surveillanceCamerasBanned == true`, `napWindowMaxAcousticCb <= 4000`, `nurseryAmbientTempMk == 294150`, `napEnvelopePriority == 950`, `authoritarianPunishmentAndYellingBanned == true`, and `youthParticipatoryCovenantActive == true`.
+  2. **Closed-World Audit Intents (`02_semantic_intents.md` §4):** Added pure 64-bit integer (`@vocab: null`) `PerinatalCocoonAndDonorMilkAuditIntent` and `ChildcarePodAndWayfinderAgencyAuditIntent`.
+  3. **Offline Nursery & *Wayfinder* Board (`03_ui_ux_and_lenses.md` §4):** Added `/l6/delta/nursery-wayfinder-board`, a camera-free E-Ink foyer board paired with dual `ATECC608A` NFC pads, Priority `950` nap dial, and wooden *Wayfinder* covenant pegboard.
+  4. **Exact 64-Bit Integer Governance Proofs (`04_governance_models.md` §5):** Formalized integer proofs for Holder pasteurization (`335,800 mK × 1,860 s`, freezer `254,150 mK`), weighted infant/toddler ratio floor division (`16,666 bp <= 20,000 bp`, `N_adults >= 2`), and anti-capture quorum ($N_s > R_i(t) + 2$).
+  5. **Executable BPMN 2.0 XML (`05_bpmn_workflows.md` §6):** Patched both `DeltaPerinatalCocoonMontageProcess` and `DeltaChildSovereigntyGraduationAndSpontaneousCareProcess` with `col:zeroFloatVerified="true"` and appended `DeltaPerinatalPodAndWayfinderLoopProcess`.
+  6. **Stage I Hardware BOM, Québec Carapace & Runbooks (`06_layer7_providers_and_apis.md` §5–§7):** Specified the camera-free dual-NFC board / PT1000 Holder pasteurizer / `60 °C` cloth-diaper loop / non-recording SPL meter BOM, mapped the Québec *Loi sur les sages-femmes* (`S-0.1`), `CPE`/`RSG` (`S-4.1.1`), *Héma-Québec*, `LPJ` (`P-34.1`) + `C.c.Q. art. 14`, and *Loi 25* carapace, and authored six operational runbooks (`CHLD-01`–`CHLD-06`).
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Dual-Domain Perinatal & Childcare Engineering Suite (`detailed/` & `bra/detailed/`)
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering the Horizon Council v3.2 binding table to Section 8) and created the 7-document Detailed Engineering Suite in both English ([detailed/README.md](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/detailed/README.md](./bra/detailed/README.md)).
 * **Key Architectural Additions Recorded in `v3.3`:**

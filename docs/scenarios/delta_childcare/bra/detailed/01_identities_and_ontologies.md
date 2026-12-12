@@ -384,3 +384,202 @@ delta:YouthAgencyAndGraduatedSovereigntyShape a sh:NodeShape ;
         sh:maxCount 1 ;
     ] .
 ```
+
+
+---
+
+## 6. Aprofundamento de Engenharia `v3.5`: Travas SHACL de Mundo Fechado para Casulo Perinatal, Banco de Leite Holder, Creche Sem Câmeras e *Desbravador*
+
+Para garantir matematicamente no Livro-Contábil que nenhum santuário perinatal ou núcleo de cuidado infantil regrida para câmeras de vigilância em berçários, isolamento de adulto único a portas fechadas, manuseio inseguro de leite humano doado, punição autoritária contra jovens ou mercantilização do cuidado em tokens, a versão `v3.5` vincula dois perfis de mundo fechado (`@vocab: null`) em inteiros de 64 bits (`PerinatalCocoonAndMilkBankLedgerV50` e `CameraFreePodAndWayfinderLedgerV50`) à forma canônica W3C `SHACL` (`delta:PerinatalChildcareAndWayfinderShape`).
+
+### 6.1 `PerinatalCocoonAndMilkBankLedgerV50` e `CameraFreePodAndWayfinderLedgerV50` (JSON-LD, Inteiros SI de 64 Bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "delta": "https://w3id.org/collective/v1/delta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "perinatalProfile": "delta:perinatalProfile",
+    "podAndWayfinderProfile": "delta:podAndWayfinderProfile",
+    "nodeId": "delta:nodeId",
+    "postpartumCocoonDurationDays": { "@id": "delta:postpartumCocoonDurationDays", "@type": "xsd:integer" },
+    "holderPasteurizationTempMk": { "@id": "delta:holderPasteurizationTempMk", "@type": "xsd:integer" },
+    "holderPasteurizationHoldS": { "@id": "delta:holderPasteurizationHoldS", "@type": "xsd:integer" },
+    "milkFreezerMinTempMk": { "@id": "delta:milkFreezerMinTempMk", "@type": "xsd:integer" },
+    "milkFreezerMaxTempMk": { "@id": "delta:milkFreezerMaxTempMk", "@type": "xsd:integer" },
+    "clothDiaperSanitizeTempMk": { "@id": "delta:clothDiaperSanitizeTempMk", "@type": "xsd:integer" },
+    "domesticCareTokenMinting": { "@id": "delta:domesticCareTokenMinting", "@type": "xsd:integer" },
+    "perinatalSanctuaryFeeBcc": { "@id": "delta:perinatalSanctuaryFeeBcc", "@type": "xsd:integer" },
+    "twoAdultPresenceRequired": { "@id": "delta:twoAdultPresenceRequired", "@type": "xsd:boolean" },
+    "surveillanceCamerasBanned": { "@id": "delta:surveillanceCamerasBanned", "@type": "xsd:boolean" },
+    "napWindowMaxAcousticCb": { "@id": "delta:napWindowMaxAcousticCb", "@type": "xsd:integer" },
+    "nurseryAmbientTempMk": { "@id": "delta:nurseryAmbientTempMk", "@type": "xsd:integer" },
+    "napEnvelopePriority": { "@id": "delta:napEnvelopePriority", "@type": "xsd:integer" },
+    "infantToStewardMaxRatio": { "@id": "delta:infantToStewardMaxRatio", "@type": "xsd:integer" },
+    "toddlerToStewardMaxRatio": { "@id": "delta:toddlerToStewardMaxRatio", "@type": "xsd:integer" },
+    "authoritarianPunishmentAndYellingBanned": { "@id": "delta:authoritarianPunishmentAndYellingBanned", "@type": "xsd:boolean" },
+    "youthParticipatoryCovenantActive": { "@id": "delta:youthParticipatoryCovenantActive", "@type": "xsd:boolean" },
+    "graduatedYouthSovereigntyMinAgeYears": { "@id": "delta:graduatedYouthSovereigntyMinAgeYears", "@type": "xsd:integer" }
+  },
+  "@id": "urn:collective:delta:node:bercario-ipe-01:v35-profile",
+  "@type": [
+    "delta:PerinatalCocoonAndMilkBankLedgerV50",
+    "delta:CameraFreePodAndWayfinderLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrDeltaNurseryOak01",
+  "perinatalProfile": {
+    "postpartumCocoonDurationDays": 90,
+    "holderPasteurizationTempMk": 335650,
+    "holderPasteurizationHoldS": 1860,
+    "milkFreezerMinTempMk": 253150,
+    "milkFreezerMaxTempMk": 255150,
+    "clothDiaperSanitizeTempMk": 333150,
+    "domesticCareTokenMinting": 0,
+    "perinatalSanctuaryFeeBcc": 0
+  },
+  "podAndWayfinderProfile": {
+    "twoAdultPresenceRequired": true,
+    "surveillanceCamerasBanned": true,
+    "napWindowMaxAcousticCb": 4000,
+    "nurseryAmbientTempMk": 294150,
+    "napEnvelopePriority": 950,
+    "infantToStewardMaxRatio": 3,
+    "toddlerToStewardMaxRatio": 5,
+    "authoritarianPunishmentAndYellingBanned": true,
+    "youthParticipatoryCovenantActive": true,
+    "graduatedYouthSovereigntyMinAgeYears": 7
+  }
+}
+```
+
+### 6.2 `delta:PerinatalChildcareAndWayfinderShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix delta: <https://w3id.org/collective/v1/delta#> .
+
+delta:PerinatalChildcareAndWayfinderShape
+    a sh:NodeShape ;
+    sh:targetClass delta:PerinatalCocoonAndMilkBankLedgerV50,
+                   delta:CameraFreePodAndWayfinderLedgerV50 ;
+    sh:closed false ;
+
+    # Travas de Casulo Perinatal e Cadeia Termica de Leite Humano
+    sh:property [
+        sh:path delta:postpartumCocoonDurationDays ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 90 ;
+        sh:message "SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON: Duracao do casulo pos-parto deve ser >= 90 dias."
+    ] ;
+    sh:property [
+        sh:path delta:holderPasteurizationTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 335650 ;
+        sh:maxInclusive 335650 ;
+        sh:message "SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON: Alvo de pasteurizacao Holder deve ser 335650 mK (62,5 C)."
+    ] ;
+    sh:property [
+        sh:path delta:holderPasteurizationHoldS ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1800 ;
+        sh:message "SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON: Tempo de retencao Holder deve ser >= 1800 s."
+    ] ;
+    sh:property [
+        sh:path delta:milkFreezerMinTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 253150 ;
+        sh:message "SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON: Piso do freezer de leite deve ser >= 253150 mK (-20,0 C)."
+    ] ;
+    sh:property [
+        sh:path delta:milkFreezerMaxTempMk ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 255150 ;
+        sh:message "SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON: Teto do freezer de leite deve ser <= 255150 mK (-18,0 C)."
+    ] ;
+    sh:property [
+        sh:path delta:clothDiaperSanitizeTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 333150 ;
+        sh:message "SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON: Sanitizacao de fraldas de pano deve ser >= 333150 mK (60,0 C)."
+    ] ;
+    sh:property [
+        sh:path delta:domesticCareTokenMinting ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Cuidado infantil e perinatal devem cunhar 0 tokens."
+    ] ;
+    sh:property [
+        sh:path delta:perinatalSanctuaryFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON: Taxa do santuario perinatal deve ser 0 BCC."
+    ] ;
+
+    # Travas de Creche Sem Cameras, Dois Adultos e Desbravador (Wayfinder)
+    sh:property [
+        sh:path delta:twoAdultPresenceRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Presenca NFC de dois adultos e obrigatoria nos nucleos infantis."
+    ] ;
+    sh:property [
+        sh:path delta:surveillanceCamerasBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Cameras de vigilancia em bercarios sao constitucionalmente banidas."
+    ] ;
+    sh:property [
+        sh:path delta:napWindowMaxAcousticCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 4000 ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Teto acustico da soneca deve ser <= 4000 cB."
+    ] ;
+    sh:property [
+        sh:path delta:nurseryAmbientTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 294150 ;
+        sh:maxInclusive 294150 ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Alvo termico do bercario deve ser 294150 mK (21,0 C)."
+    ] ;
+    sh:property [
+        sh:path delta:napEnvelopePriority ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 950 ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Prioridade acustica da janela de soneca deve ser >= 950."
+    ] ;
+    sh:property [
+        sh:path delta:infantToStewardMaxRatio ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 3 ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Razao bebes por guardiao deve ser <= 3."
+    ] ;
+    sh:property [
+        sh:path delta:toddlerToStewardMaxRatio ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 5 ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Razao criancas pequenas por guardiao deve ser <= 5."
+    ] ;
+    sh:property [
+        sh:path delta:authoritarianPunishmentAndYellingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Punicao autoritaria, gritos e confisco coercitivo sao banidos."
+    ] ;
+    sh:property [
+        sh:path delta:youthParticipatoryCovenantActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Pacto domestico participativo juvenil Desbravador deve permanecer ativo."
+    ] ;
+    sh:property [
+        sh:path delta:graduatedYouthSovereigntyMinAgeYears ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 7 ;
+        sh:maxInclusive 7 ;
+        sh:message "SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE: Soberania juvenil graduada inicia aos 7 anos."
+    ] .
+```

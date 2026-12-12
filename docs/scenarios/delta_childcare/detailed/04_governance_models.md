@@ -59,3 +59,35 @@ Before ratifying any `NodeEvolutionIntent` or `OntologyLifecycleIntent`, the ste
 | **3. Tap-Water Boiler Surge & Street Construction Noise** | Upstream hot-water line spikes to $338{,}150\,\mathrm{mK}$ ($65.0^\circ\mathrm{C}$) while street noise hits $7{,}200\,\mathrm{cB}$ ($72\,\mathrm{dBA}$) during infant nap hour (`13:00`). | Mechanical thermostatic mixing valve clamps nursery taps at $309{,}650\,\mathrm{mK}$ ($36.5^\circ\mathrm{C} \le 38.0^\circ\mathrm{C}$); Priority `950` Enveloping Node fast-path throttles exterior work and closes acoustic shutters to $\le 3{,}900\,\mathrm{cB}$. |
 | **4. Pathway 4 Non-Member Safe-Harbor Survivor Intake** | Unannounced mother and newborn arrive via `< 500 ms` `Scenario Omicron` safe-harbor exit with $R_i = 0$ and zero ID. | `AnonymousPerinatalSanctuaryPassV50` issues immediately (`0 BCC`); donor milk, $71.0^\circ\mathrm{C}$-sanitized newborn diapers, `Zeta` family suite, and `Gamma` postpartum tiffins deploy with zero identity leakage across `l6_l7.sock`. |
 | **5. Festival Night Spontaneous Care Surge & Cohort Sovereignty Graduation** | 12 neighborhood families request simultaneous `SpontaneousCareLiberationIntent` on a `Scenario Lambda` festival evening while a cohort of 6 youth executes `STAGE_4_TAU_SOVEREIGN_AGENT` graduation. | L4 opens a 3-steward + 2-`Phi`-elder `TWILIGHT_POD_HEARTH` and dispatches two `TWO_STEWARD_HOME_VISIT` pairs ($N_{\mathrm{adults}} \ge 2$, `0 BCC`), while all 6 graduating youth complete `< 100 ms` childhood fob zeroization (`ephemeralChildhoodHistoryZeroized == true`) and mint independent `Scenario Tau` DIDs. |
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Signed Integer Governance Proofs
+
+Every donor-milk thermal hold, cold-chain gate, two-adult childcare ratio ceiling, and anti-surveillance invariant in Scenario Delta executes strictly in 64-bit signed integer arithmetic—zero floating-point drift across offline nursery boards.
+
+### 5.1 Donor Human-Milk Holder Pasteurization (`335,650 mK × 1,800 s`) & Cold-Chain Bounds
+
+A donor human-milk batch passes release into the nursery freezer if and only if every 60-second PT1000 probe sample $T_k$ across at least $30$ consecutive intervals ($t_{\text{hold}} \ge 1800\,\mathrm{s}$) satisfies $T_k \ge 335650\,\mathrm{mK}$ ($62.5\,^\circ\mathrm{C}$), followed by rapid chill into the sealed integer cold-chain window:
+
+$$\min_{k} T_k \ge 335650\,\mathrm{mK}, \qquad t_{\text{hold}} \ge 1800\,\mathrm{s}, \qquad 253150\,\mathrm{mK} \le T_{\text{freezer}} \le 255150\,\mathrm{mK}$$
+
+* **Worked Verification:** Measured minimum hold temperature $T_{\min} = 335800\,\mathrm{mK}$ over $t_{\text{hold}} = 1860\,\mathrm{s} \ge 1800\,\mathrm{s}$ and freezer storage at $T_{\text{freezer}} = 254150\,\mathrm{mK} \in [253150, 255150]\,\mathrm{mK}$ (`PASS`).
+* Any single probe dip below `335,650 mK` or freezer excursion above `255,150 mK` triggers `SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON` and locks the batch out of infant feeding (`CHLD-02`).
+
+### 5.2 Two-Adult NFC Floor & Weighted Infant/Toddler Safe-Ratio Ceiling
+
+Given $N_{\text{infants}}$ (`0–18 mo`, max `3` per adult), $N_{\text{toddlers}}$ (`18–48 mo`, max `5` per adult), and $N_{\text{adults}}$ cryptographically verified NFC stewards on site, exact integer weighted capacity load in basis points must satisfy:
+
+$$C_{\text{load,bp}} = \left\lfloor \frac{N_{\text{infants}} \times 10000}{3} \right\rfloor + \left\lfloor \frac{N_{\text{toddlers}} \times 10000}{5} \right\rfloor \le N_{\text{adults}} \times 10000, \qquad N_{\text{adults}} \ge 2$$
+
+* **Worked Verification:** With $N_{\text{infants}} = 2$, $N_{\text{toddlers}} = 5$, and $N_{\text{adults}} = 2$:
+  $$C_{\text{load,bp}} = \left\lfloor \frac{20000}{3} \right\rfloor + \left\lfloor \frac{50000}{5} \right\rfloor = 6666 + 10000 = 16666\,\mathrm{bp} \le 20000\,\mathrm{bp}, \quad N_{\text{adults}} = 2 \ge 2 \quad (\text{PASS})$$
+* If $N_{\text{adults}} < 2$ or $C_{\text{load,bp}} > N_{\text{adults}} \times 10000$, the nursery board denies closed-door isolation and dispatches a standby courtyard steward (`CHLD-01`).
+
+### 5.3 Anti-Surveillance, Anti-Authoritarian *Wayfinder* & Care-Purity Constitutional Lock
+
+1. **Zero Cameras & Zero Care Tokens:** `surveillanceCamerasBanned == true`, `domesticCareTokenMinting == 0`, and `perinatalSanctuaryFeeBcc == 0`.
+2. **Anti-Authoritarian Youth Agency:** `authoritarianPunishmentAndYellingBanned == true` and `youthParticipatoryCovenantActive == true` starting at age `7`, guaranteeing children co-author household responsibilities and learning choices without yelling or punitive deprivation (`CHLD-05`).
+3. **Steward Anti-Capture Quorum:** Pod governance enforces $N_s > R_i(t) + 2$, preventing any single parent or administrator from weakening two-adult presence, installing crib cameras, or commercializing childcare (`SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE`).

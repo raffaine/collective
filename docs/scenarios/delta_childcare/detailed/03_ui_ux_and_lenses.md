@@ -127,3 +127,37 @@ All human-facing units in Lenses 1–4 are localized at the Layer 6 presentation
 | **Nap-Hour Acoustic Shield** | `napAcousticCeilingCb` ($\mathrm{cB}$) | $\le 40,0\,\mathrm{dBA}$ ($4{,}000\,\mathrm{cB}$) | $\le 40.0\,\mathrm{dBA}$ ($4{,}000\,\mathrm{cB}$) | Priority `950` Enveloping Node fast-path |
 | **Euro-Tote Storage Volume** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $38,4\,\mathrm{L}$ ($38{,}400\,\mathrm{cm}^3$) | $1.36\,\mathrm{ft}^3$ ($38{,}400\,\mathrm{cm}^3$) | Checked against `Beta` cargo-trike bay |
 | **Euro-Tote Transport Mass** | `transportMassMg` ($\mathrm{mg}$) | $12,50\,\mathrm{kg}$ ($12{,}500{,}000\,\mathrm{mg}$) | $27.56\,\mathrm{lb}$ ($12{,}500{,}000\,\mathrm{mg}$) | Checked against `Beta` payload limit |
+
+
+---
+
+## 4. `v3.5` Offline Camera-Free Nursery & *Wayfinder* Board (`/l6/delta/nursery-wayfinder-board`)
+
+Child safety in Scenario Delta is achieved through **architecture, open sightlines, and two-adult cryptographic presence—never cameras**. All coordination lives on a warm, glare-free E-Ink / static HTML5 wall board mounted in the nursery foyer, paired with a tactile wooden pegboard for *Wayfinder* youth participatory covenants (ages 7–18).
+
+### 4.1 Camera-Free Design & Tactile Controls
+
+* **Dual-Adult NFC Presence Dock:** Two physical wood-inlaid `ATECC608A` NFC pads verify that `>= 2` authorized stewards are continuously on site (`twoAdultPresenceRequired == true`) before the courtyard door shifts from open-sightline greeting to active play-pod mode.
+* **Priority `950` Nap-Window Acoustic Switch:** A physical rotary brass dial engages the `<= 4,000 cB` acoustic envelope (`napEnvelopePriority == 950`), automatically signaling adjacent `Scenario Alpha`/`Zeta` workshops via local LAN to pause high-decibel tools until naptime concludes.
+* ***Wayfinder* Participatory Youth Pegboard:** Children ages 7–18 co-select household stewardship roles and `Kappa` craft quests collaboratively—replacing authoritarian chore orders, yelling, or punitive screen confiscation (`authoritarianPunishmentAndYellingBanned == true`, `domesticCareTokenMinting == 0`).
+
+### 4.2 Nursery & *Wayfinder* Wall Board Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/delta/nursery-wayfinder-board   [OFFLINE LAN]   [CAMERAS: 0 / BANNED]   |
++--------------------------------------+---------------------------------------+
+|  1. TWO-ADULT POD & SAFE RATIOS      |  2. PERINATAL COCOON & MILK BANK      |
+|  NFC Stewards Present : 2 (>=2) OK   |  Active 90d Cocoons : 2 (0 BCC)       |
+|  Infants (<=3/adult)  : 2            |  Holder Batch Min   : 335,800 mK OK   |
+|  Toddlers (<=5/adult) : 5            |  Holder Hold Time   : 1,860 s   OK    |
+|  Weighted Load        : 16,666 bp OK |  Freezer (-20..-18C): 254,150 mK OK   |
+|  [TAP STEWARD NFC]  [PICKUP RING]    |  Cloth Diaper Loop  : 335,150 mK OK   |
++--------------------------------------+---------------------------------------+
+|  3. NAP ENVELOPE (PRIORITY 950)      |  4. WAYFINDER YOUTH AGENCY (AGES 7-18)|
+|  Acoustic Reading : 3,600 cB (<=4000)|  Active Youth Covenants : 6           |
+|  Nursery Temp     : 294,150 mK (21C) |  Authoritarian Yelling  : BANNED      |
+|  Workshop Throttle: READY            |  Care Token Minting     : 0           |
+|  [ENGAGE NAP SHIELD] [ALLERGEN CARD] |  [Co-Design Roles] [Kappa Quests]     |
++--------------------------------------+---------------------------------------+
+```

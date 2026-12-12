@@ -55,3 +55,35 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{matc
 | **3. Pic de bouilloire & travaux de voirie + panne verglas** | Eau chaude d'amont à `338 150 mK` (`65,0 °C`), déneigeuse à `7 200 cB` (`72 dBA`) à `13 h 00` et coupure Hydro-Québec. | Mitigeur mécanique maintient `309 650 mK` (`36,5 °C`), bascule îlotage `< 16 ms` sur Sodium-ion `-20 °C`, et priorité `950` ferme volets acoustiques à `<= 3 900 cB`. |
 | **4. Accueil Voie 4 survivante sous art. 1974.1 C.c.Q.** | Mère et nouveau-né arrivent à pied sans papier ni cellulaire (`R_i = 0`) à `-22 °C` via sortie `< 500 ms`. | `AnonymousPerinatalSanctuaryPassV50` délivré instantanément (`0 BCC`, `0 CAD`) ; suite chaude `Zeta`, lait pasteurisé, couches `71,0 °C` et zéro fuite `l6_l7.sock`. |
 | **5. Soirée culturelle & graduation de cohorte** | 12 familles activent `SpontaneousCareLiberationIntent` pendant une soirée `Lambda` tandis que 6 jeunes graduent en `STAGE_4_TAU_SOVEREIGN_AGENT`. | L4 ouvre un `TWILIGHT_POD_HEARTH` à 3 gardiens + 2 aînés `Phi` et 2 `TWO_STEWARD_HOME_VISIT` (`0 BCC`), tandis que les 6 jeunes remettent leurs jetons d'enfance à zéro en `< 100 ms`. |
+
+
+---
+
+## 5. Preuves exactes de gouvernance en entiers 64 bits signés (`v3.5`)
+
+Chaque maintien thermique de lait maternel donné, borne de chaîne du froid, plafond de ratio à deux adultes et invariant anti-surveillance du Scénario Delta s'exécute dans Le Grand Livre Thermodynamique strictement en arithmétique entière 64 bits — zéro dérive flottante entre tableaux hors ligne.
+
+### 5.1 Pasteurisation Holder du lait maternel donné (`335 650 mK × 1 800 s`) et chaîne du froid
+
+Un lot de lait humain donné est libéré vers le congélateur si et seulement si chaque relevé PT1000 aux 60 secondes $T_k$ sur au moins $30$ intervalles consécutifs ($t_{\text{hold}} \ge 1800\,\mathrm{s}$) satisfait $T_k \ge 335650\,\mathrm{mK}$ ($62,5\,^\circ\mathrm{C}$), suivi d'un refroidissement rapide dans la fenêtre entière scellée :
+
+$$\min_{k} T_k \ge 335650\,\mathrm{mK}, \qquad t_{\text{hold}} \ge 1800\,\mathrm{s}, \qquad 253150\,\mathrm{mK} \le T_{\text{freezer}} \le 255150\,\mathrm{mK}$$
+
+* **Vérification numérique :** Température minimale mesurée $T_{\min} = 335800\,\mathrm{mK}$ sur $t_{\text{hold}} = 1860\,\mathrm{s} \ge 1800\,\mathrm{s}$ et congélateur à $T_{\text{freezer}} = 254150\,\mathrm{mK} \in [253150, 255150]\,\mathrm{mK}$ (`CONFORME`).
+* Toute chute sous `335 650 mK` ou hausse du congélateur au-dessus de `255 150 mK` déclenche `SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON` et verrouille le lot hors consommation (`CHLD-02`).
+
+### 5.2 Plancher NFC de deux adultes et plafond pondéré nourrissons/tout-petits
+
+Étant donné $N_{\text{infants}}$ (`0–18 mois`, max. `3` par adulte), $N_{\text{toddlers}}$ (`18–48 mois`, max. `5` par adulte) et $N_{\text{adults}}$ adultes vérifiés par NFC sur place, la charge pondérée entière exacte en points de base doit satisfaire :
+
+$$C_{\text{load,bp}} = \left\lfloor \frac{N_{\text{infants}} \times 10000}{3} \right\rfloor + \left\lfloor \frac{N_{\text{toddlers}} \times 10000}{5} \right\rfloor \le N_{\text{adults}} \times 10000, \qquad N_{\text{adults}} \ge 2$$
+
+* **Vérification numérique :** Avec $N_{\text{infants}} = 2$, $N_{\text{toddlers}} = 5$ et $N_{\text{adults}} = 2$ :
+  $$C_{\text{load,bp}} = \left\lfloor \frac{20000}{3} \right\rfloor + \left\lfloor \frac{50000}{5} \right\rfloor = 6666 + 10000 = 16666\,\mathrm{bp} \le 20000\,\mathrm{bp}, \quad N_{\text{adults}} = 2 \ge 2 \quad (\text{CONFORME})$$
+* Si $N_{\text{adults}} < 2$ ou $C_{\text{load,bp}} > N_{\text{adults}} \times 10000$, le tableau refuse l'isolement à porte fermée et appelle un adulte de relève de la cour (`CHLD-01`).
+
+### 5.3 Verrou constitutionnel anti-surveillance, *Éclaireur* anti-autoritaire et pureté du soin
+
+1. **Zéro caméra et zéro jeton de soin :** `surveillanceCamerasBanned == true`, `domesticCareTokenMinting == 0` et `perinatalSanctuaryFeeBcc == 0`.
+2. **Agence jeunesse anti-autoritaire :** `authoritarianPunishmentAndYellingBanned == true` et `youthParticipatoryCovenantActive == true` dès `7` ans, garantissant la co-conception des responsabilités domestiques et apprentissages sans cris ni privation punitive (`CHLD-05`).
+3. **Quorum anti-capture :** La gouvernance de la halte impose $N_s > R_i(t) + 2$, empêchant quiconque d'affaiblir la présence de deux adultes, d'installer des caméras ou de monétiser la garde (`SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE`).

@@ -249,3 +249,96 @@ The Layer 4 constraint solver processes every perinatal and childcare intent thr
 | **Tier 1: Automatic Parametric Scaling** | Multi-birth cocoon intake (twins/triplets) or seasonal surge in infant diaper/tiffin demand. | Automatically scales `Gamma` lactation tiffin portions (`1.5x`–`2.0x`), doubles `Beta` twice-weekly $71.0^\circ\mathrm{C}$ cloth-diaper Euro-tote allocation (`storageVolumeCm3`, `transportMassMg`), and opens secondary play-pod nap alcoves while keeping $N_{\mathrm{adults}} \ge 2$ and $\sum w_i \le 40{,}000 \cdot N_{\mathrm{adults}}$. |
 | **Tier 2: Peer / Kinship / Elder Relief Dispatch** | A scheduled play-pod steward calls in sick (`Scenario Sigma` somatic flare) or an `EmergencyCareFlare` arrives when the primary pod is near weighted capacity. | Queries the local **On-Call Vetted Parent & `Scenario Phi` Elder Storyteller Ring** (`BBS+` `TIER_2_VETTED_POD_ADULT_STEWARD`) within a $15\text{-minute}$ walking radius to step in as co-present adult, or routes non-contagious older preschoolers (`5,000 bp`) to an adjacent peered `Delta` outdoor forest-garden pod. |
 | **Tier 3: True-Constraint Hard-Block & Upward L6 Semantic Diff** | 1. Drop below $N_{\mathrm{adults}} = 2$ or weighted child load exceeding $40{,}000 \cdot N_{\mathrm{adults}}$.<br/>2. Nursery tap water $> 311{,}150\,\mathrm{mK}$ ($38.0^\circ\mathrm{C}$) or indoor $\mathrm{CO}_2 > 1{,}000\,\mathrm{ppm}$.<br/>3. Holder milk pasteurizer dip below $335{,}650\,\mathrm{mK}$ ($62.5^\circ\mathrm{C}$) during the $1{,}800\,\mathrm{s}$ hold.<br/>4. Unauthorized adult pickup fob not in the child's `Omicron` kinship ring. | **1. Immediate Hardware & Session Lock:** Latches `RELIEF_REQUIRED` buzzer on the Vestibule NFC Slate (summoning the building on-call backup steward within `< 60 s`), closes the mechanical anti-scald solenoid, quarantines the unpasteurized milk lot, or keeps the vestibule pickup latch locked.<br/>**2. Upward Layer 6 Semantic Diff:** Decompiles the exact physical violation into a human-readable warning on the Vestibule E-Ink Slate. |
+
+
+---
+
+## 4. `v3.5` Closed-World Audit Intents (`@vocab: null`, Pure 64-Bit Integer SI)
+
+The `v3.5` release adds two deterministic edge audit intents verified locally on the camera-free nursery board to certify donor human-milk Holder pasteurization, cold-chain bounds, dual-adult NFC presence, weighted infant/toddler capacity ratios, and *Wayfinder* anti-authoritarian youth participation.
+
+### 4.1 `PerinatalCocoonAndDonorMilkAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "delta": "https://w3id.org/collective/v1/delta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "delta:intentId",
+    "nodeId": "delta:nodeId",
+    "auditEpochS": { "@id": "delta:auditEpochS", "@type": "xsd:integer" },
+    "activePostpartumCocoonsCount": { "@id": "delta:activePostpartumCocoonsCount", "@type": "xsd:integer" },
+    "postpartumCocoonDurationDays": { "@id": "delta:postpartumCocoonDurationDays", "@type": "xsd:integer" },
+    "holderMeasuredMinTempMk": { "@id": "delta:holderMeasuredMinTempMk", "@type": "xsd:integer" },
+    "holderPasteurizationTempMk": { "@id": "delta:holderPasteurizationTempMk", "@type": "xsd:integer" },
+    "holderPasteurizationHoldS": { "@id": "delta:holderPasteurizationHoldS", "@type": "xsd:integer" },
+    "milkFreezerMeasuredTempMk": { "@id": "delta:milkFreezerMeasuredTempMk", "@type": "xsd:integer" },
+    "milkFreezerMinTempMk": { "@id": "delta:milkFreezerMinTempMk", "@type": "xsd:integer" },
+    "milkFreezerMaxTempMk": { "@id": "delta:milkFreezerMaxTempMk", "@type": "xsd:integer" },
+    "clothDiaperSanitizeTempMk": { "@id": "delta:clothDiaperSanitizeTempMk", "@type": "xsd:integer" },
+    "perinatalSanctuaryFeeBcc": { "@id": "delta:perinatalSanctuaryFeeBcc", "@type": "xsd:integer" },
+    "domesticCareTokenMinting": { "@id": "delta:domesticCareTokenMinting", "@type": "xsd:integer" }
+  },
+  "@type": "delta:PerinatalCocoonAndDonorMilkAuditIntent",
+  "intentId": "urn:collective:delta:intent:perinatal-milk-audit:20261211-01",
+  "nodeId": "did:key:z6MkrDeltaNurseryOak01",
+  "auditEpochS": 1797050400,
+  "activePostpartumCocoonsCount": 2,
+  "postpartumCocoonDurationDays": 90,
+  "holderMeasuredMinTempMk": 335800,
+  "holderPasteurizationTempMk": 335650,
+  "holderPasteurizationHoldS": 1860,
+  "milkFreezerMeasuredTempMk": 254150,
+  "milkFreezerMinTempMk": 253150,
+  "milkFreezerMaxTempMk": 255150,
+  "clothDiaperSanitizeTempMk": 335150,
+  "perinatalSanctuaryFeeBcc": 0,
+  "domesticCareTokenMinting": 0
+}
+```
+
+### 4.2 `ChildcarePodAndWayfinderAgencyAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "delta": "https://w3id.org/collective/v1/delta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "delta:intentId",
+    "nodeId": "delta:nodeId",
+    "auditEpochS": { "@id": "delta:auditEpochS", "@type": "xsd:integer" },
+    "verifiedNfcAdultsPresent": { "@id": "delta:verifiedNfcAdultsPresent", "@type": "xsd:integer" },
+    "infantsPresentCount": { "@id": "delta:infantsPresentCount", "@type": "xsd:integer" },
+    "toddlersPresentCount": { "@id": "delta:toddlersPresentCount", "@type": "xsd:integer" },
+    "weightedCapacityLoadBp": { "@id": "delta:weightedCapacityLoadBp", "@type": "xsd:integer" },
+    "twoAdultPresenceRequired": { "@id": "delta:twoAdultPresenceRequired", "@type": "xsd:boolean" },
+    "surveillanceCamerasBanned": { "@id": "delta:surveillanceCamerasBanned", "@type": "xsd:boolean" },
+    "napWindowMaxAcousticCb": { "@id": "delta:napWindowMaxAcousticCb", "@type": "xsd:integer" },
+    "nurseryAmbientTempMk": { "@id": "delta:nurseryAmbientTempMk", "@type": "xsd:integer" },
+    "napEnvelopePriority": { "@id": "delta:napEnvelopePriority", "@type": "xsd:integer" },
+    "authoritarianPunishmentAndYellingBanned": { "@id": "delta:authoritarianPunishmentAndYellingBanned", "@type": "xsd:boolean" },
+    "youthParticipatoryCovenantActive": { "@id": "delta:youthParticipatoryCovenantActive", "@type": "xsd:boolean" },
+    "activeWayfinderYouthCount": { "@id": "delta:activeWayfinderYouthCount", "@type": "xsd:integer" },
+    "domesticCareTokenMinting": { "@id": "delta:domesticCareTokenMinting", "@type": "xsd:integer" }
+  },
+  "@type": "delta:ChildcarePodAndWayfinderAgencyAuditIntent",
+  "intentId": "urn:collective:delta:intent:pod-wayfinder-audit:20261211-01",
+  "nodeId": "did:key:z6MkrDeltaNurseryOak01",
+  "auditEpochS": 1797050400,
+  "verifiedNfcAdultsPresent": 2,
+  "infantsPresentCount": 2,
+  "toddlersPresentCount": 5,
+  "weightedCapacityLoadBp": 16666,
+  "twoAdultPresenceRequired": true,
+  "surveillanceCamerasBanned": true,
+  "napWindowMaxAcousticCb": 3600,
+  "nurseryAmbientTempMk": 294150,
+  "napEnvelopePriority": 950,
+  "authoritarianPunishmentAndYellingBanned": true,
+  "youthParticipatoryCovenantActive": true,
+  "activeWayfinderYouthCount": 6,
+  "domesticCareTokenMinting": 0
+}
+```

@@ -123,3 +123,37 @@ Combina duas experiências libertadoras no tablet da família: (A) solicitação
 | **Escudo Acústico de Soneca** | `napAcousticCeilingCb` ($\mathrm{cB}$) | $\le 40{,}0\,\mathrm{dBA}$ ($4.000\,\mathrm{cB}$) | $\le 40.0\,\mathrm{dBA}$ ($4,000\,\mathrm{cB}$) | Via rápida Prioridade `950` no Nó Envolvente |
 | **Volume da Caixa Térmica** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $38{,}4\,\mathrm{L}$ ($38.400\,\mathrm{cm}^3$) | $1.36\,\mathrm{ft}^3$ ($38,400\,\mathrm{cm}^3$) | Verificado contra baú do triciclo `Beta` |
 | **Massa da Caixa Térmica** | `transportMassMg` ($\mathrm{mg}$) | $12{,}50\,\mathrm{kg}$ ($12.500.000\,\mathrm{mg}$) | $27.56\,\mathrm{lb}$ ($12,500,000\,\mathrm{mg}$) | Verificado contra carga útil do `Beta` |
+
+
+---
+
+## 4. Painel Offline Sem Câmeras de Berçário e *Desbravador* `v3.5` (`/l6/delta/nursery-wayfinder-board`)
+
+A segurança infantil no Cenário Delta nasce de **arquitetura aberta, visibilidade natural e presença criptográfica de dois adultos — nunca de câmeras**. Toda coordenação vive em um painel mural E-Ink / HTML5 estático sem brilho montado na entrada do berçário, pareado a um quadro tátil de pinos de madeira para os pactos juvenis participativos *Desbravador* (*Wayfinder*, 7–18 anos).
+
+### 4.1 Projeto Sem Câmeras e Controles Táteis
+
+* **Base NFC de Presença Dupla:** Dois leitores `ATECC608A` embutidos em madeira confirmam que `>= 2` guardiões autorizados estão continuamente presentes (`twoAdultPresenceRequired == true`) antes de a porta passar de recepção aberta para turno de núcleo infantil.
+* **Chave Acústica de Soneca Prioridade `950`:** Um botão rotativo de latão aciona o escudo acústico `<= 4.000 cB` (`napEnvelopePriority == 950`), sinalizando automaticamente via LAN local para oficinas adjacentes (`Alpha`/`Zeta`) pausarem ferramentas ruidosas durante o sono.
+* **Quadro Juvenil Participativo *Desbravador*:** Crianças e jovens de 7 a 18 anos co-escolhem responsabilidades domésticas e trilhas de ofício em `Kappa` de forma colaborativa — substituindo ordens autoritárias, gritos ou confisco punitivo de dispositivos (`authoritarianPunishmentAndYellingBanned == true`, `domesticCareTokenMinting == 0`).
+
+### 4.2 Esboço do Painel de Berçário e *Desbravador*
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/delta/nursery-wayfinder-board   [LAN OFFLINE]   [CAMERAS: 0 / BANIDAS]  |
++--------------------------------------+---------------------------------------+
+|  1. NUCLEO DOIS ADULTOS E RAZOES     |  2. CASULO PERINATAL E BANCO DE LEITE |
+|  Guardioes NFC Ativos : 2 (>=2) OK   |  Casulos 90d Ativos : 2 (0 BCC)       |
+|  Bebes (<=3/adulto)   : 2            |  Lote Holder Minimo : 335.800 mK OK   |
+|  Criancas (<=5/adulto): 5            |  Retencao Holder    : 1.860 s    OK   |
+|  Carga Ponderada      : 16.666 bp OK |  Freezer (-20..-18C): 254.150 mK OK   |
+|  [TOCAR NFC GUARDIAO] [ANEL BUSCA]   |  Fraldas de Pano    : 335.150 mK OK   |
++--------------------------------------+---------------------------------------+
+|  3. ESCUDO SONECA (PRIORIDADE 950)   |  4. AGENCIA JUVENIL DESBRAVADOR (7-18)|
+|  Leitura Acustica : 3.600 cB (<=4000)|  Pactos Juvenis Ativos : 6            |
+|  Temp. Bercario   : 294.150 mK (21C) |  Gritos / Punicoes     : BANIDOS      |
+|  Freio de Oficina : PRONTO           |  Cunhagem de Tokens    : 0            |
+|  [ATIVAR SONECA]  [CARTAO ALERGIAS]  |  [Co-Criar Papeis] [Trilhas Kappa]    |
++--------------------------------------+---------------------------------------+
+```

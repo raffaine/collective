@@ -55,3 +55,35 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{matc
 | **3. Surto de Caldeira de Água Quente & Ruído de Obra Externa** | Linha de água quente sobe a $338.150\,\mathrm{mK}$ ($65{,}0\,^\circ\mathrm{C}$) enquanto o ruído externo atinge $7.200\,\mathrm{cB}$ ($72\,\mathrm{dBA}$) no horário de soneca (`13:00`). | Válvula termostática mecânica trava as torneiras do berçário em $309.650\,\mathrm{mK}$ ($36{,}5\,^\circ\mathrm{C} \le 38{,}0\,^\circ\mathrm{C}$); via rápida Prioridade `950` no Nó Envolvente suspende maquinário externo e fecha venezianas acústicas para $\le 3.900\,\mathrm{cB}$. |
 | **4. Acolhimento Via 4 de Sobrevivente de Porto-Seguro** | Puérpera e recém-nascido chegam via saída de porto-seguro `< 500 ms` do `Scenario Omicron` com $R_i = 0$ e zero documento. | `AnonymousPerinatalSanctuaryPassV50` é emitido imediatamente (`0 BCC` no Livro-Contábil); leite doado, fraldas a $71{,}0\,^\circ\mathrm{C}$, suíte familiar no `Zeta` e marmitas do `Gamma` são ativados com zero vazamento de identidade em `l6_l7.sock`. |
 | **5. Noite de Festival com Cuidado Espontâneo & Graduação de Coorte para o `Scenario Tau`** | 12 famílias do bairro solicitam simultaneamente `SpontaneousCareLiberationIntent` em noite de festival do `Scenario Lambda` enquanto 6 jovens executam a graduação `STAGE_4_TAU_SOVEREIGN_AGENT`. | O solver L4 abre uma `TWILIGHT_POD_HEARTH` com 3 guardiões + 2 anciãos `Phi` e despacha duas duplas `TWO_STEWARD_HOME_VISIT` ($N_{\mathrm{adults}} \ge 2$, `0 BCC`), enquanto os 6 jovens concluem a zeragem em `< 100 ms` das pulseiras da infância (`ephemeralChildhoodHistoryZeroized == true`) e emitem DIDs autônomos no `Scenario Tau`. |
+
+
+---
+
+## 5. Provas Exatas de Governança em Inteiros de 64 Bits com Sinal (`v3.5`)
+
+Cada retenção térmica de leite humano doado, janela de cadeia fria, teto de razão para dois adultos e invariante anti-vigilância no Cenário Delta executa no Livro-Contábil estritamente em aritmética inteira de 64 bits — zero deriva de ponto flutuante entre painéis offline.
+
+### 5.1 Pasteurização Holder de Leite Humano Doado (`335.650 mK × 1.800 s`) e Cadeia Fria
+
+Um lote de leite humano doado é liberado para o freezer do berçário se e somente se cada amostra PT1000 de 60 segundos $T_k$ durante ao menos $30$ intervalos consecutivos ($t_{\text{hold}} \ge 1800\,\mathrm{s}$) satisfizer $T_k \ge 335650\,\mathrm{mK}$ ($62,5\,^\circ\mathrm{C}$), seguido de resfriamento rápido até a janela inteira selada:
+
+$$\min_{k} T_k \ge 335650\,\mathrm{mK}, \qquad t_{\text{hold}} \ge 1800\,\mathrm{s}, \qquad 253150\,\mathrm{mK} \le T_{\text{freezer}} \le 255150\,\mathrm{mK}$$
+
+* **Verificação Numérica:** Temperatura mínima medida $T_{\min} = 335800\,\mathrm{mK}$ durante $t_{\text{hold}} = 1860\,\mathrm{s} \ge 1800\,\mathrm{s}$ e freezer em $T_{\text{freezer}} = 254150\,\mathrm{mK} \in [253150, 255150]\,\mathrm{mK}$ (`APROVADO`).
+* Qualquer queda abaixo de `335.650 mK` ou subida do freezer acima de `255.150 mK` dispara `SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON` e trava o lote fora do consumo infantil (`CHLD-02`).
+
+### 5.2 Piso NFC de Dois Adultos e Teto Ponderado de Razão Bebês/Crianças
+
+Dados $N_{\text{infants}}$ (`0–18 meses`, máx. `3` por adulto), $N_{\text{toddlers}}$ (`18–48 meses`, máx. `5` por adulto) e $N_{\text{adults}}$ guardiões NFC verificados no local, a carga ponderada inteira exata em pontos-base deve satisfazer:
+
+$$C_{\text{load,bp}} = \left\lfloor \frac{N_{\text{infants}} \times 10000}{3} \right\rfloor + \left\lfloor \frac{N_{\text{toddlers}} \times 10000}{5} \right\rfloor \le N_{\text{adults}} \times 10000, \qquad N_{\text{adults}} \ge 2$$
+
+* **Verificação Numérica:** Com $N_{\text{infants}} = 2$, $N_{\text{toddlers}} = 5$ e $N_{\text{adults}} = 2$:
+  $$C_{\text{load,bp}} = \left\lfloor \frac{20000}{3} \right\rfloor + \left\lfloor \frac{50000}{5} \right\rfloor = 6666 + 10000 = 16666\,\mathrm{bp} \le 20000\,\mathrm{bp}, \quad N_{\text{adults}} = 2 \ge 2 \quad (\text{APROVADO})$$
+* Se $N_{\text{adults}} < 2$ ou $C_{\text{load,bp}} > N_{\text{adults}} \times 10000$, o painel recusa isolamento a portas fechadas e convoca guardião reserva do pátio (`CHLD-01`).
+
+### 5.3 Trava Constitucional Anti-Vigilância, *Desbravador* Antiautoritário e Pureza do Cuidado
+
+1. **Zero Câmeras e Zero Tokens de Cuidado:** `surveillanceCamerasBanned == true`, `domesticCareTokenMinting == 0` e `perinatalSanctuaryFeeBcc == 0`.
+2. **Agência Juvenil Antiautoritária:** `authoritarianPunishmentAndYellingBanned == true` e `youthParticipatoryCovenantActive == true` a partir dos `7` anos, garantindo que jovens co-elaborem responsabilidades domésticas e aprendizados sem gritos nem privação punitiva (`CHLD-05`).
+3. **Quórum Anti-Captura:** A governança do núcleo exige $N_s > R_i(t) + 2$, impedindo que qualquer pessoa flexibilize a regra de dois adultos, instale câmeras em berços ou comercialize o cuidado (`SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE`).

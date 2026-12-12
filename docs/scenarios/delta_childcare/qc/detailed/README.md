@@ -39,3 +39,19 @@ Alors que le document principal [Scénario Delta (`qc/README.md`)](../README.md)
 2. **Frontière en monde fermé (`@vocab: null`) :** Toute intention de la Couche 6 rejette les champs JSON-LD non déclarés au niveau de `col-gatewayd` et fige un `@context` adressé par contenu hors ligne (`Context_CID`).
 3. **Planchers constitutionnels pédiatriques & de soin (`CCI-2`) :** Chaque halte-garderie impose `N_adults >= 2` lectures NFC et une charge pondérée `<= 40 000 * N_adults` ; caméras optiques et microphones sont interdits (`opticalAndAudioSensorsPermitted == false`) ; le soin n'est jamais facturé (`domesticCareTokenMinting == 0`, `0 CAD`) ; et la **Voie 4 (`R0_GUEST`)** opère sans identification ni crédit préalable.
 4. **Bouclier prioritaire `950` de l'Hyperviseur de nœud enveloppant (`CCI-4`) :** L'aile pouponnière détient la priorité `950` au sein de `EnvelopingBoundaryLeaseV50`, modulant automatiquement les baux bruyants (`Scénario Alpha` / `Beta`) durant les plages de sieste (`<= 4 000 cB`) et maintenant `294 150 mK` pendant les grands froids québécois.
+
+
+---
+
+## 4. Index des modules de l'approfondissement d'ingénierie `v3.5`
+
+Chaque module détaillé de ce répertoire a été porté au niveau d'ingénierie `v3.5` sans virgule flottante :
+
+| Module | Mise à niveau d'ingénierie `v3.5` | Artefacts canoniques |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Verrous SHACL en monde fermé pour cocon périnatal, banque de lait Holder, halte sans caméra et *Éclaireur* | `PerinatalCocoonAndMilkBankLedgerV50`, `CameraFreePodAndWayfinderLedgerV50`, `delta:PerinatalChildcareAndWayfinderShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intentions d'audit en entiers 64 bits (`@vocab: null`) pour cocon, chaîne du lait et *Éclaireur* | `PerinatalCocoonAndDonorMilkAuditIntent`, `ChildcarePodAndWayfinderAgencyAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Tableau E-Ink sans caméra avec enregistrement NFC double et cartes participatives *Éclaireur* | `/l6/delta/nursery-wayfinder-board` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Preuves entières de maintien Holder, ratio pondéré nourrissons/tout-petits et anti-surveillance | `SCHEMA_VIOLATION_CHILD_SAFETY_OR_SURVEILLANCE`, `SCHEMA_VIOLATION_MILK_COLDCHAIN_OR_COCOON` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | XML BPMN 2.0 sans virgule flottante pour cocon, souveraineté et boucle complète *Éclaireur* | `DeltaPerinatalCocoonMontageProcess`, `DeltaChildSovereigntyGraduationAndSpontaneousCareProcess`, `DeltaPerinatalPodAndWayfinderLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Nomenclature Stade I NFC double/PT1000, carapace `S-0.1`/`CPE`/`Héma-Québec`/`LPJ` et 6 procédures | `CHLD-01`–`CHLD-06` |
