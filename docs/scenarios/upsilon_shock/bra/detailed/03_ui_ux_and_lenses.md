@@ -93,3 +93,39 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 |   • Logística: Volume 580.000 cm3 (580 L) | Massa 390.000.000 mg (390 kg)    |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Offline `0 mW` Black-Start, Esponja de Seca & *Refúgio* `v3.5` (`/l6/upsilon/refuge-blackstart-console`)
+
+Montado na alcova de manobra da microrrede e espelhado para quadros Wi-Fi `R0_GUEST` voltados à rua durante apagões, o `/l6/upsilon/refuge-blackstart-console` consome `0 mW` entre atualizações e opera integralmente sem torres de celular ou nuvem.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/upsilon/refuge-blackstart-console      [E-INK 0 mW | SI INTEIRO]         |
++------------------------------------------------------------------------------+
+| DOMINIO A: ILHAMENTO < 16 ms, ESPONJA DE SECA & FAUNA MUTUALISTA             |
+|  No ID    : upsilon-microgrid-sponge-031   Disjuntor  : 11 ms (<= 16 ms OK)  |
+|  Autonomia: 288000 s / 80 h N1-N2 (>= 259200 s OK | 48000 Wh / 600 W)        |
+|  Corte    : N1-N2 ATIVOS (Frio Chi, HEPA, Sopa) | N3-N5 CORTADOS (CNC/Fund.) |
+|  Seca     : 195 d Cisterna (>= 180 d OK) | Cinza: 8700 bp | Vazao: 8400 bp   |
+|  Fauna    : lethalPoisonAndTrapWildlifeControlBanned = TRUE | Oasis: CHEIO   |
+|  Classe   : BlackStartIslandingAndDroughtSpongeLedgerV50                     |
++------------------------------------------------------------------------------+
+| DOMINIO B: REFUGIO LAREIRA ABERTA, VARREDURA 30 MIN & POR-DO-SOL 72 H        |
+|  Sessao   : upsilon-refuge-ice-storm-094   Taxa Vizinho: 0 uJ (R$ 0 / SEM ID)|
+|  Varredura: 1320 s / 22 min (<= 1800 s OK: Phi/Delta/Chi/Wildkin paridade)   |
+|  PorDoSol : 259200 s RELOGIO HARDWARE | Suspensao Direitos Civis: PROIBIDA   |
+|  Fatos    : antiRumorFieldAttestationRequired = TRUE | Jubileu: PRONTO       |
+|  Wildkin  : companionAnimalEvacuationParityGuaranteed = TRUE [CAIXAS OK]     |
+|  Classe   : OpenHearthRefugeAnd72hSunsetJubileeLedgerV50                     |
++------------------------------------------------------------------------------+
+| [1] Emitir BlackStartDroughtAndWildlifeBufferAuditIntent [2] Pulso LoRa      |
+| [3] Emitir OpenHearthRefugeSunsetAndJubileeAuditIntent   [4] Ressincronizar  |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariantes Rígidos de Interface
+- **Continuidade Zero-Nuvem e Zero-Celular:** Toda telemetria vem diretamente de contatos locais `L2`, sensores PT100/PM2.5/nível fluvial e pacotes `LoRa Reticulum` (`zeroCloudOrCellularDependencyVerified == true`).
+- **Contagem Regressiva de 72 h em Hardware:** O relógio lê diretamente o temporizador monotônico do quadro de manobra (`<= 259200 s`); nenhum botão de software estende poderes emergenciais além de 72 h sem nova ratificação da assembleia (`SHK-05`).
+- **Boas-Vindas de Rua sem Identificação:** Telas públicas e portais cativos jamais pedem nome, telefone ou pagamento—exibindo apenas salões HEPA, água potável, sopa quente e áreas para animais *Wildkin*.

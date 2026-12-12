@@ -293,3 +293,160 @@ Complementando as provas matemáticas estáticas do Volume Companheiro da Camada
 | **Estágio 4: Ratificação por Grupo de Trabalho Sob $V_i(t) = 1 + R_i(t)$ e Fixação Offline de `Context_CID`** | Ratificado pelo Grupo de Trabalho de Resiliência, Microgrid e Bacia Hidrográfica ($N_s > R_i(t) + 2$) e fixado offline via `IPFS`/`IPLD` e `LoRa Reticulum`. |
 | **Estágio 5: Compilação Descendente, Equilíbrio Dormente ("A Assíntota $\TeX$") e Descompilação de Deriva de Substrato** | Compila no `col-execd` de Camada 4. Se uma carga indutiva inesperada desarmar um barramento de Nível 2 durante uma tempestade, o corte de carga de Via Rápida de Camada 2 protege imediatamente as geladeiras clínicas de Nível 1 do `Cenário Qui` enquanto o `col-execd` descompila o log de deriva em um **Semantic Diff Visual de Camada 6** (`+ Escalonar partida suave do caldeirão de sopa do Nível 2 em 15 s após ilhamento black-start`). Regras maduras de ilhamento `< 16 ms` e pôr-do-sol de 72 horas entram em **Equilíbrio Dormente ("A Assíntota $\TeX$")**. |
 | **Estágio 6: Ranqueamento Termodinâmico Estigmérgico e Aliasing `@context` Não-Quebrante** | Ranqueia topologias de microgrid e valas Keyline pela sobrevivência comprovada a choques de múltiplos dias no Livro-Contábil, aposentando campos legados via aliases `@context` não-quebrantes. |
+
+---
+
+## 4. Ontologias em Mundo Fechado e Validação SHACL `v3.5` (`BlackStartIslandingAndDroughtSpongeLedgerV50` e `OpenHearthRefugeAnd72hSunsetJubileeLedgerV50`)
+
+Para consolidar o ilhamento `< 16 ms`, cisternas de seca `>= 180` dias, proteção mutualista de fauna, ***Refúgio*** sem identificação, paridade de evacuação para animais de companhia e o pôr-do-sol anti-autoritário de 72 horas em garantias inteiras de mundo fechado, o `Scenario Upsilon` (`v3.5`) define duas classes de Livro-Contábil `@vocab: null` validadas por uma forma SHACL unificada.
+
+### 4.1 `BlackStartIslandingAndDroughtSpongeLedgerV50` (JSON-LD, Mundo Fechado)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "resilienceNodeId": { "@id": "upsilon:resilienceNodeId", "@type": "xsd:string" },
+    "islandingBreakerTripMaxMs": { "@id": "upsilon:islandingBreakerTripMaxMs", "@type": "xsd:integer" },
+    "tier1Tier2AutonomyMinSec": { "@id": "upsilon:tier1Tier2AutonomyMinSec", "@type": "xsd:integer" },
+    "subsurfaceCisternAndSoilSpongeAutonomyDays": { "@id": "upsilon:subsurfaceCisternAndSoilSpongeAutonomyDays", "@type": "xsd:integer" },
+    "greywaterRecyclingLoopEfficiencyBp": { "@id": "upsilon:greywaterRecyclingLoopEfficiencyBp", "@type": "xsd:integer" },
+    "instreamEcologicalFlowFloorMinBp": { "@id": "upsilon:instreamEcologicalFlowFloorMinBp", "@type": "xsd:integer" },
+    "lethalPoisonAndTrapWildlifeControlBanned": { "@id": "upsilon:lethalPoisonAndTrapWildlifeControlBanned", "@type": "xsd:boolean" },
+    "wildlifeWaterOasisAndCorridorBufferActive": { "@id": "upsilon:wildlifeWaterOasisAndCorridorBufferActive", "@type": "xsd:boolean" },
+    "zeroCloudOrCellularDependencyVerified": { "@id": "upsilon:zeroCloudOrCellularDependencyVerified", "@type": "xsd:boolean" },
+    "recordedEpochSec": { "@id": "upsilon:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:upsilon:grid:audit-2026-q4-031",
+  "type": "upsilon:BlackStartIslandingAndDroughtSpongeLedgerV50",
+  "resilienceNodeId": "upsilon-microgrid-sponge-031",
+  "islandingBreakerTripMaxMs": 11,
+  "tier1Tier2AutonomyMinSec": 288000,
+  "subsurfaceCisternAndSoilSpongeAutonomyDays": 195,
+  "greywaterRecyclingLoopEfficiencyBp": 8700,
+  "instreamEcologicalFlowFloorMinBp": 8400,
+  "lethalPoisonAndTrapWildlifeControlBanned": true,
+  "wildlifeWaterOasisAndCorridorBufferActive": true,
+  "zeroCloudOrCellularDependencyVerified": true,
+  "recordedEpochSec": 1796965200
+}
+```
+
+### 4.2 `OpenHearthRefugeAnd72hSunsetJubileeLedgerV50` (JSON-LD, Mundo Fechado)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "refugeSessionId": { "@id": "upsilon:refugeSessionId", "@type": "xsd:string" },
+    "openHearthNeighborRefugeFeeUj": { "@id": "upsilon:openHearthNeighborRefugeFeeUj", "@type": "xsd:integer" },
+    "emergencyDurationMaxSec": { "@id": "upsilon:emergencyDurationMaxSec", "@type": "xsd:integer" },
+    "welfareSweepDeadlineS": { "@id": "upsilon:welfareSweepDeadlineS", "@type": "xsd:integer" },
+    "martialLawOrCivicRightsSuspensionBanned": { "@id": "upsilon:martialLawOrCivicRightsSuspensionBanned", "@type": "xsd:boolean" },
+    "antiRumorFieldAttestationRequired": { "@id": "upsilon:antiRumorFieldAttestationRequired", "@type": "xsd:boolean" },
+    "companionAnimalEvacuationParityGuaranteed": { "@id": "upsilon:companionAnimalEvacuationParityGuaranteed", "@type": "xsd:boolean" },
+    "dangerousAnimalObjectiveSafetyContainmentEnforced": { "@id": "upsilon:dangerousAnimalObjectiveSafetyContainmentEnforced", "@type": "xsd:boolean" },
+    "shockVerifiedJubileeDeficitZeroed": { "@id": "upsilon:shockVerifiedJubileeDeficitZeroed", "@type": "xsd:boolean" },
+    "recordedEpochSec": { "@id": "upsilon:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:upsilon:refuge:session-2026-q4-094",
+  "type": "upsilon:OpenHearthRefugeAnd72hSunsetJubileeLedgerV50",
+  "refugeSessionId": "upsilon-refuge-ice-storm-094",
+  "openHearthNeighborRefugeFeeUj": 0,
+  "emergencyDurationMaxSec": 259200,
+  "welfareSweepDeadlineS": 1320,
+  "martialLawOrCivicRightsSuspensionBanned": true,
+  "antiRumorFieldAttestationRequired": true,
+  "companionAnimalEvacuationParityGuaranteed": true,
+  "dangerousAnimalObjectiveSafetyContainmentEnforced": true,
+  "shockVerifiedJubileeDeficitZeroed": true,
+  "recordedEpochSec": 1796965800
+}
+```
+
+### 4.3 Forma de Validação SHACL Unificada (`upsilon:BlackStartRefugeAndWildlifeShape`)
+
+```turtle
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix upsilon: <https://w3id.org/collective/v1/upsilon#> .
+
+upsilon:BlackStartRefugeAndWildlifeShape
+    a sh:NodeShape ;
+    sh:targetClass upsilon:BlackStartIslandingAndDroughtSpongeLedgerV50 ,
+                   upsilon:OpenHearthRefugeAnd72hSunsetJubileeLedgerV50 ;
+    sh:property [
+        sh:path upsilon:islandingBreakerTripMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 16 ;
+        sh:message "O disjuntor de ilhamento da microrrede deve atuar em <= 16 ms."
+    ] ;
+    sh:property [
+        sh:path upsilon:tier1Tier2AutonomyMinSec ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 259200 ;
+        sh:message "A autonomia black-start Nível 1/2 deve cobrir >= 259200 s (72 horas)."
+    ] ;
+    sh:property [
+        sh:path upsilon:subsurfaceCisternAndSoilSpongeAutonomyDays ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 180 ;
+        sh:message "A autonomia de cisternas e solo-esponja na seca deve ser >= 180 dias."
+    ] ;
+    sh:property [
+        sh:path upsilon:greywaterRecyclingLoopEfficiencyBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8500 ;
+        sh:message "A eficiência de reúso de águas cinzas em jardins filtrantes deve ser >= 8500 bp (85,0%)."
+    ] ;
+    sh:property [
+        sh:path upsilon:instreamEcologicalFlowFloorMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:message "O piso de vazão ecológica no curso d'água deve permanecer >= 8000 bp (80,0%)."
+    ] ;
+    sh:property [
+        sh:path upsilon:lethalPoisonAndTrapWildlifeControlBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Venenos e armadilhas letais são proibidos; use oásis mutualistas e escudos não-letais."
+    ] ;
+    sh:property [
+        sh:path upsilon:openHearthNeighborRefugeFeeUj ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "O Refúgio Lareira Aberta para vizinhos deve permanecer estritamente em 0 uJ / gratuito."
+    ] ;
+    sh:property [
+        sh:path upsilon:emergencyDurationMaxSec ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 259200 ;
+        sh:message "SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS: Poderes emergenciais expiram em <= 259200 s (72 h)."
+    ] ;
+    sh:property [
+        sh:path upsilon:welfareSweepDeadlineS ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 1800 ;
+        sh:message "A varredura de residentes vulneráveis e animais de companhia deve concluir em <= 1800 s (30 min)."
+    ] ;
+    sh:property [
+        sh:path upsilon:martialLawOrCivicRightsSuspensionBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS: Direitos cívicos e piso B=1 não podem ser suspensos."
+    ] ;
+    sh:property [
+        sh:path upsilon:companionAnimalEvacuationParityGuaranteed ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "A paridade de evacuação para animais de companhia Wildkin é obrigatória em todo plano de Refúgio."
+    ] .
+```

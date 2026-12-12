@@ -52,3 +52,41 @@ Pour éliminer la dépendance aux onduleurs *grid-tied* aveugles qui s'éteignen
 1. **Stade I — Matériel Couche 7 récupéré (`D_t ~ 4 900 bp`) :** Panneaux solaires commerciaux à forte pente de délestage de neige/verglas équipés de commutateurs de transfert, bancs `LiFePO4` d'occasion dans enceintes chauffées (verrouillés sous `0,0 °C`), purificateurs `HEPA` portatifs et nœuds `LoRa` commerciaux isolés du nuagique derrière `col-gatewayd`.
 2. **Stade II — Trousses hybrides de rétrofit Droit à la réparation (`D_t ~ 1 300 bp`) :** Contacteurs d'îlotage statiques RISC-V `< 16 ms` Stade II du `Scénario Pi`, rétrofits de micrologiciels d'onduleurs *grid-forming*, relais sur rail DIN pour délestage à 5 niveaux et consoles murales E-Ink bistables `0 mW`.
 3. **Stade III — Flotte souveraine ouverte native / Libération Zéro-État (`D_t -> 0 bp`) :** Bancs saisonniers de batteries **Sodium-ion** (résistant à `-20 °C`) et fer-air fabriqués localement (`Scénario Theta`/`Beta`), onduleurs *grid-forming* SiC ouverts (`Scénario Alpha`/`Zero`), thermopompes `R290` grand froid, éponges hydrologiques *Keyline* au biochar mûres (`Scénario Mu`/`Eta`) et maillage matériel `LoRa Reticulum` 14 jours — éprouvés sur **`10 000` ticks dans `Oasis` (`Couche 1b`, `0x01`)** sans aucune dépendance externe.
+
+---
+
+## 5. Nomenclature Matérielle Stade I — Micro-Réseau Îlotable, E-Ink 0-mW, LoRa et Sécheresse/Faune `v3.5`
+
+Un nœud de résilience de quartier (`R2`) amorce l'îlotage `< 16 ms`, l'autonomie vitale 72 h, les réserves de sécheresse `>= 180` jours et la solidarité *Refuge* sans frais avec un équipement ouvert et réparable :
+
+| Sous-système | Outillage d'Amorçage et Spécification Matérielle | Métrique de Vérification / Sécurité |
+| :--- | :--- | :--- |
+| **Cœur Démarrage à Noir `< 16 ms`** | Onduleur hybride *grid-forming* `IEEE 1547` + parc 48 V `LiFePO4` (`>= 48 kWh`) + contacteurs DIN 5 niveaux + minuterie matérielle 72 h | `islandingBreakerTripMaxMs <= 16` ; `tier1Tier2AutonomyMinSec >= 259200` |
+| **Comms Zéro-Cellulaire & E-Ink** | Tableaux E-Ink bistables `0 mW` (intérieur + panneau de rue étanche) + téléavertisseurs `LoRa Reticulum` 14 jours + point Wi-Fi solaire `R0_GUEST` | `zeroCloudOrCellularDependencyVerified == true` ; `0` dépendance cellulaire |
+| **Air Pur & Eau Potable d'Urgence** | Ventilateurs MERV-16/HEPA à pression positive + capteurs PM2.5 laser + filtre gravitaire céramique/UV-C + citernes ombragées et *ollas* | `subsurfaceCisternAndSoilSpongeAutonomyDays >= 180` ; `>= 20 000 mL/pers./j` |
+| **Trousse Faune Mutualiste** | Abreuvoir faunique gravitaire en corridor externe + lignes ruches/capsaïcine + silos anti-rongeurs (`0 mg` poison) + pinces de translocation | `lethalPoisonAndTrapWildlifeControlBanned == true` ; `wildlifeWaterOasisAndCorridorBufferActive == true` |
+| **Évacuation & *Wildkin*** | Traîneaux d'évacuation d'escalier à frein (`BIOME-01`) + cages thermiques sécuritaires pour animaux de compagnie et exotiques antérieurs | `welfareSweepDeadlineS <= 1800` ; `companionAnimalEvacuationParityGuaranteed == true` |
+
+---
+
+## 6. Carapace Juridique Québec (`FR-CA`) — Sécurité Civile, Verglas, Inondations et Refuge Bon Samaritain
+
+Opérant au Québec sous le `Scenario Epsilon` (*Aegis*), le `Scenario Upsilon` arrime la résilience communautaire directement aux lois provinciales :
+
+1. **Entraide de Sécurité Civile (*Loi sur la sécurité civile — LSC*, `RLRQ, c. S-2.3`) :** Transmet de façon unidirectionnelle les relevés limnimétriques, l'état des routes et les places d'accueil aux centres municipaux durant crues printanières, dômes de chaleur et tempêtes de verglas sans céder la commande des disjoncteurs ni la vie privée `R0`.
+2. **Conformité d'Îlotage (*Hydro-Québec* `E.12-08` et `CSA C22.3 No. 9`) :** Les contacteurs `< 16 ms` garantissent une protection anti-îlotage totale protégeant les monteurs de lignes tout en gardant la salle communautaire chauffée.
+3. **Immunité d'Accueil Gratuit (*Charte*, `art. 2` et *C.c.Q. art. 1471*) :** Exploiter le Refuge Foyer Ouvert à `0 uJ` / gratuit sans exiger d'identité s'inscrit directement dans la protection québécoise du bon samaritain.
+4. **Coexistence Faunique et Débit Réservé (*LCMVF*, `RLRQ, c. C-61.1` et *MELCCFP*) :** Oasis non létaux, silos sans poison, translocation encadrée et débit écologique `>= 8 000 bp` protègent à la fois les citoyens et la faune indigène.
+
+---
+
+## 7. Six Guides Opératoires de Chocs Climatiques, Électriques et Fauniques (`SHK-01`..`SHK-06`)
+
+| Code | Déclencheur de Terrain | Réponse Déterministe du Protocole |
+| :--- | :--- | :--- |
+| **`SHK-01`** | **Tempête de Verglas ou Panne Urbaine Coupant le Réseau Municipal** | Le disjoncteur îlote en `<= 16 ms`, déleste Niveaux 3–5 et maintient chaîne du froid `Chi`, salle HEPA et soupe `Gamma` `>= 72 h`. Panneau `R0_GUEST` gratuit activé ; tournée `<= 1 800 s` avec traîneaux d'escalier pour aînés/bébés. |
+| **`SHK-02`** | **Crue Fluviale Majeure (Profil RS 2024) ou Alerte `GLOF` Montagnarde** | Active l'absorption *Wellspring*, relais DTN vélo/radeau `Beta`, faits anti-rumeur signés matériellement (`antiRumorFieldAttestationRequired == true`) et transport sécuritaire *Wildkin* pour animaux de compagnie et exotiques antérieurs. |
+| **`SHK-03`** | **Dôme de Fumée de Feu de Forêt (`AQI > 300`) et Sécheresse Pluriannuelle** | Scelle les salles MERV-16/HEPA à pression positive, engage citernes `>= 180` j, roselières `>= 8 500 bp` et toilettes sèches UDDT (`Mu`) tout en préservant `>= 8 000 bp` de débit réservé et les oasis fauniques. |
+| **`SHK-04`** | **Prédateur ou Faune Venimeuse Déplacée Approchant le Périmètre** | Active la barrière bioacoustique/ruche non létale et alerte les intendants faune par `LoRa` pour translocation sans danger (`lethalPoisonAndTrapWildlifeControlBanned == true`) ; vérifie les antivenins `Chi`. |
+| **`SHK-05`** | **Coordinateur Tente de Prolonger les Pouvoirs au-delà de `72 h` ou Suspendre l'Assemblée** | La minuterie matérielle monotone révoque automatiquement les délégations à `t = 259 200 s` ; la Couche 4 rejette tout contournement avec `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS`. |
+| **`SHK-06`** | **Nœud Frère Subit une Destruction Asymétrique par Tempête ou Crue** | L'`MicrogridIslandingAndLandscapeAttestation` signée déclenche le **Jubilé des Communs Vérifié par Choc**, annulant les déficits bilatéraux `BCC` (`shockVerifiedJubileeDeficitZeroed == true`) et mobilisant les brigades `Pi`/`Xi`. |

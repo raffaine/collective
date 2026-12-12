@@ -93,3 +93,39 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 |   • Logistics: Volume 580,000 cm3 (580 L) | Mass 390,000,000 mg (390 kg)     |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. `v3.5` Offline `0 mW` Bistable Black-Start, Drought Sponge & *Refuge* Console (`/l6/upsilon/refuge-blackstart-console`)
+
+Mounted inside the microgrid switchgear alcove and mirrored to street-side `R0_GUEST` Wi-Fi boards during blackouts, `/l6/upsilon/refuge-blackstart-console` draws `0 mW` between state refreshes and remains fully operational with zero cellular towers or cloud links.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/upsilon/refuge-blackstart-console      [0 mW BISTABLE E-INK | ZERO-FLOAT]|
++------------------------------------------------------------------------------+
+| DOMAIN A: SUB-16ms ISLANDING, DROUGHT SPONGE & MUTUALISTIC WILDLIFE          |
+|  Node ID  : upsilon-microgrid-sponge-031   Breaker Trip: 11 ms (<= 16 ms OK) |
+|  Autonomy : 288000 s / 80 h Tier 1-2 (>= 259200 s PASS | 48000 Wh / 600 W)   |
+|  Shedding : T1-T2 LIVE (Chi Fridge, HEPA, Soup) | T3-T5 SHED (CNC/Foundry)   |
+|  Drought  : 195 d Cistern (>= 180 d OK) | Greywater: 8700 bp | Flow: 8400 bp |
+|  Wildlife : lethalPoisonAndTrapWildlifeControlBanned = TRUE | Oasis: FULL    |
+|  Class    : BlackStartIslandingAndDroughtSpongeLedgerV50                     |
++------------------------------------------------------------------------------+
+| DOMAIN B: OPEN-HEARTH REFUGE, 30-MIN SWEEP & 72-HOUR HARDWARE SUNSET         |
+|  Session  : upsilon-refuge-ice-storm-094   Neighbor Fee: 0 uJ ($0 / NO ID)   |
+|  Sweep    : 1320 s / 22 min (<= 1800 s OK: Phi/Delta/Chi/Wildkin parity)     |
+|  Sunset   : 259200 s MAX HARDWARE CLOCK | Martial Law Suspension: BANNED     |
+|  Facts    : antiRumorFieldAttestationRequired = TRUE | Jubilee: READY        |
+|  Wildkin  : companionAnimalEvacuationParityGuaranteed = TRUE [CARRIERS OK]   |
+|  Class    : OpenHearthRefugeAnd72hSunsetJubileeLedgerV50                     |
++------------------------------------------------------------------------------+
+| [1] Emit BlackStartDroughtAndWildlifeBufferAuditIntent [2] LoRa Heartbeat    |
+| [3] Emit OpenHearthRefugeSunsetAndJubileeAuditIntent   [4] Re-Sync Intertie  |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Hard UI Invariants
+- **Zero-Cloud & Zero-Cell Continuity:** All telemetry derives strictly from local `L2` breaker contacts, PT100/PM2.5/river-gauge sensors, and `915 MHz` `LoRa Reticulum` packets (`zeroCloudOrCellularDependencyVerified == true`).
+- **Hardware-Locked 72-Hour Countdown:** The countdown clock reads directly from the monotonic switchgear timer (`<= 259200 s`); no software UI control can extend emergency powers past 72 hours without fresh assembly ratification (`SHK-05`).
+- **Street-Side Zero-ID Welcome:** Public captive-portal and street E-Ink displays never request names, phone numbers, or payment—showing only open warm/cooled HEPA halls, potable water, hot soup, and *Wildkin* companion-animal spaces.

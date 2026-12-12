@@ -31,3 +31,16 @@ Para evitar que a engenharia física de manobra de microgrids e hidrologia da ba
 | **Módulo 04: Governança Adaptativa e Adequação** | [04_governance_models.md](./04_governance_models.md) | Peso de voto unificado $V_i(t) = 1 + R_i(t)$ com zero suspensão de direitos civis, Pôr-do-Sol Antiautoritário de 72 Horas em Hardware, Adequação de 5 Pilares ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$) e Descomissionamento Limpo de 6 Portões. |
 | **Módulo 05: Fluxos de Trabalho BPMN 2.0 Executáveis** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Máquinas de estado e fluxogramas Mermaid para Ilhamento `< 16 ms` e Corte de Carga em 5 Níveis, Refúgio de Lareira Aberta e Pôr-do-Sol de 72 Horas, Jubileu dos Comuns Verificado por Choque, Cascata BPMN L4 de 3 Níveis, Montagens Entre Cenários e Ciclo de Vida Autopoético do Nó. |
 | **Módulo 06: Provedores Camada 7, APIs e Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | `NUDEC` (`Lei 12.608/2012`), rádio de emergência `RENER / ANATEL`, certificação de ilhamento `IEEE 1547` / `PRODIST ANEEL`, imunidade de abrigo humanitário, proteção de nascentes `APP` / `PSA`, Filtro de Camuflagem Semântica Mundana e Libertação Zero-Stat Estágio I $\to$ Estágio III. |
+
+---
+
+## 3. Índice de Artefatos de Engenharia `v3.5`
+
+| Módulo | Seção `v3.5` | Artefatos Canônicos e Invariantes |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `BlackStartIslandingAndDroughtSpongeLedgerV50`, `OpenHearthRefugeAnd72hSunsetJubileeLedgerV50`, `upsilon:BlackStartRefugeAndWildlifeShape` (`islandingBreakerTripMaxMs <= 16`, `emergencyDurationMaxSec <= 259200`, `openHearthNeighborRefugeFeeUj == 0`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §5 | `BlackStartDroughtAndWildlifeBufferAuditIntent`, `OpenHearthRefugeSunsetAndJubileeAuditIntent` (`@vocab: null`, SI inteiro 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console offline `0 mW` E-Ink/HTML5 `/l6/upsilon/refuge-blackstart-console` para ilhamento `< 16 ms`, 5 níveis de carga, esponja de seca, fauna e pôr-do-sol 72 h |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Provas inteiras 64 bits de autonomia `>= 72 h`, águas cinzas `>= 8.500 bp`, vazão ecológica `>= 8.000 bp` e trava `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `UpsilonBlackStartRefugeSunsetAndJubileeProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | BOM Estágio I Black-Start/LoRa/HEPA/Seca/Fauna, Carapaça do Québec (`FR-CA`) `LSC`/`CSA C22.3`/`LCMVF`/`MELCCFP` e 6 Runbooks (`SHK-01`..`SHK-06`) |

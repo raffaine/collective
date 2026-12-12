@@ -65,3 +65,36 @@ Quando um `UpsilonSub16msBlackStartAndWatershedSpongeNode` ou `UpsilonOpenHearth
 | **Portão 4: Arquivamento de Proveniência Hidrológica Keyline e de Microgrid + Exportação `BBS+`** | DAGs de infiltração hídrica e telemetria *black-start* são arquivados nas **Três Bibliotecas Soberanas**, e os guardiões exportam credenciais portáteis `BBS+` (`Cenário Capa`). |
 | **Portão 5: Liquidação a Zero no Livro-Contábil Termodinâmico de Camada 3 e Liberação de Fronteira** | Todos os saldos de `BCC` e $\lambda_{\mathrm{ERC}}$ de Camada 3 liquidam a `0` no Livro-Contábil, liberando a `EnvelopingBoundaryLeaseV50`. |
 | **Portão 6: Desmontagem de APIs de Concessionárias/Defesa Civil de Camada 7 e Zeroização `< 100 ms` do `col-kmsd`** | Todos os soquetes externos de telemetria fecham ($\Phi_t = 0$), e o `col-kmsd` zera as chaves de enclave de hardware em `< 100 ms`. |
+
+---
+
+## 5. Provas Inteiras de Autonomia Black-Start, Esponja de Seca e Pôr-do-Sol Anti-Autoritário `v3.5`
+
+Todos os orçamentos energéticos de ilhamento, pisos hidrológicos de seca e limites emergenciais constitucionais do `Scenario Upsilon` executam em aritmética inteira exata de 64 bits com sinal (`0` floats).
+
+### 5.1 Prova Inteira de Autonomia Black-Start Nível 1/2 (`tier1Tier2AutonomyMinSec >= 259200`)
+
+Seja $E_{\text{Wh}}$ (`usableBatteryEnergyWh`) a reserva útil de bateria ilhada em watt-horas inteiros e $P_{\text{T12}}$ (`tier1Tier2LoadWatts`) a carga combinada de sobrevivência Nível 1/2 (cadeia fria `Chi`, concentradores de oxigênio, HEPA, UV-C potável, LoRa/E-Ink, pulso de sopa `Gamma`). A autonomia usa divisão inteira por piso para manter margem conservadora:
+
+$$T_{\text{auton}} = \left\lfloor \frac{E_{\text{Wh}} \times 3\,600}{P_{\text{T12}}} \right\rfloor \ge 259\,200\text{ s} \quad (72\text{ horas})$$
+
+**Verificação Aplicada (`upsilon-microgrid-sponge-031`):**
+- $E_{\text{Wh}} = 48\,000\text{ Wh}$, $P_{\text{T12}} = 600\text{ W}$ (após corte em $< 16\text{ ms}$ dos Níveis 3–5).
+- Divisão por piso: $\lfloor 48\,000 \times 3\,600 / 600 \rfloor = 288\,000\text{ s}$ ($80\text{ horas} \ge 72\text{ horas}$).
+- Resultado: **APROVADO** — sustenta sobrevivência Nível 1–2 e o Refúgio Lareira Aberta durante apagões prolongados (`SHK-01`).
+
+### 5.2 Prova Inteira de Reúso na Seca e Piso de Vazão Ecológica
+
+Seja $Q_{\text{nat}}$ a vazão natural de base, $Q_{\text{rem}}$ a vazão remanescente no rio após captação, $V_{\text{grey}}$ o volume de águas cinzas e $V_{\text{rec}}$ o volume reciclado em jardins filtrantes:
+
+$$F_{\text{eco,bp}} = \left\lfloor \frac{Q_{\text{rem}} \times 10\,000}{Q_{\text{nat}}} \right\rfloor \ge 8\,000 \quad \wedge \quad \eta_{\text{grey,bp}} = \left\lfloor \frac{V_{\text{rec}} \times 10\,000}{V_{\text{grey}}} \right\rfloor \ge 8\,500$$
+
+**Verificação Aplicada:** $Q_{\text{rem}} = 8\,400\text{ mL/s}$, $Q_{\text{nat}} = 10\,000\text{ mL/s} \implies F_{\text{eco,bp}} = 8\,400\text{ bp} \ge 8\,000\text{ bp}$; $V_{\text{rec}} = 17\,400\text{ mL}$, $V_{\text{grey}} = 20\,000\text{ mL} \implies \eta_{\text{grey,bp}} = 8\,700\text{ bp} \ge 8\,500\text{ bp}$ (**APROVADO** — protege a ecologia fluvial e os oásis de fauna externos, `SHK-03`).
+
+### 5.3 Prova do Pôr-do-Sol Anti-Autoritário de 72 Horas (`SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS`)
+
+A Camada 4 e o temporizador monotônico de hardware impõem:
+
+$$t_{\text{emerg}} \le 259\,200\text{ s} \;\wedge\; \text{martialLawOrCivicRightsSuspensionBanned} \equiv \text{true} \;\wedge\; \text{openHearthNeighborRefugeFeeUj} \equiv 0$$
+
+Qualquer comando tentando estender poderes emergenciais além de $259\,200\text{ s}$ sem nova ratificação da assembleia $V_i(t) = 1 + R_i(t)$, suspender o piso $B=1$ ou cobrar vizinhos falha com `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` (`SHK-05`).

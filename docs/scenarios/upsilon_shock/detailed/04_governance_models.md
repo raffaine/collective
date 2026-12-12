@@ -65,3 +65,36 @@ When an `UpsilonSub16msBlackStartAndWatershedSpongeNode` or `UpsilonOpenHearthRe
 | **Gate 4: Keyline Hydrological & Microgrid Provenance Archival + Portable `BBS+` Export** | Watershed infiltration and black-start telemetry DAGs archive to the **Three Sovereign Libraries**, and stewards export portable `BBS+` credentials (`Scenario Kappa`). |
 | **Gate 5: Layer 3 Thermodynamic Ledger & Jubilee Settlement to Zero + Boundary Release** | All Layer 3 `BCC` and $\lambda_{\mathrm{ERC}}$ balances settle to `0`, releasing the `EnvelopingBoundaryLeaseV50`. |
 | **Gate 6: Layer 7 Utility/Civil-Defense API Teardown & `< 100 ms` `col-kmsd` Zeroization** | All external telemetry sockets close ($\Phi_t = 0$), and `col-kmsd` zeroizes hardware enclave keys in `< 100 ms`. |
+
+---
+
+## 5. `v3.5` Integer Black-Start Autonomy, Drought Sponge & Anti-Authoritarian Sunset Proofs
+
+All `Scenario Upsilon` islanding energy budgets, hydrological drought floors, and constitutional emergency limits execute in exact 64-bit signed integer arithmetic (`0` floats).
+
+### 5.1 Integer Tier-1/2 Black-Start Autonomy Proof (`tier1Tier2AutonomyMinSec >= 259200`)
+
+Let $E_{\text{Wh}}$ (`usableBatteryEnergyWh`) be the usable islanded battery reserve in integer watt-hours and $P_{\text{T12}}$ (`tier1Tier2LoadWatts`) be the combined Tier-1/2 survival load (`Chi` cold chain, oxygen concentrators, HEPA clean-air fans, potable UV-C, LoRa/E-Ink, `Gamma` soup pulse). Autonomy uses truncating floor division so estimates always remain conservative:
+
+$$T_{\text{auton}} = \left\lfloor \frac{E_{\text{Wh}} \times 3\,600}{P_{\text{T12}}} \right\rfloor \ge 259\,200\text{ s} \quad (72\text{ hours})$$
+
+**Worked Verification (`upsilon-microgrid-sponge-031`):**
+- $E_{\text{Wh}} = 48\,000\text{ Wh}$, $P_{\text{T12}} = 600\text{ W}$ (after $< 16\text{ ms}$ shedding of Tier 3–5 loads).
+- Floor division: $\lfloor 48\,000 \times 3\,600 / 600 \rfloor = 288\,000\text{ s}$ ($80\text{ hours} \ge 72\text{ hours}$).
+- Result: **PASS** — sustains Tier 1–2 survival plus Open-Hearth Neighbor Refuge through multi-day blackouts (`SHK-01`).
+
+### 5.2 Integer Drought Recycling & Instream Ecological Flow Floor Proof
+
+Let $Q_{\text{nat}}$ be natural baseline stream flow, $Q_{\text{rem}}$ be remaining instream flow after withdrawal, $V_{\text{grey}}$ be total household greywater, and $V_{\text{rec}}$ be reed-bed recycled volume:
+
+$$F_{\text{eco,bp}} = \left\lfloor \frac{Q_{\text{rem}} \times 10\,000}{Q_{\text{nat}}} \right\rfloor \ge 8\,000 \quad \wedge \quad \eta_{\text{grey,bp}} = \left\lfloor \frac{V_{\text{rec}} \times 10\,000}{V_{\text{grey}}} \right\rfloor \ge 8\,500$$
+
+**Worked Verification:** $Q_{\text{rem}} = 8\,400\text{ mL/s}$, $Q_{\text{nat}} = 10\,000\text{ mL/s} \implies F_{\text{eco,bp}} = 8\,400\text{ bp} \ge 8\,000\text{ bp}$; $V_{\text{rec}} = 17\,400\text{ mL}$, $V_{\text{grey}} = 20\,000\text{ mL} \implies \eta_{\text{grey,bp}} = 8\,700\text{ bp} \ge 8\,500\text{ bp}$ (**PASS** — protects both river ecology and outer wildlife watering oases, `SHK-03`).
+
+### 5.3 Anti-Authoritarian 72-Hour Hardware Sunset Proof (`SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS`)
+
+Layer 4 and the switchgear monotonic timer enforce:
+
+$$t_{\text{emerg}} \le 259\,200\text{ s} \;\wedge\; \text{martialLawOrCivicRightsSuspensionBanned} \equiv \text{true} \;\wedge\; \text{openHearthNeighborRefugeFeeUj} \equiv 0$$
+
+Any coordinator command attempting to extend emergency delegation past $259\,200\text{ s}$ without fresh $V_i(t) = 1 + R_i(t)$ assembly ratification, suspend $B=1$ civic rights, or charge neighbors fails with `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` (`SHK-05`).

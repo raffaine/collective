@@ -32,3 +32,16 @@ Pour éviter que l'ingénierie physique des disjoncteurs de micro-réseau et de 
 | **Module 04 : Gouvernance et aptitude** | [04_governance_models.md](./04_governance_models.md) | Voix unifiée $V_i(t) = 1 + R_i(t)$ sans loi martiale, extinction anti-autoritaire de 72 heures, aptitude 5 piliers ($\mathcal{F}_{\mathrm{node}} \in [0, 10\,000\,\mathrm{bp}]$) et terminaison en 6 portes. |
 | **Module 05 : Flux BPMN 2.0 exécutables** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Automates Mermaid pour îlotage `< 16 ms` et délestage 5 niveaux, Refuge de Foyer Ouvert et extinction 72 h, Jubilé vérifié par choc, Cascade C4 à 3 niveaux, montages et cycle de vie. |
 | **Module 06 : Fournisseurs C7, API et rétrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Sécurité civile du Québec (`MSP` / `SIM`), radioamateurs (`RAQI` / `ISDE`), normes `Hydro-Québec` / `CSA C22.2` / `IEEE 1547`, exonération `art. 1471 C.c.Q.`, conservation `LQE`/`MRNF`/`FUS` et libération Stade I $\to$ Stade III. |
+
+---
+
+## 3. Index des Artefacts d'Ingénierie `v3.5`
+
+| Module | Section `v3.5` | Artefacts Canoniques et Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `BlackStartIslandingAndDroughtSpongeLedgerV50`, `OpenHearthRefugeAnd72hSunsetJubileeLedgerV50`, `upsilon:BlackStartRefugeAndWildlifeShape` (`islandingBreakerTripMaxMs <= 16`, `emergencyDurationMaxSec <= 259200`, `openHearthNeighborRefugeFeeUj == 0`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §5 | `BlackStartDroughtAndWildlifeBufferAuditIntent`, `OpenHearthRefugeSunsetAndJubileeAuditIntent` (`@vocab: null`, SI entier 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console hors ligne `0 mW` E-Ink/HTML5 `/l6/upsilon/refuge-blackstart-console` pour îlotage `< 16 ms`, délestage 5 niveaux, éponge sécheresse, faune et caducité 72 h |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Preuves entières 64 bits d'autonomie `>= 72 h`, eaux grises `>= 8 500 bp`, débit écologique `>= 8 000 bp` et verrou `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `UpsilonBlackStartRefugeSunsetAndJubileeProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Nomenclature Matérielle Stade I Îlotage/LoRa/HEPA/Sécheresse/Faune, Carapace Québec (`FR-CA`) `LSC`/`CSA C22.3`/`LCMVF`/`MELCCFP` et 6 Guides (`SHK-01`..`SHK-06`) |

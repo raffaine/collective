@@ -31,3 +31,16 @@ To prevent physical microgrid/watershed switchgear engineering from being entang
 | **Module 04: Scale-Adaptive Governance & Fitness** | [04_governance_models.md](./04_governance_models.md) | Unified voting weight $V_i(t) = 1 + R_i(t)$ with zero martial-law suspension, Anti-Authoritarian 72-Hour Hardware Sunset, 5-Pillar Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$), and 6-Gate Clean Termination. |
 | **Module 05: Executable BPMN 2.0 Workflows** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Mermaid state machines and flowcharts for `< 16 ms` Islanding & 5-Tier Load Shedding, Open-Hearth Neighbor Refuge & 72-Hour Sunset, Shock-Verified Commons Jubilee, 3-Tier L4 BPMN Cascade, Cross-Scenario Montages, and Autopoietic Node Lifecycle. |
 | **Module 06: Layer 7 Providers, APIs & Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | `NUDEC` (`Lei 12.608/2012`), `RENER / ANATEL` emergency radio, `IEEE 1547` / `PRODIST ANEEL` islanding certification, Good Samaritan shelter immunity, `UCEA` / `APP` instream water defense, Mundane Semantic Camouflage Filter, and Stage I $\to$ Stage III Zero-Stat Liberation. |
+
+---
+
+## 3. `v3.5` Deep-Dive Engineering Artifacts Index
+
+| Module | `v3.5` Section | Canonical Artifacts & Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `BlackStartIslandingAndDroughtSpongeLedgerV50`, `OpenHearthRefugeAnd72hSunsetJubileeLedgerV50`, `upsilon:BlackStartRefugeAndWildlifeShape` (`islandingBreakerTripMaxMs <= 16`, `emergencyDurationMaxSec <= 259200`, `openHearthNeighborRefugeFeeUj == 0`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §5 | `BlackStartDroughtAndWildlifeBufferAuditIntent`, `OpenHearthRefugeSunsetAndJubileeAuditIntent` (`@vocab: null`, 64-bit integer SI, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | `/l6/upsilon/refuge-blackstart-console` offline `0 mW` E-Ink/HTML5 `< 16 ms` islanding, 5-tier shedding, drought sponge, wildlife oasis & 72h sunset console |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer Tier-1/2 `>= 72 h` autonomy, `>= 8,500 bp` greywater & `>= 8,000 bp` instream flow proofs, and `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` lock |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `UpsilonBlackStartRefugeSunsetAndJubileeProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Stage I Black-Start/LoRa/HEPA/Drought/Wildlife Hardware BOM, Québec (`FR-CA`) `LSC`/`CSA C22.3`/`LCMVF`/`MELCCFP` Carapace, and 6 Field Runbooks (`SHK-01`..`SHK-06`) |

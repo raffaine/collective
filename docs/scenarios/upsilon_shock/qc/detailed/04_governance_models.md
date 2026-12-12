@@ -66,3 +66,36 @@ Lorsqu'un `UpsilonSub16msBlackStartAndWatershedSpongeNode` ou `UpsilonOpenHearth
 | **Porte 4 : Archivage hydrologique et *black-start* + export portable `BBS+`** | Les DAG d'infiltration et de bascule `< 16 ms` sont archivés aux **Trois Bibliothèques Souveraines**, et les gardiens exportent leurs attestations `BBS+` (`Scénario Kappa`). |
 | **Porte 5 : Règlement à zéro au Grand Livre Couche 3 et Jubilé + libération d'enveloppe** | Tous soldes Couche 3 `BCC` et $\lambda_{\mathrm{ERC}}$ tombent à `0`, libérant le bail `EnvelopingBoundaryLeaseV50`. |
 | **Porte 6 : Clôture API réseau/sécurité civile Couche 7 et mise à zéro `col-kmsd` `< 100 ms`** | Tous les connecteurs télémétriques externes ferment ($\Phi_t = 0$) et `col-kmsd` efface les clés de l'enclave en `< 100 ms`. |
+
+---
+
+## 5. Preuves Entières d'Autonomie Démarrage à Noir, Éponge Sécheresse et Caducité Anti-Autoritaire `v3.5`
+
+Tous les budgets énergétiques d'îlotage, planchers hydrologiques de sécheresse et limites d'urgence constitutionnelles du `Scenario Upsilon` s'exécutent en arithmétique entière exacte 64 bits signée (`0` flottant).
+
+### 5.1 Preuve Entière d'Autonomie Niveau 1/2 (`tier1Tier2AutonomyMinSec >= 259200`)
+
+Soit $E_{\text{Wh}}$ (`usableBatteryEnergyWh`) la réserve batterie utilisable en wattheures entiers et $P_{\text{T12}}$ (`tier1Tier2LoadWatts`) la charge vitale Niveau 1/2 (chaîne du froid `Chi`, concentrateurs d'oxygène, ventilateurs HEPA, UV-C potable, LoRa/E-Ink, soupe `Gamma`). L'autonomie utilise la division entière par défaut :
+
+$$T_{\text{auton}} = \left\lfloor \frac{E_{\text{Wh}} \times 3\,600}{P_{\text{T12}}} \right\rfloor \ge 259\,200\text{ s} \quad (72\text{ heures})$$
+
+**Vérification Appliquée (`upsilon-microgrid-sponge-031`) :**
+- $E_{\text{Wh}} = 48\,000\text{ Wh}$, $P_{\text{T12}} = 600\text{ W}$ (après délestage `< 16 ms` des Niveaux 3–5).
+- Division entière : $\lfloor 48\,000 \times 3\,600 / 600 \rfloor = 288\,000\text{ s}$ ($80\text{ heures} \ge 72\text{ heures}$).
+- Résultat : **CONFORME** — maintient les charges vitales Niveau 1–2 et le Refuge Foyer Ouvert durant les pannes multi-jours (`SHK-01`).
+
+### 5.2 Preuve Entière de Recyclage Sécheresse et Débit Réservé Écologique
+
+Soit $Q_{\text{nat}}$ le débit naturel de référence, $Q_{\text{rem}}$ le débit résiduel après prélèvement, $V_{\text{grey}}$ les eaux grises totales et $V_{\text{rec}}$ le volume recyclé par roselières :
+
+$$F_{\text{eco,bp}} = \left\lfloor \frac{Q_{\text{rem}} \times 10\,000}{Q_{\text{nat}}} \right\rfloor \ge 8\,000 \quad \wedge \quad \eta_{\text{grey,bp}} = \left\lfloor \frac{V_{\text{rec}} \times 10\,000}{V_{\text{grey}}} \right\rfloor \ge 8\,500$$
+
+**Vérification Appliquée :** $Q_{\text{rem}} = 8\,400\text{ mL/s}$, $Q_{\text{nat}} = 10\,000\text{ mL/s} \implies F_{\text{eco,bp}} = 8\,400\text{ bp} \ge 8\,000\text{ bp}$ ; $V_{\text{rec}} = 17\,400\text{ mL}$, $V_{\text{grey}} = 20\,000\text{ mL} \implies \eta_{\text{grey,bp}} = 8\,700\text{ bp} \ge 8\,500\text{ bp}$ (**CONFORME** — protège les rivières et les oasis fauniques, `SHK-03`).
+
+### 5.3 Preuve de Caducité Matérielle Anti-Autoritaire 72 h (`SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS`)
+
+La Couche 4 et la minuterie monotone matérielle imposent :
+
+$$t_{\text{emerg}} \le 259\,200\text{ s} \;\wedge\; \text{martialLawOrCivicRightsSuspensionBanned} \equiv \text{true} \;\wedge\; \text{openHearthNeighborRefugeFeeUj} \equiv 0$$
+
+Toute commande tentant de prolonger un mandat d'urgence au-delà de $259\,200\text{ s}$ sans nouvelle ratification $V_i(t) = 1 + R_i(t)$, de suspendre le socle $B=1$ ou de facturer des voisins échoue avec `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` (`SHK-05`).

@@ -94,3 +94,39 @@ Toutes les trames sur le fil restent strictement en entiers 64 bits SI / points 
 |  * Logistique : Volume 580 000 cm3 (580 L) | Masse 390 000 000 mg (390 kg)   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Hors Ligne `0 mW` Démarrage à Noir, Éponge Sécheresse & *Refuge* `v3.5` (`/l6/upsilon/refuge-blackstart-console`)
+
+Installée dans l'alcôve de commutation du micro-réseau et reflétée sur les panneaux Wi-Fi `R0_GUEST` côté rue lors des pannes, `/l6/upsilon/refuge-blackstart-console` consomme `0 mW` entre deux rafraîchissements sans aucun réseau cellulaire ni nuage.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/upsilon/refuge-blackstart-console      [E-INK 0 mW | SI ENTIER]          |
++------------------------------------------------------------------------------+
+| DOMAINE A : ILOTAGE < 16 ms, EPONGE SECHERESSE & FAUNE MUTUALISTE            |
+|  Noeud ID : upsilon-microgrid-sponge-031   Disjoncteur: 11 ms (<= 16 ms OK)  |
+|  Autonomie: 288000 s / 80 h N1-N2 (>= 259200 s OK | 48000 Wh / 600 W)        |
+|  Delestage: N1-N2 ACTIFS (Froid Chi, HEPA, Soupe) | N3-N5 COUPES (CNC/Fond.) |
+|  Secheress: 195 j Citerne (>= 180 j OK) | Grises: 8700 bp | Debit: 8400 bp   |
+|  Faune    : lethalPoisonAndTrapWildlifeControlBanned = TRUE | Oasis : PLEIN  |
+|  Classe   : BlackStartIslandingAndDroughtSpongeLedgerV50                     |
++------------------------------------------------------------------------------+
+| DOMAINE B : REFUGE FOYER OUVERT, TOURNEE 30 MIN & CADUCITE 72 H              |
+|  Session  : upsilon-refuge-ice-storm-094   Frais Voisin : 0 uJ (0 $ / 0 ID)  |
+|  Tournee  : 1320 s / 22 min (<= 1800 s OK : Phi/Delta/Chi/Wildkin parite)    |
+|  Caducite : 259200 s HORLOGE MATERIELLE | Loi Martiale : INTERDITE           |
+|  Faits    : antiRumorFieldAttestationRequired = TRUE | Jubile : PRET         |
+|  Wildkin  : companionAnimalEvacuationParityGuaranteed = TRUE [CAGES OK]      |
+|  Classe   : OpenHearthRefugeAnd72hSunsetJubileeLedgerV50                     |
++------------------------------------------------------------------------------+
+| [1] Emettre BlackStartDroughtAndWildlifeBufferAuditIntent [2] Signal LoRa    |
+| [3] Emettre OpenHearthRefugeSunsetAndJubileeAuditIntent   [4] Resynchroniser |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariants Rigides d'Interface
+- **Continuité Zéro-Nuage et Zéro-Cellulaire :** Toute télémétrie provient directement des contacts `L2`, capteurs PT100/PM2.5/limnimètres et paquets `LoRa Reticulum` (`zeroCloudOrCellularDependencyVerified == true`).
+- **Compte à Rebours Matériel 72 h :** L'horloge lit directement la minuterie monotone de commutation (`<= 259200 s`) ; aucun bouton logiciel ne prolonge les pouvoirs d'urgence au-delà de 72 h sans nouvelle ratification (`SHK-05`).
+- **Accueil de Rue Sans Identité :** Les portails captifs et panneaux de rue ne demandent jamais nom, téléphone ni frais—affichant uniquement salles HEPA, eau potable, soupe chaude et accueil *Wildkin*.

@@ -51,3 +51,41 @@ To eliminate reliance on blind grid-tied solar inverters that shut down during b
 1. **Stage I — Scavenged Layer 7 Hardware (`D_t ~ 4,900 bp`):** Commercial solar arrays retrofitted with transfer switches, second-hand LiFePO4 battery packs, portable HEPA air scrubbers, and off-the-shelf LoRa nodes isolated from cloud dependencies behind `col-gatewayd`.
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 1,300 bp`):** Scenario Pi's Stage II open-source RISC-V `< 16 ms` solid-state islanding contactors, grid-forming inverter firmware retrofits, 5-tier load-shedding DIN-rail relays, and `0 mW` bistable E-Ink wall consoles.
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** Locally manufactured sodium-ion and iron-air seasonal battery banks (`Scenario Theta`/`Beta`), open-spec grid-forming SiC inverters (`Scenario Alpha`/`Zero`), mature Keyline *Terra Preta* biochar sponge watersheds (`Scenario Mu`/`Eta`), and 14-day `LoRa Reticulum` mesh hardware—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero external dependencies.
+
+---
+
+## 5. `v3.5` Stage I Black-Start Microgrid, 0-mW E-Ink, LoRa & Drought/Wildlife Hardware BOM
+
+A neighborhood resilience node (`R2`) bootstraps `< 16 ms` islanding, 72-hour life-safety continuity, `>= 180`-day drought buffering, and zero-ID *Refuge* solidarity with durable open-repair gear:
+
+| Subsystem | Bootstrap Tooling & Material Spec | Verification / Safety Metric |
+| :--- | :--- | :--- |
+| **Sub-16ms Black-Start Core** | `IEEE 1547` grid-forming hybrid inverter + 48 V `LiFePO4` rack (`>= 48 kWh` pod) + 5-tier latching DIN contactors + monotonic 72-hour hardware timer | `islandingBreakerTripMaxMs <= 16`; `tier1Tier2AutonomyMinSec >= 259200` |
+| **Zero-Cell Comms & E-Ink** | `0 mW` bistable E-Ink wall boards (indoor + weatherproof street sign) + 14-day `915 MHz` `LoRa Reticulum` pagers + solar street-side `R0_GUEST` Wi-Fi AP | `zeroCloudOrCellularDependencyVerified == true`; `0` cellular dependency |
+| **Clean Air & Potable Surge** | Positive-pressure MERV-16/HEPA Corsi-Rosenthal/box-fan blowers + PM2.5 laser counters + gravity ceramic/UV-C filter + shaded cisterns & clay *ollas* | `subsurfaceCisternAndSoilSpongeAutonomyDays >= 180`; `>= 20,000 mL/person/day` |
+| **Mutualistic Wildlife Kit** | Gravity-fed outer-corridor wildlife water trough + beehive/capsaicin perimeter lines + rat-proof steel/ceramic grain silos (`0 mg` poison) + humane snake-catch tongs | `lethalPoisonAndTrapWildlifeControlBanned == true`; `wildlifeWaterOasisAndCorridorBufferActive == true` |
+| **Evacuation & *Wildkin* Gear** | Friction-braked stair-descent evacuation sleds (`BIOME-01` towers) + secure *Wildkin* pet & legacy-exotic thermal transport carriers | `welfareSweepDeadlineS <= 1800`; `companionAnimalEvacuationParityGuaranteed == true` |
+
+---
+
+## 6. Québec (`FR-CA`) Civil-Defense, Ice-Storm (*Verglas*), Flood & Good-Samaritan Shelter Carapace
+
+Operating in Québec under `Scenario Epsilon` (*Aegis*), `Scenario Upsilon` bridges community shock resilience directly into provincial statutes:
+
+1. **Municipal Civil-Defense Mutual Aid (*Loi sur la sécurité civile — LSC*, `RLRQ, c. S-2.3`):** Coordinates one-way exterior river-gauge, road-passability, and shelter-capacity facts with municipal *sécurité civile* centers during spring floods, summer heat domes, and winter ice storms (*verglas*) without relinquishing internal node switchgear or `R0` privacy.
+2. **Grid-Forming Microgrid Intertie Compliance (*Hydro-Québec* `E.12-08` & `CSA C22.3 No. 9`):** Solid-state `< 16 ms` islanding contactors enforce strict anti-islanding backfeed protection so linemen restoring ice-downed utility feeders are 100% safe while the neighborhood hall stays warm.
+3. **Good Samaritan Duty-to-Assist & Zero-Fee Shelter Immunity (*Charte des droits et libertés de la personne*, `art. 2` & *C.c.Q. art. 1471*):** Operating the Open-Hearth Neighbor Refuge at `$0` (`openHearthNeighborRefugeFeeUj == 0`) with zero ID barriers aligns directly with Québec's Good Samaritan protection for volunteer disaster solidarity.
+4. **Humane Wildlife Coexistence & Riparian Flow (*LCMVF*, `RLRQ, c. C-61.1` & *MELCCFP*):** Non-lethal wildlife oases, zero-poison silos, licensed translocation coordination, and `>= 8,000 bp` instream ecological flows protect both citizens and native fauna.
+
+---
+
+## 7. Six Real-World Climate, Grid & Wildlife Shock Runbooks (`SHK-01`..`SHK-06`)
+
+| Code | Field Trigger | Deterministic Protocol Response |
+| :--- | :--- | :--- |
+| **`SHK-01`** | **Ice Storm (*Verglas*) or Urban Storm Blackout Drops Municipal Grid** | Breaker islands in `<= 16 ms`, shedding Tiers 3–5 to keep `Chi` cold chain (`[275150, 277150] mK`), HEPA hall, and `Gamma` soup alive `>= 72 h`. Street `R0_GUEST` *Refuge* board wakes at `$0`; `<= 1,800 s` welfare sweep deploys stair sleds for high-floor elders/infants. |
+| **`SHK-02`** | **Catastrophic River Flood (RS 2024 Profile) or Montane `GLOF` Alert** | Activates *Wellspring* sponge absorption, `Beta` raft/bicycle DTN relays, hardware-signed anti-rumor bridge/water facts (`antiRumorFieldAttestationRequired == true`), and *Wildkin* companion-animal & safe high-risk/legacy-exotic carriers. |
+| **`SHK-03`** | **Wildfire Smoke Dome (`AQI > 300`) & Multi-Year Drought** | Seals positive-pressure MERV-16/HEPA halls, engages `>= 180`-day cisterns, `>= 8,500 bp` greywater reed beds, and `Mu` UDDT dry toilets while holding `>= 8,000 bp` instream flow and keeping outer wildlife oases full. |
+| **`SHK-04`** | **Drought- or Fire-Displaced Predator or Venomous Fauna Approaches Perimeter** | Activates non-lethal bio-acoustic/beehive perimeter deterrent and pages wildlife stewards over `LoRa` for humane translocation (`lethalPoisonAndTrapWildlifeControlBanned == true`); verifies `Chi` antivenom cold chain. |
+| **`SHK-05`** | **Coordinator Attempts to Extend Emergency Powers Past `72 h` or Suspend Assembly** | Monotonic switchgear hardware timer automatically reverts emergency delegations at `t = 259,200 s`; Layer 4 rejects any override with `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS`. |
+| **`SHK-06`** | **Sister Node Suffers Asymmetric Storm or Flood Destruction** | Hardware-signed `MicrogridIslandingAndLandscapeAttestation` triggers **Shock-Verified Commons Jubilee**, zeroing bilateral `BCC` deficits (`shockVerifiedJubileeDeficitZeroed == true`) and dispatching `Pi`/`Xi` rebuilding swarms. |

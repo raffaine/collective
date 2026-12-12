@@ -105,3 +105,113 @@ Compiles `RefugeGridDownMutualAidIntent` (`RefugeGridDownMutualAidAndClimateShoc
   <bpmn:endEvent id="End_PeacetimeRestored" name="Peacetime Governance Restored &amp; Damaged Sister-Node BCC Deficits Reset to 0 uJ"/>
 </bpmn:process>
 ```
+
+---
+
+## 6. `v3.5` Executable Black-Start, *Refuge* Sunset & Jubilee BPMN 2.0 (`UpsilonBlackStartRefugeSunsetAndJubileeProcess`)
+
+This workflow unifies Domain A's `< 16 ms` microgrid islanding, 5-tier load shedding, `>= 180`-day drought buffering, and mutualistic wildlife oases with Domain B's `<= 1,800 s` *Refuge* welfare sweeps (with *Wildkin* parity), hard-coded `259,200 s` (72-hour) monotonic hardware sunset, and Shock-Verified Commons Jubilee.
+
+### 6.1 Mermaid Process Topology
+
+```mermaid
+flowchart LR
+    S(["Start: Grid Fault, Flood, Smoke Dome or Drought"]) --> G1{"Shock Domain"}
+    G1 -->|"Domain A Grid/Drought/Wildlife"| A1["Trip Islanding Breaker <= 16 ms & Shed Tiers 3-5"]
+    A1 --> A2["Verify >= 72 h Autonomy, >= 8000 bp Flow & Non-Lethal Wildlife Oases"]
+    A2 --> A3["Emit BlackStartDroughtAndWildlifeBufferAuditIntent"]
+    G1 -->|"Domain B Refuge/Sunset/Jubilee"| B1["Open $0 Street Refuge Board & Complete <= 1800 s Welfare Sweep (+ Wildkin)"]
+    B1 --> G2{"Clock == 259200 s (72 h)?"}
+    G2 -->|"Hardware Auto-Sunset (SHK-05)"| B2["Revert Emergency Delegations & Execute Shock-Verified Jubilee (SHK-06)"]
+    B2 --> B3["Emit OpenHearthRefugeSunsetAndJubileeAuditIntent"]
+    A3 --> E(["End: Verified Resilience Ledger Entry"])
+    B3 --> E
+```
+
+### 6.2 Executable BPMN 2.0 XML (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="UpsilonBlackStartRefugeSunsetAndJubileeDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/upsilon#">
+
+  <bpmn:process
+      id="UpsilonBlackStartRefugeSunsetAndJubileeProcess"
+      name="Upsilon Black-Start, Refuge 72h Sunset &amp; Shock-Verified Jubilee Process"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_UpsilonShock" name="Grid Outage, Flood, Wildfire Smoke or Drought Trigger">
+      <bpmn:outgoing>Flow_StartToDomain</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_UpsilonDomain" name="Domain A Black-Start/Drought/Wildlife vs Domain B Refuge/Sunset/Jubilee">
+      <bpmn:incoming>Flow_StartToDomain</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToBlackStart</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToRefugeSweep</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_IslandAndShed" name="SHK-01/03/04: Trip Breaker &lt;= 16 ms, Shed Tiers 3-5 &amp; Verify Wildlife Oases">
+      <bpmn:incoming>Flow_ToBlackStart</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToBlackStartIntent</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EmitBlackStartAudit" name="Verify &gt;= 72 h Autonomy, &gt;= 8000 bp Flow &amp; Emit BlackStartDroughtAndWildlifeBufferAuditIntent">
+      <bpmn:incoming>Flow_ToBlackStartIntent</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainADone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_OpenRefugeAndSweep" name="SHK-01/02: Open 0 uJ Refuge Board &amp; Execute &lt;= 1800 s Sweep (Phi/Delta/Chi/Wildkin)">
+      <bpmn:incoming>Flow_ToRefugeSweep</bpmn:incoming>
+      <bpmn:outgoing>Flow_SweepToSunsetGate</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_HardwareSunsetGate" name="Monotonic 72-Hour Sunset (&lt;= 259200 s) &amp; Zero Martial Law?">
+      <bpmn:incoming>Flow_SweepToSunsetGate</bpmn:incoming>
+      <bpmn:outgoing>Flow_SunsetViolation</bpmn:outgoing>
+      <bpmn:outgoing>Flow_AutoSunsetAndJubilee</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_BlockMartialLaw" name="SHK-05: Reject Override (SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS)">
+      <bpmn:incoming>Flow_SunsetViolation</bpmn:incoming>
+      <bpmn:outgoing>Flow_VetoEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_SunsetAndJubilee" name="SHK-06: Auto-Revert Powers at 72 h, Ratify Jubilee &amp; Emit OpenHearthRefugeSunsetAndJubileeAuditIntent">
+      <bpmn:incoming>Flow_AutoSunsetAndJubilee</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainBDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_UpsilonVerified" name="Verified Resilience &amp; Jubilee Ledger Recorded">
+      <bpmn:incoming>Flow_DomainADone</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainBDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="End_UpsilonVeto" name="Constitutional Sunset Veto Enforced">
+      <bpmn:incoming>Flow_VetoEnd</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToDomain" sourceRef="Start_UpsilonShock" targetRef="Gw_UpsilonDomain"/>
+    <bpmn:sequenceFlow id="Flow_ToBlackStart" sourceRef="Gw_UpsilonDomain" targetRef="Task_IslandAndShed"/>
+    <bpmn:sequenceFlow id="Flow_ToRefugeSweep" sourceRef="Gw_UpsilonDomain" targetRef="Task_OpenRefugeAndSweep"/>
+    <bpmn:sequenceFlow id="Flow_ToBlackStartIntent" sourceRef="Task_IslandAndShed" targetRef="Task_EmitBlackStartAudit">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">islandingBreakerTripMaxMs &lt;= 16 &amp;&amp; tier1Tier2AutonomyMinSec &gt;= 259200 &amp;&amp; lethalPoisonAndTrapWildlifeControlBanned == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_DomainADone" sourceRef="Task_EmitBlackStartAudit" targetRef="End_UpsilonVerified"/>
+    <bpmn:sequenceFlow id="Flow_SweepToSunsetGate" sourceRef="Task_OpenRefugeAndSweep" targetRef="Gw_HardwareSunsetGate"/>
+    <bpmn:sequenceFlow id="Flow_SunsetViolation" sourceRef="Gw_HardwareSunsetGate" targetRef="Task_BlockMartialLaw">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">emergencyDurationMaxSec &gt; 259200 || martialLawOrCivicRightsSuspensionBanned == false || openHearthNeighborRefugeFeeUj &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_AutoSunsetAndJubilee" sourceRef="Gw_HardwareSunsetGate" targetRef="Task_SunsetAndJubilee">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">emergencyDurationMaxSec &lt;= 259200 &amp;&amp; martialLawOrCivicRightsSuspensionBanned == true &amp;&amp; openHearthNeighborRefugeFeeUj == 0 &amp;&amp; welfareSweepDeadlineS &lt;= 1800</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_VetoEnd" sourceRef="Task_BlockMartialLaw" targetRef="End_UpsilonVeto"/>
+    <bpmn:sequenceFlow id="Flow_DomainBDone" sourceRef="Task_SunsetAndJubilee" targetRef="End_UpsilonVerified"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

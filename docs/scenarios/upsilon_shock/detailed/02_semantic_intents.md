@@ -283,3 +283,83 @@ Wakes offline LoRa/DTN/0-mW E-Ink neighborhood mutual aid during real-world clim
   }
 }
 ```
+
+---
+
+## 5. `v3.5` Deep-Dive Closed-World Semantic Intents (`BlackStartDroughtAndWildlifeBufferAuditIntent` & `OpenHearthRefugeSunsetAndJubileeAuditIntent`)
+
+Both `v3.5` intents enforce strict `@vocab: null` closed-world semantics and 64-bit signed integer SI units (`floats == []`), certifying `< 16 ms` islanding + drought/wildlife buffering alongside zero-ID ***Refuge*** solidarity and the 72-hour hardware sunset.
+
+### 5.1 `BlackStartDroughtAndWildlifeBufferAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "upsilon:intentName", "@type": "xsd:string" },
+    "resilienceNodeId": { "@id": "upsilon:resilienceNodeId", "@type": "xsd:string" },
+    "islandingBreakerTripMaxMs": { "@id": "upsilon:islandingBreakerTripMaxMs", "@type": "xsd:integer" },
+    "usableBatteryEnergyWh": { "@id": "upsilon:usableBatteryEnergyWh", "@type": "xsd:integer" },
+    "tier1Tier2LoadWatts": { "@id": "upsilon:tier1Tier2LoadWatts", "@type": "xsd:integer" },
+    "tier1Tier2AutonomyMinSec": { "@id": "upsilon:tier1Tier2AutonomyMinSec", "@type": "xsd:integer" },
+    "greywaterRecyclingLoopEfficiencyBp": { "@id": "upsilon:greywaterRecyclingLoopEfficiencyBp", "@type": "xsd:integer" },
+    "instreamEcologicalFlowFloorMinBp": { "@id": "upsilon:instreamEcologicalFlowFloorMinBp", "@type": "xsd:integer" },
+    "lethalPoisonAndTrapWildlifeControlBanned": { "@id": "upsilon:lethalPoisonAndTrapWildlifeControlBanned", "@type": "xsd:boolean" },
+    "wildlifeWaterOasisAndCorridorBufferActive": { "@id": "upsilon:wildlifeWaterOasisAndCorridorBufferActive", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "upsilon:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:upsilon:intent:blackstart-drought-audit-2026-031",
+  "type": "upsilon:BlackStartDroughtAndWildlifeBufferAuditIntent",
+  "intentName": "BlackStartDroughtAndWildlifeBufferAuditIntent",
+  "resilienceNodeId": "upsilon-microgrid-sponge-031",
+  "islandingBreakerTripMaxMs": 11,
+  "usableBatteryEnergyWh": 48000,
+  "tier1Tier2LoadWatts": 600,
+  "tier1Tier2AutonomyMinSec": 288000,
+  "greywaterRecyclingLoopEfficiencyBp": 8700,
+  "instreamEcologicalFlowFloorMinBp": 8400,
+  "lethalPoisonAndTrapWildlifeControlBanned": true,
+  "wildlifeWaterOasisAndCorridorBufferActive": true,
+  "issuedEpochSec": 1796966100
+}
+```
+
+### 5.2 `OpenHearthRefugeSunsetAndJubileeAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "upsilon:intentName", "@type": "xsd:string" },
+    "refugeSessionId": { "@id": "upsilon:refugeSessionId", "@type": "xsd:string" },
+    "openHearthNeighborRefugeFeeUj": { "@id": "upsilon:openHearthNeighborRefugeFeeUj", "@type": "xsd:integer" },
+    "welfareSweepDeadlineS": { "@id": "upsilon:welfareSweepDeadlineS", "@type": "xsd:integer" },
+    "emergencyDurationMaxSec": { "@id": "upsilon:emergencyDurationMaxSec", "@type": "xsd:integer" },
+    "martialLawOrCivicRightsSuspensionBanned": { "@id": "upsilon:martialLawOrCivicRightsSuspensionBanned", "@type": "xsd:boolean" },
+    "companionAnimalEvacuationParityGuaranteed": { "@id": "upsilon:companionAnimalEvacuationParityGuaranteed", "@type": "xsd:boolean" },
+    "antiRumorFieldAttestationRequired": { "@id": "upsilon:antiRumorFieldAttestationRequired", "@type": "xsd:boolean" },
+    "shockVerifiedJubileeDeficitZeroed": { "@id": "upsilon:shockVerifiedJubileeDeficitZeroed", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "upsilon:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:upsilon:intent:refuge-sunset-audit-2026-094",
+  "type": "upsilon:OpenHearthRefugeSunsetAndJubileeAuditIntent",
+  "intentName": "OpenHearthRefugeSunsetAndJubileeAuditIntent",
+  "refugeSessionId": "upsilon-refuge-ice-storm-094",
+  "openHearthNeighborRefugeFeeUj": 0,
+  "welfareSweepDeadlineS": 1320,
+  "emergencyDurationMaxSec": 259200,
+  "martialLawOrCivicRightsSuspensionBanned": true,
+  "companionAnimalEvacuationParityGuaranteed": true,
+  "antiRumorFieldAttestationRequired": true,
+  "shockVerifiedJubileeDeficitZeroed": true,
+  "issuedEpochSec": 1796966400
+}
+```
