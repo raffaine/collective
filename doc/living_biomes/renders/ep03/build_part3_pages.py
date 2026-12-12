@@ -43,10 +43,10 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
         38, WARM_PAPER,
         [("shot_100.jpg", *T3[0], "center"), ("shot_101.jpg", *T3[1], "center"), ("shot_102.jpg", *T3[2], "center")],
         sfx_cmds("CLACK-CHUNK", 145, 585, 22, 354)
-        + balloon_cmds("Seventy-eight milliseconds flat. Zero commercial broker feeds ever touch our porch again.", 995, 175, 765, 245, 24, 18)
+        + balloon_cmds("Seventy-eight milliseconds flat. Zero commercial broker feeds ever touch our porch again.", 995, 175, 690, 195, 24, 18)
         + sfx_cmds("TICK-TICK-TICK", 145, 1265, 20, 355)
-        + balloon_cmds("Concrete cured solid. Take down the wooden centering arch.", 1145, 910, 945, 1065, 21, 17)
-        + balloon_cmds("Wait—we never ever have to pack up the Honda again?", 975, 1540, 675, 1590, 22, 18),
+        + balloon_cmds("Concrete cured solid. Take down the wooden centering arch.", 1095, 865, 835, 925, 21, 17)
+        + balloon_cmds("Wait—we never ever have to pack up the Honda again?", 995, 1540, 735, 1615, 22, 18),
     )
 
     # Page 39 (T3, WARM_PAPER)
@@ -70,8 +70,8 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
     emit(
         41, WARM_PAPER,
         [("shot_108.jpg", *T3[0], "center"), ("shot_109.jpg", *T3[1], "center"), ("shot_110.jpg", *T3[2], "center")],
-        balloon_cmds("Georgetown clinic toilets are underwater. Roll two dry Kigumi booths and the steam cart straight down Airport Way.", 1005, 170, 775, 245, 25, 17)
-        + balloon_cmds("Every city flush valve backed up at noon. You just saved evening wound clinic.", 995, 865, 765, 935, 24, 18),
+        balloon_cmds("Georgetown clinic toilets are underwater. Roll two dry Kigumi booths and the steam cart straight down Airport Way.", 285, 138, 290, 240, 29, 16)
+        + balloon_cmds("Every city flush valve backed up at noon. You just saved evening wound clinic.", 955, 865, 660, 915, 24, 18),
     )
 
     # Page 42 (T3, WARM_PAPER)
@@ -81,11 +81,11 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
         stamp_cmds("DECEMBER // TIMBER & TERRA PRETA DISPUTE", 74, 70, 46, 15)
         + sfx_cmds("SNAP!", 165, 585, 24, 353)
         + linked_balloons_cmds(
-            "Word reached Pierce County you kept all prime clear-span old-growth fir and Grade-A soil right here behind your fence.", 725, 140,
-            "Do you treat this block like a private lumber hoard or are we running one regional watershed?", 760, 255,
-            525, 175, tail_from=0, max_chars=26, pt=15,
+            "Word reached Pierce County you kept all prime clear-span old-growth fir and Grade-A soil right here behind your fence.", 290, 175,
+            "Do you treat this block like a private lumber hoard or are we running one regional watershed?", 315, 295,
+            495, 190, tail_from=0, max_chars=28, pt=15,
         )
-        + balloon_cmds("Only XRF-verified beams for leaky elders' roofs stayed home. One hundred twenty-two percent net timber and humus went straight outward to public schools and storm repairs.", 595, 835, 700, 915, 27, 16)
+        + balloon_cmds("Only XRF-verified beams for leaky elders' roofs stayed home. One hundred twenty-two percent net timber and humus went straight outward to public schools and storm repairs.", 365, 875, 565, 925, 27, 16)
         + balloon_cmds("Fair manifest beats yard rumors. Send two mortised truss beams south on Thursday's rail.", 240, 1480, 345, 1550, 23, 17),
     )
 
@@ -94,8 +94,8 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
         43, WARM_PAPER,
         [("shot_114.jpg", *T3[0], "center"), ("shot_115.jpg", *T3[1], "center"), ("shot_116.jpg", *T3[2], "center")],
         sfx_cmds("THOCK", 145, 585, 22, 355)
-        + balloon_cmds("Barge hulls run twenty-four-hour drydock swings, not block schedules. Take your full shard equity cleanly.", 635, 155, 760, 235, 25, 17)
-        + balloon_cmds("Same tidal rivers come June. Holler when you need copper castings.", 995, 865, 775, 935, 24, 18),
+        + balloon_cmds("Barge hulls run twenty-four-hour drydock swings, not block schedules. Take your full shard equity cleanly.", 635, 114, 705, 185, 35, 15)
+        + balloon_cmds("Same tidal rivers come June. Holler when you need copper castings.", 215, 835, 365, 885, 21, 16),
     )
 
     # Page 44 (S2, WARM_PAPER)
@@ -110,16 +110,16 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
     emit(
         45, WARM_PAPER,
         [("shot_119.jpg", *T3[0], "center"), ("shot_120.jpg", *T3[1], "center"), ("shot_121.jpg", *T3[2], "center")],
-        balloon_cmds("Go ahead, young man. Hold that beacon steady for whoever still has red tape drying on their door.", 1005, 165, 815, 285, 25, 17)
+        balloon_cmds("Go ahead, young man. Hold that beacon steady for whoever still has red tape drying on their door.", 1005, 165, 885, 255, 25, 17)
         + sfx_cmds("CLACK!", 1055, 1265, 24, 353)
-        + balloon_cmds("Every eviction handbook, harm-reduction cabinet, and youth diversion agreement sits open for anyone starting cold.", 910, 1535, 650, 1600, 26, 17),
+        + balloon_cmds("Every eviction handbook, harm-reduction cabinet, and youth diversion agreement sits open for anyone starting cold.", 775, 1540, 520, 1575, 26, 17),
     )
 
     # Page 46 (T3, WARM_PAPER)
     emit(
         46, WARM_PAPER,
         [("shot_122.jpg", *T3[0], "center"), ("shot_123.jpg", *T3[1], "center"), ("shot_124.jpg", *T3[2], "center")],
-        balloon_cmds("Paid First Hill's gift forward five times over. Zero debt slips in that latch.", 995, 865, 765, 935, 24, 18)
+        balloon_cmds("No strings, no missionary drop-offs. Every tool jig and blueprint sits open for whoever asks.", 1020, 855, 830, 920, 24, 18)
         + stamp_cmds("MUSIC: 03.3 // SYMPHONY OF THE ALLEY", 74, 1422, 42, 15),
     )
 
@@ -149,7 +149,7 @@ def run_all(wireframe: bool = False, pages_filter: set[int] | None = None) -> No
     emit(
         50, DARK_SLATE,
         [("shot_133.jpg", *S2[0], "center"), ("shot_134.jpg", *S2[1], "center")],
-        stamp_cmds("PINE STREET DELIVERY // GIFTED FROM CEDAR ALLEY (500 BP)", 74, 118, 60, 15),
+        stamp_cmds("PINE STREET BACK COUNTER // CATCHING THE OPEN BROADCAST", 74, 118, 60, 15),
     )
 
     # Page 51 (T3, WARM_PAPER)

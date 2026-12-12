@@ -14,7 +14,7 @@
 - **Audio / SFX:** Opening acoustic guitar fingerpicking and warm cello swell (`00.intro.music.m4a`) over gentle porch wind chimes.
 
 **SHOT 098 | PANEL 37.2 — [CLOSE-UP / FRAMED ORANGE NOTICE BESIDE TEA KETTLE & TAX SEAL, STATIC, 4.5s] (Bottom-Left Panel — `CENTER-SAFE 44%`)**
-- **Visual:** Centered inside the vertical strip on Pops Ray's sunny porch wall, that once-curling orange `30-DAY DEMOLITION` paper hangs flat and clean behind oak picture-frame glass right above Keisha's heavy stamped trust ledger (`MUNICIPAL TAX ENDOWMENT: 10,000 BP FUNDED // CEDAR ALLEY LAND FREE FOREVER`).
+- **Visual:** Centered inside the vertical strip on Pops Ray's sunny porch wall, that once-curling orange `30-DAY DEMOLITION` paper hangs flat and clean behind oak picture-frame glass right above Keisha's heavy stamped trust ledger (`40X PROPERTY TAX ENDOWMENT: 10,000 BP FUNDED // CEDAR ALLEY LAND FREE FOREVER`).
 - **SFX:** Final chord fade of `00.intro.music.m4a`, followed by gentle cast-iron kettle whistle.
 
 **SHOT 099 | PANEL 37.3 — [MEDIUM / `60 DAYS` ISLAND PROOF & `< 150 KM` LOOP STAMP, STATIC, 5.0s] (Bottom-Right Panel — `CENTER-SAFE 44%`)**
@@ -27,7 +27,7 @@
 *Grid: `T3` · Gutter: `#EFEAE0`*
 
 **SHOT 100 | PANEL 38.1 — [MEDIUM / SAMIR THROWING MECHANICAL `L6_L7.SOCK` SWITCH IN FRONT OF BLOCK, STATIC, 5.0s]**
-- **Visual:** Crisp Saturday morning inside the sunlit timber shop with ten Cedar Alley neighbors gathered behind Samir's shoulder. Stepping forward calmly, Samir throws down the red painted mechanical cutoff switch disconnecting commercial broker sockets permanently. Held in his other palm, his matte handheld flashes clean text verbatim: `L6_L7.SOCK SEVERED: 78 MS // DEPENDENCE RATIO: 182 BP`.
+- **Visual:** Crisp Saturday morning inside the sunlit timber shop with ten Cedar Alley neighbors gathered behind Samir's shoulder. Stepping forward calmly, Samir throws down the red painted mechanical cutoff switch disconnecting commercial broker sockets permanently. Held in his other palm, his matte handheld flashes clean text verbatim: `AEGIS CARAPACE SUNSET // L6_L7.SOCK SEVERED: 78 MS // D_t: 182 BP`.
 - **SFX:** Crisp heavy spring-loaded breaker *CLACK-CHUNK*.
 - **Dialogue (Samir, lowering his hand cleanly from the steel plate):** "Seventy-eight milliseconds flat. Zero commercial broker feeds ever touch our porch again."
 
@@ -113,7 +113,7 @@
 *Grid: `T3` · Gutter: `#EFEAE0`*
 
 **SHOT 114 | PANEL 43.1 — [MEDIUM / SIGNING PEACEFUL ANNEX SPLIT BESIDE PORTLAND BENCH, STATIC, 4.5s]**
-- **Visual:** Clear Saturday morning sun sparkles along Cedar Alley's gravel apron. Three welders from an adjacent marine barge repair annex sit smiling easily opposite Devon, Nadia, and Keisha at an outdoor cedar bench stamping a clean plain document reading verbatim: `GRACEFUL FISSION // SHARD KEYS & TOOL EQUITY SHARED IN PEACE`.
+- **Visual:** Clear Saturday morning sun sparkles along Cedar Alley's gravel apron. Three welders from an adjacent marine barge repair annex sit smiling easily opposite Devon, Nadia, and Keisha at an outdoor cedar bench stamping a clean plain document reading verbatim: `GRACEFUL FISSION // 64-BIT ENVY-FREE SPLIT & SHARD KEYS IN PEACE`.
 - **SFX:** Heavy wooden rubber seal *THOCK* followed by calm shoulder clasp.
 - **Dialogue (Nadia, sliding across two stamped walnut forge keys politely):** "Barge hulls run twenty-four-hour drydock swings, not block schedules. Take your full shard equity cleanly."
 
@@ -144,7 +144,7 @@
 *Grid: `T3` · Gutter: `#EFEAE0`*
 
 **SHOT 119 | PANEL 45.1 — [MEDIUM / POPS RAY, KEISHA, TARIQ & ELI AT PERGOLA LIGHTHOUSE BESIDE FERN POT, SLOW PUSH, 5.0s]**
-- **Visual:** Golden late-afternoon sun illuminates Cedar Alley's shaded timber pergola roof where Pops Ray's late wife's rescued terracotta sword fern bursts lush emerald inside rich black *Terra Preta*. Beside Pops Ray (`harmonious tired eyes turning bright`), eighteen-year-old Tariq stands tall in his clean **`Kappa`** timber-joinery belt next to Keisha holding ten-year-old Eli smoothly up beside a clear glass optical lighthouse beacon bolted to the solar beam (`R6 OPTICAL BEACON // ZERO NAMES // MU + CLT + CHI + PSI`).
+- **Visual:** Golden late-afternoon sun illuminates Cedar Alley's shaded timber pergola roof where Pops Ray's late wife's rescued terracotta sword fern bursts lush emerald inside rich black *Terra Preta*. Beside Pops Ray (`harmonious tired eyes turning bright`), eighteen-year-old Tariq stands tall in his clean **`Kappa` *Guildmark* carpentry belt** next to Keisha holding ten-year-old Eli smoothly up beside a clear glass optical lighthouse beacon bolted to the solar beam (`R6 OPTICAL BEACON // WRITE-PROTECTED DIODE // MU + CLT + CHI + PSI`).
 - **SFX:** Clear evening breeze sighing across thriving wet fern fronds.
 - **Dialogue (Pops Ray, resting one hand gently over Eli's shoulder):** "Go ahead, young man. Hold that beacon steady for whoever still has red tape drying on their door."
 
@@ -158,19 +158,19 @@
 
 ---
 
-### PAGE 46 (3 Panels) — PAYING IT FORWARD (`500 BP` GENESIS SEED KITS PACKED) `[24:15–24:50]`
+### PAGE 46 (3 Panels) — OPEN COMMONS PLAYBOOKS & `500 BP` WATERSHED SEEDBED `[24:15–24:50]`
 *Grid: `T3` · Gutter: `#EFEAE0`*
 
-**SHOT 122 | PANEL 46.1 — [MEDIUM / TARIQ, SAMIR & NADIA PACKING FIVE NEW CEDAR SEED CRATES, STATIC, 4.5s]**
-- **Visual:** Inside the fragrant oiled-cedar woodshop workbench bathed in warm golden drop lamps, Samir, Tariq (wearing proud **`Kappa`** leather chisel roll), and Nadia snap shiny brass clasps onto five brand-new identical dovetailed pine Seed Kit crates packed cleanly with `15 W` aluminum nodes, copper cables, and carved walnut fobs beneath a hanging chalk placard reading verbatim: `GIFT ALLOCATION: 500 BP SURPLUS // PAID FORWARD FROM CEDAR ALLEY`.
-- **SFX:** Crisp brass draw-latches snapping tight in quick sequence.
+**SHOT 122 | PANEL 46.1 — [MEDIUM / TARIQ, SAMIR & NADIA MIRRORING OPEN `Almanac` & `Horizon Path` PLAYBOOKS, STATIC, 4.5s]**
+- **Visual:** Inside the fragrant oiled-cedar woodshop bathed in warm golden drop lamps, Samir, Tariq (wearing proud **`Kappa` *Guildmark* belt**), and Nadia mirror open architectural, pharmaceutical, and governance manuals onto write-protected optical discs and bound linen *Almanac* volumes beside a clean one-way relay terminal reading verbatim: `ONE-WAY R6 DIODE // OPEN PLAYBOOKS: MU · CLT · STEADY LIGHT · PEACE HEARTH`.
+- **SFX:** Crisp rotary press and brass binding clasps snapping cleanly shut.
 
-**SHOT 123 | PANEL 46.2 — [CLOSE-UP / STAMPING `STAGE 1A GENESIS SEED KIT // OPEN BLUEPRINTS // NO DEBT ATTACHED`, STATIC, 4.0s]**
-- **Visual:** Devon lowers a broad wooden rubber hand-stamp smoothly off oiled pine grain planks, revealing razor-sharp matte black ink verbatim: `STAGE 1A GENESIS SEED KIT // OPEN BLUEPRINTS // NO DEBT ATTACHED`.
-- **Dialogue (Devon, blowing stray rubber dust softly off the lid):** "Paid First Hill's gift forward five times over. Zero debt slips in that latch."
+**SHOT 123 | PANEL 46.2 — [CLOSE-UP / SETTING `500 BP COMMONS SEEDBED` JOINERY JIGS OPEN TO ALL, STATIC, 4.0s]**
+- **Visual:** Devon and Pops Ray set aside `>= 500 BP` annual surplus mortised *Kigumi* wood jigs and stainless templates onto weathered oiled cedar shelves stenciled verbatim: `500 BP COMMONS SEEDBED // OPEN TO ANY NEIGHBORHOOD`.
+- **Dialogue (Devon, brushing sawdust gently off the clean template):** "No strings, no missionary drop-offs. Every tool jig and blueprint sits open for whoever asks."
 
-**SHOT 124 | PANEL 46.3 — [MEDIUM / TARIQ STRAPPING TWO SEED CRATES ONTO YELLOW ELECTRIC TRIKE, STATIC, 4.5s]**
-- **Visual:** Out beneath Cedar Alley's warm open timber archway in light evening mist, Tariq buckles canvas ratchet straps across two crisp stamped Seed Kit crates loaded onto the yellow electric cargo trike deck, grinning once back toward Pops Ray's glowing porch.
+**SHOT 124 | PANEL 46.3 — [MEDIUM CLOSE / STEADY WHITE `R6` OPTICAL BEACON & COMMUNITY BROADCAST MAST AT DUSK, STATIC, 4.5s]**
+- **Visual:** Quiet dusk close-up up above Cedar Alley's warm glowing solar pergolas: the bolted glass white optical `R6` beacon shines steadily beside a humble wooden-guyed low-power community *Radio Lambda* broadcast antenna mast humming peacefully into the misty Puget Sound evening.
 - **Audio / SFX:** Resonant solo orchestral cello swells low and golden underneath (`03.3.music.m4a` *"Symphony of the Alley"*).
 
 ---
@@ -219,16 +219,16 @@
 
 ---
 
-### PAGE 50 (2 Panels) — TARIQ ROLLS UP THE HILL WITH GIFTED SEEDS `[26:40–27:10]`
+### PAGE 50 (2 Panels) — CATCHING THE OPEN BROADCAST ON PINE STREET `[26:40–27:10]`
 *Grid: `S2` · Gutter: `#1E2730`*
 
-**SHOT 133 | PANEL 50.1 — [MEDIUM WIDE / TARIQ'S YELLOW ELECTRIC TRIKE STOPPING AT PINE ST. BOOKSHOP CURB, STATIC, 5.0s] (Top Half-Page Tier)**
-- **Visual:** Cutting straight across wet Pike Street car tracks in drizzle rolls eighteen-year-old Tariq (`clean canvas carpenter jacket`) on Cedar Alley's yellow cargo trike laden with one stamped pine `STAGE 1A GENESIS SEED KIT` crate. Stepping out beneath the striped bookshop awning in an oversized cardigan is a tired young clerk holding the wet storefront glass door open without asking for receipts.
-- **Caption (Solidarity Handoff):** `PINE STREET DELIVERY // GIFTED FROM CEDAR ALLEY (500 BP)`
-- **Audio / SFX:** Solo gentle cello theme returns calmly beneath streetcar chime (`03.3.music.m4a`).
+**SHOT 133 | PANEL 50.1 — [MEDIUM WIDE / BAKER & BOOKSHOP CLERK TUNING INTO OPEN `R6` BROADCAST, STATIC, 5.0s] (Top Half-Page Tier)**
+- **Visual:** Inside the dim warm back counter of the Pike Street independent bookshop beside stacked empty flour sacks and secondhand poetry paperbacks, the weary thirty-year-old baker and tired young cardigan-clad bookshop clerk lean intently over a crackling small tabletop shortwave/FM radio and battered laptop tuning into the open *Radio Lambda* / `Horizon Path` broadcast displaying calmly verbatim: `HORIZON PATH // OPEN PLAYBOOKS (ZERO DEBT)` while steady rain streaks the front window.
+- **Caption (Discovery Hook):** `PINE STREET BACK COUNTER // CATCHING THE OPEN BROADCAST`
+- **Audio / SFX:** Solo gentle cello theme blends calmly beneath faint shortwave static and distant streetcar chime (`03.3.music.m4a`).
 
-**SHOT 134 | PANEL 50.2 — [CLOSE-UP / SEED KIT SLIDING CLEANLY PAST COFFEE COUNTER BEHIND DOOR, STATIC, 4.5s] (Bottom Half-Page Tier)**
-- **Visual:** Dry calloused hands slide the oiled dovetailed pine box effortlessly off the trike rack onto dry wooden book crates inside the warm bookshop vestibule right beside the stark taped lease notice.
+**SHOT 134 | PANEL 50.2 — [CLOSE-UP / SKETCHING `5 FRIENDS?` NOTES ON BACK OF LEASE ENVELOPE, STATIC, 4.5s] (Bottom Half-Page Tier)**
+- **Visual:** Tight over-the-shoulder close-up of the clerk's hand sketching a rough five-friend circle and crisp pencil notes (`5 FRIENDS? // HORIZON PATH -> SEED KIT`) straight across the back of the dreaded `+85%` lease envelope right beside the glowing matte laptop showing open architectural walk-up retrofit schematics (`OPEN BLUEPRINTS // BIOME-10 WALK-UP RETROFIT`).
 
 ---
 
@@ -270,8 +270,8 @@
 - **Caption (Epilogue):** `EPILOGUE // PINE STREET RAIN`
 - **SFX:** Soft night rain hiss blending with distant electric streetcar bell.
 
-**SHOT 142 | PANEL 53.2 — [CLOSE-UP / GIFTED CEDAR SEED KIT RESTING BESIDE UNSOLD POETRY PAPERBACKS, STATIC, 4.0s] (Bottom Half-Page Tier)**
-- **Visual:** Directly behind that cold storefront glass inside dim warm bookshop timber shadow rests Cedar Alley's unopened oiled pine `STAGE 1A GENESIS SEED KIT` crate waiting calmly between stacks of flour sacks and paperback poetry for morning.
+**SHOT 142 | PANEL 53.2 — [CLOSE-UP / HANDWRITTEN `5 FRIENDS?` CHECKLIST & OPEN PLAYBOOK BESIDE FLOUR SACKS, STATIC, 4.0s] (Bottom Half-Page Tier)**
+- **Visual:** Directly behind that cold storefront glass inside dim warm bookshop lamplight rests the baker and clerk's handwritten kraft notebook checklist (`5 FRIENDS? · RADIO LAMBDA · SOURCE SEED KIT`) beside a steaming stoneware mug, stacked flour sacks, poetry paperbacks, and a quiet glowing laptop showing *Horizon Path* blueprints waiting for morning.
 
 ---
 

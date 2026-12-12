@@ -147,9 +147,9 @@ Use this manifest to produce all canonical **Episode 03 ingredients (`10` sheets
 | Page | Grid | Gutter | Wave | Shot | Center-Safe | Ingredient Locks (`<=3`) | Verbatim Diegetic Signage / Verification Check |
 | :---: | :--- | :--- | :---: | :---: | :---: | :--- | :--- |
 | `37` | `W1_B2` | `#EFEAE0` | `W19` | `097` | No | `cedar_alley_props` | Two summers on: lush fern pergolas + green swales across serene sunlit Cedar Alley Commons |
-| `37` | `W1_B2` | `#EFEAE0` | `W19` | `098` | **YES (44%)** | `pops_ray`, `keisha_eli` | Framed historical orange notice above ledger (`MUNICIPAL TAX ENDOWMENT: 10,000 BP FUNDED // CEDAR ALLEY LAND FREE FOREVER`) |
+| `37` | `W1_B2` | `#EFEAE0` | `W19` | `098` | **YES (44%)** | `pops_ray`, `keisha_eli` | Framed historical orange notice above ledger (`40X PROPERTY TAX ENDOWMENT: 10,000 BP FUNDED // CEDAR ALLEY LAND FREE FOREVER`) |
 | `37` | `W1_B2` | `#EFEAE0` | `W19` | `099` | **YES (44%)** | `devon`, `cedar_alley_props` | Devon checking stainless struvite bins & squash tagged `DAY 60 OF 60 COMPLETE // < 150 KM LOOP` |
-| `38` | `T3` | `#EFEAE0` | `W19` | `100` | No | `ep03_core_cast`, `cedar_alley_props` | Ten neighbors behind Samir throwing switch; console: `L6_L7.SOCK SEVERED: 78 MS // DEPENDENCE RATIO: 182 BP` |
+| `38` | `T3` | `#EFEAE0` | `W19` | `100` | No | `ep03_core_cast`, `cedar_alley_props` | Ten neighbors behind Samir throwing switch; console: `AEGIS CARAPACE SUNSET // L6_L7.SOCK SEVERED: 78 MS // D_t: 182 BP` |
 | `38` | `T3` | `#EFEAE0` | `W19` | `101` | No | `devon`, `pops_ray` | Unbolting `TEMPORARY SUBCHAPTER T BROKER SHELL` board off brick/timber wall (`LEFT-CENTER`) |
 | `38` | `T3` | `#EFEAE0` | `W20` | `102` | No | `keisha_eli` | 10yo Eli in bright yellow hoodie sweeping dust into Keisha's steel pan (`LEFT-CENTER`) |
 | `39` | `T3` | `#EFEAE0` | `W20` | `103` | No | `nadia` | Shop cloth wall map (`R4 BIOREGIONAL BOUNDARY // ZERO BUNKERS`) linking towers, alleys & farms |
@@ -163,17 +163,17 @@ Use this manifest to produce all canonical **Episode 03 ingredients (`10` sheets
 | `42` | `T3` | `#EFEAE0` | `W21` | `111` | No | `tacoma_delegate`, `devon`, `nadia` | Tacoma carpenter delegate confronting Devon in timber yard (clean wall above right for linked balloons) |
 | `42` | `T3` | `#EFEAE0` | `W22` | `112` | No | `tacoma_delegate`, `nadia`, `devon` | Manifest wall board: `DISPATCHED OUTWARD: 122% NET RETURN (SCHOOL REMEDIATION SOIL, EMERGENCY CLINIC SHORING, TRAUMA SHELTER JOISTS)` |
 | `42` | `T3` | `#EFEAE0` | `W22` | `113` | No | `tacoma_delegate`, `devon`, `pops_ray` | Tacoma delegate setting down steel rule to break warm rye bread & shake Devon's hand |
-| `43` | `T3` | `#EFEAE0` | `W22` | `114` | No | `ep03_core_cast` | Stamping courtyard bench deal: `GRACEFUL FISSION // SHARD KEYS & TOOL EQUITY SHARED IN PEACE` |
+| `43` | `T3` | `#EFEAE0` | `W22` | `114` | No | `ep03_core_cast` | Stamping courtyard bench deal: `GRACEFUL FISSION // 64-BIT ENVY-FREE SPLIT & SHARD KEYS IN PEACE` |
 | `43` | `T3` | `#EFEAE0` | `W22` | `115` | No | `devon`, `samir_tariq` | Devon & Tariq wheeling partitioned arc leads & solar inverters smoothly into barge annex electric van |
 | `43` | `T3` | `#EFEAE0` | `W22` | `116` | No | `ep03_core_cast` | Raising ginger tea cups warmly in winter rainbreak as barge annex truck coasts toward Elliott Bay |
 | `44` | `S2` | `#EFEAE0` | `W23` | `117` | No | — | Sage-green electric coastal freight railcar (`160 KJ / TONNE-KM // ZERO DIESEL CORRIDOR`) carrying Douglas fir trusses |
 | `44` | `S2` | `#EFEAE0` | `W23` | `118` | No | — | Twin-hull white-sailed timber catamaran (`35 KJ / TONNE-KM`) hauling stainless crates across green Salish swell |
-| `45` | `T3` | `#EFEAE0` | `W23` | `119` | No | `pops_ray`, `keisha_eli`, `samir_tariq` | Pops Ray, Tariq in `Kappa` belt, Keisha & 10yo Eli beside fern pot & dome (`R6 OPTICAL BEACON // ZERO NAMES // MU + CLT + CHI + PSI`) |
+| `45` | `T3` | `#EFEAE0` | `W23` | `119` | No | `pops_ray`, `keisha_eli`, `samir_tariq` | Pops Ray, Tariq in `Kappa` belt, Keisha & 10yo Eli beside fern pot & dome (`R6 OPTICAL BEACON // WRITE-PROTECTED DIODE // MU + CLT + CHI + PSI`) |
 | `45` | `T3` | `#EFEAE0` | `W23` | `120` | No | `keisha_eli`, `cedar_alley_props` | Macro Eli's fingers beside Keisha's healed hands flipping brass dome toggle forward |
 | `45` | `T3` | `#EFEAE0` | `W23` | `121` | No | `keisha_eli`, `cedar_alley_props` | Twilight Rainier sky: steady white optical beacons beaming cleanly from Cedar Alley, SoDo & Aldercrest |
-| `46` | `T3` | `#EFEAE0` | `W24` | `122` | No | `samir_tariq`, `nadia`, `PROPS_EP01` | Woodshop packing 5 identical crates: `GIFT ALLOCATION: 500 BP SURPLUS // PAID FORWARD FROM CEDAR ALLEY` |
-| `46` | `T3` | `#EFEAE0` | `W24` | `123` | No | `devon`, `PROPS_EP01` | Devon stamping pine lid verbatim: `STAGE 1A GENESIS SEED KIT // OPEN BLUEPRINTS // NO DEBT ATTACHED` |
-| `46` | `T3` | `#EFEAE0` | `W24` | `124` | No | `samir_tariq`, `PROPS_EP01` | Tariq strapping two stamped Seed Kit crates cleanly onto yellow cargo trike beneath alley arch |
+| `46` | `T3` | `#EFEAE0` | `W24` | `122` | No | `samir_tariq`, `nadia`, `cedar_alley_props` | Woodshop mirroring discs/books: `ONE-WAY R6 DIODE // OPEN PLAYBOOKS: MU · CLT · STEADY LIGHT · PEACE HEARTH` |
+| `46` | `T3` | `#EFEAE0` | `W24` | `123` | No | `devon`, `pops_ray` | Devon & Pops Ray stocking `500 BP COMMONS SEEDBED // OPEN TO ANY NEIGHBORHOOD` jigs on depot shelf |
+| `46` | `T3` | `#EFEAE0` | `W24` | `124` | No | `cedar_alley_props` | Steady white `R6` optical beacon beside humming low-power *Radio Lambda* mast over solar pergolas (`MUSIC: 03.3`) |
 | `47` | `T3` | `#EFEAE0` | `W24` | `125` | No | `ep03_core_cast`, `MARCUS_EP02`, `defender_ally` | Golden warm Pops Ray porch packed with twelve laughing neighbors (`WEDNESDAY NIGHT TEA`, zero phones) |
 | `47` | `T3` | `#EFEAE0` | `W24` | `126` | No | `pops_ray`, `cedar_alley_props` | Close-up glowing Pops Ray blowing long warm major-key C-harmonica chord below emerald sword fern |
 | `47` | `T3` | `#EFEAE0` | `W25` | `127` | No | `keisha_eli` | Keisha's smooth healed palms beside calm 10yo Eli drafting roof drains under golden string lights |
@@ -182,8 +182,8 @@ Use this manifest to produce all canonical **Episode 03 ingredients (`10` sheets
 | `49` | `T3` | `#1E2730` | `W25` | `130` | No | — | Dark Capitol Hill 4-story brick walk-up corner (`BIOME-10`) beside dimmed bakery & LED Airbnb lockboxes |
 | `49` | `T3` | `#1E2730` | `W25` | `131` | No | — | Weary 30yo flour-aproned baker by dark oven door holding unpaid utility bills |
 | `49` | `T3` | `#1E2730` | `W26` | `132` | No | — | Macro glass storefront sign: `TRIPLE-NET LEASE RENEWAL: +85% RENT HIKE // 60 DAYS TO VACATE` (`SFX` lower-right) |
-| `50` | `S2` | `#1E2730` | `W26` | `133` | No | `samir_tariq`, `PROPS_EP01` | Tariq stopping yellow cargo trike with `STAGE 1A GENESIS SEED KIT` crate at bookshop door as clerk meets him |
-| `50` | `S2` | `#1E2730` | `W26` | `134` | No | `PROPS_EP01` | Hands sliding cedar Seed Kit crate cleanly onto dry wood book crates beside bakery flour bags |
+| `50` | `S2` | `#1E2730` | `W26` | `133` | No | — | Pike St. bookshop back counter: baker & clerk tuning radio/laptop to `HORIZON PATH // OPEN PLAYBOOKS (ZERO DEBT)` (`PINE STREET BACK COUNTER...` upper-left) |
+| `50` | `S2` | `#1E2730` | `W26` | `134` | No | — | Clerk sketching `5 FRIENDS? // HORIZON PATH -> SEED KIT` on `+85%` lease envelope beside laptop blueprint |
 | `51` | `T3` | `#EFEAE0` | `W26` | `135` | No | `cedar_alley_props` | Night horizon vista uniting First Hill, SoDo, Cedar Alley white roof beacons under drifting clouds |
 | `51` | `T3` | `#EFEAE0` | `W26` | `136` | No | `devon` | Devon buckling waterproof tarp cleanly over grinder stand in peaceful quiet alley yard |
 | `51` | `T3` | `#EFEAE0` | `W27` | `137` | No | `cedar_alley_props` | Wet dark green sword fern glistening in *Terra Preta* soil beside warm white optical lighthouse dome |
@@ -191,6 +191,6 @@ Use this manifest to produce all canonical **Episode 03 ingredients (`10` sheets
 | `52` | `T3` | `#EFEAE0` | `W27` | `139` | No | `keisha_eli` | Keisha serenely latching cool timber dormer shutter above sleeping Eli in folded blankets |
 | `52` | `T3` | `#EFEAE0` | `W27` | `140` | No | `cedar_alley_props` | All six lit Cedar Alley CLT cottages breathing gently together under calm midnight Pacific rain |
 | `53` | `S2` | `#1E2730` | `W27` | `141` | No | — | Rain beads streaming cleanly past `TRIPLE-NET LEASE` glass notice in Pike/Pine darkness (`clear upper-left`) |
-| `53` | `S2` | `#1E2730` | `W27` | `142` | No | `PROPS_EP01` | Unopened oiled pine `STAGE 1A GENESIS SEED KIT` resting dry behind bookshop door between flour & poetry sacks |
+| `53` | `S2` | `#1E2730` | `W27` | `142` | No | — | Handwritten `5 FRIENDS? · RADIO LAMBDA · SOURCE SEED KIT` checklist beside mug, flour sacks & laptop behind bookshop glass |
 | `54` | `S2` | `#1E2730` | `W27` | `143` | No | — | Gleaming wet overhead wires & steel streetcar rails climbing upward into Pike Street rain mist (`BIOME-10`) |
 | `54` | `S2` | `#1E2730` | — | `144` | — | **ImageMagick Card** | `EPISODE 03 COMPLETE // NEXT: EPISODE 04 — FOR LEASE ON PINE STREET // (BIOME-10 · CAPITOL HILL, SEATTLE)` |
