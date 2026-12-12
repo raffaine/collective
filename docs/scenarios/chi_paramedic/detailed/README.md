@@ -31,3 +31,16 @@ To prevent clinical emergency response and private patient care from ever being 
 | **Module 04: Scale-Adaptive Governance & Fitness** | [04_governance_models.md](./04_governance_models.md) | Unified voting weight $V_i(t) = 1 + R_i(t)$ paired with Pillar II `T3` clinical licensure interlocks, Fast-Path `priority: 999` Medical Preemption, 5-Pillar Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$), and 6-Gate Clean Termination. |
 | **Module 05: Executable BPMN 2.0 Workflows** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Mermaid state machines and flowcharts for the Zero-LLM `< 500 ms` Trauma Dispatch, Solenoid-Locked `HPLC`/`GC-MS` $\ge 9{,}950\,\mathrm{bp}$ Pharmacopoeia Gate, 3-Tier L4 BPMN Cascade, Cross-Scenario Montages, and Autopoietic Node Lifecycle. |
 | **Module 06: Layer 7 Providers, APIs & Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | `SUS` (`Lei 8.080/1990`) & `SAMU 192` tertiary `HL7/FHIR` bridge, *Farmácias Vivas* (`Decreto 5.813/2006` / `RDC 18/2013`), Anti-Asylum Psychiatric Reform (`Lei 10.216/2001`), `R0_CLINICAL_ENCLAVE` subpoena immunity, Mundane Semantic Camouflage Filter, and Stage I $\to$ Stage III Zero-Stat Liberation. |
+
+---
+
+## 3. `v3.5` Deep-Dive Engineering Artifacts Index
+
+| Module | `v3.5` Section | Canonical Artifacts & Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `ZeroLlmTriageAndNonCustodialChartLedgerV50`, `AssayGatedPharmacopoeiaAndApothecaryLedgerV50`, `chi:ClinicalTriageAndPharmacopoeiaShape` (`traumaDispatchLatencyMaxMs <= 500`, `hplcGcMsPurityMinBp >= 9950`, `clinicCustodyOfPersonalMedicalDataForbidden == true`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §5 | `ZeroLlmTriageAndPocketDriveHandoverAuditIntent`, `DualAssayPharmacopoeiaAndColdChainAuditIntent` (`@vocab: null`, 64-bit integer SI, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | `/l6/chi/clinical-dispensary-console` offline E-Ink/HTML5 Zero-LLM triage, `R0` pocket-drive handover, *Steady Light* respite & solenoid `HPLC` dispensary console |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer dosage tolerance (`<= 200 bp`), purity (`>= 9,950 bp`), `< 500 ms` dispatch latency budget & `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` proofs |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §7 | `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Stage I Trauma/Clinic/Dispensary Hardware BOM, Québec (`FR-CA`) `LSSSS`/`CMQ`/`P-38.001`/`CACTUS`/`LRSSS` Carapace, and 6 Field Runbooks (`MED-01`..`MED-06`) |

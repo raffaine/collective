@@ -31,3 +31,16 @@ Para evitar que a resposta clínica de emergência e o cuidado privado ao pacien
 | **Módulo 04: Governança Adaptativa e Adequação** | [04_governance_models.md](./04_governance_models.md) | Peso de voto unificado $V_i(t) = 1 + R_i(t)$ combinado com travas clínicas `T3` do Pilar II, Preempção Médica de Via Rápida `priority: 999`, Adequação de 5 Pilares ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$) e Descomissionamento Limpo de 6 Portões. |
 | **Módulo 05: Fluxos de Trabalho BPMN 2.0 Executáveis** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Máquinas de estado e fluxogramas Mermaid para o Despacho de Trauma Zero-LLM `< 500 ms`, Portão Solenoide `HPLC`/`GC-MS` $\ge 9.950\,\mathrm{bp}$, Cascata BPMN L4 de 3 Níveis, Montagens Entre Cenários e Ciclo de Vida Autopoético do Nó. |
 | **Módulo 06: Provedores Camada 7, APIs e Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Ponte terciária `HL7/FHIR` com o `SUS` (`Lei 8.080/1990`) e `SAMU 192`, *Farmácias Vivas* (`Decreto 5.813/2006` / `RDC 18/2013`), Reforma Psiquiátrica Antimanicomial (`Lei 10.216/2001`), imunidade de prontuários `R0_CLINICAL_ENCLAVE`, Filtro de Camuflagem Semântica Mundana e Libertação Zero-Stat Estágio I $\to$ Estágio III. |
+
+---
+
+## 3. Índice de Artefatos de Engenharia `v3.5`
+
+| Módulo | Seção `v3.5` | Artefatos Canônicos e Invariantes |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `ZeroLlmTriageAndNonCustodialChartLedgerV50`, `AssayGatedPharmacopoeiaAndApothecaryLedgerV50`, `chi:ClinicalTriageAndPharmacopoeiaShape` (`traumaDispatchLatencyMaxMs <= 500`, `hplcGcMsPurityMinBp >= 9950`, `clinicCustodyOfPersonalMedicalDataForbidden == true`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §5 | `ZeroLlmTriageAndPocketDriveHandoverAuditIntent`, `DualAssayPharmacopoeiaAndColdChainAuditIntent` (`@vocab: null`, SI inteiro 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console offline E-Ink/HTML5 `/l6/chi/clinical-dispensary-console` para triagem Zero-LLM, entrega `R0`, albergue *Luz Serena* e dispensário solenoide `HPLC` |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Provas inteiras 64 bits de tolerância de dosagem (`<= 200 bp`), pureza (`>= 9.950 bp`), despacho `< 500 ms` e `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §7 | `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | BOM Estágio I Trauma/Clínica/Dispensário, Carapaça do Québec (`FR-CA`) `LSSSS`/`CMQ`/`P-38.001`/`CACTUS`/`LRSSS` e 6 Runbooks (`MED-01`..`MED-06`) |

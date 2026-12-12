@@ -55,3 +55,41 @@ Para eliminar a dependência de monopólios farmacêuticos extorsivos, dispositi
 1. **Estágio I — Hardware de Camada 7 Resgatado (`D_t ~ 5,600 bp`):** Desfibriladores comerciais (`DEAs`), autoclaves, cadeiras odontológicas e instrumentos `HPLC`/`GC-MS` de segunda mão isolados da telemetria de fabricantes atrás do `col-gatewayd`, apoiados por geladeiras de cadeia fria em baterias de $48\,\mathrm{V}$ e reservas coletivas `GPO` de medicamentos essenciais.
 2. **Estágio II — Kits Híbridos de Retrofit Direito-ao-Reparo (`D_t ~ 1,700 bp`):** Placas controladoras RISC-V / STM32 abertas de Estágio II do `Cenário Pi` instaladas em bombas de infusão, autoclaves a vapor, cofres termostáticos de cadeia fria (`[275.150, 277.150] mK`) e interfaces abertas de aquisição de dados cromatográficos aplicando o portão solenoide de pureza $\ge 9.950\,\mathrm{bp}$.
 3. **Estágio III — Frota Soberana Open-Spec Nativa / Libertação Zero-Stat (`D_t -> 0 bp`):** Biorreatores e colunas de destilação de borossilicato 3.3 soprados e recozidos localmente no `Cenário Teta`, hortos agroflorestais medicinais de *Farmácias Vivas* do `Cenário Eta`, detectores analíticos ópticos/eletroquímicos open-spec (`Cenário Alfa`/`Iota`) e síntese de medicamentos essenciais coordenada pelas Macroguildas Perenes $R_5/R_6$ (`Open-Insulin`, antibióticos, anestésicos) — ensaiados ao longo de **10.000 ticks no Oasis (`Camada 1b`, `0x01`)** com zero dependências externas.
+
+---
+
+## 5. BOM de Hardware Estágio I — Anel de Trauma, Clínica Não-Custodial e Dispensário Analítico `v3.5`
+
+Um nó de saúde de bairro (`R2`) inicia triagem emergencial `< 500 ms`, cuidado primário/veterinário sem retenção de prontuário, albergue *Luz Serena* e segurança farmacêutica validada por ensaio com equipamentos duráveis e reparáveis:
+
+| Subsistema | Ferramental de Bootstrap e Especificação Material | Métrica de Verificação / Segurança |
+| :--- | :--- | :--- |
+| **Anel de Trauma e Overdose Zero-LLM** | Cordões vermelhos cabeados + pagers locais LoRa/sub-GHz + DEA, torniquetes, via aérea, naloxona nasal/IM, epinefrina | `traumaDispatchLatencyMaxMs <= 500`; `bedsideArrivalTargetMaxSec <= 180` |
+| **Cofre Cadeia Fria Nível 1** | Refrigerador médico 48 V CC com bateria (energia Nível 1 `< 16 ms` do `Scenario Upsilon`) + duplo datalogger PT100 + trava solenoide L2 | `[275150, 277150] mK` (`2,0–4,0 °C`); travamento automático em desvio |
+| **Terminal de Consulta Não-Custodial** | Bancada E-Ink/HTML5 sem disco (somente RAM) + doca USB-C/NFC para drive de bolso `R0` + impressora térmica QR `HL7/FHIR` | `clinicCustodyOfPersonalMedicalDataForbidden == true`; zeragem instantânea de RAM |
+| **Bancada Analítica e Testagem Anônima** | `HPLC` open-firmware + espectrômetro `GC-MS`/`FTIR` + leitor de endotoxina LAL + vidraria borossilicato 3.3 (`Alpha`/`Theta`) + autoclave a vapor seco | `hplcGcMsPurityMinBp >= 9950`; `dosageToleranceMaxBp <= 200`; `0` solventes tóxicos |
+| **Kit Santuário *Luz Serena* & *Wildkin*** | Suíte destrancada com isolamento acústico (`<= 300 cB`) e iluminação CC pura `0 Hz` + bancada veterinária com microscópio/citologia aberta | `carceralPoliceDispatchBanned == true`; `economicEuthanasiaBanned == true` |
+
+---
+
+## 6. Carapaça Legal do Québec (`FR-CA`) — Clínica, Redução de Danos, Antimanicomial e Soberania de Dados
+
+Operando no Québec sob o `Scenario Epsilon` (*Égide*)—em paralelo ao `SUS`/`SAMU 192`, `Lei 10.216/2001`, `RDC 18/2013` e `LGPD` no Brasil—o `Scenario Chi` integra-se às normas públicas de saúde e privacidade:
+
+1. **Ponte Clínica Cooperativa e Hospital Pública (*LSSSS* / *RAMQ* / *CLSC* e *CMQ* / *OIIQ* / *OPQ*):** Profissionais licenciados operam cooperativas de saúde sob `SHELL-06`, exportando pacotes `HL7/FHIR` minimizados para hospitais terciários (*Urgences-santé* / `SAMU`) sempre que houver necessidade cirúrgica/UTI.
+2. **Saúde Mental Antimanicomial e Consentimento Informado (*Loi P-38.001* e *C.c.Q. art. 11–25*):** As suítes destrancadas *Luz Serena* honram Diretivas Antecipadas Psiquiátricas em `$R_0$` e consentimento informado, impedindo internação coercitiva ou envio policial (`carceralPoliceDispatchBanned == true`).
+3. **Redução de Danos e Testagem Anônima (*CACTUS Montréal* / *SIS* e *Loi sur les bons samaritains*):** Opera triagem anônima `FTIR`/`GC-MS` e resposta com naloxona sob proteção estatutária de saúde pública, emitindo alertas cegos `k >= 5` sem registro criminal.
+4. **Soberania de Dados Clínicos Não-Custodiais (*LRSSS* e *Loi 25*):** Gravar prontuários exclusivamente no `LocalFirstR0PersonalPocketDriveV50` do paciente supera a *LRSSS* e a *Loi 25*, tornando intimações de pesca de terceiros matematicamente vazias (`MED-05`).
+
+---
+
+## 7. Seis Runbooks Reais Clínicos, de Redução de Danos e Farmacopeia (`MED-01`..`MED-06`)
+
+| Código | Gatilho de Campo | Resposta Determinística do Protocolo |
+| :--- | :--- | :--- |
+| **`MED-01`** | **Acionamento do Cordão Vermelho por Parada Cardíaca, Trauma ou Overdose** | Caminho de hardware Zero-LLM aciona socorristas em `<= 500 ms` (`< 180 s` chegada) com zero despacho policial. Equipe estabiliza com DEA/naloxona, gera `HL7/FHIR` se precisar de hospital e entra em descompressão obrigatória do `Scenario Sigma`. |
+| **`MED-02`** | **Desvio na Cadeia Fria (`> 277.150 mK`) ou Pureza `HPLC` `< 9.950 bp`** | Solenoide da Camada 2 trava imediatamente a gaveta do dispensário. Frascos fora de especificação vão direto para pirólise no `Scenario Mu` (`material_id = 99`) enquanto cofres Nível 1 reserva cobrem receitas ativas. |
+| **`MED-03`** | **Crise Psiquiátrica Aguda ou Sobrecarga Sensorial Neurodivergente** | Ignora polícia armada (`carceralPoliceDispatchBanned == true`). Pares acolhem em suíte destrancada *Luz Serena* (`0 Hz` CC, `<= 300 cB`), seguindo o Plano de Crise `$R_0$` da pessoa e acionando parentesco escolhido `Omicron`. |
+| **`MED-04`** | **Amostra Anônima de Substância Detecta Nitazenos ou Fentanil** | Laboratório executa ensaio `FTIR`/`GC-MS` sem identificação (`harmReductionDrugCheckingEnabled == true`), destrói a amostra com segurança e difunde alerta comunitário cego `k >= 5` sem boletim criminal. |
+| **`MED-05`** | **Intimação Externa Exige Prontuários Reprodutivos, de Dependência ou Saúde Mental** | Como terminais rodam sem disco em RAM volátil e gravam exclusivamente no `LocalFirstR0PersonalPocketDriveV50` do paciente, a clínica não detém nenhum prontuário pessoal para entregar (`clinicCustodyOfPersonalMedicalDataForbidden == true`). |
+| **`MED-06`** | **Emergência com Animal de Companhia ou Exótico Legado (`Wildkin`)** | Equipe veterinária comunitária presta estabilização sem dívida (`0` tokens), diagnósticos abertos e cuidados paliativos (`economicEuthanasiaBanned == true`, `wildPoachingAndExoticPetTradeBanned == true`). |

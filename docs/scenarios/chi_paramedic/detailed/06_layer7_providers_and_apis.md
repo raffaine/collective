@@ -55,3 +55,41 @@ To eliminate reliance on price-gouging pharmaceutical monopolies, cloud-tethered
 1. **Stage I — Scavenged Layer 7 Hardware (`D_t ~ 5,600 bp`):** Commercial defibrillators (`AEDs`), autoclaves, dental chairs, and second-hand `HPLC`/`GC-MS` instruments isolated from vendor telemetry behind `col-gatewayd`, backed by $48\,\mathrm{V}$ battery cold-chain refrigerators and pooled `GPO` reserves of essential medicines.
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 1,700 bp`):** Scenario Pi's Stage II open-source RISC-V / STM32 control boards retrofitted onto infusion pumps, steam autoclaves, thermostatic cold-chain vaults (`[275,150, 277,150] mK`), and open-source chromatography data-acquisition interfaces enforcing the solenoid-locked $\ge 9{,}950\,\mathrm{bp}$ purity gate.
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** Locally blown and annealed `Scenario Theta` borosilicate 3.3 bioreactors and distillation columns, `Scenario Eta` *Farmácias Vivas* medicinal agroforestry gardens, open-spec optical/electrochemical analytical detectors (`Scenario Alpha`/`Iota`), and $R_5/R_6$ Perennial Macro-Guild essential-medicine synthesis (`Open-Insulin`, antibiotics, anesthetics)—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero external dependencies.
+
+---
+
+## 5. `v3.5` Stage I Trauma Ring, Non-Custodial Clinic & Analytical Dispensary Hardware BOM
+
+A neighborhood health node (`R2`) bootstraps `< 500 ms` emergency triage, volatile-RAM non-custodial primary/vet care, *Steady Light* peer-respite, and assay-gated pharmacy safety using durable, open-repair equipment:
+
+| Subsystem | Bootstrap Tooling & Material Spec | Verification / Safety Metric |
+| :--- | :--- | :--- |
+| **Zero-LLM Trauma & Overdose Ring** | Hardwired red pull-cord switches + local LoRa/sub-GHz medic pagers + AED, tourniquets, airway kit, nasal/IM naloxone, epinephrine | `traumaDispatchLatencyMaxMs <= 500`; `bedsideArrivalTargetMaxSec <= 180` |
+| **Tier-1 Cold-Chain Vault** | 48 V DC battery-backed medical fridge (`Scenario Upsilon` `< 16 ms` Tier-1 power) + dual PT100 dataloggers + L2 solenoid cabinet lock | `[275150, 277150] mK` (`2.0–4.0 °C`); auto-lock on excursion |
+| **Non-Custodial Exam Terminal** | Diskless RAM-only E-Ink/HTML5 clinical bench + USB-C/NFC `R0` pocket-drive dock + thermal QR `HL7/FHIR` transfer printer | `clinicCustodyOfPersonalMedicalDataForbidden == true`; instant RAM zeroize |
+| **Analytical Assay & Drug-Checking Bench** | Open-firmware `HPLC` + `GC-MS`/`FTIR` spectrometer + LAL endotoxin reader + `Scenario Alpha`/`Theta` borosilicate 3.3 glassware + dry-vapor steam autoclave | `hplcGcMsPurityMinBp >= 9950`; `dosageToleranceMaxBp <= 200`; `0` toxic solvents |
+| ***Steady Light* & *Wildkin* Sanctuary Kit** | Unlocked sound-insulated (`<= 300 cB`) respite suite with `0 Hz` pure-DC warm lighting + open-source veterinary microscope/cytology bench | `carceralPoliceDispatchBanned == true`; `economicEuthanasiaBanned == true` |
+
+---
+
+## 6. Québec (`FR-CA`) Clinical, Harm-Reduction, Anti-Asylum & Data Sovereignty Carapace
+
+Operating in Québec under `Scenario Epsilon` (*Aegis*), `Scenario Chi` integrates seamlessly with public healthcare, harm reduction, and patient-privacy statutes:
+
+1. **Cooperative Clinic & Public Hospital Bridge (*LSSSS* / *RAMQ* / *CLSC* & *CMQ* / *OIIQ* / *OPQ*):** Licensed physicians (`CMQ`), nurses (`OIIQ`), midwives (`OSFQ`), and pharmacists (`OPQ`) operate community health cooperatives (*coopératives de solidarité en santé*) under `SHELL-06`, exporting data-minimized `HL7/FHIR` packets directly to *Urgences-santé* and *CHUM*/*CUSM* tertiary hospitals whenever acute surgical/ICU care is required.
+2. **Anti-Carceral Mental Health & Informed Consent (*Loi P-38.001* & *C.c.Q. art. 11–25*):** *Steady Light* unlocked peer-respite suites honor patient-authored `$R_0$` Psychiatric Advance Directives and informed-consent rights (`C.c.Q. art. 11–25`), preventing unnecessary coercive confinement or armed police dispatch (`carceralPoliceDispatchBanned == true`).
+3. **Harm Reduction & Anonymous Drug Checking (*CACTUS Montréal* / *SIS* & *Loi sur les bons samaritains secourant les victimes de surdose*):** Operates anonymous `FTIR`/`GC-MS` street-supply screening and naloxone overdose response inside statutory public-health harm-reduction protections, issuing blinded `k >= 5` poison-batch warnings with zero criminal logging.
+4. **Non-Custodial Health Data Sovereignty (*Loi sur les renseignements de santé et de services sociaux — LRSSS* & *Loi 25*):** Storing clinical charts exclusively on the patient's `LocalFirstR0PersonalPocketDriveV50` (`clinicCustodyOfPersonalMedicalDataForbidden == true`) exceeds *LRSSS* and *Loi 25* confidentiality mandates and renders hostile third-party fishing subpoenas mathematically sterile (`MED-05`).
+
+---
+
+## 7. Six Real-World Clinical, Harm-Reduction & Pharmacopoeia Runbooks (`MED-01`..`MED-06`)
+
+| Code | Field Trigger | Deterministic Protocol Response |
+| :--- | :--- | :--- |
+| **`MED-01`** | **Acute Cardiac, Trauma, or Overdose Pull-Cord Trigger** | Zero-LLM hardware path pages neighborhood medics in `<= 500 ms` (`< 180 s` arrival) with zero police dispatch. Medics stabilize with AED/naloxone, emit `HL7/FHIR` tertiary handoff if needed, and enter mandatory `Scenario Sigma` post-call decompression. |
+| **`MED-02`** | **Cold-Chain Fridge Excursion (`> 277,150 mK`) or `HPLC` Purity `< 9,950 bp`** | Layer 2 solenoid immediately locks the affected dispensary drawer. Out-of-spec vials route directly to `Scenario Mu` high-temperature pyrolysis (`material_id = 99`) while backup Tier-1 vaults cover active prescriptions. |
+| **`MED-03`** | **Acute Psychiatric or Neurodivergent Sensory Crisis** | Bypasses armed police (`carceralPoliceDispatchBanned == true`). Peer companions open an unlocked *Steady Light* suite (`0 Hz` DC light, `<= 300 cB`), honoring the resident's `$R_0$` Crisis Companion Plan and opt-in `Omicron` chosen-kin support. |
+| **`MED-04`** | **Anonymous Street-Supply Sample Detects Nitazenes or Fentanyl** | Wet-lab runs zero-ID `FTIR`/`GC-MS` assay (`harmReductionDrugCheckingEnabled == true`), destroys the sample safely, and broadcasts a blinded `k >= 5` community poison-batch alert with zero criminal record. |
+| **`MED-05`** | **External Subpoena Demands Reproductive, Addiction, or Mental-Health Charts** | Because exam terminals run diskless in volatile RAM and write charts solely to the patient's `LocalFirstR0PersonalPocketDriveV50`, the clinic holds zero personal charts to surrender (`clinicCustodyOfPersonalMedicalDataForbidden == true`). |
+| **`MED-06`** | **Companion Animal or Grandfathered Exotic Pet Emergency (`Wildkin`)** | Community veterinary crew provides debt-free (`0` tokens) stabilization, open diagnostics, and palliative comfort care (`economicEuthanasiaBanned == true`, `wildPoachingAndExoticPetTradeBanned == true`). |

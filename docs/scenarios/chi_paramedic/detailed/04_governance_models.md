@@ -67,3 +67,35 @@ When a `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` or `ChiAssayGatedPharma
 | **Gate 4: Open-Pharmacopoeia Provenance Archival & Portable `BBS+` Clinical Export** | Validated `HPLC`/`GC-MS` synthesis monographs archive to the **Three Sovereign Libraries**, and clinicians/chemists export portable `BBS+` credentials (`Scenario Kappa`). |
 | **Gate 5: Layer 3 Thermodynamic Ledger Settlement to Zero & Boundary Release** | All Layer 3 `BCC` and $\lambda_{\mathrm{ERC}}$ balances settle to `0` (`domesticCareTokenMinting == 0`), releasing the `priority: 999` `EnvelopingBoundaryLeaseV50`. |
 | **Gate 6: Layer 7 `HL7/FHIR` Hospital Gateway Teardown & `< 100 ms` `col-kmsd` Zeroization** | All external hospital/GPO sockets close ($\Phi_t = 0$), and `col-kmsd` zeroizes hardware enclave keys in `< 100 ms`. |
+
+---
+
+## 5. `v3.5` Integer Assay Purity, Zero-LLM Dispatch Latency & Non-Custodial Sovereignty Proofs
+
+All `Scenario Chi` pharmaceutical release gates, emergency dispatch budgets, and clinical privacy boundaries execute in exact 64-bit signed integer arithmetic (`0` floats).
+
+### 5.1 Integer Dual-Assay Dosage Tolerance & Purity Gate (`>= 9,950 bp`, `<= 200 bp`)
+
+Let $C_{\text{nom}}$ (`nominalConcentrationUgPerMl`) be the target active-ingredient concentration in integer $\mu\text{g/mL}$ and $C_{\text{obs}}$ (`observedConcentrationUgPerMl`) be the measured `HPLC`/`GC-MS` assay concentration. Dosage variance uses ceiling integer division so rounding never masks an out-of-spec lot:
+
+$$\Delta C_{\text{bp}} = \left\lceil \frac{|C_{\text{obs}} - C_{\text{nom}}| \times 10\,000}{C_{\text{nom}}} \right\rceil \le 200 \quad \wedge \quad P_{\text{bp}} \ge 9\,950 \quad \wedge \quad T_{\text{mK}} \in [275\,150,\, 277\,150]$$
+
+**Worked Verification (`chi-open-insulin-lot-412`):**
+- $C_{\text{nom}} = 100\,000\,\mu\text{g/mL}$, $C_{\text{obs}} = 100\,850\,\mu\text{g/mL} \implies |C_{\text{obs}} - C_{\text{nom}}| = 850\,\mu\text{g/mL}$.
+- Variance: $\lceil 8\,500\,000 / 100\,000 \rceil = 85\text{ bp} \le 200\text{ bp}$.
+- Purity: $P_{\text{bp}} = 9\,972\text{ bp} \ge 9\,950\text{ bp}$; endotoxin $140 \le 500\text{ mEU/mL}$; cold chain $276\,250\text{ mK} \in [275\,150,\, 277\,150]\text{ mK}$.
+- Result: **PASS** — dual chemist + pharmacist hardware co-sign unlocks dispensary solenoid. Any reading at $278\,400\text{ mK}$ locks the cabinet and routes to `Scenario Mu` `material_id = 99` (`MED-02`).
+
+### 5.2 Deterministic `< 500 ms` Zero-LLM Emergency Dispatch Budget
+
+Let $t_{\text{cord}}$, $t_{\text{mesh}}$, and $t_{\text{pager}}$ be the worst-case deterministic hardware/firmware latencies along the red pull-cord path (`0` LLM inference stages):
+
+$$T_{\text{dispatch}} = t_{\text{cord}} + t_{\text{mesh}} + t_{\text{pager}} = 42 + 68 + 95 = 205\text{ ms} \le 500\text{ ms}$$
+
+### 5.3 Non-Custodial `R0` Medical Sovereignty & Non-Carceral Invariant (`SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH`)
+
+Layer 4 enforces an unconditional triple lock across all clinical, mental-health, overdose, and veterinary workflows:
+
+$$\text{clinicCustodyOfPersonalMedicalDataForbidden} \equiv \text{true} \;\wedge\; \text{carceralPoliceDispatchBanned} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0$$
+
+Any schema or workflow attempting to retain personal patient charts on clinic disks, route mental-health/overdose calls to armed police, or bill care tokens fails immediately with `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` (`MED-03`, `MED-05`).

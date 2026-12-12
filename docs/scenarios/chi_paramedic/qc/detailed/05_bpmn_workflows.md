@@ -180,3 +180,113 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 7. BPMN 2.0 Exécutable — Triage Zéro-LLM, Remise sur Clé `R0` et Dispensaire par Analyse `v3.5` (`ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess`)
+
+Ce flux unifie la répartition Zéro-LLM `< 500 ms` par cordon rouge, le répit *Lumière Douce* et la remise non dépositaire sur clé `R0` du Domaine A à la libération solénoïde `HPLC`/`GC-MS` `>= 9 950 bp` et à la pyrolyse `Scenario Mu` (`material_id = 99`) du Domaine B.
+
+### 7.1 Topologie du Processus en Mermaid
+
+```mermaid
+flowchart LR
+    S(["Debut : Cordon Clinique, Examen ou Lot Pharmaceutique"]) --> G1{"Branche Domaine"}
+    G1 -->|"Domaine A Clinique/Triage"| A1["Alerte Medic Zero-LLM <= 500 ms (0 Police) & Stabiliser / Repit"]
+    A1 --> A2["Ecrire Dossier sur Cle R0 du Patient & Effacer RAM Clinique"]
+    A2 --> A3["Activer Decompression Sigma & Emettre ZeroLlmTriageAndPocketDriveHandoverAuditIntent"]
+    G1 -->|"Domaine B Pharmacopee"| B1["Double Analyse Independante HPLC/GC-MS & Chaine du Froid"]
+    B1 --> G2{"Purete >= 9950 bp, Ecart <= 200 bp, Froid [275150..277150] mK?"}
+    G2 -->|"Non (MED-02)"| R1["Verrouiller Solenoide & Envoyer en Pyrolyse Mu (id=99)"]
+    G2 -->|"Oui"| B2["Ouvrir Solenoide & Emettre DualAssayPharmacopoeiaAndColdChainAuditIntent"]
+    A3 --> E(["Fin : Entree Clinique/Pharmacopee Verifiee au Grand Livre"])
+    B2 --> E
+```
+
+### 7.2 BPMN 2.0 XML Exécutable (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="ChiZeroLlmTriageAndAssayDispensaryDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/chi#">
+
+  <bpmn:process
+      id="ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess"
+      name="Processus Chi Triage Zero-LLM, Cle R0 et Dispensaire par Analyse"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_ChiEvent" name="Cordon d'Urgence, Examen Clinique ou Lot Pharmaceutique">
+      <bpmn:outgoing>Flow_StartToDomain</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_ChiDomain" name="Domaine A Clinique/Triage vs Domaine B Pharmacopee">
+      <bpmn:incoming>Flow_StartToDomain</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToClinicalDispatch</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToPharmaAssay</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_ZeroLlmDispatch" name="MED-01/MED-03 : Repartition Zero-LLM &lt;= 500 ms (0 Police) et Repit Lumiere Douce">
+      <bpmn:incoming>Flow_ToClinicalDispatch</bpmn:incoming>
+      <bpmn:outgoing>Flow_DispatchToPocketDrive</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_PocketDriveAndRamWipe" name="MED-05 : Ecrire sur Cle R0, Effacer RAM et Emettre ZeroLlmTriageAndPocketDriveHandoverAuditIntent">
+      <bpmn:incoming>Flow_DispatchToPocketDrive</bpmn:incoming>
+      <bpmn:outgoing>Flow_ClinicalDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_RunDualAssay" name="Executer Double Analyse HPLC/GC-MS, Endotoxines et Chaine du Froid">
+      <bpmn:incoming>Flow_ToPharmaAssay</bpmn:incoming>
+      <bpmn:outgoing>Flow_AssayToGate</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_AssaySolenoidGate" name="Purete &gt;= 9950 bp, Ecart &lt;= 200 bp, Froid [275150..277150] mK?">
+      <bpmn:incoming>Flow_AssayToGate</bpmn:incoming>
+      <bpmn:outgoing>Flow_AssayReject</bpmn:outgoing>
+      <bpmn:outgoing>Flow_AssayApprove</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_LockAndRouteMuPyrolysis" name="MED-02 : Verrouiller Solenoide et Envoyer Lot Hors Norme en Pyrolyse Mu (material_id=99)">
+      <bpmn:incoming>Flow_AssayReject</bpmn:incoming>
+      <bpmn:outgoing>Flow_AssayRejectEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_UnlockDispensary" name="Ouvrir Solenoide et Emettre DualAssayPharmacopoeiaAndColdChainAuditIntent">
+      <bpmn:incoming>Flow_AssayApprove</bpmn:incoming>
+      <bpmn:outgoing>Flow_PharmaDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_ChiVerified" name="Entree Clinique/Pharmacopee Verifiee au Grand Livre">
+      <bpmn:incoming>Flow_ClinicalDone</bpmn:incoming>
+      <bpmn:incoming>Flow_PharmaDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="End_ChiQuarantine" name="Verrou Solenoide Securitaire et Quarantaine Pyrolyse Mu">
+      <bpmn:incoming>Flow_AssayRejectEnd</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToDomain" sourceRef="Start_ChiEvent" targetRef="Gw_ChiDomain"/>
+    <bpmn:sequenceFlow id="Flow_ToClinicalDispatch" sourceRef="Gw_ChiDomain" targetRef="Task_ZeroLlmDispatch"/>
+    <bpmn:sequenceFlow id="Flow_ToPharmaAssay" sourceRef="Gw_ChiDomain" targetRef="Task_RunDualAssay"/>
+    <bpmn:sequenceFlow id="Flow_DispatchToPocketDrive" sourceRef="Task_ZeroLlmDispatch" targetRef="Task_PocketDriveAndRamWipe">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">zeroLlmDeterministicTriageVerified == true &amp;&amp; traumaDispatchLatencyMaxMs &lt;= 500 &amp;&amp; carceralPoliceDispatchBanned == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_ClinicalDone" sourceRef="Task_PocketDriveAndRamWipe" targetRef="End_ChiVerified"/>
+    <bpmn:sequenceFlow id="Flow_AssayToGate" sourceRef="Task_RunDualAssay" targetRef="Gw_AssaySolenoidGate"/>
+    <bpmn:sequenceFlow id="Flow_AssayReject" sourceRef="Gw_AssaySolenoidGate" targetRef="Task_LockAndRouteMuPyrolysis">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">hplcGcMsPurityMinBp &lt; 9950 || dosageToleranceMaxBp &gt; 200 || endotoxinMaxMeuPerMl &gt; 500 || observedColdChainTempMk &lt; 275150 || observedColdChainTempMk &gt; 277150</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_AssayApprove" sourceRef="Gw_AssaySolenoidGate" targetRef="Task_UnlockDispensary">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">hplcGcMsPurityMinBp &gt;= 9950 &amp;&amp; dosageToleranceMaxBp &lt;= 200 &amp;&amp; endotoxinMaxMeuPerMl &lt;= 500 &amp;&amp; observedColdChainTempMk &gt;= 275150 &amp;&amp; observedColdChainTempMk &lt;= 277150 &amp;&amp; independentChemistPharmacistDualSignVerified == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_AssayRejectEnd" sourceRef="Task_LockAndRouteMuPyrolysis" targetRef="End_ChiQuarantine"/>
+    <bpmn:sequenceFlow id="Flow_PharmaDone" sourceRef="Task_UnlockDispensary" targetRef="End_ChiVerified"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

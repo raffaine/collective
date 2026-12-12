@@ -102,3 +102,39 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 |  [ Puxar Cordão p/ Socorrista <180s ]  [ Retirar Kit Gratuito de Higiene ]   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Offline Clínico, Drive de Bolso e Dispensário `v3.5` (`/l6/chi/clinical-dispensary-console`)
+
+Construído como terminal E-Ink/HTML5 calmo e sem cintilação (`0 Hz`) para consultórios, suítes antimanicomiais *Luz Serena* e dispensários controlados por ensaio, o `/l6/chi/clinical-dispensary-console` unifica a triagem Zero-LLM `< 500 ms`, entrega de prontuário em drive `R0` com zeragem de RAM e liberação solenoide `HPLC`/`GC-MS`.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/chi/clinical-dispensary-console        [E-INK OFFLINE | SI INTEIRO]      |
++------------------------------------------------------------------------------+
+| DOMINIO A: TRIAGEM ZERO-LLM, PRONTUARIO R0 NAO-CUSTODIAL & LUZ SERENA        |
+|  Clinica  : chi-sanctuary-clinic-west-077                                    |
+|  Triagem  : zeroLlmDeterministicTriageVerified = TRUE (205 ms <= 500 ms OK)  |
+|  Chegada  : 145 s (<= 180 s OK) | Policia: PROIBIDA | Tokens de Cuidado: 0   |
+|  Drive R0 : clinicCustodyOfPersonalMedicalDataForbidden = TRUE [RAM ZERADA]  |
+|  Albergue : unlockedPeerRespiteSuiteAvailable = TRUE | Diretiva R0: ATIVA    |
+|  Classe   : ZeroLlmTriageAndNonCustodialChartLedgerV50                       |
++------------------------------------------------------------------------------+
+| DOMINIO B: FARMACOPEIA POR ENSAIO, CADEIA FRIA & REDUCAO DE DANOS            |
+|  Lote ID  : chi-open-insulin-lot-412   Dupla Assinatura Quim+Farm: VERIFIC.  |
+|  Pureza   : 9972 bp (>= 9950 bp OK)    Variancia Dose: 85 bp (<= 200 bp OK)  |
+|  Endotox. : 140 mEU/mL (<= 500 OK)     Cadeia Fria: 276250 mK [275150..277150]|
+|  Botica   : 0 mg PFAS/Parabenos/Ftalatos | Testagem Anonima FTIR/GC-MS: LIVRE|
+|  Wildkin  : economicEuthanasiaBanned = TRUE | Trava Solenoide: [LIBERADA]    |
+|  Classe   : AssayGatedPharmacopoeiaAndApothecaryLedgerV50                    |
++------------------------------------------------------------------------------+
+| [1] Emitir ZeroLlmTriageAndPocketDriveHandoverAuditIntent [2] Zerar RAM      |
+| [3] Emitir DualAssayPharmacopoeiaAndColdChainAuditIntent  [4] Enviar Mu 99   |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariantes Rígidos de Interface
+- **Caminho Crítico Zero-LLM:** Alertas de trauma, overdose e parada cardíaca ignoram qualquer modelo de linguagem ou dependência em nuvem (`0` tokens de LLM no trajeto).
+- **Zeragem Obrigatória de RAM ao Fim da Consulta:** Ejetar o `LocalFirstR0PersonalPocketDriveV50` do paciente zera imediatamente a RAM volátil do terminal e exibe `[RAM ZERADA]` (`clinicCustodyOfPersonalMedicalDataForbidden == true`).
+- **Trava Solenoide do Dispensário:** Caso `hplcGcMsPurityMinBp < 9950`, `dosageToleranceMaxBp > 200` ou `observedColdChainTempMk` saia de `[275150, 277150] mK`, o armário trava fisicamente e destaca `[4] Enviar Mu 99` (`MED-02`).

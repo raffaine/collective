@@ -32,3 +32,16 @@ Pour garantir que l'intervention clinique d'urgence et la confidentialité des d
 | **Module 04 : Gouvernance et aptitude** | [04_governance_models.md](./04_governance_models.md) | Voix $V_i(t) = 1 + R_i(t)$ jumelée aux verrous cliniques `T3`, préemption voie rapide `priority: 999`, séparation des tâches `HPLC`/`GC-MS`, aptitude 5 piliers ($\mathcal{F}_{\mathrm{node}} \in [0, 10\,000\,\mathrm{bp}]$) et terminaison en 6 portes. |
 | **Module 05 : Flux BPMN 2.0 exécutables** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Automates Mermaid pour répartition trauma Zéro-LLM `< 500 ms`, portail solénoïde `HPLC`/`GC-MS` $\ge 9\,950\,\mathrm{bp}$, Cascade C4 à 3 niveaux, montages inter-scénarios et cycle de vie autopoïétique. |
 | **Module 06 : Fournisseurs C7, API et rétrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Pont tertiaire `HL7/FHIR` vers `Urgences-santé` (`911`) et `RAMQ`/`LSSSS`, ordres professionnels (`CMQ`/`OIIQ`/`OPQ`/`ODQ`/`OSFQ`/`OPPQ`/`OEQ`/`OCQ`), `Loi 25`, *Apothicairerie boréale* et libération Stade I $\to$ Stade III. |
+
+---
+
+## 3. Index des Artefacts d'Ingénierie `v3.5`
+
+| Module | Section `v3.5` | Artefacts Canoniques et Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `ZeroLlmTriageAndNonCustodialChartLedgerV50`, `AssayGatedPharmacopoeiaAndApothecaryLedgerV50`, `chi:ClinicalTriageAndPharmacopoeiaShape` (`traumaDispatchLatencyMaxMs <= 500`, `hplcGcMsPurityMinBp >= 9950`, `clinicCustodyOfPersonalMedicalDataForbidden == true`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §5 | `ZeroLlmTriageAndPocketDriveHandoverAuditIntent`, `DualAssayPharmacopoeiaAndColdChainAuditIntent` (`@vocab: null`, SI entier 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console hors ligne E-Ink/HTML5 `/l6/chi/clinical-dispensary-console` pour triage Zéro-LLM, remise `R0`, répit *Lumière Douce* et dispensaire solénoïde `HPLC` |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Preuves entières 64 bits de tolérance posologique (`<= 200 bp`), pureté (`>= 9 950 bp`), latence `< 500 ms` et `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §7 | `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Nomenclature Matérielle Stade I Trauma/Clinique/Dispensaire, Carapace Québec (`FR-CA`) `LSSSS`/`CMQ`/`P-38.001`/`CACTUS`/`LRSSS` et 6 Guides (`MED-01`..`MED-06`) |

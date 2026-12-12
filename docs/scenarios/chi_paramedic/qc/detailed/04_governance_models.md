@@ -68,3 +68,35 @@ Lorsqu'un `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` ou `ChiAssayGatedPha
 | **Porte 4 : Archivage des protocoles ouverts et export portable `BBS+`** | Les monographies validées `HPLC`/`GC-MS` sont épinglées aux **Trois Bibliothèques Souveraines** et les cliniciens/chimistes exportent leurs attestations `BBS+` (`Scénario Kappa`). |
 | **Porte 5 : Règlement à zéro au Grand Livre Couche 3 et libération de frontière** | Tous soldes Couche 3 `BCC` et $\lambda_{\mathrm{ERC}}$ tombent à `0` (`domesticCareTokenMinting == 0`), libérant le bail `priority: 999` `EnvelopingBoundaryLeaseV50`. |
 | **Porte 6 : Clôture passerelle hospitalière `HL7/FHIR` et mise à zéro `col-kmsd` `< 100 ms`** | Tous les connecteurs externes ferment ($\Phi_t = 0$) et `col-kmsd` efface les clés matérielles de l'enclave en `< 100 ms`. |
+
+---
+
+## 5. Preuves Entières de Pureté Analytique, Latence Zéro-LLM et Souveraineté Non Dépositaire `v3.5`
+
+Toutes les portes de libération pharmaceutique, budgets de répartition d'urgence et frontières de confidentialité clinique du `Scenario Chi` s'exécutent en arithmétique entière exacte 64 bits signée (`0` flottant).
+
+### 5.1 Porte Entière de Tolérance Posologique et Pureté Analytique (`>= 9 950 bp`, `<= 200 bp`)
+
+Soit $C_{\text{nom}}$ (`nominalConcentrationUgPerMl`) la concentration cible de principe actif en $\mu\text{g/mL}$ entiers et $C_{\text{obs}}$ (`observedConcentrationUgPerMl`) la concentration mesurée par `HPLC`/`GC-MS`. L'écart posologique utilise la division entière par excès afin qu'aucun arrondi ne masque un lot hors norme :
+
+$$\Delta C_{\text{bp}} = \left\lceil \frac{|C_{\text{obs}} - C_{\text{nom}}| \times 10\,000}{C_{\text{nom}}} \right\rceil \le 200 \quad \wedge \quad P_{\text{bp}} \ge 9\,950 \quad \wedge \quad T_{\text{mK}} \in [275\,150,\, 277\,150]$$
+
+**Vérification Appliquée (`chi-open-insulin-lot-412`) :**
+- $C_{\text{nom}} = 100\,000\,\mu\text{g/mL}$, $C_{\text{obs}} = 100\,850\,\mu\text{g/mL} \implies |C_{\text{obs}} - C_{\text{nom}}| = 850\,\mu\text{g/mL}$.
+- Écart : $\lceil 8\,500\,000 / 100\,000 \rceil = 85\text{ bp} \le 200\text{ bp}$.
+- Pureté : $P_{\text{bp}} = 9\,972\text{ bp} \ge 9\,950\text{ bp}$ ; endotoxines $140 \le 500\text{ mEU/mL}$ ; chaîne du froid $276\,250\text{ mK} \in [275\,150,\, 277\,150]\text{ mK}$.
+- Résultat : **CONFORME** — la double signature chimiste + pharmacien déverrouille le solénoïde. Toute dérive à $278\,400\text{ mK}$ verrouille l'armoire et achemine le lot vers la pyrolyse `Scenario Mu` (`material_id = 99`, `MED-02`).
+
+### 5.2 Budget Déterministe `< 500 ms` de Répartition d'Urgence Zéro-LLM
+
+Soient $t_{\text{cord}}$, $t_{\text{mesh}}$ et $t_{\text{pager}}$ les latences matérielles/micrologicielles maximales sur le chemin du cordon rouge (`0` inférence LLM) :
+
+$$T_{\text{dispatch}} = t_{\text{cord}} + t_{\text{mesh}} + t_{\text{pager}} = 42 + 68 + 95 = 205\text{ ms} \le 500\text{ ms}$$
+
+### 5.3 Invariant de Souveraineté Médicale `R0` Non Dépositaire et Non Carcérale (`SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH`)
+
+La Couche 4 impose un triple verrou inconditionnel sur tous les parcours cliniques, de santé mentale, de surdose et vétérinaires :
+
+$$\text{clinicCustodyOfPersonalMedicalDataForbidden} \equiv \text{true} \;\wedge\; \text{carceralPoliceDispatchBanned} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0$$
+
+Tout schéma ou flux tentant de conserver des dossiers patients sur disque clinique, de dépêcher la police armée pour une crise psychique/surdose ou de facturer des jetons échoue immédiatement avec `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` (`MED-03`, `MED-05`).

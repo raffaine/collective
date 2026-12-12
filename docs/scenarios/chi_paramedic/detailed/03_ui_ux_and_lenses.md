@@ -102,3 +102,39 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 |  [ Pull Red Cord for <180s Medic ]   [ Pick Up Free Hygiene & Care Kit ]     |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. `v3.5` Offline Clinical, Pocket-Drive & Assay Dispensary Console (`/l6/chi/clinical-dispensary-console`)
+
+Built as a calm, flicker-free (`0 Hz`) E-Ink/HTML5 terminal for clinic exam benches, *Steady Light* peer-respite rooms, and assay-gated dispensaries, `/l6/chi/clinical-dispensary-console` unifies `< 500 ms` Zero-LLM triage readiness, volatile-RAM `R0` pocket-drive chart handover, and solenoid-locked `HPLC`/`GC-MS` pharmacopoeia release.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/chi/clinical-dispensary-console        [OFFLINE E-INK | ZERO-FLOAT SI]   |
++------------------------------------------------------------------------------+
+| DOMAIN A: ZERO-LLM TRIAGE, NON-CUSTODIAL R0 CHART & STEADY LIGHT RESPITE     |
+|  Clinic ID: chi-sanctuary-clinic-west-077                                    |
+|  Triage   : zeroLlmDeterministicTriageVerified = TRUE (205 ms <= 500 ms OK)  |
+|  Arrival  : 145 s (<= 180 s OK) | Police Dispatch: BANNED | Care Tokens: 0   |
+|  Chart R0 : clinicCustodyOfPersonalMedicalDataForbidden = TRUE [RAM WIPED]   |
+|  Respite  : unlockedPeerRespiteSuiteAvailable = TRUE | R0 Advance Dir: READY |
+|  Class    : ZeroLlmTriageAndNonCustodialChartLedgerV50                       |
++------------------------------------------------------------------------------+
+| DOMAIN B: ASSAY-GATED PHARMACOPOEIA, COLD CHAIN & HARM REDUCTION             |
+|  Lot ID   : chi-open-insulin-lot-412   Dual Sign (Chemist+Pharm): VERIFIED   |
+|  Purity   : 9972 bp (>= 9950 bp PASS)  Dosage Var: 85 bp (<= 200 bp PASS)    |
+|  Endotoxin: 140 mEU/mL (<= 500 PASS)   Cold Chain: 276250 mK [275150..277150]|
+|  Apothec. : 0 mg PFAS/Parabens/Phthalates | Drug Checking (FTIR/GC-MS): OPEN |
+|  Wildkin  : economicEuthanasiaBanned = TRUE | Solenoid Gate: [UNLOCKED]      |
+|  Class    : AssayGatedPharmacopoeiaAndApothecaryLedgerV50                    |
++------------------------------------------------------------------------------+
+| [1] Emit ZeroLlmTriageAndPocketDriveHandoverAuditIntent [2] Wipe Exam RAM    |
+| [3] Emit DualAssayPharmacopoeiaAndColdChainAuditIntent  [4] Route to Mu 99   |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Hard UI Invariants
+- **Zero-LLM Critical Path:** Trauma, overdose, and cardiac alerts bypass every language model and network cloud dependency (`0` LLM tokens in path).
+- **Mandatory Exam-End RAM Wipe:** Ejecting the patient's `LocalFirstR0PersonalPocketDriveV50` immediately zeroes the exam terminal's volatile RAM buffer and displays `[RAM WIPED]` (`clinicCustodyOfPersonalMedicalDataForbidden == true`).
+- **Solenoid-Coupled Dispensary Lock:** If `hplcGcMsPurityMinBp < 9950`, `dosageToleranceMaxBp > 200`, or `observedColdChainTempMk` drifts outside `[275150, 277150] mK`, the cabinet solenoid locks physically and highlights `[4] Route to Mu 99` (`MED-02`).

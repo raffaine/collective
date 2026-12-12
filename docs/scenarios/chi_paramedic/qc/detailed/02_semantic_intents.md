@@ -389,3 +389,87 @@ Brise la spirale de destruction mentale, le rejet des vies divergentes comme « 
   }
 }
 ```
+
+---
+
+## 5. Intentions Sémantiques en Monde Fermé `v3.5` (`ZeroLlmTriageAndPocketDriveHandoverAuditIntent` & `DualAssayPharmacopoeiaAndColdChainAuditIntent`)
+
+Les deux intentions `v3.5` imposent une sémantique stricte en monde fermé (`@vocab: null`) et des unités SI entières 64 bits (`floats == []`), certifiant la répartition Zéro-LLM et la remise non dépositaire sur clé `R0` ainsi que la libération solénoïde `HPLC`/`GC-MS` de la pharmacopée.
+
+### 5.1 `ZeroLlmTriageAndPocketDriveHandoverAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://w3id.org/collective/v1/chi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "chi:intentName", "@type": "xsd:string" },
+    "clinicNodeId": { "@id": "chi:clinicNodeId", "@type": "xsd:string" },
+    "zeroLlmDeterministicTriageVerified": { "@id": "chi:zeroLlmDeterministicTriageVerified", "@type": "xsd:boolean" },
+    "cordSenseLatencyMs": { "@id": "chi:cordSenseLatencyMs", "@type": "xsd:integer" },
+    "meshBroadcastLatencyMs": { "@id": "chi:meshBroadcastLatencyMs", "@type": "xsd:integer" },
+    "pagerChimeLatencyMs": { "@id": "chi:pagerChimeLatencyMs", "@type": "xsd:integer" },
+    "traumaDispatchLatencyMaxMs": { "@id": "chi:traumaDispatchLatencyMaxMs", "@type": "xsd:integer" },
+    "clinicRamZeroizedAfterHandover": { "@id": "chi:clinicRamZeroizedAfterHandover", "@type": "xsd:boolean" },
+    "clinicCustodyOfPersonalMedicalDataForbidden": { "@id": "chi:clinicCustodyOfPersonalMedicalDataForbidden", "@type": "xsd:boolean" },
+    "carceralPoliceDispatchBanned": { "@id": "chi:carceralPoliceDispatchBanned", "@type": "xsd:boolean" },
+    "sigmaResponderDecompressionTriggered": { "@id": "chi:sigmaResponderDecompressionTriggered", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "chi:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:chi:intent:triage-handover-audit-2026-077",
+  "type": "chi:ZeroLlmTriageAndPocketDriveHandoverAuditIntent",
+  "intentName": "ZeroLlmTriageAndPocketDriveHandoverAuditIntent",
+  "clinicNodeId": "chi-sanctuary-clinic-west-077",
+  "zeroLlmDeterministicTriageVerified": true,
+  "cordSenseLatencyMs": 42,
+  "meshBroadcastLatencyMs": 68,
+  "pagerChimeLatencyMs": 95,
+  "traumaDispatchLatencyMaxMs": 205,
+  "clinicRamZeroizedAfterHandover": true,
+  "clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "carceralPoliceDispatchBanned": true,
+  "sigmaResponderDecompressionTriggered": true,
+  "issuedEpochSec": 1796962500
+}
+```
+
+### 5.2 `DualAssayPharmacopoeiaAndColdChainAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://w3id.org/collective/v1/chi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "chi:intentName", "@type": "xsd:string" },
+    "pharmaLotId": { "@id": "chi:pharmaLotId", "@type": "xsd:string" },
+    "nominalConcentrationUgPerMl": { "@id": "chi:nominalConcentrationUgPerMl", "@type": "xsd:integer" },
+    "observedConcentrationUgPerMl": { "@id": "chi:observedConcentrationUgPerMl", "@type": "xsd:integer" },
+    "dosageToleranceMaxBp": { "@id": "chi:dosageToleranceMaxBp", "@type": "xsd:integer" },
+    "hplcGcMsPurityMinBp": { "@id": "chi:hplcGcMsPurityMinBp", "@type": "xsd:integer" },
+    "endotoxinMaxMeuPerMl": { "@id": "chi:endotoxinMaxMeuPerMl", "@type": "xsd:integer" },
+    "observedColdChainTempMk": { "@id": "chi:observedColdChainTempMk", "@type": "xsd:integer" },
+    "independentChemistPharmacistDualSignVerified": { "@id": "chi:independentChemistPharmacistDualSignVerified", "@type": "xsd:boolean" },
+    "dispensarySolenoidCleared": { "@id": "chi:dispensarySolenoidCleared", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "chi:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:chi:intent:pharma-assay-audit-2026-412",
+  "type": "chi:DualAssayPharmacopoeiaAndColdChainAuditIntent",
+  "intentName": "DualAssayPharmacopoeiaAndColdChainAuditIntent",
+  "pharmaLotId": "chi-open-insulin-lot-412",
+  "nominalConcentrationUgPerMl": 100000,
+  "observedConcentrationUgPerMl": 100850,
+  "dosageToleranceMaxBp": 85,
+  "hplcGcMsPurityMinBp": 9972,
+  "endotoxinMaxMeuPerMl": 140,
+  "observedColdChainTempMk": 276250,
+  "independentChemistPharmacistDualSignVerified": true,
+  "dispensarySolenoidCleared": true,
+  "issuedEpochSec": 1796962800
+}
+```

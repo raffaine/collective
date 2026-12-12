@@ -4,6 +4,16 @@ This log records why architectural changes were made across versions of `SCN-CHI
 
 ---
 
+## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Zero-LLM Triage, Non-Custodial `R0` Charts & Assay-Gated Pharmacopoeia
+* **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `chi_paramedic` documents, launching **Wave F** (`Chi`, `Upsilon`, `Phi`).
+* **Key Architectural Additions Recorded in `v3.5`:**
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §4):** Added `@vocab: null` 64-bit integer SI classes `ZeroLlmTriageAndNonCustodialChartLedgerV50` and `AssayGatedPharmacopoeiaAndApothecaryLedgerV50`, validated by `chi:ClinicalTriageAndPharmacopoeiaShape` (`zeroLlmDeterministicTriageVerified == true`, `traumaDispatchLatencyMaxMs <= 500`, `clinicCustodyOfPersonalMedicalDataForbidden == true`, `domesticCareTokenMinting == 0`, `carceralPoliceDispatchBanned == true`, `hplcGcMsPurityMinBp >= 9950`, `dosageToleranceMaxBp <= 200`, `endotoxinMaxMeuPerMl <= 500`, `observedColdChainTempMk` $\in [275150, 277150]$, `endocrineDisruptorPfasParabenPhthalateMg == 0`, `economicEuthanasiaBanned == true`).
+  2. **Closed-World Semantic Intents (`02_semantic_intents.md` §5):** Added `ZeroLlmTriageAndPocketDriveHandoverAuditIntent` and `DualAssayPharmacopoeiaAndColdChainAuditIntent` with zero floats (`floats == []`).
+  3. **Offline Console & Clinical Governance Math (`03_ui_ux_and_lenses.md` §4, `04_governance_models.md` §5):** Specified `/l6/chi/clinical-dispensary-console` alongside exact 64-bit integer ceiling-division dosage tolerance (`<= 200 bp`) & purity (`>= 9,950 bp`) gates, deterministic `< 500 ms` Zero-LLM dispatch budget (`205 ms`), and the `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` constitutional invariant.
+  4. **Executable BPMN 2.0, Hardware BOM, Québec Carapace & Field Runbooks (`05_bpmn_workflows.md` §7, `06_layer7_providers_and_apis.md` §5–§7):** Added `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`), the Stage I trauma/clinic/dispensary hardware BOM, the Québec (`FR-CA`) clinical & harm-reduction carapace (`LSSSS`/`RAMQ`, `CMQ`/`OIIQ`/`OPQ`, `P-38.001` / `C.c.Q. art. 11–25`, *CACTUS*/*SIS*, `LRSSS`/`Loi 25`), and six real-world medical runbooks (`MED-01`..`MED-06`).
+
+---
+
 ## `v3.4` (2026-12-10) — Biome Surface Sprints 2, 4 & 5 (`BIOME-12`, `BIOME-08`, `NBIOME-10`/`11`): *UBS Fluvial*, `40 °C+` Cold-Chain & High-Altitude/Polar Clinical Specs
 * **What Changed:** Added the compact `BiomeAdaptationProfileV50` surface extensions `FluvialTropicalClinicAndAncestralParityIntent` (`BIOME-12` × `NBIOME-01`), `DrylandExtremeHeatClinicalColdChainIntent` (`BIOME-08` × `NBIOME-03`/`04`), and `HighAltitudeHypoxiaAndColdClinicalIntent` (`NBIOME-10`/`11` solar oxygen concentrators, Gamow bags, frostbite rewarming & `-40 °C` freeze-protected vaccine packs) across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md).
 

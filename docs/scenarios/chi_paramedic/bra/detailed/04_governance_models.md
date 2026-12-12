@@ -67,3 +67,35 @@ Quando um `ChiZeroLlmTraumaPrimaryAndPeerRespiteClinicNode` ou `ChiAssayGatedPha
 | **Portão 4: Arquivamento de Proveniência da Farmacopeia Aberta e Exportação Portátil `BBS+`** | Monografias validadas de síntese `HPLC`/`GC-MS` são arquivadas nas **Três Bibliotecas Soberanas**, e clínicos/químicos exportam credenciais portáteis `BBS+` (`Cenário Capa`). |
 | **Portão 5: Liquidação a Zero no Livro-Contábil Termodinâmico de Camada 3 e Liberação de Fronteira** | Todos os saldos de `BCC` e $\lambda_{\mathrm{ERC}}$ de Camada 3 liquidam a `0` no Livro-Contábil (`domesticCareTokenMinting == 0`), liberando a `EnvelopingBoundaryLeaseV50` `priority: 999`. |
 | **Portão 6: Desmontagem do Gateway Hospitalar `HL7/FHIR` de Camada 7 e Zeroização `< 100 ms` do `col-kmsd`** | Todos os soquetes externos hospitalares/GPO fecham ($\Phi_t = 0$), e o `col-kmsd` zera as chaves de enclave de hardware em `< 100 ms`. |
+
+---
+
+## 5. Provas Inteiras de Pureza Analítica, Latência Zero-LLM e Soberania Não-Custodial `v3.5`
+
+Todos os portões de liberação farmacêutica, orçamentos de despacho emergencial e fronteiras de privacidade clínica do `Scenario Chi` executam em aritmética inteira exata de 64 bits com sinal (`0` floats).
+
+### 5.1 Portão Inteiro de Tolerância de Dosagem e Pureza Analítica (`>= 9.950 bp`, `<= 200 bp`)
+
+Seja $C_{\text{nom}}$ (`nominalConcentrationUgPerMl`) a concentração-alvo de princípio ativo em $\mu\text{g/mL}$ inteiros e $C_{\text{obs}}$ (`observedConcentrationUgPerMl`) a leitura medida por `HPLC`/`GC-MS`. A variância de dose usa divisão inteira por teto para que nenhum arredondamento oculte desvios:
+
+$$\Delta C_{\text{bp}} = \left\lceil \frac{|C_{\text{obs}} - C_{\text{nom}}| \times 10\,000}{C_{\text{nom}}} \right\rceil \le 200 \quad \wedge \quad P_{\text{bp}} \ge 9\,950 \quad \wedge \quad T_{\text{mK}} \in [275\,150,\, 277\,150]$$
+
+**Verificação Aplicada (`chi-open-insulin-lot-412`):**
+- $C_{\text{nom}} = 100\,000\,\mu\text{g/mL}$, $C_{\text{obs}} = 100\,850\,\mu\text{g/mL} \implies |C_{\text{obs}} - C_{\text{nom}}| = 850\,\mu\text{g/mL}$.
+- Variância: $\lceil 8\,500\,000 / 100\,000 \rceil = 85\text{ bp} \le 200\text{ bp}$.
+- Pureza: $P_{\text{bp}} = 9\,972\text{ bp} \ge 9\,950\text{ bp}$; endotoxina $140 \le 500\text{ mEU/mL}$; cadeia fria $276\,250\text{ mK} \in [275\,150,\, 277\,150]\text{ mK}$.
+- Resultado: **APROVADO** — coassinatura de químico + farmacêutico libera o solenoide. Qualquer leitura em $278\,400\text{ mK}$ trava o armário e envia o lote à pirólise do `Scenario Mu` (`material_id = 99`, `MED-02`).
+
+### 5.2 Orçamento Determinístico `< 500 ms` de Despacho Emergencial Zero-LLM
+
+Sejam $t_{\text{cord}}$, $t_{\text{mesh}}$ e $t_{\text{pager}}$ as latências determinísticas máximas de hardware/firmware ao longo do cordão vermelho (`0` etapas de inferência LLM):
+
+$$T_{\text{dispatch}} = t_{\text{cord}} + t_{\text{mesh}} + t_{\text{pager}} = 42 + 68 + 95 = 205\text{ ms} \le 500\text{ ms}$$
+
+### 5.3 Invariante de Soberania Médica `R0` Não-Custodial e Antimanicomial (`SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH`)
+
+A Camada 4 impõe uma trava tripla incondicional em todos os fluxos clínicos, de saúde mental, overdose e veterinária:
+
+$$\text{clinicCustodyOfPersonalMedicalDataForbidden} \equiv \text{true} \;\wedge\; \text{carceralPoliceDispatchBanned} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0$$
+
+Qualquer esquema ou fluxo que tente reter prontuários pessoais no disco da clínica, acionar polícia armada para saúde mental/overdose ou cobrar tokens falha imediatamente com `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` (`MED-03`, `MED-05`).

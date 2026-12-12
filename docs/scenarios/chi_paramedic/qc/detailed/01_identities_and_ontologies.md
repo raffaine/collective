@@ -471,3 +471,167 @@ En complément des preuves mathématiques du Volume compagnon Couche 6 ([Chapitr
 | **Étape 4 : Ratification par groupe de travail sous $V_i(t) = 1 + R_i(t)$ et épinglage `Context_CID`** | Ratifié par le groupe de travail clinique et pharmacopée ($N_s > R_i(t) + 2$, couplé à la vérification sécurité `Kappa T3`) et épinglé hors ligne dans les **Trois Bibliothèques Souveraines**. |
 | **Étape 5 : Compilation descendante, Équilibre dormant (« L'Asymptote $\TeX$ ») et décompilation de dérive** | Compile dans `col-execd`. Si une cassette d'insuline subit une excursion à `281 150 mK` ($8,0\,^\circ\mathrm{C}$) ou approche `273 150 mK` ($0,0\,^\circ\mathrm{C}$), `col-execd` verrouille immédiatement le solénoïde de délivrance (Blocage dur Niveau 3) et décompile le journal en un **Diff sémantique visuel Couche 6**. Les protocoles ACLS et médicaments essentiels matures entrent en **Équilibre dormant (« L'Asymptote $\TeX$ »)**. |
 | **Étape 6 : Classement thermodynamique stigmergique et alias `@context` non cassant** | Classe les voies de synthèse et d'extraction selon le rendement de pureté et la tenue thermique entre nœuds pairs, retirant les anciens champs sans rupture via `@context`. |
+
+---
+
+## 4. Ontologies en Monde Fermé et Validation SHACL `v3.5` (`ZeroLlmTriageAndNonCustodialChartLedgerV50` & `AssayGatedPharmacopoeiaAndApothecaryLedgerV50`)
+
+Pour verrouiller le secours Zéro-LLM `< 500 ms`, les dossiers cliniques non dépositaires sur clé de poche `R0`, le répit non carcéral *Lumière Douce*, l'analyse anonyme de substances et la pharmacopée `HPLC`/`GC-MS` `>= 9 950 bp` en garanties entières de monde fermé, le `Scenario Chi` (`v3.5`) définit deux classes du Grand Livre Thermodynamique `@vocab: null` validées par une forme SHACL unifiée.
+
+### 4.1 `ZeroLlmTriageAndNonCustodialChartLedgerV50` (JSON-LD, Monde Fermé)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://w3id.org/collective/v1/chi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "clinicNodeId": { "@id": "chi:clinicNodeId", "@type": "xsd:string" },
+    "zeroLlmDeterministicTriageVerified": { "@id": "chi:zeroLlmDeterministicTriageVerified", "@type": "xsd:boolean" },
+    "traumaDispatchLatencyMaxMs": { "@id": "chi:traumaDispatchLatencyMaxMs", "@type": "xsd:integer" },
+    "bedsideArrivalTargetMaxSec": { "@id": "chi:bedsideArrivalTargetMaxSec", "@type": "xsd:integer" },
+    "clinicCustodyOfPersonalMedicalDataForbidden": { "@id": "chi:clinicCustodyOfPersonalMedicalDataForbidden", "@type": "xsd:boolean" },
+    "localFirstPersonalDrivePrimaryCustodyVerified": { "@id": "chi:localFirstPersonalDrivePrimaryCustodyVerified", "@type": "xsd:boolean" },
+    "domesticCareTokenMinting": { "@id": "chi:domesticCareTokenMinting", "@type": "xsd:integer" },
+    "carceralPoliceDispatchBanned": { "@id": "chi:carceralPoliceDispatchBanned", "@type": "xsd:boolean" },
+    "unlockedPeerRespiteSuiteAvailable": { "@id": "chi:unlockedPeerRespiteSuiteAvailable", "@type": "xsd:boolean" },
+    "r0PsychiatricAdvanceDirectiveHonored": { "@id": "chi:r0PsychiatricAdvanceDirectiveHonored", "@type": "xsd:boolean" },
+    "recordedEpochSec": { "@id": "chi:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:chi:clinic:audit-2026-q4-077",
+  "type": "chi:ZeroLlmTriageAndNonCustodialChartLedgerV50",
+  "clinicNodeId": "chi-sanctuary-clinic-west-077",
+  "zeroLlmDeterministicTriageVerified": true,
+  "traumaDispatchLatencyMaxMs": 205,
+  "bedsideArrivalTargetMaxSec": 145,
+  "clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "localFirstPersonalDrivePrimaryCustodyVerified": true,
+  "domesticCareTokenMinting": 0,
+  "carceralPoliceDispatchBanned": true,
+  "unlockedPeerRespiteSuiteAvailable": true,
+  "r0PsychiatricAdvanceDirectiveHonored": true,
+  "recordedEpochSec": 1796961600
+}
+```
+
+### 4.2 `AssayGatedPharmacopoeiaAndApothecaryLedgerV50` (JSON-LD, Monde Fermé)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://w3id.org/collective/v1/chi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "pharmaLotId": { "@id": "chi:pharmaLotId", "@type": "xsd:string" },
+    "hplcGcMsPurityMinBp": { "@id": "chi:hplcGcMsPurityMinBp", "@type": "xsd:integer" },
+    "dosageToleranceMaxBp": { "@id": "chi:dosageToleranceMaxBp", "@type": "xsd:integer" },
+    "endotoxinMaxMeuPerMl": { "@id": "chi:endotoxinMaxMeuPerMl", "@type": "xsd:integer" },
+    "coldChainTempMinMk": { "@id": "chi:coldChainTempMinMk", "@type": "xsd:integer" },
+    "coldChainTempMaxMk": { "@id": "chi:coldChainTempMaxMk", "@type": "xsd:integer" },
+    "observedColdChainTempMk": { "@id": "chi:observedColdChainTempMk", "@type": "xsd:integer" },
+    "independentChemistPharmacistDualSignVerified": { "@id": "chi:independentChemistPharmacistDualSignVerified", "@type": "xsd:boolean" },
+    "endocrineDisruptorPfasParabenPhthalateMg": { "@id": "chi:endocrineDisruptorPfasParabenPhthalateMg", "@type": "xsd:integer" },
+    "harmReductionDrugCheckingEnabled": { "@id": "chi:harmReductionDrugCheckingEnabled", "@type": "xsd:boolean" },
+    "economicEuthanasiaBanned": { "@id": "chi:economicEuthanasiaBanned", "@type": "xsd:boolean" },
+    "recordedEpochSec": { "@id": "chi:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:chi:pharma:lot-2026-q4-412",
+  "type": "chi:AssayGatedPharmacopoeiaAndApothecaryLedgerV50",
+  "pharmaLotId": "chi-open-insulin-lot-412",
+  "hplcGcMsPurityMinBp": 9972,
+  "dosageToleranceMaxBp": 85,
+  "endotoxinMaxMeuPerMl": 140,
+  "coldChainTempMinMk": 275150,
+  "coldChainTempMaxMk": 277150,
+  "observedColdChainTempMk": 276250,
+  "independentChemistPharmacistDualSignVerified": true,
+  "endocrineDisruptorPfasParabenPhthalateMg": 0,
+  "harmReductionDrugCheckingEnabled": true,
+  "economicEuthanasiaBanned": true,
+  "recordedEpochSec": 1796962200
+}
+```
+
+### 4.3 Forme de Validation SHACL Unifiée (`chi:ClinicalTriageAndPharmacopoeiaShape`)
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix chi: <https://w3id.org/collective/v1/chi#> .
+
+chi:ClinicalTriageAndPharmacopoeiaShape
+    a sh:NodeShape ;
+    sh:targetClass chi:ZeroLlmTriageAndNonCustodialChartLedgerV50 ,
+                   chi:AssayGatedPharmacopoeiaAndApothecaryLedgerV50 ;
+    sh:property [
+        sh:path chi:zeroLlmDeterministicTriageVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Le triage clinique d'urgence doit rester 100 % déterministe Zéro-LLM."
+    ] ;
+    sh:property [
+        sh:path chi:traumaDispatchLatencyMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 500 ;
+        sh:message "La latence de répartition trauma/surdose doit être <= 500 ms."
+    ] ;
+    sh:property [
+        sh:path chi:clinicCustodyOfPersonalMedicalDataForbidden ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH : La clinique ne doit jamais détenir les dossiers médicaux personnels."
+    ] ;
+    sh:property [
+        sh:path chi:domesticCareTokenMinting ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Tout soin clinique, de répit et vétérinaire communautaire doit émettre 0 jeton."
+    ] ;
+    sh:property [
+        sh:path chi:carceralPoliceDispatchBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH : L'envoi policier pour santé mentale ou surdose est interdit."
+    ] ;
+    sh:property [
+        sh:path chi:hplcGcMsPurityMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 9950 ;
+        sh:message "La pureté pharmaceutique préparée doit être >= 9950 bp (99,50 %) par double HPLC/GC-MS."
+    ] ;
+    sh:property [
+        sh:path chi:dosageToleranceMaxBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 200 ;
+        sh:message "L'écart de concentration active doit rester <= 200 bp (2,00 %)."
+    ] ;
+    sh:property [
+        sh:path chi:endotoxinMaxMeuPerMl ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 500 ;
+        sh:message "Le taux d'endotoxines stériles doit être <= 500 mEU/mL."
+    ] ;
+    sh:property [
+        sh:path chi:observedColdChainTempMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 275150 ;
+        sh:maxInclusive 277150 ;
+        sh:message "Les produits de chaîne du froid doivent rester strictement dans [275150, 277150] mK (2,0-4,0 C)."
+    ] ;
+    sh:property [
+        sh:path chi:endocrineDisruptorPfasParabenPhthalateMg ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Zéro PFAS, parabène ou phtalate n'est toléré dans l'hygiène et la cosmétique d'apothicaire."
+    ] ;
+    sh:property [
+        sh:path chi:economicEuthanasiaBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Le sanctuaire vétérinaire Wildkin interdit strictement l'euthanasie économique."
+    ] .
+```

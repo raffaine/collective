@@ -103,3 +103,39 @@ Toutes les trames restent strictement en entiers 64 bits SI / points de base (`m
 |  [ Tirer cordon rouge medic <180 s ]  [ Prendre trousse hygiene gratuite ]   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Hors Ligne Clinique, Clé de Poche et Dispensaire `v3.5` (`/l6/chi/clinical-dispensary-console`)
+
+Conçue comme terminal E-Ink/HTML5 calme sans scintillement (`0 Hz`) pour salles d'examen, suites de répit *Lumière Douce* et dispensaires verrouillés par analyse, `/l6/chi/clinical-dispensary-console` réunit triage Zéro-LLM `< 500 ms`, remise de dossier sur clé `R0` avec effacement RAM et libération solénoïde `HPLC`/`GC-MS`.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/chi/clinical-dispensary-console        [E-INK HORS LIGNE | SI ENTIER]    |
++------------------------------------------------------------------------------+
+| DOMAINE A : TRIAGE ZERO-LLM, DOSSIER R0 NON DEPOSITAIRE & LUMIERE DOUCE      |
+|  Clinique : chi-sanctuary-clinic-west-077                                    |
+|  Triage   : zeroLlmDeterministicTriageVerified = TRUE (205 ms <= 500 ms OK)  |
+|  Arrivee  : 145 s (<= 180 s OK) | Police : INTERDITE | Jetons de Soin : 0    |
+|  Cle R0   : clinicCustodyOfPersonalMedicalDataForbidden = TRUE [RAM EFFACEE] |
+|  Repit    : unlockedPeerRespiteSuiteAvailable = TRUE | Directive R0 : ACTIVE |
+|  Classe   : ZeroLlmTriageAndNonCustodialChartLedgerV50                       |
++------------------------------------------------------------------------------+
+| DOMAINE B : PHARMACOPEE PAR ANALYSE, CHAINE DU FROID & REDUCTION DES MEFAITS |
+|  Lot ID   : chi-open-insulin-lot-412   Double Signature Chim+Pharm : VERIF.  |
+|  Purete   : 9972 bp (>= 9950 bp OK)    Ecart Dose : 85 bp (<= 200 bp OK)     |
+|  Endotox. : 140 mEU/mL (<= 500 OK)     Chaine Froid: 276250 mK [275150..277150]|
+|  Apothic. : 0 mg PFAS/Parabenes/Phtalates | Analyse Anonyme FTIR/GC-MS: OUV. |
+|  Wildkin  : economicEuthanasiaBanned = TRUE | Verrou Solenoide : [OUVERT]    |
+|  Classe   : AssayGatedPharmacopoeiaAndApothecaryLedgerV50                    |
++------------------------------------------------------------------------------+
+| [1] Emettre ZeroLlmTriageAndPocketDriveHandoverAuditIntent [2] Effacer RAM   |
+| [3] Emettre DualAssayPharmacopoeiaAndColdChainAuditIntent  [4] Envoyer Mu 99 |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariants Rigides d'Interface
+- **Chemin Critique Zéro-LLM :** Les alertes trauma, surdose et cardiaques contournent tout modèle de langage et toute dépendance infonuagique (`0` jeton LLM dans la boucle).
+- **Effacement Obligatoire de la RAM en Fin d'Examen :** Éjecter la `LocalFirstR0PersonalPocketDriveV50` du patient remet immédiatement à zéro la RAM volatile et affiche `[RAM EFFACEE]` (`clinicCustodyOfPersonalMedicalDataForbidden == true`).
+- **Verrou Solénoïde du Dispensaire :** Si `hplcGcMsPurityMinBp < 9950`, `dosageToleranceMaxBp > 200` ou si `observedColdChainTempMk` sort de `[275150, 277150] mK`, l'armoire se verrouille matériellement et met en évidence `[4] Envoyer Mu 99` (`MED-02`).
