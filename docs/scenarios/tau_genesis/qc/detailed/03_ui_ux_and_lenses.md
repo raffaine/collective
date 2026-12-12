@@ -217,3 +217,46 @@ Déverrouillée strictement en RAM volatile par la carte NFC personnelle ou le l
 | [ Modifier le sceau ]   [ Détruire un fichier local ]   [ Verrouiller & purger ]  |
 +-----------------------------------------------------------------------------------+
 ```
+
+---
+
+## 7. Lentille 6 : ***Passerelle*** (*Waystation*) — Console d'Adhésion et de Départ Volontaire (`/l6/tau/waystation`, `v3.5`)
+
+Affichée en E-Ink/HTML5 hors ligne exclusivement sur l'appareil `Tau` $R_0$ de la personne, `/l6/tau/waystation` gouverne l'adhésion volontaire au nœud et le départ propre sans stigmate—distinguant explicitement la **Dormance** (pause en restant membre) du **Départ Volontaire** (déliement complet).
+
+```text
++------------------------------------------------------------------------------+
+| /l6/tau/waystation  [PASSERELLE | LENS-TAU-WAYSTATION | R0 SOUVERAIN]        |
++------------------------------------------------------------------------------+
+| NOEUD : watershed-st-laurent-04   ETAT : [ACTIF] -> [DEPART / PAUSE]         |
+|  1. CHOISIR VOTRE VOIE (UNILATERAL - ZERO PERMISSION DE COMITE REQUISE) :    |
+|     ( ) PASSER EN DORMANCE        -> Garde siege B=1, logement et liens R0   |
+|     (X) DEPART VOLONTAIRE         -> Deliement propre (Ns -> Ns - 1)         |
+|     [!] SORTIE SECURITE (0 h)     -> Deliement immediat + relais Refuge      |
++------------------------------------------------------------------------------+
+| ANCRE PRIMAIRE A — EPSILON (AEGIS JURIDIQUE, IMMIGRATION ET FINANCIER)         |
+|  Droits Sortie Divulgues Avant  : TRUE   Decharge Juridique : PRETE A SIGNER |
+|  Evaluation Immigration (R0)    : OK (0 statut inscrit au Grand Livre R1..R5)|
+|  Remboursement Parts Volontaires: 250000 cents (100 % | Penalite : 0 cent)   |
+|  Plancher Liquidite Sortie Omega: 1850 bp (>= 1500 bp VERIFIE)               |
+|  Dossier Destination            : [SISTER_NODE_MIGRATION | LAYER_7_RECEIPT]  |
++------------------------------------------------------------------------------+
+| ANCRE PRIMAIRE B — PI (AGORA CAPACITES, CLES ET QUORUM)                      |
+|  Roles Actifs / Parts FROST     : 2 roles -> Rotation auto <= 72 h (0 gene)  |
+|  Outils Empruntes (Alpha/Beta)  : 1 retour ok | Quorum Ns : 42 -> 41         |
++------------------------------------------------------------------------------+
+| BALAYAGE PROPRE DES 25 SCENARIOS (TAU R0 INTACT)                             |
+|  Cle R0, Animaux (Wildkin), Kits: 100 % PORTATIFS | Valve R0->R1 : FERMEE    |
+|  BBS+ Guildmark & Sante Chi     : EXPORTES        | Dette BCC : 0            |
+|  Amities Kindred a Distance     : PRESERVEES      | Liste Noire Rho: INTERD. |
+|  Classe : StewardNodeCovenantAndDepartureLedgerV50                           |
++------------------------------------------------------------------------------+
+| [1] Emettre StewardNodeJoiningCovenantIntent                                 |
+| [2] Emettre StewardVoluntaryDepartureAndUnbindingIntent [3] Mode Dormance    |
++------------------------------------------------------------------------------+
+```
+
+### 7.1 Invariants Rigides d'Interface
+- **Zéro Écran de Culpabilisation ni Interrogatoire de Sortie :** Déclencher un Départ ne demande jamais *« Pourquoi partez-vous ? »* et n'impose aucune entrevue de sortie ; tout retour demeure facultatif et ne bloque jamais le déliement.
+- **Droits de Sortie en Page 1 Avant l'Adhésion :** Sur l'onglet d'Adhésion, le bouton d'engagement reste désactivé tant que les Droits de Sortie `Epsilon` et le plancher de liquidité `Omega` n'ont pas été présentés.
+- **Sortie de Sécurité Urgente en Un Geste (`0 h`) :** Toujours accessible sans sous-menu ; révoque immédiatement les clés locales, produit l'avis statutaire `C.c.Q. art. 1974` et active le soutien *Refuge* (`Upsilon`, `WAY-04`).

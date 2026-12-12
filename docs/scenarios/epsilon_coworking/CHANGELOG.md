@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-EPS
 
 ---
 
+## `v3.5.1` (2026-12-11) — ***Waystation*** (*Passarela* / *Passerelle*, `/l6/tau/waystation`) Primary Legal, Immigration-Risk & Equity Unbinding Anchor
+* **What Changed:** Added Section 9 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Epsilon` (*Aegis*) as the primary legal, $R_0$-private immigration-risk assessment (`WAY-07`, `SAFE_IMMIGRATION_CARAPACE_PATH`, `immigrationStatusNeverStoredInR2Ledger == true`), Page-1 Exit Rights disclosure, statutory resignation/safety release (`C.c.Q. art. 1974.1`), and zero-forfeiture equity refund anchor for **`Scenario Tau`'s *Waystation* (*Passarela* / *Passerelle*)** lens.
+
+---
+
 ## `v3.5` (2026-12-10) — ***Aegis*** (*Égide*, `/l6/epsilon/aegis`) Universal 25-Scenario Layer 7 Carapace Bootstrapping Engine, 7 Statutory Shells (`SHELL-01`..`SHELL-07`), Legal/Admin Steward Guild & `SHELL-07` Firewall Runbooks (`CrossScenarioCarapaceBootstrapMontageV50`)
 * **What Changed:** Elevated `Scenario Epsilon` across all 24 tri-locale files (`README.md`, `bra/README.md`, `qc/README.md`, and all 7 `detailed/`, `bra/detailed/`, and `qc/detailed/` modules) to serve as the **universal Layer 7 carapace bootstrapping spine for all 25 scenarios**, where licensed cooperative lawyers (`OAB`/`Barreau du Québec`/State Bar), notaries, CPAs (`CRC`/`CPA Québec`), paralegals, and cooperative administrators perform the actual statutory labor while keeping operational nodes completely free of fiat and corporate bureaucracy.
 * **Key Architectural Upgrades Recorded in `v3.5`:**

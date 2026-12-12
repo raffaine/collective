@@ -78,3 +78,28 @@ Many incoming Pathway 1 and Pathway 2 stewards—whether receiving external disa
 | **4. Stolen or Confiscated Phone / Laptop** | Because ***Inner Eye*** / ***Threshold*** persists `0` bytes on mobile flash, the stolen device yields zero personal vaults; `3-of-5` Shamir friends rotate keys in `< 15 min` and revoke active shares. | `zeroCommonsIndexingOfR0VaultVerified == true`. |
 | **5. Social Pressure to Collectivize Savings or Heirloom Tools** | Constitutional hard block prevents any node workflow from accepting involuntary asset surrender or tying personal fiat to extra votes (`Scenario Omega` *Horizon Path* anti-cult lock). | `r0PersonalFiatCustodyByCollectiveForbidden == true`. |
 | **6. Clean Voluntary Exit Back to Layer 7** | Departing resident keeps `100%` of `R0` pocket drive, assistive gear, heirlooms, companion animals, and Free-Pass buffer with zero exit tax or shunning. | `indenturedServitudeAndFinancialLockInBanned == true`. |
+
+---
+
+## 5. ***Waystation*** Québec (`FR-CA`) Statutory Carapace — Immigration-Safe Enrollment, Cooperative Resignation & Urgent Safety Release (`v3.5`)
+
+Paired with `Scenario Epsilon` (*Aegis*), ***Waystation*** bridges arrival and departure safely into Québec and Canadian statutory frameworks:
+
+1. **Immigration-Safe Assessment & Non-Exposure (`IRCC`, `MIFI` & *Registraire des entreprises — REQ*):** Before registering a joining resident as a formal co-op director, officer, or compensated worker, `Epsilon` performs a confidential $R_0$-only immigration screening (`immigrationRiskAssessmentCompleted == true`, `immigrationStatusNeverStoredInR2Ledger == true`). Residents on closed work permits, study-permit hour limits, asylum claims, or precarious status are routed onto `SAFE_IMMIGRATION_CARAPACE_PATH`—holding full internal civic dignity without triggering public `REQ` director disclosures or unauthorized-work violations. On departure, `Epsilon` flags statutory `IRCC`/`MIFI` address-update windows and proof-of-presence documentation before releasing housing/co-op ties.
+2. **Cooperative Resignation & Fair-Value Share Refund (*Loi sur les coopératives*, `RLRQ, c. C-67.2`, art. 55–57 & *Loi sur les compagnies*, Partie III):** Unilateral departure generates a compliant written resignation and triggers 100% return of qualifying/preferred voluntary shares from the `Omega` `>= 1500 bp` exit liquidity reserve (`zeroExitPenaltyOrForfeitureVerified == true`).
+3. **Urgent Safety Lease Termination (`C.c.Q. art. 1974.1` & *Tribunal administratif du logement — TAL*):** When `urgentSafetyImmediateExit == true` (`0 h`), *Aegis* prepares the statutory `C.c.Q. art. 1974.1` notice (domestic or sexual violence safety lease termination) and protects the departing person's privacy and immediate shelter handoff (`Upsilon` *Refuge*).
+4. **Post-Departure Personal Data Erasure (*Loi 25*):** Departing stewards exercise full *Loi 25* de-indexing across local `Epsilon` administrative records while retaining encrypted `R0` copies of all tax/legal receipts.
+
+---
+
+## 6. Seven Real-World Arrival & Departure Runbooks (`WAY-01`..`WAY-07`)
+
+| Code | Field Trigger | Deterministic Protocol Response |
+| :--- | :--- | :--- |
+| **`WAY-01`** | **Exhausted or Grieving Steward Clicks Departure** | *Waystation* presents the explicit **Dormancy vs. Departure Fork** (`dormancyDistinctFromDepartureEnforced == true`)—allowing a guilt-free sabbatical (`DORMANT_MEMBER`, keeping $B=1$ seat and home) if they actually want to stay, or proceeding cleanly if truly departing. |
+| **`WAY-02`** | **Departing Steward Holds `FROST` Multisig Share or Critical Workshop Keys** | `Pi` automatically executes key/quorum rotation and role handover within `<= 72 h` (`keyAndCustodyGraceRolloverMaxHours <= 72`)—zero hostage-taking or guilt-tripping over being "the only person with the key." |
+| **`WAY-03`** | **One Partner Leaves a Shared Dwelling While the Other Stays** | `Xi`/`Zeta`/`Omicron` *Kindred* unbinds the departing steward's membership and liability cleanly without evicting the staying partner, confiscating personal belongings, or inspecting Track-2 `R0_INTERIOR_DARK` interiors. |
+| **`WAY-04`** | **Urgent Personal-Safety Departure (`0 h` Fast-Path)** | Single tap triggers immediate `0 h` unbinding, `Rho` key rotation, `Epsilon` `C.c.Q. art. 1974.1`/protective statutory lease release, and warm handoff to `Upsilon` *Refuge*—zero waiting period or notice to the alleged aggressor. |
+| **`WAY-05`** | **Bioregional Migration to a Sister Node** | `Epsilon` emits a portable **Sister-Node Migration Packet** alongside `Kappa` `BBS+` *Guildmark* credentials, encrypted `Chi` health records, and `Omicron` *Kindred* cross-node friendship anchors so moving never erases chosen friendships. |
+| **`WAY-06`** | **Clean Return to Layer 7 Legacy Life** | Zero exit interrogation or shaming; `100%` refund of voluntary equity backed by `Omega`'s `>= 1500 bp` floor; signed `Epsilon` liability-release receipt; optional `Iota` `< 60 s` Blind Hydropulper disposal; `zeroRetaliatoryDepartureBlacklistVerified == true`. |
+| **`WAY-07`** | **Steward Has Visa, Permit, Asylum, or Undocumented Immigration Constraints (Arrival or Departure)** | `Epsilon` runs a confidential $R_0$-private assessment (`immigrationStatusNeverStoredInR2Ledger == true`). On arrival, routes onto `SAFE_IMMIGRATION_CARAPACE_PATH` (full internal voice, zero public `REQ`/tax/unauthorized-work exposure). On departure, coordinates `IRCC`/`MIFI`/`PF-Migra` address windows and residency-proof continuity before closing Layer 7 records. |

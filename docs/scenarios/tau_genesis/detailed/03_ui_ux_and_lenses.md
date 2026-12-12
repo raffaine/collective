@@ -229,3 +229,46 @@ Unlocked strictly in volatile RAM by tapping the member's personal NFC token or 
 | [ Edit Continuity Seal ]   [ Shred Selected Local File ]   [ Lock & Wipe RAM ]    |
 +-----------------------------------------------------------------------------------+
 ```
+
+---
+
+## 7. Lens 6: ***Waystation*** — Steward Joining & Voluntary Departure Console (`/l6/tau/waystation`, `v3.5`)
+
+Rendered as an offline-first E-Ink/HTML5 surface hosted strictly on the Steward's own `Tau` $R_0$ device, `/l6/tau/waystation` governs both voluntary node enrollment and clean, stigma-free departure—explicitly separating **Dormancy** (pausing while staying) from **Voluntary Departure** (unbinding cleanly).
+
+```text
++------------------------------------------------------------------------------+
+| /l6/tau/waystation  [WAYSTATION | LENS-TAU-WAYSTATION | R0 SOVEREIGN]        |
++------------------------------------------------------------------------------+
+| NODE: watershed-st-laurent-node-04   STATE: [ACTIVE] -> [DEPARTURE / PAUSE]  |
+|  1. CHOOSE YOUR PATH (UNILATERAL - ZERO COMMITTEE PERMISSION REQUIRED):      |
+|     ( ) STEP BACK INTO DORMANCY   -> Keep B=1 seat, housing & R0 ties        |
+|     (X) VOLUNTARY DEPARTURE       -> Clean unbinding (Ns -> Ns - 1)          |
+|     [!] URGENT SAFETY EXIT (0 h)  -> Immediate unbind + Refuge handoff       |
++------------------------------------------------------------------------------+
+| PRIMARY ANCHOR A — EPSILON (AEGIS LEGAL, IMMIGRATION & EQUITY UNBINDING)       |
+|  Exit Rights Disclosed Pre-Join : TRUE   Liability Release : READY TO SIGN   |
+|  Immigration Assessment (R0)    : PASSED (0 status stored in R1..R5 ledger)  |
+|  Voluntary Equity Refund        : 250000 cents (100% | Penalty: 0 cents)     |
+|  Omega Exit Liquidity Floor     : 1850 bp (>= 1500 bp VERIFIED)              |
+|  Destination Packet             : [SISTER_NODE_MIGRATION | LAYER_7_RECEIPT]  |
++------------------------------------------------------------------------------+
+| PRIMARY ANCHOR B — PI (AGORA CAPACITIES, KEYS & QUORUM ROLLOVER)             |
+|  Active Roles / FROST Shares    : 2 roles -> Auto-rollover <= 72 h (0 guilt) |
+|  Borrowed Tools (Alpha/Beta)    : 1 return logged | Quorum Ns: 42 -> 41      |
++------------------------------------------------------------------------------+
+| 25-SCENARIO CLEAN SWEEP (TAU R0 INTACT)                                      |
+|  R0 Drive, Pets (Wildkin) & Kits: 100% PORTABLE | R0->R1 Valve: SNAP CLOSED  |
+|  BBS+ Guildmark & Chi Health    : EXPORTED      | BCC Debt Clawback: 0       |
+|  Kindred Friendships Across Move: PRESERVED     | Rho Blacklist: FORBIDDEN   |
+|  Class: StewardNodeCovenantAndDepartureLedgerV50                             |
++------------------------------------------------------------------------------+
+| [1] Emit StewardNodeJoiningCovenantIntent                                    |
+| [2] Emit StewardVoluntaryDepartureAndUnbindingIntent   [3] Switch to Dormant |
++------------------------------------------------------------------------------+
+```
+
+### 7.1 Hard UI Invariants
+- **No "Guilt Screen" or Exit Interrogation:** Clicking Departure never prompts *"Why are you leaving?"* or requires an assembly exit interview; optional feedback is strictly opt-in and never blocks unbinding.
+- **Page-1 Exit Rights Before Enrollment:** On the Joining tab, the "Join Node" button remains disabled until the plain-language `Epsilon` Exit Rights & `Omega` liquidity floor summary is displayed upfront.
+- **One-Tap Urgent Safety Exit (`0 h`):** Always visible without navigating nested menus; immediately revokes local keys, emits `C.c.Q. art. 1974`/statutory safety lease release, and opens `Upsilon` *Refuge* support (`WAY-04`).

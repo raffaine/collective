@@ -4,6 +4,15 @@ This log records why architectural changes were made across versions of `SCN-TAU
 
 ---
 
+## `v3.5.1` (2026-12-11) — ***Waystation*** (*Passarela* / *Passerelle*, `/l6/tau/waystation`, `LENS-TAU-WAYSTATION`): Steward-to-Node Joining, Immigration-Risk Assessment & Clean Voluntary Departure (Distinct From Dormancy)
+* **What Changed:** Added the cross-scenario ***Waystation*** (PT-BR: ***Passarela***; FR-CA: ***Passerelle***) lens anchored on **`Scenario Tau`** with **`Scenario Epsilon`** (*Aegis*) and **`Scenario Pi`** (*Agora*) as primary integration points and a complete 25-scenario arrival/departure sweep across all 24 tri-locale `tau_genesis` docs, `epsilon_coworking` READMEs, `pi_guild` READMEs, `docs/03_SCENARIOS.md`, and `docs/SCENARIO_BIOMES.md`.
+* **Key Architectural Additions:**
+  1. **Three-State Membership & Non-Hostage Unbinding (`StewardNodeCovenantAndDepartureLedgerV50`, `tau:WaystationArrivalAndDepartureShape`):** Explicitly separates `ACTIVE_STEWARD`, `DORMANT_MEMBER` (*The $\TeX$ Asymptote*), and `VOLUNTARY_DEPARTURE` (`dormancyDistinctFromDepartureEnforced == true`, `unilateralStewardDepartureRightVerified == true`, `zeroExitPenaltyOrForfeitureVerified == true`, `zeroDepartureDebtClawbackVerified == true`, `keyAndCustodyGraceRolloverMaxHours <= 72`, `zeroRetaliatoryDepartureBlacklistVerified == true`, `omegaExitLiquidityFloorBp >= 1500`).
+  2. **$R_0$-Private `Epsilon` Immigration & Legal-Status Risk Assessment (`WAY-07`):** Mandates confidential pre-join and pre-departure immigration screening strictly inside $R_0$ (`immigrationRiskAssessmentCompleted == true`, `immigrationStatusNeverStoredInR2Ledger == true`), routing visa-, permit-, asylum-, or undocumented-constrained residents onto `SAFE_IMMIGRATION_CARAPACE_PATH` without `REQ`/tax/unauthorized-work exposure while protecting `IRCC`/`MIFI`/`PF-Migra` address windows on departure.
+  3. **Intents, Offline Console, Integer Proofs, BPMN 2.0 XML & 7 Runbooks (`WAY-01`..`WAY-07`):** Added `StewardNodeJoiningCovenantIntent`, `StewardVoluntaryDepartureAndUnbindingIntent`, `/l6/tau/waystation` wireframe, exact 64-bit integer quorum unbinding ($N_s \to N_s - 1$) & equity-refund proofs, `TauWaystationArrivalAndDepartureProcess` (`col:zeroFloatVerified="true"`), Québec (`C.c.Q. art. 1974.1`, `RLRQ c. C-67.2`, `Loi 25`, `IRCC`/`MIFI`/`REQ`) carapace, and `WAY-01`..`WAY-07` runbooks.
+
+---
+
 ## `v3.5` (2026-12-10) — Wave A Sovereign Intimate ($R_0$) Architecture (*"The Part of The Collective That Belongs Strictly to You"*): Seven Inviolable Realms, Closed-by-Default Consent Valve & Chosen-Kin Continuity Seal
 * **What Changed:** Elevated `Scenario Tau` across all 24 tri-locale files (`README.md`, `bra/README.md`, `qc/README.md`, and all 7 `detailed/`, `bra/detailed/`, and `qc/detailed/` modules) to formally establish **the Sovereign Intimate ($R_0$)** alongside Day-0 Genesis, completing **100% of Wave A (`Zero` + `Sigma` + `Tau`) at `v3.5` engineering depth**.
 * **Key Architectural Upgrades Recorded in `v3.5`:**

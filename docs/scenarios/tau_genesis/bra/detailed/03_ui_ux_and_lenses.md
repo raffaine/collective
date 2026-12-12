@@ -199,3 +199,46 @@ Desbloqueada estritamente em RAM volátil pelo cartão NFC pessoal ou drive de b
 | [ Editar Selo ]       [ Destruir Arquivo Local ]       [ Trancar e Limpar RAM ]   |
 +-----------------------------------------------------------------------------------+
 ```
+
+---
+
+## 7. Lente 6: ***Passarela*** (*Waystation*) — Console de Ingresso e Partida Voluntária do Zelador (`/l6/tau/waystation`, `v3.5`)
+
+Renderizado como superfície E-Ink/HTML5 offline hospedada estritamente no dispositivo `Tau` $R_0$ da própria pessoa, o `/l6/tau/waystation` governa tanto o ingresso voluntário em um nó quanto a partida limpa e sem estigma—separando explicitamente **Dormência** (pausa com permanência) de **Partida Voluntária** (desvinculação limpa).
+
+```text
++------------------------------------------------------------------------------+
+| /l6/tau/waystation  [PASSARELA | LENS-TAU-WAYSTATION | R0 SOBERANO]          |
++------------------------------------------------------------------------------+
+| NO: watershed-tiete-node-04       ESTADO: [ATIVO] -> [PARTIDA / PAUSA]       |
+|  1. ESCOLHA SEU CAMINHO (UNILATERAL - ZERO PERMISSAO DE COMITE EXIGIDA):     |
+|     ( ) ENTRAR EM DORMENCIA       -> Mantem assento B=1, lar e lacos R0      |
+|     (X) PARTIDA VOLUNTARIA        -> Desvinculacao limpa (Ns -> Ns - 1)      |
+|     [!] SAIDA DE SEGURANCA (0 h)  -> Desvinculo imediato + ponte Refuge      |
++------------------------------------------------------------------------------+
+| ANCORA PRIMARIA A — EPSILON (EGIDE JURIDICO, MIGRATORIO E PATRIMONIAL)         |
+|  Direitos de Saida Pre-Ingresso : TRUE   Quitacao Juridica : PRONTA P/ ASSIN.|
+|  Avaliacao Migratoria (R0)      : OK (0 status gravado no Livro R1..R5)      |
+|  Restituicao de Cota Voluntaria : 250000 centavos (100% | Multa: 0)          |
+|  Piso Liquidez de Saida Omega   : 1850 bp (>= 1500 bp VERIFICADO)            |
+|  Pacote de Destino              : [SISTER_NODE_MIGRATION | LAYER_7_RECEIPT]  |
++------------------------------------------------------------------------------+
+| ANCORA PRIMARIA B — PI (AGORA CAPACIDADES, CHAVES E QUORUM)                  |
+|  Papeis Ativos / Partes FROST   : 2 papeis -> Rotacao auto <= 72 h (0 culpa) |
+|  Ferramentas (Alpha/Beta)       : 1 devolucao ok | Quorum Ns: 42 -> 41       |
++------------------------------------------------------------------------------+
+| VARREDURA LIMPA DOS 25 CENARIOS (TAU R0 INTACTO)                             |
+|  Drive R0, Pets (Wildkin) e Kits: 100% PORTATEIS | Valvula R0->R1: FECHADA   |
+|  BBS+ Guildmark e Saude Chi     : EXPORTADOS     | Divida BCC: 0             |
+|  Amizades Kindred a Distancia   : PRESERVADAS    | Lista Negra Rho: PROIBIDA |
+|  Classe: StewardNodeCovenantAndDepartureLedgerV50                            |
++------------------------------------------------------------------------------+
+| [1] Emitir StewardNodeJoiningCovenantIntent                                  |
+| [2] Emitir StewardVoluntaryDepartureAndUnbindingIntent [3] Modo Dormencia    |
++------------------------------------------------------------------------------+
+```
+
+### 7.1 Invariantes Rígidos de Interface
+- **Zero Tela de Culpa ou Interrogatório de Saída:** Acionar a Partida nunca exibe *"Por que você está indo?"* nem exige entrevista de desligamento; qualquer comentário é estritamente opcional e nunca trava a desvinculação.
+- **Direitos de Saída na Página 1 Antes do Ingresso:** Na aba de Ingresso, o botão de adesão só libera após exibir de forma clara os Direitos de Saída do `Epsilon` e o piso de liquidez do `Omega`.
+- **Saída de Segurança Urgente em Um Toque (`0 h`):** Sempre visível sem menus aninhados; revoga chaves locais de imediato, emite liberação estatutária de segurança e abre apoio *Refuge* (`Upsilon`, `WAY-04`).

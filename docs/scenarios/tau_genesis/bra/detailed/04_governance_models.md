@@ -48,3 +48,36 @@ Todo coletivo saudável depende de um **santuário interior inviolável que pert
    * Viver sozinho, não buscar relacionamentos sexuais/românticos, jantar em silêncio no próprio quarto ou passar fins de semana lendo ou jogando RPG garante **plena igualdade cívica $B=1$**, sem obrigação de socialização constante.
 3. **Paridade de Saída Voluntária Limpa:**
    * Quem decide sair do nó leva **`100%` do seu drive `R0`, lembranças pessoais, equipamentos assistivos, animais companheiros e fundo Passe-Livre**, com `0` multa de saída e zero ostracismo (`Cenário Psi`/`Ômega`).
+
+---
+
+## 5. Provas Inteiras da ***Passarela*** (*Waystation*) — Desvinculação de Quórum, Restituição sem Multa e Dormência vs. Partida (`v3.5`)
+
+Para impedir que zeladores que partiram virem "membros fantasmas" que travam quóruns ou acumulam passivos jurídicos indesejados—e impedir que qualquer nó prenda pessoas por meio de multas de saída ou chantagem de chaves—a ***Passarela*** formaliza três invariantes inteiros exatos de 64 bits (`0` floats).
+
+### 5.1 Prova de Denominador de Quórum na Dormência vs. Partida
+
+Seja $N_s$ o número de zeladores ativos do nó e $Q_{\text{bp}} = 5\,000\text{ bp}$ ($50\%$) um limiar padrão de quórum. Na **Dormência (`DORMANT_MEMBER`)**, o residente permanece na comunidade com $B = 1$ ($10\,000\text{ bp}$) e $R_i(t) \to 0$, preservando moradia e cidadania sem travar decisões. Na **Partida Voluntária (`VOLUNTARY_DEPARTURE`)**, $N_s$ é decrementado atomicamente na desvinculação:
+
+$$N_s' = N_s - 1, \qquad Q_{\text{min}}' = \left\lfloor \frac{N_s' \times Q_{\text{bp}}}{10\,000} \right\rfloor + 1$$
+
+**Exemplo Aplicado ($N_s = 42 \to N_s' = 41$):**
+- Limiar de maioria antes da partida: $\lfloor 42 \times 5\,000 / 10\,000 \rfloor + 1 = 22$ zeladores.
+- Limiar de maioria após a partida: $\lfloor 41 \times 5\,000 / 10\,000 \rfloor + 1 = 21$ zeladores.
+- Resultado: Zero votos fantasmas, zero vínculo jurídico residual no `Epsilon` e zero distorção de quórum.
+
+### 5.2 Prova de Restituição Integral de Cota Voluntária (`omegaExitLiquidityFloorBp >= 1500`)
+
+Seja $E_{\text{vol}}$ (`voluntaryEquityContributionCents`) qualquer cota ou depósito voluntário aportado pelo Zelador sob o `Epsilon`, e seja $L_{\text{bp}}$ (`omegaExitLiquidityFloorBp`) a razão de liquidez do nó frente ao total de cotas resgatáveis $S_{\text{total}}$:
+
+$$L_{\text{bp}} = \left\lfloor \frac{R_{\text{liquid}} \times 10\,000}{S_{\text{total}}} \right\rfloor \ge 1\,500 \quad \wedge \quad E_{\text{refund}} = E_{\text{vol}} - P_{\text{exit}} - D_{\text{BCC}} \equiv E_{\text{vol}} \quad (P_{\text{exit}} = 0,\; D_{\text{BCC}} = 0)$$
+
+**Verificação Aplicada:** Com $S_{\text{total}} = 10\,000\,000$ centavos, $R_{\text{liquid}} = 1\,850\,000$ centavos ($L_{\text{bp}} = 1\,850 \ge 1\,500$) e $E_{\text{vol}} = 250\,000$ centavos: $E_{\text{refund}} = 250\,000$ centavos (`100%`), `exitPenaltyCents = 0`, `bccDebtClawbackCents = 0`.
+
+### 5.3 Invariante de Rotação de Chaves sem Reféns (`SCHEMA_VIOLATION_ANTI_CULT_EXIT_LOCK`)
+
+Seja $T_{\text{roll}}$ (`keyAndCustodyGraceRolloverMaxHours`) o prazo máximo para o `Pi` rotacionar qualquer fragmento multisig `FROST`, chave física ou papel mantido pelo Zelador que parte:
+
+$$T_{\text{roll}} \le 72\text{ h} \quad (\text{partida padrão}) \qquad \text{ou} \qquad T_{\text{roll}} = 0\text{ h} \quad (\text{saída de segurança urgente})$$
+
+Qualquer regra de nó que exija aprovação de comitê para sair, atrase a partida até encontrar substituto humano ou cobre taxa de saída é rejeitada incondicionalmente na Camada 4 com `SCHEMA_VIOLATION_ANTI_CULT_EXIT_LOCK`.

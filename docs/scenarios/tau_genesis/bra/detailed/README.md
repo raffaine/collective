@@ -39,3 +39,16 @@ Este diretório `bra/detailed/` fornece os artefatos completos de engenharia par
 * **Módulos `01` & `02`:** Registram `R0IntimateSovereigntyCharterV50` (7 domínios invioláveis do íntimo), `R0ShareGrantV50`, `R0ChosenKinContinuityDirectiveV50`, a forma SHACL `tau:R0IntimateSanctuaryShape` e intenções JSON-LD `@vocab: null` (`R0ToR1IntimateMembraneIntent`, `R0ChosenKinContinuitySealIntent`).
 * **Módulos `03` & `04`:** Adicionam a visão **Santuário Íntimo $R_0$ & Válvula de Consentimento no *Olho Interior*** (`/l6/tau/hearth-r0`) e o **Teorema do Limite Rígido da Democracia** (`unanimousVoteCannotPierceR0Sanctuary == true`).
 * **Módulos `05` & `06`:** Adicionam BPMN 2.0 XML executável (`TauR0IntimateMembraneAndContinuityProcess`, `col:zeroFloatVerified="true"`), BOM de hardware `R0` Estágio I e 6 manuais de estresse de fronteiras íntimas (incluindo proteção contra apagamento de parentesco escolhido).
+
+---
+
+## 4. Índice de Engenharia da Lente ***Passarela*** (*Waystation*, `LENS-TAU-WAYSTATION`, `/l6/tau/waystation`, `v3.5`)
+
+| Módulo | Seção | Artefatos Canônicos e Invariantes |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `StewardNodeCovenantAndDepartureLedgerV50`, `tau:WaystationArrivalAndDepartureShape` (`unilateralStewardDepartureRightVerified == true`, `dormancyDistinctFromDepartureEnforced == true`, `keyAndCustodyGraceRolloverMaxHours <= 72`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §7 | `StewardNodeJoiningCovenantIntent`, `StewardVoluntaryDepartureAndUnbindingIntent` (`@vocab: null`, SI inteiro 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §7 | Console offline E-Ink/HTML5 `/l6/tau/waystation` para Pacto de Chegada, Bifurcação Dormência vs. Partida, desvinculação `Epsilon`, rotação `Pi` `<= 72 h` e varredura dos 25 cenários |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Matemática inteira 64 bits de desvinculação de quórum ($N_s \to N_s - 1$), restituição patrimonial sem multa (piso `>= 1500 bp`) e provas da máquina de estados Dormência vs. Partida |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `TauWaystationArrivalAndDepartureProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§6 | Carapaça do Québec (`FR-CA`) de Desfiliação Cooperativa, Liberação de Segurança `C.c.Q. art. 1974` e Exclusão `Loi 25` + 6 Runbooks de Chegada e Partida (`WAY-01`..`WAY-06`) |

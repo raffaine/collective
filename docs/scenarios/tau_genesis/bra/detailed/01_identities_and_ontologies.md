@@ -61,3 +61,144 @@ tau:R0IntimateSanctuaryShape a sh:NodeShape ;
     sh:property [ sh:path col:unilateralR0ShareRevocationGuaranteed ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
     sh:property [ sh:path col:chosenKinHeritageErasureBlocked ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
 ```
+
+---
+
+## 4. Ontologia da Lente ***Passarela*** (*Waystation*) de Ingresso e Partida Voluntária (`StewardNodeCovenantAndDepartureLedgerV50`, `v3.5`)
+
+Para garantir uma fronteira estrutural inequívoca entre `ACTIVE_STEWARD`, `DORMANT_MEMBER` (*A Assíntota $\TeX$*) e `VOLUNTARY_DEPARTURE` integrando `Scenario Tau`, `Scenario Epsilon` e `Scenario Pi`, a ***Passarela*** define uma classe de Livro-Contábil em mundo fechado (`@vocab: null`) validada por `tau:WaystationArrivalAndDepartureShape`.
+
+### 4.1 `StewardNodeCovenantAndDepartureLedgerV50` (JSON-LD, Mundo Fechado)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "tau": "https://w3id.org/collective/v1/tau#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "covenantRecordId": { "@id": "tau:covenantRecordId", "@type": "xsd:string" },
+    "nodeId": { "@id": "tau:nodeId", "@type": "xsd:string" },
+    "membershipState": { "@id": "tau:membershipState", "@type": "xsd:string" },
+    "epsilonCarapaceRef": { "@id": "tau:epsilonCarapaceRef", "@type": "xsd:string" },
+    "piCapacityBoardRef": { "@id": "tau:piCapacityBoardRef", "@type": "xsd:string" },
+    "dormancyDistinctFromDepartureEnforced": { "@id": "tau:dormancyDistinctFromDepartureEnforced", "@type": "xsd:boolean" },
+    "unilateralStewardDepartureRightVerified": { "@id": "tau:unilateralStewardDepartureRightVerified", "@type": "xsd:boolean" },
+    "exitRightsDisclosedBeforeJoiningVerified": { "@id": "tau:exitRightsDisclosedBeforeJoiningVerified", "@type": "xsd:boolean" },
+    "immigrationRiskAssessmentCompleted": { "@id": "tau:immigrationRiskAssessmentCompleted", "@type": "xsd:boolean" },
+    "immigrationStatusNeverStoredInR2Ledger": { "@id": "tau:immigrationStatusNeverStoredInR2Ledger", "@type": "xsd:boolean" },
+    "safeImmigrationCarapacePathActive": { "@id": "tau:safeImmigrationCarapacePathActive", "@type": "xsd:boolean" },
+    "zeroExitPenaltyOrForfeitureVerified": { "@id": "tau:zeroExitPenaltyOrForfeitureVerified", "@type": "xsd:boolean" },
+    "zeroDepartureDebtClawbackVerified": { "@id": "tau:zeroDepartureDebtClawbackVerified", "@type": "xsd:boolean" },
+    "keyAndCustodyGraceRolloverMaxHours": { "@id": "tau:keyAndCustodyGraceRolloverMaxHours", "@type": "xsd:integer" },
+    "r0PossessionsAndCredentialsPortableVerified": { "@id": "tau:r0PossessionsAndCredentialsPortableVerified", "@type": "xsd:boolean" },
+    "zeroRetaliatoryDepartureBlacklistVerified": { "@id": "tau:zeroRetaliatoryDepartureBlacklistVerified", "@type": "xsd:boolean" },
+    "omegaExitLiquidityFloorBp": { "@id": "tau:omegaExitLiquidityFloorBp", "@type": "xsd:integer" },
+    "recordedEpochSec": { "@id": "tau:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:tau:waystation:record-2026-q4-088",
+  "type": "tau:StewardNodeCovenantAndDepartureLedgerV50",
+  "covenantRecordId": "waystation-covenant-088",
+  "nodeId": "urn:collective:r2:watershed-tiete-node-04",
+  "membershipState": "VOLUNTARY_DEPARTURE",
+  "epsilonCarapaceRef": "urn:collective:epsilon:aegis-release-2026-088",
+  "piCapacityBoardRef": "urn:collective:pi:r2-board-node-04",
+  "dormancyDistinctFromDepartureEnforced": true,
+  "unilateralStewardDepartureRightVerified": true,
+  "exitRightsDisclosedBeforeJoiningVerified": true,
+  "immigrationRiskAssessmentCompleted": true,
+  "immigrationStatusNeverStoredInR2Ledger": true,
+  "safeImmigrationCarapacePathActive": true,
+  "zeroExitPenaltyOrForfeitureVerified": true,
+  "zeroDepartureDebtClawbackVerified": true,
+  "keyAndCustodyGraceRolloverMaxHours": 72,
+  "r0PossessionsAndCredentialsPortableVerified": true,
+  "zeroRetaliatoryDepartureBlacklistVerified": true,
+  "omegaExitLiquidityFloorBp": 1850,
+  "recordedEpochSec": 1796954400
+}
+```
+
+### 4.2 Forma de Validação SHACL Unificada (`tau:WaystationArrivalAndDepartureShape`)
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix tau: <https://w3id.org/collective/v1/tau#> .
+
+tau:WaystationArrivalAndDepartureShape
+    a sh:NodeShape ;
+    sh:targetClass tau:StewardNodeCovenantAndDepartureLedgerV50 ;
+    sh:property [
+        sh:path tau:membershipState ;
+        sh:in ( "ACTIVE_STEWARD" "DORMANT_MEMBER" "VOLUNTARY_DEPARTURE" ) ;
+        sh:message "O estado de vínculo deve distinguir explicitamente ACTIVE_STEWARD, DORMANT_MEMBER ou VOLUNTARY_DEPARTURE."
+    ] ;
+    sh:property [
+        sh:path tau:dormancyDistinctFromDepartureEnforced ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "A Passarela deve separar explicitamente Dormência (permanência) de Partida Voluntária (desvinculação)."
+    ] ;
+    sh:property [
+        sh:path tau:unilateralStewardDepartureRightVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_ANTI_CULT_EXIT_LOCK: A partida é estritamente unilateral; nenhum veto de comitê é permitido."
+    ] ;
+    sh:property [
+        sh:path tau:exitRightsDisclosedBeforeJoiningVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "A divulgação de Direitos de Saída na Página 1 do Epsilon deve preceder o pacto de ingresso."
+    ] ;
+    sh:property [
+        sh:path tau:immigrationRiskAssessmentCompleted ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "A avaliação de risco migratório em R0 do Epsilon deve preceder registros formais na Camada 7."
+    ] ;
+    sh:property [
+        sh:path tau:immigrationStatusNeverStoredInR2Ledger ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_MIGRATION_DATA_LEAK: O status migratório ou de visto nunca pode ser gravado em Livros-Contábeis R1..R5."
+    ] ;
+    sh:property [
+        sh:path tau:zeroExitPenaltyOrForfeitureVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Nenhuma multa de saída ou perda de cota voluntária é permitida na partida."
+    ] ;
+    sh:property [
+        sh:path tau:zeroDepartureDebtClawbackVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Contribuições termodinâmicas BCC do Sigma nunca podem virar dívida de saída."
+    ] ;
+    sh:property [
+        sh:path tau:keyAndCustodyGraceRolloverMaxHours ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 72 ;
+        sh:message "A rotação de chaves e papéis no Pi deve concluir automaticamente em <= 72 horas (0 h para saída de segurança)."
+    ] ;
+    sh:property [
+        sh:path tau:r0PossessionsAndCredentialsPortableVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "100% dos bens R0, animais, prontuários e credenciais BBS+ Guildmark devem partir intactos."
+    ] ;
+    sh:property [
+        sh:path tau:zeroRetaliatoryDepartureBlacklistVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "A revogação de acesso no Rho nunca pode gerar lista negra social ou federada."
+    ] ;
+    sh:property [
+        sh:path tau:omegaExitLiquidityFloorBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1500 ;
+        sh:message "O nó deve honrar o piso de liquidez anti-seita >= 1500 bp do Omega para restituição justa de cota."
+    ] .
+```

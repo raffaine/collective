@@ -51,3 +51,36 @@ Every healthy collective depends on an **inviolable inner sanctuary that belongs
    * Choosing to live alone, decline romantic/sexual partnerships, eat quietly in your own room, or spend weekends playing tabletop RPGs or reading novels carries **full $B=1$ civic equality** with zero expectation of mandatory group socializing.
 3. **Zero-Penalty Voluntary Exit Parity:**
    * A person who decides to leave a node—whether moving to another sister settlement or returning fully to Layer 7—takes **`100%` of their `R0` pocket drive, personal heirlooms, assistive equipment, companion animals, and non-custodial Free-Pass buffer**, with `0` exit fines, `0` forfeiture of refundable stewardship loans, and zero collective shunning (`Scenario Psi`/`Omega`).
+
+---
+
+## 5. ***Waystation*** Integer Quorum Unbinding, Zero-Forfeiture Equity Return & Dormancy-vs-Departure Proofs (`v3.5`)
+
+To prevent departed stewards from becoming permanent "dormant ghosts" that paralyze quorums or accumulate unwanted legal exposure—and to prevent any node from trapping residents via exit penalties or key-custody guilt—***Waystation*** formalizes three exact 64-bit integer governance invariants (`0` floats).
+
+### 5.1 Dormancy vs. Departure Quorum Denominator Proof
+
+Let $N_s$ be the active node steward count and $Q_{\text{bp}} = 5\,000\text{ bp}$ ($50\%$) be a standard quorum threshold. Under **Dormancy (`DORMANT_MEMBER`)**, the resident remains in the community with $B = 1$ ($10\,000\text{ bp}$) and $R_i(t) \to 0$, shifting smoothly out of active quorum deadlock via the *Dormant Equilibrium* rule while preserving housing and civic standing. Under **Voluntary Departure (`VOLUNTARY_DEPARTURE`)**, $N_s$ decrements atomically upon unbinding:
+
+$$N_s' = N_s - 1, \qquad Q_{\text{min}}' = \left\lfloor \frac{N_s' \times Q_{\text{bp}}}{10\,000} \right\rfloor + 1$$
+
+**Worked Example ($N_s = 42 \to N_s' = 41$):**
+- Pre-departure majority threshold: $\lfloor 42 \times 5\,000 / 10\,000 \rfloor + 1 = 22$ stewards.
+- Post-departure majority threshold: $\lfloor 41 \times 5\,000 / 10\,000 \rfloor + 1 = 21$ stewards.
+- Result: Zero ghost voters, zero lingering legal agency under `Epsilon`, and zero quorum drift.
+
+### 5.2 Zero-Forfeiture Voluntary Equity Refund Proof (`omegaExitLiquidityFloorBp >= 1500`)
+
+Let $E_{\text{vol}}$ (`voluntaryEquityContributionCents`) be any voluntary capital or housing-escrow share contributed by the Steward under `Epsilon`, and let $L_{\text{bp}}$ (`omegaExitLiquidityFloorBp`) be the node's liquid reserve ratio against total redeemable voluntary shares $S_{\text{total}}$:
+
+$$L_{\text{bp}} = \left\lfloor \frac{R_{\text{liquid}} \times 10\,000}{S_{\text{total}}} \right\rfloor \ge 1\,500 \quad \wedge \quad E_{\text{refund}} = E_{\text{vol}} - P_{\text{exit}} - D_{\text{BCC}} \equiv E_{\text{vol}} \quad (P_{\text{exit}} = 0,\; D_{\text{BCC}} = 0)$$
+
+**Worked Verification:** With $S_{\text{total}} = 10\,000\,000$ cents, $R_{\text{liquid}} = 1\,850\,000$ cents ($L_{\text{bp}} = 1\,850 \ge 1\,500$), and $E_{\text{vol}} = 250\,000$ cents: $E_{\text{refund}} = 250\,000$ cents (`100%`), `exitPenaltyCents = 0`, `bccDebtClawbackCents = 0`.
+
+### 5.3 Non-Hostage Key Rollover Invariant (`SCHEMA_VIOLATION_ANTI_CULT_EXIT_LOCK`)
+
+Let $T_{\text{roll}}$ (`keyAndCustodyGraceRolloverMaxHours`) be the maximum delay before `Pi` rotates any `FROST` multisig share, physical shed key, or guild role held by a departing Steward:
+
+$$T_{\text{roll}} \le 72\text{ h} \quad (\text{standard departure}) \qquad \text{or} \qquad T_{\text{roll}} = 0\text{ h} \quad (\text{urgent safety exit})$$
+
+Any node rule attempting to require committee consent to leave, delay departure until a human replacement is recruited, or levy an exit fee is rejected unconditionally at Layer 4 with `SCHEMA_VIOLATION_ANTI_CULT_EXIT_LOCK`.

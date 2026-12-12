@@ -76,3 +76,28 @@ Muitos vizinhos do Caminho 1 e co-guardiões do Caminho 2—seja recebendo benef
 | **4. Celular ou Notebook Furtado / Apreendido** | Como ***Olho Interior*** / ***O Limiar*** grava `0` bytes em flash de celular, o aparelho furtado não expõe cofres; amigos `3-de-5` rotacionam chaves em `< 15 min`. | `zeroCommonsIndexingOfR0VaultVerified == true`. |
 | **5. Pressão para Coletivizar Poupança ou Objetos de Estimação** | Bloqueio constitucional impede qualquer fluxo do nó de aceitar entrega involuntária de bens ou vender votos por dinheiro (`Cenário Ômega` anti-seita). | `r0PersonalFiatCustodyByCollectiveForbidden == true`. |
 | **6. Saída Voluntária Limpa para a Camada 7** | Morador que parte leva `100%` do drive `R0`, equipamentos assistivos, lembranças, animais e Passe-Livre sem multa ou ostracismo. | `indenturedServitudeAndFinancialLockInBanned == true`. |
+
+---
+
+## 5. Carapaça Estatutária da ***Passarela*** (*Waystation*) no Québec (`FR-CA`) — Ingresso Seguro para Imigrantes, Desfiliação Cooperativa e Saída de Segurança (`v3.5`)
+
+Integrada ao `Scenario Epsilon` (*Égide*), a ***Passarela*** conecta ingresso e partida com segurança às normas estatutárias do Québec, Canadá e Brasil:
+
+1. **Avaliação Migratória Segura e Não-Exposição (`IRCC`, `MIFI`, *Registraire des entreprises — REQ* e `PF-Migra`/`Lei 13.445/2017`):** Antes de registrar um novo residente como diretor de cooperativa, dirigente ou trabalhador remunerado, o `Epsilon` realiza triagem migratória confidencial exclusivamente em $R_0$ (`immigrationRiskAssessmentCompleted == true`, `immigrationStatusNeverStoredInR2Ledger == true`). Pessoas com visto de trabalho/estudo restrito, solicitação de refúgio ou situação indocumentada seguem pelo `SAFE_IMMIGRATION_CARAPACE_PATH`—com plena dignidade cívica interna sem exposição pública no `REQ`/`Receita` nem risco de trabalho irregular. Na partida, o `Epsilon` alerta sobre prazos oficiais de atualização de endereço e comprovação de residência antes de encerrar vínculos.
+2. **Desfiliação Cooperativa e Restituição Integral de Cotas (*Loi sur les coopératives*, `RLRQ, c. C-67.2`, art. 55–57 e `Lei 5.764/1971`):** A partida unilateral gera aviso escrito conforme a lei e dispara restituição de 100% das cotas voluntárias a partir da reserva de liquidez `>= 1500 bp` do `Omega` (`zeroExitPenaltyOrForfeitureVerified == true`).
+3. **Rescisão de Locação por Segurança Urgente (`C.c.Q. art. 1974.1` e *TAL*):** Quando `urgentSafetyImmediateExit == true` (`0 h`), o *Égide* prepara o aviso estatutário de proteção (`C.c.Q. art. 1974.1` / `Lei Maria da Penha`) e aciona o acolhimento imediato *Refuge* (`Upsilon`).
+4. **Exclusão de Dados Pós-Partida (*Loi 25* / `LGPD`):** Zeladores que partem exercem eliminação plena de dados administrativos no `Epsilon`, conservando cópias criptografadas em $R_0$ de todos os recibos fiscais e jurídicos.
+
+---
+
+## 6. Sete Runbooks Reais de Chegada e Partida (`WAY-01`..`WAY-07`)
+
+| Código | Gatilho de Campo | Resposta Determinística do Protocolo |
+| :--- | :--- | :--- |
+| **`WAY-01`** | **Zelador Exausto ou em Luto Aciona a Partida** | A *Passarela* apresenta a **Bifurcação Dormência vs. Partida** (`dormancyDistinctFromDepartureEnforced == true`)—permitindo uma pausa sem culpa (`DORMANT_MEMBER`, mantendo assento $B=1$ e lar) se desejar permanecer, ou prosseguindo limpo se realmente partir. |
+| **`WAY-02`** | **Zelador que Parte Detém Fragmento `FROST` ou Chaves Críticas de Oficina** | O `Pi` executa automaticamente rotação de chaves/quórum e passagem de papel em `<= 72 h` (`keyAndCustodyGraceRolloverMaxHours <= 72`)—sem jamais fazer ninguém refém por ser "a única pessoa com a chave". |
+| **`WAY-03`** | **Um Parceiro Deixa a Moradia Compartilhada Enquanto o Outro Permanece** | `Xi`/`Zeta`/`Omicron` *Kindred* desvinculam o vínculo e responsabilidade de quem parte sem despejar quem fica, sem reter bens pessoais e sem inspecionar interiores `R0_INTERIOR_DARK` da Faixa 2. |
+| **`WAY-04`** | **Partida de Segurança Pessoal Urgente (Via Rápida `0 h`)** | Um toque dispara desvinculação imediata `0 h`, rotação de chaves `Rho`, liberação locatícia protetiva (`C.c.Q. art. 1974.1` / `Epsilon`) e acolhimento *Refuge* (`Upsilon`)—zero carência ou aviso prévio ao agressor. |
+| **`WAY-05`** | **Migração Biorregional para um Nó Irmão** | `Epsilon` emite **Pacote de Migração para Nó Irmão** junto às credenciais `BBS+` *Guildmark* (`Kappa`), prontuário criptografado `Chi` e âncoras de amizade *Kindred* (`Omicron`) para que a mudança não rompa amizades escolhidas. |
+| **`WAY-06`** | **Retorno Limpo à Vida na Camada 7** | Zero interrogatório ou constrangimento; reembolso de `100%` de cotas voluntárias garantido pelo piso `>= 1500 bp` do `Omega`; recibo assinado de quitação jurídica `Epsilon`; Hidropulper Cego `< 60 s` opcional (`Iota`); `zeroRetaliatoryDepartureBlacklistVerified == true`. |
+| **`WAY-07`** | **Zelador com Restrição de Visto, Permissão, Refúgio ou Situação Indocumentada (Chegada ou Partida)** | `Epsilon` realiza avaliação confidencial em $R_0$ (`immigrationStatusNeverStoredInR2Ledger == true`). Na chegada, ativa `SAFE_IMMIGRATION_CARAPACE_PATH` (plena voz interna, zero exposição em `REQ`/fisco/trabalho irregular). Na partida, coordena prazos `IRCC`/`MIFI`/`PF-Migra` e comprovantes de residência antes de fechar registros da Camada 7. |

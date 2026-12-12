@@ -51,3 +51,36 @@ Tout collectif sain repose sur un **sanctuaire intérieur inviolable appartenant
    * Vivre seul, décliner les relations conjugales/sexuelles, manger au calme chez soi ou consacrer sa fin de semaine aux romans et jeux de rôle confère une **pleine égalité civique $B=1$** sans obligation de sociabilité permanente.
 3. **Parité de départ volontaire propre :**
    * Toute personne qui quitte un nœud emporte **`100 %` de son lecteur `R0`, de ses souvenirs, de son matériel d'assistance, de ses animaux compagnons et de son fonds Passe-Libre**, sans pénalité ni mise au ban (`Scénario Psi`/`Oméga`).
+
+---
+
+## 5. Preuves Entières de ***Passerelle*** (*Waystation*) — Déliement du Quorum, Remboursement Sans Pénalité et Dormance vs Départ (`v3.5`)
+
+Pour éviter que les intendants partis ne deviennent des « membres fantômes » paralysant les quorums ou exposés à des obligations juridiques résiduelles—et empêcher tout nœud de retenir quelqu'un par pénalité financière ou culpabilité de clés—***Passerelle*** formalise trois invariants entiers exacts 64 bits (`0` flottant).
+
+### 5.1 Preuve du Dénominateur de Quorum : Dormance vs Départ
+
+Soit $N_s$ le nombre d'intendants actifs du nœud et $Q_{\text{bp}} = 5\,000\text{ bp}$ ($50\%$) un seuil de quorum standard. En **Dormance (`DORMANT_MEMBER`)**, la personne demeure membre avec $B = 1$ ($10\,000\text{ bp}$) et $R_i(t) \to 0$, conservant logement et statut civique sans bloquer les votes. Lors d'un **Départ Volontaire (`VOLUNTARY_DEPARTURE`)**, $N_s$ est décrémenté atomiquement au déliement :
+
+$$N_s' = N_s - 1, \qquad Q_{\text{min}}' = \left\lfloor \frac{N_s' \times Q_{\text{bp}}}{10\,000} \right\rfloor + 1$$
+
+**Exemple Appliqué ($N_s = 42 \to N_s' = 41$) :**
+- Seuil majoritaire avant départ : $\lfloor 42 \times 5\,000 / 10\,000 \rfloor + 1 = 22$ intendants.
+- Seuil majoritaire après départ : $\lfloor 41 \times 5\,000 / 10\,000 \rfloor + 1 = 21$ intendants.
+- Résultat : Zéro voteur fantôme, zéro responsabilité juridique résiduelle sous `Epsilon` et zéro dérive de quorum.
+
+### 5.2 Preuve de Remboursement Intégral des Parts Volontaires (`omegaExitLiquidityFloorBp >= 1500`)
+
+Soit $E_{\text{vol}}$ (`voluntaryEquityContributionCents`) toute part sociale ou dépôt volontaire apporté par l'Intendant sous `Epsilon`, et soit $L_{\text{bp}}$ (`omegaExitLiquidityFloorBp`) le ratio de liquidité du nœud face au total des parts remboursables $S_{\text{total}}$ :
+
+$$L_{\text{bp}} = \left\lfloor \frac{R_{\text{liquid}} \times 10\,000}{S_{\text{total}}} \right\rfloor \ge 1\,500 \quad \wedge \quad E_{\text{refund}} = E_{\text{vol}} - P_{\text{exit}} - D_{\text{BCC}} \equiv E_{\text{vol}} \quad (P_{\text{exit}} = 0,\; D_{\text{BCC}} = 0)$$
+
+**Vérification Appliquée :** Pour $S_{\text{total}} = 10\,000\,000$ cents, $R_{\text{liquid}} = 1\,850\,000$ cents ($L_{\text{bp}} = 1\,850 \ge 1\,500$) et $E_{\text{vol}} = 250\,000$ cents : $E_{\text{refund}} = 250\,000$ cents (`100 %`), `exitPenaltyCents = 0`, `bccDebtClawbackCents = 0`.
+
+### 5.3 Invariant de Rotation des Clés Sans Prise d'Otage (`SCHEMA_VIOLATION_ANTI_CULT_EXIT_LOCK`)
+
+Soit $T_{\text{roll}}$ (`keyAndCustodyGraceRolloverMaxHours`) le délai maximal avant que `Pi` ne fasse tourner toute part multisignature `FROST`, clé physique ou fonction détenue par l'Intendant qui part :
+
+$$T_{\text{roll}} \le 72\text{ h} \quad (\text{départ standard}) \qquad \text{ou} \qquad T_{\text{roll}} = 0\text{ h} \quad (\text{sortie de sécurité urgente})$$
+
+Toute règle de nœud exigeant un vote de comité pour partir, retardant le départ jusqu'au recrutement d'un remplaçant humain ou imposant des frais de sortie est rejetée inconditionnellement en Couche 4 avec `SCHEMA_VIOLATION_ANTI_CULT_EXIT_LOCK`.

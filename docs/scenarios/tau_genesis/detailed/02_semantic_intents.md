@@ -357,3 +357,95 @@ Anchors an immigrant, cross-border steward, or refugee relocating between nodes 
   "commonsAuditOfR0InteriorForbidden": true
 }
 ```
+
+---
+
+## 8. ***Waystation*** Steward Joining & Voluntary Departure Intents (`StewardNodeJoiningCovenantIntent` & `StewardVoluntaryDepartureAndUnbindingIntent`, `v3.5`)
+
+Both closed-world (`@vocab: null`, `floats == []`) intents bind `Scenario Tau` ($R_0$ initiation), `Scenario Epsilon` (*Aegis* legal & equity settlement), and `Scenario Pi` (*Agora* capacity & key rollover) with full 25-scenario sweep semantics.
+
+### 8.1 `StewardNodeJoiningCovenantIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "tau": "https://w3id.org/collective/v1/tau#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "tau:intentName", "@type": "xsd:string" },
+    "nodeId": { "@id": "tau:nodeId", "@type": "xsd:string" },
+    "targetMembershipTier": { "@id": "tau:targetMembershipTier", "@type": "xsd:string" },
+    "epsilonPage1ExitRightsRead": { "@id": "tau:epsilonPage1ExitRightsRead", "@type": "xsd:boolean" },
+    "immigrationRiskAssessmentCompleted": { "@id": "tau:immigrationRiskAssessmentCompleted", "@type": "xsd:boolean" },
+    "immigrationStatusNeverStoredInR2Ledger": { "@id": "tau:immigrationStatusNeverStoredInR2Ledger", "@type": "xsd:boolean" },
+    "safeImmigrationCarapacePathActive": { "@id": "tau:safeImmigrationCarapacePathActive", "@type": "xsd:boolean" },
+    "defaultR0ToR1ValveState": { "@id": "tau:defaultR0ToR1ValveState", "@type": "xsd:string" },
+    "selectedPiCapacityCount": { "@id": "tau:selectedPiCapacityCount", "@type": "xsd:integer" },
+    "voluntaryEquityContributionCents": { "@id": "tau:voluntaryEquityContributionCents", "@type": "xsd:integer" },
+    "importedGuildmarkBadgeCount": { "@id": "tau:importedGuildmarkBadgeCount", "@type": "xsd:integer" },
+    "omegaExitLiquidityFloorBp": { "@id": "tau:omegaExitLiquidityFloorBp", "@type": "xsd:integer" },
+    "issuedEpochSec": { "@id": "tau:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:tau:intent:waystation-join-2026-088",
+  "type": "tau:StewardNodeJoiningCovenantIntent",
+  "intentName": "StewardNodeJoiningCovenantIntent",
+  "nodeId": "urn:collective:r2:watershed-st-laurent-node-04",
+  "targetMembershipTier": "ACTIVE_STEWARD",
+  "epsilonPage1ExitRightsRead": true,
+  "immigrationRiskAssessmentCompleted": true,
+  "immigrationStatusNeverStoredInR2Ledger": true,
+  "safeImmigrationCarapacePathActive": true,
+  "defaultR0ToR1ValveState": "CLOSED_PRIVATE",
+  "selectedPiCapacityCount": 2,
+  "voluntaryEquityContributionCents": 250000,
+  "importedGuildmarkBadgeCount": 3,
+  "omegaExitLiquidityFloorBp": 1850,
+  "issuedEpochSec": 1796954600
+}
+```
+
+### 8.2 `StewardVoluntaryDepartureAndUnbindingIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "tau": "https://w3id.org/collective/v1/tau#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "tau:intentName", "@type": "xsd:string" },
+    "nodeId": { "@id": "tau:nodeId", "@type": "xsd:string" },
+    "departureDestinationMode": { "@id": "tau:departureDestinationMode", "@type": "xsd:string" },
+    "dormancyOptionExplicitlyDeclined": { "@id": "tau:dormancyOptionExplicitlyDeclined", "@type": "xsd:boolean" },
+    "urgentSafetyImmediateExit": { "@id": "tau:urgentSafetyImmediateExit", "@type": "xsd:boolean" },
+    "keyAndCustodyGraceRolloverMaxHours": { "@id": "tau:keyAndCustodyGraceRolloverMaxHours", "@type": "xsd:integer" },
+    "voluntaryEquityRefundCents": { "@id": "tau:voluntaryEquityRefundCents", "@type": "xsd:integer" },
+    "exitPenaltyCents": { "@id": "tau:exitPenaltyCents", "@type": "xsd:integer" },
+    "bccDebtClawbackCents": { "@id": "tau:bccDebtClawbackCents", "@type": "xsd:integer" },
+    "stayingPartnerHousingProtected": { "@id": "tau:stayingPartnerHousingProtected", "@type": "xsd:boolean" },
+    "kindredCrossNodeFriendshipPreserved": { "@id": "tau:kindredCrossNodeFriendshipPreserved", "@type": "xsd:boolean" },
+    "zeroRetaliatoryDepartureBlacklistVerified": { "@id": "tau:zeroRetaliatoryDepartureBlacklistVerified", "@type": "xsd:boolean" },
+    "immigrationDepartureTimelineChecked": { "@id": "tau:immigrationDepartureTimelineChecked", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "tau:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:tau:intent:waystation-depart-2026-088",
+  "type": "tau:StewardVoluntaryDepartureAndUnbindingIntent",
+  "intentName": "StewardVoluntaryDepartureAndUnbindingIntent",
+  "nodeId": "urn:collective:r2:watershed-st-laurent-node-04",
+  "departureDestinationMode": "SISTER_NODE_MIGRATION",
+  "dormancyOptionExplicitlyDeclined": true,
+  "urgentSafetyImmediateExit": false,
+  "keyAndCustodyGraceRolloverMaxHours": 72,
+  "voluntaryEquityRefundCents": 250000,
+  "exitPenaltyCents": 0,
+  "bccDebtClawbackCents": 0,
+  "stayingPartnerHousingProtected": true,
+  "kindredCrossNodeFriendshipPreserved": true,
+  "zeroRetaliatoryDepartureBlacklistVerified": true,
+  "immigrationDepartureTimelineChecked": true,
+  "issuedEpochSec": 1796955000
+}
+```

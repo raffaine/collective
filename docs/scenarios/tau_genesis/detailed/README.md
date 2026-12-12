@@ -39,3 +39,16 @@ This `detailed/` directory provides the complete engineering artifacts for Scena
 * **Modules `01` & `02`:** Register `R0IntimateSovereigntyCharterV50` (7 inviolable intimate realms), `R0ShareGrantV50`, `R0ChosenKinContinuityDirectiveV50`, SHACL guard `tau:R0IntimateSanctuaryShape`, and closed-world `@vocab: null` JSON-LD intents (`R0ToR1IntimateMembraneIntent`, `R0ChosenKinContinuitySealIntent`).
 * **Modules `03` & `04`:** Add the ***Inner Eye* — Personal $R_0$ Intimate Sanctuary & Consent-Valve View** (`/l6/tau/hearth-r0`) wireframe plus the **Hard Boundary of Democracy Theorem** (`unanimousVoteCannotPierceR0Sanctuary == true`).
 * **Modules `05` & `06`:** Add executable BPMN 2.0 XML (`TauR0IntimateMembraneAndContinuityProcess`, `col:zeroFloatVerified="true"`), Stage I `R0` Personal Sanctuary Hardware BOM, Québec `Charte`/`Loi 25`/`RRQ`/`RAMQ` statutory privacy & non-confiscation bindings, and 6 real-world intimate-boundary crisis runbooks.
+
+---
+
+## 4. ***Waystation*** Lens Engineering Index (`LENS-TAU-WAYSTATION`, `/l6/tau/waystation`, `v3.5`)
+
+| Module | Section | Canonical Artifacts & Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §5 | `StewardNodeCovenantAndDepartureLedgerV50`, `tau:WaystationArrivalAndDepartureShape` (`unilateralStewardDepartureRightVerified == true`, `dormancyDistinctFromDepartureEnforced == true`, `keyAndCustodyGraceRolloverMaxHours <= 72`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §8 | `StewardNodeJoiningCovenantIntent`, `StewardVoluntaryDepartureAndUnbindingIntent` (`@vocab: null`, 64-bit integer SI, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §7 | `/l6/tau/waystation` offline E-Ink/HTML5 Arrival Covenant, Dormancy vs. Departure Fork, `Epsilon` legal/equity unbinding, `Pi` `<= 72 h` key rollover & 25-scenario sweep UI |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer quorum denominator unbinding ($N_s \to N_s - 1$), zero-forfeiture fair-value equity settlement (`>= 1500 bp` floor), and Dormancy-vs-Departure state machine proofs |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `TauWaystationArrivalAndDepartureProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§6 | Québec (`FR-CA`) Cooperative Resignation, `C.c.Q. art. 1974` Safety Release & `Loi 25` Erasure Carapace + 6 Real-World Arrival & Departure Runbooks (`WAY-01`..`WAY-06`) |

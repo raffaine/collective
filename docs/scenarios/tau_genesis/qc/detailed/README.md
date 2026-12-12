@@ -40,3 +40,16 @@ Ce répertoire `qc/detailed/` rassemble les artefacts d'ingénierie complets des
 * **Modules `01` et `02` :** Enregistrent `R0IntimateSovereigntyCharterV50` (7 domaines inviolables de l'intime), `R0ShareGrantV50`, `R0ChosenKinContinuityDirectiveV50`, la forme SHACL `tau:R0IntimateSanctuaryShape` et les intentions JSON-LD `@vocab: null` (`R0ToR1IntimateMembraneIntent`, `R0ChosenKinContinuitySealIntent`).
 * **Modules `03` et `04` :** Ajoutent la vue **Sanctuaire intime $R_0$ et valve de consentement dans *Œil Intérieur*** (`/l6/tau/hearth-r0`) et le **Théorème de la frontière stricte de la démocratie** (`unanimousVoteCannotPierceR0Sanctuary == true`).
 * **Modules `05` et `06` :** Ajoutent le BPMN 2.0 XML exécutable (`TauR0IntimateMembraneAndContinuityProcess`, `col:zeroFloatVerified="true"`), la BOM matérielle `R0` Stade I, les garanties québécoises (`Charte` art. 5/7, `Loi 25`, `RRQ`/`RAMQ`) et 6 manuels de frontières intimes.
+
+---
+
+## 4. Index d'Ingénierie de la Lentille ***Passerelle*** (*Waystation*, `LENS-TAU-WAYSTATION`, `/l6/tau/waystation`, `v3.5`)
+
+| Module | Section | Artefacts Canoniques et Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §5 | `StewardNodeCovenantAndDepartureLedgerV50`, `tau:WaystationArrivalAndDepartureShape` (`unilateralStewardDepartureRightVerified == true`, `dormancyDistinctFromDepartureEnforced == true`, `keyAndCustodyGraceRolloverMaxHours <= 72`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §8 | `StewardNodeJoiningCovenantIntent`, `StewardVoluntaryDepartureAndUnbindingIntent` (`@vocab: null`, SI entier 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §7 | Console hors ligne E-Ink/HTML5 `/l6/tau/waystation` pour Pacte d'Arrivée, Bifurcation Dormance vs Départ, déliement `Epsilon`, rotation `Pi` `<= 72 h` et balayage des 25 scénarios |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Mathématiques entières 64 bits de déliement du quorum ($N_s \to N_s - 1$), remboursement équitable sans pénalité (plancher `>= 1500 bp`) et preuves Dormance vs Départ |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `TauWaystationArrivalAndDepartureProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§6 | Carapace Québec (`FR-CA`) de Démission Coopérative, Résiliation Sécurité `C.c.Q. art. 1974` et Effacement `Loi 25` + 6 Guides d'Arrivée et de Départ (`WAY-01`..`WAY-06`) |

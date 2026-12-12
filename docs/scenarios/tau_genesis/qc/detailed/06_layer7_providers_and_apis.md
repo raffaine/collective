@@ -77,3 +77,28 @@ De nombreux voisins Voie 1 et co-gardiens Voie 2 — qu'ils touchent des rentes 
 | **4. Téléphone ou portable volé / saisi** | Comme ***Œil Intérieur*** / ***Le Seuil*** n'écrit `0` octet sur la mémoire flash mobile, l'appareil volé ne révèle aucun coffre ; les amis `3-sur-5` renouvellent les clés en `< 15 min`. | `zeroCommonsIndexingOfR0VaultVerified == true`. |
 | **5. Pression sociale pour collectiviser épargne ou objets chers** | Verrou constitutionnel interdisant toute cession involontaire d'actifs ou achat de voix (`Scénario Oméga` verrou anti-secte). | `r0PersonalFiatCustodyByCollectiveForbidden == true`. |
 | **6. Départ volontaire propre vers la Couche 7** | La personne repart avec `100 %` de son lecteur `R0`, matériel d'assistance, souvenirs, animaux et Passe-Libre sans pénalité ni mise au ban. | `indenturedServitudeAndFinancialLockInBanned == true`. |
+
+---
+
+## 5. Carapace Statutaire Québec (`FR-CA`) de ***Passerelle*** (*Waystation*) — Adhésion Sécuritaire en Immigration, Démission Coopérative et Sortie de Sécurité (`v3.5`)
+
+Couplée au `Scenario Epsilon` (*Aegis*), ***Passerelle*** relie l'adhésion et le départ aux cadres statutaires québécois et canadiens :
+
+1. **Évaluation Sécuritaire en Immigration et Non-Exposition (`IRCC`, `MIFI` et *Registraire des entreprises — REQ*) :** Avant d'inscrire un nouveau résident comme administrateur de coopérative, dirigeant ou travailleur rémunéré, `Epsilon` effectue une évaluation confidentielle strictement en $R_0$ (`immigrationRiskAssessmentCompleted == true`, `immigrationStatusNeverStoredInR2Ledger == true`). Les personnes sous permis de travail fermé, plafond d'heures d'études, demande d'asile ou statut précaire empruntent `SAFE_IMMIGRATION_CARAPACE_PATH`—bénéficiant d'une pleine dignité civique interne sans exposition publique au `REQ` ni risque de travail non autorisé. Au départ, `Epsilon` signale les délais obligatoires de changement d'adresse `IRCC`/`MIFI` et préserve les preuves de présence physique avant de clore les dossiers.
+2. **Démission Coopérative et Remboursement des Parts (*Loi sur les coopératives*, `RLRQ, c. C-67.2`, art. 55–57 et *Loi sur les compagnies*, Partie III) :** Le départ unilatéral génère un avis écrit conforme et déclenche le remboursement à 100 % des parts de qualification ou privilégiées volontaires via la réserve `>= 1500 bp` d'`Omega` (`zeroExitPenaltyOrForfeitureVerified == true`).
+3. **Résiliation de Bail pour Sécurité Urgente (`C.c.Q. art. 1974.1` et *Tribunal administratif du logement — TAL*) :** Lorsque `urgentSafetyImmediateExit == true` (`0 h`), *Aegis* prépare l'avis statutaire `C.c.Q. art. 1974.1` (violence conjugale ou sexuelle) et orchestre le relais immédiat vers *Refuge* (`Upsilon`).
+4. **Effacement des Données Post-Départ (*Loi 25*) :** Les intendants qui partent exercent la désindexation complète *Loi 25* des registres administratifs locaux d'`Epsilon` tout en conservant leurs reçus chiffrés en $R_0$.
+
+---
+
+## 6. Sept Guides Opératoires d'Arrivée et de Départ (`WAY-01`..`WAY-07`)
+
+| Code | Déclencheur de Terrain | Réponse Déterministe du Protocole |
+| :--- | :--- | :--- |
+| **`WAY-01`** | **Intendant Épuisé ou Endeuillé Clique sur Départ** | *Passerelle* affiche la **Bifurcation Dormance vs Départ** (`dormancyDistinctFromDepartureEnforced == true`)—offrant une pause sans culpabilité (`DORMANT_MEMBER`, gardant siège $B=1$ et logement) s'il souhaite rester, ou un déliement propre s'il part vraiment. |
+| **`WAY-02`** | **Intendant Partant Détient une Part `FROST` ou des Clés Critiques d'Atelier** | `Pi` exécute automatiquement la rotation des clés/quorum et le transfert des rôles en `<= 72 h` (`keyAndCustodyGraceRolloverMaxHours <= 72`)—aucune prise d'otage ni culpabilisation sur le fait d'être « la seule personne à avoir la clé ». |
+| **`WAY-03`** | **Un Partenaire Quitte un Logement Partagé Pendant que l'Autre Reste** | `Xi`/`Zeta`/`Omicron` *Kindred* délient l'appartenance et les obligations de la personne qui part sans évincer le partenaire restant, sans confisquer de biens personnels ni inspecter les intérieurs `R0_INTERIOR_DARK` Voie 2. |
+| **`WAY-04`** | **Sortie de Sécurité Personnelle Urgente (Voie Rapide `0 h`)** | Un geste déclenche le déliement immédiat `0 h`, la rotation des clés `Rho`, l'avis statutaire `C.c.Q. art. 1974.1` (`Epsilon`) et le relais vers *Refuge* (`Upsilon`)—zéro préavis à l'agresseur présumé. |
+| **`WAY-05`** | **Migration Biorégionale vers un Nœud Frère** | `Epsilon` émet un **Dossier de Migration vers Nœud Frère** avec badges `BBS+` *Guildmark* (`Kappa`), dossier santé chiffré `Chi` et ancres d'amitié *Kindred* (`Omicron`) pour que le déménagement ne brise jamais les amitiés choisies. |
+| **`WAY-06`** | **Retour Propre vers la Vie en Couche 7** | Zéro interrogatoire ni honte ; remboursement à `100 %` des parts volontaires via le plancher `>= 1500 bp` d'`Omega` ; reçu signé de décharge juridique `Epsilon` ; Pulpeur Aveugle `< 60 s` optionnel (`Iota`) ; `zeroRetaliatoryDepartureBlacklistVerified == true`. |
+| **`WAY-07`** | **Intendant sous Contrainte de Visa, Permis, Asile ou Statut Précaire (Arrivée ou Départ)** | `Epsilon` mène une évaluation confidentielle en $R_0$ (`immigrationStatusNeverStoredInR2Ledger == true`). À l'arrivée, active `SAFE_IMMIGRATION_CARAPACE_PATH` (pleine voix interne, zéro exposition au `REQ` ni travail non autorisé). Au départ, coordonne les délais d'adresse `IRCC`/`MIFI` et la continuité des preuves de résidence avant de clore les registres Couche 7. |

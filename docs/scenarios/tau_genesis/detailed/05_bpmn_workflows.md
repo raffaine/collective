@@ -211,3 +211,133 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. ***Waystation*** Steward Joining & Voluntary Departure BPMN 2.0 (`TauWaystationArrivalAndDepartureProcess`, `v3.5`)
+
+This workflow encodes the complete `Tau` $\leftrightarrow$ `Epsilon` $\leftrightarrow$ `Pi` human membrane, including the mandatory $R_0$-private `Epsilon` Immigration & Legal-Status Risk Assessment on both arrival and departure, the explicit **Dormancy vs. Departure Fork**, and the `0 h` Urgent Safety Exit / `<= 72 h` non-hostage key rollover.
+
+### 5.1 Mermaid Process Topology
+
+```mermaid
+flowchart LR
+    S(["Start: R0 Steward Action in /l6/tau/waystation"]) --> G1{"Arrival vs. Departure"}
+    G1 -->|"Joining Node"| J1["Epsilon Page-1 Exit Rights & R0 Immigration Risk Assessment"]
+    J1 --> J2["Route Standard or SAFE_IMMIGRATION_CARAPACE_PATH (0 Status in R2)"]
+    J2 --> J3["Pi Voluntary Capacity Selection & Emit StewardNodeJoiningCovenantIntent"]
+    G1 -->|"Stepping Back / Leaving"| D1{"Dormancy vs. Departure Fork"}
+    D1 -->|"Dormancy (WAY-01)"| D2["Enter DORMANT_MEMBER (Keep B=1 Seat, Housing & R0 Ties)"]
+    D1 -->|"Voluntary Departure"| D3{"Urgent Safety Exit (0 h)?"}
+    D3 -->|"Yes (WAY-04)"| D4["0 h Immediate Unbind, Refuge Handoff & C.c.Q. 1974 Release"]
+    D3 -->|"No (Standard)"| D5["Epsilon Immigration Timeline & Equity Check + Pi <= 72 h Key Rollover"]
+    D4 --> D6["25-Scenario Clean Sweep & Emit StewardVoluntaryDepartureAndUnbindingIntent"]
+    D5 --> D6
+    J3 --> E(["End: Verified Covenant / Unbinding"])
+    D2 --> E
+    D6 --> E
+```
+
+### 5.2 Executable BPMN 2.0 XML (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="TauWaystationArrivalAndDepartureDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/tau#">
+
+  <bpmn:process
+      id="TauWaystationArrivalAndDepartureProcess"
+      name="Tau Waystation Steward Joining &amp; Voluntary Departure Process"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_Waystation" name="Unilateral R0 Steward Trigger in /l6/tau/waystation">
+      <bpmn:outgoing>Flow_StartToAction</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_JoinOrLeave" name="Join Node vs Step Back / Depart">
+      <bpmn:incoming>Flow_StartToAction</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToJoinAssessment</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToDormancyFork</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_EpsilonJoinAssessment" name="WAY-07: Epsilon Page-1 Exit Rights &amp; R0 Immigration Risk Assessment">
+      <bpmn:incoming>Flow_ToJoinAssessment</bpmn:incoming>
+      <bpmn:outgoing>Flow_JoinAssessToPi</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_PiCapacityOnboarding" name="Pi Voluntary Capacity Onboarding &amp; Emit StewardNodeJoiningCovenantIntent">
+      <bpmn:incoming>Flow_JoinAssessToPi</bpmn:incoming>
+      <bpmn:outgoing>Flow_JoinDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_DormancyVsDeparture" name="WAY-01: Dormancy (Stay) vs Voluntary Departure (Unbind)">
+      <bpmn:incoming>Flow_ToDormancyFork</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToDormancy</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToDepartureSafetyCheck</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_EnterDormancy" name="Set DORMANT_MEMBER (Retain B=1 Seat, Housing &amp; R0 Ties)">
+      <bpmn:incoming>Flow_ToDormancy</bpmn:incoming>
+      <bpmn:outgoing>Flow_DormancyDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_UrgentSafetyExit" name="Urgent Safety Exit (0 h) vs Standard Departure (&lt;= 72 h)?">
+      <bpmn:incoming>Flow_ToDepartureSafetyCheck</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToSafetyExit</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToStandardUnbind</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_UrgentSafetyUnbind" name="WAY-04: 0 h Immediate Unbind, Refuge Handoff &amp; Statutory Safety Release">
+      <bpmn:incoming>Flow_ToSafetyExit</bpmn:incoming>
+      <bpmn:outgoing>Flow_SafetyToSweep</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_StandardEpsilonPiUnbind" name="WAY-02/07: Epsilon Immigration &amp; Equity Check + Pi &lt;= 72 h Key Rollover">
+      <bpmn:incoming>Flow_ToStandardUnbind</bpmn:incoming>
+      <bpmn:outgoing>Flow_StandardToSweep</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_TwentyFiveScenarioSweep" name="Execute 25-Scenario Clean Sweep &amp; Emit StewardVoluntaryDepartureAndUnbindingIntent">
+      <bpmn:incoming>Flow_SafetyToSweep</bpmn:incoming>
+      <bpmn:incoming>Flow_StandardToSweep</bpmn:incoming>
+      <bpmn:outgoing>Flow_DepartureDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_WaystationComplete" name="Verified Covenant, Dormancy, or Clean Departure">
+      <bpmn:incoming>Flow_JoinDone</bpmn:incoming>
+      <bpmn:incoming>Flow_DormancyDone</bpmn:incoming>
+      <bpmn:incoming>Flow_DepartureDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToAction" sourceRef="Start_Waystation" targetRef="Gw_JoinOrLeave"/>
+    <bpmn:sequenceFlow id="Flow_ToJoinAssessment" sourceRef="Gw_JoinOrLeave" targetRef="Task_EpsilonJoinAssessment"/>
+    <bpmn:sequenceFlow id="Flow_ToDormancyFork" sourceRef="Gw_JoinOrLeave" targetRef="Gw_DormancyVsDeparture"/>
+    <bpmn:sequenceFlow id="Flow_JoinAssessToPi" sourceRef="Task_EpsilonJoinAssessment" targetRef="Task_PiCapacityOnboarding">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">exitRightsDisclosedBeforeJoiningVerified == true &amp;&amp; immigrationRiskAssessmentCompleted == true &amp;&amp; immigrationStatusNeverStoredInR2Ledger == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_JoinDone" sourceRef="Task_PiCapacityOnboarding" targetRef="End_WaystationComplete"/>
+    <bpmn:sequenceFlow id="Flow_ToDormancy" sourceRef="Gw_DormancyVsDeparture" targetRef="Task_EnterDormancy">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">dormancyOptionExplicitlyDeclined == false</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_ToDepartureSafetyCheck" sourceRef="Gw_DormancyVsDeparture" targetRef="Gw_UrgentSafetyExit">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">dormancyOptionExplicitlyDeclined == true &amp;&amp; unilateralStewardDepartureRightVerified == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_DormancyDone" sourceRef="Task_EnterDormancy" targetRef="End_WaystationComplete"/>
+    <bpmn:sequenceFlow id="Flow_ToSafetyExit" sourceRef="Gw_UrgentSafetyExit" targetRef="Task_UrgentSafetyUnbind">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">urgentSafetyImmediateExit == true &amp;&amp; keyAndCustodyGraceRolloverMaxHours == 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_ToStandardUnbind" sourceRef="Gw_UrgentSafetyExit" targetRef="Task_StandardEpsilonPiUnbind">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">urgentSafetyImmediateExit == false &amp;&amp; keyAndCustodyGraceRolloverMaxHours &lt;= 72</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_SafetyToSweep" sourceRef="Task_UrgentSafetyUnbind" targetRef="Task_TwentyFiveScenarioSweep"/>
+    <bpmn:sequenceFlow id="Flow_StandardToSweep" sourceRef="Task_StandardEpsilonPiUnbind" targetRef="Task_TwentyFiveScenarioSweep"/>
+    <bpmn:sequenceFlow id="Flow_DepartureDone" sourceRef="Task_TwentyFiveScenarioSweep" targetRef="End_WaystationComplete"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
