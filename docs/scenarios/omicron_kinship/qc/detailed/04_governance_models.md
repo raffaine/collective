@@ -51,3 +51,35 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{exit
 | **2. Motion moraliste & médiation coercitive** | Un adversaire propose d'interdire les pactes polyamoureux et d'imposer 7 jours de médiation avant d'ouvrir un refuge. | `SHACL` rejette les deux textes en `< 5 ms` (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH` et `exitConsentQuorumRequired == 1`) et génère un Diff sémantique L6. |
 | **3. Violation du périmètre `No-Transit` de `150 m`** | Un ex-partenaire exclu approche à `145 m` (`145 000 mm < 150 000 mm`) de l'aile refuge ou tente de cueillir l'enfant à la halte. | L'ardoise `Delta` bloque l'accès ; les serrures `ATECC608A` restent closes ; `Scénario Psi` / **Équijustice** sont alertés en `< 500 ms`. |
 | **4. Chevauchement de fêtes culturelles (`CustomarySanctuaryAndShiftSwapIntent`)** | `35 %` des logements abaissent leur sectionneur `R_1` entre vendredi soir et dimanche. | Le solveur Niveau 1 apparie `100 %` des quarts critiques micro-réseau (`Beta`) et clinique (`Chi`) sans aucune télémétrie intrusive. |
+
+
+---
+
+## 5. Preuves exactes de gouvernance en entiers 64 bits signés (`v3.5`)
+
+Toutes les bornes de latence de sortie sécuritaire unilatérale, les zones protectrices `No-Transit`, les quorums de tutelle anti-effacement et les verrous de sécurité *Wildkin* du Scénario Omicron s'exécutent dans Le Grand Livre Thermodynamique en arithmétique entière 64 bits exacte — zéro opération à virgule flottante et zéro dépendance infonuagique.
+
+### 5.1 Budget de sortie sécuritaire unilatérale `< 500 ms` (`exitConsentQuorumRequired == 1`)
+
+Soient $t_{\text{lock}}$ la latence de rotation de clé `ATECC608A`, $t_{\text{pickup\_revoke}}$ la latence de révocation de l'anneau de cueillette d'enfants `Delta` et $t_{\text{crdt\_isolate}}$ la latence d'isolement de la partition CRDT sans propagation (tous en millisecondes entières). La latence totale doit satisfaire :
+
+$$T_{\text{exit,ms}} = t_{\text{lock}} + t_{\text{pickup\_revoke}} + t_{\text{crdt\_isolate}} \le 500\,\mathrm{ms}, \qquad Q_{\text{exit}} = 1$$
+
+* **Vérification numérique :** Avec $t_{\text{lock}} = 120\,\mathrm{ms}$, $t_{\text{pickup\_revoke}} = 140\,\mathrm{ms}$ et $t_{\text{crdt\_isolate}} = 110\,\mathrm{ms}$ :
+  $$T_{\text{exit,ms}} = 120 + 140 + 110 = 370\,\mathrm{ms} \le 500\,\mathrm{ms}, \quad Q_{\text{exit}} = 1 \quad (\text{CONFORME})$$
+* Toute proposition visant à fixer `exitConsentQuorumRequired > 1` (exigeant l'accord d'un partenaire, d'un conseil ou de la majorité domestique pour partir) déclenche un arrêt constitutionnel immédiat (`SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE`).
+
+### 5.2 Zone protectrice `No-Transit` par distance au carré sans virgule flottante ($R \ge 150\,\mathrm{m}$)
+
+Pour évaluer les frontières protectrices `No-Transit` sans racine carrée flottante (`sqrt`), les décalages de balises locales `Beta`/`Psi` sont exprimés en mètres entiers signés $(\Delta x, \Delta y)$ par rapport à la zone sanctuaire et comparés à $R_{\min}^2 = 150^2 = 22500\,\mathrm{m}^2$ :
+
+$$d^2 = \Delta x^2 + \Delta y^2 \ge R_{\min}^2 = 22500\,\mathrm{m}^2$$
+
+* **Cas conforme :** Décalage $(\Delta x, \Delta y) = (120\,\mathrm{m}, 100\,\mathrm{m}) \implies d^2 = 14400 + 10000 = 24400\,\mathrm{m}^2 \ge 22500\,\mathrm{m}^2$ (`DEGAGE`).
+* **Alerte d'intrusion :** Décalage $(\Delta x, \Delta y) = (80\,\mathrm{m}, 60\,\mathrm{m}) \implies d^2 = 6400 + 3600 = 10000\,\mathrm{m}^2 < 22500\,\mathrm{m}^2$ (`ALERTE_PROTECTRICE` — prévient silencieusement les gardiens de paix `Psi` et l'ardoise protégée sans divulguer l'emplacement du refuge).
+
+### 5.3 Continuité de tutelle anti-effacement et verrou constitutionnel anti-moralisme / *Wildkin*
+
+1. **Succession anti-effacement (`chosenGuardiansCount >= 2`) :** Chaque mineur ou adulte vulnérable couvert par un pacte ricardien *Liens* (*Kindred*) maintient au moins deux tuteurs choisis cosignés cryptographiquement (p. ex. marraine, ami de longue date, tante choisie) appuyés par une carapace juridique pré-notariée de Couche 7 (*Mandat de protection* / *Testament*) afin qu'un deuil soudain ne livre jamais personne à un parent biologique absent ni n'efface son patrimoine affectif.
+2. **Verrou anti-moralisme et soins zéro-jeton :** `moralisticVettingOrSurveillanceBanned == true`, `domesticCareTokenMinting == 0` et `wildPoachingStimulationBanned == true`.
+3. **Quorum anti-capture :** L'intendance des communs de parenté et de clinique vétérinaire *Wildkin* impose $N_s > R_i(t) + 2$, empêchant tout comité de censurer les amitiés choisies, de pousser les résidents solo/asexuels au couple ou d'assouplir les règles anti-braconnage et de double portail (`SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE` / `SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING`).

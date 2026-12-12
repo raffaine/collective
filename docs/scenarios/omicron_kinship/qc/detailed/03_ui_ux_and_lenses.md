@@ -86,3 +86,37 @@ Suit les 5 piliers (`S_exit`, `S_armor`, `S_privacy`, `S_somatic`, `S_sovereignt
 | **Fenêtre de coupure sanctuaire** | `sanctuaryDisconnectDurationS` (`s`) | `24 heures` (`86 400 s`) | `24 hours` (`86 400 s`) | Échange de quarts réciproque apparié |
 | **Volume des effets / legs `R_0`** | `storageVolumeCm3` (`cm³`) | `480,0 L` (`480 000 cm³`) | `16,95 pi³` (`480 000 cm³`) | Validé sur triporteur d'hiver `Beta` |
 | **Masse des effets / legs `R_0`** | `transportMassMg` (`mg`) | `65,00 kg` (`65 000 000 mg`) | `143,30 lb` (`65 000 000 mg`) | Validé sur charge utile `Beta` |
+
+
+---
+
+## 4. Ardoise hors ligne de parenté et de sanctuaire `v3.5` (`/l6/omicron/kinship-safeharbor-slate`)
+
+Parce que les pactes de parenté choisie, les désignations de tutelle anti-effacement et les déclencheurs de sanctuaire domestique ne doivent jamais dépendre de comptes infonuagiques, de graphes sociaux ou de l'accord d'un partenaire, le Scénario Omicron réunit toute interaction de Couche 6 sur une **Ardoise E-Ink / HTML5 statique isolée** couplée à un coupe-circuit physique en laiton $R_1$.
+
+### 4.1 Souveraineté isolée et commandes tactiles de sécurité
+
+* **Coupe-circuit physique en laiton $R_1$ :** Coupe matériellement la propagation externe du nœud domestique (`r1PhysicalKnifeSwitchPresent == true`), assurant zéro télémétrie ambiante ni rumeur de maillage lorsqu'un foyer souhaite une intimité complète.
+* **Bouton matériel sanctuaire en 1 geste (`< 500 ms`) :** Encastré sur l'ardoise (et répliqué sur les porte-clés personnels `ATECC608A`) ; une seule pression unilatérale (`exitConsentQuorumRequired == 1`) fait pivoter les serrures, révoque l'anneau de cueillette d'enfants `Delta`, isole une partition CRDT sans propagation (`nonGossipedRefugePartition == true`) et ouvre une suite refuge `Zeta` en `<= 500 ms`.
+* **Parité anti-moraliste et solo/asexuelle :** Zéro hiérarchie conjugale, zéro filtrage moraliste, zéro notation comportementale (`moralisticVettingOrSurveillanceBanned == true`, `soloAndAsexualSovereigntyProtected == true`).
+
+### 4.2 Maquette de l'ardoise de parenté et de sanctuaire
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/omicron/kinship-safeharbor-slate   [HORS LIGNE]   [COUPURE R1: ARMEE]   |
++--------------------------------------+---------------------------------------+
+|  1. SANCTUAIRE UNILATERAL (<500 ms)  |  2. LIENS (KINDRED) & ANTI-EFFACEMENT |
+|  Quorum de sortie     : 1 (Solo)     |  Tuteurs choisis: 3 signes (CONFORME) |
+|  Latence dernier test : 370 ms OK    |  Parite amitie-parente: ACTIVE        |
+|  Refuge sans rumeur   : VERIFIE      |  Souverainete solo/asexuelle: BLOQUEE |
+|  Zone No-Transit      : >= 150 m     |  Mandat de protection: SCELLE         |
+|  [ ACTIONNER SANCTUAIRE 1-GESTE ]    |  [Ajouter ami-proche] [Maj tutelle]   |
++--------------------------------------+---------------------------------------+
+|  3. COMMUN ANIMAL WILDKIN            |  4. ZERO-JETON ET TRANSITIONS DIGNES  |
+|  Frais vet commun     : 0 BCC        |  Emission jetons soin domestique: 0   |
+|  Exotiques acquis     : 2 (0 Vente)  |  Filtrage moraliste: INTERDIT         |
+|  Braconnage sauvage   : INTERDIT     |  Anneaux cueillette Delta: 4 actifs   |
+|  Double portail sur   : VERIFIE      |  [Separation digne] [Escorte biens]   |
++--------------------------------------+---------------------------------------+
+```

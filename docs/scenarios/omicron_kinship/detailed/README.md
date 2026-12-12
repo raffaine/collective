@@ -32,3 +32,19 @@ While the main [Scenario Omicron README](../README.md) presents the conceptual v
 | **Module 04** | [04_governance_models.md](./04_governance_models.md) | **Scale-Adaptive Governance, $V_i(t) = 1 + R_i(t)$, Anti-Moralism Firewall & Standing Refuge Buffer:** Exact basis-point voting math across solo medical proxies ($N_s = 1$), pluralistic households ($N_s = 2\text{–}16$), and bioregional safe-harbor networks; immutable constitutional floors (`safeHarborExecutionMaxMs <= 500`, `exitConsentQuorumRequired == 1`, `moralisticOverreachPermitted == false`); 5-pillar fitness $\mathcal{F}_{\mathrm{node}}$; and 10,000-tick Oasis (`Layer 1b`, `0x01`) stress canary. |
 | **Module 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | **Executable Layer 4 BPMN 2.0 Workflows & Cross-Scenario Montages:** Float-free BPMN 2.0 XML and Mermaid diagrams for Dual-Domain Node Lifecycle, the 5-Scenario Chosen-Family Hearth & Ricardian Legal Armor Montage (`KinshipHearthAndLifecycleMontageV50`), and the `< 500 ms` 6-Scenario Unilateral Safe-Harbor Exit Montage (`SafeHarborSeveranceMontageV50`). |
 | **Module 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | **Layer 7 Legal/Hospital Carapaces, `STF Tema 622 / Lei Maria da Penha` Bridges & Stage III Hardware Liberation:** Zero-graph-leakage `l6_l7.sock` firewall, Ricardian e-notary/hospital POA verification adapters, Stage I cloud smart-lock elimination $\to$ Stage II Open-Spec `ATECC608A` offline NFC door locks & physical $R_1$ knife-switches $\to$ Stage III Zero-Stat Liberation. |
+
+
+---
+
+## 3. `v3.5` Engineering Deep Dive Module Index
+
+Every detailed module in this directory has been upgraded to `v3.5` zero-float engineering depth:
+
+| Module | `v3.5` Engineering Upgrade | Canonical Artifacts |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Closed-world kinship, anti-erasure, `< 500 ms` safe-harbor, and *Wildkin* SHACL locks | `ChosenKinshipAndAntiErasureLedgerV50`, `WildkinAndCompanionSafetyLedgerV50`, `omicron:ChosenKinshipAndSafeHarborShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Closed-world (`@vocab: null`) 64-bit integer kinship, safe-harbor, and *Wildkin* audit intents | `ChosenKinshipAndSafeHarborAuditIntent`, `WildkinCommonsAndLegacyExoticAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Air-gapped kinship slate paired with physical $R_1$ brass knife-switch and `< 500 ms` panic latch | `/l6/omicron/kinship-safeharbor-slate` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Exact integer exit-latency, float-free squared-distance `No-Transit`, and anti-erasure proofs | `SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE`, `SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | Zero-float hardened safe-harbor + end-to-end kinship/*Kindred*/*Wildkin* BPMN 2.0 XML | `OmicronSafeHarborSeveranceProcess`, `OmicronKinshipSafeHarborAndWildkinLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Stage I kinship slate & *Wildkin* BOM, Québec *Mandat de protection* / `1974.1` carapace, and 6 runbooks | `KIN-01`–`KIN-06` |

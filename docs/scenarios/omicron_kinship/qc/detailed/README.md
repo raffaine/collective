@@ -32,3 +32,19 @@ Alors que le [Scénario Omicron (`qc/README.md`)](../README.md) présente la vis
 | **Module 04** | [04_governance_models.md](./04_governance_models.md) | **Gouvernance multi-échelle, `V_i(t) = 1 + R_i(t)`, Pare-feu anti-moralisme & Réserve refuge :** Calcul en points de base pour mandataires solo (`N_s = 1`), foyers pluriels (`N_s = 2-16`) et réseaux biorégionaux ; planchers constitutionnels immuables ; équation d'aptitude à 5 piliers `F_node` et canari Oasis `10 000 ticks`. |
 | **Module 05** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | **Flux BPMN v2.0 exécutables en Couche 4 & Montages inter-scénarios :** XML BPMN v2.0 sans flottant et diagrammes Mermaid pour le cycle bido-domaine, la cérémonie `SovereignKinshipCovenant` et la sortie `< 500 ms` `SafeHarborSeveranceMontageV50`. |
 | **Module 06** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | **Carapaces Couche 7 (`C.c.Q.`, art. 1974.1 C.c.Q., RLRQ, c. S-32.0001, `Loi 25`) & Libération matérielle Stade III :** Pare-feu `l6_l7.sock` sans fuite de graphe, compilateurs de mandats médicaux/familiaux québécois, élimination des serrures infonuagiques -> rétrofits `ATECC608A` + sectionneurs laiton `R_1` -> libération Zero-Stat. |
+
+
+---
+
+## 3. Index des modules de l'approfondissement d'ingénierie `v3.5`
+
+Chaque module détaillé de ce répertoire a été porté au niveau d'ingénierie `v3.5` sans virgule flottante :
+
+| Module | Mise à niveau d'ingénierie `v3.5` | Artefacts canoniques |
+| :--- | :--- | :--- |
+| [01_identities_and_ontologies.md](./01_identities_and_ontologies.md) §6 | Verrous SHACL en monde fermé pour parenté, anti-effacement, sortie `< 500 ms` et *Wildkin* | `ChosenKinshipAndAntiErasureLedgerV50`, `WildkinAndCompanionSafetyLedgerV50`, `omicron:ChosenKinshipAndSafeHarborShape` |
+| [02_semantic_intents.md](./02_semantic_intents.md) §4 | Intentions d'audit en entiers 64 bits (`@vocab: null`) pour parenté, sanctuaire et *Wildkin* | `ChosenKinshipAndSafeHarborAuditIntent`, `WildkinCommonsAndLegacyExoticAuditIntent` |
+| [03_ui_ux_and_lenses.md](./03_ui_ux_and_lenses.md) §4 | Ardoise isolée de parenté jumelée au coupe-circuit physique $R_1$ et au loquet `< 500 ms` | `/l6/omicron/kinship-safeharbor-slate` |
+| [04_governance_models.md](./04_governance_models.md) §5 | Preuves entières de latence de sortie, géorepérage `No-Transit` au carré et anti-effacement | `SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE`, `SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING` |
+| [05_bpmn_workflows.md](./05_bpmn_workflows.md) §6 | XML BPMN 2.0 sans virgule flottante pour sortie sécuritaire et boucle parenté/*Liens*/*Wildkin* | `OmicronSafeHarborSeveranceProcess`, `OmicronKinshipSafeHarborAndWildkinLoopProcess` |
+| [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) §5–§7 | Nomenclature Stade I ardoise/*Wildkin*, carapace *Mandat de protection* / `1974.1` et 6 procédures | `KIN-01`–`KIN-06` |

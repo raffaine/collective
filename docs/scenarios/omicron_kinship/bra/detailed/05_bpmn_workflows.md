@@ -79,7 +79,7 @@ flowchart TD
 
 ### Fragmento XML Executável BPMN 2.0 (`OmicronSafeHarborSeveranceProcess`)
 ```xml
-<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="OmicronSafeHarborSeveranceProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="OmicronSafeHarborSeveranceProcess" isExecutable="true" col:zeroFloatVerified="true">
   <bpmn:startEvent id="Start_UnilateralSafeExit" name="SafeHarborSeveranceIntent ou Via 4 AnonymousSafeHarborRefugePassV50 Acionado (exitConsentQuorumRequired == 1)"/>
   <bpmn:parallelGateway id="Fork_6ScenarioSafeHarborMontage" name="Executar SafeHarborSeveranceMontageV50 em &lt;= 500 ms"/>
 
@@ -140,6 +140,50 @@ flowchart TD
     <bpmn:sequenceFlow id="Flow_KD_4" sourceRef="Task_OrchestrateUncouplingHousingAndCoParenting" targetRef="Task_ActivateSigmaTransitionCare"/>
     <bpmn:sequenceFlow id="Flow_KD_5" sourceRef="Task_ActivateSigmaTransitionCare" targetRef="End_KindredActive"/>
     <bpmn:sequenceFlow id="Flow_KD_6" sourceRef="Task_ImmediateSafeHarborOverride" targetRef="End_KindredActive"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+
+---
+
+## 6. Ciclo Executável Completo de Parentesco, Porto Seguro e *Wildkin* `v3.5` (`OmicronKinshipSafeHarborAndWildkinLoopProcess`)
+
+O fluxo `v3.5` unifica saída unilateral de porto seguro em `< 500 ms` (`exitConsentQuorumRequired == 1`), verificação `No-Transit` por distância quadrada sem ponto flutuante ($d^2 \ge 22500\,\mathrm{m}^2$), auditorias de tutela anti-apagamento e verificações anti-tráfico / portão duplo *Wildkin* em um único processo BPMN 2.0 determinístico sem ponto flutuante executado estritamente na lousa doméstica isolada.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/omicron">
+  <bpmn:process id="OmicronKinshipSafeHarborAndWildkinLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_OmicronSlateTrigger" name="Gatilho Lousa Isolada de Parentesco, Chaveiro Porto Seguro ou Auditoria Wildkin" />
+
+    <bpmn:serviceTask id="Task_ValidateOmicronShacl" name="Validar omicron:ChosenKinshipAndSafeHarborShape (exitConsentQuorumRequired==1, moralisticVettingOrSurveillanceBanned==true)" />
+    <bpmn:exclusiveGateway id="Gate_AntiCoercionValid" name="Saida Unilateral e Anti-Moralismo Validos?" />
+    <bpmn:endEvent id="End_HaltCoerciveLockIn" name="Parada: SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE" />
+
+    <bpmn:exclusiveGateway id="Gate_SafeHarborTriggered" name="Porto Seguro Unilateral 1-Toque Acionado?" />
+    <bpmn:serviceTask id="Task_ExecuteUnder500msSeverance" name="Rotacionar Chave Refugio Zeta, Revogar Busca Delta, Isolar CRDT Sem Fofoca (&lt;= 500 ms) e Armar No-Transit d^2 &gt;= 22500 m^2" />
+
+    <bpmn:serviceTask id="Task_AuditGuardianshipAndWildkin" name="Verificar Tutores Escolhidos (&gt;= 2), Portao Duplo Wildkin e Zero Caca Silvestre (communityVetAccessFeeBcc == 0)" />
+    <bpmn:exclusiveGateway id="Gate_WildkinCompliant" name="Seguranca e Anti-Trafico Wildkin Nominais?" />
+    <bpmn:endEvent id="End_HaltWildkinViolation" name="Parada: SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING" />
+
+    <bpmn:serviceTask id="Task_PublishAirGappedSlateStatus" name="Registrar Intencoes Zero-Token no Livro-Contabil e em /l6/omicron/kinship-safeharbor-slate (domesticCareTokenMinting == 0)" />
+    <bpmn:endEvent id="End_OmicronLoopComplete" name="Ciclo de Parentesco Escolhido, Porto Seguro e Wildkin Verificado" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_OmicronSlateTrigger" targetRef="Task_ValidateOmicronShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateOmicronShacl" targetRef="Gate_AntiCoercionValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_AntiCoercionValid" targetRef="End_HaltCoerciveLockIn" name="Aprisionamento Coercitivo Detectado" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_AntiCoercionValid" targetRef="Gate_SafeHarborTriggered" name="Invariantes Validos" />
+    <bpmn:sequenceFlow id="Flow_4_Exit" sourceRef="Gate_SafeHarborTriggered" targetRef="Task_ExecuteUnder500msSeverance" name="Porto Seguro Acionado" />
+    <bpmn:sequenceFlow id="Flow_4_Routine" sourceRef="Gate_SafeHarborTriggered" targetRef="Task_AuditGuardianshipAndWildkin" name="Auditoria Rotineira Parentesco / Wildkin" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_ExecuteUnder500msSeverance" targetRef="Task_AuditGuardianshipAndWildkin" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_AuditGuardianshipAndWildkin" targetRef="Gate_WildkinCompliant" />
+    <bpmn:sequenceFlow id="Flow_7_Fail" sourceRef="Gate_WildkinCompliant" targetRef="End_HaltWildkinViolation" name="Violacao Seguranca ou Trafico" />
+    <bpmn:sequenceFlow id="Flow_7_Pass" sourceRef="Gate_WildkinCompliant" targetRef="Task_PublishAirGappedSlateStatus" name="Tudo Nominal" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_PublishAirGappedSlateStatus" targetRef="End_OmicronLoopComplete" />
   </bpmn:process>
 </bpmn:definitions>
 ```

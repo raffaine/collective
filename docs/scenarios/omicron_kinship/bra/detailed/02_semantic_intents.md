@@ -233,3 +233,92 @@ Eleva a amizade platônica a parentesco escolhido de primeira classe impedindo o
 | **Nível 1: Escalonamento Paramétrico Automático** | Expansão ou divisão pacífica de um núcleo familiar ($N_s: 2 \to 5$ ou $4 \to 2+2$) ou demanda de trocas de turno em feriados multiculturais. | Escala automaticamente porções de marmitas do `Scenario Gamma`, agenda ajustes de divisórias móveis Kigumi no `Scenario Xi` e mudanças de mobiliário no `Scenario Beta` (`storageVolumeCm3`, `transportMassMg`) e reequilibra trocas recíprocas de turno. |
 | **Nível 2: Transbordo de Refúgio entre Vilas-Irmãs ($R_2 / R_3$)** | Múltiplos `SafeHarborSeveranceIntent` ou acolhimentos Via 4 simultâneos aproximam a ocupação local do teto de reserva ($\ge 500\,\mathrm{bp}$), ou a pessoa que sai solicita distância geográfica do ex-parceiro. | Roteia a alocação de refúgio *non-gossiped* para um nó-irmão pareado em $R_2 / R_3$ (`OmicronSafeHarborRefugeNode`) em `< 500 ms` e despacha um veículo fechado sem GPS do `Scenario Beta` para transferência segura imediata. |
 | **Nível 3: Bloqueio Rígido de Restrição Constitucional & Diff Semântico Ascendente L6** | 1. Qualquer proposta tentando regular sexualidade adulta consensual, geometria familiar ou costumes espirituais em $R_0$.<br/>2. Qualquer tentativa de exigir co-assinatura do parceiro (`exitConsentQuorumRequired > 1`) ou mediação antes de executar `SafeHarborSeveranceIntent`.<br/>3. Tentativa de invasão de perímetro protetivo `No-Transit` de $150\,\mathrm{m}$. | **1. Rejeição Imediata no Parser & Bloqueio de Hardware:** Rejeita propostas moralistas ou coercitivas na fronteira `SHACL` com `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`, nega acesso `ATECC608A` à parte excluída e alerta guardiões do `Scenario Psi` se um polígono `No-Transit` for violado.<br/>**2. Diff Semântico Ascendente L6:** Descompila a violação constitucional exata na lousa do autor. |
+
+
+---
+
+## 4. Intenções de Auditoria de Mundo Fechado `v3.5` (`@vocab: null`, Inteiros SI de 64 Bits)
+
+A versão `v3.5` introduz duas intenções de auditoria em ambiente isolado avaliadas estritamente na lousa doméstica para comprovar prontidão de saída unilateral, isolamento de refúgio sem propagação de rede, continuidade de tutela anti-apagamento e conformidade veterinária/anti-tráfico *Wildkin* sem difundir metadados íntimos.
+
+### 4.1 `ChosenKinshipAndSafeHarborAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://w3id.org/collective/v1/omicron#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "omicron:intentId",
+    "nodeId": "omicron:nodeId",
+    "auditEpochS": { "@id": "omicron:auditEpochS", "@type": "xsd:integer" },
+    "exitConsentQuorumRequired": { "@id": "omicron:exitConsentQuorumRequired", "@type": "xsd:integer" },
+    "lockRotationLatencyMs": { "@id": "omicron:lockRotationLatencyMs", "@type": "xsd:integer" },
+    "pickupRevokeLatencyMs": { "@id": "omicron:pickupRevokeLatencyMs", "@type": "xsd:integer" },
+    "crdtIsolationLatencyMs": { "@id": "omicron:crdtIsolationLatencyMs", "@type": "xsd:integer" },
+    "safeHarborSeveranceMaxMs": { "@id": "omicron:safeHarborSeveranceMaxMs", "@type": "xsd:integer" },
+    "nonGossipedRefugePartition": { "@id": "omicron:nonGossipedRefugePartition", "@type": "xsd:boolean" },
+    "noTransitGeofenceRadiusM": { "@id": "omicron:noTransitGeofenceRadiusM", "@type": "xsd:integer" },
+    "chosenGuardiansCount": { "@id": "omicron:chosenGuardiansCount", "@type": "xsd:integer" },
+    "friendshipKinshipParityEnabled": { "@id": "omicron:friendshipKinshipParityEnabled", "@type": "xsd:boolean" },
+    "soloAndAsexualSovereigntyProtected": { "@id": "omicron:soloAndAsexualSovereigntyProtected", "@type": "xsd:boolean" },
+    "antiErasureGuardianshipRegistryActive": { "@id": "omicron:antiErasureGuardianshipRegistryActive", "@type": "xsd:boolean" },
+    "moralisticVettingOrSurveillanceBanned": { "@id": "omicron:moralisticVettingOrSurveillanceBanned", "@type": "xsd:boolean" },
+    "r1PhysicalKnifeSwitchPresent": { "@id": "omicron:r1PhysicalKnifeSwitchPresent", "@type": "xsd:boolean" },
+    "domesticCareTokenMinting": { "@id": "omicron:domesticCareTokenMinting", "@type": "xsd:integer" }
+  },
+  "@type": "omicron:ChosenKinshipAndSafeHarborAuditIntent",
+  "intentId": "urn:collective:omicron:intent:kinship-audit:20261211-01",
+  "nodeId": "did:key:z6MkrOmicronHearthCommons01",
+  "auditEpochS": 1797049200,
+  "exitConsentQuorumRequired": 1,
+  "lockRotationLatencyMs": 120,
+  "pickupRevokeLatencyMs": 140,
+  "crdtIsolationLatencyMs": 110,
+  "safeHarborSeveranceMaxMs": 370,
+  "nonGossipedRefugePartition": true,
+  "noTransitGeofenceRadiusM": 150,
+  "chosenGuardiansCount": 3,
+  "friendshipKinshipParityEnabled": true,
+  "soloAndAsexualSovereigntyProtected": true,
+  "antiErasureGuardianshipRegistryActive": true,
+  "moralisticVettingOrSurveillanceBanned": true,
+  "r1PhysicalKnifeSwitchPresent": true,
+  "domesticCareTokenMinting": 0
+}
+```
+
+### 4.2 `WildkinCommonsAndLegacyExoticAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://w3id.org/collective/v1/omicron#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "omicron:intentId",
+    "nodeId": "omicron:nodeId",
+    "auditEpochS": { "@id": "omicron:auditEpochS", "@type": "xsd:integer" },
+    "registeredCompanionAnimalsCount": { "@id": "omicron:registeredCompanionAnimalsCount", "@type": "xsd:integer" },
+    "grandfatheredLegacyExoticsCount": { "@id": "omicron:grandfatheredLegacyExoticsCount", "@type": "xsd:integer" },
+    "newWildCapturePermittedCount": { "@id": "omicron:newWildCapturePermittedCount", "@type": "xsd:integer" },
+    "wildPoachingStimulationBanned": { "@id": "omicron:wildPoachingStimulationBanned", "@type": "xsd:boolean" },
+    "legacyExoticGrandfatherRegistryActive": { "@id": "omicron:legacyExoticGrandfatherRegistryActive", "@type": "xsd:boolean" },
+    "dangerousAnimalDoubleGateRequired": { "@id": "omicron:dangerousAnimalDoubleGateRequired", "@type": "xsd:boolean" },
+    "communityVetAccessFeeBcc": { "@id": "omicron:communityVetAccessFeeBcc", "@type": "xsd:integer" },
+    "animalCrueltyOrAbandonmentVetoActive": { "@id": "omicron:animalCrueltyOrAbandonmentVetoActive", "@type": "xsd:boolean" }
+  },
+  "@type": "omicron:WildkinCommonsAndLegacyExoticAuditIntent",
+  "intentId": "urn:collective:omicron:intent:wildkin-audit:20261211-01",
+  "nodeId": "did:key:z6MkrOmicronHearthCommons01",
+  "auditEpochS": 1797049200,
+  "registeredCompanionAnimalsCount": 14,
+  "grandfatheredLegacyExoticsCount": 2,
+  "newWildCapturePermittedCount": 0,
+  "wildPoachingStimulationBanned": true,
+  "legacyExoticGrandfatherRegistryActive": true,
+  "dangerousAnimalDoubleGateRequired": true,
+  "communityVetAccessFeeBcc": 0,
+  "animalCrueltyOrAbandonmentVetoActive": true
+}
+```

@@ -79,7 +79,7 @@ flowchart TD
 
 ### Fragment BPMN 2.0 exécutable (`OmicronSafeHarborSeveranceProcess`)
 ```xml
-<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" id="OmicronSafeHarborSeveranceProcess" isExecutable="true">
+<bpmn:process xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:col="https://w3id.org/collective/v1/bpmn-ext#" id="OmicronSafeHarborSeveranceProcess" isExecutable="true" col:zeroFloatVerified="true">
   <bpmn:startEvent id="Start_UnilateralSafeExit" name="SafeHarborSeveranceIntent ou Voie 4 AnonymousSafeHarborRefugePassV50 activé (exitConsentQuorumRequired == 1)"/>
   <bpmn:parallelGateway id="Fork_6ScenarioSafeHarborMontage" name="Exécuter SafeHarborSeveranceMontageV50 en &lt;= 500 ms"/>
 
@@ -140,6 +140,50 @@ flowchart TD
     <bpmn:sequenceFlow id="Flow_KD_4" sourceRef="Task_OrchestrateUncouplingHousingAndCoParenting" targetRef="Task_ActivateSigmaTransitionCare"/>
     <bpmn:sequenceFlow id="Flow_KD_5" sourceRef="Task_ActivateSigmaTransitionCare" targetRef="End_KindredActive"/>
     <bpmn:sequenceFlow id="Flow_KD_6" sourceRef="Task_ImmediateSafeHarborOverride" targetRef="End_KindredActive"/>
+  </bpmn:process>
+</bpmn:definitions>
+```
+
+
+---
+
+## 6. Boucle exécutable complète parenté, sanctuaire et *Wildkin* `v3.5` (`OmicronKinshipSafeHarborAndWildkinLoopProcess`)
+
+Le flux `v3.5` réunit la sortie sécuritaire unilatérale en `< 500 ms` (`exitConsentQuorumRequired == 1`), la vérification `No-Transit` par distance au carré sans virgule flottante ($d^2 \ge 22500\,\mathrm{m}^2$), les audits de tutelle anti-effacement et les contrôles anti-braconnage / double portail *Wildkin* dans un unique processus BPMN 2.0 déterministe sans virgule flottante exécuté strictement sur l'ardoise domestique isolée.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/omicron">
+  <bpmn:process id="OmicronKinshipSafeHarborAndWildkinLoopProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_OmicronSlateTrigger" name="Declencheur Ardoise Parente Isolee, Porte-Cle Sanctuaire ou Audit Wildkin" />
+
+    <bpmn:serviceTask id="Task_ValidateOmicronShacl" name="Valider omicron:ChosenKinshipAndSafeHarborShape (exitConsentQuorumRequired==1, moralisticVettingOrSurveillanceBanned==true)" />
+    <bpmn:exclusiveGateway id="Gate_AntiCoercionValid" name="Sortie Unilaterale et Anti-Moralisme Conformes?" />
+    <bpmn:endEvent id="End_HaltCoerciveLockIn" name="Arret: SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE" />
+
+    <bpmn:exclusiveGateway id="Gate_SafeHarborTriggered" name="Sanctuaire Unilateral 1-Geste Declenche?" />
+    <bpmn:serviceTask id="Task_ExecuteUnder500msSeverance" name="Pivoter Cle Refuge Zeta, Revoquer Cueillette Delta, Isoler CRDT Sans Rumeur (&lt;= 500 ms) et Armer No-Transit d^2 &gt;= 22500 m^2" />
+
+    <bpmn:serviceTask id="Task_AuditGuardianshipAndWildkin" name="Verifier Tuteurs Choisis (&gt;= 2), Double Portail Wildkin et Zero Braconnage (communityVetAccessFeeBcc == 0)" />
+    <bpmn:exclusiveGateway id="Gate_WildkinCompliant" name="Securite et Anti-Braconnage Wildkin Nominaux?" />
+    <bpmn:endEvent id="End_HaltWildkinViolation" name="Arret: SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING" />
+
+    <bpmn:serviceTask id="Task_PublishAirGappedSlateStatus" name="Consigner Intentions Zero-Jeton au Grand Livre Thermodynamique et sur /l6/omicron/kinship-safeharbor-slate (domesticCareTokenMinting == 0)" />
+    <bpmn:endEvent id="End_OmicronLoopComplete" name="Cycle Parente Choisie, Sanctuaire et Wildkin Verifie" />
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="Start_OmicronSlateTrigger" targetRef="Task_ValidateOmicronShacl" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ValidateOmicronShacl" targetRef="Gate_AntiCoercionValid" />
+    <bpmn:sequenceFlow id="Flow_3_Fail" sourceRef="Gate_AntiCoercionValid" targetRef="End_HaltCoerciveLockIn" name="Enfermement Coercitif Detecte" />
+    <bpmn:sequenceFlow id="Flow_3_Pass" sourceRef="Gate_AntiCoercionValid" targetRef="Gate_SafeHarborTriggered" name="Invariants Conformes" />
+    <bpmn:sequenceFlow id="Flow_4_Exit" sourceRef="Gate_SafeHarborTriggered" targetRef="Task_ExecuteUnder500msSeverance" name="Sanctuaire Declenche" />
+    <bpmn:sequenceFlow id="Flow_4_Routine" sourceRef="Gate_SafeHarborTriggered" targetRef="Task_AuditGuardianshipAndWildkin" name="Audit Courant Parente / Wildkin" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_ExecuteUnder500msSeverance" targetRef="Task_AuditGuardianshipAndWildkin" />
+    <bpmn:sequenceFlow id="Flow_6" sourceRef="Task_AuditGuardianshipAndWildkin" targetRef="Gate_WildkinCompliant" />
+    <bpmn:sequenceFlow id="Flow_7_Fail" sourceRef="Gate_WildkinCompliant" targetRef="End_HaltWildkinViolation" name="Infraction Securite ou Braconnage" />
+    <bpmn:sequenceFlow id="Flow_7_Pass" sourceRef="Gate_WildkinCompliant" targetRef="Task_PublishAirGappedSlateStatus" name="Tout Nominal" />
+    <bpmn:sequenceFlow id="Flow_8" sourceRef="Task_PublishAirGappedSlateStatus" targetRef="End_OmicronLoopComplete" />
   </bpmn:process>
 </bpmn:definitions>
 ```

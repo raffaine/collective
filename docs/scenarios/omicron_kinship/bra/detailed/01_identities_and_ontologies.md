@@ -343,3 +343,176 @@ omicron:KindredRelationalTransitionsAndChosenKinShape a sh:NodeShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 ```
+
+
+---
+
+## 6. Aprofundamento de Engenharia `v3.5`: Travas SHACL de Mundo Fechado para Parentesco Escolhido, Anti-Apagamento, Porto Seguro `< 500 ms` e *Wildkin*
+
+Para garantir matematicamente no Livro-Contábil que nenhum lar possa aprisionar alguém em arranjos coercitivos, apagar amigos escolhidos ou madrinhas da tutela, implantar vigilância moralista ou estimular caça ilegal de animais silvestres, a versão `v3.5` vincula dois perfis de mundo fechado (`@vocab: null`) em inteiros de 64 bits (`ChosenKinshipAndAntiErasureLedgerV50` e `WildkinAndCompanionSafetyLedgerV50`) a uma forma canônica W3C `SHACL` (`omicron:ChosenKinshipAndSafeHarborShape`).
+
+### 6.1 `ChosenKinshipAndAntiErasureLedgerV50` e `WildkinAndCompanionSafetyLedgerV50` (JSON-LD, Inteiros SI de 64 Bits)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "omicron": "https://w3id.org/collective/v1/omicron#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "kinshipProfile": "omicron:kinshipProfile",
+    "wildkinProfile": "omicron:wildkinProfile",
+    "nodeId": "omicron:nodeId",
+    "exitConsentQuorumRequired": { "@id": "omicron:exitConsentQuorumRequired", "@type": "xsd:integer" },
+    "safeHarborSeveranceMaxMs": { "@id": "omicron:safeHarborSeveranceMaxMs", "@type": "xsd:integer" },
+    "nonGossipedRefugePartition": { "@id": "omicron:nonGossipedRefugePartition", "@type": "xsd:boolean" },
+    "noTransitGeofenceRadiusM": { "@id": "omicron:noTransitGeofenceRadiusM", "@type": "xsd:integer" },
+    "friendshipKinshipParityEnabled": { "@id": "omicron:friendshipKinshipParityEnabled", "@type": "xsd:boolean" },
+    "soloAndAsexualSovereigntyProtected": { "@id": "omicron:soloAndAsexualSovereigntyProtected", "@type": "xsd:boolean" },
+    "antiErasureGuardianshipRegistryActive": { "@id": "omicron:antiErasureGuardianshipRegistryActive", "@type": "xsd:boolean" },
+    "moralisticVettingOrSurveillanceBanned": { "@id": "omicron:moralisticVettingOrSurveillanceBanned", "@type": "xsd:boolean" },
+    "r1PhysicalKnifeSwitchPresent": { "@id": "omicron:r1PhysicalKnifeSwitchPresent", "@type": "xsd:boolean" },
+    "domesticCareTokenMinting": { "@id": "omicron:domesticCareTokenMinting", "@type": "xsd:integer" },
+    "wildPoachingStimulationBanned": { "@id": "omicron:wildPoachingStimulationBanned", "@type": "xsd:boolean" },
+    "legacyExoticGrandfatherRegistryActive": { "@id": "omicron:legacyExoticGrandfatherRegistryActive", "@type": "xsd:boolean" },
+    "dangerousAnimalDoubleGateRequired": { "@id": "omicron:dangerousAnimalDoubleGateRequired", "@type": "xsd:boolean" },
+    "communityVetAccessFeeBcc": { "@id": "omicron:communityVetAccessFeeBcc", "@type": "xsd:integer" },
+    "animalCrueltyOrAbandonmentVetoActive": { "@id": "omicron:animalCrueltyOrAbandonmentVetoActive", "@type": "xsd:boolean" }
+  },
+  "@id": "urn:collective:omicron:node:lar-comum-01:v35-profile",
+  "@type": [
+    "omicron:ChosenKinshipAndAntiErasureLedgerV50",
+    "omicron:WildkinAndCompanionSafetyLedgerV50"
+  ],
+  "nodeId": "did:key:z6MkrOmicronHearthCommons01",
+  "kinshipProfile": {
+    "exitConsentQuorumRequired": 1,
+    "safeHarborSeveranceMaxMs": 370,
+    "nonGossipedRefugePartition": true,
+    "noTransitGeofenceRadiusM": 150,
+    "friendshipKinshipParityEnabled": true,
+    "soloAndAsexualSovereigntyProtected": true,
+    "antiErasureGuardianshipRegistryActive": true,
+    "moralisticVettingOrSurveillanceBanned": true,
+    "r1PhysicalKnifeSwitchPresent": true,
+    "domesticCareTokenMinting": 0
+  },
+  "wildkinProfile": {
+    "wildPoachingStimulationBanned": true,
+    "legacyExoticGrandfatherRegistryActive": true,
+    "dangerousAnimalDoubleGateRequired": true,
+    "communityVetAccessFeeBcc": 0,
+    "animalCrueltyOrAbandonmentVetoActive": true
+  }
+}
+```
+
+### 6.2 `omicron:ChosenKinshipAndSafeHarborShape` (W3C `SHACL` Turtle)
+
+```turtle
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix omicron: <https://w3id.org/collective/v1/omicron#> .
+
+omicron:ChosenKinshipAndSafeHarborShape
+    a sh:NodeShape ;
+    sh:targetClass omicron:ChosenKinshipAndAntiErasureLedgerV50,
+                   omicron:WildkinAndCompanionSafetyLedgerV50 ;
+    sh:closed false ;
+
+    # Travas de Saida Unilateral, Anti-Apagamento e Anti-Moralismo
+    sh:property [
+        sh:path omicron:exitConsentQuorumRequired ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 1 ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: exitConsentQuorumRequired deve ser igual a 1 (saida unilateral)."
+    ] ;
+    sh:property [
+        sh:path omicron:safeHarborSeveranceMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 500 ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Latencia de saida de porto seguro deve ser <= 500 ms."
+    ] ;
+    sh:property [
+        sh:path omicron:nonGossipedRefugePartition ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Particao CRDT de refugio deve permanecer sem fofoca de rede."
+    ] ;
+    sh:property [
+        sh:path omicron:noTransitGeofenceRadiusM ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 150 ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Raio protetivo No-Transit deve ser >= 150 m."
+    ] ;
+    sh:property [
+        sh:path omicron:friendshipKinshipParityEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Paridade de amizade como parentesco deve permanecer ativa."
+    ] ;
+    sh:property [
+        sh:path omicron:soloAndAsexualSovereigntyProtected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Soberania de moradia solo e assexual deve permanecer protegida."
+    ] ;
+    sh:property [
+        sh:path omicron:antiErasureGuardianshipRegistryActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Registro de tutela escolhida anti-apagamento deve permanecer ativo."
+    ] ;
+    sh:property [
+        sh:path omicron:moralisticVettingOrSurveillanceBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Triagem moralista e vigilancia intima sao constitucionalmente banidas."
+    ] ;
+    sh:property [
+        sh:path omicron:r1PhysicalKnifeSwitchPresent ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Chave faca fisica de santuario R1 deve estar presente."
+    ] ;
+    sh:property [
+        sh:path omicron:domesticCareTokenMinting ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE: Cuidado intimo e parentesco devem cunhar 0 tokens."
+    ] ;
+
+    # Travas Wildkin Anti-Trafico Silvestre e Seguranca Objetiva
+    sh:property [
+        sh:path omicron:wildPoachingStimulationBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING: Caca ilegal e comercio de animais silvestres sao banidos."
+    ] ;
+    sh:property [
+        sh:path omicron:legacyExoticGrandfatherRegistryActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING: Registro de acolhimento para exoticos legados deve permanecer ativo."
+    ] ;
+    sh:property [
+        sh:path omicron:dangerousAnimalDoubleGateRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING: Protocolo de portao duplo para animais perigosos e obrigatorio."
+    ] ;
+    sh:property [
+        sh:path omicron:communityVetAccessFeeBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING: Taxa de acesso a clinica veterinaria comunitaria deve ser 0 BCC."
+    ] ;
+    sh:property [
+        sh:path omicron:animalCrueltyOrAbandonmentVetoActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING: Veto contra crueldade ou abandono animal deve permanecer ativo."
+    ] .
+```

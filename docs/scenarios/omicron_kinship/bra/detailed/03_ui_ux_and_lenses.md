@@ -87,3 +87,37 @@ Exibe o score de 5 pilares $\mathcal{F}_{\mathrm{node}} \in [0, 10.000\,\mathrm{
 | **Janela de Desconexão Santuário** | `sanctuaryDisconnectDurationS` ($\mathrm{s}$) | `24 horas` ($86.400\,\mathrm{s}$) | `24 hours` ($86,400\,\mathrm{s}$) | Troca recíproca de turno pareada |
 | **Volume de Pertences / Relíquias** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $480{,}0\,\mathrm{L}$ ($480.000\,\mathrm{cm}^3$) | $16.95\,\mathrm{ft}^3$ ($480,000\,\mathrm{cm}^3$) | Verificado contra baú do triciclo `Beta` |
 | **Massa de Pertences / Relíquias** | `transportMassMg` ($\mathrm{mg}$) | $65{,}00\,\mathrm{kg}$ ($65.000.000\,\mathrm{mg}$) | $143.30\,\mathrm{lb}$ ($65,000,000\,\mathrm{mg}$) | Verificado contra carga útil do `Beta` |
+
+
+---
+
+## 4. Lousa Offline de Parentesco e Porto Seguro `v3.5` (`/l6/omicron/kinship-safeharbor-slate`)
+
+Como pactos íntimos de parentesco, nomeações de tutela anti-apagamento e gatilhos de porto seguro doméstico nunca podem depender de contas em nuvem, grafos sociais ou aprovação de parceiros, o Cenário Omicron ancora toda interação de Camada 6 em uma **Lousa E-Ink / HTML5 estática isolada** pareada a uma chave faca física de latão $R_1$.
+
+### 4.1 Soberania Isolada e Controles Táteis de Segurança
+
+* **Chave Faca Física de Latão $R_1$:** Corta em hardware a propagação externa na malha do lar (`r1PhysicalKnifeSwitchPresent == true`), garantindo zero telemetria ambiente ou fofoca de rede quando o lar deseja privacidade íntima absoluta.
+* **Botão Físico Porto Seguro em 1 Toque (`< 500 ms`):** Embutido na lateral da lousa (e espelhado nos chaveiros pessoais `ATECC608A`); um único toque unilateral (`exitConsentQuorumRequired == 1`) rotaciona fechaduras, revoga anéis de busca infantil `Delta`, isola uma partição CRDT sem propagação (`nonGossipedRefugePartition == true`) e libera uma suíte permanente de refúgio `Zeta` em `<= 500 ms`.
+* **Paridade Anti-Moralista e Solo/Assexual:** Zero hierarquia conjugal, zero triagem moralista, zero pontuação comportamental (`moralisticVettingOrSurveillanceBanned == true`, `soloAndAsexualSovereigntyProtected == true`).
+
+### 4.2 Esboço da Lousa de Parentesco e Porto Seguro
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/omicron/kinship-safeharbor-slate   [ISOLADA]      [CHAVE R1: ARMADA]    |
++--------------------------------------+---------------------------------------+
+|  1. PORTO SEGURO UNILATERAL (<500ms) |  2. LACOS (KINDRED) & ANTI-APAGAMENTO |
+|  Quorum de Saida      : 1 (Solo)     |  Tutores Escolhidos: 3 Assinados (OK) |
+|  Latencia Ult. Teste  : 370 ms OK    |  Paridade Amizade-Parentesco: ATIVA   |
+|  Refugio Sem Fofoca   : VERIFICADO   |  Soberania Solo / Assexual: TRAVADA   |
+|  Cerca No-Transit     : >= 150 m     |  Mandato Ricardiano / POA: SELADO     |
+|  [ ACIONAR PORTO SEGURO 1-TOQUE ]    |  [Incluir Amigo] [Atualizar Tutela]   |
++--------------------------------------+---------------------------------------+
+|  3. COMUNS ANIMAIS WILDKIN           |  4. ZERO-TOKEN E TRANSICOES DIGNAS    |
+|  Taxa Vet Comunitaria : 0 BCC        |  Cunhagem Cuidado Domestico: 0        |
+|  Exoticos Legados     : 2 (0 Troca)  |  Triagem Moralista: BANIDA            |
+|  Trafico Silvestre    : BANIDO       |  Aneis Busca Delta: 4 Ativos          |
+|  Portao Duplo Seguro  : VERIFICADO   |  [Separacao Digna] [Retirada Segura]  |
++--------------------------------------+---------------------------------------+
+```

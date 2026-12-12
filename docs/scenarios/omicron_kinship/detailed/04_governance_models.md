@@ -51,3 +51,35 @@ $$\mathcal{F}_{\mathrm{node}}(t) = \left\lfloor \frac{2500 \cdot S_{\mathrm{exit
 | **2. Attempted Moralistic Assembly Proposal & Coercive Mediation Gate** | Adversary submits an assembly motion to restrict polyamorous covenants and require a 7-day mediation circle before granting separate housing. | `SHACL` validator rejects both payloads in `< 5 ms` with `SCHEMA_VIOLATION_MORALISTIC_OVERREACH` and `exitConsentQuorumRequired == 1` violation; emits upward Layer 6 Semantic Diff. |
 | **3. Attempted Breach of $150\,\mathrm{m}$ `No-Transit` Protective Geofence** | Excluded former partner approaches within $145\,\mathrm{m}$ (`145,000 mm < 150,000 mm`) of the survivor's non-gossiped refuge wing or requests the survivor's child at Play Pod #01. | Play-Pod Vestibule NFC Slate denies pickup latch; perimeter corridor `ATECC608A` door locks remain sealed; `Scenario Psi` peace stewards are alerted in `< 500 ms`. |
 | **4. Multi-Tradition Holy Day Overlap (`CustomarySanctuaryAndShiftSwapIntent`)** | 35% of households throw their physical $R_1$ sanctuary knife-switches across overlapping Friday/Saturday/Sunday religious observances. | Tier 1 solver pairs reciprocal guild shift swaps across diverse households with 100% microgrid (`Beta`) and clinical (`Chi`) watch coverage and zero telemetry intrusion into disconnected homes. |
+
+
+---
+
+## 5. `v3.5` Exact 64-Bit Signed Integer Governance Proofs
+
+All unilateral safe-harbor latency bounds, protective `No-Transit` distance gates, anti-erasure guardianship quorums, and *Wildkin* safety locks in Scenario Omicron execute in pure 64-bit signed integer arithmetic—zero floating-point operations and zero cloud dependencies.
+
+### 5.1 `< 500 ms` Unilateral Safe-Harbor Severance Budget (`exitConsentQuorumRequired == 1`)
+
+Let $t_{\text{lock}}$ be `ATECC608A` door-lock key rotation latency, $t_{\text{pickup\_revoke}}$ be `Delta` child-pickup capability revocation latency, and $t_{\text{crdt\_isolate}}$ be local non-gossiped CRDT partition isolation latency (all integer milliseconds). Total severance latency must satisfy:
+
+$$T_{\text{exit,ms}} = t_{\text{lock}} + t_{\text{pickup\_revoke}} + t_{\text{crdt\_isolate}} \le 500\,\mathrm{ms}, \qquad Q_{\text{exit}} = 1$$
+
+* **Worked Verification:** With $t_{\text{lock}} = 120\,\mathrm{ms}$, $t_{\text{pickup\_revoke}} = 140\,\mathrm{ms}$, and $t_{\text{crdt\_isolate}} = 110\,\mathrm{ms}$:
+  $$T_{\text{exit,ms}} = 120 + 140 + 110 = 370\,\mathrm{ms} \le 500\,\mathrm{ms}, \quad Q_{\text{exit}} = 1 \quad (\text{PASS})$$
+* Any proposal attempting to set `exitConsentQuorumRequired > 1` (requiring partner, elder, or household majority sign-off to leave) triggers an immediate constitutional halt (`SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE`).
+
+### 5.2 Float-Free Squared-Distance `No-Transit` Protective Geofence ($R \ge 150\,\mathrm{m}$)
+
+To evaluate protective `No-Transit` boundaries without floating-point square roots (`sqrt`), local `Beta`/`Psi` beacon coordinates are measured in signed integer meter offsets $(\Delta x, \Delta y)$ from the survivor's sanctuary zone and compared against $R_{\min}^2 = 150^2 = 22500\,\mathrm{m}^2$:
+
+$$d^2 = \Delta x^2 + \Delta y^2 \ge R_{\min}^2 = 22500\,\mathrm{m}^2$$
+
+* **Worked Clear Case:** Offset $(\Delta x, \Delta y) = (120\,\mathrm{m}, 100\,\mathrm{m}) \implies d^2 = 14400 + 10000 = 24400\,\mathrm{m}^2 \ge 22500\,\mathrm{m}^2$ (`CLEAR`).
+* **Worked Breach Alert:** Offset $(\Delta x, \Delta y) = (80\,\mathrm{m}, 60\,\mathrm{m}) \implies d^2 = 6400 + 3600 = 10000\,\mathrm{m}^2 < 22500\,\mathrm{m}^2$ (`PROTECTIVE_ALERT` — silently notifies `Psi` peace stewards and survivor slate without revealing refuge coordinates).
+
+### 5.3 Anti-Erasure Guardianship Continuity & Anti-Moralism / *Wildkin* Constitutional Lock
+
+1. **Anti-Erasure Succession (`chosenGuardiansCount >= 2`):** Every minor or vulnerable adult with an active `Kindred` Ricardian guardianship covenant maintains at least two cryptographically co-signed chosen guardians (e.g., godmother, lifelong friend, chosen aunt/uncle) plus pre-notarized Layer 7 *Mandat de protection* / *Procuração* armor so sudden bereavement never triggers biological-estrangement handover or heritage erasure.
+2. **Anti-Moralism & Zero-Token Care Lock:** `moralisticVettingOrSurveillanceBanned == true`, `domesticCareTokenMinting == 0`, and `wildPoachingStimulationBanned == true`.
+3. **Steward Anti-Capture Quorum:** Kinship commons and *Wildkin* veterinary stewardship enforce $N_s > R_i(t) + 2$, ensuring no committee can censor chosen friendships, coerce solo/asexual residents into coupling, or relax anti-poaching and double-gate animal safety rules (`SCHEMA_VIOLATION_COERCIVE_LOCKIN_OR_ERASURE` / `SCHEMA_VIOLATION_WILDKIN_SAFETY_OR_POACHING`).

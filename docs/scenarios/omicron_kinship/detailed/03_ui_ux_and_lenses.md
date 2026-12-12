@@ -89,3 +89,37 @@ Displays:
 | **Sanctuary Disconnect Window** | `sanctuaryDisconnectDurationS` ($\mathrm{s}$) | `24 horas` ($86.400\,\mathrm{s}$) | `24 hours` ($86,400\,\mathrm{s}$) | Reciprocal shift-swap matched |
 | **Belongings / Heirloom Volume** | `storageVolumeCm3` ($\mathrm{cm}^3$) | $480{,}0\,\mathrm{L}$ ($480.000\,\mathrm{cm}^3$) | $16.95\,\mathrm{ft}^3$ ($480,000\,\mathrm{cm}^3$) | Checked against `Beta` cargo-trike bay |
 | **Belongings / Heirloom Mass** | `transportMassMg` ($\mathrm{mg}$) | $65{,}00\,\mathrm{kg}$ ($65.000.000\,\mathrm{mg}$) | $143.30\,\mathrm{lb}$ ($65,000,000\,\mathrm{mg}$) | Checked against `Beta` payload limit |
+
+
+---
+
+## 4. `v3.5` Offline Kinship & Safe-Harbor Slate (`/l6/omicron/kinship-safeharbor-slate`)
+
+Because intimate kinship covenants, anti-erasure guardianship designations, and domestic safe-harbor triggers must never depend on cloud accounts, social graphs, or partner approval, Scenario Omicron mounts all Layer 6 interaction on an air-gapped **E-Ink / static HTML5 Kinship Slate** paired with a physical brass $R_1$ sanctuary knife-switch.
+
+### 4.1 Air-Gapped Sovereignty & Tactile Safety Controls
+
+* **Physical $R_1$ Brass Knife-Switch:** Cuts external mesh propagation for the household node in hardware (`r1PhysicalKnifeSwitchPresent == true`), guaranteeing zero ambient telemetry or neighbor gossip when a household wants full intimate privacy.
+* **1-Tap `< 500 ms` Safe-Harbor Hardware Button:** Recessed beside the slate (and mirrored on personal `ATECC608A` key fobs); a single unilateral press (`exitConsentQuorumRequired == 1`) rotates door locks, revokes aggressor `Delta` child-pickup rings, isolates a non-gossiped CRDT partition (`nonGossipedRefugePartition == true`), and opens a standing `Zeta` refuge suite in `<= 500 ms`.
+* **Anti-Moralism & Solo/Asexual Parity:** Zero couple-status hierarchy, zero marital vetting, zero behavioral scoring (`moralisticVettingOrSurveillanceBanned == true`, `soloAndAsexualSovereigntyProtected == true`).
+
+### 4.2 Kinship & Safe-Harbor Slate Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/omicron/kinship-safeharbor-slate   [AIR-GAPPED]   [R1 SWITCH: ARMED]    |
++--------------------------------------+---------------------------------------+
+|  1. UNILATERAL SAFE-HARBOR (<500 ms) |  2. KINDRED & ANTI-ERASURE COVENANTS  |
+|  Exit Quorum Required : 1 (Solo)     |  Chosen Guardians: 3 Signed (OK)      |
+|  Last Drill Latency   : 370 ms OK    |  Friendship Kinship Parity: ACTIVE    |
+|  Non-Gossiped Refuge  : VERIFIED     |  Solo / Asexual Sovereignty: LOCKED   |
+|  No-Transit Geofence  : >= 150 m     |  Ricardian POA / Mandat: SEALED       |
+|  [ PRESS 1-TAP SAFE-HARBOR LATCH ]   |  [Add Friend-Kin] [Update Guardians]  |
++--------------------------------------+---------------------------------------+
+|  3. WILDKIN COMPANION COMMONS        |  4. ZERO-TOKEN & NO-FAULT TRANSITIONS |
+|  Community Vet Fee    : 0 BCC        |  Domestic Care Token Minting: 0       |
+|  Legacy Exotics (GF)  : 2 (0 Trade)  |  Moralistic Vetting: BANNED           |
+|  Wild Poaching Trade  : BANNED       |  Delta Pickup Rings: 4 Active         |
+|  Double-Gate Safety   : VERIFIED     |  [Graceful Split] [Escorted Pickup]   |
++--------------------------------------+---------------------------------------+
+```

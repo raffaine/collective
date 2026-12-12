@@ -4,6 +4,17 @@ This log records why architectural changes were made across versions of `SCN-OMI
 
 ---
 
+## `v3.5` (2026-12-11) — Engineering Deep Dive: Chosen Kinship, Anti-Erasure Guardianship, `< 500 ms` Unilateral Safe-Harbor, Float-Free `No-Transit` & *Wildkin* Hardening
+* **What Changed:** Completed the full tri-locale (`EN` / `PT-BR` / `FR-CA`) `v3.5` Engineering Deep Dive across all 24 `omicron_kinship` files plus [docs/03_SCENARIOS.md](../../03_SCENARIOS.md) and [docs/SCENARIO_BIOMES.md](../../SCENARIO_BIOMES.md):
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §6):** Added `ChosenKinshipAndAntiErasureLedgerV50`, `WildkinAndCompanionSafetyLedgerV50`, and `omicron:ChosenKinshipAndSafeHarborShape`, locking `exitConsentQuorumRequired == 1`, `safeHarborSeveranceMaxMs <= 500`, `nonGossipedRefugePartition == true`, `noTransitGeofenceRadiusM >= 150`, `friendshipKinshipParityEnabled == true`, `soloAndAsexualSovereigntyProtected == true`, `antiErasureGuardianshipRegistryActive == true`, `moralisticVettingOrSurveillanceBanned == true`, `r1PhysicalKnifeSwitchPresent == true`, `domesticCareTokenMinting == 0`, `wildPoachingStimulationBanned == true`, and `communityVetAccessFeeBcc == 0`.
+  2. **Closed-World Audit Intents (`02_semantic_intents.md` §4):** Added pure 64-bit integer (`@vocab: null`) `ChosenKinshipAndSafeHarborAuditIntent` and `WildkinCommonsAndLegacyExoticAuditIntent`.
+  3. **Offline Kinship Slate (`03_ui_ux_and_lenses.md` §4):** Added `/l6/omicron/kinship-safeharbor-slate`, pairing an air-gapped E-Ink household slate with a physical brass $R_1$ knife-switch and `< 500 ms` Safe-Harbor latch.
+  4. **Exact 64-Bit Integer Governance Proofs (`04_governance_models.md` §5):** Formalized exact integer proofs for `< 500 ms` unilateral severance (`370 ms <= 500 ms`), float-free squared-distance `No-Transit` geofencing ($d^2 = \Delta x^2 + \Delta y^2 \ge 22500\,\mathrm{m}^2$), anti-erasure guardianship (`chosenGuardiansCount >= 2`), and anti-capture quorum ($N_s > R_i(t) + 2$).
+  5. **Executable BPMN 2.0 XML (`05_bpmn_workflows.md` §6):** Patched `OmicronSafeHarborSeveranceProcess` with `col:zeroFloatVerified="true"` and added `OmicronKinshipSafeHarborAndWildkinLoopProcess`.
+  6. **Stage I Hardware BOM, Québec Carapace & Runbooks (`06_layer7_providers_and_apis.md` §5–§7):** Specified the air-gapped slate / $R_1$ knife-switch / `ATECC608A` safe-harbor fob / *Wildkin* double-gate & vet kit BOM, mapped the Québec *Mandat de protection* (`C.c.Q. art. 2130–2185`), *Union parentale* (`C.c.Q. art. 521.20+`), domestic-violence lease resiliation (`C.c.Q. art. 1974.1`), `art. 810` peace bonds, `RLRQ c. B-3.1` / `C-61.1`, and *Loi 25* carapace, and authored six operational runbooks (`KIN-01`–`KIN-06`).
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Dual-Domain Kinship & Safe-Harbor Engineering Suite (`detailed/` & `bra/detailed/`)
 * **What Changed:** Added Section 7 (*Autopoietic Node & Ontological Lifecycle Philosophy*) to [README.md](./README.md) and [bra/README.md](./bra/README.md) (renumbering the Horizon Council v3.2 binding table to Section 8) and created the 7-document Detailed Engineering Suite in both English ([detailed/README.md](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/detailed/README.md](./bra/detailed/README.md)).
 * **Key Architectural Additions Recorded in `v3.3`:**
