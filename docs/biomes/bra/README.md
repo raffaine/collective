@@ -28,9 +28,9 @@ Enquanto [docs/scenarios/](../../scenarios/) define cada um dos 25 Cenários Sob
 | **2** | **`BIOME-03`** | [Lote Suburbano Conceitual e Quadra-Pátio](./BIOME-03_suburban_courtyard.md) × `NBIOME-06`/`08` | Quadra suburbana de 8 casas com cercas integradas | 🟢 Pronto (`v3.5`) |
 | **2** | **`BIOME-04`** | [Galpão Comercial/Industrial e Distrito Maker](./BIOME-04_brownfield_maker.md) × `NBIOME-06`/`07` | Galpão de 2.400 m² com núcleo `Theta`/`Alpha`/`Mu` | 🟢 Pronto (`v3.5`) |
 | **2** | **`BIOME-05`** | [Cinturão Verde Periurbano e Pequeno Município](./BIOME-05_periurban_greenbelt.md) × `NBIOME-02`/`06` | Cooperativa de 12 ha + eixo cargueiro `Beta` | 🟢 Pronto (`v3.5`) |
-| **3** | **`BIOME-06`** | Bacia Rural Profunda e Fazenda Regenerada × `NBIOME-02`/`08` | Bacia Keyline de 400 ha com silvipastagem e recarga de aquífero | 🟡 Lote 3 |
-| **3** | **`BIOME-07`** | Bioma Costeiro, Ribeirinho, Manguezal e Insular × `NBIOME-01`/`07`/`12` | Comuns anfíbios de palafitas e barcaças elétricas | 🟡 Lote 3 |
-| **3** | **`BIOME-08`** | Semiárido (*Sertão*), Caatinga e Oásis Térmico × `NBIOME-03`/`04` | Oásis com barragem subterrânea, *ollas*, UDDT e fundição solar | 🟡 Lote 3 |
+| **3** | **`BIOME-06`** | [Bacia Rural Profunda e Fazenda Regenerada](./BIOME-06_deep_rural_watershed.md) × `NBIOME-02`/`08` | Bacia Keyline de 400 ha com silvipastagem e recarga de aquífero | 🟢 Pronto (`v3.5`) |
+| **3** | **`BIOME-07`** | [Bioma Costeiro, Ribeirinho, Manguezal e Insular](./BIOME-07_coastal_amphibious.md) × `NBIOME-01`/`07`/`12` | Comuns anfíbios de palafitas e barcaças elétricas | 🟢 Pronto (`v3.5`) |
+| **3** | **`BIOME-08`** | [Semiárido (*Sertão*), Caatinga e Oásis Térmico](./BIOME-08_arid_sertao_oasis.md) × `NBIOME-03`/`04` | Oásis com barragem subterrânea, *ollas*, UDDT e fundição solar | 🟢 Pronto (`v3.5`) |
 | **4** | **`BIOME-09`** | Caravana Efêmera, Enxame e Campo de Desastres × `NBIOME-10`/`11`/`12` | Resposta em 72 h e caravana modular *Kigumi* | 🟡 Lote 4 |
 | **4** | **`BIOME-11`** | Floresta Moderna — Vila Florestal e Ex-Madeireira × `NBIOME-07`/`09`/`10` | Cidade ex-madeireira com manejo seletivo, estufas solares e micro-hidro | 🟡 Lote 4 |
 | **4** | **`BIOME-12`** | Floresta Tradicional e Território Ancestral (`FPIC`) × `NBIOME-01`/`09` | Território indígena/quilombola/RESEX (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟡 Lote 4 |

@@ -28,9 +28,9 @@ Tandis que [docs/scenarios/](../../scenarios/) spécifie chacun des 25 Scénario
 | **2** | **`BIOME-03`** | [Lot suburbain conceptuel et cour d'îlot](./BIOME-03_suburban_courtyard.md) × `NBIOME-06`/`08` | Îlot suburbain de 8 maisons à clôtures ouvertes | 🟢 Prêt (`v3.5`) |
 | **2** | **`BIOME-04`** | [Friche industrielle et quartier de fabrication](./BIOME-04_brownfield_maker.md) × `NBIOME-06`/`07` | Entrepôt de 2 400 m² avec pôle `Theta`/`Alpha`/`Mu` | 🟢 Prêt (`v3.5`) |
 | **2** | **`BIOME-05`** | [Ceinture agroécologique périurbaine et petite ville](./BIOME-05_periurban_greenbelt.md) × `NBIOME-02`/`06` | Coopérative de 12 ha + axe vélo-cargo `Beta` | 🟢 Prêt (`v3.5`) |
-| **3** | **`BIOME-06`** | Bassin rural profond et domaine régénéré × `NBIOME-02`/`08` | Bassin Keyline de 400 ha avec sylvopâturage et nappe éponge | 🟡 Lot 3 |
-| **3** | **`BIOME-07`** | Communs côtiers, estuariens, riverains et amphibies × `NBIOME-01`/`07`/`12` | Habitat sur pilotis et barges électriques | 🟡 Lot 3 |
-| **3** | **`BIOME-08`** | Zones arides, semi-arides (*Sertão*) et oasis thermique × `NBIOME-03`/`04` | Barrage souterrain, *ollas*, UDDT et fonderie solaire | 🟡 Lot 3 |
+| **3** | **`BIOME-06`** | [Bassin rural profond et domaine régénéré](./BIOME-06_deep_rural_watershed.md) × `NBIOME-02`/`08` | Bassin Keyline de 400 ha avec sylvopâturage et nappe éponge | 🟢 Prêt (`v3.5`) |
+| **3** | **`BIOME-07`** | [Communs côtiers, estuariens, riverains et amphibies](./BIOME-07_coastal_amphibious.md) × `NBIOME-01`/`07`/`12` | Habitat sur pilotis et barges électriques | 🟢 Prêt (`v3.5`) |
+| **3** | **`BIOME-08`** | [Zones arides, semi-arides (*Sertão*) et oasis thermique](./BIOME-08_arid_sertao_oasis.md) × `NBIOME-03`/`04` | Barrage souterrain, *ollas*, UDDT et fonderie solaire | 🟢 Prêt (`v3.5`) |
 | **4** | **`BIOME-09`** | Caravane éphémère, essaim et camp de secours × `NBIOME-10`/`11`/`12` | Secours 72 h et pavillons *Kigumi* démontables | 🟡 Lot 4 |
 | **4** | **`BIOME-11`** | Forêt moderne — Village forestier régénératif × `NBIOME-07`/`09`/`10` | Ville ex-forestière à taillis sélectif, séchoirs solaires et micro-hydro | 🟡 Lot 4 |
 | **4** | **`BIOME-12`** | Forêt traditionnelle et territoire ancestral (`FPIC`) × `NBIOME-01`/`09` | Territoire autochtone/quilombola/RESEX (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟡 Lot 4 |

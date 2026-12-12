@@ -28,9 +28,9 @@ While [docs/scenarios/](../scenarios/) defines each of the 25 Sovereign Scenario
 | **2** | **`BIOME-03`** | [Suburban Conceptual Lot & Courtyard Block](./BIOME-03_suburban_courtyard.md) × `NBIOME-06`/`08` | 8-home fence-removed suburban courtyard block | 🟢 Ready (`v3.5`) |
 | **2** | **`BIOME-04`** | [Adaptive Commercial / Brownfield Maker District](./BIOME-04_brownfield_maker.md) × `NBIOME-06`/`07` | 2,400 m² clear-span warehouse + `Theta`/`Alpha`/`Mu` hub | 🟢 Ready (`v3.5`) |
 | **2** | **`BIOME-05`** | [Peri-Urban Agro-Ecological Belt & Small Town](./BIOME-05_periurban_greenbelt.md) × `NBIOME-02`/`06` | 12 ha greenbelt cooperative + small-town `Beta` trunk | 🟢 Ready (`v3.5`) |
-| **3** | **`BIOME-06`** | Deep Rural Watershed & Regenerated Estate × `NBIOME-02`/`08` | 400 ha Keyline silvopasture & aquifer-sponge basin | 🟡 Batch 3 |
-| **3** | **`BIOME-07`** | Coastal, Estuarine, Riparian & Amphibious Commons × `NBIOME-01`/`07`/`12` | Tidal/riverine stilt & electric barge commons | 🟡 Batch 3 |
-| **3** | **`BIOME-08`** | Arid, Semi-Arid (*Sertão*) & Thermal Oasis × `NBIOME-03`/`04` | Dryland sand-dam, *olla*, UDDT & solar-foundry oasis | 🟡 Batch 3 |
+| **3** | **`BIOME-06`** | [Deep Rural Watershed & Regenerated Estate](./BIOME-06_deep_rural_watershed.md) × `NBIOME-02`/`08` | 400 ha Keyline silvopasture & aquifer-sponge basin | 🟢 Ready (`v3.5`) |
+| **3** | **`BIOME-07`** | [Coastal, Estuarine, Riparian & Amphibious Commons](./BIOME-07_coastal_amphibious.md) × `NBIOME-01`/`07`/`12` | Tidal/riverine stilt & electric barge commons | 🟢 Ready (`v3.5`) |
+| **3** | **`BIOME-08`** | [Arid, Semi-Arid (*Sertão*) & Thermal Oasis](./BIOME-08_arid_sertao_oasis.md) × `NBIOME-03`/`04` | Dryland sand-dam, *olla*, UDDT & solar-foundry oasis | 🟢 Ready (`v3.5`) |
 | **4** | **`BIOME-09`** | Ephemeral Caravan, Swarm & Disaster Field Camp × `NBIOME-10`/`11`/`12` | 72h black-start relief & modular *Kigumi* caravan | 🟡 Batch 4 |
 | **4** | **`BIOME-11`** | Forest Modern — Regenerative Forestry & Ex-Logging Town × `NBIOME-07`/`09`/`10` | Ex-timber town coppice, solar kilns & micro-hydro | 🟡 Batch 4 |
 | **4** | **`BIOME-12`** | Forest Traditional & Ancestral Territory (`FPIC`) × `NBIOME-01`/`09` | Sovereign Indigenous/*Quilombola*/*RESEX* (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | 🟡 Batch 4 |
