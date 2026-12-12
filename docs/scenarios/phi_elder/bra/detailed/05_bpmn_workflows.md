@@ -114,3 +114,111 @@ Fluxo executável BPMN 2.0 do ***Hearthstone*** (`LENS-PHI-HEARTHSTONE`, `/l6/ph
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. BPMN 2.0 Executável — Dispersão de Cuidado, mmWave Zero-Câmera & *Hearthstone* `v3.5` (`PhiEmeritusCarePodAndHearthstoneMemorialProcess`)
+
+Este fluxo acopla a dispersão rotativa `<= 2.000 bp` e a detecção de quedas mmWave `60 GHz` (`<= 500 ms`, `0` câmeras) do Domínio A à vigília não-mediada, Hidropulper Cego póstumo, sucessão *Wildkin* e Casulo de Luto de 40 dias (`0` dívida funerária, `0 mg` formol) do Domínio B.
+
+### 5.1 Topologia do Processo em Mermaid
+
+```mermaid
+flowchart LR
+    S(["Inicio: Circulo de Cuidado, Reflexo mmWave ou Evento Hearthstone"]) --> G1{"Ramo de Dominio"}
+    G1 -->|"Dominio A Cuidado/Seguranca"| A1["Validar 0 Cameras, <= 500 ms mmWave & Cuidador Individual <= 2000 bp"]
+    A1 --> G2{"Carga Cuidador <= 2000 bp?"}
+    G2 -->|"Nao (ELD-02)"| R1["Ativar Licenca Dual-Freeze Sigma & Reequilibrar entre >= 5 Zeladores"]
+    G2 -->|"Sim"| A2["Emitir EmeritusSagehoodAndCarePodAuditIntent"]
+    R1 --> A2
+    G1 -->|"Dominio B Hospicio/Hearthstone"| B1["Acionar Chave de Latao Vigilia & Honrar Testamento Vital (ELD-03/04)"]
+    B1 --> B2["Executar Pulper <= 60 s, Sucessao Wildkin & Casulo Luto 40 Dias (ELD-05)"]
+    B2 --> B3["Plantar Bosque Memorial Eta Zero-Formol & Emitir HearthstoneHospiceAndBereavementAuditIntent"]
+    A2 --> E(["Fim: Registro de Dignidade Senior Verificado no Livro-Contabil"])
+    B3 --> E
+```
+
+### 5.2 BPMN 2.0 XML Executável (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="PhiEmeritusCarePodAndHearthstoneDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/phi#">
+
+  <bpmn:process
+      id="PhiEmeritusCarePodAndHearthstoneMemorialProcess"
+      name="Processo Phi Circulo de Cuidado Emerito e Hospicio Nao-Mediado Hearthstone"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_PhiEvent" name="Auditoria de Circulo de Cuidado, Alerta mmWave ou Evento Hearthstone">
+      <bpmn:outgoing>Flow_StartToDomain</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_PhiDomain" name="Dominio A Circulo/mmWave vs Dominio B Hospicio/Hearthstone">
+      <bpmn:incoming>Flow_StartToDomain</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToCarePod</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToHospice</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_CheckCamerasAndCareLoad" name="ELD-01: Verificar 0 Cameras Opticas, &lt;= 500 ms mmWave e Carga do Cuidador">
+      <bpmn:incoming>Flow_ToCarePod</bpmn:incoming>
+      <bpmn:outgoing>Flow_CareLoadToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_CareLoadCap" name="Carga Individual do Cuidador &lt;= 2000 bp?">
+      <bpmn:incoming>Flow_CareLoadToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_TriggerSigmaRespite</bpmn:outgoing>
+      <bpmn:outgoing>Flow_CareLoadOk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_SigmaDualFreezeRebalance" name="ELD-02: Ativar Licenca Dual-Freeze Sigma e Reequilibrar entre &gt;= 5 Zeladores">
+      <bpmn:incoming>Flow_TriggerSigmaRespite</bpmn:incoming>
+      <bpmn:outgoing>Flow_RespiteToCareAudit</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EmitCarePodAudit" name="Emitir EmeritusSagehoodAndCarePodAuditIntent (wisdomDecayRateBp=0, coerciveCommandRankBp=0)">
+      <bpmn:incoming>Flow_CareLoadOk</bpmn:incoming>
+      <bpmn:incoming>Flow_RespiteToCareAudit</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainADone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_ActivateUnmediatedHospice" name="ELD-03/04: Engatar Trava de Latao da Vigilia e Cumprir Procuracao de Parentesco Escolhido">
+      <bpmn:incoming>Flow_ToHospice</bpmn:incoming>
+      <bpmn:outgoing>Flow_HospiceToMemorial</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_ExecuteHearthstoneCocoon" name="ELD-05: Executar Hidropulper, Sucessao Wildkin, Casulo 40d e Emitir HearthstoneHospiceAndBereavementAuditIntent">
+      <bpmn:incoming>Flow_HospiceToMemorial</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainBDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_PhiVerified" name="Registro de Dignidade Senior e Memorial Verificado no Livro-Contabil">
+      <bpmn:incoming>Flow_DomainADone</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainBDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToDomain" sourceRef="Start_PhiEvent" targetRef="Gw_PhiDomain"/>
+    <bpmn:sequenceFlow id="Flow_ToCarePod" sourceRef="Gw_PhiDomain" targetRef="Task_CheckCamerasAndCareLoad"/>
+    <bpmn:sequenceFlow id="Flow_ToHospice" sourceRef="Gw_PhiDomain" targetRef="Task_ActivateUnmediatedHospice"/>
+    <bpmn:sequenceFlow id="Flow_CareLoadToGw" sourceRef="Task_CheckCamerasAndCareLoad" targetRef="Gw_CareLoadCap"/>
+    <bpmn:sequenceFlow id="Flow_TriggerSigmaRespite" sourceRef="Gw_CareLoadCap" targetRef="Task_SigmaDualFreezeRebalance">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">singleCaregiverMaxLoadShareBp &gt; 2000 || carePodActiveStewardCount &lt; 5</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_CareLoadOk" sourceRef="Gw_CareLoadCap" targetRef="Task_EmitCarePodAudit">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">singleCaregiverMaxLoadShareBp &lt;= 2000 &amp;&amp; carePodActiveStewardCount &gt;= 5 &amp;&amp; opticalCameraAndContinuousMicCount == 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_RespiteToCareAudit" sourceRef="Task_SigmaDualFreezeRebalance" targetRef="Task_EmitCarePodAudit"/>
+    <bpmn:sequenceFlow id="Flow_DomainADone" sourceRef="Task_EmitCarePodAudit" targetRef="End_PhiVerified"/>
+    <bpmn:sequenceFlow id="Flow_HospiceToMemorial" sourceRef="Task_ActivateUnmediatedHospice" targetRef="Task_ExecuteHearthstoneCocoon">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">unmediatedHospiceVigilLatchActive == true &amp;&amp; formaldehydeAndToxicEmbalmingMg == 0 &amp;&amp; predatoryFuneralDebtBanned == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_DomainBDone" sourceRef="Task_ExecuteHearthstoneCocoon" targetRef="End_PhiVerified"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

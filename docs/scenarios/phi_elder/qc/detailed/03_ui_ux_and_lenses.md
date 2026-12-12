@@ -53,3 +53,40 @@ Avant de signer matériellement un `AdvanceDirectiveAndHospiceIntent` ou d'activ
 | [ APPUYER SUR LE BOUTON EN LAITON OU DIRE "CONFIRMER" POUR SIGNER ]          |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Hors Ligne `WCAG 2.2 AAA` Émérite, Cercle de Soins & *Pierre de Foyer* `v3.5` (`/l6/phi/hearthstone-care-console`)
+
+Conçue en E-Ink monochrome gros caractères avec boutons physiques en laiton et synthèse vocale hors ligne posée (`0` petite cible, `0` mot de passe, `0` caméra), `/l6/phi/hearthstone-care-console` réunit le statut `T4_Emeritus_Sage`, la dispersion rotative `<= 2 000 bp`, le radar mmWave `60 GHz` sans caméra et les volontés de fin de vie / deuil de ***Pierre de Foyer*** (*Hearthstone*).
+
+```text
++------------------------------------------------------------------------------+
+| /l6/phi/hearthstone-care-console       [WCAG 2.2 AAA E-INK + VOIX HORS LIGNE]|
++------------------------------------------------------------------------------+
+| DOMAINE A : SAGESSE EMERITE, DISPERSION DES SOINS & SECURITE ZERO-CAMERA     |
+|  Cercle   : phi-courtyard-pod-south-019  Intendants Actifs : 6 (>= 5 OK)     |
+|  Charge   : 6 h / 35 h max = 1715 bp (<= 2000 bp OK | Jetons de Soin : 0)    |
+|  Emerite  : wisdomDecayRateBp = 0 | coerciveCommandRankBp = 0 [SOCRATIQUE]   |
+|  ViePrivee: opticalCameraAndContinuousMicCount = 0 [ZERO CAMERA / MICRO]     |
+|  mmWave   : Radar 60 GHz Pret (240 ms <= 500 ms) | Plancher: 296150 mK (23 C)|
+|  Classe   : EmeritusSagehoodAndCareDispersionLedgerV50                       |
++------------------------------------------------------------------------------+
+| DOMAINE B : DIRECTIVES PIERRE DE FOYER, SOINS PALLIATIFS & COCON 40 JOURS    |
+|  Dossier  : phi-hearthstone-grove-063  Verrou Veillee: [LAITON NON MEDIATISE]|
+|  Deuil    : bereavementCocoonDurationS = 3456000 s (40 Jours | 0 Dette Fun.) |
+|  Memorial : formaldehydeAndToxicEmbalmingMg = 0 mg | Bosquet Indigene Eta    |
+|  Donnees  : posthumousRightToDestroyDataAndPaperHonored = TRUE [PULP. <=60s] |
+|  Wildkin  : companionAnimalSuccessionDesignatedVerified = TRUE [MEMORIAL OK] |
+|  HistOrale: secondLayerConsentAndReviewBeforePromotionRequired = TRUE        |
+|  Classe   : UnmediatedHospiceAndHearthstoneMemorialLedgerV50                 |
++------------------------------------------------------------------------------+
+| [1] Emettre EmeritusSagehoodAndCarePodAuditIntent        [2] Lecture Vocale  |
+| [3] Emettre HearthstoneHospiceAndBereavementAuditIntent  [4] Cocon 40 Jours  |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariants Rigides d'Interface
+- **Sanctuaire Zéro-Optique :** Aucun flux caméra, micro continu ou nuage ne peut être monté dans une suite aîné (`opticalCameraAndContinuousMicCount == 0`).
+- **Accessibilité Tactile et Vocale (`WCAG 2.2 AAA`) :** Chaque action correspond 1:1 à un bouton physique en laiton et prononce une relecture vocale hors ligne avant toute signature.
+- **Alerte Anti-Épuisement du Cercle :** Dès qu'un proche aidant dépasse `2 000 bp` (`20 %`) des heures hebdomadaires, le tableau ouvre automatiquement un congé de répit *Dual-Freeze* `Scenario Sigma` (`ELD-02`).

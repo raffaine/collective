@@ -400,3 +400,83 @@
   "transportMassMg": 690000000
 }
 ```
+
+---
+
+## 4. Intentions Sémantiques en Monde Fermé `v3.5` (`EmeritusSagehoodAndCarePodAuditIntent` & `HearthstoneHospiceAndBereavementAuditIntent`)
+
+Les deux intentions `v3.5` imposent une sémantique stricte en monde fermé (`@vocab: null`) et des unités SI entières 64 bits (`floats == []`), certifiant la sécurité mmWave sans caméra et la dispersion du cercle de soins ainsi que les veillées non médiatisées et Cocons de Deuil de 40 jours.
+
+### 4.1 `EmeritusSagehoodAndCarePodAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "phi": "https://w3id.org/collective/v1/phi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "phi:intentName", "@type": "xsd:string" },
+    "elderPodId": { "@id": "phi:elderPodId", "@type": "xsd:string" },
+    "carePodActiveStewardCount": { "@id": "phi:carePodActiveStewardCount", "@type": "xsd:integer" },
+    "weeklyTotalCareHours": { "@id": "phi:weeklyTotalCareHours", "@type": "xsd:integer" },
+    "maxSingleCaregiverHours": { "@id": "phi:maxSingleCaregiverHours", "@type": "xsd:integer" },
+    "singleCaregiverMaxLoadShareBp": { "@id": "phi:singleCaregiverMaxLoadShareBp", "@type": "xsd:integer" },
+    "opticalCameraAndContinuousMicCount": { "@id": "phi:opticalCameraAndContinuousMicCount", "@type": "xsd:integer" },
+    "mmWaveFallAlertLatencyMaxMs": { "@id": "phi:mmWaveFallAlertLatencyMaxMs", "@type": "xsd:integer" },
+    "wisdomDecayRateBp": { "@id": "phi:wisdomDecayRateBp", "@type": "xsd:integer" },
+    "coerciveCommandRankBp": { "@id": "phi:coerciveCommandRankBp", "@type": "xsd:integer" },
+    "issuedEpochSec": { "@id": "phi:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:phi:intent:carepod-audit-2026-019",
+  "type": "phi:EmeritusSagehoodAndCarePodAuditIntent",
+  "intentName": "EmeritusSagehoodAndCarePodAuditIntent",
+  "elderPodId": "phi-courtyard-pod-south-019",
+  "carePodActiveStewardCount": 6,
+  "weeklyTotalCareHours": 35,
+  "maxSingleCaregiverHours": 6,
+  "singleCaregiverMaxLoadShareBp": 1715,
+  "opticalCameraAndContinuousMicCount": 0,
+  "mmWaveFallAlertLatencyMaxMs": 240,
+  "wisdomDecayRateBp": 0,
+  "coerciveCommandRankBp": 0,
+  "issuedEpochSec": 1796969700
+}
+```
+
+### 4.2 `HearthstoneHospiceAndBereavementAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "phi": "https://w3id.org/collective/v1/phi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "phi:intentName", "@type": "xsd:string" },
+    "hearthstoneRecordId": { "@id": "phi:hearthstoneRecordId", "@type": "xsd:string" },
+    "unmediatedHospiceVigilLatchActive": { "@id": "phi:unmediatedHospiceVigilLatchActive", "@type": "xsd:boolean" },
+    "bereavementCocoonDurationS": { "@id": "phi:bereavementCocoonDurationS", "@type": "xsd:integer" },
+    "formaldehydeAndToxicEmbalmingMg": { "@id": "phi:formaldehydeAndToxicEmbalmingMg", "@type": "xsd:integer" },
+    "predatoryFuneralDebtBanned": { "@id": "phi:predatoryFuneralDebtBanned", "@type": "xsd:boolean" },
+    "posthumousRightToDestroyDataAndPaperHonored": { "@id": "phi:posthumousRightToDestroyDataAndPaperHonored", "@type": "xsd:boolean" },
+    "companionAnimalSuccessionDesignatedVerified": { "@id": "phi:companionAnimalSuccessionDesignatedVerified", "@type": "xsd:boolean" },
+    "secondLayerConsentAndReviewBeforePromotionRequired": { "@id": "phi:secondLayerConsentAndReviewBeforePromotionRequired", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "phi:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:phi:intent:hearthstone-audit-2026-063",
+  "type": "phi:HearthstoneHospiceAndBereavementAuditIntent",
+  "intentName": "HearthstoneHospiceAndBereavementAuditIntent",
+  "hearthstoneRecordId": "phi-hearthstone-grove-063",
+  "unmediatedHospiceVigilLatchActive": true,
+  "bereavementCocoonDurationS": 3456000,
+  "formaldehydeAndToxicEmbalmingMg": 0,
+  "predatoryFuneralDebtBanned": true,
+  "posthumousRightToDestroyDataAndPaperHonored": true,
+  "companionAnimalSuccessionDesignatedVerified": true,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "issuedEpochSec": 1796970000
+}
+```

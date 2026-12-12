@@ -23,3 +23,16 @@ Este diretório decompõe o Cenário Fi (`SCN-PHI-ELDER`) em seis módulos opera
    Ilustra a máquina de estado acoplada dos Domínios A e B (incluindo resposta a quedas por radar mmWave sem câmera em `< 500 ms`, despacho de turnos rotativos $\le 2.000\,\mathrm{bp}$ e isolamento 100% não-mediado na vigília paliativa), a cascata de adaptação BPMN de 3 níveis da Camada 4 e os diagramas de sequência das montagens trans-cenários.
 6. **[Módulo 06 — Alcance Transitório & Defensivo na Camada 7, Libertação de Hardware Estágio I$\to$III & Carapaças Jurisdicionais](./06_layer7_providers_and_apis.md)**
    Mapeia a trajetória de redução de dependência ($D_t: 8.200\,\mathrm{bp} \to 2.200\,\mathrm{bp} \to 0\,\mathrm{bp}$) desde o asilamento comercial e monitores de câmera em nuvem até o radar mmWave local de especificação aberta, equipamentos assistivos do `Cenário Alfa`, compilação do Testamento Vital (`Resolução CFM 1.995/2012` / `POLST`), cooperativas habitacionais multigeracionais e Bosques Memoriais de Terramação / Redução Orgânica Natural (`CONAMA 335/2003` e `RPPN Lei 9.985/2000`).
+
+---
+
+## Índice de Artefatos de Engenharia `v3.5`
+
+| Módulo | Seção `v3.5` | Artefatos Canônicos e Invariantes |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `EmeritusSagehoodAndCareDispersionLedgerV50`, `UnmediatedHospiceAndHearthstoneMemorialLedgerV50`, `phi:EmeritusCareAndHearthstoneShape` (`singleCaregiverMaxLoadShareBp <= 2000`, `opticalCameraAndContinuousMicCount == 0`, `bereavementCocoonDurationS == 3456000`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §4 | `EmeritusSagehoodAndCarePodAuditIntent`, `HearthstoneHospiceAndBereavementAuditIntent` (`@vocab: null`, SI inteiro 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console offline `WCAG 2.2 AAA` `/l6/phi/hearthstone-care-console` de letras grandes/voz para Eméritos, dispersão de cuidado, mmWave sem câmera e *Hearthstone* |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Provas inteiras 64 bits de dispersão `<= 2.000 bp`, voz assintótica $B=1$ sem comando coercitivo e `SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `PhiEmeritusCarePodAndHearthstoneMemorialProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §4–§6 | BOM Estágio I Suíte Sênior Zero-Câmera, Carapaça do Québec (`FR-CA`) *Mandat de protection* / `DMA` / `RLRQ c. A-5.02` / `Loi 25` e 6 Runbooks (`ELD-01`..`ELD-06`) |

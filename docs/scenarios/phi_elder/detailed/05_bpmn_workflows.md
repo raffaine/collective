@@ -114,3 +114,111 @@ Executable BPMN 2.0 workflow for ***Hearthstone*** (`LENS-PHI-HEARTHSTONE`, `/l6
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. `v3.5` Executable Care-Pod Dispersion, Zero-Camera mmWave & *Hearthstone* BPMN 2.0 (`PhiEmeritusCarePodAndHearthstoneMemorialProcess`)
+
+This workflow couples Domain A's `<= 2,000 bp` rotational care dispersion and zero-camera `<= 500 ms` `60 GHz` mmWave fall safety with Domain B's unmediated hospice vigil, posthumous Blind Hydropulper / Second-Layer oral-history consent, *Wildkin* pet succession, and 40-day Bereavement Cocoon (`0` funeral debt, `0 mg` formaldehyde).
+
+### 5.1 Mermaid Process Topology
+
+```mermaid
+flowchart LR
+    S(["Start: Elder Care Pod, mmWave Reflex or Hearthstone Event"]) --> G1{"Domain Branch"}
+    G1 -->|"Domain A Care/Safety"| A1["Verify 0 Cameras, <= 500 ms mmWave & Single Caregiver <= 2000 bp"]
+    A1 --> G2{"Caregiver Load <= 2000 bp?"}
+    G2 -->|"No (ELD-02)"| R1["Trigger Sigma Dual-Freeze Respite & Rebalance Across >= 5 Pod Stewards"]
+    G2 -->|"Yes"| A2["Emit EmeritusSagehoodAndCarePodAuditIntent"]
+    R1 --> A2
+    G1 -->|"Domain B Hospice/Hearthstone"| B1["Engage Brass Unmediated Hospice Latch & Honor POLST/DMA (ELD-03/04)"]
+    B1 --> B2["Execute Blind Pulper <= 60 s, Wildkin Succession & 40-Day Bereavement Cocoon (ELD-05)"]
+    B2 --> B3["Plant Zero-Formaldehyde Eta Memorial Grove & Emit HearthstoneHospiceAndBereavementAuditIntent"]
+    A2 --> E(["End: Verified Elder Dignity Ledger Entry"])
+    B3 --> E
+```
+
+### 5.2 Executable BPMN 2.0 XML (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="PhiEmeritusCarePodAndHearthstoneDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/phi#">
+
+  <bpmn:process
+      id="PhiEmeritusCarePodAndHearthstoneMemorialProcess"
+      name="Phi Emeritus Care-Pod &amp; Hearthstone Unmediated Hospice Process"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_PhiEvent" name="Elder Care-Pod Audit, mmWave Alert or Hearthstone Event">
+      <bpmn:outgoing>Flow_StartToDomain</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_PhiDomain" name="Domain A Care-Pod/mmWave vs Domain B Hospice/Hearthstone">
+      <bpmn:incoming>Flow_StartToDomain</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToCarePod</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToHospice</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_CheckCamerasAndCareLoad" name="ELD-01: Verify 0 Optical Cameras, &lt;= 500 ms mmWave &amp; Caregiver Load Share">
+      <bpmn:incoming>Flow_ToCarePod</bpmn:incoming>
+      <bpmn:outgoing>Flow_CareLoadToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_CareLoadCap" name="Single Caregiver Share &lt;= 2000 bp?">
+      <bpmn:incoming>Flow_CareLoadToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_TriggerSigmaRespite</bpmn:outgoing>
+      <bpmn:outgoing>Flow_CareLoadOk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_SigmaDualFreezeRebalance" name="ELD-02: Activate Sigma Dual-Freeze Respite &amp; Rebalance Across &gt;= 5 Pod Stewards">
+      <bpmn:incoming>Flow_TriggerSigmaRespite</bpmn:incoming>
+      <bpmn:outgoing>Flow_RespiteToCareAudit</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EmitCarePodAudit" name="Emit EmeritusSagehoodAndCarePodAuditIntent (wisdomDecayRateBp=0, coerciveCommandRankBp=0)">
+      <bpmn:incoming>Flow_CareLoadOk</bpmn:incoming>
+      <bpmn:incoming>Flow_RespiteToCareAudit</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainADone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_ActivateUnmediatedHospice" name="ELD-03/04: Engage Brass Hospice Vigil Latch &amp; Enforce POLST/DMA Chosen-Kin Proxy">
+      <bpmn:incoming>Flow_ToHospice</bpmn:incoming>
+      <bpmn:outgoing>Flow_HospiceToMemorial</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_ExecuteHearthstoneCocoon" name="ELD-05: Execute Blind Pulper, Wildkin Succession, 40d Cocoon &amp; Emit HearthstoneHospiceAndBereavementAuditIntent">
+      <bpmn:incoming>Flow_HospiceToMemorial</bpmn:incoming>
+      <bpmn:outgoing>Flow_DomainBDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_PhiVerified" name="Verified Elder Dignity &amp; Memorial Ledger Entry">
+      <bpmn:incoming>Flow_DomainADone</bpmn:incoming>
+      <bpmn:incoming>Flow_DomainBDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToDomain" sourceRef="Start_PhiEvent" targetRef="Gw_PhiDomain"/>
+    <bpmn:sequenceFlow id="Flow_ToCarePod" sourceRef="Gw_PhiDomain" targetRef="Task_CheckCamerasAndCareLoad"/>
+    <bpmn:sequenceFlow id="Flow_ToHospice" sourceRef="Gw_PhiDomain" targetRef="Task_ActivateUnmediatedHospice"/>
+    <bpmn:sequenceFlow id="Flow_CareLoadToGw" sourceRef="Task_CheckCamerasAndCareLoad" targetRef="Gw_CareLoadCap"/>
+    <bpmn:sequenceFlow id="Flow_TriggerSigmaRespite" sourceRef="Gw_CareLoadCap" targetRef="Task_SigmaDualFreezeRebalance">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">singleCaregiverMaxLoadShareBp &gt; 2000 || carePodActiveStewardCount &lt; 5</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_CareLoadOk" sourceRef="Gw_CareLoadCap" targetRef="Task_EmitCarePodAudit">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">singleCaregiverMaxLoadShareBp &lt;= 2000 &amp;&amp; carePodActiveStewardCount &gt;= 5 &amp;&amp; opticalCameraAndContinuousMicCount == 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_RespiteToCareAudit" sourceRef="Task_SigmaDualFreezeRebalance" targetRef="Task_EmitCarePodAudit"/>
+    <bpmn:sequenceFlow id="Flow_DomainADone" sourceRef="Task_EmitCarePodAudit" targetRef="End_PhiVerified"/>
+    <bpmn:sequenceFlow id="Flow_HospiceToMemorial" sourceRef="Task_ActivateUnmediatedHospice" targetRef="Task_ExecuteHearthstoneCocoon">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">unmediatedHospiceVigilLatchActive == true &amp;&amp; formaldehydeAndToxicEmbalmingMg == 0 &amp;&amp; predatoryFuneralDebtBanned == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_DomainBDone" sourceRef="Task_ExecuteHearthstoneCocoon" targetRef="End_PhiVerified"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

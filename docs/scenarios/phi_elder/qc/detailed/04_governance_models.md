@@ -97,3 +97,33 @@ Lorsqu'un îlot de logements pour aînés fusionne avec une cour voisine (`CELLU
 4. **Porte 4 — Règlement à zéro des canaux `BCC` de Couche 3 :** Tous les canaux bilatéraux d'équipement d'assistance soldent exactement à `0`.
 5. **Porte 5 — Libération du bail de l'Hyperviseur enveloppant :** Restitution des enveloppes thermiques, acoustiques et électriques `EnvelopingBoundaryLeaseV50` à l'hyperviseur local.
 6. **Porte 6 — Fermeture des avis de Couche 7 (`Phi_t = 0 CAD`) & Effacement cryptographique `col-kmsd` en `< 100 ms` :** Clôture des comptes externes d'approvisionnement à `0 CAD` (sans jamais toucher aux dépôts directs personnels `RRQ`/`SV` en $R_0$ de chaque aîné) et mise à zéro matérielle des clés cryptographiques locales du nœud en `< 100 ms`.
+
+---
+
+## 5. Preuves Entières de Dispersion des Soins, Socle Asymptotique `B = 1` et Souveraineté Posthume `v3.5`
+
+Tous les plafonds de dispersion anti-épuisement des proches aidants, invariants de voix émérite sans déclin et verrous contre caméras optiques ou captation successorale du `Scenario Phi` s'exécutent en arithmétique entière exacte 64 bits signée (`0` flottant).
+
+### 5.1 Plafond Entier de Dispersion Rotative du Cercle de Soins (`singleCaregiverMaxLoadShareBp <= 2000`)
+
+Soit $h_{\max}$ (`maxSingleCaregiverHours`) le maximum d'heures hebdomadaires portées par un même proche aidant et $H_{\text{tot}}$ (`weeklyTotalCareHours`) le total hebdomadaire du cercle. La part maximale utilise la division entière par excès :
+
+$$L_{\max,\text{bp}} = \left\lceil \frac{h_{\max} \times 10\,000}{H_{\text{tot}}} \right\rceil \le 2\,000 \quad \wedge \quad N_{\text{pod}} \ge 5$$
+
+**Vérification Appliquée (`phi-courtyard-pod-south-019`) :**
+- **Cercle équilibré :** $N_{\text{pod}} = 6$, $H_{\text{tot}} = 35\text{ h/sem}$, $h_{\max} = 6\text{ h/sem} \implies \lceil 60\,000 / 35 \rceil = 1\,715\text{ bp} \le 2\,000\text{ bp}$ (**CONFORME**).
+- **Conjoint surchargé (`ELD-02`) :** $h_{\max} = 14\text{ h/sem} \implies \lceil 140\,000 / 35 \rceil = 4\,000\text{ bp} > 2\,000\text{ bp}$ — déclenche automatiquement un congé de répit *Dual-Freeze* `Scenario Sigma` et rééquilibre les quarts.
+
+### 5.2 Preuve du Socle Asymptotique `B = 1` et du Statut Émérite Sans Rang Coercitif
+
+Lorsqu'un aîné se retire des tâches physiques lourdes ($\dot{r}_i(\tau) \to 0$), sa voix Couche 5 converge vers le Socle Civique Universel impérissable tandis que `T4_Emeritus_Sage` préserve la sagesse sans gérontocratie :
+
+$$\lim_{t \to \infty} V_{\text{elder,bp}}(t) = 10\,000\text{ bp} \quad \wedge \quad \text{wisdomDecayRateBp} \equiv 0 \quad \wedge \quad \text{coerciveCommandRankBp} \equiv 0$$
+
+### 5.3 Verrou Zéro-Optique et Souveraineté Posthume (`SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE`)
+
+La Couche 4 impose un triple verrou inconditionnel sur les suites aînés, les soins palliatifs et les successions :
+
+$$\text{opticalCameraAndContinuousMicCount} \equiv 0 \;\wedge\; \text{posthumousRightToDestroyDataAndPaperHonored} \equiv \text{true} \;\wedge\; \text{predatoryFuneralDebtBanned} \equiv \text{true}$$
+
+Toute tentative d'installer une caméra optique, d'ignorer le Pulpeur Aveugle posthume ou d'imposer une dette funéraire échoue immédiatement avec `SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE` (`ELD-03`, `ELD-05`).

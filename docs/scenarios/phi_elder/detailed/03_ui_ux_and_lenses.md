@@ -52,3 +52,40 @@ Before hardware-signing an `AdvanceDirectiveAndHospiceIntent` or activating a ro
 | [ PRESS KNURLED BRASS CONFIRM BUTTON OR SPEAK "CONFIRM" TO SIGN IN HARDWARE ]|
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. `v3.5` Offline `WCAG 2.2 AAA` Emeritus, Care-Pod & *Hearthstone* Console (`/l6/phi/hearthstone-care-console`)
+
+Designed with large-print monochrome E-Ink, physical brass rotary/push buttons, and unhurried offline spoken-TTS read-back (`0` tiny touch targets, `0` passwords, `0` cameras), `/l6/phi/hearthstone-care-console` unifies `T4_Emeritus_Sage` standing, `<= 2,000 bp` rotational care dispersion, zero-optical `60 GHz` mmWave fall safety, and ***Hearthstone*** living wills / bereavement solidarity.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/phi/hearthstone-care-console       [WCAG 2.2 AAA E-INK + OFFLINE VOICE]  |
++------------------------------------------------------------------------------+
+| DOMAIN A: EMERITUS SAGEHOOD, CARE-POD DISPERSION & ZERO-CAMERA SAFETY        |
+|  Pod ID   : phi-courtyard-pod-south-019  Active Stewards: 6 (>= 5 PASS)      |
+|  Care Load: 6 h / 35 h max = 1715 bp (<= 2000 bp PASS | Care Tokens: 0)      |
+|  Emeritus : wisdomDecayRateBp = 0 | coerciveCommandRankBp = 0 [SOCRATIC]     |
+|  Privacy  : opticalCameraAndContinuousMicCount = 0 [ZERO CAMERAS / MICS]     |
+|  mmWave   : 60 GHz Radar Ready (240 ms <= 500 ms) | Floor: 296150 mK (23 C)  |
+|  Class    : EmeritusSagehoodAndCareDispersionLedgerV50                       |
++------------------------------------------------------------------------------+
+| DOMAIN B: HEARTHSTONE LIVING WILL, UNMEDIATED HOSPICE & 40-DAY COCOON        |
+|  Record ID: phi-hearthstone-grove-063  Vigil Latch: [BRASS SWITCH UNMEDIATED]|
+|  Bereave  : bereavementCocoonDurationS = 3456000 s (40 Days | 0 Funeral Debt)|
+|  Memorial : formaldehydeAndToxicEmbalmingMg = 0 mg | Eta Native Tree Grove   |
+|  Data/Ppr : posthumousRightToDestroyDataAndPaperHonored = TRUE [PULPER <=60s]|
+|  Wildkin  : companionAnimalSuccessionDesignatedVerified = TRUE [MEMORIAL OK] |
+|  OralHist : secondLayerConsentAndReviewBeforePromotionRequired = TRUE        |
+|  Class    : UnmediatedHospiceAndHearthstoneMemorialLedgerV50                 |
++------------------------------------------------------------------------------+
+| [1] Emit EmeritusSagehoodAndCarePodAuditIntent        [2] Speak Read-Back    |
+| [3] Emit HearthstoneHospiceAndBereavementAuditIntent  [4] Activate 40d Cocoon|
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Hard UI Invariants
+- **Zero-Optical Bedroom Sanctity:** No camera preview, microphone toggle, or cloud streaming widget can ever mount in an elder suite (`opticalCameraAndContinuousMicCount == 0`).
+- **Tactile & Spoken Accessibility (`WCAG 2.2 AAA`):** Every button maps 1:1 to a physical brass tactile control and speaks an unhurried, offline voice confirmation before committing living-will or care-pod changes.
+- **Anti-Burnout Pod Alert:** Whenever any family member's weekly care share exceeds `2,000 bp` (`20%`), the Care-Pod board automatically opens a `Scenario Sigma` Dual-Freeze respite shift (`ELD-02`).

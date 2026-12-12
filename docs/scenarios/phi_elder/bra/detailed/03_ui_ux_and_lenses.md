@@ -52,3 +52,40 @@ Antes de assinar em hardware um `AdvanceDirectiveAndHospiceIntent` ou ativar uma
 | [ PRESSIONE O BOTÃO DE LATÃO OU DIGA "CONFIRMAR" PARA ASSINAR EM HARDWARE ]  |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Offline `WCAG 2.2 AAA` Emérito, Círculo de Cuidado & *Hearthstone* `v3.5` (`/l6/phi/hearthstone-care-console`)
+
+Projetado com E-Ink monocromático de letras grandes, botões físicos táteis em latão e leitura por voz offline pausada (`0` alvos pequenos, `0` senhas, `0` câmeras), o `/l6/phi/hearthstone-care-console` unifica a condição `T4_Emeritus_Sage`, dispersão rotativa de cuidados `<= 2.000 bp`, segurança mmWave `60 GHz` sem câmera e os desejos de fim de vida e luto do ***Hearthstone***.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/phi/hearthstone-care-console       [WCAG 2.2 AAA E-INK + VOZ OFFLINE]    |
++------------------------------------------------------------------------------+
+| DOMINIO A: SABEDORIA EMERITA, DISPERSAO DE CUIDADO & SEGURANCA ZERO-CAMERA   |
+|  Circulo  : phi-courtyard-pod-south-019  Zeladores Ativos: 6 (>= 5 OK)       |
+|  Carga    : 6 h / 35 h max = 1715 bp (<= 2000 bp OK | Tokens de Cuidado: 0)  |
+|  Emerito  : wisdomDecayRateBp = 0 | coerciveCommandRankBp = 0 [SOCRATICO]    |
+|  Privacid.: opticalCameraAndContinuousMicCount = 0 [ZERO CAMERAS / MICROS]   |
+|  mmWave   : Radar 60 GHz Pronto (240 ms <= 500 ms) | Piso: 296150 mK (23 C)  |
+|  Classe   : EmeritusSagehoodAndCareDispersionLedgerV50                       |
++------------------------------------------------------------------------------+
+| DOMINIO B: TESTAMENTO VITAL HEARTHSTONE, HOSPICIO & CASULO DE LUTO 40 DIAS   |
+|  Registro : phi-hearthstone-grove-063  Trava Vigilia: [LATAO NAO-MEDIADO]    |
+|  Luto     : bereavementCocoonDurationS = 3456000 s (40 Dias | 0 Divida Fun.) |
+|  Memorial : formaldehydeAndToxicEmbalmingMg = 0 mg | Bosque Nativo Eta       |
+|  Dados/Pap: posthumousRightToDestroyDataAndPaperHonored = TRUE [PULPER <=60s]|
+|  Wildkin  : companionAnimalSuccessionDesignatedVerified = TRUE [MEMORIAL OK] |
+|  HistOral : secondLayerConsentAndReviewBeforePromotionRequired = TRUE        |
+|  Classe   : UnmediatedHospiceAndHearthstoneMemorialLedgerV50                 |
++------------------------------------------------------------------------------+
+| [1] Emitir EmeritusSagehoodAndCarePodAuditIntent        [2] Ler em Voz Alta  |
+| [3] Emitir HearthstoneHospiceAndBereavementAuditIntent  [4] Ativar Casulo 40d|
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariantes Rígidos de Interface
+- **Santidade Zero-Óptica no Quarto:** Nenhum visualizador de câmera, botão de microfone ou envio em nuvem pode ser montado em suítes seniores (`opticalCameraAndContinuousMicCount == 0`).
+- **Acessibilidade Tátil e Falada (`WCAG 2.2 AAA`):** Cada comando corresponde 1:1 a um botão físico em latão e executa leitura em voz alta offline antes de assinar testamentos vitais ou mudanças de cuidado.
+- **Alerta Anti-Esgotamento do Círculo:** Sempre que a carga semanal de um familiar exceder `2.000 bp` (`20%`), o painel aciona automaticamente licença de descanso *Dual-Freeze* do `Scenario Sigma` (`ELD-02`).

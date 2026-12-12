@@ -254,3 +254,154 @@ flowchart LR
 4. **Stage 4 — Working-Group Ratification Under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning:** The bioregional elder-stewardship, palliative care, and memorial grove working group ratifies the schema under $V_i(t) = 1 + R_i(t)$ (enforcing $N_s > R_i(t) + 2$), pinning the immutable `Context_CID` into the **Three Sovereign Libraries** for $100\%$ offline verification.
 5. **Stage 5 — Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Upward *Substrate Drift* Decompilation:** Ratified ontologies compile downward into Layer 4 BPMN rotational shift schedulers, Layer 3 non-commensurability guards, and Layer 2 Zephyr RTOS $60\,\mathrm{GHz}$ mmWave micro-Doppler thresholds. Once stable, the ontology enters **Dormant Equilibrium ("The $\TeX$ Asymptote")** with zero governance overhead until physical **Substrate Drift** (e.g., a new dual-antenna $60\,\mathrm{GHz}$ breathing-rate sleep-apnea radar profile or a new native hardwood biochar blend for terramation vessels) triggers a **Semantic Diff Proposal** decompiled back up to Layer 6.
 6. **Stage 6 — Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing:** Courtyard layout patterns, dementia-safe garden loops, and assistive mobility modifications that maximize elder joy, autonomy, and caregiver rest rise stigmergically across the Sovereign Libraries catalog, while legacy field names remain resolvable via non-breaking `@context` aliases.
+
+---
+
+## 4. `v3.5` Deep-Dive Closed-World Ontologies & SHACL Enforcement (`EmeritusSagehoodAndCareDispersionLedgerV50` & `UnmediatedHospiceAndHearthstoneMemorialLedgerV50`)
+
+To lock zero-decay `T4_Emeritus_Sage` standing, `<= 2,000 bp` rotational care dispersion, zero-optical `60 GHz` mmWave fall safety, and ***Hearthstone*** unmediated hospice & 40-day bereavement solidarity into closed-world integer guarantees, `Scenario Phi` (`v3.5`) defines two `@vocab: null` ledger classes validated by a unified SHACL shape.
+
+### 4.1 `EmeritusSagehoodAndCareDispersionLedgerV50` (JSON-LD, Closed-World)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "phi": "https://w3id.org/collective/v1/phi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "elderPodId": { "@id": "phi:elderPodId", "@type": "xsd:string" },
+    "wisdomDecayRateBp": { "@id": "phi:wisdomDecayRateBp", "@type": "xsd:integer" },
+    "coerciveCommandRankBp": { "@id": "phi:coerciveCommandRankBp", "@type": "xsd:integer" },
+    "singleCaregiverMaxLoadShareBp": { "@id": "phi:singleCaregiverMaxLoadShareBp", "@type": "xsd:integer" },
+    "carePodActiveStewardCount": { "@id": "phi:carePodActiveStewardCount", "@type": "xsd:integer" },
+    "opticalCameraAndContinuousMicCount": { "@id": "phi:opticalCameraAndContinuousMicCount", "@type": "xsd:integer" },
+    "mmWaveFallAlertLatencyMaxMs": { "@id": "phi:mmWaveFallAlertLatencyMaxMs", "@type": "xsd:integer" },
+    "suiteHydronicFloorMinMk": { "@id": "phi:suiteHydronicFloorMinMk", "@type": "xsd:integer" },
+    "domesticCareTokenMinting": { "@id": "phi:domesticCareTokenMinting", "@type": "xsd:integer" },
+    "recordedEpochSec": { "@id": "phi:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:phi:carepod:audit-2026-q4-019",
+  "type": "phi:EmeritusSagehoodAndCareDispersionLedgerV50",
+  "elderPodId": "phi-courtyard-pod-south-019",
+  "wisdomDecayRateBp": 0,
+  "coerciveCommandRankBp": 0,
+  "singleCaregiverMaxLoadShareBp": 1715,
+  "carePodActiveStewardCount": 6,
+  "opticalCameraAndContinuousMicCount": 0,
+  "mmWaveFallAlertLatencyMaxMs": 240,
+  "suiteHydronicFloorMinMk": 296150,
+  "domesticCareTokenMinting": 0,
+  "recordedEpochSec": 1796968800
+}
+```
+
+### 4.2 `UnmediatedHospiceAndHearthstoneMemorialLedgerV50` (JSON-LD, Closed-World)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "phi": "https://w3id.org/collective/v1/phi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "hearthstoneRecordId": { "@id": "phi:hearthstoneRecordId", "@type": "xsd:string" },
+    "unmediatedHospiceVigilLatchActive": { "@id": "phi:unmediatedHospiceVigilLatchActive", "@type": "xsd:boolean" },
+    "bereavementCocoonDurationS": { "@id": "phi:bereavementCocoonDurationS", "@type": "xsd:integer" },
+    "formaldehydeAndToxicEmbalmingMg": { "@id": "phi:formaldehydeAndToxicEmbalmingMg", "@type": "xsd:integer" },
+    "predatoryFuneralDebtBanned": { "@id": "phi:predatoryFuneralDebtBanned", "@type": "xsd:boolean" },
+    "posthumousRightToDestroyDataAndPaperHonored": { "@id": "phi:posthumousRightToDestroyDataAndPaperHonored", "@type": "xsd:boolean" },
+    "secondLayerConsentAndReviewBeforePromotionRequired": { "@id": "phi:secondLayerConsentAndReviewBeforePromotionRequired", "@type": "xsd:boolean" },
+    "companionAnimalSuccessionDesignatedVerified": { "@id": "phi:companionAnimalSuccessionDesignatedVerified", "@type": "xsd:boolean" },
+    "companionAnimalHearthstoneMemorialIncluded": { "@id": "phi:companionAnimalHearthstoneMemorialIncluded", "@type": "xsd:boolean" },
+    "recordedEpochSec": { "@id": "phi:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:phi:hearthstone:memorial-2026-q4-063",
+  "type": "phi:UnmediatedHospiceAndHearthstoneMemorialLedgerV50",
+  "hearthstoneRecordId": "phi-hearthstone-grove-063",
+  "unmediatedHospiceVigilLatchActive": true,
+  "bereavementCocoonDurationS": 3456000,
+  "formaldehydeAndToxicEmbalmingMg": 0,
+  "predatoryFuneralDebtBanned": true,
+  "posthumousRightToDestroyDataAndPaperHonored": true,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "companionAnimalSuccessionDesignatedVerified": true,
+  "companionAnimalHearthstoneMemorialIncluded": true,
+  "recordedEpochSec": 1796969400
+}
+```
+
+### 4.3 Unified SHACL Validation Shape (`phi:EmeritusCareAndHearthstoneShape`)
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix phi: <https://w3id.org/collective/v1/phi#> .
+
+phi:EmeritusCareAndHearthstoneShape
+    a sh:NodeShape ;
+    sh:targetClass phi:EmeritusSagehoodAndCareDispersionLedgerV50 ,
+                   phi:UnmediatedHospiceAndHearthstoneMemorialLedgerV50 ;
+    sh:property [
+        sh:path phi:wisdomDecayRateBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "T4_Emeritus_Sage wisdom standing must have 0 bp decay."
+    ] ;
+    sh:property [
+        sh:path phi:coerciveCommandRankBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Emeritus standing grants Socratic counsel with 0 bp coercive command rank."
+    ] ;
+    sh:property [
+        sh:path phi:singleCaregiverMaxLoadShareBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 2000 ;
+        sh:message "No single caregiver may carry > 2000 bp (20.0%) of weekly elder-care hours."
+    ] ;
+    sh:property [
+        sh:path phi:carePodActiveStewardCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 5 ;
+        sh:message "Rotational elder care pods must include >= 5 active stewards."
+    ] ;
+    sh:property [
+        sh:path phi:opticalCameraAndContinuousMicCount ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE: Zero optical cameras or mics allowed in elder suites."
+    ] ;
+    sh:property [
+        sh:path phi:mmWaveFallAlertLatencyMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 500 ;
+        sh:message "60 GHz mmWave fall-reflex dispatch must fire within <= 500 ms."
+    ] ;
+    sh:property [
+        sh:path phi:domesticCareTokenMinting ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Elder care, hospice, and bereavement solidarity must mint 0 tokens."
+    ] ;
+    sh:property [
+        sh:path phi:bereavementCocoonDurationS ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 3456000 ;
+        sh:message "Hearthstone Bereavement Cocoon must guarantee >= 3456000 s (40 days)."
+    ] ;
+    sh:property [
+        sh:path phi:formaldehydeAndToxicEmbalmingMg ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Zero formaldehyde or toxic embalming chemicals are permitted in Memorial Groves."
+    ] ;
+    sh:property [
+        sh:path phi:posthumousRightToDestroyDataAndPaperHonored ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE: Posthumous right-to-destroy wishes are inviolable."
+    ] .
+```

@@ -133,3 +133,22 @@ Cette spécification adaptée pour Montréal et le Québec a été ratifiée par
 | **Spécialiste du domaine gérontologique & palliatif** | Spécialiste soins gériatriques, palliatifs & habitation | **Dignité corporelle, consentement & immunité contre l'épuisement :** Combine l'accès universel sans seuil (`CSA B651`), le radar `60 GHz` sans caméra ni micro, le veto de seuil d'entrée, la rotation `<= 2 000 bp` avec bouclier `Sigma` et la protection contre la tutelle prédatrice ou l'acharnement thérapeutique. |
 
 **Consensus unanime atteint :** Le Conseil ratifie sans réserve la version `qc` du Scénario Phi comme spécification canonique du vieillissement digne, de la sagesse émérite et du sanctuaire palliatif non médiatisé à Montréal et au Québec.
+
+---
+
+## 9. Approfondissement d'Ingénierie `v3.5` — Sécurité mmWave Zéro-Caméra, Dispersion des Soins et Soins Palliatifs *Pierre de Foyer* (*Hearthstone*)
+
+Achevant **100 % de la Vague F** aux côtés du `Scenario Chi` (*Lumière Douce*) et du `Scenario Upsilon` (*Refuge*), le `Scenario Phi` (`v3.5`) durcit le statut `T4_Emeritus_Sage` sans déclin, la dispersion rotative des soins `<= 2 000 bp`, la détection de chute mmWave `60 GHz` sans caméra et les soins palliatifs non médiatisés / Cocon de Deuil de 40 jours de ***Pierre de Foyer*** (*Hearthstone*) en spécifications exécutables entières sans virgule flottante :
+
+1. **Ontologies JSON-LD et SHACL en Monde Fermé ([`01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md)) :**
+   - Introduit `EmeritusSagehoodAndCareDispersionLedgerV50` (`wisdomDecayRateBp == 0`, `coerciveCommandRankBp == 0`, `singleCaregiverMaxLoadShareBp <= 2000`, `carePodActiveStewardCount >= 5`, `opticalCameraAndContinuousMicCount == 0`, `mmWaveFallAlertLatencyMaxMs <= 500`, `suiteHydronicFloorMinMk >= 295150`, `domesticCareTokenMinting == 0`) et `UnmediatedHospiceAndHearthstoneMemorialLedgerV50` (`unmediatedHospiceVigilLatchActive == true`, `bereavementCocoonDurationS == 3456000`, `formaldehydeAndToxicEmbalmingMg == 0`, `predatoryFuneralDebtBanned == true`, `posthumousRightToDestroyDataAndPaperHonored == true`, `secondLayerConsentAndReviewBeforePromotionRequired == true`, `companionAnimalSuccessionDesignatedVerified == true`, `companionAnimalHearthstoneMemorialIncluded == true`), validés par `phi:EmeritusCareAndHearthstoneShape` dans Le Grand Livre Thermodynamique.
+2. **Intentions Sémantiques en Monde Fermé ([`02_semantic_intents.md`](./detailed/02_semantic_intents.md)) :**
+   - Ajoute les enveloppes SI entières 64 bits `@vocab: null` pour `EmeritusSagehoodAndCarePodAuditIntent` et `HearthstoneHospiceAndBereavementAuditIntent` (`floats == []`).
+3. **Console Hors Ligne Tactile `WCAG 2.2 AAA` Émérite & *Pierre de Foyer* ([`03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md)) :**
+   - Spécifie `/l6/phi/hearthstone-care-console`, une console E-Ink/HTML5 à gros caractères avec synthèse vocale hors ligne affichant statut `T4_Emeritus_Sage`, dispersion `<= 2 000 bp`, radar mmWave sans caméra, directives anticipées / succession *Wildkin*, Pulpeur Aveugle et Cocon de Deuil de 40 jours.
+4. **Preuves Entières de Dispersion des Soins, Socle `B = 1` et Confidentialité ([`04_governance_models.md`](./detailed/04_governance_models.md)) :**
+   - Formalise l'arithmétique entière 64 bits de dispersion des proches aidants (`<= 2 000 bp`), la voix émérite asymptotique $B = 1$ sans rang coercitif et le verrou constitutionnel `SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE`.
+5. **BPMN 2.0 Exécutable d'Entraide et Mémorial *Pierre de Foyer* ([`05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md)) :**
+   - Ajoute `PhiEmeritusCarePodAndHearthstoneMemorialProcess` (`col:zeroFloatVerified="true"`), reliant réflexe mmWave sans caméra et équilibrage du cercle de soins aux veillées palliatives non médiatisées, au Pulpeur Aveugle posthume et aux Cocons de Deuil de 40 jours.
+6. **Nomenclature Matérielle Stade I, Carapace Québec et Guides Opératoires ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)) :**
+   - Fournit la nomenclature matérielle d'amorçage (mmWave/tactile/palliatif), la carapace québécoise (`C.c.Q. art. 2166–2174` *Mandat de protection*, `RLRQ c. S-32.0001` `DMA`, `RLRQ c. A-5.02` inhumation écologique, `Loi 25`) et six guides de terrain (`ELD-01`..`ELD-06`).

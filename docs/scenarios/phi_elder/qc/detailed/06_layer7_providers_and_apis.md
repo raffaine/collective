@@ -43,3 +43,40 @@ Toutes les transitions matérielles sont éprouvées durant **`10 000` ticks dan
 | **Québec (`fr-ca` — Droit civil `C.c.Q.` & `RLRQ`)** | ***Loi concernant les soins de fin de vie* (RLRQ, c. S-32.0001 — Directives médicales anticipées `DMA` au registre `RAMQ`)** ; **Mandat de protection (art. 2166 et suiv. C.c.Q.)** & **Mesure d'assistance au majeur (art. 2157.1 C.c.Q.)** ; ***Loi visant à lutter contre la maltraitance envers les aînés* (RLRQ, c. L-6.3)** & **Charte des droits et libertés de la personne (RLRQ, c. C-12, art. 48)** ; **Coopérative d'habitation / de solidarité (RLRQ, c. C-67.2)** & **Fiducie d'utilité sociale (`FUS`, art. 1270 C.c.Q.)** ; ***Loi sur les activités funéraires* (RLRQ, c. A-5.02, sans formol / linceul écologique / autorisations `MSSS`)**, **Réserve naturelle reconnue (RLRQ, c. C-61.01)** & **Servitude de conservation réelle (art. 1177 C.c.Q.)**. |
 | **Canada (Fédéral — Pensions & Accessibilité)** | **Sécurité de la vieillesse (`SV`) & Supplément de revenu garanti (`SRG`)** (versés intégralement en $R_0$) ; **Loi canadienne sur l'accessibilité (`L.C. 2019, ch. 10`)** & **norme d'accessibilité du bâtiment `CSA B651`** (seuils `0 mm`, barres d'appui, contrastes visuels) ; **Charte canadienne des droits et libertés (art. 2d, liberté d'association)** protégeant l'entraide citoyenne non lucrative de voisinage. |
 | **Montréal & Biorégion (Municipal / `CIUSSS` / `RBQ`)** | **Équipes de soutien à domicile et soins palliatifs des `CLSC` / `CISSS` / `CIUSSS`** (arrimage clinique volontaire avec le `Scénario Chi` sans surveillance des chambres) ; **Code de construction du Québec (`CCQ` / `RBQ`, mesures différentes art. 127–128, RLRQ, c. B-1.1)** & normes électriques `CSA C22.2` / `Hydro-Québec` pour planchers hydroniques et secours `< 16 ms` ; **Programme des ruelles vertes** assurant des parcours d'accès extérieurs déneigés et apaisés reliant les logements des aînés aux cours partagées. |
+
+---
+
+## 4. Nomenclature Matérielle Stade I — Suite Aîné Zéro-Caméra, Aides Techniques et *Pierre de Foyer* `v3.5`
+
+Un nœud de cour de quartier (`R2`) amorce le vieillissement digne à domicile, la sécurité antichute sans caméra et les soins palliatifs non médiatisés avec du matériel calme et réparable :
+
+| Sous-système | Outillage d'Amorçage et Spécification Matérielle | Métrique de Vérification / Sécurité |
+| :--- | :--- | :--- |
+| **Radar de Chute Zéro-Caméra** | MCU radar FMCW `60 GHz` mmWave au plafond open-firmware (nuage de points en RAM seulement ; `0` lentille, `0` micro) + haut-parleur vocal local | `opticalCameraAndContinuousMicCount == 0` ; `mmWaveFallAlertLatencyMaxMs <= 500` |
+| **Compagnon `WCAG 2.2 AAA`** | Tablette E-Ink monochrome gros caractères + boutons rotatifs/poussoirs en laiton + module vocal TTS hors ligne | `0` petite cible ; `0` serveur vocal infonuagique |
+| **Sécurité et Confort Thermique** | Coupures automatiques plaque induction et baignoire + rampes sans seuil + barres d'appui `Alpha` + plancher radiant (`>= 295 150 mK`) | `suiteHydronicFloorMinMk >= 295150` ; `0 mm` marche |
+| **Palliatif Non Médiatisé & Mémorial** | Interrupteur laiton de Veillée + planches non traitées `Eta` + linceuls lin bio `Nu` + arbres indigènes du Bosquet Mémoriel | `unmediatedHospiceVigilLatchActive == true` ; `formaldehydeAndToxicEmbalmingMg == 0` |
+
+---
+
+## 5. Carapace Juridique Québec (`FR-CA`) — Dignité Aînée, Mandat de Protection et Inhumation Écologique
+
+Opérant au Québec sous le `Scenario Epsilon` (*Aegis*), le `Scenario Phi` protège l'autonomie aînée, les proches choisis et les mémoriaux écologiques au cœur des lois provinciales :
+
+1. **Mandat de Protection et Bouclier Anti-Tutelle Abusive (*C.c.Q. art. 2166–2174* et *Curateur public*) :** Des *Mandats de protection* notariés désignent explicitement les proches choisis `Scenario Omicron` et mandataires *Pierre de Foyer* afin qu'aucun parent éloigné ne puisse capter le logement ou les biens `R0` (`ELD-03`).
+2. **Directives Médicales Anticipées et Soins Palliatifs à Domicile (*Loi concernant les soins de fin de vie*, `RLRQ, c. S-32.0001` et *RAMQ* / *CLSC*) :** Enregistre les *Directives médicales anticipées* (`DMA`) et coordonne les soins palliatifs `CLSC` avec `Scenario Chi`, évitant la fin de vie isolée aux soins intensifs.
+3. **Inhumation Verte et Cimetières Naturels (*Loi sur les activités funéraires*, `RLRQ, c. A-5.02`) :** Met en œuvre l'inhumation en linceul de lin sans formol et les bosquets mémoriels sans dette funéraire (`predatoryFuneralDebtBanned == true`, `formaldehydeAndToxicEmbalmingMg == 0`).
+4. **Vie Privée Zéro-Caméra (*Loi 25* et *Charte*, `art. 5`) :** Le radar `60 GHz` local sans vidéo ni audio protège structurellement l'intimité des chambres et salles de bain (`opticalCameraAndContinuousMicCount == 0`).
+
+---
+
+## 6. Six Guides Opératoires de Soins aux Aînés, Palliatif et Mémorial (`ELD-01`..`ELD-06`)
+
+| Code | Déclencheur de Terrain | Réponse Déterministe du Protocole |
+| :--- | :--- | :--- |
+| **`ELD-01`** | **Radar mmWave `60 GHz` Détecte une Chute en Salle de Bain (`< 500 ms`)** | Le MCU lance une question vocale douce (« Est-ce que ça va ? »). Sans réponse ou sur appel d'aide, alerte le cercle et les secouristes `Chi` en `<= 500 ms` avec `0` vidéo/audio enregistré. |
+| **`ELD-02`** | **Part Hebdomadaire d'un Proche Aidant Dépasse `2 000 bp` (`20 %`)** | La Couche 4 détecte la surcharge (`> 2 000 bp`), déclenche un congé de répit *Dual-Freeze* `Scenario Sigma` pour le conjoint/enfant et rééquilibre les quarts entre `>= 5` intendants. |
+| **`ELD-03`** | **Parent Biologique Éloigné Tente d'Annuler la Directive Palliative ou Saisir des Biens** | `Scenario Epsilon` *Aegis* présente le *Mandat de protection* / `DMA` / `POLST` notarié et `R0ChosenKinContinuityDirectiveV50` (`Tau`), confirmant légalement les proches choisis. |
+| **`ELD-04`** | **L'Aîné Entre dans Ses Derniers Jours — Activation de la Veillée Non Médiatisée** | L'interrupteur laiton verrouille `unmediatedHospiceVigilLatchActive == true`, coupant toute télémétrie non palliative, activant une zone calme `Beta` et accueillant le confort `Chi` et les proches. |
+| **`ELD-05`** | **Exécution Posthume des Volontés *Pierre de Foyer* et Cocon de Deuil 40 Jours** | Exécute le Pulpeur Aveugle `< 60 s` (`Iota`) pour les journaux marqués (`posthumousRightToDestroyDataAndPaperHonored == true`), transfère les animaux *Wildkin* au proche désigné, ouvre le Cocon `3 456 000 s` (`Sigma`/`Gamma`) et plante un arbre sans formol au Bosquet `Eta`. |
+| **`ELD-06`** | **Grand Projet de 20 Ans de Bassin ou d'Architecture Sans Mémoire Aînée** | `col-commonsd` lance `LongHorizonMemoryConsultation`, recueillant le contexte historique/écologique des `T4_Emeritus_Sage` tout en maintenant `coerciveCommandRankBp == 0`. |

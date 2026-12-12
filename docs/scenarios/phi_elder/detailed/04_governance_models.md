@@ -66,3 +66,33 @@ If an elder courtyard or hospice node merges with a neighboring courtyard (`CELL
 4. **Gate 4 — Layer 3 `BCC` Ledger Settlement to Zero:** All bilateral assistive-equipment clearing channels settle cleanly to `0`.
 5. **Gate 5 — Enveloping Node Boundary Lease Release:** Releases the `EnvelopingBoundaryLeaseV50` thermal, acoustic, and power allocations back to the settlement hypervisor.
 6. **Gate 6 — Layer 7 Statutory Notice Teardown ($\Phi_t = 0$) & `< 100 ms` `col-kmsd` Key Zeroization:** Closes any external utility or GPO interfaces at $\Phi_t = 0$ (preserving individual elders' personal pension direct deposits untouched in $R_0$) and hardware-zeroizes local node cryptographic keys in `< 100 ms`.
+
+---
+
+## 5. `v3.5` Integer Care-Pod Dispersion, Asymptotic `B = 1` Emeritus Standing & Posthumous Sovereignty Proofs
+
+All `Scenario Phi` caregiver anti-burnout dispersion caps, non-decaying Emeritus voice invariants, and optical-privacy / posthumous rights execute in exact 64-bit signed integer arithmetic (`0` floats).
+
+### 5.1 Integer Rotational Care-Pod Dispersion Cap (`singleCaregiverMaxLoadShareBp <= 2000`)
+
+Let $h_{\max}$ (`maxSingleCaregiverHours`) be the highest weekly care hours borne by any single caregiver (spouse, adult child, or neighbor) and $H_{\text{tot}}$ (`weeklyTotalCareHours`) be the total weekly care hours for the elder pod. To prevent family-caregiver collapse, load share uses ceiling integer division:
+
+$$L_{\max,\text{bp}} = \left\lceil \frac{h_{\max} \times 10\,000}{H_{\text{tot}}} \right\rceil \le 2\,000 \quad \wedge \quad N_{\text{pod}} \ge 5$$
+
+**Worked Verification (`phi-courtyard-pod-south-019`):**
+- **Balanced pod:** $N_{\text{pod}} = 6$, $H_{\text{tot}} = 35\text{ h/wk}$, $h_{\max} = 6\text{ h/wk} \implies \lceil 60\,000 / 35 \rceil = 1\,715\text{ bp} \le 2\,000\text{ bp}$ (**PASS**).
+- **Overloaded spouse (`ELD-02`):** $h_{\max} = 14\text{ h/wk} \implies \lceil 140\,000 / 35 \rceil = 4\,000\text{ bp} > 2\,000\text{ bp}$ — automatically triggers `Scenario Sigma` Dual-Freeze Care Leave and rotates shifts across backup pod stewards.
+
+### 5.2 Asymptotic Non-Decaying `B = 1` & Zero-Rank Emeritus Proof
+
+As an aging steward retires from heavy physical labor ($\dot{r}_i(\tau) \to 0$), Layer 5 voice asymptotes cleanly to the non-decaying Universal Civic Baseline while `T4_Emeritus_Sage` preserves wisdom without gerontocratic command:
+
+$$\lim_{t \to \infty} V_{\text{elder,bp}}(t) = 10\,000\text{ bp} \quad \wedge \quad \text{wisdomDecayRateBp} \equiv 0 \quad \wedge \quad \text{coerciveCommandRankBp} \equiv 0$$
+
+### 5.3 Zero-Optical Surveillance & Posthumous Sovereignty Lock (`SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE`)
+
+Layer 4 enforces an unconditional triple lock across elder suites, hospices, and estates:
+
+$$\text{opticalCameraAndContinuousMicCount} \equiv 0 \;\wedge\; \text{posthumousRightToDestroyDataAndPaperHonored} \equiv \text{true} \;\wedge\; \text{predatoryFuneralDebtBanned} \equiv \text{true}$$
+
+Any attempt to mount optical cameras in elder suites, override posthumous Blind Hydropulper instructions, or impose funeral debt fails immediately with `SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE` (`ELD-03`, `ELD-05`).

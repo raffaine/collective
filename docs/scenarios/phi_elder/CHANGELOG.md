@@ -4,6 +4,16 @@ This log records why architectural changes were made across versions of `SCN-PHI
 
 ---
 
+## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Zero-Camera mmWave Safety, Care-Pod Dispersion & *Hearthstone* Hospice Specs (`Wave F` 100% Complete)
+* **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `phi_elder` documents, closing **100% of Wave F** (`Chi`, `Upsilon`, `Phi`).
+* **Key Architectural Additions Recorded in `v3.5`:**
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §4):** Added `@vocab: null` 64-bit integer SI classes `EmeritusSagehoodAndCareDispersionLedgerV50` and `UnmediatedHospiceAndHearthstoneMemorialLedgerV50`, validated by `phi:EmeritusCareAndHearthstoneShape` (`wisdomDecayRateBp == 0`, `coerciveCommandRankBp == 0`, `singleCaregiverMaxLoadShareBp <= 2000`, `carePodActiveStewardCount >= 5`, `opticalCameraAndContinuousMicCount == 0`, `mmWaveFallAlertLatencyMaxMs <= 500`, `domesticCareTokenMinting == 0`, `bereavementCocoonDurationS == 3456000`, `formaldehydeAndToxicEmbalmingMg == 0`, `posthumousRightToDestroyDataAndPaperHonored == true`).
+  2. **Closed-World Semantic Intents (`02_semantic_intents.md` §4):** Added `EmeritusSagehoodAndCarePodAuditIntent` and `HearthstoneHospiceAndBereavementAuditIntent` with zero floats (`floats == []`).
+  3. **Offline Console & Elder Governance Math (`03_ui_ux_and_lenses.md` §4, `04_governance_models.md` §5):** Specified `/l6/phi/hearthstone-care-console` (`WCAG 2.2 AAA` large-print E-Ink + offline voice) alongside exact 64-bit integer `<= 2,000 bp` caregiver load dispersion (`1,715 bp`), asymptotic $B=1$ / zero-rank Emeritus voice math, and the `SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE` constitutional lock.
+  4. **Executable BPMN 2.0, Hardware BOM, Québec Carapace & Field Runbooks (`05_bpmn_workflows.md` §5, `06_layer7_providers_and_apis.md` §4–§6):** Added `PhiEmeritusCarePodAndHearthstoneMemorialProcess` (`col:zeroFloatVerified="true"`), the Stage I zero-camera elder-suite BOM, the Québec (`FR-CA`) elder & end-of-life carapace (*Mandat de protection* `C.c.Q. art. 2166–2174`, `DMA` `RLRQ c. S-32.0001`, green burial `RLRQ c. A-5.02`, `Loi 25`), and six elder-care runbooks (`ELD-01`..`ELD-06`).
+
+---
+
 ## `v3.3` (2026-11-23) — Autopoietic Node & Ontological Lifecycle Philosophy, Dual-Domain Elder/Hospice Architecture & Cross-Scenario Montages
 * **What Changed:** Upgraded Scenario Phi (`SCN-PHI-ELDER`) to the unified four-part **Autopoietic Node & Ontological Lifecycle Philosophy (`v3.3`)** and published the complete 12-file bilingual modular engineering suite ([detailed/README.md](./detailed/README.md) and [bra/detailed/README.md](./bra/detailed/README.md)).
 * **Key Architectural Upgrades Recorded in `v3.3`:**

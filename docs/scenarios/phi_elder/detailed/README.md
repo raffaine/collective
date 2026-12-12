@@ -23,3 +23,16 @@ This directory decomposes Scenario Phi (`SCN-PHI-ELDER`) into six operational en
    Illustrates the coupled Domain A/B state machine (including `< 500 ms` zero-optical mmWave fall response, $\le 2{,}000\,\mathrm{bp}$ rotational care shift dispatch, and 100% unmediated hospice vigil isolation), the 3-Tier Layer 4 BPMN adaptation cascade, and the cross-scenario montage sequence diagrams.
 6. **[Module 06 — Layer 7 Transitional & Defensive Reach, Stage I$\to$III Hardware Liberation & Jurisdiction Carapaces](./06_layer7_providers_and_apis.md)**
    Maps the dependency reduction trajectory ($D_t: 8{,}200\,\mathrm{bp} \to 2{,}200\,\mathrm{bp} \to 0\,\mathrm{bp}$) from commercial nursing-home warehousing and cloud-camera monitors to open-spec local mmWave radar, custom `Scenario Alpha` assistive hardware, statutory `POLST` / Advance Directive compilation, multi-generational housing cooperative exemptions, and licensed Conservation Cemetery / Natural Organic Reduction (**Terramation**) Memorial Groves.
+
+---
+
+## `v3.5` Deep-Dive Engineering Artifacts Index
+
+| Module | `v3.5` Section | Canonical Artifacts & Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `EmeritusSagehoodAndCareDispersionLedgerV50`, `UnmediatedHospiceAndHearthstoneMemorialLedgerV50`, `phi:EmeritusCareAndHearthstoneShape` (`singleCaregiverMaxLoadShareBp <= 2000`, `opticalCameraAndContinuousMicCount == 0`, `bereavementCocoonDurationS == 3456000`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §4 | `EmeritusSagehoodAndCarePodAuditIntent`, `HearthstoneHospiceAndBereavementAuditIntent` (`@vocab: null`, 64-bit integer SI, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | `/l6/phi/hearthstone-care-console` offline `WCAG 2.2 AAA` large-print/voice Emeritus, care-pod dispersion, zero-camera mmWave & *Hearthstone* console |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer `<= 2,000 bp` caregiver load dispersion, asymptotic $B=1$ / zero-rank Emeritus voice, and `SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE` proofs |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `PhiEmeritusCarePodAndHearthstoneMemorialProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §4–§6 | Stage I Zero-Camera Elder Suite BOM, Québec (`FR-CA`) *Mandat de protection* / `DMA` / `RLRQ c. A-5.02` / `Loi 25` Carapace, and 6 Field Runbooks (`ELD-01`..`ELD-06`) |

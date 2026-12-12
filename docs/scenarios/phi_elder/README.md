@@ -115,3 +115,22 @@ Scenario Phi is the human cornerstone of the **Non-Decaying Universal Civic Base
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Pantry Lens*** (medication/nutrition Arrhenius TTL & blinded $k \ge 5$ comfort/mobility need-gathering) + ***The Enveloping Node Hypervisor Lens*** (sanctuary acoustic/thermal shields & `WCAG 2.2 AAA` Tactile/Voice Companion). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Elder Sanctuary Envelope (`EnvelopingBoundaryLeaseV50`)** (`4,000 cB` quiet shield, `295,150 mK` thermal comfort floor, priority backup `mW` power for assistive devices, `0 mm` zero-step threshold). |
 | **L4 3-Tier Cascade, Cross-Scenario Montages & Stage I$\to$III Hardware Liberation** | Human cornerstone of the **Non-Decaying Universal Civic Baseline ($B=1$, `D3`, `D8`)**; executes `IntergenerationalCourtyardAndEmeritusCareMontageV50` and `UnmediatedHospiceVigilToMemorialGroveMontageV50` (`storageVolumeCm3`, `transportMassMg`) and reduces Layer 7 dependency $D_t: 8{,}200\,\mathrm{bp} \to 2{,}200\,\mathrm{bp} \to 0\,\mathrm{bp}$ (**Zero-Stat Liberation**). |
+
+---
+
+## 8. `v3.5` Deep-Dive Engineering Hardening — Zero-Camera mmWave Safety, Care-Pod Dispersion & *Hearthstone* Hospice Specs
+
+Closing **100% of Wave F** alongside `Scenario Chi` (*Steady Light*) and `Scenario Upsilon` (*Refuge*), `Scenario Phi` (`v3.5`) hardens `T4_Emeritus_Sage` zero-decay standing, `<= 2,000 bp` rotational care dispersion, zero-optical `60 GHz` mmWave fall safety, and ***Hearthstone*** unmediated hospice & 40-day bereavement solidarity into executable, integer-safe, zero-float engineering specifications:
+
+1. **Closed-World JSON-LD & SHACL Ontologies ([`01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md)):**
+   - Introduces `EmeritusSagehoodAndCareDispersionLedgerV50` (`wisdomDecayRateBp == 0`, `coerciveCommandRankBp == 0`, `singleCaregiverMaxLoadShareBp <= 2000`, `carePodActiveStewardCount >= 5`, `opticalCameraAndContinuousMicCount == 0`, `mmWaveFallAlertLatencyMaxMs <= 500`, `suiteHydronicFloorMinMk >= 295150`, `domesticCareTokenMinting == 0`) and `UnmediatedHospiceAndHearthstoneMemorialLedgerV50` (`unmediatedHospiceVigilLatchActive == true`, `bereavementCocoonDurationS == 3456000`, `formaldehydeAndToxicEmbalmingMg == 0`, `predatoryFuneralDebtBanned == true`, `posthumousRightToDestroyDataAndPaperHonored == true`, `secondLayerConsentAndReviewBeforePromotionRequired == true`, `companionAnimalSuccessionDesignatedVerified == true`, `companionAnimalHearthstoneMemorialIncluded == true`), validated by `phi:EmeritusCareAndHearthstoneShape`.
+2. **Closed-World Semantic Intents ([`02_semantic_intents.md`](./detailed/02_semantic_intents.md)):**
+   - Adds `@vocab: null` 64-bit integer SI envelopes for `EmeritusSagehoodAndCarePodAuditIntent` and `HearthstoneHospiceAndBereavementAuditIntent` (`floats == []`).
+3. **Offline `WCAG 2.2 AAA` Tactile Emeritus & *Hearthstone* Console ([`03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md)):**
+   - Specifies `/l6/phi/hearthstone-care-console`, a large-print E-Ink/HTML5 + offline spoken-voice console displaying `T4_Emeritus_Sage` zero-rank standing, `<= 2,000 bp` care-pod dispersion, zero-camera mmWave safety, living wills / *Wildkin* succession, Blind Hydropulper instructions, and the 40-day Bereavement Cocoon.
+4. **Integer Care-Pod Dispersion, Non-Decaying `B = 1` & Privacy Proofs ([`04_governance_models.md`](./detailed/04_governance_models.md)):**
+   - Formalizes exact 64-bit integer caregiver load dispersion (`<= 2,000 bp`), asymptotic $B = 1$ / zero-rank Emeritus voice math, and the `SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE` constitutional lock.
+5. **Executable Care-Pod & *Hearthstone* Memorial BPMN 2.0 ([`05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md)):**
+   - Adds `PhiEmeritusCarePodAndHearthstoneMemorialProcess` (`col:zeroFloatVerified="true"`), uniting zero-camera mmWave fall response and care-pod balancing with unmediated hospice vigils, posthumous Blind Hydropulper execution, and 40-day Bereavement Cocoons.
+6. **Stage I Elder-Suite BOM, Québec Carapace & Operational Runbooks ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)):**
+   - Delivers a bootstrap zero-camera mmWave/tactile/hospice BOM, the Québec (`FR-CA`) elder & end-of-life carapace (`C.c.Q. art. 2166–2174` *Mandat de protection*, `RLRQ c. S-32.0001` `DMA`, `RLRQ c. A-5.02` green burial, `Loi 25`), and six real-world elder-care runbooks (`ELD-01`..`ELD-06`).

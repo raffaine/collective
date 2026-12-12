@@ -66,3 +66,33 @@ Se um pátio gerontológico ou nó de cuidados paliativos fundir-se a um pátio 
 4. **Portão 4 — Liquidação a Zero dos Canais `BCC` no Livro-Contábil da Camada 3:** Todos os canais bilaterais de equipamentos assistivos são liquidados limpamente para `0`.
 5. **Portão 5 — Liberação da Concessão de Fronteira do Nó Envolvente:** Devolve as alocações térmicas, acústicas e elétricas do `EnvelopingBoundaryLeaseV50` ao hipervisor do assentamento.
 6. **Portão 6 — Encerramento de Interfaces Legadas na Camada 7 ($\Phi_t = 0$) & Zeroização de Chaves `col-kmsd` em `< 100 ms`:** Encerra interfaces externas de concessionárias ou compras conjuntas em $\Phi_t = 0$ (preservando intocados os depósitos pessoais de aposentadoria/`INSS`/`BPC` de cada idoso em $R_0$) e zeroiza em hardware as chaves criptográficas locais do nó em `< 100 ms`.
+
+---
+
+## 5. Provas Inteiras de Dispersão de Cuidado, Piso Assintótico `B = 1` e Soberania Póstuma `v3.5`
+
+Todos os tetos de dispersão anti-esgotamento de cuidadores, invariantes de voz emérita sem decaimento e proteções contra câmeras ópticas ou captura sucessória do `Scenario Phi` executam em aritmética inteira exata de 64 bits com sinal (`0` floats).
+
+### 5.1 Teto Inteiro de Dispersão Rotativa do Círculo de Cuidado (`singleCaregiverMaxLoadShareBp <= 2000`)
+
+Seja $h_{\max}$ (`maxSingleCaregiverHours`) o maior número de horas semanais de cuidado assumidas por um único cuidador (cônjuge, filho adulto ou vizinho) e $H_{\text{tot}}$ (`weeklyTotalCareHours`) o total semanal do círculo. Para impedir o colapso do cuidador familiar, usa-se divisão inteira por teto:
+
+$$L_{\max,\text{bp}} = \left\lceil \frac{h_{\max} \times 10\,000}{H_{\text{tot}}} \right\rceil \le 2\,000 \quad \wedge \quad N_{\text{pod}} \ge 5$$
+
+**Verificação Aplicada (`phi-courtyard-pod-south-019`):**
+- **Círculo equilibrado:** $N_{\text{pod}} = 6$, $H_{\text{tot}} = 35\text{ h/sem}$, $h_{\max} = 6\text{ h/sem} \implies \lceil 60\,000 / 35 \rceil = 1\,715\text{ bp} \le 2\,000\text{ bp}$ (**APROVADO**).
+- **Cônjuge sobrecarregado (`ELD-02`):** $h_{\max} = 14\text{ h/sem} \implies \lceil 140\,000 / 35 \rceil = 4\,000\text{ bp} > 2\,000\text{ bp}$ — dispara automaticamente Licença *Dual-Freeze* do `Scenario Sigma` e redistribui turnos no círculo.
+
+### 5.2 Prova de Piso Assintótico `B = 1` e Condição Emérita sem Comando Coercitivo
+
+Quando um zelador idoso se retira do esforço físico pesado ($\dot{r}_i(\tau) \to 0$), sua voz na Camada 5 converge ao Piso Cívico Universal não-decadente enquanto `T4_Emeritus_Sage` preserva sabedoria sem gerontocracia:
+
+$$\lim_{t \to \infty} V_{\text{elder,bp}}(t) = 10\,000\text{ bp} \quad \wedge \quad \text{wisdomDecayRateBp} \equiv 0 \quad \wedge \quad \text{coerciveCommandRankBp} \equiv 0$$
+
+### 5.3 Trava de Privacidade Zero-Óptica e Soberania Póstuma (`SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE`)
+
+A Camada 4 impõe uma trava tripla incondicional em suítes seniores, hospícios e espólios:
+
+$$\text{opticalCameraAndContinuousMicCount} \equiv 0 \;\wedge\; \text{posthumousRightToDestroyDataAndPaperHonored} \equiv \text{true} \;\wedge\; \text{predatoryFuneralDebtBanned} \equiv \text{true}$$
+
+Qualquer tentativa de instalar câmeras ópticas em suítes seniores, ignorar o Hidropulper Cego póstumo ou impor dívida funerária falha imediatamente com `SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE` (`ELD-03`, `ELD-05`).

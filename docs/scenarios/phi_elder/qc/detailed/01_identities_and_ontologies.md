@@ -255,3 +255,154 @@ flowchart LR
 4. **Étape 4 — Ratification du groupe de travail sous $V_i(t) = 1 + R_i(t)$ & Ancrage hors ligne `Context_CID` :** Le groupe de travail biorégional en gérontologie communautaire, soins palliatifs et boisés mémoriels ratifie le schéma sous $V_i(t) = 1 + R_i(t)$ ($N_s > R_i(t) + 2$), ancrant le `Context_CID` immuable dans les **Trois Bibliothèques Souveraines** pour vérification `100 %` hors ligne.
 5. **Étape 5 — Compilation descendante, Équilibre dormant (« L'Asymptote $\TeX$ ») & Décompilation ascendante de *Dérive de substrat* :** Les ontologies ratifiées se compilent vers les ordonnanceurs de quarts rotatifs de Couche 4, les gardes de non-commensurabilité de Couche 3 et les seuils micro-Doppler Zephyr RTOS `60 GHz` de Couche 2. Une fois stabilisée, l'ontologie entre en **Équilibre dormant (« L'Asymptote $\TeX$ »)** à surcharge nulle jusqu'à ce qu'une **Dérive de substrat** physique (p. ex. un nouveau profil radar de détection d'apnée sans contact ou un mélange isolant de copeaux de cèdre blanc et biochar pour berceau hivernal) déclenche une **Proposition de Diff sémantique** décompilée vers la Couche 6.
 6. **Étape 6 — Classement thermodynamique stigmergique & Alias `@context` sans rupture :** Les aménagements de cours intérieures déneigées, boucles de jardin sécuritaires et aides à la mobilité qui maximisent la joie, l'autonomie des aînés et le répit des aidants montent stigmergiquement dans le catalogue des Bibliothèques Souveraines, tandis que les anciens noms de champs demeurent résolus par alias `@context` rétrocompatibles.
+
+---
+
+## 4. Ontologies en Monde Fermé et Validation SHACL `v3.5` (`EmeritusSagehoodAndCareDispersionLedgerV50` & `UnmediatedHospiceAndHearthstoneMemorialLedgerV50`)
+
+Pour verrouiller le statut `T4_Emeritus_Sage` sans déclin, la dispersion rotative des soins `<= 2 000 bp`, la sécurité mmWave `60 GHz` sans caméra et les soins palliatifs non médiatisés / Cocon de Deuil de 40 jours de ***Pierre de Foyer*** (*Hearthstone*), le `Scenario Phi` (`v3.5`) définit deux classes du Grand Livre Thermodynamique `@vocab: null` validées par une forme SHACL unifiée.
+
+### 4.1 `EmeritusSagehoodAndCareDispersionLedgerV50` (JSON-LD, Monde Fermé)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "phi": "https://w3id.org/collective/v1/phi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "elderPodId": { "@id": "phi:elderPodId", "@type": "xsd:string" },
+    "wisdomDecayRateBp": { "@id": "phi:wisdomDecayRateBp", "@type": "xsd:integer" },
+    "coerciveCommandRankBp": { "@id": "phi:coerciveCommandRankBp", "@type": "xsd:integer" },
+    "singleCaregiverMaxLoadShareBp": { "@id": "phi:singleCaregiverMaxLoadShareBp", "@type": "xsd:integer" },
+    "carePodActiveStewardCount": { "@id": "phi:carePodActiveStewardCount", "@type": "xsd:integer" },
+    "opticalCameraAndContinuousMicCount": { "@id": "phi:opticalCameraAndContinuousMicCount", "@type": "xsd:integer" },
+    "mmWaveFallAlertLatencyMaxMs": { "@id": "phi:mmWaveFallAlertLatencyMaxMs", "@type": "xsd:integer" },
+    "suiteHydronicFloorMinMk": { "@id": "phi:suiteHydronicFloorMinMk", "@type": "xsd:integer" },
+    "domesticCareTokenMinting": { "@id": "phi:domesticCareTokenMinting", "@type": "xsd:integer" },
+    "recordedEpochSec": { "@id": "phi:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:phi:carepod:audit-2026-q4-019",
+  "type": "phi:EmeritusSagehoodAndCareDispersionLedgerV50",
+  "elderPodId": "phi-courtyard-pod-south-019",
+  "wisdomDecayRateBp": 0,
+  "coerciveCommandRankBp": 0,
+  "singleCaregiverMaxLoadShareBp": 1715,
+  "carePodActiveStewardCount": 6,
+  "opticalCameraAndContinuousMicCount": 0,
+  "mmWaveFallAlertLatencyMaxMs": 240,
+  "suiteHydronicFloorMinMk": 296150,
+  "domesticCareTokenMinting": 0,
+  "recordedEpochSec": 1796968800
+}
+```
+
+### 4.2 `UnmediatedHospiceAndHearthstoneMemorialLedgerV50` (JSON-LD, Monde Fermé)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "phi": "https://w3id.org/collective/v1/phi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "hearthstoneRecordId": { "@id": "phi:hearthstoneRecordId", "@type": "xsd:string" },
+    "unmediatedHospiceVigilLatchActive": { "@id": "phi:unmediatedHospiceVigilLatchActive", "@type": "xsd:boolean" },
+    "bereavementCocoonDurationS": { "@id": "phi:bereavementCocoonDurationS", "@type": "xsd:integer" },
+    "formaldehydeAndToxicEmbalmingMg": { "@id": "phi:formaldehydeAndToxicEmbalmingMg", "@type": "xsd:integer" },
+    "predatoryFuneralDebtBanned": { "@id": "phi:predatoryFuneralDebtBanned", "@type": "xsd:boolean" },
+    "posthumousRightToDestroyDataAndPaperHonored": { "@id": "phi:posthumousRightToDestroyDataAndPaperHonored", "@type": "xsd:boolean" },
+    "secondLayerConsentAndReviewBeforePromotionRequired": { "@id": "phi:secondLayerConsentAndReviewBeforePromotionRequired", "@type": "xsd:boolean" },
+    "companionAnimalSuccessionDesignatedVerified": { "@id": "phi:companionAnimalSuccessionDesignatedVerified", "@type": "xsd:boolean" },
+    "companionAnimalHearthstoneMemorialIncluded": { "@id": "phi:companionAnimalHearthstoneMemorialIncluded", "@type": "xsd:boolean" },
+    "recordedEpochSec": { "@id": "phi:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:phi:hearthstone:memorial-2026-q4-063",
+  "type": "phi:UnmediatedHospiceAndHearthstoneMemorialLedgerV50",
+  "hearthstoneRecordId": "phi-hearthstone-grove-063",
+  "unmediatedHospiceVigilLatchActive": true,
+  "bereavementCocoonDurationS": 3456000,
+  "formaldehydeAndToxicEmbalmingMg": 0,
+  "predatoryFuneralDebtBanned": true,
+  "posthumousRightToDestroyDataAndPaperHonored": true,
+  "secondLayerConsentAndReviewBeforePromotionRequired": true,
+  "companionAnimalSuccessionDesignatedVerified": true,
+  "companionAnimalHearthstoneMemorialIncluded": true,
+  "recordedEpochSec": 1796969400
+}
+```
+
+### 4.3 Forme de Validation SHACL Unifiée (`phi:EmeritusCareAndHearthstoneShape`)
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix phi: <https://w3id.org/collective/v1/phi#> .
+
+phi:EmeritusCareAndHearthstoneShape
+    a sh:NodeShape ;
+    sh:targetClass phi:EmeritusSagehoodAndCareDispersionLedgerV50 ,
+                   phi:UnmediatedHospiceAndHearthstoneMemorialLedgerV50 ;
+    sh:property [
+        sh:path phi:wisdomDecayRateBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Le statut T4_Emeritus_Sage doit conserver 0 bp de déclin."
+    ] ;
+    sh:property [
+        sh:path phi:coerciveCommandRankBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Le statut Émérite offre un conseil socratique avec 0 bp de rang coercitif."
+    ] ;
+    sh:property [
+        sh:path phi:singleCaregiverMaxLoadShareBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 2000 ;
+        sh:message "Aucun proche aidant ne peut porter > 2000 bp (20,0 %) des heures hebdomadaires."
+    ] ;
+    sh:property [
+        sh:path phi:carePodActiveStewardCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 5 ;
+        sh:message "Les cercles rotatifs de soins aux aînés doivent compter >= 5 intendants actifs."
+    ] ;
+    sh:property [
+        sh:path phi:opticalCameraAndContinuousMicCount ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE : Zéro caméra optique ou micro en suite aîné."
+    ] ;
+    sh:property [
+        sh:path phi:mmWaveFallAlertLatencyMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 500 ;
+        sh:message "Le réflexe de chute mmWave 60 GHz doit déclencher en <= 500 ms."
+    ] ;
+    sh:property [
+        sh:path phi:domesticCareTokenMinting ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Soins aux aînés, soins palliatifs et deuil doivent émettre 0 jeton."
+    ] ;
+    sh:property [
+        sh:path phi:bereavementCocoonDurationS ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 3456000 ;
+        sh:message "Le Cocon de Deuil Pierre de Foyer doit garantir >= 3456000 s (40 jours)."
+    ] ;
+    sh:property [
+        sh:path phi:formaldehydeAndToxicEmbalmingMg ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Zéro formol ou embaumement toxique n'est toléré dans les Bosquets Mémoriels."
+    ] ;
+    sh:property [
+        sh:path phi:posthumousRightToDestroyDataAndPaperHonored ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_OPTICAL_SURVEILLANCE_OR_PROBATE_CAPTURE : Le droit posthume de destruction est inviolable."
+    ] .
+```
