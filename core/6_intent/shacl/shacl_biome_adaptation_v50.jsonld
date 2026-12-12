@@ -1,0 +1,142 @@
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "col:shape.biome_adaptation.v50",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "col:BiomeAdaptationProfileV50",
+  "sh:closed": false,
+  "sh:property": [
+    {
+      "sh:path": "col:humanBiomeId",
+      "sh:datatype": "xsd:string",
+      "sh:pattern": "^BIOME-(0[1-9]|1[0-2])$",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:naturalBiomeId",
+      "sh:datatype": "xsd:string",
+      "sh:pattern": "^NBIOME-(0[1-9]|1[0-2])$",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:governanceAuthorityMode",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["STANDARD_NODE_VI_1_PLUS_R", "FPIC_ANCESTRAL_OPT_IN_ONLY"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:fpicAncestralOptInOnlyVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:secondaryNaturalBiomeId",
+      "sh:datatype": "xsd:string",
+      "sh:pattern": "^NBIOME-(0[1-9]|1[0-2])$",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:targetResidentCount",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 100000
+    },
+    {
+      "sh:path": "col:parcelAreaM2",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 100,
+      "qudt:unit": "m2"
+    },
+    {
+      "sh:path": "col:wbgtOutdoorShiftInversionRequired",
+      "sh:datatype": "xsd:boolean",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:marineCorrosionOrIp65SealingRequired",
+      "sh:datatype": "xsd:boolean",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:permafrostOrFloodPulseElevationMm",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 20000,
+      "sh:minCount": 1,
+      "qudt:unit": "mm"
+    },
+    {
+      "sh:path": "col:maxFloorSlabLoadMgPerM2",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 150000000,
+      "sh:minCount": 1,
+      "qudt:unit": "mg/m2"
+    },
+    {
+      "sh:path": "col:dayAcousticCeilingCb",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 300,
+      "sh:maxInclusive": 920,
+      "sh:minCount": 1,
+      "qudt:unit": "cB"
+    },
+    {
+      "sh:path": "col:nightAcousticCeilingCb",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 250,
+      "sh:maxInclusive": 500,
+      "sh:minCount": 1,
+      "qudt:unit": "cB"
+    },
+    {
+      "sh:path": "col:ambientDesignTempMinMk",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 213150,
+      "sh:maxInclusive": 305150,
+      "sh:minCount": 1,
+      "qudt:unit": "mK"
+    },
+    {
+      "sh:path": "col:ambientDesignTempMaxMk",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 280150,
+      "sh:maxInclusive": 333150,
+      "sh:minCount": 1,
+      "qudt:unit": "mK"
+    },
+    {
+      "sh:path": "col:waterAutonomyFloorMlPerPersonDay",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 20000,
+      "sh:maxInclusive": 150000,
+      "sh:minCount": 1,
+      "qudt:unit": "mL"
+    },
+    {
+      "sh:path": "col:blackoutLifelineBatteryWh",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "Wh"
+    },
+    {
+      "sh:path": "col:franchisePackageCid",
+      "sh:datatype": "xsd:string",
+      "sh:pattern": "^urn:cid:bafkrei[a-z0-9]+$",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    }
+  ]
+}

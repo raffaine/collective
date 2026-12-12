@@ -1,0 +1,68 @@
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "tau": "https://collective.network/ontology/v1/tau/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "col:shape.tau_waystation.v35",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "tau:WaystationTransitionRecordV35",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "col:transitionType",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["JOIN_PASSIVE", "JOIN_STEWARD", "ENTER_DORMANCY", "CLEAN_DEPARTURE"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:epsilonImmigrationAssessmentCleared",
+      "sh:datatype": "xsd:boolean",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:rawImmigrationDocsPersistedBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "byte"
+    },
+    {
+      "sh:path": "col:antiCultExitLiquidityBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1500,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "col:keyRolloverMaxHours",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 72,
+      "sh:minCount": 1,
+      "qudt:unit": "h"
+    },
+    {
+      "sh:path": "col:internalRentBcc",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "col:smartphonePermanentStorageForbidden",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    }
+  ]
+}

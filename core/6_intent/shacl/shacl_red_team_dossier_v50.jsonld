@@ -1,0 +1,54 @@
+{
+  "@context": {
+    "@vocab": null,
+    "col": "https://w3id.org/collective/v1/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "col:shape.red_team_dossier.v50",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "col:RedTeamDossierV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "col:dossierId",
+      "sh:datatype": "xsd:string",
+      "sh:pattern": "^RT-DOSSIER-0[1-4]$",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:domain",
+      "sh:datatype": "xsd:string",
+      "sh:in": [
+        "ECONOMIC_AND_THERMODYNAMIC",
+        "GOVERNANCE_POWER_AND_SOCIOLOGICAL",
+        "LEGAL_STATE_AND_GEOPOLITICAL",
+        "TECHNICAL_SECURITY_AND_SYSTEMS"
+      ],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:critiqueCount",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 6,
+      "sh:maxInclusive": 6,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "col:critiqueVectors",
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "col:dossierCid",
+      "sh:datatype": "xsd:string",
+      "sh:pattern": "^urn:cid:bafkrei[a-z0-9]+$",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    }
+  ]
+}

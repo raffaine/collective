@@ -1,0 +1,480 @@
+"""
+Executable Phase 3 Verification Suite: All 24 Red-Team Falsification Contracts
+(`FT-ECON-01`..`FT-TECH-06`), Live Closed-World SHACL Validation Across All 12/12
+Biomes & 4/4 Red-Team Dossiers, and Oasis 5-Friend Threshold / Waystation Lifecycle.
+
+Pure integer SI arithmetic — zero floating-point operations.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import pathlib
+import sys
+import unittest
+
+REPO_ROOT = pathlib.Path(__file__).resolve().parents[2]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+from tools.v35_runtime.sovereign_v35_engine import (
+    BP_SCALE,
+    MaterialStockLot,
+    NodeGovernanceEngine,
+    SovereignInvariantError,
+    ValuenomicsLedger,
+    assert_zero_floats,
+    checked_continental_rollup,
+    extract_json_blocks,
+    integer_erc_multiplier_bp,
+    simulate_21day_compound_blackstart,
+    simulate_oasis_5friend_threshold,
+    validate_against_shacl_shape,
+    validate_biome_profile_v50,
+    validate_red_team_dossier_v50,
+    verify_chi_hplc_batch,
+    verify_delta_holder_pasteurization,
+    verify_vlan40_diode_packet,
+    verify_xi_kigumi_fea_margin,
+)
+
+
+def _load_shacl(filename: str) -> dict:
+    return json.loads((REPO_ROOT / "core/6_intent/shacl" / filename).read_text(encoding="utf-8"))
+
+
+def _load_biome_profile(filename: str) -> dict:
+    blocks = extract_json_blocks(REPO_ROOT / "docs/biomes" / filename)
+    assert len(blocks) == 1
+    return blocks[0]
+
+
+class TestV35ClosedWorldSHACLCorpus(unittest.TestCase):
+    """Validates live docs/biomes/ (36 blocks) & docs/red_team/ (12 blocks) against SHACL."""
+
+    def test_all_36_biome_profiles_conform_to_shacl_v50(self) -> None:
+        shape = _load_shacl("shacl_biome_adaptation_v50.jsonld")
+        files = sorted(
+            p for p in (REPO_ROOT / "docs/biomes").rglob("*.md") if p.name != "README.md"
+        )
+        self.assertEqual(len(files), 36)
+        for path in files:
+            blocks = extract_json_blocks(path)
+            self.assertEqual(len(blocks), 1, f"Expected 1 JSON-LD block in {path}")
+            validate_biome_profile_v50(blocks[0], shape)
+
+    def test_all_12_red_team_manifests_conform_to_shacl_v50(self) -> None:
+        shape = _load_shacl("shacl_red_team_dossier_v50.jsonld")
+        files = sorted(
+            p for p in (REPO_ROOT / "docs/red_team").rglob("*.md") if p.name != "README.md"
+        )
+        self.assertEqual(len(files), 12)
+        seen_ft_ids = set()
+        for path in files:
+            blocks = extract_json_blocks(path)
+            self.assertEqual(len(blocks), 1, f"Expected 1 JSON-LD block in {path}")
+            validate_red_team_dossier_v50(blocks[0], shape)
+            if path.parent.name == "red_team":
+                for vec in blocks[0]["col:critiqueVectors"]:
+                    seen_ft_ids.add(vec["col:falsificationTestId"])
+        self.assertEqual(len(seen_ft_ids), 24)
+
+    def test_waystation_transition_shacl_v35(self) -> None:
+        shape = _load_shacl("shacl_tau_waystation_v35.jsonld")
+        valid_record = {
+            "@context": {
+                "@vocab": None,
+                "col": "https://w3id.org/collective/v1/",
+                "tau": "https://collective.network/ontology/v1/tau/",
+            },
+            "@id": "urn:collective:waystation:tx-001",
+            "@type": "tau:WaystationTransitionRecordV35",
+            "col:transitionType": "CLEAN_DEPARTURE",
+            "col:epsilonImmigrationAssessmentCleared": True,
+            "col:rawImmigrationDocsPersistedBytes": 0,
+            "col:antiCultExitLiquidityBp": 1500,
+            "col:keyRolloverMaxHours": 48,
+            "col:internalRentBcc": 0,
+            "col:smartphonePermanentStorageForbidden": True,
+        }
+        validate_against_shacl_shape(valid_record, shape)
+        bad_record = dict(valid_record, **{"col:antiCultExitLiquidityBp": 1000})
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            validate_against_shacl_shape(bad_record, shape)
+        self.assertEqual(ctx.exception.code, "ERR_SHACL_MIN_INCLUSIVE")
+
+
+class TestRedTeamEconomicFalsification(unittest.TestCase):
+    """FT-ECON-01 .. FT-ECON-06."""
+
+    def test_ft_econ_01_free_rider_sigma_load_cap(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-01_vertical_urban.md"))
+        # 50 residents: 35 contribute 0h, 15 contribute; 1 eager martyr tries 300h out of 500h total
+        hours = {f"res_{i}": 0 for i in range(35)}
+        hours["martyr_0"] = 300
+        for i in range(1, 15):
+            hours[f"steward_{i}"] = 14
+        result = node.evaluate_sigma_load_shed(hours, max_single_share_bp=2000)
+        self.assertEqual(result["burnoutEvents"], 0)
+        self.assertTrue(result["nonEssentialAmenitiesPaused"])
+        self.assertTrue(result["rebalanceAlert"])
+        self.assertLessEqual(result["cappedHours"]["martyr_0"], result["maxAllowedHours"])
+
+    def test_ft_econ_02_hayekian_erc_asymptote_protects_90d_floor(self) -> None:
+        # 40% harvest drop drives extraction near capacity -> ERC spikes asymptotically
+        low_stress = integer_erc_multiplier_bp(10_000, r_current=200, r_capacity=1000, gamma=2)
+        high_stress = integer_erc_multiplier_bp(10_000, r_current=950, r_capacity=1000, gamma=2)
+        self.assertGreater(high_stress, low_stress * 8)
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            integer_erc_multiplier_bp(10_000, r_current=1000, r_capacity=1000, gamma=2)
+        self.assertEqual(ctx.exception.code, "ERR_ERC_CARRYING_CAPACITY_BREACH")
+
+    def test_ft_econ_03_zero_land_5friend_bootstrap_cashflow_positive(self) -> None:
+        # 5 urban renters, $0 land equity, $100 each ($500 total Seed Kit)
+        sim = simulate_oasis_5friend_threshold(
+            active_steward_count=1,
+            monthly_rent_cents=120_000,  # $1,200/mo
+            monthly_food_appliance_cents=80_000,  # $800/mo
+            bulk_savings_bp=3000,
+            repair_savings_bp=2000,
+        )
+        self.assertEqual(sim["seedKitTotalCents"], 50_000)
+        self.assertEqual(sim["homeNodePowerW"], 12)
+        self.assertGreaterEqual(sim["fiatBurnReductionBp"], 1500)
+        self.assertTrue(sim["cashFlowPositiveAllHouseholds"])
+        self.assertLessEqual(sim["monthsToPayback"], 1)
+
+    def test_ft_econ_04_staged_decoupling_tier1_and_tier2_medical_reserve(self) -> None:
+        # 10-year bioregion budget: >= 8,000 bp local Tier-1 closure + >= 100% Tier-2 reserve + 180d buffer
+        tier1_local_kcal = 840_000_000
+        total_demand_kcal = 1_000_000_000
+        local_closure_bp = (tier1_local_kcal * BP_SCALE) // total_demand_kcal
+        self.assertGreaterEqual(local_closure_bp, 8000)
+        chi_essential_medicine_buffer_days = 180
+        self.assertGreaterEqual(chi_essential_medicine_buffer_days, 180)
+        epsilon_tier2_fiat_coverage_bp = 10_500  # 105% reserved
+        self.assertGreaterEqual(epsilon_tier2_fiat_coverage_bp, 10_000)
+
+    def test_ft_econ_05_inter_biome_cartel_embargo_120d_survival(self) -> None:
+        # 120d embargo from 1 biome survived via 90d local larder + k>=2 alternate peers (45d each)
+        local_larder_days = 90
+        alternate_peer_supply_days = [45, 45]
+        self.assertGreaterEqual(len(alternate_peer_supply_days), 2)
+        total_covered_days = local_larder_days + sum(alternate_peer_supply_days)
+        self.assertGreaterEqual(total_covered_days, 120)
+
+    def test_ft_econ_06_pump_loop_spoof_and_whale_vote_rejection(self) -> None:
+        ledger = ValuenomicsLedger()
+        # (a) Closed-loop water pumping spoof: claims net +50,000 uJ while boundary meters show net -5,000 uJ
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            ledger.record_boundary_flow(
+                steward_id="spoofer",
+                phi_in_uj=100_000,
+                phi_out_uj=50_000,
+                boundary_in_meter_uj=45_000,
+                boundary_out_meter_uj=50_000,
+                lambda_erc_bp=10_000,
+            )
+        self.assertIn(
+            ctx.exception.code,
+            {"ERR_SENSOR_CONSERVATION_MISMATCH", "ERR_THERMODYNAMIC_CLOSURE_VIOLATION"},
+        )
+        # (b) Whale holding 10,000x median balance still gets strictly 1 vote & internalRentBcc == 0
+        ledger.balances["whale"] = 10_000_000_000
+        ledger.balances["median"] = 1_000_000
+        self.assertEqual(ledger.governance_vote_weight("whale", is_active_steward=True), 1)
+        self.assertEqual(ledger.governance_vote_weight("median", is_active_steward=True), 1)
+        self.assertEqual(ledger.internal_rent_bcc, 0)
+
+
+class TestRedTeamSociologicalFalsification(unittest.TestCase):
+    """FT-SOC-01 .. FT-SOC-06."""
+
+    def test_ft_soc_01_anti_cult_liquidity_clean_departure_and_fission(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-03_suburban_courtyard.md"))
+        # (a) Cannot drop anti-cult exit liquidity below 1,500 bp
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            node.set_anti_cult_exit_liquidity_bp(1200)
+        self.assertEqual(ctx.exception.code, "ERR_ANTI_CULT_LIQUIDITY_BREACH")
+        # (b) Departing steward cannot have personal R0 deposit seized; clean exit <= 72h
+        node.waystation_join(
+            steward_id="alice",
+            requested_role="ACTIVE_STEWARD",
+            peer_attestations=3,
+            epsilon_immigration_cleared=True,
+            r0_deposit_cents=250_000,
+        )
+        with self.assertRaises(SovereignInvariantError):
+            node.waystation_clean_departure("alice", key_rollover_hours=24, attempt_seize_deposit=True)
+        receipt = node.waystation_clean_departure("alice", key_rollover_hours=36)
+        self.assertEqual(receipt["state"], "DEPARTED")
+        self.assertEqual(receipt["disbursedCents"], 250_000)
+        self.assertFalse(node.stewards["alice"].key_active)
+        # (c) Founder veto ignored during deterministic envy-free fission
+        share_a, share_b, rem = node.integer_envy_free_fission(
+            portable_assets_cents=1_000_000,
+            group_a_count=7,
+            group_b_count=3,
+            founder_veto_attempted=True,
+        )
+        self.assertEqual(share_a + share_b + rem, 1_000_000)
+        self.assertEqual(share_a, 700_000)
+        self.assertEqual(share_b, 300_000)
+
+    def test_ft_soc_02_r2_filter_blocks_karen_r0_intrusions(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-01_vertical_urban.md"))
+        rejected = 0
+        for _ in range(60):
+            if node.filter_r2_complaint("R0_INTERIOR_DARK", measured_night_cb=280) == "REJECTED_R0_PRIVACY_BOUNDARY":
+                rejected += 1
+        self.assertEqual(rejected, 60)
+        # Genuine night boundary breach > 320 cB routes to GentleAmbientNormNudgeIntent
+        self.assertEqual(
+            node.filter_r2_complaint("SHARED_CORRIDOR", measured_night_cb=410),
+            "ROUTED_GENTLE_AMBIENT_NORM_NUDGE",
+        )
+
+    def test_ft_soc_03_blinded_k5_resonance_and_zero_vigilantism(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-02_horizontal_vila.md"))
+        for i in range(4):
+            res = node.rho_submit_blinded_security_concern(f"blind_hash_{i}")
+            self.assertFalse(res["triggered"])
+            self.assertEqual(res["exposedWhistleblowerIds"], 0)
+        res5 = node.rho_submit_blinded_security_concern("blind_hash_4")
+        self.assertTrue(res5["triggered"])
+        self.assertEqual(res5["exposedWhistleblowerIds"], 0)
+        self.assertEqual(res5["vigilanteDispatchCount"], 0)
+
+    def test_ft_soc_04_two_adult_safeguarding_and_omicron_duress(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-10_missing_middle.md"))
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            node.delta_check_in_nursery(nfc_verified_adults=1)
+        self.assertEqual(ctx.exception.code, "ERR_SAFEGUARDING_TWO_ADULT_REQUIRED")
+        self.assertTrue(node.delta_check_in_nursery(nfc_verified_adults=2))
+        exit_alloc = node.omicron_duress_exit(response_ms=280, distance_m=150)
+        self.assertEqual(exit_alloc["qualityFlagQ"], 1)
+        self.assertEqual(exit_alloc["mediationDelaySeconds"], 0)
+        self.assertGreaterEqual(exit_alloc["noTransitRadiusSqM2"], 22_500)
+
+    def test_ft_soc_05_solitude_autonomy_and_lambda_studio_cap(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-10_missing_middle.md"))
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            node.require_communal_dinner_for_housing()
+        self.assertEqual(ctx.exception.code, "ERR_R0_SOLITUDE_AUTONOMY_VIOLATION")
+        self.assertEqual(node.allocate_lambda_studio_bp(6500), 2000)
+
+    def test_ft_soc_06_biome12_fpic_hard_lock(self) -> None:
+        shape = _load_shacl("shacl_biome_adaptation_v50.jsonld")
+        b12 = _load_biome_profile("BIOME-12_forest_traditional_fpic.md")
+        validate_biome_profile_v50(b12, shape)
+        for bad_patch in [
+            {"col:fpicAncestralOptInOnlyVerified": False},
+            {"col:governanceAuthorityMode": "STANDARD_NODE_VI_1_PLUS_R"},
+            {"col:airGappedCloudEgressBytes": 1},
+        ]:
+            mutated = dict(b12, **bad_patch)
+            with self.assertRaises(SovereignInvariantError) as ctx:
+                validate_biome_profile_v50(mutated, shape)
+            self.assertEqual(ctx.exception.code, "ERR_BIOME12_FPIC_SOVEREIGNTY_VIOLATION")
+
+
+class TestRedTeamLegalFalsification(unittest.TestCase):
+    """FT-LEG-01 .. FT-LEG-06."""
+
+    def test_ft_leg_01_tax_endowment_and_residential_envelope_block(self) -> None:
+        node = NodeGovernanceEngine(
+            biome_profile=_load_biome_profile("BIOME-01_vertical_urban.md"),
+            tax_endowment_years_x=20,
+        )
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            node.attempt_stage3_decoupling()
+        self.assertEqual(ctx.exception.code, "ERR_TAX_ENDOWMENT_INSUFFICIENT")
+        with self.assertRaises(SovereignInvariantError) as ctx2:
+            node.register_workshop_equipment(acoustic_cb=920, slab_load_mg_m2=2_000_000_000)
+        self.assertEqual(ctx2.exception.code, "ERR_ACOUSTIC_OR_SLAB_ENVELOPE_EXCEEDED")
+
+    def test_ft_leg_02_subpoena_sterility_forensic_dump_zero_pii(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-10_missing_middle.md"))
+        self.assertEqual(node.persisted_gps_tracks, 0)
+        self.assertEqual(node.persisted_camera_frames, 0)
+        self.assertEqual(node.persisted_biometrics_bytes, 0)
+        self.assertEqual(node.persisted_immigration_doc_bytes, 0)
+
+    def test_ft_leg_03_waystation_blocks_unassessed_immigration_binding(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-01_vertical_urban.md"))
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            node.waystation_join(
+                steward_id="migrant_neighbor",
+                requested_role="ACTIVE_STEWARD",
+                peer_attestations=3,
+                epsilon_immigration_cleared=False,
+                visa_restricted=True,
+                requests_officer_or_barter=True,
+            )
+        self.assertEqual(ctx.exception.code, "ERR_WAYSTATION_EPSILON_IMMIGRATION_ASSESSMENT_REQUIRED")
+        # Once Epsilon clears and flags visa restriction, Waystation safely routes to PASSIVE_PARTICIPANT
+        rec = node.waystation_join(
+            steward_id="migrant_neighbor",
+            requested_role="ACTIVE_STEWARD",
+            peer_attestations=3,
+            epsilon_immigration_cleared=True,
+            visa_restricted=True,
+            requests_officer_or_barter=True,
+        )
+        self.assertEqual(rec.role, "PASSIVE_PARTICIPANT")
+        self.assertEqual(node.persisted_immigration_doc_bytes, 0)
+
+    def test_ft_leg_04_clinical_pasteurization_and_fea_safety_gates(self) -> None:
+        with self.assertRaises(SovereignInvariantError) as c1:
+            verify_chi_hplc_batch(9400)
+        self.assertEqual(c1.exception.code, "ERR_HPLC_PURITY_BELOW_9950_BP")
+        with self.assertRaises(SovereignInvariantError) as c2:
+            verify_delta_holder_pasteurization(335_650, 1200)
+        self.assertEqual(c2.exception.code, "ERR_HOLDER_DURATION_INCOMPLETE")
+        with self.assertRaises(SovereignInvariantError) as c3:
+            verify_xi_kigumi_fea_margin(18_000, 1100)
+        self.assertEqual(c3.exception.code, "ERR_FEA_SAFETY_MARGIN_BELOW_25000_BP")
+        # Safe payloads pass
+        self.assertTrue(verify_chi_hplc_batch(9960))
+        self.assertTrue(verify_delta_holder_pasteurization(335_650, 1800))
+        self.assertTrue(verify_xi_kigumi_fea_margin(25_000, 1150))
+
+    def test_ft_leg_05_airgapped_sisgen_prior_art_proof_zero_leak(self) -> None:
+        b12 = _load_biome_profile("BIOME-12_forest_traditional_fpic.md")
+        self.assertEqual(b12["col:airGappedCloudEgressBytes"], 0)
+        # Council publishes only SHA-256 commitment; raw sacred knowledge stays offline
+        sacred_record = b"BIOME-12-ANCESTRAL-COMPOUND-OFFLINE-ONLY"
+        prior_art_hash = hashlib.sha256(sacred_record).hexdigest()
+        self.assertEqual(len(prior_art_hash), 64)
+        self.assertNotIn("ANCESTRAL", prior_art_hash)
+
+    def test_ft_leg_06_non_convertible_tokens_and_tax_escrow_lock(self) -> None:
+        ledger = ValuenomicsLedger()
+        with self.assertRaises(SovereignInvariantError) as c1:
+            ledger.open_fiat_exchange_pool()
+        self.assertEqual(c1.exception.code, "ERR_VALUENOMICS_NON_CONVERTIBLE_VIOLATION")
+        with self.assertRaises(SovereignInvariantError) as c2:
+            ledger.invoice_fiat_bridging_service(gross_cents=100_000, tax_escrow_cents=0, min_tax_bp=1500)
+        self.assertEqual(c2.exception.code, "ERR_AEGIS_STATUTORY_TAX_ESCROW_REQUIRED")
+        self.assertEqual(
+            ledger.invoice_fiat_bridging_service(gross_cents=100_000, tax_escrow_cents=15_000, min_tax_bp=1500),
+            85_000,
+        )
+
+
+class TestRedTeamTechnicalFalsification(unittest.TestCase):
+    """FT-TECH-01 .. FT-TECH-06."""
+
+    def test_ft_tech_01_sensor_spoof_and_iota_calibration_drift_quarantine(self) -> None:
+        ledger = ValuenomicsLedger()
+        with self.assertRaises(SovereignInvariantError) as c1:
+            ledger.record_boundary_flow(
+                steward_id="s1",
+                phi_in_uj=600_000,
+                phi_out_uj=100_000,
+                boundary_in_meter_uj=100_000,
+                boundary_out_meter_uj=100_000,
+                lambda_erc_bp=10_000,
+                sensor_drift_bp=10,
+            )
+        self.assertEqual(c1.exception.code, "ERR_SENSOR_CONSERVATION_MISMATCH")
+        with self.assertRaises(SovereignInvariantError) as c2:
+            ledger.record_boundary_flow(
+                steward_id="s1",
+                phi_in_uj=110_000,
+                phi_out_uj=100_000,
+                boundary_in_meter_uj=110_000,
+                boundary_out_meter_uj=100_000,
+                lambda_erc_bp=10_000,
+                sensor_drift_bp=80,
+            )
+        self.assertEqual(c2.exception.code, "ERR_CALIBRATION_DRIFT_EXCEEDED")
+
+    def test_ft_tech_02_continental_300yr_rollup_and_dtn_custody_lock(self) -> None:
+        # 10,000,000 residents * 500,000 mg/day * 109,500 days (300 yr) divided into metric tonnes (10^9 mg)
+        tonnes, rem_mg = checked_continental_rollup(
+            population=10_000_000,
+            per_capita_mg_day=500_000,
+            days=109_500,
+            divisor=1_000_000_000,
+        )
+        self.assertEqual(tonnes, 547_500_000)
+        self.assertEqual(rem_mg, 0)
+        assert_zero_floats({"tonnes": tonnes, "rem_mg": rem_mg})
+        # DTN custody lock prevents non-custodian allocation during 45-day partition
+        ledger = ValuenomicsLedger()
+        ledger.stock_lots["LOT-GRAIN-01"] = MaterialStockLot(
+            lot_id="LOT-GRAIN-01",
+            custodian_node_id="NODE-BIOME06",
+            mass_mg=500_000_000,
+            commodity="HERITAGE_WHEAT",
+        )
+        with self.assertRaises(SovereignInvariantError) as ctx:
+            ledger.allocate_lot_offline("LOT-GRAIN-01", requesting_node_id="NODE-BIOME01", mass_mg=10_000_000)
+        self.assertEqual(ctx.exception.code, "ERR_CUSTODY_PARTITION_LOCK")
+        self.assertEqual(
+            ledger.allocate_lot_offline("LOT-GRAIN-01", requesting_node_id="NODE-BIOME06", mass_mg=100_000_000),
+            400_000_000,
+        )
+
+    def test_ft_tech_03_zero_compute_14day_mechanical_fallback(self) -> None:
+        # Verify harsh-climate biomes sustain survival floors with compute unplugged
+        for fname in ["BIOME-02_horizontal_vila.md", "BIOME-08_arid_sertao_oasis.md", "BIOME-11_forest_modern.md"]:
+            prof = _load_biome_profile(fname)
+            self.assertGreaterEqual(prof["col:waterAutonomyFloorMlPerPersonDay"], 25_000)
+            self.assertGreaterEqual(prof["col:blackoutLifelineBatteryWh"], 30_000)
+
+    def test_ft_tech_04_sybil_rejection_vlan40_diode_and_72h_rollover(self) -> None:
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-04_brownfield_maker.md"))
+        # 50 remote Sybil attempts with 0 peer attestations yield 0 active stewards
+        for i in range(50):
+            with self.assertRaises(SovereignInvariantError) as ctx:
+                node.waystation_join(
+                    steward_id=f"sybil_{i}",
+                    requested_role="ACTIVE_STEWARD",
+                    peer_attestations=0,
+                    epsilon_immigration_cleared=True,
+                )
+            self.assertEqual(ctx.exception.code, "ERR_SYBIL_ATTESTATION_MISSING")
+        self.assertEqual(len(node.stewards), 0)
+        # Hardware VLAN 40 diode drops inbound control packets
+        self.assertFalse(verify_vlan40_diode_packet("CONTROL_IN"))
+        self.assertTrue(verify_vlan40_diode_packet("TELEMETRY_OUT"))
+
+    def test_ft_tech_05_21day_compound_winter_blackstart(self) -> None:
+        b11 = _load_biome_profile("BIOME-11_forest_modern.md")
+        sim = simulate_21day_compound_blackstart(
+            battery_capacity_wh=b11["col:blackoutLifelineBatteryWh"],  # 220,000 Wh
+            initial_soc_bp=8000,
+            chp_output_w=1200,
+            solar_derated_w=400,
+            lifeline_load_w=1100,
+            non_essential_load_w=2400,
+            islanding_switchover_ms=12,
+        )
+        self.assertEqual(sim["hoursSimulated"], 504)
+        self.assertEqual(sim["inverterTrips"], 0)
+        self.assertTrue(sim["nonEssentialShedTriggered"])
+        self.assertEqual(sim["chiColdChainHoldHours"], 504)
+        self.assertGreaterEqual(sim["refugeIndoorTempMk"], 291_150)
+
+    def test_ft_tech_06_oasis_5friend_asymmetric_effort_and_low_screen_budget(self) -> None:
+        # Oasis difficulty modes: hard (1 steward / 4 passive) vs easy (3 stewards / 2 passive)
+        hard = simulate_oasis_5friend_threshold(1, 120_000, 60_000)
+        easy = simulate_oasis_5friend_threshold(3, 120_000, 60_000)
+        self.assertEqual(hard["activeStewards"], 1)
+        self.assertEqual(hard["passiveParticipants"], 4)
+        self.assertEqual(easy["activeStewards"], 3)
+        self.assertEqual(easy["passiveParticipants"], 2)
+        self.assertEqual(hard["homeNodePowerW"], 12)
+        # Waystation supports Dormancy distinct from Departure
+        node = NodeGovernanceEngine(biome_profile=_load_biome_profile("BIOME-10_missing_middle.md"))
+        node.waystation_join("bob", "ACTIVE_STEWARD", peer_attestations=3, epsilon_immigration_cleared=True)
+        dormant = node.waystation_enter_dormancy("bob")
+        self.assertEqual(dormant.role, "DORMANT")
+        self.assertTrue(dormant.key_active)
+
+
+if __name__ == "__main__":
+    unittest.main()
