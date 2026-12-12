@@ -171,3 +171,22 @@ Complementing the static mathematical proofs in the Layer 6 Companion Volume ([C
 | **Primary Layer 6 Lens & Need-Capture Mode** | ***The Workshop Lens*** + ***The Enveloping Node Hypervisor Lens*** (luthiery tonewood cycle tracking & studio acoustic boundary lease management). |
 | **Enveloping Node Hypervisor Lease (`cB`, `mW`, `mK`, `mm`)** | **Acoustic Studio Quiet Lease (`4,200 cB` isolation) vs. Performance Window (`9,500 cB`)** governed by domain-blind `EnvelopingBoundaryLeaseV50`. |
 | **L4 3-Tier Cascade & Stage I$\to$III Hardware Retrofit Archetype** | Canonical testbed for **Fast-Path Burst-Pipe Wet-Vac Preemption (`8,200 cB`)** overriding an active Studio Quiet Lease (`4,200 cB` / `4,500 cB`), followed by Slow-Path Semantic Diff precedent compilation (`D4`). |
+
+---
+
+## 9. `v3.5` Deep-Dive Engineering Hardening — Unmediated Acoustic Salons, Jukebox Firewall, Luthiery & *Revel* Commons
+
+Closing **100% of Wave E** alongside `Scenario Epsilon` (*Aegis*), `Scenario Pi` (*Agora*), and `Scenario Iota` (*Socratic Tutor*), `Scenario Lambda` (`v3.5`) codifies unmediated performance, `Jukebox`/`Sarau` firewalled lossless music, CITES-free bioregional luthiery, microplastic-free convivial sports, and ***Revel*** anti-productivity joy into executable, integer-safe, zero-float specifications:
+
+1. **Closed-World JSON-LD & SHACL Ontologies ([`01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md)):**
+   - Introduces `UnmediatedAcousticAndJukeboxFirewallLedgerV50` (`interiorAudioVideoBusOpenCircuit == true`, `daytimePerimeterMaxCb <= 550`, `nighttimePerimeterMaxCb <= 380`, `wildlifeLowFreqMaxCbc <= 650`, `l7CommercialStudioCapacityCapBp <= 2000`, `internalCommonsRoyaltyBp == 0`, `audienceR0TasteGraphZeroRetentionVerified == true`, `artistLeaderboardAndStarMetricsBanned == true`) and `LuthieryConvivialPlayAndRevelLedgerV50` (`tonewoodMoistureMaxBp <= 800`, `citesEndangeredSpeciesFreeVerified == true`, `heavyMetalCadmiumLeadPigmentMg == 0`, `pfasAndCrumbRubberSyntheticTurfMg == 0`, `sportsBettingAndGladiatorMonetizationBanned == true`, `playAsConstitutionalEndInItself == true`, `leisureReputationFarmingBanned == true`, `adultChildishJoyShamingBanned == true`, `sensoryQuietCornerMaxCb <= 300`), validated by `lambda:UnmediatedAcousticAndRevelShape`.
+2. **Closed-World Semantic Intents ([`02_semantic_intents.md`](./detailed/02_semantic_intents.md)):**
+   - Adds `@vocab: null` 64-bit integer SI envelopes for `UnmediatedAcousticAndJukeboxAuditIntent` and `LuthieryTurfAndRevelCommonsAuditIntent` (`floats == []`).
+3. **Offline Cultural Hearth, Jukebox & *Revel* Console ([`03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md)):**
+   - Specifies `/l6/lambda/cultural-hearth-console`, an E-Ink/HTML5 parlor, studio, and festival console displaying physical brass `Unmediated Space Latch` state, perimeter `cB`/`cBC` stage-lantern margin, `Jukebox`/`Sarau` 5-Barrier Firewall status, `<= 800 bp` tonewood dryness, `0 mg` PFAS turf checks, and *Revel* joy/RPG commons status.
+4. **Integer Psychoacoustic Margin, Studio Cap & Anti-Productivity Proofs ([`04_governance_models.md`](./detailed/04_governance_models.md)):**
+   - Formalizes exact 64-bit integer `9,000 bp` amber stage-lantern math (`< 550 cB` day / `< 380 cB` night), the `<= 2,000 bp` (`20%`) L7 commercial studio cap preserving `>= 80%` open community jam time, and the `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` constitutional veto.
+5. **Executable Cultural & *Revel* BPMN 2.0 ([`05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md)):**
+   - Adds `LambdaUnmediatedAcousticJukeboxAndRevelProcess` (`col:zeroFloatVerified="true"`), uniting hardware-severed unmediated space verification, opt-in recording, `Sarau`/`Jukebox` firewalling, and CITES-free luthiery / *Revel* play verification.
+6. **Stage I Hardware BOM, Québec Carapace & Operational Runbooks ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)):**
+   - Delivers a bootstrap parlor/hi-fi/luthiery/*Revel* hardware BOM, the Québec (`FR-CA`) cultural carapace (`S-32.1`, `R.R.V.M. c. B-3`, `SOCAN`/copyleft, `Loi 25`, anti-betting lock), and six real-world cultural runbooks (`CULT-01`..`CULT-06`).

@@ -31,3 +31,16 @@ Para evitar que salões de performance acústica não-mediados e estúdios de gr
 | **Módulo 04: Governança Adaptativa e Adequação** | [04_governance_models.md](./04_governance_models.md) | Peso de voto unificado $V_i(t) = 1 + R_i(t)$ através de $N=1 \to N=2 \to N_s > 1, N_p > 1$, Jurisprudência Acústica de Duas Velocidades (Concessão de Silêncio `4.200 cB` vs. Preempção de Aspirador `8.200 cB`), Adequação de 5 Pilares ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$) e Descomissionamento Limpo de 6 Portões. |
 | **Módulo 05: Fluxos de Trabalho BPMN 2.0 Executáveis** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Máquinas de estado e fluxogramas Mermaid para a Chave-Faca Não-Mediada e Contator de Gravação Opt-In, Preempção Acústica de Duas Velocidades, Laço de Luthieria Livre de `CITES` e Instrumentoteca, Cascata BPMN L4 de 3 Níveis, Montagens Entre Cenários e Ciclo de Vida Autopoético do Nó. |
 | **Módulo 06: Provedores Camada 7, APIs e Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Defesa criptográfica de decibéis de perímetro `ABNT NBR 10151`, carapaças de *Ponto de Cultura* (`Lei 13.018/2014`) e copyleft, provas de conformidade `CITES`, Filtro de Camuflagem Semântica Mundana e Libertação Zero-Stat Estágio I $\to$ Estágio III. |
+
+---
+
+## 3. Índice de Artefatos de Engenharia `v3.5`
+
+| Módulo | Seção `v3.5` | Artefatos Canônicos e Invariantes |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `UnmediatedAcousticAndJukeboxFirewallLedgerV50`, `LuthieryConvivialPlayAndRevelLedgerV50`, `lambda:UnmediatedAcousticAndRevelShape` (`interiorAudioVideoBusOpenCircuit == true`, `daytimePerimeterMaxCb <= 550`, `tonewoodMoistureMaxBp <= 800`, `playAsConstitutionalEndInItself == true`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §6 | `UnmediatedAcousticAndJukeboxAuditIntent`, `LuthieryTurfAndRevelCommonsAuditIntent` (`@vocab: null`, SI inteiro 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console offline E-Ink/HTML5 `/l6/lambda/cultural-hearth-console` para Trava Não-Mediada, lanterna `cB`, firewall `Jukebox`/`Sarau`, luteria e *Folia* |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Matemática inteira 64 bits da lanterna em `9.000 bp`, prova do teto comercial `<= 2.000 bp` e veto anti-produtivista `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `LambdaUnmediatedAcousticJukeboxAndRevelProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | BOM Estágio I Salão/Hi-Fi/Luteria/*Folia*, Carapaça do Québec (`FR-CA`) `S-32.1`/`R.R.V.M. c. B-3`/`SOCAN`/`Loi 25` e 6 Runbooks (`CULT-01`..`CULT-06`) |

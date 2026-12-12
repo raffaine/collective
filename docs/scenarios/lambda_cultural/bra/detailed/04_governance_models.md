@@ -68,3 +68,35 @@ Quando um `LambdaUnmediatedAcousticSalonAndStudioNode` ou `LambdaLuthieryFineArt
 | **Portão 4: Arquivamento de Proveniência e Exportação Portátil `BBS+` de Luthieria / Engenharia de Áudio** | Todos os DAGs de proveniência acústica e de luthieria são arquivados nas **Três Bibliotecas Soberanas**, e os membros exportam credenciais portáteis `BBS+` (`Cenário Kappa`). |
 | **Portão 5: Liquidação a Zero no Livro-Contábil Termodinâmico de Camada 3 e Liberação da Concessão Acústica** | Todos os saldos de `BCC` e $\lambda_{\mathrm{ERC}}$ de Camada 3 liquidam a `0` no Livro-Contábil, liberando a `EnvelopingBoundaryLeaseV50` de `4,200 cB` / `9,500 cB`. |
 | **Portão 6: Desmontagem da Carapaça Cultural de Camada 7 e Zeroização `< 100 ms` do `col-kmsd`** | Todos os soquetes externos de bilheteria/fomento fecham ($\Phi_t = 0$), e o `col-kmsd` zera as chaves de enclave de hardware em `< 100 ms`. |
+
+---
+
+## 5. Provas Inteiras de Margem Psicoacústica, Teto de Estúdio e Trava Anti-Produtivista `v3.5`
+
+Todas as envoltórias SPL de perímetro, tetos de estúdio na Camada 7 e travas anti-parassociais / anti-produtivistas do `Scenario Lambda` executam em aritmética inteira exata de 64 bits com sinal (`0` floats).
+
+### 5.1 Prova Inteira da Margem Psicoacústica e Lanterna de Palco (`9.000 bp` Aviso Âmbar)
+
+Seja $L_{\text{obs}}$ (`observedPerimeterSplCb`) a leitura externa de perímetro limitada por banda em centibels (`cB`, $10\text{ cB} = 1\text{ dB}$, zero inteligibilidade de fala) e $L_{\text{max}}$ (`activePerimeterLimitCb`) o teto vigente (`550 cB` dia, `380 cB` noite ou `650 cBC` corredor aviário de baixa frequência). A razão de utilização em pontos-base emprega divisão inteira por teto para alertar preventivamente:
+
+$$U_{\text{SPL,bp}} = \left\lceil \frac{L_{\text{obs}} \times 10\,000}{L_{\text{max}}} \right\rceil \begin{cases} < 9\,000\text{ bp} & \implies \text{VERDE (Acústica Normal)} \\ \in [9\,000,\, 10\,000]\text{ bp} & \implies \text{LANTERNA ÂMBAR (Sinal Suave de Dinâmica)} \\ > 10\,000\text{ bp} & \implies \text{EXCEDIDO (Log Automático de Atenuação)} \end{cases}$$
+
+**Verificação Aplicada:**
+- **Salão diurno verde:** $L_{\text{obs}} = 485\text{ cB}$, $L_{\text{max}} = 550\text{ cB} \implies \lceil 4\,850\,000 / 550 \rceil = 8\,819\text{ bp}$ (piso `8.818 bp`, $< 9\,000\text{ bp}$). Resultado: **VERDE** — emite `AcousticComplianceAttestation` assinada (`CULT-01`).
+- **Aviso âmbar:** $L_{\text{obs}} = 512\text{ cB}$, $L_{\text{max}} = 550\text{ cB} \implies \lceil 5\,120\,000 / 550 \rceil = 9\,310\text{ bp} \ge 9\,000\text{ bp}$. Resultado: **LANTERNA ÂMBAR** — acende suavemente no palco para que os músicos reduzam a dinâmica sem gritos.
+
+### 5.2 Teto Inteiro de Capacidade Comercial de Estúdio na Camada 7 (`l7CommercialStudioCapacityCapBp <= 2000`)
+
+Seja $H_{\text{ext}}$ (`monthlyCommercialStudioHours`) o total de horas externas comerciais/patrocínio na Camada 7 e $H_{\text{tot}}$ (`monthlyTotalStudioHours`) o total mensal de horas do estúdio:
+
+$$C_{\text{L7,bp}} = \left\lceil \frac{H_{\text{ext}} \times 10\,000}{H_{\text{tot}}} \right\rceil \le 2\,000$$
+
+**Verificação Aplicada (`CULT-03`):** $H_{\text{ext}} = 36\text{ h}$, $H_{\text{tot}} = 200\text{ h} \implies C_{\text{L7,bp}} = 1\,800\text{ bp} \le 2\,000\text{ bp}$ (**APROVADO** — garante $\ge 8\,000\text{ bp}$ / $80\%$ abertos a jams locais e noites `R0_GUEST`). Agendar a 41ª hora externa resulta em $2\,050\text{ bp} > 2\,000\text{ bp}$ e é rejeitado automaticamente.
+
+### 5.3 Trava Constitucional Anti-Produtivista e Anti-Parassocial (`SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE`)
+
+A Camada 4 impõe uma trava constitucional não emendável que protege a alegria, o amadorismo lúdico e a dignidade artística contra metricização:
+
+$$\text{playAsConstitutionalEndInItself} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0 \;\wedge\; \text{artistLeaderboardAndStarMetricsBanned} \equiv \text{true}$$
+
+Qualquer extensão de esquema, plugin ou moção de governança que tente introduzir contadores de curtidas/streams, rankings de estrelato, bolões de apostas esportivas ou acúmulo de reputação `R_i` por lazer/festivais é rejeitada imediatamente com `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` (`CULT-04`).

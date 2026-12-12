@@ -158,3 +158,131 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 6. `v3.5` Executable Unmediated Salon, Jukebox Firewall & *Revel* BPMN 2.0 (`LambdaUnmediatedAcousticJukeboxAndRevelProcess`)
+
+This workflow unifies Domain A's physical brass `Unmediated Space Latch`, exterior `cB` stage lantern (`>= 9000 bp` amber cue), and `<= 2000 bp` Layer 7 studio cap with Domain B's CITES-free `<= 800 bp` luthiery intake, `0 mg` PFAS natural-turf verification, and ***Revel*** anti-productivity joy locks.
+
+### 6.1 Mermaid Process Topology
+
+```mermaid
+flowchart LR
+    S(["Start: Salon, Studio, Luthiery or Revel Session"]) --> G1{"Domain Branch"}
+    G1 -->|"Domain A Acoustic/Jukebox"| A1["Verify Brass Latch Open-Circuit & Perimeter SPL Margin"]
+    A1 --> G2{"Studio L7 <= 2000 bp & SPL <= Limit?"}
+    G2 -->|"No (CULT-01/03)"| R1["Glow Amber Stage Lantern or Block Commercial Slot"]
+    G2 -->|"Yes"| A2["Strip L7 DRM/Metrics & Emit UnmediatedAcousticAndJukeboxAuditIntent"]
+    G1 -->|"Domain B Luthiery/Revel"| B1["Verify CITES-Free <= 800 bp Tonewood, 0 mg Cd/Pb/PFAS & 0 Tokens"]
+    B1 --> G3{"Material & Anti-Productivity Pass?"}
+    G3 -->|"No (CULT-04/06)"| R2["Reject CITES/Toxic Intake or Veto Attention/Betting Capture"]
+    G3 -->|"Yes"| B2["Activate Quiet Corner <= 300 cB & Emit LuthieryTurfAndRevelCommonsAuditIntent"]
+    A2 --> E(["End: Verified Cultural Commons Ledger Entry"])
+    B2 --> E
+```
+
+### 6.2 Executable BPMN 2.0 XML (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="LambdaUnmediatedJukeboxAndRevelDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/lambda#">
+
+  <bpmn:process
+      id="LambdaUnmediatedAcousticJukeboxAndRevelProcess"
+      name="Lambda Unmediated Acoustic, Jukebox Firewall &amp; Revel Commons Process"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_LambdaSession" name="Cultural Salon, Jukebox, Luthiery or Revel Session">
+      <bpmn:outgoing>Flow_StartToBranch</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_LambdaDomain" name="Domain A Acoustic/Jukebox vs Domain B Luthiery/Revel">
+      <bpmn:incoming>Flow_StartToBranch</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToAcousticCheck</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToLuthieryRevel</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_CheckLatchSplAndCap" name="Verify Unmediated Latch, Perimeter cB &amp; L7 Cap (&lt;= 2000 bp)">
+      <bpmn:incoming>Flow_ToAcousticCheck</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcousticToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_AcousticAndCapGate" name="SPL &amp; Studio Cap Compliant?">
+      <bpmn:incoming>Flow_AcousticToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcousticWarnOrBlock</bpmn:outgoing>
+      <bpmn:outgoing>Flow_EmitAcousticAudit</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_AmberLanternOrBlock" name="CULT-01/CULT-03: Trigger Amber Stage Lantern or Reject Excess Commercial Booking">
+      <bpmn:incoming>Flow_AcousticWarnOrBlock</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcousticHoldEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EmitAcousticJukeboxIntent" name="Enforce Jukebox 5-Barrier Firewall &amp; Emit UnmediatedAcousticAndJukeboxAuditIntent">
+      <bpmn:incoming>Flow_EmitAcousticAudit</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcousticDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_CheckLuthieryAndRevel" name="Verify CITES-Free (&lt;= 800 bp), 0 mg Cd/Pb/PFAS &amp; Anti-Productivity Lock">
+      <bpmn:incoming>Flow_ToLuthieryRevel</bpmn:incoming>
+      <bpmn:outgoing>Flow_RevelToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_MaterialAndJoyGate" name="Materials Safe &amp; Zero Attention/Token Capture?">
+      <bpmn:incoming>Flow_RevelToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_MaterialOrJoyVeto</bpmn:outgoing>
+      <bpmn:outgoing>Flow_EmitRevelAudit</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_VetoCitesOrCapture" name="CULT-04/CULT-06: Block CITES/Toxic Material or Veto Leaderboard/Betting">
+      <bpmn:incoming>Flow_MaterialOrJoyVeto</bpmn:incoming>
+      <bpmn:outgoing>Flow_RevelHoldEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EmitLuthieryRevelIntent" name="Verify &lt;= 300 cB Quiet Corner &amp; Emit LuthieryTurfAndRevelCommonsAuditIntent">
+      <bpmn:incoming>Flow_EmitRevelAudit</bpmn:incoming>
+      <bpmn:outgoing>Flow_RevelDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_LambdaVerified" name="Verified Cultural Commons Ledger Recorded">
+      <bpmn:incoming>Flow_AcousticDone</bpmn:incoming>
+      <bpmn:incoming>Flow_RevelDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="End_LambdaHold" name="Safe Attenuation or Constitutional Veto">
+      <bpmn:incoming>Flow_AcousticHoldEnd</bpmn:incoming>
+      <bpmn:incoming>Flow_RevelHoldEnd</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToBranch" sourceRef="Start_LambdaSession" targetRef="Gw_LambdaDomain"/>
+    <bpmn:sequenceFlow id="Flow_ToAcousticCheck" sourceRef="Gw_LambdaDomain" targetRef="Task_CheckLatchSplAndCap"/>
+    <bpmn:sequenceFlow id="Flow_ToLuthieryRevel" sourceRef="Gw_LambdaDomain" targetRef="Task_CheckLuthieryAndRevel"/>
+    <bpmn:sequenceFlow id="Flow_AcousticToGw" sourceRef="Task_CheckLatchSplAndCap" targetRef="Gw_AcousticAndCapGate"/>
+    <bpmn:sequenceFlow id="Flow_AcousticWarnOrBlock" sourceRef="Gw_AcousticAndCapGate" targetRef="Task_AmberLanternOrBlock">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">observedPerimeterSplCb &gt; activePerimeterLimitCb || l7CommercialStudioCapacityCapBp &gt; 2000</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_EmitAcousticAudit" sourceRef="Gw_AcousticAndCapGate" targetRef="Task_EmitAcousticJukeboxIntent">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">observedPerimeterSplCb &lt;= activePerimeterLimitCb &amp;&amp; l7CommercialStudioCapacityCapBp &lt;= 2000 &amp;&amp; artistLeaderboardAndStarMetricsBanned == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_AcousticHoldEnd" sourceRef="Task_AmberLanternOrBlock" targetRef="End_LambdaHold"/>
+    <bpmn:sequenceFlow id="Flow_AcousticDone" sourceRef="Task_EmitAcousticJukeboxIntent" targetRef="End_LambdaVerified"/>
+    <bpmn:sequenceFlow id="Flow_RevelToGw" sourceRef="Task_CheckLuthieryAndRevel" targetRef="Gw_MaterialAndJoyGate"/>
+    <bpmn:sequenceFlow id="Flow_MaterialOrJoyVeto" sourceRef="Gw_MaterialAndJoyGate" targetRef="Task_VetoCitesOrCapture">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">citesEndangeredSpeciesFreeVerified == false || tonewoodMoistureMaxBp &gt; 800 || heavyMetalCadmiumLeadPigmentMg &gt; 0 || pfasAndCrumbRubberSyntheticTurfMg &gt; 0 || domesticCareTokenMinting &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_EmitRevelAudit" sourceRef="Gw_MaterialAndJoyGate" targetRef="Task_EmitLuthieryRevelIntent">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">citesEndangeredSpeciesFreeVerified == true &amp;&amp; tonewoodMoistureMaxBp &lt;= 800 &amp;&amp; playAsConstitutionalEndInItself == true &amp;&amp; sensoryQuietCornerMaxCb &lt;= 300</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_RevelHoldEnd" sourceRef="Task_VetoCitesOrCapture" targetRef="End_LambdaHold"/>
+    <bpmn:sequenceFlow id="Flow_RevelDone" sourceRef="Task_EmitLuthieryRevelIntent" targetRef="End_LambdaVerified"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

@@ -133,3 +133,40 @@ All wire payloads remain strictly 64-bit integer SI / basis-point (`bp`) units (
 | [ Pin to Offline R0 Player ] [ Send Blinded Mood to Sarau (k>=5) ] [ Lyrics ]|
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. `v3.5` Offline Cultural Hearth, Jukebox & *Revel* Console (`/l6/lambda/cultural-hearth-console`)
+
+Built as a calm, zero-feed E-Ink/HTML5 wall console for acoustic parlors, luthiery benches, sports pavilions, and festival streets, `/l6/lambda/cultural-hearth-console` displays hardware-severed unmediated room status, exterior `cB`/`cBC` stage-lantern envelopes, `Jukebox`/`Sarau` 5-Barrier Firewall compliance, and ***Revel*** anti-productivity joy locks.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/lambda/cultural-hearth-console         [OFFLINE E-INK | ZERO-FLOAT SI]   |
++------------------------------------------------------------------------------+
+| DOMAIN A: UNMEDIATED SPACE LATCH, PERIMETER SPL & JUKEBOX FIREWALL           |
+|  Venue ID : lambda-parlor-south-courtyard-052                                |
+|  Latch    : interiorAudioVideoBusOpenCircuit = TRUE  [BRASS SWITCH OPEN]     |
+|  Perimeter: 485 cB / 550 cB day (8818 bp < 9000 bp -> STAGE LANTERN GREEN)   |
+|  Night/Wld: 340 cB (<= 380 cB OK) | Avian Low-Freq: 590 cBC (<= 650 cBC OK)  |
+|  StudioCap: 36 h / 200 h L7 external = 1800 bp (<= 2000 bp -> >= 80% OPEN)   |
+|  Jukebox  : 0 bp royalty | 0 taste graphs | 0 star leaderboards | 0 L7 DRM   |
+|  Class    : UnmediatedAcousticAndJukeboxFirewallLedgerV50                    |
++------------------------------------------------------------------------------+
+| DOMAIN B: LUTHIERY, CONVIVIAL TURF & REVEL ANTI-PRODUCTIVITY COMMONS         |
+|  Tonewood : 740 bp moisture (<= 800 bp PASS) | CITES-Free: TRUE | Cd/Pb: 0 mg|
+|  PitchTurf: pfasAndCrumbRubberSyntheticTurfMg = 0 mg | Sports Betting: BANNED|
+|  RevelLock: playAsConstitutionalEndInItself = TRUE | Token Minting: 0        |
+|  PlayJoy  : adultChildishJoyShamingBanned = TRUE | RPG Commons: ENABLED      |
+|  QuietZone: sensoryQuietCornerMaxCb = 280 cB (<= 300 cB Steady Light PASS)   |
+|  Class    : LuthieryConvivialPlayAndRevelLedgerV50                           |
++------------------------------------------------------------------------------+
+| [1] Emit UnmediatedAcousticAndJukeboxAuditIntent   [2] Export SPL Proof      |
+| [3] Emit LuthieryTurfAndRevelCommonsAuditIntent    [4] Open Revel / Jukebox  |
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Hard UI Invariants
+- **Zero Algorithmic Feeds or Popularity Counters:** The console never displays play counts, follower counts, applause rankings, or engagement-sorted lists (`artistLeaderboardAndStarMetricsBanned == true`).
+- **Physical-First Unmediated Trust:** The `interiorAudioVideoBusOpenCircuit` indicator reads directly from an auxiliary dry contact on the mechanical brass knife-switch, guaranteeing software cannot spoof a "muted" state.
+- **Zero-Token *Revel* Protection:** Festival, tabletop RPG, and safe kite/play bookings render zero `BCC` or `R_i` point fields in the DOM (`domesticCareTokenMinting == 0`).

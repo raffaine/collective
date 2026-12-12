@@ -136,3 +136,40 @@ Toutes les charges utiles filaires restent strictement en unités SI / points de
 | [ Epingler lecteur R0 hors ligne ] [ Envoyer souhait aveugle k>=5 ] [Paroles]|
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Hors Ligne Foyer Culturel, Jukebox & *Liesse* (*Revel*) `v3.5` (`/l6/lambda/cultural-hearth-console`)
+
+Conçue comme console murale E-Ink/HTML5 calme et sans flux algorithmique pour salons acoustiques, ateliers de lutherie, pavillons sportifs et rues festives, `/l6/lambda/cultural-hearth-console` affiche l'état physique du verrou non médiatisé, la lanterne psychoacoustique `cB`/`cBC`, le Pare-Feu 5 Barrières `Jukebox`/`Sarau` et les verrous anti-productivistes de ***Liesse***.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/lambda/cultural-hearth-console         [E-INK HORS LIGNE | SI ENTIER]    |
++------------------------------------------------------------------------------+
+| DOMAINE A : VERROU NON MEDIATISE, PERIMETRE SPL & PARE-FEU JUKEBOX           |
+|  Lieu ID  : lambda-parlor-south-courtyard-052                                |
+|  Verrou   : interiorAudioVideoBusOpenCircuit = TRUE  [LAITON CIRCUIT OUVERT] |
+|  Perimetre: 485 cB / 550 cB jour (8818 bp < 9000 bp -> LANTERNE VERTE)       |
+|  Nuit/Faun: 340 cB (<= 380 cB OK) | Faune Basse Freq: 590 cBC (<= 650 cBC OK)|
+|  StudioCap: 36 h / 200 h L7 externe = 1800 bp (<= 2000 bp -> >= 80 % OUVERT) |
+|  Jukebox  : 0 bp redevance | 0 profil de gout | 0 classement | 0 DRM L7      |
+|  Classe   : UnmediatedAcousticAndJukeboxFirewallLedgerV50                    |
++------------------------------------------------------------------------------+
+| DOMAINE B : LUTHERIE, GAZON CONVIVIAL & COMMUN ANTI-PRODUCTIVISTE LIESSE     |
+|  BoisLuth.: 740 bp humidite (<= 800 bp OK) | Sans CITES: TRUE | Cd/Pb: 0 mg  |
+|  Terrain  : pfasAndCrumbRubberSyntheticTurfMg = 0 mg | Paris Sport: INTERDIT |
+|  VerrouJoi: playAsConstitutionalEndInItself = TRUE | Jetons : 0              |
+|  JeuLibre : adultChildishJoyShamingBanned = TRUE | Tables JDR : ACTIVES      |
+|  ZoneCalme: sensoryQuietCornerMaxCb = 280 cB (<= 300 cB Steady Light OK)     |
+|  Classe   : LuthieryConvivialPlayAndRevelLedgerV50                           |
++------------------------------------------------------------------------------+
+| [1] Emettre UnmediatedAcousticAndJukeboxAuditIntent [2] Exporter Preuve SPL  |
+| [3] Emettre LuthieryTurfAndRevelCommonsAuditIntent  [4] Ouvrir Liesse/Jukebox|
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariants Rigides d'Interface
+- **Zéro Flux Algorithmique ni Compteur de Popularité :** La console n'affiche jamais de compteurs d'écoutes, d'abonnés, de classements ou de listes triées par engagement (`artistLeaderboardAndStarMetricsBanned == true`).
+- **Confiance Matérielle Non Médiatisée :** L'indicateur `interiorAudioVideoBusOpenCircuit` lit directement un contact sec auxiliaire sur l'interrupteur à couteau en laiton, empêchant tout logiciel de simuler un microphone coupé.
+- **Protection Zéro-Jeton de *Liesse* :** Les festivals, tables de JDR et jeux de rue/cerfs-volants sécuritaires n'exposent aucun champ `BCC` ni `R_i` dans le DOM (`domesticCareTokenMinting == 0`).

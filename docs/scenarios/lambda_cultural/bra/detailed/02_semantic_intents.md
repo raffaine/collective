@@ -411,3 +411,89 @@
 ```
 * **Leitura Determinística de Estágio 4 (`PT-BR` — Lente *Folia* `/l6/lambda/revel`):**
   > *"Abrindo `RevelJoyPlayAndFestivalCommonsIntent` (`0` tokens no Livro-Contábil, `0` pontos de `R_i`, `0` filmagem performática): afirma a alegria como o fim mais válido da vida humana, borra a fronteira `Delta`/`Lambda` para adultos empinarem pipa sem cerol e brincarem sem vergonha, abastece mesas comunitárias de RPG de mesa (`Iota`/`Alfa`), e ativa ruas de brincar sem carros (`Beta`), festas juninas/populares (`Gama`), clareiras de rede (`Eta`) e uma sala silenciosa `<= 300 cB` ao lado."*
+
+---
+
+## 6. Intenções Semânticas em Mundo Fechado `v3.5` (`UnmediatedAcousticAndJukeboxAuditIntent` e `LuthieryTurfAndRevelCommonsAuditIntent`)
+
+Ambas as intenções `v3.5` impõem semântica estrita em mundo fechado (`@vocab: null`) e unidades SI inteiras de 64 bits (`floats == []`), certificando conformidade acústica não-mediada, integridade do firewall `Jukebox`/`Sarau`, luteria livre de `CITES`, gramados sem `PFAS` e a alegria anti-produtivista da ***Folia*** (*Revel*).
+
+### 6.1 `UnmediatedAcousticAndJukeboxAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "lambda:intentName", "@type": "xsd:string" },
+    "venueNodeId": { "@id": "lambda:venueNodeId", "@type": "xsd:string" },
+    "interiorAudioVideoBusOpenCircuit": { "@id": "lambda:interiorAudioVideoBusOpenCircuit", "@type": "xsd:boolean" },
+    "observedPerimeterSplCb": { "@id": "lambda:observedPerimeterSplCb", "@type": "xsd:integer" },
+    "activePerimeterLimitCb": { "@id": "lambda:activePerimeterLimitCb", "@type": "xsd:integer" },
+    "stageLanternWarningBp": { "@id": "lambda:stageLanternWarningBp", "@type": "xsd:integer" },
+    "monthlyCommercialStudioHours": { "@id": "lambda:monthlyCommercialStudioHours", "@type": "xsd:integer" },
+    "monthlyTotalStudioHours": { "@id": "lambda:monthlyTotalStudioHours", "@type": "xsd:integer" },
+    "l7CommercialStudioCapacityCapBp": { "@id": "lambda:l7CommercialStudioCapacityCapBp", "@type": "xsd:integer" },
+    "audienceR0TasteGraphZeroRetentionVerified": { "@id": "lambda:audienceR0TasteGraphZeroRetentionVerified", "@type": "xsd:boolean" },
+    "artistLeaderboardAndStarMetricsBanned": { "@id": "lambda:artistLeaderboardAndStarMetricsBanned", "@type": "xsd:boolean" },
+    "issuedEpochSec": { "@id": "lambda:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:lambda:intent:acoustic-jukebox-audit-2026-052",
+  "type": "lambda:UnmediatedAcousticAndJukeboxAuditIntent",
+  "intentName": "UnmediatedAcousticAndJukeboxAuditIntent",
+  "venueNodeId": "lambda-parlor-south-courtyard-052",
+  "interiorAudioVideoBusOpenCircuit": true,
+  "observedPerimeterSplCb": 485,
+  "activePerimeterLimitCb": 550,
+  "stageLanternWarningBp": 8818,
+  "monthlyCommercialStudioHours": 36,
+  "monthlyTotalStudioHours": 200,
+  "l7CommercialStudioCapacityCapBp": 1800,
+  "audienceR0TasteGraphZeroRetentionVerified": true,
+  "artistLeaderboardAndStarMetricsBanned": true,
+  "issuedEpochSec": 1796959000
+}
+```
+
+### 6.2 `LuthieryTurfAndRevelCommonsAuditIntent`
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "intentName": { "@id": "lambda:intentName", "@type": "xsd:string" },
+    "commonsBatchId": { "@id": "lambda:commonsBatchId", "@type": "xsd:string" },
+    "tonewoodMoistureMaxBp": { "@id": "lambda:tonewoodMoistureMaxBp", "@type": "xsd:integer" },
+    "citesEndangeredSpeciesFreeVerified": { "@id": "lambda:citesEndangeredSpeciesFreeVerified", "@type": "xsd:boolean" },
+    "heavyMetalCadmiumLeadPigmentMg": { "@id": "lambda:heavyMetalCadmiumLeadPigmentMg", "@type": "xsd:integer" },
+    "pfasAndCrumbRubberSyntheticTurfMg": { "@id": "lambda:pfasAndCrumbRubberSyntheticTurfMg", "@type": "xsd:integer" },
+    "playAsConstitutionalEndInItself": { "@id": "lambda:playAsConstitutionalEndInItself", "@type": "xsd:boolean" },
+    "domesticCareTokenMinting": { "@id": "lambda:domesticCareTokenMinting", "@type": "xsd:integer" },
+    "adultChildishJoyShamingBanned": { "@id": "lambda:adultChildishJoyShamingBanned", "@type": "xsd:boolean" },
+    "collaborativeRpgAndStorytellingPlayCommonsEnabled": { "@id": "lambda:collaborativeRpgAndStorytellingPlayCommonsEnabled", "@type": "xsd:boolean" },
+    "sensoryQuietCornerMaxCb": { "@id": "lambda:sensoryQuietCornerMaxCb", "@type": "xsd:integer" },
+    "issuedEpochSec": { "@id": "lambda:issuedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:lambda:intent:luthiery-revel-audit-2026-119",
+  "type": "lambda:LuthieryTurfAndRevelCommonsAuditIntent",
+  "intentName": "LuthieryTurfAndRevelCommonsAuditIntent",
+  "commonsBatchId": "lambda-luthiery-revel-119",
+  "tonewoodMoistureMaxBp": 740,
+  "citesEndangeredSpeciesFreeVerified": true,
+  "heavyMetalCadmiumLeadPigmentMg": 0,
+  "pfasAndCrumbRubberSyntheticTurfMg": 0,
+  "playAsConstitutionalEndInItself": true,
+  "domesticCareTokenMinting": 0,
+  "adultChildishJoyShamingBanned": true,
+  "collaborativeRpgAndStorytellingPlayCommonsEnabled": true,
+  "sensoryQuietCornerMaxCb": 280,
+  "issuedEpochSec": 1796959300
+}
+```

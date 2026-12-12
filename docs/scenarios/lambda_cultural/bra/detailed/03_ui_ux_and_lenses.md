@@ -133,3 +133,40 @@ Todos os payloads de fio permanecem estritamente em unidades SI inteiras de 64 b
 | [ Fixar no Player Offline R0 ] [ Enviar Clima Cego ao Sarau (k>=5) ] [ Letra]|
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 4. Console Offline Cultural, Jukebox & *Folia* (*Revel*) `v3.5` (`/l6/lambda/cultural-hearth-console`)
+
+Construído como console E-Ink/HTML5 calmo e sem feeds algorítmicos para salões acústicos, bancadas de luteria, pavilhões esportivos e ruas de festival, o `/l6/lambda/cultural-hearth-console` exibe o estado físico da trava não-mediada, a lanterna psicoacústica `cB`/`cBC`, o Firewall de 5 Barreiras `Jukebox`/`Sarau` e as travas anti-produtivistas da ***Folia***.
+
+```text
++------------------------------------------------------------------------------+
+| /l6/lambda/cultural-hearth-console         [E-INK OFFLINE | SI INTEIRO]      |
++------------------------------------------------------------------------------+
+| DOMINIO A: TRAVA NAO-MEDIATA, PERIMETRO SPL & FIREWALL JUKEBOX               |
+|  Local ID : lambda-parlor-south-courtyard-052                                |
+|  Chave    : interiorAudioVideoBusOpenCircuit = TRUE  [CHAVE DE LATAO ABERTA] |
+|  Perimetro: 485 cB / 550 cB dia (8818 bp < 9000 bp -> LANTERNA VERDE)        |
+|  Noite/Av.: 340 cB (<= 380 cB OK) | Fauna Baixa Freq: 590 cBC (<= 650 cBC OK)|
+|  Estudio  : 36 h / 200 h L7 externo = 1800 bp (<= 2000 bp -> >= 80% LIVRE)   |
+|  Jukebox  : 0 bp royalties | 0 perfis de gosto | 0 rankings | 0 DRM L7       |
+|  Classe   : UnmediatedAcousticAndJukeboxFirewallLedgerV50                    |
++------------------------------------------------------------------------------+
+| DOMINIO B: LUTERIA, GRAMADO CONVIVIAL & COMUM ANTI-PRODUTIVISTA FOLIA        |
+|  Madeira  : 740 bp umidade (<= 800 bp OK) | Livre CITES: TRUE | Cd/Pb: 0 mg  |
+|  Gramado  : pfasAndCrumbRubberSyntheticTurfMg = 0 mg | Apostas: PROIBIDAS    |
+|  TravaJoy : playAsConstitutionalEndInItself = TRUE | Cunhagem Tokens: 0      |
+|  Brincar  : adultChildishJoyShamingBanned = TRUE | Mesas RPG: ATIVAS         |
+|  Silencio : sensoryQuietCornerMaxCb = 280 cB (<= 300 cB Steady Light OK)     |
+|  Classe   : LuthieryConvivialPlayAndRevelLedgerV50                           |
++------------------------------------------------------------------------------+
+| [1] Emitir UnmediatedAcousticAndJukeboxAuditIntent  [2] Exportar Prova SPL   |
+| [3] Emitir LuthieryTurfAndRevelCommonsAuditIntent   [4] Abrir Folia / Jukebox|
++------------------------------------------------------------------------------+
+```
+
+### 4.1 Invariantes Rígidos de Interface
+- **Zero Feeds Algorítmicos ou Contadores de Popularidade:** O console nunca exibe contagens de reproduções, seguidores, rankings de aplausos ou listas ordenadas por engajamento (`artistLeaderboardAndStarMetricsBanned == true`).
+- **Confiança Física Não-Mediada:** O indicador `interiorAudioVideoBusOpenCircuit` lê diretamente um contato seco auxiliar na chave-faca de latão mecânica, impedindo que software falsifique o estado de microfone desligado.
+- **Proteção Zero-Token da *Folia*:** Reservas de festivais, mesas de RPG e brincadeiras de rua/pipas seguras não possuem nenhum campo de `BCC` ou `R_i` no DOM (`domesticCareTokenMinting == 0`).

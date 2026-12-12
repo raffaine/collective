@@ -54,3 +54,41 @@ To eliminate dependence on proprietary cloud-locked digital audio workstations, 
 1. **Stage I — Scavenged Layer 7 Hardware (`D_t ~ 4,800 bp`):** Second-hand analog mixing consoles, studio monitors, and donated guitars isolated behind a physical brass knife-switch (`Unmediated Space Latch`) that severs microphone phantom power and USB audio buses whenever the room is in unmediated mode.
 2. **Stage II — Right-to-Repair Hybrid Retrofit Kits (`D_t ~ 1,500 bp`):** Open-source RISC-V / Linux low-latency DSP interfaces (`Scenario Zero`/`Alpha`) driving local PipeWire/Ardour DAWs, paired with multi-reader NFC co-sign bars, screenless amber stage lanterns, and NIST/`INMETRO`-calibrated exterior lot-boundary SPL sensors (`cB`/`cBC`).
 3. **Stage III — Native Open-Spec Sovereign Fleet / Zero-Stat Liberation (`D_t -> 0 bp`):** Master-grade acoustic instruments crafted $100\%$ from `Scenario Eta` solar-kilned and thermally torrefied bioregional tonewoods ($\le 800\,\mathrm{bp}$ moisture), `Scenario Theta` cast bronze bells and tuning machines, `Scenario Nu` zero-heavy-metal mineral/botanical pigments and stretched linen canvases, locally fabricated Class-A/D studio preamps, and 300-year rag-paper songbooks (`Scenario Iota`)—rehearsed across **10,000 ticks in Oasis (`Layer 1b`, `0x01`)** with zero external dependencies.
+
+---
+
+## 5. `v3.5` Stage I Unmediated Parlor, `Jukebox` Hi-Fi, Luthiery & *Revel* Hardware BOM
+
+A neighborhood cultural node (`R2`) bootstraps hardware-severed acoustic salons, lossless `Jukebox` listening rooms, bioregional luthiery, and ***Revel*** play commons with durable, open-repair tooling:
+
+| Subsystem | Bootstrap Tooling & Material Spec | Verification / Safety Metric |
+| :--- | :--- | :--- |
+| **Unmediated Space Latch** | Wall-mounted physical brass 4PDT knife-switch with mechanical indicator flag and dry auxiliary sense contact severing room mic/camera DC + data buses | `interiorAudioVideoBusOpenCircuit == true`; zero spoofable software mute |
+| **Perimeter Psychoacoustic Kit** | Weatherproof exterior Class-2 band-limited SPL probe (zero speech recording) + warm-amber glass stage lantern wired to L2 dry relay | `< 550 cB` day / `< 380 cB` night / `< 650 cBC` wildlife; amber at `>= 9000 bp` |
+| **`Jukebox` Offline Hi-Fi Stack** | Local `VLAN 30` lossless `FLAC`/`Opus` server (`Scenario Zero`) + open-spec Class-A/D stereo amp + passive timber-baffle speakers | `internalCommonsRoyaltyBp == 0`; `0` L7 streaming SDKs/DRM |
+| **CITES-Free Luthiery Bench** | Pinless tonewood moisture meter + finger planes, gouges, bending iron, reversible hide-glue pot, and tap-tone mic | `tonewoodMoistureMaxBp <= 800`; `citesEndangeredSpeciesFreeVerified == true`; `0 mg` `Cd`/`Pb` |
+| **Convivial Sports & *Revel* Kit** | Hand-stitched vegetable-tanned/bio-leather footballs (`Scenario Nu`), cast-iron kettlebells (`Scenario Theta`), safe cotton-line kites, wooden RPG dice trays, and `Scenario Iota` Tier 1/2 sheet press | `pfasAndCrumbRubberSyntheticTurfMg == 0`; `domesticCareTokenMinting == 0`; `<= 300 cB` quiet tent |
+
+---
+
+## 6. Québec (`FR-CA`) Cultural Commons, Noise Ordinance, Artist Rights & Copyleft Carapace
+
+Paired with `Scenario Epsilon` (*Aegis*), `Scenario Lambda` operates cleanly inside Québec's cultural and municipal legal framework:
+
+1. **Artist Status & Cultural Cooperatives (*Loi sur le statut professionnel des artistes*, `RLRQ, c. S-32.1`, *CALQ* / *SODEC*):** External Layer 7 patronage, album sales, and touring tickets clear through a cultural cooperative carapace (`SHELL-04`), paying participating artists straight to their non-custodial `Tau` $R_0$ accounts while preserving `0 bp` internal commons access.
+2. **Municipal Noise Ordinance Defense (*Ville de Montréal — Règlement sur le bruit*, `R.R.V.M. c. B-3`):** Exterior lot-boundary `AcousticComplianceAttestation` proofs (`< 550 cB` day / `< 380 cB` night, band-limited with zero voice capture) defeat pretextual harassment complaints against backyard acoustic jams or neighborhood festivals (`CULT-01`).
+3. **Copyright, Moral Rights & `SOCAN` Boundary (*Loi sur le droit d'auteur*, `L.R.C. (1985), c. C-42`):** Community works register under Creative Commons / copyleft licenses protecting moral rights against corporate AI scraping; `Jukebox` distributes strictly open-licensed, public-domain, or `Sarau`-cleared lossless catalogs (`l7DrmAndTelemetryStrippedVerified == true`).
+4. **Zero Taste-Graph Surveillance (*Loi 25*) & Anti-Gambling Lock (*Loto-Québec*):** `Jukebox` keeps favorites exclusively in `R0` (`audienceR0TasteGraphZeroRetentionVerified == true`), exceeding *Loi 25* privacy mandates, while sports-betting monetization is strictly banned (`sportsBettingAndGladiatorMonetizationBanned == true`).
+
+---
+
+## 7. Six Real-World Cultural, Acoustic & Play Runbooks (`CULT-01`..`CULT-06`)
+
+| Code | Field Trigger | Deterministic Protocol Response |
+| :--- | :--- | :--- |
+| **`CULT-01`** | **Pretextual Municipal Noise Complaint During Backyard Acoustic Salon** | Steward exports hardware-signed `AcousticComplianceAttestation` (`<= 550 cB` day / `<= 380 cB` night, `R.R.V.M. c. B-3` / `ABNT NBR 10151`) proving continuous compliance with `0` interior recording (`interiorAudioVideoBusOpenCircuit == true`). |
+| **`CULT-02`** | **Burst Utility Pipe Triggers `8,200 cB` Wet-Vac During `4,200 cB` Studio Quiet Lease** | Enveloping Node Hypervisor executes Fast-Path L2 hazard preemption (`priority: 999`) to save the building's timber structure, auto-credits engineers a replacement quiet window, and compiles a Slow-Path Semantic Diff requiring dual moisture + flow consensus. |
+| **`CULT-03`** | **External Commercial Studio Demand Exceeds `2,000 bp` (`20%`) Monthly Cap** | Layer 4 rejects the excess external booking (`l7CommercialStudioCapacityCapBp <= 2000`), guaranteeing `>= 80%` of studio and parlor hours stay open for local musicians, youth jams, and `R0_GUEST` open-mic nights. |
+| **`CULT-04`** | **Proposal to Add Stream Counters, Artist Leaderboards, or Sports-Betting Pools** | Layer 4 SHACL validator (`lambda:UnmediatedAcousticAndRevelShape`) rejects the change immediately with `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE`; only blinded `k >= 5` communal aesthetic/play resonance is permitted. |
+| **`CULT-05`** | **Performative Smartphone Filming or Adult-Play Shaming at a *Revel* Street Festival** | Cultural hosts calmly uphold the unrecorded dance/play zone (`performativeSocialMediaFilmingBanned == true`), open the `<= 300 cB` *Steady Light* quiet corner, and protect joyful adult/child amateur play (safe cotton-line kites, RPGs, off-key singing). |
+| **`CULT-06`** | **Endangered Hardwood (`CITES`) or Heavy-Metal Pigment (`Cd`/`Pb`) Offered to Shop** | Layer 4 blocks intake (`citesEndangeredSpeciesFreeVerified == true`, `heavyMetalCadmiumLeadPigmentMg == 0`), routing luthiers and painters to `<= 800 bp` solar-kilned `Scenario Eta` local tonewoods and non-toxic `Scenario Nu`/`Theta` earth pigments. |

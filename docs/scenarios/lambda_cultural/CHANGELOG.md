@@ -4,6 +4,16 @@ This log records why architectural changes were made across versions of `SCN-LAM
 
 ---
 
+## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Unmediated Salons, Jukebox Firewall, Luthiery & *Revel* Commons (`Wave E` 100% Complete)
+* **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `lambda_cultural` documents, closing **100% of Wave E** (`Epsilon`, `Pi`, `Iota`, `Lambda`).
+* **Key Architectural Additions Recorded in `v3.5`:**
+  1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §4):** Added `@vocab: null` 64-bit integer SI classes `UnmediatedAcousticAndJukeboxFirewallLedgerV50` and `LuthieryConvivialPlayAndRevelLedgerV50`, validated by `lambda:UnmediatedAcousticAndRevelShape` (`interiorAudioVideoBusOpenCircuit == true`, `daytimePerimeterMaxCb <= 550`, `nighttimePerimeterMaxCb <= 380`, `l7CommercialStudioCapacityCapBp <= 2000`, `internalCommonsRoyaltyBp == 0`, `artistLeaderboardAndStarMetricsBanned == true`, `tonewoodMoistureMaxBp <= 800`, `citesEndangeredSpeciesFreeVerified == true`, `heavyMetalCadmiumLeadPigmentMg == 0`, `pfasAndCrumbRubberSyntheticTurfMg == 0`, `playAsConstitutionalEndInItself == true`, `sensoryQuietCornerMaxCb <= 300`).
+  2. **Closed-World Semantic Intents (`02_semantic_intents.md` §6/§7):** Added `UnmediatedAcousticAndJukeboxAuditIntent` and `LuthieryTurfAndRevelCommonsAuditIntent` with zero floats (`floats == []`).
+  3. **Offline Console & Governance Math (`03_ui_ux_and_lenses.md` §4, `04_governance_models.md` §5):** Specified `/l6/lambda/cultural-hearth-console` alongside exact 64-bit integer `9,000 bp` amber stage-lantern math, `<= 2,000 bp` L7 commercial studio cap verification, and the `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` constitutional veto.
+  4. **Executable BPMN 2.0, Hardware BOM, Québec Carapace & Field Runbooks (`05_bpmn_workflows.md` §6, `06_layer7_providers_and_apis.md` §5–§7):** Added `LambdaUnmediatedAcousticJukeboxAndRevelProcess` (`col:zeroFloatVerified="true"`), the Stage I parlor/hi-fi/luthiery/*Revel* hardware BOM, the Québec (`FR-CA`) cultural carapace (`S-32.1`, `R.R.V.M. c. B-3`, `SOCAN`/copyleft, `Loi 25`, anti-betting lock), and six field runbooks (`CULT-01`..`CULT-06`).
+
+---
+
 ## `v3.3` (2026-11-22) — Autopoietic Node & Ontological Lifecycle Philosophy + Detailed Bilingual Engineering Suite
 * **What Changed:** Upgraded Scenario Lambda (`SCN-LAMBDA-CULTURE`) to the `v3.3` standard in both the global English ([README.md](./README.md), [detailed/](./detailed/README.md)) and Brazilian & Lusophone Portuguese ([bra/README.md](./bra/README.md), [bra/detailed/](./bra/detailed/README.md)) editions.
 * **Key Architectural Additions Recorded in `v3.3`:**

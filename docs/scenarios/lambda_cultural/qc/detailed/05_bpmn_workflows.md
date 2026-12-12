@@ -159,3 +159,131 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 6. BPMN 2.0 Exécutable — Salon Non Médiatisé, Pare-Feu Jukebox et *Liesse* (*Revel*) `v3.5` (`LambdaUnmediatedAcousticJukeboxAndRevelProcess`)
+
+Ce flux unifie l'interrupteur laiton `Unmediated Space Latch`, la lanterne périmétrique `cB` (`>= 9000 bp` ambre) et le plafond studio Couche 7 `<= 2000 bp` du Domaine A à la réception des bois de lutherie sans `CITES` (`<= 800 bp`), aux terrains `0 mg` `PFAS` et aux verrous anti-productivistes de ***Liesse*** du Domaine B.
+
+### 6.1 Topologie du Processus en Mermaid
+
+```mermaid
+flowchart LR
+    S(["Debut : Seance Salon, Studio, Lutherie ou Liesse"]) --> G1{"Branche Domaine"}
+    G1 -->|"Domaine A Acoustique/Jukebox"| A1["Verifier Laiton Circuit Ouvert & Marge SPL Perimetre"]
+    A1 --> G2{"Studio L7 <= 2000 bp & SPL <= Plafond?"}
+    G2 -->|"Non (CULT-01/03)"| R1["Allumer Lanterne Ambre ou Bloquer Creneau Commercial"]
+    G2 -->|"Oui"| A2["Retirer DRM/Metriques L7 & Emettre UnmediatedAcousticAndJukeboxAuditIntent"]
+    G1 -->|"Domaine B Lutherie/Liesse"| B1["Verifier Bois Sans CITES <= 800 bp, 0 mg Cd/Pb/PFAS & 0 Jeton"]
+    B1 --> G3{"Materiaux Surs & Anti-Productivisme OK?"}
+    G3 -->|"Non (CULT-04/06)"| R2["Bloquer CITES/Toxique ou Veto Classement/Paris"]
+    G3 -->|"Oui"| B2["Activer Refuge Calme <= 300 cB & Emettre LuthieryTurfAndRevelCommonsAuditIntent"]
+    A2 --> E(["Fin : Entree Culturelle Verifiee au Grand Livre"])
+    B2 --> E
+```
+
+### 6.2 BPMN 2.0 XML Exécutable (`col:zeroFloatVerified="true"`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions
+    xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:col="https://w3id.org/collective/v1/bpmn#"
+    id="LambdaUnmediatedJukeboxAndRevelDefinitions"
+    targetNamespace="https://w3id.org/collective/v1/lambda#">
+
+  <bpmn:process
+      id="LambdaUnmediatedAcousticJukeboxAndRevelProcess"
+      name="Processus Lambda Salon Non Mediatise, Pare-Feu Jukebox et Liesse"
+      isExecutable="true"
+      col:zeroFloatVerified="true"
+      col:schemaVersion="v3.5">
+
+    <bpmn:startEvent id="Start_LambdaSession" name="Seance Salon Culturel, Jukebox, Lutherie ou Liesse">
+      <bpmn:outgoing>Flow_StartToBranch</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:exclusiveGateway id="Gw_LambdaDomain" name="Domaine A Acoustique/Jukebox vs Domaine B Lutherie/Liesse">
+      <bpmn:incoming>Flow_StartToBranch</bpmn:incoming>
+      <bpmn:outgoing>Flow_ToAcousticCheck</bpmn:outgoing>
+      <bpmn:outgoing>Flow_ToLuthieryRevel</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_CheckLatchSplAndCap" name="Verifier Verrou Non Mediatise, SPL Perimetre et Plafond L7 (&lt;= 2000 bp)">
+      <bpmn:incoming>Flow_ToAcousticCheck</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcousticToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_AcousticAndCapGate" name="SPL et Plafond Studio Conformes?">
+      <bpmn:incoming>Flow_AcousticToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcousticWarnOrBlock</bpmn:outgoing>
+      <bpmn:outgoing>Flow_EmitAcousticAudit</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_AmberLanternOrBlock" name="CULT-01/CULT-03 : Allumer Lanterne Ambre ou Bloquer Surplus Commercial">
+      <bpmn:incoming>Flow_AcousticWarnOrBlock</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcousticHoldEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EmitAcousticJukeboxIntent" name="Appliquer Pare-Feu Jukebox et Emettre UnmediatedAcousticAndJukeboxAuditIntent">
+      <bpmn:incoming>Flow_EmitAcousticAudit</bpmn:incoming>
+      <bpmn:outgoing>Flow_AcousticDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_CheckLuthieryAndRevel" name="Verifier Sans CITES (&lt;= 800 bp), 0 mg Cd/Pb/PFAS et Verrou Anti-Productiviste">
+      <bpmn:incoming>Flow_ToLuthieryRevel</bpmn:incoming>
+      <bpmn:outgoing>Flow_RevelToGw</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gw_MaterialAndJoyGate" name="Materiaux Surs et Zero Capture d'Attention/Jetons?">
+      <bpmn:incoming>Flow_RevelToGw</bpmn:incoming>
+      <bpmn:outgoing>Flow_MaterialOrJoyVeto</bpmn:outgoing>
+      <bpmn:outgoing>Flow_EmitRevelAudit</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:serviceTask id="Task_VetoCitesOrCapture" name="CULT-04/CULT-06 : Bloquer CITES/Toxique ou Veto Classement/Paris">
+      <bpmn:incoming>Flow_MaterialOrJoyVeto</bpmn:incoming>
+      <bpmn:outgoing>Flow_RevelHoldEnd</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_EmitLuthieryRevelIntent" name="Verifier Refuge Calme &lt;= 300 cB et Emettre LuthieryTurfAndRevelCommonsAuditIntent">
+      <bpmn:incoming>Flow_EmitRevelAudit</bpmn:incoming>
+      <bpmn:outgoing>Flow_RevelDone</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:endEvent id="End_LambdaVerified" name="Entree Culturelle Verifiee au Grand Livre">
+      <bpmn:incoming>Flow_AcousticDone</bpmn:incoming>
+      <bpmn:incoming>Flow_RevelDone</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="End_LambdaHold" name="Attenuation Securitaire ou Veto Constitutionnel">
+      <bpmn:incoming>Flow_AcousticHoldEnd</bpmn:incoming>
+      <bpmn:incoming>Flow_RevelHoldEnd</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_StartToBranch" sourceRef="Start_LambdaSession" targetRef="Gw_LambdaDomain"/>
+    <bpmn:sequenceFlow id="Flow_ToAcousticCheck" sourceRef="Gw_LambdaDomain" targetRef="Task_CheckLatchSplAndCap"/>
+    <bpmn:sequenceFlow id="Flow_ToLuthieryRevel" sourceRef="Gw_LambdaDomain" targetRef="Task_CheckLuthieryAndRevel"/>
+    <bpmn:sequenceFlow id="Flow_AcousticToGw" sourceRef="Task_CheckLatchSplAndCap" targetRef="Gw_AcousticAndCapGate"/>
+    <bpmn:sequenceFlow id="Flow_AcousticWarnOrBlock" sourceRef="Gw_AcousticAndCapGate" targetRef="Task_AmberLanternOrBlock">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">observedPerimeterSplCb &gt; activePerimeterLimitCb || l7CommercialStudioCapacityCapBp &gt; 2000</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_EmitAcousticAudit" sourceRef="Gw_AcousticAndCapGate" targetRef="Task_EmitAcousticJukeboxIntent">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">observedPerimeterSplCb &lt;= activePerimeterLimitCb &amp;&amp; l7CommercialStudioCapacityCapBp &lt;= 2000 &amp;&amp; artistLeaderboardAndStarMetricsBanned == true</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_AcousticHoldEnd" sourceRef="Task_AmberLanternOrBlock" targetRef="End_LambdaHold"/>
+    <bpmn:sequenceFlow id="Flow_AcousticDone" sourceRef="Task_EmitAcousticJukeboxIntent" targetRef="End_LambdaVerified"/>
+    <bpmn:sequenceFlow id="Flow_RevelToGw" sourceRef="Task_CheckLuthieryAndRevel" targetRef="Gw_MaterialAndJoyGate"/>
+    <bpmn:sequenceFlow id="Flow_MaterialOrJoyVeto" sourceRef="Gw_MaterialAndJoyGate" targetRef="Task_VetoCitesOrCapture">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">citesEndangeredSpeciesFreeVerified == false || tonewoodMoistureMaxBp &gt; 800 || heavyMetalCadmiumLeadPigmentMg &gt; 0 || pfasAndCrumbRubberSyntheticTurfMg &gt; 0 || domesticCareTokenMinting &gt; 0</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_EmitRevelAudit" sourceRef="Gw_MaterialAndJoyGate" targetRef="Task_EmitLuthieryRevelIntent">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">citesEndangeredSpeciesFreeVerified == true &amp;&amp; tonewoodMoistureMaxBp &lt;= 800 &amp;&amp; playAsConstitutionalEndInItself == true &amp;&amp; sensoryQuietCornerMaxCb &lt;= 300</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_RevelHoldEnd" sourceRef="Task_VetoCitesOrCapture" targetRef="End_LambdaHold"/>
+    <bpmn:sequenceFlow id="Flow_RevelDone" sourceRef="Task_EmitLuthieryRevelIntent" targetRef="End_LambdaVerified"/>
+  </bpmn:process>
+</bpmn:definitions>
+```

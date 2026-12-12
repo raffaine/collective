@@ -69,3 +69,35 @@ Lorsqu'un `LambdaUnmediatedAcousticSalonAndStudioNode` ou `LambdaLuthieryFineArt
 | **Portail 4 : Archivage de provenance et exportation portable `BBS+` de luthieria et prise de son** | Tous les DAG de provenance acoustique et de luthieria sont archivés dans les **Trois Bibliothèques Souveraines**, et les membres exportent leurs justificatifs portables `BBS+` (`Scénario Kappa`). |
 | **Portail 5 : Règlement à zéro du Grand Livre Thermodynamique Couche 3 et libération du bail acoustique** | Tous les soldes `BCC` et $\lambda_{\mathrm{ERC}}$ de Couche 3 sont soldés à `0`, libérant l'`EnvelopingBoundaryLeaseV50` à `4 200 cB` / `9 500 cB`. |
 | **Portail 6 : Fermeture de la carapace culturelle Couche 7 et mise à zéro `col-kmsd` en `< 100 ms`** | Tous les connecteurs externes de billetterie, `CALQ`/`CAM` ou mécénat se ferment ($\Phi_t = 0\text{ CAD}$), et `col-kmsd` efface en matériel les clés d'enclave en `< 100 ms`. |
+
+---
+
+## 5. Preuves Entières de Marge Psychoacoustique, Plafond Studio et Verrou Anti-Productiviste `v3.5`
+
+Toutes les enveloppes SPL en limite de lot, plafonds d'occupation studio Couche 7 et verrous anti-parasociaux / anti-productivistes du `Scenario Lambda` s'exécutent en arithmétique entière exacte 64 bits signée (`0` flottant).
+
+### 5.1 Preuve Entière de Marge Psychoacoustique et Lanterne de Scène (`9 000 bp` Avertissement Ambre)
+
+Soit $L_{\text{obs}}$ (`observedPerimeterSplCb`) la mesure SPL extérieure limitée par bande en centibels (`cB`, $10\text{ cB} = 1\text{ dB}$, zéro intelligibilité vocale) et $L_{\text{max}}$ (`activePerimeterLimitCb`) le plafond en vigueur (`550 cB` jour, `380 cB` nuit ou `650 cBC` corridor aviaire basse fréquence). Le ratio en points de base emploie la division entière par excès :
+
+$$U_{\text{SPL,bp}} = \left\lceil \frac{L_{\text{obs}} \times 10\,000}{L_{\text{max}}} \right\rceil \begin{cases} < 9\,000\text{ bp} & \implies \text{VERT (Acoustique Normale)} \\ \in [9\,000,\, 10\,000]\text{ bp} & \implies \text{LANTERNE AMBRE (Signal Doux de Dynamique)} \\ > 10\,000\text{ bp} & \implies \text{DÉPASSEMENT (Journal d'Atténuation Automatique)} \end{cases}$$
+
+**Vérification Appliquée :**
+- **Salon diurne vert :** $L_{\text{obs}} = 485\text{ cB}$, $L_{\text{max}} = 550\text{ cB} \implies \lceil 4\,850\,000 / 550 \rceil = 8\,819\text{ bp}$ (plancher `8 818 bp`, $< 9\,000\text{ bp}$). Résultat : **VERT** — émet `AcousticComplianceAttestation` signée (`CULT-01`).
+- **Avertissement ambre :** $L_{\text{obs}} = 512\text{ cB}$, $L_{\text{max}} = 550\text{ cB} \implies \lceil 5\,120\,000 / 550 \rceil = 9\,310\text{ bp} \ge 9\,000\text{ bp}$. Résultat : **LANTERNE AMBRE** — s'illumine doucement sur scène pour guider les musiciens.
+
+### 5.2 Plafond Entier de Capacité Commerciale Studio Couche 7 (`l7CommercialStudioCapacityCapBp <= 2000`)
+
+Soit $H_{\text{ext}}$ (`monthlyCommercialStudioHours`) les heures commerciales/mécénat externes Couche 7 et $H_{\text{tot}}$ (`monthlyTotalStudioHours`) la capacité mensuelle totale du studio :
+
+$$C_{\text{L7,bp}} = \left\lceil \frac{H_{\text{ext}} \times 10\,000}{H_{\text{tot}}} \right\rceil \le 2\,000$$
+
+**Vérification Appliquée (`CULT-03`) :** $H_{\text{ext}} = 36\text{ h}$, $H_{\text{tot}} = 200\text{ h} \implies C_{\text{L7,bp}} = 1\,800\text{ bp} \le 2\,000\text{ bp}$ (**CONFORME** — garantit $\ge 8\,000\text{ bp}$ / $80\%$ ouverts aux bœufs locaux et soirées `R0_GUEST`). Une 41e heure externe donne $2\,050\text{ bp} > 2\,000\text{ bp}$ et est bloquée automatiquement.
+
+### 5.3 Verrou Constitutionnel Anti-Productiviste et Anti-Parasocial (`SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE`)
+
+La Couche 4 impose un verrou constitutionnel inamendable protégeant la joie, le jeu amateur et la dignité artistique contre toute métrique extractive :
+
+$$\text{playAsConstitutionalEndInItself} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0 \;\wedge\; \text{artistLeaderboardAndStarMetricsBanned} \equiv \text{true}$$
+
+Toute extension de schéma, module ou motion d'assemblée tentant d'introduire compteurs d'écoutes/j'aime, classements vedettes, paris sportifs ou cumul de réputation `R_i` pour les loisirs/festivals échoue immédiatement avec `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` (`CULT-04`).

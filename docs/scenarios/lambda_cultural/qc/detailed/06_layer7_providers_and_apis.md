@@ -55,3 +55,41 @@ Pour éliminer la dépendance aux stations audio propriétaires verrouillées au
 1. **Stade I — Matériel récupéré de Couche 7 (`D_t ~ 4 800 bp`) :** Consoles de mixage analogiques d'occasion, moniteurs de studio et guitares données isolés derrière un interrupteur physique à couteau en laiton (`Loquet d'espace non médiatisé`) coupant l'alimentation fantôme des micros et les bus audio USB dès que la salle est en mode non médiatisé.
 2. **Stade II — Trousses de mise à niveau hybrides Droit-à-la-réparation (`D_t ~ 1 500 bp`) :** Interfaces DSP RISC-V / Linux à faible latence et code source ouvert (`Scénario Zero`/`Alfa`) pilotant des DAW locaux PipeWire/Ardour, jumelées à des barres NFC multi-lecteurs, lanternes ambrées sans écran et capteurs SPL en limite de lot étalonnés `CNRC` (`cB`/`cBC`).
 3. **Stade III — Flotte souveraine native à spécifications ouvertes / Libération Zero-Stat (`D_t -> 0 bp`) :** Instruments acoustiques de niveau concert fabriqués à $100\,\%$ à partir de bois d'harmonie boréaux du `Scénario Eta` séchés au solaire et torréfiés thermiquement ($\le 800\,\mathrm{bp}$ d'humidité — épinette rouge des Laurentides, érable à sucre, merisier), cloches et mécaniques en bronze coulé du `Scénario Theta`, pigments minéraux/botaniques sans métaux lourds et toiles de lin du `Scénario Nu`, préamplis de studio Classe A/D fabriqués localement et recueils de chansons sur papier de chiffons 300 ans (`Scénario Iota`) — éprouvés sur **10 000 ticks dans Oasis (`Couche 1b`, `0x01`)** avec zéro dépendance externe.
+
+---
+
+## 5. Nomenclature Matérielle Stade I — Salon Non Médiatisé, Hi-Fi `Jukebox`, Lutherie et *Liesse* (*Revel*) `v3.5`
+
+Un nœud culturel de quartier (`R2`) amorce salons acoustiques sans captation, salles d'écoute `Jukebox` sans perte, lutherie biorégionale et communs ludiques ***Liesse*** avec un matériel ouvert durable et réparable :
+
+| Sous-système | Outillage d'Amorçage et Spécification Matérielle | Métrique de Vérification / Sécurité |
+| :--- | :--- | :--- |
+| **Verrou d'Espace Non Médiatisé** | Interrupteur physique mural à couteau en laiton 4PDT à drapeau mécanique et contact sec coupant l'alimentation + données des micros/caméras | `interiorAudioVideoBusOpenCircuit == true` ; zéro coupure logicielle falsifiable |
+| **Trousse Psychoacoustique Périmétrique** | Sonde SPL extérieure Classe 2 étanche (limitée par bande, zéro captation vocale) + lanterne de scène ambre reliée au relais L2 | `< 550 cB` jour / `< 380 cB` nuit / `< 650 cBC` faune ; ambre à `>= 9000 bp` |
+| **Chaîne Hi-Fi Hors Ligne `Jukebox`** | Serveur local `VLAN 30` sans perte `FLAC`/`Opus` (`Scenario Zero`) + ampli ouvert Classe A/D + enceintes passives en bois | `internalCommonsRoyaltyBp == 0` ; `0` SDK/DRM de diffusion L7 |
+| **Établi de Lutherie Sans `CITES`** | Humidimètre sans broches + rabots noisette, gouges, fer à cintrer, pot de colle animale réversible et micro *tap-tone* | `tonewoodMoistureMaxBp <= 800` ; `citesEndangeredSpeciesFreeVerified == true` ; `0 mg` `Cd`/`Pb` |
+| **Trousse Sports Conviviaux & *Liesse*** | Ballons cousus main en cuir végétal/bio-cuir (`Scenario Nu`), kettlebells en fonte (`Scenario Theta`), cerfs-volants à fil de coton sécuritaire, plateaux de JDR en bois et presse de fiches `Scenario Iota` | `pfasAndCrumbRubberSyntheticTurfMg == 0` ; `domesticCareTokenMinting == 0` ; tente calme `<= 300 cB` |
+
+---
+
+## 6. Carapace Juridique Québec (`FR-CA`) — Communs Culturels, Règlement sur le Bruit, Statut de l'Artiste et Copyleft
+
+Couplé au `Scenario Epsilon` (*Aegis*), le `Scenario Lambda` s'inscrit directement dans le cadre culturel et municipal québécois :
+
+1. **Statut de l'Artiste et Coopératives Culturelles (*Loi sur le statut professionnel des artistes*, `RLRQ, c. S-32.1`, *CALQ* / *SODEC*) :** Le mécénat Couche 7, les ventes d'albums et la billetterie transitent par la carapace coopérative culturelle (`SHELL-04`), versant les revenus aux comptes privés `Tau` $R_0$ des artistes tout en préservant un accès interne à `0 bp`.
+2. **Défense contre les Plaintes de Bruit (*Ville de Montréal — Règlement sur le bruit*, `R.R.V.M. c. B-3`) :** Les preuves extérieures signées `AcousticComplianceAttestation` (`< 550 cB` jour / `< 380 cB` nuit, sans enregistrement vocal) neutralisent les plaintes abusives contre les veillées acoustiques et fêtes de ruelle (`CULT-01`).
+3. **Droit d'Auteur, Droits Moraux et Frontière `SOCAN` (*Loi sur le droit d'auteur*, `L.R.C. (1985), c. C-42`) :** Les œuvres communes sont protégées par licences Creative Commons / copyleft contre le moissonnage commercial ; `Jukebox` diffuse exclusivement des catalogues libres, du domaine public ou validés par `Sarau` (`l7DrmAndTelemetryStrippedVerified == true`).
+4. **Zéro Profilage de Goût (*Loi 25*) et Interdiction des Paris (*Loto-Québec*) :** `Jukebox` conserve les favoris strictement en `R0` (`audienceR0TasteGraphZeroRetentionVerified == true`), dépassant les exigences de la *Loi 25*, tandis que les paris sportifs restent bannis (`sportsBettingAndGladiatorMonetizationBanned == true`).
+
+---
+
+## 7. Six Guides Opératoires Culturels, Acoustiques et Ludiques (`CULT-01`..`CULT-06`)
+
+| Code | Déclencheur de Terrain | Réponse Déterministe du Protocole |
+| :--- | :--- | :--- |
+| **`CULT-01`** | **Plainte Municipale Abusive de Bruit Durant un Salon Acoustique de Cour** | L'intendant exporte l'`AcousticComplianceAttestation` signée matériellement (`<= 550 cB` jour / `<= 380 cB` nuit, `R.R.V.M. c. B-3`) prouvant la conformité continue avec `0` enregistrement intérieur (`interiorAudioVideoBusOpenCircuit == true`). |
+| **`CULT-02`** | **Rupture de Conduite Déclenchant un Aspirateur d'Eau `8 200 cB` Durant un Bail Calme `4 200 cB`** | L'Hyperviseur du Nœud Enveloppant exécute la préemption Fast-Path L2 (`priority: 999`) pour sauver la charpente, crédite automatiquement une reprise aux ingénieurs du son et compile un Semantic Diff exigeant un double consensus humidité + débit. |
+| **`CULT-03`** | **Demande Commerciale Externe de Studio Dépassant le Plafond Mensuel de `2 000 bp` (`20 %`)** | La Couche 4 rejette la réservation excédentaire (`l7CommercialStudioCapacityCapBp <= 2000`), garantissant que `>= 80 %` des heures restent ouvertes aux musiciens locaux, jeunes et soirées `R0_GUEST`. |
+| **`CULT-04`** | **Proposition d'Ajouter Compteurs d'Écoutes, Classements Vedettes ou Paris Sportifs** | Le validateur SHACL (`lambda:UnmediatedAcousticAndRevelShape`) rejette immédiatement avec `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` ; seule la résonance communale aveugle `k >= 5` est permise. |
+| **`CULT-05`** | **Captation Smartphone Performative ou Moquerie du Jeu Adulte en Fête *Liesse*** | Les hôtes préservent calmement la zone sans caméras (`performativeSocialMediaFilmingBanned == true`), ouvrent le refuge sensoriel *Steady Light* (`<= 300 cB`) et protègent la joie amateure intergénérationnelle (cerfs-volants sécuritaires, JDR, chant libre). |
+| **`CULT-06`** | **Bois Menacé (`CITES`) ou Pigment à Métaux Lourds (`Cd`/`Pb`) Offert à l'Atelier** | La Couche 4 bloque la réception (`citesEndangeredSpeciesFreeVerified == true`, `heavyMetalCadmiumLeadPigmentMg == 0`), orientant luthiers et peintres vers les bois locaux `Scenario Eta` (`<= 800 bp`) et pigments minéraux/végétaux sains (`Nu`/`Theta`). |

@@ -172,3 +172,22 @@ Complementando as provas matemáticas estáticas do Volume Companheiro da Camada
 | **Lente Primária da Camada 6 & Modo de Captura de Necessidades** | ***A Lente da Oficina*** + ***A Lente do Hipervisor de Nó Envolvente*** (rastreamento de ciclos de madeira acústica de luthieria & gestão de concessões de fronteira acústica do estúdio). |
 | **Concessão do Hipervisor de Nó Envolvente (`cB`, `mW`, `mK`, `mm`)** | **Concessão de Silêncio do Estúdio Acústico (`4.200 cB` de isolamento) vs. Janela de Performance (`9.500 cB`)** governada via `EnvelopingBoundaryLeaseV50` cega ao domínio. |
 | **Cascata L4 de 3 Níveis & Arquétipo de Retrofit de Hardware Estágio I$\to$III** | Banco de ensaio canônico para a **Preempção de Via Rápida por Aspirador de Inundação de Cano Estourado (`8.200 cB`)** sobrepondo-se a uma Concessão de Silêncio de Estúdio ativa (`4.200 cB` / `4.500 cB`), seguida pela compilação de precedentes via *Semantic Diff* de Via Lenta (`D4`). |
+
+---
+
+## 9. Aprofundamento de Engenharia `v3.5` — Salões Acústicos Não-Mediados, Firewall Jukebox, Luteria e Comum *Folia* (*Revel*)
+
+Concluindo **100% da Onda E** ao lado do `Scenario Epsilon` (*Égide*), `Scenario Pi` (*Agora*) e `Scenario Iota` (*Socratic Tutor*), o `Scenario Lambda` (`v3.5`) codifica apresentações não-mediadas, música sem perdas `Jukebox`/`Sarau` isolada por firewall, luteria biorregional livre de `CITES`, esportes conviviais sem microplásticos e a alegria anti-produtivista da ***Folia*** (*Revel*) em especificações executáveis com aritmética inteira e zero ponto flutuante:
+
+1. **Ontologias JSON-LD e SHACL em Mundo Fechado ([`01_identities_and_ontologies.md`](./detailed/01_identities_and_ontologies.md)):**
+   - Introduz `UnmediatedAcousticAndJukeboxFirewallLedgerV50` (`interiorAudioVideoBusOpenCircuit == true`, `daytimePerimeterMaxCb <= 550`, `nighttimePerimeterMaxCb <= 380`, `wildlifeLowFreqMaxCbc <= 650`, `l7CommercialStudioCapacityCapBp <= 2000`, `internalCommonsRoyaltyBp == 0`, `audienceR0TasteGraphZeroRetentionVerified == true`, `artistLeaderboardAndStarMetricsBanned == true`) e `LuthieryConvivialPlayAndRevelLedgerV50` (`tonewoodMoistureMaxBp <= 800`, `citesEndangeredSpeciesFreeVerified == true`, `heavyMetalCadmiumLeadPigmentMg == 0`, `pfasAndCrumbRubberSyntheticTurfMg == 0`, `sportsBettingAndGladiatorMonetizationBanned == true`, `playAsConstitutionalEndInItself == true`, `leisureReputationFarmingBanned == true`, `adultChildishJoyShamingBanned == true`, `sensoryQuietCornerMaxCb <= 300`), validados por `lambda:UnmediatedAcousticAndRevelShape` no Livro-Contábil.
+2. **Intenções Semânticas em Mundo Fechado ([`02_semantic_intents.md`](./detailed/02_semantic_intents.md)):**
+   - Adiciona envelopes SI inteiros de 64 bits com `@vocab: null` para `UnmediatedAcousticAndJukeboxAuditIntent` e `LuthieryTurfAndRevelCommonsAuditIntent` (`floats == []`).
+3. **Console Offline Cultural, Jukebox & *Folia* ([`03_ui_ux_and_lenses.md`](./detailed/03_ui_ux_and_lenses.md)):**
+   - Especifica `/l6/lambda/cultural-hearth-console`, um console E-Ink/HTML5 de salão, estúdio e festival exibindo o estado da chave física de latão `Unmediated Space Latch`, margem psicoacústica em `cB`/`cBC`, Firewall de 5 Barreiras `Jukebox`/`Sarau`, secagem de madeira acústica `<= 800 bp`, gramado livre de `PFAS` e status de alegria/RPG da *Folia*.
+4. **Provas Inteiras Psicoacústicas, Teto de Estúdio e Anti-Produtivismo ([`04_governance_models.md`](./detailed/04_governance_models.md)):**
+   - Formaliza a aritmética inteira de 64 bits da lanterna âmbar de palco em `9.000 bp` (`< 550 cB` dia / `< 380 cB` noite), o teto comercial de estúdio `<= 2.000 bp` (`20%`) garantindo `>= 80%` de uso comunitário livre e o veto constitucional `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE`.
+5. **BPMN 2.0 Executável Cultural e *Folia* ([`05_bpmn_workflows.md`](./detailed/05_bpmn_workflows.md)):**
+   - Adiciona `LambdaUnmediatedAcousticJukeboxAndRevelProcess` (`col:zeroFloatVerified="true"`), integrando verificação de circuito aberto não-mediado, gravação opt-in, firewall `Sarau`/`Jukebox` e auditorias de luteria livre de `CITES` / lazer *Folia*.
+6. **BOM de Hardware Estágio I, Carapaça do Québec e Runbooks ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)):**
+   - Entrega a lista de hardware de bootstrap para salão, hi-fi, luteria e *Folia*, a carapaça cultural do Québec (`S-32.1`, `R.R.V.M. c. B-3`, `SOCAN`/copyleft, `Loi 25`, trava anti-apostas) e seis runbooks de campo (`CULT-01`..`CULT-06`).

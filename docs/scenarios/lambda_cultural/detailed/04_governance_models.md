@@ -68,3 +68,35 @@ When a `LambdaUnmediatedAcousticSalonAndStudioNode` or `LambdaLuthieryFineArtsAn
 | **Gate 4: Provenance Archival & Portable `BBS+` Luthiery / Audio Engineering Export** | All acoustic and luthiery provenance DAGs archive to the **Three Sovereign Libraries**, and members export portable `BBS+` credentials (`Scenario Kappa`). |
 | **Gate 5: Layer 3 Thermodynamic Ledger Settlement to Zero & Acoustic Lease Release** | All Layer 3 `BCC` and $\lambda_{\mathrm{ERC}}$ balances settle to `0`, releasing the `4,200 cB` / `9,500 cB` `EnvelopingBoundaryLeaseV50`. |
 | **Gate 6: Layer 7 Cultural Carapace Teardown & `< 100 ms` `col-kmsd` Zeroization** | All external ticketing/patronage sockets close ($\Phi_t = 0$), and `col-kmsd` zeroizes hardware enclave keys in `< 100 ms`. |
+
+---
+
+## 5. `v3.5` Integer Psychoacoustic Margin, Studio Capacity Cap & Anti-Productivity Proofs
+
+All `Scenario Lambda` lot-boundary SPL envelopes, Layer 7 studio allocation ceilings, and anti-parasocial / anti-productivity locks execute in exact 64-bit signed integer arithmetic (`0` floats).
+
+### 5.1 Integer Perimeter Psychoacoustic Margin & Stage-Lantern Proof (`9,000 bp` Amber Warning)
+
+Let $L_{\text{obs}}$ (`observedPerimeterSplCb`) be the band-limited exterior lot-boundary SPL reading in centibels (`cB`, $10\text{ cB} = 1\text{ dB}$, zero speech intelligibility) and $L_{\text{max}}$ (`activePerimeterLimitCb`) be the governing ceiling (`550 cB` day, `380 cB` night, or `650 cBC` avian low-frequency corridor). The envelope utilization ratio in basis points uses ceiling integer division so borderline readings always alert early:
+
+$$U_{\text{SPL,bp}} = \left\lceil \frac{L_{\text{obs}} \times 10\,000}{L_{\text{max}}} \right\rceil \begin{cases} < 9\,000\text{ bp} & \implies \text{GREEN (Normal Acoustics)} \\ \in [9\,000,\, 10\,000]\text{ bp} & \implies \text{AMBER STAGE LANTERN (Gentle Dynamic Cue)} \\ > 10\,000\text{ bp} & \implies \text{BREACH (Auto-Log Attenuation)} \end{cases}$$
+
+**Worked Verification:**
+- **Green daytime salon:** $L_{\text{obs}} = 485\text{ cB}$, $L_{\text{max}} = 550\text{ cB} \implies \lceil 4\,850\,000 / 550 \rceil = 8\,819\text{ bp}$ (floor `8,818 bp`, $< 9\,000\text{ bp}$). Result: **GREEN** — mints signed `AcousticComplianceAttestation` (`CULT-01`).
+- **Amber warning cue:** $L_{\text{obs}} = 512\text{ cB}$, $L_{\text{max}} = 550\text{ cB} \implies \lceil 5\,120\,000 / 550 \rceil = 9\,310\text{ bp} \ge 9\,000\text{ bp}$. Result: **AMBER LANTERN** — warms gently on stage so musicians pull back dynamics naturally.
+
+### 5.2 Integer L7 Commercial Studio Capacity Cap (`l7CommercialStudioCapacityCapBp <= 2000`)
+
+Let $H_{\text{ext}}$ (`monthlyCommercialStudioHours`) be external Layer 7 recording/patronage hours and $H_{\text{tot}}$ (`monthlyTotalStudioHours`) be total scheduled studio hours in a lunar cycle:
+
+$$C_{\text{L7,bp}} = \left\lceil \frac{H_{\text{ext}} \times 10\,000}{H_{\text{tot}}} \right\rceil \le 2\,000$$
+
+**Worked Verification (`CULT-03`):** $H_{\text{ext}} = 36\text{ h}$, $H_{\text{tot}} = 200\text{ h} \implies C_{\text{L7,bp}} = 1\,800\text{ bp} \le 2\,000\text{ bp}$ (**PASS** — guarantees $\ge 8\,000\text{ bp}$ / $80\%$ stays open for local jams and `R0_GUEST` open-mic nights). Booking a 41st external hour yields $2\,050\text{ bp} > 2\,000\text{ bp}$ and is automatically rejected.
+
+### 5.3 Constitutional Anti-Productivity & Anti-Parasocial Lock (`SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE`)
+
+Layer 4 enforces a non-amendable constitutional lock protecting joy, amateur play, and artistic dignity from metricization:
+
+$$\text{playAsConstitutionalEndInItself} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0 \;\wedge\; \text{artistLeaderboardAndStarMetricsBanned} \equiv \text{true}$$
+
+Any schema extension, app plugin, or governance motion introducing stream/like counters, artist star leaderboards, sports-betting pools, or `R_i` reputation farming for hobbies/festivals fails immediately with `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` (`CULT-04`).

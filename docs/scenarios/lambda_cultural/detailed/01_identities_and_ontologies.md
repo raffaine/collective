@@ -479,3 +479,170 @@ Complementing the static mathematical proofs in the Layer 6 Companion Volume ([C
 | **Stage 4: Working-Group Ratification Under $V_i(t) = 1 + R_i(t)$ & Offline `Context_CID` Pinning** | The Cultural, Acoustic & Luthiery Working Group ratifies the schema under $V_i(t) = 1 + R_i(t)$ ($N_s > R_i(t) + 2$), and pins the immutable `Context_CID` across Alexandria and `Scenario Beta` sneakernet. |
 | **Stage 5: Downward Compilation, Dormant Equilibrium ("The $\TeX$ Asymptote") & Substrate Drift Decompilation** | Compiles into Layer 4 `col-execd`. When a single humid-weather sensor triggers a false-positive `8,200 cB` flood preemption during a `4,200 cB` Studio Quiet Lease, `col-execd` decompiles the friction upward into a visual **Layer 6 Semantic Diff** (`+ Require dual moisture + flow-rate sensor consensus before preempting active studio quiet leases`). Classical temperaments and acoustic standards enter **Dormant Equilibrium ("The $\TeX$ Asymptote")**. |
 | **Stage 6: Stigmergic Thermodynamic Ranking & Non-Breaking `@context` Aliasing** | Tonewood and varnish recipes rank stigmergically by multi-decade crack-free structural stability; retired fields remain readable via non-breaking `@context` aliases. |
+
+---
+
+## 4. `v3.5` Deep-Dive Closed-World Ontologies & SHACL Enforcement (`UnmediatedAcousticAndJukeboxFirewallLedgerV50` & `LuthieryConvivialPlayAndRevelLedgerV50`)
+
+To lock unmediated room sovereignty, psychoacoustic perimeter compliance, `Jukebox`/`Sarau` cultural firewalling, CITES-free bioregional luthiery, microplastic-free convivial sports, and ***Revel*** anti-productivity joy into machine-verifiable constraints, `Scenario Lambda` (`v3.5`) defines two closed-world (`@vocab: null`) ledger classes validated by a unified SHACL shape.
+
+### 4.1 `UnmediatedAcousticAndJukeboxFirewallLedgerV50` (JSON-LD, Closed-World)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "venueNodeId": { "@id": "lambda:venueNodeId", "@type": "xsd:string" },
+    "interiorAudioVideoBusOpenCircuit": { "@id": "lambda:interiorAudioVideoBusOpenCircuit", "@type": "xsd:boolean" },
+    "daytimePerimeterMaxCb": { "@id": "lambda:daytimePerimeterMaxCb", "@type": "xsd:integer" },
+    "nighttimePerimeterMaxCb": { "@id": "lambda:nighttimePerimeterMaxCb", "@type": "xsd:integer" },
+    "wildlifeLowFreqMaxCbc": { "@id": "lambda:wildlifeLowFreqMaxCbc", "@type": "xsd:integer" },
+    "l7CommercialStudioCapacityCapBp": { "@id": "lambda:l7CommercialStudioCapacityCapBp", "@type": "xsd:integer" },
+    "internalCommonsRoyaltyBp": { "@id": "lambda:internalCommonsRoyaltyBp", "@type": "xsd:integer" },
+    "audienceR0TasteGraphZeroRetentionVerified": { "@id": "lambda:audienceR0TasteGraphZeroRetentionVerified", "@type": "xsd:boolean" },
+    "artistLeaderboardAndStarMetricsBanned": { "@id": "lambda:artistLeaderboardAndStarMetricsBanned", "@type": "xsd:boolean" },
+    "l7DrmAndTelemetryStrippedVerified": { "@id": "lambda:l7DrmAndTelemetryStrippedVerified", "@type": "xsd:boolean" },
+    "recordedEpochSec": { "@id": "lambda:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:lambda:salon:audit-2026-q4-052",
+  "type": "lambda:UnmediatedAcousticAndJukeboxFirewallLedgerV50",
+  "venueNodeId": "lambda-parlor-south-courtyard-052",
+  "interiorAudioVideoBusOpenCircuit": true,
+  "daytimePerimeterMaxCb": 485,
+  "nighttimePerimeterMaxCb": 340,
+  "wildlifeLowFreqMaxCbc": 590,
+  "l7CommercialStudioCapacityCapBp": 1800,
+  "internalCommonsRoyaltyBp": 0,
+  "audienceR0TasteGraphZeroRetentionVerified": true,
+  "artistLeaderboardAndStarMetricsBanned": true,
+  "l7DrmAndTelemetryStrippedVerified": true,
+  "recordedEpochSec": 1796958000
+}
+```
+
+### 4.2 `LuthieryConvivialPlayAndRevelLedgerV50` (JSON-LD, Closed-World)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "id": "@id",
+    "type": "@type",
+    "commonsBatchId": { "@id": "lambda:commonsBatchId", "@type": "xsd:string" },
+    "tonewoodMoistureMaxBp": { "@id": "lambda:tonewoodMoistureMaxBp", "@type": "xsd:integer" },
+    "citesEndangeredSpeciesFreeVerified": { "@id": "lambda:citesEndangeredSpeciesFreeVerified", "@type": "xsd:boolean" },
+    "heavyMetalCadmiumLeadPigmentMg": { "@id": "lambda:heavyMetalCadmiumLeadPigmentMg", "@type": "xsd:integer" },
+    "pfasAndCrumbRubberSyntheticTurfMg": { "@id": "lambda:pfasAndCrumbRubberSyntheticTurfMg", "@type": "xsd:integer" },
+    "sportsBettingAndGladiatorMonetizationBanned": { "@id": "lambda:sportsBettingAndGladiatorMonetizationBanned", "@type": "xsd:boolean" },
+    "playAsConstitutionalEndInItself": { "@id": "lambda:playAsConstitutionalEndInItself", "@type": "xsd:boolean" },
+    "leisureReputationFarmingBanned": { "@id": "lambda:leisureReputationFarmingBanned", "@type": "xsd:boolean" },
+    "adultChildishJoyShamingBanned": { "@id": "lambda:adultChildishJoyShamingBanned", "@type": "xsd:boolean" },
+    "sensoryQuietCornerMaxCb": { "@id": "lambda:sensoryQuietCornerMaxCb", "@type": "xsd:integer" },
+    "recordedEpochSec": { "@id": "lambda:recordedEpochSec", "@type": "xsd:integer" }
+  },
+  "id": "urn:collective:lambda:revel:audit-2026-q4-119",
+  "type": "lambda:LuthieryConvivialPlayAndRevelLedgerV50",
+  "commonsBatchId": "lambda-luthiery-revel-119",
+  "tonewoodMoistureMaxBp": 740,
+  "citesEndangeredSpeciesFreeVerified": true,
+  "heavyMetalCadmiumLeadPigmentMg": 0,
+  "pfasAndCrumbRubberSyntheticTurfMg": 0,
+  "sportsBettingAndGladiatorMonetizationBanned": true,
+  "playAsConstitutionalEndInItself": true,
+  "leisureReputationFarmingBanned": true,
+  "adultChildishJoyShamingBanned": true,
+  "sensoryQuietCornerMaxCb": 280,
+  "recordedEpochSec": 1796958600
+}
+```
+
+### 4.3 Unified SHACL Validation Shape (`lambda:UnmediatedAcousticAndRevelShape`)
+
+```turtle
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix lambda: <https://w3id.org/collective/v1/lambda#> .
+
+lambda:UnmediatedAcousticAndRevelShape
+    a sh:NodeShape ;
+    sh:targetClass lambda:UnmediatedAcousticAndJukeboxFirewallLedgerV50 ,
+                   lambda:LuthieryConvivialPlayAndRevelLedgerV50 ;
+    sh:property [
+        sh:path lambda:interiorAudioVideoBusOpenCircuit ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "Unmediated Space Latch must keep interior audio/video buses hardware open-circuit by default."
+    ] ;
+    sh:property [
+        sh:path lambda:daytimePerimeterMaxCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 550 ;
+        sh:message "Daytime lot-boundary SPL must stay <= 550 cB (55.0 dB)."
+    ] ;
+    sh:property [
+        sh:path lambda:nighttimePerimeterMaxCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 380 ;
+        sh:message "Nighttime lot-boundary SPL must stay <= 380 cB (38.0 dB)."
+    ] ;
+    sh:property [
+        sh:path lambda:l7CommercialStudioCapacityCapBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 2000 ;
+        sh:message "External Layer 7 studio usage must remain <= 2000 bp (20.0%) of monthly capacity."
+    ] ;
+    sh:property [
+        sh:path lambda:internalCommonsRoyaltyBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Internal Jukebox/Alexandria cultural access must remain 0 bp royalty."
+    ] ;
+    sh:property [
+        sh:path lambda:artistLeaderboardAndStarMetricsBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE: Artist leaderboards and star metrics are forbidden."
+    ] ;
+    sh:property [
+        sh:path lambda:tonewoodMoistureMaxBp ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 800 ;
+        sh:message "Cured acoustic tonewood moisture must be <= 800 bp (8.0%)."
+    ] ;
+    sh:property [
+        sh:path lambda:citesEndangeredSpeciesFreeVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "CITES-listed endangered hardwoods are strictly banned from luthiery intake."
+    ] ;
+    sh:property [
+        sh:path lambda:heavyMetalCadmiumLeadPigmentMg ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Zero cadmium or lead heavy-metal pigments are allowed."
+    ] ;
+    sh:property [
+        sh:path lambda:pfasAndCrumbRubberSyntheticTurfMg ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 0 ;
+        sh:message "Zero PFAS or tire-crumb synthetic turf is permitted on convivial pitches."
+    ] ;
+    sh:property [
+        sh:path lambda:playAsConstitutionalEndInItself ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE: Joy and play are protected as ends in themselves."
+    ] ;
+    sh:property [
+        sh:path lambda:sensoryQuietCornerMaxCb ;
+        sh:datatype xsd:integer ;
+        sh:maxInclusive 300 ;
+        sh:message "Festival sensory quiet sanctuaries must maintain <= 300 cB (30.0 dB)."
+    ] .
+```

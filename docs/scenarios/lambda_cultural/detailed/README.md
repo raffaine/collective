@@ -31,3 +31,16 @@ To prevent unmediated acoustic performance salons and recording studios from bei
 | **Module 04: Scale-Adaptive Governance & Fitness** | [04_governance_models.md](./04_governance_models.md) | Unified voting weight $V_i(t) = 1 + R_i(t)$ across $N=1 \to N=2 \to N_s > 1, N_p > 1$, Two-Speed Acoustic Jurisprudence (`4,200 cB` Studio Quiet Lease vs. `8,200 cB` Wet-Vac Preemption), 5-Pillar Intent-Serving Fitness ($\mathcal{F}_{\mathrm{node}} \in [0, 10{,}000\,\mathrm{bp}]$), and 6-Gate Clean Termination. |
 | **Module 05: Executable BPMN 2.0 Workflows** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Mermaid state machines and flowcharts for the Unmediated Latch & Opt-In Recording Contactor, Two-Speed Acoustic Preemption, CITES-Free Luthiery & Instrument Library Loop, 3-Tier L4 BPMN Cascade, Cross-Scenario Montages, and Autopoietic Node Lifecycle. |
 | **Module 06: Layer 7 Providers, APIs & Retrofits** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | `ABNT NBR 10151` / municipal perimeter decibel defense, *Ponto de Cultura* (`Lei 13.018/2014`) & copyleft cultural carapaces, `CITES` compliance proofs, Mundane Semantic Camouflage Filter, and Stage I $\to$ Stage III Zero-Stat Liberation. |
+
+---
+
+## 3. `v3.5` Deep-Dive Engineering Artifacts Index
+
+| Module | `v3.5` Section | Canonical Artifacts & Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `UnmediatedAcousticAndJukeboxFirewallLedgerV50`, `LuthieryConvivialPlayAndRevelLedgerV50`, `lambda:UnmediatedAcousticAndRevelShape` (`interiorAudioVideoBusOpenCircuit == true`, `daytimePerimeterMaxCb <= 550`, `tonewoodMoistureMaxBp <= 800`, `playAsConstitutionalEndInItself == true`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §6 | `UnmediatedAcousticAndJukeboxAuditIntent`, `LuthieryTurfAndRevelCommonsAuditIntent` (`@vocab: null`, 64-bit integer SI, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | `/l6/lambda/cultural-hearth-console` offline E-Ink/HTML5 Unmediated Latch, perimeter `cB` stage lantern, `Jukebox`/`Sarau` firewall, luthiery & *Revel* console |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer `9,000 bp` stage-lantern math, `<= 2,000 bp` L7 studio cap proof, and `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` anti-productivity veto |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `LambdaUnmediatedAcousticJukeboxAndRevelProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Stage I Parlor/Hi-Fi/Luthiery/*Revel* Hardware BOM, Québec (`FR-CA`) `S-32.1`/`R.R.V.M. c. B-3`/`SOCAN`/`Loi 25` Carapace, and 6 Field Runbooks (`CULT-01`..`CULT-06`) |

@@ -33,3 +33,16 @@ Afin d'éviter que les salons de performance acoustique non médiatisés et les 
 | **Module 04 : Gouvernance adaptative et aptitude** | [04_governance_models.md](./04_governance_models.md) | Poids de vote unifié $V_i(t) = 1 + R_i(t)$ à travers $N = 1 \to N = 2 \to N_s > 1, N_p > 1$, Jurisprudence acoustique à deux vitesses (`4 200 cB` bail de silence vs `8 200 cB` préemption aspirateur d'urgence), équation d'aptitude à 5 piliers ($\mathcal{F}_{\mathrm{node}} \in [0, 10\,000\,\mathrm{bp}]$) et fermeture propre en 6 portails. |
 | **Module 05 : Flux BPMN 2.0 exécutables** | [05_bpmn_workflows.md](./05_bpmn_workflows.md) | Machines d'états et diagrammes Mermaid pour le loquet non médiatisé et le contacteur d'enregistrement consenti, la préemption acoustique à deux vitesses, la boucle de luthieria sans `CITES` et instrumentothèque, la Cascade BPMN L4 à 3 niveaux, les montages trans-scénarios et le cycle de vie autopoïétique. |
 | **Module 06 : Fournisseurs Couche 7, API et mises à niveau** | [06_layer7_providers_and_apis.md](./06_layer7_providers_and_apis.md) | Défense acoustique face aux règlements de la Ville de Montréal et la `LQE` (`RLRQ, c. Q-2`), carapaces culturelles `CALQ` / `CAM` / OBNL / Coopératives (RLRQ, c. C-67.2), traçabilité `CITES`/`WAPPRIITA`/`MRNF`, droit d'auteur canadien (`L.R.C. (1985), c. C-42`), pare-feu `Jukebox` / `Sarau`, Filtre de camouflage sémantique ordinaire et Libération Zero-Stat Stade I $\to$ Stade III. |
+
+---
+
+## 3. Index des Artefacts d'Ingénierie `v3.5`
+
+| Module | Section `v3.5` | Artefacts Canoniques et Invariants |
+| :--- | :--- | :--- |
+| [`01_identities_and_ontologies.md`](./01_identities_and_ontologies.md) | §4 | `UnmediatedAcousticAndJukeboxFirewallLedgerV50`, `LuthieryConvivialPlayAndRevelLedgerV50`, `lambda:UnmediatedAcousticAndRevelShape` (`interiorAudioVideoBusOpenCircuit == true`, `daytimePerimeterMaxCb <= 550`, `tonewoodMoistureMaxBp <= 800`, `playAsConstitutionalEndInItself == true`) |
+| [`02_semantic_intents.md`](./02_semantic_intents.md) | §7 | `UnmediatedAcousticAndJukeboxAuditIntent`, `LuthieryTurfAndRevelCommonsAuditIntent` (`@vocab: null`, SI entier 64 bits, `floats == []`) |
+| [`03_ui_ux_and_lenses.md`](./03_ui_ux_and_lenses.md) | §4 | Console hors ligne E-Ink/HTML5 `/l6/lambda/cultural-hearth-console` pour Verrou Non Médiatisé, lanterne `cB`, pare-feu `Jukebox`/`Sarau`, lutherie et *Liesse* |
+| [`04_governance_models.md`](./04_governance_models.md) | §5 | Calcul entier 64 bits de la lanterne à `9 000 bp`, preuve du plafond studio `<= 2 000 bp` et veto anti-productiviste `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` |
+| [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `LambdaUnmediatedAcousticJukeboxAndRevelProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
+| [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Nomenclature Matérielle Stade I Salon/Hi-Fi/Lutherie/*Liesse*, Carapace Québec (`FR-CA`) `S-32.1`/`R.R.V.M. c. B-3`/`SOCAN`/`Loi 25` et 6 Guides Opératoires (`CULT-01`..`CULT-06`) |
