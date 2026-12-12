@@ -874,3 +874,77 @@ class ZetaR0R1AccessController:
             "toxinHazards": toxic_or_voc_hazards,
         }
 
+
+# ---------------------------------------------------------------------------
+# 6. Scenario Xi v3.6 Atrium Balanced R1/R0 Spatial Cluster Validator
+# ---------------------------------------------------------------------------
+
+def validate_atrium_cluster_balance(
+    r0_suites_count: int,
+    active_adults_count: int,
+    max_adults_per_r0_suite: int,
+    infant_cocoon_count: int,
+    min_r0_indoor_m2: int,
+    min_r0_balcony_or_porch_m2: int,
+    r0_direct_corridor_access: bool,
+    r1_hearth_area_m2: int,
+    full_bathrooms_count: int,
+    r1_to_r0_acoustic_stc_cb: int,
+    track2_infill_telemetry_enabled: bool = False,
+) -> Dict[str, Any]:
+    """
+    Pure integer validator for Scenario Xi Atrium (`LENS-XI-ATRIUM`, `/l6/xi/atrium`):
+    - 4..6 private R0 suites per shared R1 atrium hearth (living + dining + compact kitchen).
+    - 1..2 adults per R0 suite (+ optional infant cocoon); rejects dorm-style 3-4+ packing.
+    - Every R0 suite has >= 12 m2 indoor + >= 2 m2 private balcony/porch opening to the world.
+    - >= 2 full bathrooms (shower + toilet) and active_adults <= 3 * full_bathrooms.
+    - R1 hearth >= max(36, 6 * active_adults) m2 and >= 480 cB STC acoustic buffer.
+    """
+    for name, val in [
+        ("r0_suites_count", r0_suites_count),
+        ("active_adults_count", active_adults_count),
+        ("max_adults_per_r0_suite", max_adults_per_r0_suite),
+        ("infant_cocoon_count", infant_cocoon_count),
+        ("min_r0_indoor_m2", min_r0_indoor_m2),
+        ("min_r0_balcony_or_porch_m2", min_r0_balcony_or_porch_m2),
+        ("r1_hearth_area_m2", r1_hearth_area_m2),
+        ("full_bathrooms_count", full_bathrooms_count),
+        ("r1_to_r0_acoustic_stc_cb", r1_to_r0_acoustic_stc_cb),
+    ]:
+        checked_i64(val, name)
+
+    if track2_infill_telemetry_enabled:
+        raise SovereignInvariantError("ERR_ATRIUM_R0_PRIVACY_VIOLATION")
+    if r0_suites_count < 4 or r0_suites_count > 6:
+        raise SovereignInvariantError("ERR_ATRIUM_SUITE_COUNT_OUT_OF_BALANCE")
+    if max_adults_per_r0_suite < 1 or max_adults_per_r0_suite > 2:
+        raise SovereignInvariantError("ERR_ATRIUM_R0_OVERCROWDING_BANNED")
+    if active_adults_count < 1 or active_adults_count > r0_suites_count * max_adults_per_r0_suite:
+        raise SovereignInvariantError("ERR_ATRIUM_ADULT_CAPACITY_EXCEEDED")
+    if min_r0_indoor_m2 < 12:
+        raise SovereignInvariantError("ERR_ATRIUM_R0_AREA_TOO_SMALL")
+    if min_r0_balcony_or_porch_m2 < 2:
+        raise SovereignInvariantError("ERR_ATRIUM_BALCONY_AREA_TOO_SMALL")
+    if not r0_direct_corridor_access:
+        raise SovereignInvariantError("ERR_ATRIUM_PASS_THROUGH_BEDROOM_BANNED")
+    if full_bathrooms_count < 2:
+        raise SovereignInvariantError("ERR_ATRIUM_FULL_BATH_FLOOR")
+    if active_adults_count > full_bathrooms_count * 3:
+        raise SovereignInvariantError("ERR_ATRIUM_BATHROOM_QUEUE_RATIO")
+    min_r1_required = max(36, active_adults_count * 6)
+    if r1_hearth_area_m2 < min_r1_required:
+        raise SovereignInvariantError("ERR_ATRIUM_R1_HEARTH_TOO_SMALL")
+    if r1_to_r0_acoustic_stc_cb < 480:
+        raise SovereignInvariantError("ERR_ATRIUM_ACOUSTIC_BUFFER_TOO_LOW")
+
+    return {
+        "balanced": True,
+        "r0SuitesCount": r0_suites_count,
+        "activeAdultsCount": active_adults_count,
+        "infantCocoonCount": infant_cocoon_count,
+        "fullBathroomsCount": full_bathrooms_count,
+        "r1HearthAreaM2": r1_hearth_area_m2,
+        "minR0BalconyOrPorchAreaM2": min_r0_balcony_or_porch_m2,
+        "acousticBufferStcCb": r1_to_r0_acoustic_stc_cb,
+    }
+

@@ -247,3 +247,40 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+### 5.2 `v3.6` Executable ***Atrium*** Cluster Spatial-Balance & Accordion Reconfiguration Workflow (`XiAtriumClusterBalanceAndAccordionProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/xi">
+  <bpmn:process id="XiAtriumClusterBalanceAndAccordionProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_AtriumDesign" name="AtriumR1R0BalanceDesignIntent Submitted via /l6/xi/atrium" />
+
+    <bpmn:serviceTask id="Task_CheckR0SuiteAndBalconyBounds" name="Verify 4-6 R0 Suites, 1-2 Adults/Suite (+ Optional Baby), >= 12 m2 Indoor &amp; >= 2 m2 Private Balcony/Porch" />
+    <bpmn:serviceTask id="Task_CheckR1HearthAndBathRatio" name="Verify Shared R1 Hearth >= max(36, 6*Adults) m2, >= 2 Full Baths, Adults &lt;= 3*FullBaths &amp; Acoustic Buffer >= 480 cB STC" />
+    <bpmn:exclusiveGateway id="Gate_AtriumBalanced" name="All Integer Spatial, Acoustic &amp; Balcony Ratios Pass?" />
+    <bpmn:endEvent id="End_AtriumRejected" name="Reject &amp; Emit Parametric Rebalance Diff (Add Wet-Wall Bath, Juliet Balcony, or Split Cluster)" />
+
+    <bpmn:exclusiveGateway id="Gate_ContiguousOrFragmented" name="Contiguous Kigumi Floor or Fragmented Multi-Unit Virtual Atrium?" />
+    <bpmn:serviceTask id="Task_CompileKigumiAndWetWall" name="Compile Track-1 Kigumi Acoustic Buffers &amp; Demountable Track-2 Partitions (track2InteriorInfillTelemetryEnabled == false)" />
+    <bpmn:serviceTask id="Task_BindZetaFragmentedR1Enabler" name="Bind Zeta v3.6 Peer-Occupied R1 Enabler (Zero Ostensive Corridor Monitors, Beta Wi-Fi &amp; Zero Guest Drive)" />
+
+    <bpmn:serviceTask id="Task_PublishAnonymizedPattern" name="Optionally Publish Normalized Bay Geometry via AnonymizedTrack2InfillPatternV50 (0 Floorplan Identity Leak)" />
+    <bpmn:endEvent id="End_AtriumReady" name="Balanced Atrium R1/R0 Cluster Active &amp; Accordion-Ready" />
+
+    <bpmn:sequenceFlow id="A1" sourceRef="Start_AtriumDesign" targetRef="Task_CheckR0SuiteAndBalconyBounds" />
+    <bpmn:sequenceFlow id="A2" sourceRef="Task_CheckR0SuiteAndBalconyBounds" targetRef="Task_CheckR1HearthAndBathRatio" />
+    <bpmn:sequenceFlow id="A3" sourceRef="Task_CheckR1HearthAndBathRatio" targetRef="Gate_AtriumBalanced" />
+    <bpmn:sequenceFlow id="A4_Fail" sourceRef="Gate_AtriumBalanced" targetRef="End_AtriumRejected" name="Out of Balance" />
+    <bpmn:sequenceFlow id="A4_Pass" sourceRef="Gate_AtriumBalanced" targetRef="Gate_ContiguousOrFragmented" name="Balanced" />
+    <bpmn:sequenceFlow id="A5_Contig" sourceRef="Gate_ContiguousOrFragmented" targetRef="Task_CompileKigumiAndWetWall" name="Contiguous" />
+    <bpmn:sequenceFlow id="A5_Frag" sourceRef="Gate_ContiguousOrFragmented" targetRef="Task_BindZetaFragmentedR1Enabler" name="Fragmented Units" />
+    <bpmn:sequenceFlow id="A6" sourceRef="Task_CompileKigumiAndWetWall" targetRef="Task_PublishAnonymizedPattern" />
+    <bpmn:sequenceFlow id="A7" sourceRef="Task_BindZetaFragmentedR1Enabler" targetRef="Task_PublishAnonymizedPattern" />
+    <bpmn:sequenceFlow id="A8" sourceRef="Task_PublishAnonymizedPattern" targetRef="End_AtriumReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```

@@ -420,3 +420,121 @@ xi:TwoTrackKigumiAndKintsugiShape
         sh:message "Steady Light quiet alcoves must maintain <= 300 cB (30.0 dB) ambient floor."
     ] .
 ```
+
+
+---
+
+### 4.3 `v3.6` ***Atrium*** (`LENS-XI-ATRIUM`) Closed-World Ontology (`AtriumClusterSpatialBalanceLedgerV50`) & `SHACL` Shape
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "xi": "https://w3id.org/collective/v1/xi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "xi:nodeId",
+    "lensId": "xi:lensId",
+    "consoleRoute": "xi:consoleRoute",
+    "r0SuitesPerClusterCount": { "@id": "xi:r0SuitesPerClusterCount", "@type": "xsd:integer" },
+    "maxAdultsPerR0Suite": { "@id": "xi:maxAdultsPerR0Suite", "@type": "xsd:integer" },
+    "infantCocoonCoSleepingPermitted": { "@id": "xi:infantCocoonCoSleepingPermitted", "@type": "xsd:boolean" },
+    "minR0PrivateAreaM2": { "@id": "xi:minR0PrivateAreaM2", "@type": "xsd:integer" },
+    "r0PrivateOutdoorThresholdRequired": { "@id": "xi:r0PrivateOutdoorThresholdRequired", "@type": "xsd:boolean" },
+    "minR0BalconyOrPorchAreaM2": { "@id": "xi:minR0BalconyOrPorchAreaM2", "@type": "xsd:integer" },
+    "r0DirectCorridorAccessRequired": { "@id": "xi:r0DirectCorridorAccessRequired", "@type": "xsd:boolean" },
+    "r1SharedLivingDiningKitchenAreaM2": { "@id": "xi:r1SharedLivingDiningKitchenAreaM2", "@type": "xsd:integer" },
+    "fullBathroomsPerClusterCount": { "@id": "xi:fullBathroomsPerClusterCount", "@type": "xsd:integer" },
+    "maxAdultsPerFullBathroom": { "@id": "xi:maxAdultsPerFullBathroom", "@type": "xsd:integer" },
+    "r1ToR0AcousticBufferStcCb": { "@id": "xi:r1ToR0AcousticBufferStcCb", "@type": "xsd:integer" },
+    "fragmentedMultiUnitVirtualAtriumSupported": { "@id": "xi:fragmentedMultiUnitVirtualAtriumSupported", "@type": "xsd:boolean" },
+    "track2InteriorInfillTelemetryEnabled": { "@id": "xi:track2InteriorInfillTelemetryEnabled", "@type": "xsd:boolean" }
+  },
+  "@id": "urn:collective:xi:atrium:cluster-01:v36",
+  "@type": "xi:AtriumClusterSpatialBalanceLedgerV50",
+  "nodeId": "did:key:z6MkrXiAtriumCluster01",
+  "lensId": "LENS-XI-ATRIUM",
+  "consoleRoute": "/l6/xi/atrium",
+  "r0SuitesPerClusterCount": 5,
+  "maxAdultsPerR0Suite": 2,
+  "infantCocoonCoSleepingPermitted": true,
+  "minR0PrivateAreaM2": 14,
+  "r0PrivateOutdoorThresholdRequired": true,
+  "minR0BalconyOrPorchAreaM2": 3,
+  "r0DirectCorridorAccessRequired": true,
+  "r1SharedLivingDiningKitchenAreaM2": 48,
+  "fullBathroomsPerClusterCount": 2,
+  "maxAdultsPerFullBathroom": 3,
+  "r1ToR0AcousticBufferStcCb": 520,
+  "fragmentedMultiUnitVirtualAtriumSupported": true,
+  "track2InteriorInfillTelemetryEnabled": false
+}
+```
+
+```turtle
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix xi:  <https://w3id.org/collective/v1/xi#> .
+
+xi:AtriumClusterSpatialBalanceShape
+    a sh:NodeShape ;
+    sh:targetClass xi:AtriumClusterSpatialBalanceLedgerV50 ;
+    sh:closed false ;
+
+    sh:property [
+        sh:path xi:r0SuitesPerClusterCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 4 ;
+        sh:maxInclusive 6 ;
+        sh:message "ERR_ATRIUM_SUITE_COUNT_OUT_OF_BALANCE: An Atrium cluster must balance 4 to 6 private R0 suites per shared R1 hearth."
+    ] ;
+    sh:property [
+        sh:path xi:maxAdultsPerR0Suite ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 2 ;
+        sh:message "ERR_ATRIUM_R0_OVERCROWDING_BANNED: Each R0 suite is sized strictly for 1-2 adults (plus optional infant cocoon), never dorm bunk-packing."
+    ] ;
+    sh:property [
+        sh:path xi:minR0PrivateAreaM2 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 12 ;
+        sh:message "ERR_ATRIUM_R0_AREA_TOO_SMALL: Each private R0 suite must provide >= 12 m2 indoor floor area."
+    ] ;
+    sh:property [
+        sh:path xi:r0PrivateOutdoorThresholdRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_ATRIUM_BALCONY_OR_PORCH_REQUIRED: Each R0 suite must open out to a private balcony, porch, or sunlit Juliet outdoor threshold."
+    ] ;
+    sh:property [
+        sh:path xi:minR0BalconyOrPorchAreaM2 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 2 ;
+        sh:message "ERR_ATRIUM_BALCONY_AREA_TOO_SMALL: Private R0 balcony/porch outdoor threshold must be >= 2 m2."
+    ] ;
+    sh:property [
+        sh:path xi:fullBathroomsPerClusterCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 2 ;
+        sh:message "ERR_ATRIUM_FULL_BATH_FLOOR: Each Atrium cluster requires >= 2 full bathrooms (shower + toilet)."
+    ] ;
+    sh:property [
+        sh:path xi:maxAdultsPerFullBathroom ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 3 ;
+        sh:message "ERR_ATRIUM_BATHROOM_QUEUE_RATIO: Cluster must maintain <= 3 adults per full bathroom."
+    ] ;
+    sh:property [
+        sh:path xi:r1ToR0AcousticBufferStcCb ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 480 ;
+        sh:message "ERR_ATRIUM_ACOUSTIC_BUFFER_TOO_LOW: R1-to-R0 partition/buffer assembly must achieve >= 480 cB (48 dB STC)."
+    ] ;
+    sh:property [
+        sh:path xi:track2InteriorInfillTelemetryEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue false ;
+        sh:message "ERR_ATRIUM_R0_PRIVACY_VIOLATION: Track-2 R0 interiors must remain 100% telemetry-free."
+    ] .
+```

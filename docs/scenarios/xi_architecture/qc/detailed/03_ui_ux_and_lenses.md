@@ -89,3 +89,31 @@ Conçue pour les chantiers de levage poussiéreux et les trousses portatives de 
 - **Bouclier de Plan sans Télémétrie :** La console n'affiche, ne téléverse ni ne met en cache aucun plan de pièces intérieures, coordonnée de mobilier ou métrique d'occupation des unités Voie 2 ; aucun commutateur de télémétrie intérieure n'existe dans le DOM et toute tentative en Couche 4 est rejetée par `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`.
 - **Verrouillage Palan & CNC en Un Geste :** Toute humidité `> 1200 bp`, rafale `> 35 km/h` ou harnais antichute `Kappa` non vérifié désactive automatiquement les commandes de levage et d'usinage CNC `Alpha`, avec lien direct vers le guide opératoire (`BUILD-01` / `BUILD-02`).
 - **Accessibilité Neurodivergente et Aînée (*Steady Light* & *Phi*) :** Le mode E-Ink monochrome à fort contraste garantit `0 Hz` de scintillement d'écran et de grandes zones tactiles utilisables avec des gants de travail.
+
+
+---
+
+## 5. `v3.6` Console d'équilibre spatial ***Atrium*** (`/l6/xi/atrium`)
+
+***Atrium*** (`LENS-XI-ATRIUM`) tourne strictement hors ligne sur l'ardoise de conception (sans jamais téléverser les plans réels — `track2InteriorInfillTelemetryEnabled == false`) pour aider les voisins à composer des grappes équilibrées de `4–6` `R0` + foyer `R1` :
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/xi/atrium  [PLANIFICATEUR ATRIUM R1/R0]   [INTÉRIEUR VOIE 2 : SOMBRE]   |
++------------------------------------------------------------------------------+
+|  [Balcon 3m2]   [Balcon 3m2]         [Balcon 4m2]         [Balcon 3m2]       |
+|  +-----------+  +-----------+        +-----------+        +-----------+      |
+|  | Suite R0-1|  | Suite R0-2|        | Suite R0-3|        | Suite R0-4|      |
+|  | 1-2 Adult |  | 1 Adulte  |        | 2A + Bébé |        | 1 Adulte  |      |
+|  |  (14 m2)  |  |  (14 m2)  |        |  (18 m2)  |        |  (14 m2)  |      |
+|  +===porte===+  +===porte===+        +===porte===+        +===porte===+      |
+|   [Tampon acoustique placards/couloir >= 480 cB STC — Zéro pièce traversée]  |
+|  +------------------+---------------------------------+------------------+   |
+|  | Salle de bain #1 |        ATRIUM COMMUN R1         | Salle de bain #2 |   |
+|  | Douche + Toilette|  Salon principal + Salle à      | Douche + Toilette|   |
+|  | (Mur humide)     |  manger + Cuisine (48 m2)       | (Plain-pied)     |   |
+|  +------------------+--------[ Entrée R1 ]------------+------------------+   |
+|  ÉQUILIBRE : 5 R0 (4-6 OK) | 6 Adultes / 2 SDB = 3/SDB (OK)                  |
+|  EXTÉRIEUR : 100 % Balcons R0 >= 2m2 | ZETA v3.6 Accès R0/R1 & Désordre OK   |
++------------------------------------------------------------------------------+
+```

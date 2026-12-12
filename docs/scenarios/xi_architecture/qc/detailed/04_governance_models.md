@@ -106,3 +106,21 @@ Soit $\mathcal{J}(R_2)$ le domaine de compétence de l'assemblée du Nœud Envel
 $$\mathcal{J}(R_2) \cap \mathcal{D}(R_0) = \emptyset \quad \wedge \quad \text{track2InteriorInfillTelemetryEnabled} \equiv \text{false}$$
 
 Toute proposition d'assemblée, manifeste de capteur ou inspection de propriétaire tentant d'écrire `track2InteriorInfillTelemetryEnabled = true`, d'imposer une esthétique intérieure ou d'associer un identifiant domestique $R_0$ à un motif publié déclenche un rejet inconditionnel en Couche 4 (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`, voir `BUILD-05`).
+
+
+### 5.4 `v3.6` Preuves entières exactes 64 bits d'équilibre spatial ***Atrium*** (`R1`/`R0`)
+
+Chaque agencement ***Atrium*** (`LENS-XI-ATRIUM`) est validé de manière déterministe au Grand Livre Thermodynamique avant le levage ou la rénovation par inéquations entières pures 64 bits :
+
+1. **Échelle de grappe et plafond anti-surpeuplement :**
+   $$4 \le N_{R0} \le 6, \qquad A_{\max,R0} \le 2 \text{ adultes/suite} \quad (\text{cocon nourrisson optionnel permis})$$
+   évitant autant les micro-logements isolés que les dortoirs surpeuplés à 4+ personnes par chambre.
+2. **Planchers intérieurs `R0` et balcon/galerie privée :**
+   $$S_{R0,\text{intérieur}} \ge 12\,\mathrm{m}^2, \qquad S_{R0,\text{balcon/galerie}} \ge 2\,\mathrm{m}^2, \qquad \text{AccèsDirectCouloir} = \text{true}$$
+   garantissant que chaque `R0` s'ouvre directement sur l'air frais et la lumière du jour sans traverser une autre chambre ni le salon `R1`.
+3. **Ratio zéro file d'attente des salles de bain complètes (`douche + toilette`) :**
+   $$N_{\text{SDB}} \ge 2, \qquad N_{\text{adultes,grappe}} \le 3 \cdot N_{\text{SDB}}$$
+   * **Vérification pratique :** Une grappe de `5` suites accueillant `6` adultes (et `1` nourrisson) avec `2` salles de bain complètes respecte $6 \le 3 \times 2 = 6$ (`VALIDE`). Si les `6` suites montent à `10` adultes, le validateur émet `ERR_ATRIUM_BATHROOM_QUEUE_RATIO` et recommande l'ajout d'une `3e` salle de bain complète avant occupation.
+4. **Surface lumineuse `R1` et isolation acoustique :**
+   $$S_{R1,\text{atrium}} \ge \max\!\left(36,\; 6 \cdot N_{\text{adultes,grappe}}\right)\,\mathrm{m}^2, \qquad \text{STC}_{R1 \to R0} \ge 480\,\mathrm{cB}\;(48\,\mathrm{dB})$$
+   couplées à `track2InteriorInfillTelemetryEnabled == false` et `Scénario Zeta v3.6` (`humanMessinessAllowed == true`, `r1FragmentedOstensiveDoorMonitorsBanned == true`).

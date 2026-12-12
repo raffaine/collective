@@ -247,3 +247,40 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+### 5.2 `v3.6` Fluxo BPMN Executável de Equilíbrio Espacial e Expansão Sanfona ***Átrio*** (`XiAtriumClusterBalanceAndAccordionProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/xi">
+  <bpmn:process id="XiAtriumClusterBalanceAndAccordionProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_AtriumDesign" name="AtriumR1R0BalanceDesignIntent Enviada via /l6/xi/atrium" />
+
+    <bpmn:serviceTask id="Task_CheckR0SuiteAndBalconyBounds" name="Verificar 4-6 Suítes R0, 1-2 Adultos/Suíte (+ Bebê Opcional), >= 12 m2 Internos e >= 2 m2 Varanda/Sacada" />
+    <bpmn:serviceTask id="Task_CheckR1HearthAndBathRatio" name="Verificar Átrio R1 >= max(36, 6*Adultos) m2, >= 2 Banheiros Completos, Adultos &lt;= 3*Banheiros e STC >= 480 cB" />
+    <bpmn:exclusiveGateway id="Gate_AtriumBalanced" name="Todas as Razões Inteiras Espaciais, Acústicas e de Varanda Aprovadas?" />
+    <bpmn:endEvent id="End_AtriumRejected" name="Rejeitar e Emitir Diff Paramétrico de Reequilíbrio (Adicionar Banheiro, Sacada ou Dividir Núcleo)" />
+
+    <bpmn:exclusiveGateway id="Gate_ContiguousOrFragmented" name="Andar Contíguo Kigumi ou Átrio Virtual em Unidades Fragmentadas?" />
+    <bpmn:serviceTask id="Task_CompileKigumiAndWetWall" name="Compilar Tampões Acústicos Kigumi Faixa 1 e Divisórias Desmontáveis Faixa 2 (track2InteriorInfillTelemetryEnabled == false)" />
+    <bpmn:serviceTask id="Task_BindZetaFragmentedR1Enabler" name="Vincular Habilitador R1 Ocupado do Zeta v3.6 (Zero Monitores Ostensivos, Wi-Fi Beta e Drive Zero)" />
+
+    <bpmn:serviceTask id="Task_PublishAnonymizedPattern" name="Opcionalmente Publicar Geometria Normalizada via AnonymizedTrack2InfillPatternV50 (0 Vazamento de Planta)" />
+    <bpmn:endEvent id="End_AtriumReady" name="Núcleo Equilibrado Átrio R1/R0 Ativo e Pronto Para Expansão Sanfona" />
+
+    <bpmn:sequenceFlow id="A1" sourceRef="Start_AtriumDesign" targetRef="Task_CheckR0SuiteAndBalconyBounds" />
+    <bpmn:sequenceFlow id="A2" sourceRef="Task_CheckR0SuiteAndBalconyBounds" targetRef="Task_CheckR1HearthAndBathRatio" />
+    <bpmn:sequenceFlow id="A3" sourceRef="Task_CheckR1HearthAndBathRatio" targetRef="Gate_AtriumBalanced" />
+    <bpmn:sequenceFlow id="A4_Fail" sourceRef="Gate_AtriumBalanced" targetRef="End_AtriumRejected" name="Desequilibrado" />
+    <bpmn:sequenceFlow id="A4_Pass" sourceRef="Gate_AtriumBalanced" targetRef="Gate_ContiguousOrFragmented" name="Equilibrado" />
+    <bpmn:sequenceFlow id="A5_Contig" sourceRef="Gate_ContiguousOrFragmented" targetRef="Task_CompileKigumiAndWetWall" name="Contíguo" />
+    <bpmn:sequenceFlow id="A5_Frag" sourceRef="Gate_ContiguousOrFragmented" targetRef="Task_BindZetaFragmentedR1Enabler" name="Fragmentado" />
+    <bpmn:sequenceFlow id="A6" sourceRef="Task_CompileKigumiAndWetWall" targetRef="Task_PublishAnonymizedPattern" />
+    <bpmn:sequenceFlow id="A7" sourceRef="Task_BindZetaFragmentedR1Enabler" targetRef="Task_PublishAnonymizedPattern" />
+    <bpmn:sequenceFlow id="A8" sourceRef="Task_PublishAnonymizedPattern" targetRef="End_AtriumReady" />
+  </bpmn:process>
+</bpmn:definitions>
+```

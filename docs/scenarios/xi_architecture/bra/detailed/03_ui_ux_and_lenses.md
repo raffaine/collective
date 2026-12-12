@@ -88,3 +88,31 @@ Projetado para canteiros de mutirão com poeira e kits portáteis de reforma de 
 - **Escudo de Planta sem Telemetria:** O console nunca renderiza, envia ou armazena em cache plantas de cômodos internos, coordenadas de mobiliário ou métricas de ocupação de unidades da Faixa 2; não existe botão para ativar telemetria interior no DOM e qualquer tentativa na Camada 4 é rejeitada com `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`.
 - **Bloqueio de Talha e CNC em Um Toque:** Qualquer leitura de umidade `> 1200 bp`, rajada de vento `> 35 km/h` ou cinto antiqueda `Kappa` não verificado desabilita automaticamente os botões de içamento e usinagem CNC no `Alpha`, exibindo atalho direto para o runbook (`BUILD-01` / `BUILD-02`).
 - **Acessibilidade Neurodivergente e Sênior (*Steady Light* e *Phi*):** O modo E-Ink monocromático de alto contraste garante `0 Hz` de cintilação de tela e alvos táteis amplos operáveis com luvas de obra.
+
+
+---
+
+## 5. `v3.6` Console de Equilíbrio Espacial ***Átrio*** (`/l6/xi/atrium`)
+
+O ***Átrio*** (`LENS-XI-ATRIUM`) roda totalmente offline na prancheta de projeto (nunca enviando plantas residenciais — `track2InteriorInfillTelemetryEnabled == false`) para apoiar vizinhos na composição de núcleos equilibrados de `4–6` `R0` + foco `R1`:
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/xi/atrium  [PLANEJADOR ÁTRIO R1/R0]       [INTERIOR FAIXA 2: ESCURO]    |
++------------------------------------------------------------------------------+
+|  [Varanda 3m2]  [Varanda 3m2]        [Varanda 4m2]        [Varanda 3m2]      |
+|  +-----------+  +-----------+        +-----------+        +-----------+      |
+|  | Suíte R0-1|  | Suíte R0-2|        | Suíte R0-3|        | Suíte R0-4|      |
+|  | 1-2 Adult |  | 1 Adulto  |        | 2A + Bebê |        | 1 Adulto  |      |
+|  |  (14 m2)  |  |  (14 m2)  |        |  (18 m2)  |        |  (14 m2)  |      |
+|  +===porta===+  +===porta===+        +===porta===+        +===porta===+      |
+|   [Tampão Acústico de Armários/Hall >= 480 cB STC — Zero Quarto Passagem]    |
+|  +------------------+---------------------------------+------------------+   |
+|  | Banheiro #1      |        ÁTRIO COMUM R1           | Banheiro #2      |   |
+|  | Chuveiro + Vaso  |  Estar Principal + Jantar       | Chuveiro + Vaso  |   |
+|  | (Parede Úmida)   |  + Cozinha Compacta (48 m2)     | (Sem Degrau)     |   |
+|  +------------------+--------[ Entrada R1 ]-----------+------------------+   |
+|  EQUILÍBRIO: 5 R0 (4-6 OK) | 6 Adultos / 2 Banheiros = 3/banheiro (OK)       |
+|  EXTERIOR: 100% Varandas R0 >= 2m2 | ZETA v3.6 Acesso R0/R1 & Bagunça OK     |
++------------------------------------------------------------------------------+
+```

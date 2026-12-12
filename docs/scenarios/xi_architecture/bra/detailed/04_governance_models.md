@@ -105,3 +105,21 @@ Seja $\mathcal{J}(R_2)$ o conjunto de jurisdição da assembleia do Nó Envolven
 $$\mathcal{J}(R_2) \cap \mathcal{D}(R_0) = \emptyset \quad \wedge \quad \text{track2InteriorInfillTelemetryEnabled} \equiv \text{false}$$
 
 Qualquer proposta de governança, manifesto de sensor ou rotina de vistoria de locador que tente gravar `track2InteriorInfillTelemetryEnabled = true`, ditar estética interior ou vincular um identificador doméstico $R_0$ a um padrão publicado dispara rejeição incondicional na Camada 4 (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`, ver `BUILD-05`).
+
+
+### 5.4 `v3.6` Provas Inteiras Exatas de 64 Bits de Equilíbrio Espacial ***Átrio*** (`R1`/`R0`)
+
+Todo arranjo ***Átrio*** (`LENS-XI-ATRIUM`) é verificado deterministicamente no Livro-Contábil antes do mutirão ou reforma locatícia por inequações inteiras puras de 64 bits:
+
+1. **Escala do Núcleo e Teto Antissuperlotação:**
+   $$4 \le N_{R0} \le 6, \qquad A_{\max,R0} \le 2 \text{ adultos/suíte} \quad (\text{casulo de bebê opcional permitido})$$
+   evitando tanto o isolamento de kitnets duplicadas quanto dormitórios superlotados de 4+ pessoas por quarto.
+2. **Pisos Internos `R0` e Varanda/Sacada Privativa:**
+   $$S_{R0,\text{interno}} \ge 12\,\mathrm{m}^2, \qquad S_{R0,\text{varanda}} \ge 2\,\mathrm{m}^2, \qquad \text{AcessoDiretoCorredor} = \text{true}$$
+   garantindo que cada `R0` abra-se diretamente para o ar livre e a luz natural sem exigir passagem por outro quarto ou pela sala `R1`.
+3. **Razão Sem Fila de Banheiros Completos (`chuveiro + vaso`):**
+   $$N_{\text{banheiro}} \ge 2, \qquad N_{\text{adultos,núcleo}} \le 3 \cdot N_{\text{banheiro}}$$
+   * **Verificação Prática:** Um núcleo de `5` suítes com `6` adultos (e `1` bebê) e `2` banheiros completos satisfaz $6 \le 3 \times 2 = 6$ (`APROVADO`). Se todas as `6` suítes atingirem `10` adultos, o verificador emite `ERR_ATRIUM_BATHROOM_QUEUE_RATIO` e recomenda um `3º` banheiro completo antes da ocupação.
+4. **Área Ensolarada `R1` e Isolamento Acústico:**
+   $$S_{R1,\text{átrio}} \ge \max\!\left(36,\; 6 \cdot N_{\text{adultos,núcleo}}\right)\,\mathrm{m}^2, \qquad \text{STC}_{R1 \to R0} \ge 480\,\mathrm{cB}\;(48\,\mathrm{dB})$$
+   pareado com `track2InteriorInfillTelemetryEnabled == false` e `Cenário Zeta v3.6` (`humanMessinessAllowed == true`, `r1FragmentedOstensiveDoorMonitorsBanned == true`).

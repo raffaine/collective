@@ -88,3 +88,31 @@ Designed for dust-prone barn-raising job sites and apartment retrofit kits, `/l6
 - **Zero-Telemetry Floorplan Shield:** The console never renders, uploads, or caches interior room layouts, furniture coordinates, or occupancy metrics for Track-2 units; toggling interior telemetry is absent from the DOM and rejected at Layer 4 with `SCHEMA_VIOLATION_MORALISTIC_OVERREACH`.
 - **Single-Tap Hoist & CNC Lockout:** Any moisture reading `> 1200 bp`, wind gust `> 35 km/h`, or unverified `Kappa` fall-arrest harness automatically switches the hoist and `Alpha` CNC dispatch buttons to disabled state with a plain-language remediation link (`BUILD-01` / `BUILD-02`).
 - **Neurodivergent & Elder Accessibility (*Steady Light* & *Phi*):** Default high-contrast monochrome E-Ink mode guarantees `0 Hz` backlight flicker and large tactile touch targets usable with work gloves.
+
+
+---
+
+## 5. `v3.6` ***Atrium*** Spatial Balance Console (`/l6/xi/atrium`)
+
+***Atrium*** (`LENS-XI-ATRIUM`) runs strictly offline on the workshop/planning slate (never uploading real household floorplans — `track2InteriorInfillTelemetryEnabled == false`) to help neighbors configure balanced `4–6` `R0` + shared `R1` clusters across any biome:
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/xi/atrium  [ATRIUM R1/R0 CLUSTER PLANNER]  [TRACK-2 INTERIOR: DARK]     |
++------------------------------------------------------------------------------+
+|  [Balcony 3m2]  [Balcony 3m2]        [Balcony 4m2]        [Balcony 3m2]      |
+|  +-----------+  +-----------+        +-----------+        +-----------+      |
+|  | R0 Suite1 |  | R0 Suite2 |        | R0 Suite3 |        | R0 Suite4 |      |
+|  | 1-2 Adult |  | 1 Adult   |        | 2A + Baby |        | 1 Adult   |      |
+|  |  (14 m2)  |  |  (14 m2)  |        |  (18 m2)  |        |  (14 m2)  |      |
+|  +===door====+  +===door====+        +===door====+        +===door====+      |
+|   [Acoustic Closet/Hall Buffer >= 480 cB STC — Zero Pass-Through Rooms]      |
+|  +------------------+---------------------------------+------------------+   |
+|  | Full Bath #1     |       SHARED R1 ATRIUM          | Full Bath #2     |   |
+|  | Shower + Toilet  |  Main Living Lounge + Dining    | Shower + Toilet  |   |
+|  | (Wet-Wall Buffer)|  + Compact Kitchen (48 m2)      | (Step-Free Roll) |   |
+|  +------------------+---------[ R1 Entry ]------------+------------------+   |
+|  BALANCE CHECK: 5 R0 (4-6 OK) | 6 Adults / 2 Full Baths = 3/bath (OK)        |
+|  OUTDOOR: 100% R0 Balconies >= 2m2 | ZETA v3.6 R0/R1 Access & Messiness OK   |
++------------------------------------------------------------------------------+
+```

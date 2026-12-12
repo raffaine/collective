@@ -105,3 +105,21 @@ Let $\mathcal{J}(R_2)$ be the jurisdiction set of the Enveloping Node assembly (
 $$\mathcal{J}(R_2) \cap \mathcal{D}(R_0) = \emptyset \quad \wedge \quad \text{track2InteriorInfillTelemetryEnabled} \equiv \text{false}$$
 
 Any governance proposal, sensor manifest, or landlord inspection workflow attempting to write `track2InteriorInfillTelemetryEnabled = true`, mandate interior aesthetics, or attach an $R_0$ household identifier to a published infill pattern triggers an unconditional Layer 4 rejection (`SCHEMA_VIOLATION_MORALISTIC_OVERREACH`, see `BUILD-05`).
+
+
+### 5.4 `v3.6` ***Atrium*** Exact 64-Bit Integer `R1`/`R0` Spatial-Balance Proofs
+
+Every ***Atrium*** cluster design (`LENS-XI-ATRIUM`) is checked deterministically before barn-raising or rental-floor retrofitting using pure 64-bit integer inequalities:
+
+1. **Cluster Scale & Anti-Overcrowding Cap:**
+   $$4 \le N_{R0} \le 6, \qquad A_{\max,R0} \le 2 \text{ adults/suite} \quad (\text{optional infant cocoon permitted})$$
+   preventing both isolating 1-unit duplication and overcrowded 4-student-per-room dormitories.
+2. **Private `R0` Indoor & Balcony/Porch Threshold Floors:**
+   $$S_{R0,\text{indoor}} \ge 12\,\mathrm{m}^2, \qquad S_{R0,\text{balcony/porch}} \ge 2\,\mathrm{m}^2, \qquad \text{DirectCorridorAccess} = \text{true}$$
+   guaranteeing every `R0` room opens out to sky and fresh air directly without forcing passage through another bedroom or the `R1` lounge.
+3. **Zero-Queue Full-Bathroom Ratio (`shower + toilet`):**
+   $$N_{\text{fullBath}} \ge 2, \qquad N_{\text{adults,cluster}} \le 3 \cdot N_{\text{fullBath}}$$
+   * **Worked Verification:** A `5`-suite cluster housing `6` adults (and `1` infant cocoon) with `2` full bathrooms satisfies $6 \le 3 \times 2 = 6$ (`PASS`). If all `6` suites fill to `10` adults, the solver automatically flags `ERR_ATRIUM_BATHROOM_QUEUE_RATIO` and recommends adding a `3rd` full bath or converting one `R0` bay to an en-suite wet-wall module before occupancy.
+4. **Sunlit `R1` Hearth Area & Acoustic Isolation:**
+   $$S_{R1,\text{hearth}} \ge \max\!\left(36,\; 6 \cdot N_{\text{adults,cluster}}\right)\,\mathrm{m}^2, \qquad \text{STC}_{R1 \to R0} \ge 480\,\mathrm{cB}\;(48\,\mathrm{dB})$$
+   paired with `track2InteriorInfillTelemetryEnabled == false` and `Scenario Zeta v3.6` (`humanMessinessAllowed == true`, `r1FragmentedOstensiveDoorMonitorsBanned == true`).

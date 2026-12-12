@@ -460,3 +460,47 @@ Les deux intentions `v3.5` imposent une sémantique stricte en monde fermé (`@v
   "issuedEpochSec": 1796948400
 }
 ```
+
+
+### 6.3 `AtriumR1R0BalanceDesignIntent` (`v3.6` — ***Atrium*** `4–6` suites `R0` avec balcons + foyer commun `R1` et `>= 2` salles de bain complètes)
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "xi": "https://w3id.org/collective/v1/xi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "xi:intentId",
+    "lensId": "xi:lensId",
+    "biomeId": "xi:biomeId",
+    "r0SuitesPerClusterCount": { "@id": "xi:r0SuitesPerClusterCount", "@type": "xsd:integer" },
+    "activeAdultOccupantsCount": { "@id": "xi:activeAdultOccupantsCount", "@type": "xsd:integer" },
+    "infantCocoonCount": { "@id": "xi:infantCocoonCount", "@type": "xsd:integer" },
+    "maxAdultsPerR0Suite": { "@id": "xi:maxAdultsPerR0Suite", "@type": "xsd:integer" },
+    "minR0PrivateAreaM2": { "@id": "xi:minR0PrivateAreaM2", "@type": "xsd:integer" },
+    "minR0BalconyOrPorchAreaM2": { "@id": "xi:minR0BalconyOrPorchAreaM2", "@type": "xsd:integer" },
+    "r1SharedLivingDiningKitchenAreaM2": { "@id": "xi:r1SharedLivingDiningKitchenAreaM2", "@type": "xsd:integer" },
+    "fullBathroomsPerClusterCount": { "@id": "xi:fullBathroomsPerClusterCount", "@type": "xsd:integer" },
+    "r1ToR0AcousticBufferStcCb": { "@id": "xi:r1ToR0AcousticBufferStcCb", "@type": "xsd:integer" },
+    "r0DirectCorridorAccessRequired": { "@id": "xi:r0DirectCorridorAccessRequired", "@type": "xsd:boolean" },
+    "fragmentedMultiUnitVirtualAtrium": { "@id": "xi:fragmentedMultiUnitVirtualAtrium", "@type": "xsd:boolean" },
+    "track2InteriorInfillTelemetryEnabled": { "@id": "xi:track2InteriorInfillTelemetryEnabled", "@type": "xsd:boolean" }
+  },
+  "@type": "xi:AtriumR1R0BalanceDesignIntent",
+  "intentId": "urn:collective:xi:intent:atrium-design:20261212-01",
+  "lensId": "LENS-XI-ATRIUM",
+  "biomeId": "BIOME-10",
+  "r0SuitesPerClusterCount": 5,
+  "activeAdultOccupantsCount": 6,
+  "infantCocoonCount": 1,
+  "maxAdultsPerR0Suite": 2,
+  "minR0PrivateAreaM2": 14,
+  "minR0BalconyOrPorchAreaM2": 3,
+  "r1SharedLivingDiningKitchenAreaM2": 48,
+  "fullBathroomsPerClusterCount": 2,
+  "r1ToR0AcousticBufferStcCb": 520,
+  "r0DirectCorridorAccessRequired": true,
+  "fragmentedMultiUnitVirtualAtrium": false,
+  "track2InteriorInfillTelemetryEnabled": false
+}
+```

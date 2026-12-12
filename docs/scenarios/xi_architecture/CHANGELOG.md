@@ -60,3 +60,10 @@ This log records why architectural changes were made across versions of `SCN-XI-
   * Expanded `SCN-XI-ARCH` from an early narrow vignette into a complete macro-domain specification spanning Layers 1 through 7 and Layer 1b (Oasis 3D simulation).
   * Enforced strict 64-bit fixed-point SI integer arithmetic (`floats == []`) across all wire schemas and C++20 reference harnesses (`-std=c++20 -Wall -Wextra -Werror`).
   * Established 3-Stage Incremental Node Facility Blueprints (`Stage 1` household/suburban seed $\to$ `Stage 2` cooperative commercial shell $\to$ `Stage 3` CLT/PPT bioregional campus).
+
+
+---
+
+## `v3.6` — ***Atrium*** Balanced `R1`/`R0` Cluster Architecture Lens (`LENS-XI-ATRIUM`, `/l6/xi/atrium`)
+* Added ***Atrium*** (*Átrio* / *Atrium*) across all 6 detailed modules + README in `EN` / `PT-BR` / `FR-CA`, formalizing the human-scale `4–6` `R0` suite cluster (`1–2` adults/suite + optional infant cocoon, `>= 12 m²` indoor, `>= 2 m²` private balcony/porch opening to the world, zero pass-through rooms) around one shared `R1` hearth (main living lounge + dining room + compact kitchen, `>= max(36, 6 * adults) m²`) and `>= 2` full shower+toilet bathrooms (`<= 3` adults/full bath, `>= 480 cB` STC acoustic buffer).
+* Bridged contiguous *Kigumi* clusters and fragmented multi-unit **Virtual *Atrium*** layouts directly into `Scenario Zeta v3.6`'s anti-ostensive peer-occupied `R1` enabler (`SHLT-08`, `BUILD-07`, `BUILD-08`) with closed-world SHACL (`shacl_xi_atrium_v36.jsonld`) and zero-float runtime validation.

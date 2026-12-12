@@ -32,6 +32,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     simulate_21day_compound_blackstart,
     simulate_oasis_5friend_threshold,
     validate_against_shacl_shape,
+    validate_atrium_cluster_balance,
     validate_biome_profile_v50,
     validate_red_team_dossier_v50,
     verify_chi_hplc_batch,
@@ -610,6 +611,62 @@ class TestZetaV36R0R1AccessAndSanitation(unittest.TestCase):
         )
         self.assertTrue(hazard["sanitationRemediationRequired"])
         self.assertTrue(hazard["beddingLaunderingDue"])
+
+
+class TestXiV36AtriumSpatialBalance(unittest.TestCase):
+    """Executable tests for Scenario Xi v3.6 Atrium (`LENS-XI-ATRIUM`) R1/R0 cluster balance."""
+
+    def test_xi_v36_atrium_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_xi_atrium_v36.jsonld")
+        for rel in [
+            "docs/scenarios/xi_architecture/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/xi_architecture/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/xi_architecture/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            atrium_blocks = [b for b in blocks if b.get("@type") == "xi:AtriumClusterSpatialBalanceLedgerV50"]
+            self.assertEqual(len(atrium_blocks), 1, f"Missing Atrium ledger in {rel}")
+            validate_against_shacl_shape(atrium_blocks[0], shape)
+
+    def test_atrium_reference_college_inspired_balanced_cluster_passes(self) -> None:
+        # 5 R0 suites (1-2 adults + 1 baby cocoon), 6 adults, 2 full baths, 3 m2 private balconies, 48 m2 R1
+        out = validate_atrium_cluster_balance(
+            r0_suites_count=5,
+            active_adults_count=6,
+            max_adults_per_r0_suite=2,
+            infant_cocoon_count=1,
+            min_r0_indoor_m2=14,
+            min_r0_balcony_or_porch_m2=3,
+            r0_direct_corridor_access=True,
+            r1_hearth_area_m2=48,
+            full_bathrooms_count=2,
+            r1_to_r0_acoustic_stc_cb=520,
+        )
+        self.assertTrue(out["balanced"])
+        self.assertEqual(out["infantCocoonCount"], 1)
+
+    def test_atrium_rejects_dorm_overcrowding_and_missing_balcony(self) -> None:
+        # 4 adults crammed into 1 bedroom (dorm bunk-packing) is banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_atrium_cluster_balance(4, 8, 4, 0, 14, 3, True, 48, 3, 500)
+        self.assertEqual(c1.exception.code, "ERR_ATRIUM_R0_OVERCROWDING_BANNED")
+        # R0 without private balcony/porch outdoor threshold (< 2 m2) is rejected
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_atrium_cluster_balance(4, 5, 2, 0, 14, 0, True, 42, 2, 500)
+        self.assertEqual(c2.exception.code, "ERR_ATRIUM_BALCONY_AREA_TOO_SMALL")
+
+    def test_atrium_enforces_full_bath_queue_ratio_and_acoustic_buffer(self) -> None:
+        # 8 adults with only 2 full baths exceeds <= 3 adults/bath -> rejected
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_atrium_cluster_balance(5, 8, 2, 0, 14, 3, True, 54, 2, 500)
+        self.assertEqual(c1.exception.code, "ERR_ATRIUM_BATHROOM_QUEUE_RATIO")
+        # Adding a 3rd full bath restores zero-queue balance
+        ok = validate_atrium_cluster_balance(5, 8, 2, 0, 14, 3, True, 54, 3, 500)
+        self.assertTrue(ok["balanced"])
+        # Thin R1->R0 partition (< 480 cB STC) is rejected
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_atrium_cluster_balance(4, 5, 2, 0, 14, 3, True, 42, 2, 380)
+        self.assertEqual(c2.exception.code, "ERR_ATRIUM_ACOUSTIC_BUFFER_TOO_LOW")
 
 
 if __name__ == "__main__":
