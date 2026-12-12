@@ -2,7 +2,7 @@
 
 * **Scenario:** Scenario Rho — Autopoietic Multi-Vector Immunity, Fault-Before-Malice & Subpoena Shielding (`SCN-RHO-ADVERSARIAL`)
 * **Master Detailed Index:** [./README.md](./README.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/02_semantic_intents.md](../../bra/detailed/02_semantic_intents.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/02_semantic_intents.md](../bra/detailed/02_semantic_intents.md)
 
 ---
 

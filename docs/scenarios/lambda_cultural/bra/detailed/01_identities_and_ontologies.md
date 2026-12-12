@@ -469,7 +469,7 @@ col:RevelJoyPlayAndAntiProductivityShape a sh:NodeShape ;
 
 ## 3. Ciclo de Vida Operacional de Seis Estágios de Intenções Semânticas, Significados e Ontologias
 
-Complementando as provas matemáticas estáticas do Volume Companheiro da Camada 6 ([Capítulo 2: Fundação Semântica Uniforme](../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), o Cenário Lambda executa o **Ciclo de Vida Operacional de 6 Estágios**:
+Complementando as provas matemáticas estáticas do Volume Companheiro da Camada 6 ([Capítulo 2: Fundação Semântica Uniforme](../../../../../doc/book_layer6/chapters/02_uniform_semantic_foundation.tex)), o Cenário Lambda executa o **Ciclo de Vida Operacional de 6 Estágios**:
 
 | Estágio do Ciclo de Vida | Realização Operacional no Cenário Lambda (`LambdaUnmediatedAcousticSalonAndStudioNode` e `LambdaLuthieryFineArtsAndInstrumentLibraryNode`) |
 | :--- | :--- |

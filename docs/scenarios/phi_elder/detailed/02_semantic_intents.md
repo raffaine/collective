@@ -2,7 +2,7 @@
 
 * **Scenario:** Scenario Phi — Dignified Aging, Emeritus Sagehood & Unmediated Hospice Sanctuary (`SCN-PHI-ELDER`)
 * **Master Detailed Index:** [./README.md](./README.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/02_semantic_intents.md](../../bra/detailed/02_semantic_intents.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/02_semantic_intents.md](../bra/detailed/02_semantic_intents.md)
 
 ---
 

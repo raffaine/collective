@@ -2,7 +2,7 @@
 
 * **Scenario:** Scenario Omega — Terminal Decoupling Horizon, Sustainable Post-Scarcity & Planetary Lighthouse (`SCN-OMEGA-DECOUPLING` / `SCN-OMEGA-DECOUPLE`)
 * **Master Detailed Index:** [./README.md](./README.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/04_governance_models.md](../../bra/detailed/04_governance_models.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/04_governance_models.md](../bra/detailed/04_governance_models.md)
 
 ---
 

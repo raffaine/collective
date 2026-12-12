@@ -2,7 +2,7 @@
 
 * **Scenario:** Scenario Psi — Transformative Justice, Unmediated Restorative Circles & Graceful Fission (`SCN-PSI-MEDIATION`)
 * **Master Detailed Index:** [./README.md](./README.md)
-* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/02_semantic_intents.md](../../bra/detailed/02_semantic_intents.md)
+* **Edição Brasil & Lusofonia (PT-BR):** [../../bra/detailed/02_semantic_intents.md](../bra/detailed/02_semantic_intents.md)
 
 ---
 
