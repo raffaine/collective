@@ -101,3 +101,13 @@ La Couche 4 impose un verrou constitutionnel inamendable protégeant la joie, le
 $$\text{playAsConstitutionalEndInItself} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0 \;\wedge\; \text{artistLeaderboardAndStarMetricsBanned} \equiv \text{true}$$
 
 Toute extension de schéma, module ou motion d'assemblée tentant d'introduire compteurs d'écoutes/j'aime, classements vedettes, paris sportifs ou cumul de réputation `R_i` pour les loisirs/festivals échoue immédiatement avec `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` (`CULT-04`).
+
+### 5.4 Invariants entiers `v3.6` de ***Joie de Créer*** (zéro surveillance, zéro note et MIDI éphémère)
+
+Chaque session ***Joie de Créer*** (`LENS-LAMBDA-JOY-OF-CREATING`) impose quatre verrous stricts en entiers 64 bits de vie privée (*Loi 25*) et d'anti-notation :
+
+$$U_{\text{companion}} = 0\,\mathrm{o}, \qquad H_{\text{watch}} = 0\,\mathrm{o}, \qquad S_{\text{scores}} = 0, \qquad M_{\text{BCC}/R_i} = 0$$
+
+$$2500\,\mathrm{bp} \le \tau_{\text{tempo,bp}} \le 10000\,\mathrm{bp}$$
+
+* **Vérification numérique :** Un apprenant suit un parcours local de piano en USB-MIDI à `75 %` du tempo ($\tau_{\text{tempo,bp}} = 7500 \in [2500, 10000]$) et substitue volontairement un renversement d'accord plus chaleureux (`intentionalDivergenceWelcomeNoScore == true`). Le compagnon local affiche un tracé descriptif apaisé en RAM éphémère `R0` avec $S_{\text{scores}} = 0$, $U_{\text{companion}} = 0\,\mathrm{o}$, $H_{\text{watch}} = 0\,\mathrm{o}$ et $M_{\text{BCC}/R_i} = 0$ (`VALIDE`). Tout module tentant de calculer un pourcentage de justesse, de retenir un historique de visionnement, de téléverser des données MIDI ou d'ajouter des compteurs échoue aussitôt (`ERR_JOY_CREATING_*`).

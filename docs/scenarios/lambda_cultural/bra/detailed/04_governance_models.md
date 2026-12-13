@@ -100,3 +100,13 @@ A Camada 4 impõe uma trava constitucional não emendável que protege a alegria
 $$\text{playAsConstitutionalEndInItself} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0 \;\wedge\; \text{artistLeaderboardAndStarMetricsBanned} \equiv \text{true}$$
 
 Qualquer extensão de esquema, plugin ou moção de governança que tente introduzir contadores de curtidas/streams, rankings de estrelato, bolões de apostas esportivas ou acúmulo de reputação `R_i` por lazer/festivais é rejeitada imediatamente com `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` (`CULT-04`).
+
+### 5.4 Invariantes Inteiros `v3.6` da ***Alegria de Criar*** (Zero Vigilância, Zero Notas e MIDI Efêmero)
+
+Toda sessão da ***Alegria de Criar*** (`LENS-LAMBDA-JOY-OF-CREATING`) impõe quatro travas estritas em inteiros de 64 bits de privacidade e anti-pontuação:
+
+$$U_{\text{companion}} = 0\,\mathrm{B}, \qquad H_{\text{watch}} = 0\,\mathrm{B}, \qquad S_{\text{scores}} = 0, \qquad M_{\text{BCC}/R_i} = 0$$
+
+$$2500\,\mathrm{bp} \le \tau_{\text{tempo,bp}} \le 10000\,\mathrm{bp}$$
+
+* **Verificação Prática:** Um aprendiz acompanha um guia local de piano via USB-MIDI a `75%` de andamento ($\tau_{\text{tempo,bp}} = 7500 \in [2500, 10000]$) e substitui intencionalmente uma abertura de acorde (`intentionalDivergenceWelcomeNoScore == true`). O acompanhador exibe um traço descritivo calmo em RAM efêmera `R0` com $S_{\text{scores}} = 0$, $U_{\text{companion}} = 0\,\mathrm{B}$, $H_{\text{watch}} = 0\,\mathrm{B}$ e $M_{\text{BCC}/R_i} = 0$ (`APROVADO`). Qualquer plugin tentando calcular percentuais de acerto, reter histórico de visualização, enviar dados MIDI ou adicionar contadores falha imediatamente (`ERR_JOY_CREATING_*`).

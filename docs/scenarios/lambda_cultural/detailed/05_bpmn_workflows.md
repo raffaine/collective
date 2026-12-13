@@ -286,3 +286,39 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 6.2 `v3.6` ***Joy of Creating*** Follow-Along & Local MIDI Companion Process (`LambdaJoyOfCreatingFollowAlongProcess`)
+
+Executes the `100%` data-local creator publishing or learner follow-along workflow on `/l6/lambda/joy-of-creating` with opt-in ephemeral-RAM MIDI accompaniment, zero-score intentional divergence, and zero-trace private draft discard (`col:zeroFloatVerified="true"`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/lambda">
+  <bpmn:process id="LambdaJoyOfCreatingFollowAlongProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_JoySession" name="Creator Shares Open Workbench Walkthrough or Learner Opens Quiet Easel Locally" />
+
+    <bpmn:serviceTask id="Task_ValidateJoyOfCreatingShacl" name="Validate lambda:JoyOfCreatingFollowAlongShape (0 counters, 0 scores, 0 cloud telemetry, 0 B watch history)" />
+    <bpmn:exclusiveGateway id="Gate_ZeroScorePrivacyClear" name="Offline Locality, Zero Surveillance, and Zero Scoring Enforced?" />
+    <bpmn:endEvent id="End_HaltSurveillanceOrScore" name="Halt: ERR_JOY_CREATING_SURVEILLANCE_BANNED or ERR_JOY_CREATING_SCORING_BANNED" />
+
+    <bpmn:serviceTask id="Task_LoadLocalWalkthroughAndTempo" name="Play Walkthrough Locally on Zero LAN / DTN (Tempo 2500..10000 bp, Chapter Loop, Audio-Only or Zine Card)" />
+    <bpmn:exclusiveGateway id="Gate_MidiCompanionOptIn" name="Learner Opted Into Local MIDI / Hardware Follow-Along?" />
+    <bpmn:serviceTask id="Task_RunEphemeralMidiDescriptiveTrace" name="Run Local R0 RAM MIDI/Pitch Companion (Wait-For-Note Optional, Intentional Divergence Welcome, 0 Score, 0 B Upload)" />
+
+    <bpmn:serviceTask id="Task_KeepPrivateOrZeroTraceDiscard" name="Honor Private Unshared R0 Work, Zero-Trace Compost/Paint-Over Discard, or Optional Non-Counted Thank-You Postcard" />
+    <bpmn:endEvent id="End_JoySessionComplete" name="Joy of Creating Session Completed in Serenity (0 B Watch History, 0 Scores, 0 R_i)" />
+
+    <bpmn:sequenceFlow id="JC_Flow_1" sourceRef="Start_JoySession" targetRef="Task_ValidateJoyOfCreatingShacl" />
+    <bpmn:sequenceFlow id="JC_Flow_2" sourceRef="Task_ValidateJoyOfCreatingShacl" targetRef="Gate_ZeroScorePrivacyClear" />
+    <bpmn:sequenceFlow id="JC_Flow_3_Fail" sourceRef="Gate_ZeroScorePrivacyClear" targetRef="End_HaltSurveillanceOrScore" name="Score / Tracking / Upload Violation" />
+    <bpmn:sequenceFlow id="JC_Flow_3_Pass" sourceRef="Gate_ZeroScorePrivacyClear" targetRef="Task_LoadLocalWalkthroughAndTempo" name="Zero-Score Privacy Verified" />
+    <bpmn:sequenceFlow id="JC_Flow_4" sourceRef="Task_LoadLocalWalkthroughAndTempo" targetRef="Gate_MidiCompanionOptIn" />
+    <bpmn:sequenceFlow id="JC_Flow_5_Midi" sourceRef="Gate_MidiCompanionOptIn" targetRef="Task_RunEphemeralMidiDescriptiveTrace" name="Opt-In Local MIDI / Companion" />
+    <bpmn:sequenceFlow id="JC_Flow_5_Quiet" sourceRef="Gate_MidiCompanionOptIn" targetRef="Task_KeepPrivateOrZeroTraceDiscard" name="Pure Quiet Follow-Along / Rest" />
+    <bpmn:sequenceFlow id="JC_Flow_6" sourceRef="Task_RunEphemeralMidiDescriptiveTrace" targetRef="Task_KeepPrivateOrZeroTraceDiscard" />
+    <bpmn:sequenceFlow id="JC_Flow_7" sourceRef="Task_KeepPrivateOrZeroTraceDiscard" targetRef="End_JoySessionComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

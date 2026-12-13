@@ -498,3 +498,46 @@ Les deux intentions `v3.5` imposent une sémantique stricte en monde fermé (`@v
   "issuedEpochSec": 1796959300
 }
 ```
+
+### 7.3 `JoyOfCreatingFollowAlongIntent` (`v3.6` ***Joie de Créer*** `/l6/lambda/joy-of-creating`)
+
+Contrat de session purement local `R0` (jamais téléversé ni noté) régissant soit la publication *« Établi Ouvert »* sur `Zéro` LAN/`Bêta` DTN, soit l'accompagnement hors ligne *« Chevalet Calme »* — avec compagnon local USB-MIDI / DIN 5 broches / hauteur acoustique accueillant toute divergence intentionnelle :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "lambda:intentId",
+    "nodeId": "lambda:nodeId",
+    "lensId": "lambda:lensId",
+    "sessionMode": "lambda:sessionMode",
+    "craftMedium": "lambda:craftMedium",
+    "localPlaybackTempoBp": { "@id": "lambda:localPlaybackTempoBp", "@type": "xsd:integer" },
+    "midiCompanionOptInActive": { "@id": "lambda:midiCompanionOptInActive", "@type": "xsd:boolean" },
+    "waitForNoteGentlePauseEnabled": { "@id": "lambda:waitForNoteGentlePauseEnabled", "@type": "xsd:boolean" },
+    "intentionalDivergenceDetectedNoPenalty": { "@id": "lambda:intentionalDivergenceDetectedNoPenalty", "@type": "xsd:boolean" },
+    "numericScoreEmittedCount": { "@id": "lambda:numericScoreEmittedCount", "@type": "xsd:integer" },
+    "companionTelemetryUploadBytes": { "@id": "lambda:companionTelemetryUploadBytes", "@type": "xsd:integer" },
+    "viewerWatchHistoryRetainedBytes": { "@id": "lambda:viewerWatchHistoryRetainedBytes", "@type": "xsd:integer" },
+    "reputationOrBccMinted": { "@id": "lambda:reputationOrBccMinted", "@type": "xsd:integer" },
+    "privateUnsharedR0WorkProtected": { "@id": "lambda:privateUnsharedR0WorkProtected", "@type": "xsd:boolean" }
+  },
+  "@type": "lambda:JoyOfCreatingFollowAlongIntent",
+  "intentId": "urn:collective:lambda:intent:joy-of-creating:20261212-01",
+  "nodeId": "did:key:z6MkrLambdaCulturalHearth01",
+  "lensId": "LENS-LAMBDA-JOY-OF-CREATING",
+  "sessionMode": "QUIET_EASEL_LOCAL_FOLLOW_ALONG",
+  "craftMedium": "MUSIC_PIANO_MIDI_OR_OIL_PAINTING",
+  "localPlaybackTempoBp": 7500,
+  "midiCompanionOptInActive": true,
+  "waitForNoteGentlePauseEnabled": true,
+  "intentionalDivergenceDetectedNoPenalty": true,
+  "numericScoreEmittedCount": 0,
+  "companionTelemetryUploadBytes": 0,
+  "viewerWatchHistoryRetainedBytes": 0,
+  "reputationOrBccMinted": 0,
+  "privateUnsharedR0WorkProtected": true
+}
+```

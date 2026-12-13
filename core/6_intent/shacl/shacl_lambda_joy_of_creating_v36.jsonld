@@ -1,0 +1,130 @@
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "lambda:shape.joy_of_creating.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "lambda:JoyOfCreatingFollowAlongLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-LAMBDA-JOY-OF-CREATING"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/lambda/joy-of-creating"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "offlineLocalPlaybackRequired",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "cloudTelemetryAndTrackingBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "viewerWatchHistoryZeroRetention",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "engagementAndScoringMetricsBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "followerAndViewCountersBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "streaksAndCompletionBadgesBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "reputationFarmingFromCreationBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "privateUnsharedR0WorkProtected",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "privateDraftZeroTraceDeleteEnabled",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "optInLocalMidiAndCompanionEnabled",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "intentionalDivergenceWelcomeNoScore",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "companionTelemetryUploadBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "B"
+    },
+    {
+      "sh:path": "maxFollowAlongTempoScaleMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 2500,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "crossMediumOpenCraftSupported",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "nonCredentialedJoySeparateFromKappa",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

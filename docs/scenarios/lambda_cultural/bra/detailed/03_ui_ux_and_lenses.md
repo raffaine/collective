@@ -170,3 +170,36 @@ Construído como console E-Ink/HTML5 calmo e sem feeds algorítmicos para salõe
 - **Zero Feeds Algorítmicos ou Contadores de Popularidade:** O console nunca exibe contagens de reproduções, seguidores, rankings de aplausos ou listas ordenadas por engajamento (`artistLeaderboardAndStarMetricsBanned == true`).
 - **Confiança Física Não-Mediada:** O indicador `interiorAudioVideoBusOpenCircuit` lê diretamente um contato seco auxiliar na chave-faca de latão mecânica, impedindo que software falsifique o estado de microfone desligado.
 - **Proteção Zero-Token da *Folia*:** Reservas de festivais, mesas de RPG e brincadeiras de rua/pipas seguras não possuem nenhum campo de `BCC` ou `R_i` no DOM (`domesticCareTokenMinting == 0`).
+
+---
+
+## 5. Console Offline `v3.6` ***Alegria de Criar*** (`/l6/lambda/joy-of-creating`) — *"Cavalete Quieto / Bancada Aberta"*
+
+Pensado para acompanhamento sereno e sem pressa em qualquer ofício—pintura a óleo, entalhe, pão de fermentação natural, costura, cerâmica, cenários de RPG e piano—**`/l6/lambda/joy-of-creating`** (`LENS-LAMBDA-JOY-OF-CREATING`) roda `100%` localmente num nó `Zero`, tablet ou bancada doméstica com zero alcance à nuvem, zero contadores, zero notas e acompanhador `MIDI` local opt-in.
+
+### 5.1 Ergonomia de Acompanhamento e Acompanhador `MIDI` Local Opt-In
+
+* **Controles Mãos-Livres no Seu Ritmo:** Capítulos, repetição de trecho (*"repetir esta pincelada / acorde / ponto"*), ajuste de andamento preservando a afinação (`25%–100%`, ex.: `7.500 bp`), faixa só de áudio e pausa local por pedal ou voz (`Whisper.cpp`).
+* **Acompanhador `MIDI` / Hardware Local Opt-In (Divergência Sem Nota):** Conectar um teclado USB-MIDI ou DIN 5 pinos (ou DSP local de microfone) ativa opcionalmente pausa gentil *"aguardar nota"* e traço descritivo em RAM efêmera `R0` (`companionTelemetryUploadBytes == 0`). Se o aprendiz improvisar ou divergir de propósito (*"sétima mais quente"* ou pincelada própria), o console acolhe sem nota percentual, sem buzina de erro e sem quebrar sequência.
+* **Criação Sem Pressão e Descarte Sem Culpa:** Nunca pergunta *"Publicar resultado?"*. Oferece consulta anônima à Biblioteca de Ferramentas `0 BCC` do `Alfa`, cartão-postal privado não contabilizado de agradecimento e botão sem rastro *"Pintar por Cima / Compostar Rascunho"* (`privateDraftZeroTraceDeleteEnabled == true`).
+
+### 5.2 Diagrama do Console ***Alegria de Criar***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/lambda/joy-of-creating   [100% LOCAL R0]   [0 CONTADORES · 0 NOTAS]     |
++--------------------------------------+---------------------------------------+
+|  1. CAVALETE QUIETO (ACOMPANHAR)     |  2. MIDI / ACOMPANHADOR LOCAL OPT-IN  |
+|  Guia       : Nuvens de Fim de Tarde |  Dispositivo: TECLADO USB-MIDI (RAM)  |
+|  Meio       : Pintura | Musica | Tudo|  Modo       : AGUARDAR NOTA / LIVRE   |
+|  Andamento  : 7.500 bp (75% Calmo)   |  Divergencia: BEM-VINDA (INTENCIONAL) |
+|  Trecho Loop: [04:12 <-> 04:28]      |  Nota/Placar: DESATIVADO (0 EMITIDO)  |
+|  [PAUSA/PEDAL] [SO AUDIO] [ZINE PDF] |  Envio Rede : 0 B (RAM EFEMERA R0)    |
++--------------------------------------+---------------------------------------+
+|  3. PRIVACIDADE R0 SEM PRESSAO       |  4. BANCADA ABERTA (CRIADOR)          |
+|  Historico  : 0 B RETIDO             |  Publicar Em: ZERO LAN / BETA DTN     |
+|  Streaks    : BANIDO                 |  Views/Likes: BANIDO (INEXISTENTE)    |
+|  Ferram.Alfa: CONSULTA ANONIMA 0 BCC |  Reputacao  : 0 R_i / 0 BCC (TRAVADO) |
+|  [GUARDAR R0] [COMPOSTAR RASCUNHO]   |  [GRAVAR CAPITULOS] [CARTAO OBRIGADO] |
++--------------------------------------+---------------------------------------+
+```

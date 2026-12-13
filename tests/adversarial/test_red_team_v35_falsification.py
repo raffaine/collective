@@ -36,6 +36,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_biome_profile_v50,
     validate_cellbench_energy_storage_pack,
     validate_circuitbench_board_fab,
+    validate_joy_of_creating_session,
     validate_powerbench_electromechanical_fab,
     validate_red_team_dossier_v50,
     verify_chi_hplc_batch,
@@ -884,6 +885,71 @@ class TestAlphaV36CellbenchEnergyStorage(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c3:
             validate_cellbench_energy_storage_pack(100_000, 85_000, "BETA_EV_TRACTION", 400, 410, "LIFEPO4", False, False, True, 338_150, 12, 0, True, True)
         self.assertEqual(c3.exception.code, "ERR_CELLBENCH_THERMAL_CUTOFF_EXCEEDED")
+
+
+class TestLambdaV36JoyOfCreating(unittest.TestCase):
+    """Executable tests for Scenario Lambda v3.6 Joy of Creating (`LENS-LAMBDA-JOY-OF-CREATING`)."""
+
+    def test_lambda_v36_joy_of_creating_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_lambda_joy_of_creating_v36.jsonld")
+        for rel in [
+            "docs/scenarios/lambda_cultural/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/lambda_cultural/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/lambda_cultural/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            joy_blocks = [b for b in blocks if b.get("@type") == "lambda:JoyOfCreatingFollowAlongLedgerV50"]
+            self.assertEqual(len(joy_blocks), 1, f"Missing Joy of Creating ledger in {rel}")
+            validate_against_shacl_shape(joy_blocks[0], shape)
+
+    def test_joy_of_creating_local_midi_follow_along_welcomes_intentional_divergence(self) -> None:
+        out = validate_joy_of_creating_session(
+            offline_local_playback=True,
+            cloud_telemetry_attempted=False,
+            watch_history_retained_bytes=0,
+            numeric_scores_or_grades_emitted=0,
+            follower_or_view_counters_displayed=False,
+            streaks_or_badges_enabled=False,
+            reputation_or_bcc_minted=0,
+            private_unshared_r0_protected=True,
+            midi_companion_opt_in=True,
+            learner_diverged_from_reference=True,
+            divergence_penalized=False,
+            companion_telemetry_upload_bytes=0,
+            playback_tempo_bp=7500,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["companionFeedbackMode"], "DESCRIPTIVE_ONLY_INTENTIONAL_DIVERGENCE_WELCOME")
+        self.assertEqual(out["numericScoresEmitted"], 0)
+        self.assertEqual(out["companionTelemetryUploadBytes"], 0)
+
+    def test_joy_of_creating_rejects_scores_counters_streaks_and_divergence_penalties(self) -> None:
+        # Emitting an accuracy grade / score is constitutionally banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_joy_of_creating_session(True, False, 0, 1, False, False, 0, True, True, False, False, 0, 7500)
+        self.assertEqual(c1.exception.code, "ERR_JOY_CREATING_SCORING_BANNED")
+        # Displaying view/follower counters or streaks is banned
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_joy_of_creating_session(True, False, 0, 0, True, False, 0, True, False, False, False, 0, 10_000)
+        self.assertEqual(c2.exception.code, "ERR_JOY_CREATING_SCORING_BANNED")
+        # Penalizing learner divergence / improvisation is banned
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_joy_of_creating_session(True, False, 0, 0, False, False, 0, True, True, True, True, 0, 7500)
+        self.assertEqual(c3.exception.code, "ERR_JOY_CREATING_DIVERGENCE_PENALTY_BANNED")
+
+    def test_joy_of_creating_rejects_surveillance_midi_upload_and_kappa_credential_creep(self) -> None:
+        # Retaining watch history violates zero-surveillance R0 privacy
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_joy_of_creating_session(True, False, 128, 0, False, False, 0, True, False, False, False, 0, 10_000)
+        self.assertEqual(c1.exception.code, "ERR_JOY_CREATING_SURVEILLANCE_BANNED")
+        # Uploading local MIDI performance bytes outside R0 RAM is banned
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_joy_of_creating_session(True, False, 0, 0, False, False, 0, True, True, False, False, 64, 7500)
+        self.assertEqual(c2.exception.code, "ERR_JOY_CREATING_COMPANION_UPLOAD_BANNED")
+        # Gating Joy of Creating behind Kappa exams/credentials is banned
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_joy_of_creating_session(True, False, 0, 0, False, False, 0, True, False, False, False, 0, 10_000, kappa_exam_or_credential_gated=True)
+        self.assertEqual(c3.exception.code, "ERR_JOY_CREATING_CREDENTIAL_CREEP_BANNED")
 
 
 if __name__ == "__main__":

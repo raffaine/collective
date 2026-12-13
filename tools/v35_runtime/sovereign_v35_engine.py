@@ -1200,3 +1200,80 @@ def validate_cellbench_energy_storage_pack(
         "batteryLandfillMassUg": battery_landfill_mass_ug,
     }
 
+
+# ---------------------------------------------------------------------------
+# 10. Scenario Lambda v3.6 Joy of Creating & Local MIDI Companion Validator
+# ---------------------------------------------------------------------------
+
+def validate_joy_of_creating_session(
+    offline_local_playback: bool,
+    cloud_telemetry_attempted: bool,
+    watch_history_retained_bytes: int,
+    numeric_scores_or_grades_emitted: int,
+    follower_or_view_counters_displayed: bool,
+    streaks_or_badges_enabled: bool,
+    reputation_or_bcc_minted: int,
+    private_unshared_r0_protected: bool,
+    midi_companion_opt_in: bool,
+    learner_diverged_from_reference: bool,
+    divergence_penalized: bool,
+    companion_telemetry_upload_bytes: int,
+    playback_tempo_bp: int,
+    kappa_exam_or_credential_gated: bool = False,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Lambda Joy of Creating
+    (`LENS-LAMBDA-JOY-OF-CREATING`, `/l6/lambda/joy-of-creating`):
+    - 100% offline local playback, 0 B watch-history retention, 0 cloud telemetry.
+    - 0 numeric scores/accuracy grades, 0 follower/view counters, 0 streaks/badges, 0 BCC/R_i.
+    - Protects private unshared R0 creations and quiet watching; strictly separate from Kappa exams.
+    - Opt-in local MIDI / hardware follow-along runs purely in ephemeral R0 RAM (`0 B` upload),
+      supports calm tempo scaling (`2500..10000 bp`), and welcomes intentional divergence with 0 penalty.
+    """
+    for name, val in [
+        ("watch_history_retained_bytes", watch_history_retained_bytes),
+        ("numeric_scores_or_grades_emitted", numeric_scores_or_grades_emitted),
+        ("reputation_or_bcc_minted", reputation_or_bcc_minted),
+        ("companion_telemetry_upload_bytes", companion_telemetry_upload_bytes),
+        ("playback_tempo_bp", playback_tempo_bp),
+    ]:
+        checked_i64(val, name)
+
+    if not offline_local_playback:
+        raise SovereignInvariantError("ERR_JOY_CREATING_DATA_LOCALITY_VIOLATION")
+    if cloud_telemetry_attempted or watch_history_retained_bytes != 0:
+        raise SovereignInvariantError("ERR_JOY_CREATING_SURVEILLANCE_BANNED")
+    if (
+        numeric_scores_or_grades_emitted != 0
+        or follower_or_view_counters_displayed
+        or streaks_or_badges_enabled
+        or reputation_or_bcc_minted != 0
+    ):
+        raise SovereignInvariantError("ERR_JOY_CREATING_SCORING_BANNED")
+    if not private_unshared_r0_protected:
+        raise SovereignInvariantError("ERR_JOY_CREATING_R0_PRIVACY_VIOLATION")
+    if kappa_exam_or_credential_gated:
+        raise SovereignInvariantError("ERR_JOY_CREATING_CREDENTIAL_CREEP_BANNED")
+    if companion_telemetry_upload_bytes != 0:
+        raise SovereignInvariantError("ERR_JOY_CREATING_COMPANION_UPLOAD_BANNED")
+    if learner_diverged_from_reference and divergence_penalized:
+        raise SovereignInvariantError("ERR_JOY_CREATING_DIVERGENCE_PENALTY_BANNED")
+    if playback_tempo_bp < 2500 or playback_tempo_bp > 10_000:
+        raise SovereignInvariantError("ERR_JOY_CREATING_TEMPO_BOUNDS")
+
+    companion_feedback = (
+        "DESCRIPTIVE_ONLY_INTENTIONAL_DIVERGENCE_WELCOME"
+        if (midi_companion_opt_in and learner_diverged_from_reference)
+        else ("DESCRIPTIVE_LOCAL_RAM_TRACE" if midi_companion_opt_in else "QUIET_EASEL_NO_COMPANION")
+    )
+    return {
+        "verified": True,
+        "lensId": "LENS-LAMBDA-JOY-OF-CREATING",
+        "consoleRoute": "/l6/lambda/joy-of-creating",
+        "playbackTempoBp": playback_tempo_bp,
+        "companionFeedbackMode": companion_feedback,
+        "numericScoresEmitted": 0,
+        "companionTelemetryUploadBytes": 0,
+        "watchHistoryRetainedBytes": 0,
+    }
+

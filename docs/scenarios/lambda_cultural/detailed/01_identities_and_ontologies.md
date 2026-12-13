@@ -646,3 +646,158 @@ lambda:UnmediatedAcousticAndRevelShape
         sh:message "Festival sensory quiet sanctuaries must maintain <= 300 cB (30.0 dB)."
     ] .
 ```
+
+### 4.4 `v3.6` ***Joy of Creating*** Follow-Along & Local MIDI Companion Ledger (`JoyOfCreatingFollowAlongLedgerV50`)
+
+Closed-world JSON-LD ontology and W3C SHACL contract (`core/6_intent/shacl/shacl_lambda_joy_of_creating_v36.jsonld`) enshrining Bob Ross-inspired cross-medium creative sharing and strictly private, zero-score, data-local follow-along—including opt-in local `MIDI` / hardware accompaniment where intentional divergence is warmly welcomed and `0` bytes ever leave `R0` RAM:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "lambda:nodeId",
+    "lensId": "lambda:lensId",
+    "consoleRoute": "lambda:consoleRoute",
+    "offlineLocalPlaybackRequired": { "@id": "lambda:offlineLocalPlaybackRequired", "@type": "xsd:boolean" },
+    "cloudTelemetryAndTrackingBanned": { "@id": "lambda:cloudTelemetryAndTrackingBanned", "@type": "xsd:boolean" },
+    "viewerWatchHistoryZeroRetention": { "@id": "lambda:viewerWatchHistoryZeroRetention", "@type": "xsd:boolean" },
+    "engagementAndScoringMetricsBanned": { "@id": "lambda:engagementAndScoringMetricsBanned", "@type": "xsd:boolean" },
+    "followerAndViewCountersBanned": { "@id": "lambda:followerAndViewCountersBanned", "@type": "xsd:boolean" },
+    "streaksAndCompletionBadgesBanned": { "@id": "lambda:streaksAndCompletionBadgesBanned", "@type": "xsd:boolean" },
+    "reputationFarmingFromCreationBanned": { "@id": "lambda:reputationFarmingFromCreationBanned", "@type": "xsd:boolean" },
+    "privateUnsharedR0WorkProtected": { "@id": "lambda:privateUnsharedR0WorkProtected", "@type": "xsd:boolean" },
+    "privateDraftZeroTraceDeleteEnabled": { "@id": "lambda:privateDraftZeroTraceDeleteEnabled", "@type": "xsd:boolean" },
+    "optInLocalMidiAndCompanionEnabled": { "@id": "lambda:optInLocalMidiAndCompanionEnabled", "@type": "xsd:boolean" },
+    "intentionalDivergenceWelcomeNoScore": { "@id": "lambda:intentionalDivergenceWelcomeNoScore", "@type": "xsd:boolean" },
+    "companionTelemetryUploadBytes": { "@id": "lambda:companionTelemetryUploadBytes", "@type": "xsd:integer" },
+    "maxFollowAlongTempoScaleMinBp": { "@id": "lambda:maxFollowAlongTempoScaleMinBp", "@type": "xsd:integer" },
+    "crossMediumOpenCraftSupported": { "@id": "lambda:crossMediumOpenCraftSupported", "@type": "xsd:boolean" },
+    "nonCredentialedJoySeparateFromKappa": { "@id": "lambda:nonCredentialedJoySeparateFromKappa", "@type": "xsd:boolean" }
+  },
+  "@type": "lambda:JoyOfCreatingFollowAlongLedgerV50",
+  "nodeId": "did:key:z6MkrLambdaCulturalHearth01",
+  "lensId": "LENS-LAMBDA-JOY-OF-CREATING",
+  "consoleRoute": "/l6/lambda/joy-of-creating",
+  "offlineLocalPlaybackRequired": true,
+  "cloudTelemetryAndTrackingBanned": true,
+  "viewerWatchHistoryZeroRetention": true,
+  "engagementAndScoringMetricsBanned": true,
+  "followerAndViewCountersBanned": true,
+  "streaksAndCompletionBadgesBanned": true,
+  "reputationFarmingFromCreationBanned": true,
+  "privateUnsharedR0WorkProtected": true,
+  "privateDraftZeroTraceDeleteEnabled": true,
+  "optInLocalMidiAndCompanionEnabled": true,
+  "intentionalDivergenceWelcomeNoScore": true,
+  "companionTelemetryUploadBytes": 0,
+  "maxFollowAlongTempoScaleMinBp": 5000,
+  "crossMediumOpenCraftSupported": true,
+  "nonCredentialedJoySeparateFromKappa": true
+}
+```
+
+```turtle
+@prefix lambda: <https://w3id.org/collective/v1/lambda#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+lambda:JoyOfCreatingFollowAlongShape
+    a sh:NodeShape ;
+    sh:targetClass lambda:JoyOfCreatingFollowAlongLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path lambda:offlineLocalPlaybackRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_DATA_LOCALITY_VIOLATION: Walkthrough playback must run strictly locally offline."
+    ] ;
+    sh:property [
+        sh:path lambda:cloudTelemetryAndTrackingBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_SURVEILLANCE_BANNED: Cloud telemetry, watch-time tracking, and camera-back are constitutionally banned."
+    ] ;
+    sh:property [
+        sh:path lambda:viewerWatchHistoryZeroRetention ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_SURVEILLANCE_BANNED: Viewer watch-history profiling and retention are banned."
+    ] ;
+    sh:property [
+        sh:path lambda:engagementAndScoringMetricsBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_SCORING_BANNED: Accuracy grades, likes, stars, and engagement scores are banned."
+    ] ;
+    sh:property [
+        sh:path lambda:followerAndViewCountersBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_SCORING_BANNED: Follower, subscriber, and view counters are banned."
+    ] ;
+    sh:property [
+        sh:path lambda:streaksAndCompletionBadgesBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_SCORING_BANNED: Streaks, completion badges, and gamified guilt loops are banned."
+    ] ;
+    sh:property [
+        sh:path lambda:reputationFarmingFromCreationBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_SCORING_BANNED: Creating or following along mints 0 BCC and 0 R_i reputation."
+    ] ;
+    sh:property [
+        sh:path lambda:privateUnsharedR0WorkProtected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_R0_PRIVACY_VIOLATION: Private unshared R0 creations and quiet watching must remain protected."
+    ] ;
+    sh:property [
+        sh:path lambda:privateDraftZeroTraceDeleteEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_R0_PRIVACY_VIOLATION: Zero-trace private draft discard must remain enabled."
+    ] ;
+    sh:property [
+        sh:path lambda:optInLocalMidiAndCompanionEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_COMPANION_DISABLED: Opt-in local MIDI / hardware follow-along companion must be supported."
+    ] ;
+    sh:property [
+        sh:path lambda:intentionalDivergenceWelcomeNoScore ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_DIVERGENCE_PENALTY_BANNED: Intentional learner divergence must be welcomed with zero penalty or score."
+    ] ;
+    sh:property [
+        sh:path lambda:companionTelemetryUploadBytes ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_JOY_CREATING_COMPANION_UPLOAD_BANNED: Local MIDI/companion telemetry upload must be strictly 0 bytes."
+    ] ;
+    sh:property [
+        sh:path lambda:maxFollowAlongTempoScaleMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 2500 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_JOY_CREATING_TEMPO_BOUNDS: Follow-along tempo scaling floor must stay within [2500, 10000] bp."
+    ] ;
+    sh:property [
+        sh:path lambda:crossMediumOpenCraftSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_CROSS_MEDIUM_REQUIRED: All spheres of human creation must be supported without medium hierarchy."
+    ] ;
+    sh:property [
+        sh:path lambda:nonCredentialedJoySeparateFromKappa ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_JOY_CREATING_CREDENTIAL_CREEP_BANNED: Joy of Creating must remain non-credentialed and separate from Kappa exams."
+    ] .
+```

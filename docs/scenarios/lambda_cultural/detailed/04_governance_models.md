@@ -100,3 +100,13 @@ Layer 4 enforces a non-amendable constitutional lock protecting joy, amateur pla
 $$\text{playAsConstitutionalEndInItself} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0 \;\wedge\; \text{artistLeaderboardAndStarMetricsBanned} \equiv \text{true}$$
 
 Any schema extension, app plugin, or governance motion introducing stream/like counters, artist star leaderboards, sports-betting pools, or `R_i` reputation farming for hobbies/festivals fails immediately with `SCHEMA_VIOLATION_ATTENTION_OR_PRODUCTIVITY_CAPTURE` (`CULT-04`).
+
+### 5.4 `v3.6` ***Joy of Creating*** Zero-Surveillance, Zero-Score & Ephemeral Local MIDI Invariants
+
+Every ***Joy of Creating*** (`LENS-LAMBDA-JOY-OF-CREATING`) walkthrough or follow-along session enforces four strict 64-bit integer privacy and anti-scoring locks:
+
+$$U_{\text{companion}} = 0\,\mathrm{B}, \qquad H_{\text{watch}} = 0\,\mathrm{B}, \qquad S_{\text{scores}} = 0, \qquad M_{\text{BCC}/R_i} = 0$$
+
+$$2500\,\mathrm{bp} \le \tau_{\text{tempo,bp}} \le 10000\,\mathrm{bp}$$
+
+* **Worked Verification:** A learner follows a local piano walkthrough over USB-MIDI at `75%` calm tempo ($\tau_{\text{tempo,bp}} = 7500 \in [2500, 10000]$) and intentionally substitutes a warmer chord voicing (`intentionalDivergenceWelcomeNoScore == true`). The local companion renders a quiet descriptive trace in ephemeral `R0` RAM with $S_{\text{scores}} = 0$, $U_{\text{companion}} = 0\,\mathrm{B}$, $H_{\text{watch}} = 0\,\mathrm{B}$, and $M_{\text{BCC}/R_i} = 0$ (`PASS`). Any plugin or update attempting to compute accuracy percentages, persist watch-history profiles, upload MIDI telemetry, or attach follower/view counters fails immediately (`ERR_JOY_CREATING_*`).

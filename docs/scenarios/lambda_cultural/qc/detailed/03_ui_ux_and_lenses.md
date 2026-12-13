@@ -173,3 +173,36 @@ Conçue comme console murale E-Ink/HTML5 calme et sans flux algorithmique pour s
 - **Zéro Flux Algorithmique ni Compteur de Popularité :** La console n'affiche jamais de compteurs d'écoutes, d'abonnés, de classements ou de listes triées par engagement (`artistLeaderboardAndStarMetricsBanned == true`).
 - **Confiance Matérielle Non Médiatisée :** L'indicateur `interiorAudioVideoBusOpenCircuit` lit directement un contact sec auxiliaire sur l'interrupteur à couteau en laiton, empêchant tout logiciel de simuler un microphone coupé.
 - **Protection Zéro-Jeton de *Liesse* :** Les festivals, tables de JDR et jeux de rue/cerfs-volants sécuritaires n'exposent aucun champ `BCC` ni `R_i` dans le DOM (`domesticCareTokenMinting == 0`).
+
+---
+
+## 5. Console hors ligne `v3.6` ***Joie de Créer*** (`/l6/lambda/joy-of-creating`) — *« Chevalet Calme / Établi Ouvert »*
+
+Conçue pour l'accompagnement serein et sans hâte dans tous les arts — peinture à l'huile, sculpture sur bois, pain au levain, couture, poterie, décors de JDR et piano — **`/l6/lambda/joy-of-creating`** (`LENS-LAMBDA-JOY-OF-CREATING`) tourne `100 %` localement sur un nœud `Zéro`, une tablette ou un établi domestique avec zéro portée nuage, zéro compteur, zéro note et un compagnon `MIDI` local opt-in.
+
+### 5.1 Ergonomie d'accompagnement et compagnon `MIDI` local opt-in
+
+* **Commandes mains libres à votre rythme :** Chapitres, boucle de geste (*« rejouer ce coup de pinceau / accord / point »*), réglage de tempo sans dénaturer la hauteur (`25 %–100 %`, ex. `7 500 bp`), piste audio seule et pause locale par pédale ou voix (`Whisper.cpp`).
+* **Compagnon `MIDI` / matériel local opt-in (divergence sans note) :** Brancher un clavier USB-MIDI ou DIN 5 broches (ou DSP micro local) active au choix la pause douce *« attendre la note »* et un tracé descriptif calme en RAM éphémère `R0` (`companionTelemetryUploadBytes == 0`). Si l'apprenant improvise ou s'écarte volontairement (*« septième plus chaude »* ou touche personnelle), le compagnon l'accueille sans pourcentage, sans sonnerie d'erreur ni rupture de série.
+* **Création sans pression et mise au rebut sans culpabilité :** Ne demande jamais *« Publier votre résultat ? »*. Propose une consultation anonyme de l'outillothèque `0 BCC` d'`Alpha`, une carte postale privée non comptabilisée de remerciement et un bouton sans trace *« Repeindre par-dessus / Composter l'ébauche »* (`privateDraftZeroTraceDeleteEnabled == true`).
+
+### 5.2 Schéma de la console ***Joie de Créer***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/lambda/joy-of-creating   [100% LOCAL R0]   [0 COMPTEURS · 0 NOTES]      |
++--------------------------------------+---------------------------------------+
+|  1. CHEVALET CALME (ACCOMPAGNER)     |  2. COMPAGNON MIDI / LOCAL OPT-IN     |
+|  Parcours   : Nuages de fin de jour  |  Appareil   : CLAVIER USB-MIDI (RAM)  |
+|  Medium     : Peinture|Musique|Tous  |  Mode       : ATTENDRE NOTE / LIBRE   |
+|  Tempo      : 7 500 bp (75 % Calme)  |  Divergence : BIENVENUE (VOLONTAIRE)  |
+|  Boucle     : [04:12 <-> 04:28]      |  Note/Score : DESACTIVE (0 EMIS)      |
+|  [PAUSE/PED.] [AUDIO SEUL] [ZINE PDF]|  Envoi Res. : 0 o (RAM EPHEMERE R0)   |
++--------------------------------------+---------------------------------------+
+|  3. INTIMITE R0 SANS PRESSION        |  4. ETABLI OUVERT (CREATEUR)          |
+|  Historique : 0 o CONSERVE (Loi 25)  |  Publier Sur: ZERO LAN / BETA DTN     |
+|  Series     : INTERDIT               |  Vues/J'aime: INTERDIT (INEXISTANT)   |
+|  Outils Alp.: RECHERCHE ANONYME 0 BCC|  Reputation : 0 R_i / 0 BCC (VERR.)   |
+|  [GARDER R0] [COMPOSTER EBAUCHE]     |  [ENREG. CHAPITRES] [CARTE MERCI]     |
++--------------------------------------+---------------------------------------+
+```

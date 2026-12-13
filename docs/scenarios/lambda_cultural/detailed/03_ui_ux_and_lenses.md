@@ -170,3 +170,36 @@ Built as a calm, zero-feed E-Ink/HTML5 wall console for acoustic parlors, luthie
 - **Zero Algorithmic Feeds or Popularity Counters:** The console never displays play counts, follower counts, applause rankings, or engagement-sorted lists (`artistLeaderboardAndStarMetricsBanned == true`).
 - **Physical-First Unmediated Trust:** The `interiorAudioVideoBusOpenCircuit` indicator reads directly from an auxiliary dry contact on the mechanical brass knife-switch, guaranteeing software cannot spoof a "muted" state.
 - **Zero-Token *Revel* Protection:** Festival, tabletop RPG, and safe kite/play bookings render zero `BCC` or `R_i` point fields in the DOM (`domesticCareTokenMinting == 0`).
+
+---
+
+## 5. `v3.6` ***Joy of Creating*** Offline *"Quiet Easel / Open Workbench"* Console (`/l6/lambda/joy-of-creating`)
+
+Designed for serene, unhurried solitary or parlor accompaniment across every medium—from oil painting and whittling to sourdough, sewing, pottery, RPG terrain, and piano—**`/l6/lambda/joy-of-creating`** (`LENS-LAMBDA-JOY-OF-CREATING`) runs `100%` locally on a home `Scenario Zero` node, tablet, or studio bench with zero internet reach, zero counters, zero scores, and opt-in local MIDI / hardware accompaniment.
+
+### 5.1 Follow-Along Ergonomics & Opt-In Local MIDI Companion
+
+* **Hands-Free & Pace-Yourself Controls:** Chapter markers, one-tap *"loop this gesture / chord / stitch"* brackets, pitch-preserved tempo scaling (`25%–100%`, e.g., `7,500 bp`), audio-only companion track for hands-busy crafts, and local `Whisper.cpp` / foot-pedal pause.
+* **Opt-In Local `MIDI` / Hardware Companion (Zero-Score Divergence):** Plugging a USB-MIDI or 5-pin DIN MIDI instrument (or local mic pitch-onset DSP) enables optional *"wait-for-note"* gentle pacing and calm visual phrasing overlays purely in ephemeral `R0` RAM (`companionTelemetryUploadBytes == 0`). If the learner improvises or diverges intentionally (*"happy little jazz seventh"* or a different brushstroke), the companion reflects it descriptively with **zero percentage score, zero red X buzzer, and zero streak penalty**.
+* **Zero-Pressure Sharing & Guilt-Free Discard:** Never asks *"Post your result?"*. Offers an optional anonymous lookup into `Scenario Alpha`'s `0 BCC` Tool Library, an optional private non-counted appreciation postcard to the creator, and a one-tap zero-trace *"Paint Over / Compost Draft"* button (`privateDraftZeroTraceDeleteEnabled == true`).
+
+### 5.2 ***Joy of Creating*** Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/lambda/joy-of-creating   [100% LOCAL R0]   [0 COUNTERS · 0 SCORES]      |
++--------------------------------------+---------------------------------------+
+|  1. QUIET EASEL (FOLLOW-ALONG)       |  2. OPT-IN LOCAL MIDI / COMPANION     |
+|  Walkthrough : Warm Evening Clouds   |  Device     : USB-MIDI KEYBOARD (RAM) |
+|  Medium      : Painting | Music | All|  Mode       : WAIT-FOR-NOTE / FREE    |
+|  Tempo Scale : 7,500 bp (75% Calm)   |  Divergence : WELCOME (INTENTIONAL OK)|
+|  Loop Bracket: [04:12 <-> 04:28]     |  Score/Grade: DISABLED (0 EMITTED)    |
+|  [PAUSE/FOOT] [AUDIO-ONLY] [ZINE PDF]|  Upload     : 0 B (EPHEMERAL R0 RAM)  |
++--------------------------------------+---------------------------------------+
+|  3. ZERO-PRESSURE R0 PRIVACY         |  4. OPEN WORKBENCH (CREATOR SHARE)    |
+|  Watch History: 0 B RETAINED         |  Publish To : ZERO LAN / BETA DTN     |
+|  Streaks/Badge: BANNED               |  Views/Likes: BANNED (NON-EXISTENT)   |
+|  Alpha Tool DB: ANONYMOUS 0 BCC LOOK |  Reputation : 0 R_i / 0 BCC (LOCKED)  |
+|  [KEEP PRIVATE] [COMPOST/PAINT OVER] |  [RECORD CHAPTERS] [SEND THANK-YOU]   |
++--------------------------------------+---------------------------------------+
+```

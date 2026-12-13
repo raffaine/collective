@@ -4,6 +4,13 @@ This log records why architectural changes were made across versions of `SCN-LAM
 
 ---
 
+## `v3.6` (2026-12-12) — ***Joy of Creating*** (`LENS-LAMBDA-JOY-OF-CREATING`, `/l6/lambda/joy-of-creating`): Cross-Medium Follow-Along Accompaniment, Opt-In Local MIDI & Zero-Score `R0` Privacy
+* **What Changed:** Expanded `Scenario Lambda` across all 24 tri-locale `lambda_cultural` documents (`EN`: ***Joy of Creating*** · `PT-BR`: ***Alegria de Criar*** · `FR-CA`: ***Joie de Créer***), updated the Master Reader Indices, and shipped executable closed-world SHACL, zero-float runtime validation, and 4 unit tests:
+  1. **Closed-World Ontology & SHACL (`01_identities_and_ontologies.md` §4.4, [`shacl_lambda_joy_of_creating_v36.jsonld`](../../../core/6_intent/shacl/shacl_lambda_joy_of_creating_v36.jsonld)):** Added `JoyOfCreatingFollowAlongLedgerV50` and `lambda:JoyOfCreatingFollowAlongShape`, mathematically locking `offlineLocalPlaybackRequired == true`, `cloudTelemetryAndTrackingBanned == true`, `viewerWatchHistoryZeroRetention == true`, `engagementAndScoringMetricsBanned == true`, `followerAndViewCountersBanned == true`, `streaksAndCompletionBadgesBanned == true`, `reputationFarmingFromCreationBanned == true`, `privateUnsharedR0WorkProtected == true`, `privateDraftZeroTraceDeleteEnabled == true`, `optInLocalMidiAndCompanionEnabled == true`, `intentionalDivergenceWelcomeNoScore == true`, `companionTelemetryUploadBytes == 0`, `maxFollowAlongTempoScaleMinBp` (`2500..10000`), `crossMediumOpenCraftSupported == true`, and `nonCredentialedJoySeparateFromKappa == true`.
+  2. **Intent, Console, Proofs, BPMN & Runbooks (`02`–`06`):** Added `JoyOfCreatingFollowAlongIntent`, offline *"Quiet Easel / Open Workbench"* console `/l6/lambda/joy-of-creating`, exact 64-bit integer privacy/tempo/zero-upload proofs, executable BPMN 2.0 `LambdaJoyOfCreatingFollowAlongProcess` (`col:zeroFloatVerified="true"`), and field runbooks `CULT-07` (local USB-MIDI follow-along with intentional melodic divergence and zero scores) and `CULT-08` (offline painting/woodworking follow-along with anonymous `Alpha` tool lookup and guilt-free zero-trace draft discard).
+
+---
+
 ## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Unmediated Salons, Jukebox Firewall, Luthiery & *Revel* Commons (`Wave E` 100% Complete)
 * **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `lambda_cultural` documents, closing **100% of Wave E** (`Epsilon`, `Pi`, `Iota`, `Lambda`).
 * **Key Architectural Additions Recorded in `v3.5`:**
