@@ -43,9 +43,9 @@
       "col:critiqueId": "RT-TECH-03",
       "col:falsificationTestId": "FT-TECH-03",
       "col:severityBp": 9000,
-      "col:mitigatedCoverageBp": 9100,
-      "col:residualRiskBp": 900,
-      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO"],
+      "col:mitigatedCoverageBp": 9250,
+      "col:residualRiskBp": 750,
+      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO", "SCN-UPSILON"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-11", "BIOME-12"]
     },
     {
@@ -112,9 +112,9 @@
 * **Admissão Honesta:** Inúmeros projetos de "aldeia inteligente" viram cemitérios de controladores solares corroídos e tablets mortos em `24` meses porque engenheiros automatizaram demais sistemas mecânicos simples sem reparabilidade local.
 * **Contraprova Arquitetural `v3.5`:**
   1. **Silêncio por Padrão e Contingência Mecânica/Papel (`Iota` + `Xi` + `BIOME-11`):** Todo laço vital (cozinha `Gamma`, barragem subterrânea e massa de terra `BIOME-08`, banheiro seco `Mu`, vertedouro mecânico `BIOME-11`, livros em papel de trapo `Iota` de `300` anos) **funciona `100%` com todos os computadores desligados da tomada**. A telemetria permanece `94%` `DORMANT` e de baixíssimo consumo (`<= 12 W`).
-  2. **Endurecimento Climático e Regeneração na *Bancada de Circuitos* e *Powerbench* (`Alpha` + `Beta` + `Mu` + `Theta`):** O `Cenário Alfa` combina **`v3.6` *Bancada de Circuitos*** (`/l6/alpha/circuitbench`: PCBs manuais `>= 200 um`, zero resina/DRM, portadoras `>= 20` anos com verniz `IP65`, resgate `Mu` $\to$ `Iota` `>= 7.000 bp`, `Theta` `C65500`/solda sem chumbo, triagem `Rô`) com **`v3.6` *Powerbench*** (`/l6/alpha/powerbench`: bobinagem com `>= 7.000 bp` cobre reciclado para motores EV `Beta` e alternadores, transformadores secos sem óleo, isoladores de porcelana Modalidade 6, manobra mecânica Alavanca-Vermelha `< 5 ms` sem software e megôhmetro `Iota` `>= 100 MOhm`).
+  2. **Endurecimento Climático e Tríade Completa *Bancada de Circuitos* / *Powerbench* / *Cellbench* (`Alpha` + `Beta` + `Mu` + `Theta` + `Upsilon`):** O `Cenário Alfa` integra **`v3.6` *Bancada de Circuitos*** (`/l6/alpha/circuitbench`: PCBs `>= 200 um`, zero resina/DRM, portadoras `>= 20` anos `IP65`, resgate `Mu` $\to$ `Iota` `>= 7.000 bp`, triagem `Rô`), **`v3.6` *Powerbench*** (`/l6/alpha/powerbench`: cobre reciclado `>= 7.000 bp` para motores EV `Beta` e alternadores, trafos secos, isoladores porcelana Modalidade 6, Alavanca-Vermelha `< 5 ms` sem software) e **`v3.6` *Cellbench*** (`/l6/alpha/cellbench`: classificação `Iota` 4-fios `>= 8.000 bp` EV / `>= 6.500 bp` estacionário, packs aparafusados zero cola, padrão `LiFePO4`/`Na-ion` + banimento NMC em `R0`/`R1`, barreiras cerâmicas Modalidade 6, pareamento não químico e massa negra `Mu` em aterro zero).
   3. **Zero Fator-Ônibus-1 (`Kappa` *Marca de Guilda*):** Nenhum console ou inversor crítico pode depender de um único técnico; `Kappa` exige `k >= 2` aprendizes locais treinados por subsistema crítico antes de aprovar o Estágio 2.
-* **Risco Residual e Limite Honesto (`900 bp`):** Somando *Bancada de Circuitos* (`1.400 -> 1.100 bp`) e *Powerbench* (`1.100 -> 900 bp`), fecha-se a regeneração local tanto de placas eletrônicas quanto de motores, transformadores e quadros pesados—restando células eletroquímicas LiFePO4 (`10–15` anos) e disjuntores `> 1 kV` / ímãs NdFeB sinterizados Nível 2 como limite físico honesto atendido por guildas regionais `BIOME-04` e reservas de reposição.
+* **Risco Residual e Limite Honesto (`750 bp`):** Completar a tríade elétrica (*Bancada de Circuitos* `1.400 -> 1.100 bp`, *Powerbench* `1.100 -> 900 bp`, *Cellbench* `900 -> 750 bp`) fecha localmente reparo eletrônico, rebobinagem e reconstrução de packs de segunda vida, preservando um piso honesto de `750 bp` para desgaste físico secular e suprimento regional Nível 2 de síntese virgem de células, disjuntores `> 1 kV` e ímãs NdFeB sinterizados.
 * **Teste de Falsificação Executável (`FT-TECH-03`):** Desligar `100%` dos nós computacionais `Zero`/`Camada 6` em um aglomerado simulado `BIOME-02`/`08`/`11` por `14` dias contínuos. **Critério de aprovação:** Água potável (`>= 25.000–40.000 mL/pessoa/dia`), conforto térmico passivo, saneamento UDDT, cozinha `Gamma` e registro em papel `Iota` seguem `100%` operacionais (`0` falha vital no apagão digital).
 
 ---

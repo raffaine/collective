@@ -34,6 +34,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_against_shacl_shape,
     validate_atrium_cluster_balance,
     validate_biome_profile_v50,
+    validate_cellbench_energy_storage_pack,
     validate_circuitbench_board_fab,
     validate_powerbench_electromechanical_fab,
     validate_red_team_dossier_v50,
@@ -806,6 +807,83 @@ class TestAlphaV36PowerbenchElectromechanicalFab(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_powerbench_electromechanical_fab(4_200_000, 5_000_000, False, False, 12, True, 4, True, 250, True, 1, True, True)
         self.assertEqual(c4.exception.code, "ERR_POWERBENCH_BUDDY_LOCKOUT_REQUIRED")
+
+
+class TestAlphaV36CellbenchEnergyStorage(unittest.TestCase):
+    """Executable tests for Scenario Alpha v3.6 Cellbench (`LENS-ALPHA-CELLBENCH`)."""
+
+    def test_alpha_v36_cellbench_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_alpha_cellbench_v36.jsonld")
+        for rel in [
+            "docs/scenarios/alpha_fabrication/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/alpha_fabrication/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/alpha_fabrication/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            cell_blocks = [b for b in blocks if b.get("@type") == "alpha:CellbenchEnergyStoragePackLedgerV50"]
+            self.assertEqual(len(cell_blocks), 1, f"Missing Cellbench ledger in {rel}")
+            validate_against_shacl_shape(cell_blocks[0], shape)
+
+    def test_cellbench_second_life_lfp_upsilon_and_subthreshold_mu_blackmass_routing(self) -> None:
+        # 76% SoH LFP with 3.5% IR spread passes cleanly for Upsilon stationary black-start
+        ok = validate_cellbench_energy_storage_pack(
+            rated_capacity_mah=100_000,
+            measured_capacity_mah=76_000,
+            target_duty="UPSILON_STATIONARY",
+            min_cell_ir_uohm=400,
+            max_cell_ir_uohm=414,
+            chemistry_class="LIFEPO4",
+            deployed_in_residential_r0_r1=True,
+            glued_or_potted_pack=False,
+            modality6_ceramic_barriers=True,
+            pack_thermal_cutoff_mk=328_150,
+            teardown_vent_pm25_ug_m3=12,
+            battery_landfill_mass_ug=0,
+            non_chemical_storage_paired=True,
+            virgin_cell_honest_tier2_flag=True,
+        )
+        self.assertTrue(ok["verified"])
+        self.assertEqual(ok["computedSohBp"], 7600)
+        self.assertEqual(ok["seriesIrSpreadBp"], 350)
+        self.assertEqual(ok["disposition"], "COMMISSIONED_UPSILON_STATIONARY")
+
+        # 58% SoH cell (< 6,500 bp) routes cleanly to zero-landfill Mu black-mass recovery
+        eol = validate_cellbench_energy_storage_pack(
+            100_000, 58_000, "UPSILON_STATIONARY", 400, 412, "SODIUM_ION", True, False, True, 328_150, 12, 0, True, True
+        )
+        self.assertEqual(eol["disposition"], "ROUTED_MU_BLACK_MASS_RECOVERY")
+        self.assertEqual(eol["batteryLandfillMassUg"], 0)
+
+    def test_cellbench_bans_residential_nmc_glued_packs_and_landfill_disposal(self) -> None:
+        # Salvaged high-cobalt NMC inside residential R0/R1 is hard-banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_cellbench_energy_storage_pack(100_000, 82_000, "UPSILON_STATIONARY", 400, 410, "SALVAGED_NMC_NCA", True, False, True, 328_150, 12, 0, True, True)
+        self.assertEqual(c1.exception.code, "ERR_CELLBENCH_NMC_RESIDENTIAL_BANNED")
+        # Detached outdoor fire vault permits NMC safely
+        vault = validate_cellbench_energy_storage_pack(100_000, 82_000, "UPSILON_STATIONARY", 400, 410, "SALVAGED_NMC_NCA", False, False, True, 328_150, 12, 0, True, True)
+        self.assertTrue(vault["verified"])
+        # Glued/potted pack is banned (Loi 29)
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_cellbench_energy_storage_pack(100_000, 85_000, "BETA_EV_TRACTION", 400, 410, "LIFEPO4", False, True, True, 328_150, 12, 0, True, True)
+        self.assertEqual(c2.exception.code, "ERR_CELLBENCH_GLUED_PACK_BANNED")
+        # Non-zero battery landfill disposal is hard-banned
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_cellbench_energy_storage_pack(100_000, 85_000, "BETA_EV_TRACTION", 400, 410, "LIFEPO4", False, False, True, 328_150, 12, 100, True, True)
+        self.assertEqual(c3.exception.code, "ERR_CELLBENCH_LANDFILL_BANNED")
+
+    def test_cellbench_enforces_traction_soh_ir_spread_and_thermal_cutoff(self) -> None:
+        # 76% SoH rejected for Beta EV traction (requires >= 8,000 bp)
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_cellbench_energy_storage_pack(100_000, 76_000, "BETA_EV_TRACTION", 400, 410, "LIFEPO4", False, False, True, 328_150, 12, 0, True, True)
+        self.assertEqual(c1.exception.code, "ERR_CELLBENCH_TRACTION_SOH_LOW")
+        # Series IR spread > 500 bp (400 -> 430 uOhm = 750 bp) is rejected
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_cellbench_energy_storage_pack(100_000, 85_000, "BETA_EV_TRACTION", 400, 430, "LIFEPO4", False, False, True, 328_150, 12, 0, True, True)
+        self.assertEqual(c2.exception.code, "ERR_CELLBENCH_IR_SPREAD_EXCEEDED")
+        # Cutoff > 328,150 mK (55.0 C) is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_cellbench_energy_storage_pack(100_000, 85_000, "BETA_EV_TRACTION", 400, 410, "LIFEPO4", False, False, True, 338_150, 12, 0, True, True)
+        self.assertEqual(c3.exception.code, "ERR_CELLBENCH_THERMAL_CUTOFF_EXCEEDED")
 
 
 if __name__ == "__main__":

@@ -864,3 +864,41 @@ Executes the end-to-end `Mu` copper reclaim $\to$ `Theta` annealing/busbar machi
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 3.4 `v3.6` ***Cellbench*** Second-Life Cell Grading, Bolted Pack Assembly & Zero-Landfill Loop (`AlphaCellbenchGradingAndPackAssemblyProcess`)
+
+Executes the end-to-end controlled `Mu` teardown $\to$ `Iota` 4-wire IR/SoH grading $\to$ residential NMC fire-safety gate $\to$ bolted `Theta` compression pack + Modality 6 ceramic thermal barriers + `Circuitbench` open BMS + `Powerbench` `< 5 ms` contactor commissioning $\to$ zero-landfill `Mu` black-mass routing on `/l6/alpha/cellbench` with strict `col:zeroFloatVerified="true"` compliance:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+  <bpmn:process id="AlphaCellbenchGradingAndPackAssemblyProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_CellbenchBatch" name="Retired Pack Teardown (Mu) or Second-Life Pack Request (Beta EV / Upsilon Black-Start)" />
+
+    <bpmn:serviceTask id="Task_ControlledDischargeAndChemistryGate" name="Discharge Safely under HEPA/Carbon Hood (PM2.5 &lt;= 15 ug/m^3); Block Salvaged NMC/NCA from Residential R0/R1" />
+    <bpmn:exclusiveGateway id="Gate_ChemistryAndGlueClear" name="LiFePO4/Na-ion Approved (or Detached Vault), Zero Glue/Potting, and Virgin Synthesis Tier-2 Flagged?" />
+    <bpmn:endEvent id="End_RejectUnsafePackDesign" name="Halt: ERR_CELLBENCH_NMC_RESIDENTIAL_BANNED or ERR_CELLBENCH_GLUED_PACK_BANNED" />
+
+    <bpmn:serviceTask id="Task_Iota4WireIrAndSohGrade" name="Run Iota 4-Wire AC IR (&lt;= 500 bp Spread) and Capacity SoH Grading (&gt;= 8000 bp Beta EV / &gt;= 6500 bp Upsilon)" />
+    <bpmn:exclusiveGateway id="Gate_SohAboveStationaryFloor" name="Cells Pass &gt;= 6500 bp SoH and &lt;= 500 bp Series IR Spread?" />
+    <bpmn:serviceTask id="Task_RouteSubThresholdToMuBlackMass" name="Route Spent Cells to Sealed Mu Black-Mass Direct Recovery (batteryLandfillMassUg == 0)" />
+
+    <bpmn:serviceTask id="Task_AssembleBoltedPackAndTriadSafety" name="Assemble Bolted Theta Compression Busbars, Modality 6 Ceramic Barriers, Circuitbench BMS (&lt;= 328150 mK), and Powerbench &lt;5ms Contactor" />
+    <bpmn:serviceTask id="Task_SignCellbenchLedger" name="Sign CellbenchGradingAndPackAssemblyIntent to /l6/alpha/cellbench with Non-Chemical Storage Pairing" />
+    <bpmn:endEvent id="End_CellbenchComplete" name="Second-Life Energy Storage Pack Commissioned or Spent Cells Recovered (Zero Landfill)" />
+
+    <bpmn:sequenceFlow id="CE_Flow_1" sourceRef="Start_CellbenchBatch" targetRef="Task_ControlledDischargeAndChemistryGate" />
+    <bpmn:sequenceFlow id="CE_Flow_2" sourceRef="Task_ControlledDischargeAndChemistryGate" targetRef="Gate_ChemistryAndGlueClear" />
+    <bpmn:sequenceFlow id="CE_Flow_3_Fail" sourceRef="Gate_ChemistryAndGlueClear" targetRef="End_RejectUnsafePackDesign" name="NMC in R0/R1 or Glued Pack" />
+    <bpmn:sequenceFlow id="CE_Flow_3_Pass" sourceRef="Gate_ChemistryAndGlueClear" targetRef="Task_Iota4WireIrAndSohGrade" name="Safe Chemistry &amp; Bolted" />
+    <bpmn:sequenceFlow id="CE_Flow_4" sourceRef="Task_Iota4WireIrAndSohGrade" targetRef="Gate_SohAboveStationaryFloor" />
+    <bpmn:sequenceFlow id="CE_Flow_5_Recycle" sourceRef="Gate_SohAboveStationaryFloor" targetRef="Task_RouteSubThresholdToMuBlackMass" name="&lt; 6500 bp SoH (End of Life)" />
+    <bpmn:sequenceFlow id="CE_Flow_5_Build" sourceRef="Gate_SohAboveStationaryFloor" targetRef="Task_AssembleBoltedPackAndTriadSafety" name="Passes Grading &amp; IR Match" />
+    <bpmn:sequenceFlow id="CE_Flow_6" sourceRef="Task_AssembleBoltedPackAndTriadSafety" targetRef="Task_SignCellbenchLedger" />
+    <bpmn:sequenceFlow id="CE_Flow_7" sourceRef="Task_RouteSubThresholdToMuBlackMass" targetRef="Task_SignCellbenchLedger" />
+    <bpmn:sequenceFlow id="CE_Flow_8" sourceRef="Task_SignCellbenchLedger" targetRef="End_CellbenchComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

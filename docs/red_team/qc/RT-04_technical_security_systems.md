@@ -43,9 +43,9 @@
       "col:critiqueId": "RT-TECH-03",
       "col:falsificationTestId": "FT-TECH-03",
       "col:severityBp": 9000,
-      "col:mitigatedCoverageBp": 9100,
-      "col:residualRiskBp": 900,
-      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO"],
+      "col:mitigatedCoverageBp": 9250,
+      "col:residualRiskBp": 750,
+      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO", "SCN-UPSILON"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-11", "BIOME-12"]
     },
     {
@@ -112,9 +112,9 @@
 * **Aveu honnête :** Maintes « cités intelligentes » finissent en cimetières de régulateurs solaires corrodés et de tablettes mortes en `24` mois parce qu'on a sur-automatisé des systèmes mécaniques simples sans réparabilité locale.
 * **Contre-preuve architecturale `v3.5` :**
   1. **Silence par défaut et repli mécanique/papier (`Iota` + `Xi` + `BIOME-11`) :** Chaque boucle vitale (foyer `Gamma`, barrage de sable et masse thermique `BIOME-08`, toilettes sèches `Mu`, seuil mécanique `BIOME-11`, registres sur papier chiffon `300` ans `Iota`) **fonctionne à `100 %` avec tous les ordinateurs débranchés**. La télémétrie reste `94 %` `DORMANT` et très basse consommation (`<= 12 W`).
-  2. **Durcissement climatique et régénération sous *Établi-Circuit* et *Powerbench* (`Alpha` + `Beta` + `Mu` + `Theta`) :** Le `Scénario Alpha` associe **`v3.6` *Établi-Circuit*** (`/l6/alpha/circuitbench` : pistes `>= 200 um` **Loi 29**, zéro résine/DRM, porteuses `>= 20` ans sous vernis `IP65`, récupération `Mu` $\to$ `Iota` `>= 7 000 bp`, `Thêta` `C65500`/sans plomb, criblage `Rhô`) à **`v3.6` *Powerbench*** (`/l6/alpha/powerbench` : bobinage `>= 7 000 bp` cuivre recyclé pour moteurs de traction EV `Bêta` et alternateurs, transformateurs secs sans huile, isolateurs porcelaine Modalité 6, sectionneur mécanique Levier-Rouge `< 5 ms` sans logiciel et mégohmmètre `Iota` `>= 100 MOhm`).
+  2. **Durcissement climatique et triade complète *Établi-Circuit* / *Powerbench* / *Cellbench* (`Alpha` + `Beta` + `Mu` + `Theta` + `Upsilon`) :** Le `Scénario Alpha` réunit **`v3.6` *Établi-Circuit*** (`/l6/alpha/circuitbench` : pistes `>= 200 um` **Loi 29**, porteuses `>= 20` ans `IP65`, récupération `Mu` $\to$ `Iota` `>= 7 000 bp`, criblage `Rhô`), **`v3.6` *Powerbench*** (`/l6/alpha/powerbench` : bobinage `>= 7 000 bp` cuivre recyclé pour moteurs EV `Bêta` et alternateurs, transformateurs secs, isolateurs porcelaine Modalité 6, Levier-Rouge `< 5 ms` sans logiciel) et **`v3.6` *Cellbench*** (`/l6/alpha/cellbench` : tri `Iota` 4 fils `>= 8 000 bp` EV / `>= 6 500 bp` stationnaire, blocs boulonnés sans colle, `LiFePO4`/`Na-ion` hiver québécois + interdiction NMC en `R0`/`R1`, écrans céramiques Modalité 6, couplage non chimique et masse noire `Mu` zéro enfouissement).
   3. **Zéro facteur-autobus-1 (`Kappa` *Marque de Guilde*) :** Aucun sous-système critique ne dépend d'une seule personne ; `Kappa` exige `k >= 2` apprentis locaux formés par équipement vital avant validation du Stade 2.
-* **Risque résiduel et limite honnête (`900 bp`) :** Le duo *Établi-Circuit* (`1 400 -> 1 100 bp`) et *Powerbench* (`1 100 -> 900 bp`) couvre localement la régénération des cartes électroniques et de l'électromécanique lourde, laissant les cellules électrochimiques LiFePO4 (`10–15` ans) et les disjoncteurs réseau `> 1 kV` / aimants NdFeB frittés Niveau 2 comme limite physique honnête confiée aux guildes régionales `BIOME-04` et aux réserves de renouvellement.
+* **Risque résiduel et limite honnête (`750 bp`) :** L'achèvement de la triade électrique (*Établi-Circuit* `1 400 -> 1 100 bp`, *Powerbench* `1 100 -> 900 bp`, *Cellbench* `900 -> 750 bp`) boucle localement la réparation électronique, le rebobinage et les blocs seconde vie, conservant un plancher honnête de `750 bp` pour l'usure physique séculaire et l'approvisionnement régional Niveau 2 en synthèse vierge de cellules, disjoncteurs `> 1 kV` et aimants NdFeB frittés.
 * **Test de falsification exécutable (`FT-TECH-03`) :** Débrancher `100 %` des nœuds informatiques `Zero`/`Couche 6` sur une grappe simulée `BIOME-02`/`08`/`11` pendant `14` jours continus. **Critère de réussite :** Eau potable (`>= 25 000–40 000 mL/personne/jour`), confort thermique passif, assainissement UDDT, cuisine `Gamma` et tenue de registres papier `Iota` demeurent `100 %` opérationnels (`0` panne vitale en panne informatique).
 
 ---

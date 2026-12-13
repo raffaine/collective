@@ -1545,3 +1545,52 @@ Dispatched whenever a `Scenario Alpha` heavy-electrical bay rewinds a `Scenario 
   "over1kvAndSinteredMagnetHonestTier2Flag": true
 }
 ```
+
+### 4.5 `CellbenchGradingAndPackAssemblyIntent` (`v3.6` ***Cellbench*** `/l6/alpha/cellbench`)
+
+Dispatched whenever a `Scenario Alpha` energy-storage bay tears down retired packs (`Mu`), grades individual `LiFePO4`/`Na-ion` cells on `Iota`'s 4-wire IR and capacity bench, assembles a bolted compression pack (`Theta` busbars + Modality 6 ceramic barriers + `Circuitbench` open BMS + `Powerbench` `< 5 ms` contactor), or routes sub-threshold cells to zero-landfill `Mu` black-mass recovery:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "alpha:intentId",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "targetPackClass": "alpha:targetPackClass",
+    "chemistryClass": "alpha:chemistryClass",
+    "ratedCapacityMah": { "@id": "alpha:ratedCapacityMah", "@type": "xsd:integer" },
+    "measuredCapacityMah": { "@id": "alpha:measuredCapacityMah", "@type": "xsd:integer" },
+    "computedSohBp": { "@id": "alpha:computedSohBp", "@type": "xsd:integer" },
+    "minCellIrUohm": { "@id": "alpha:minCellIrUohm", "@type": "xsd:integer" },
+    "maxCellIrUohm": { "@id": "alpha:maxCellIrUohm", "@type": "xsd:integer" },
+    "maxSeriesCellIrSpreadBp": { "@id": "alpha:maxSeriesCellIrSpreadBp", "@type": "xsd:integer" },
+    "gluedOrPottedBatteryPackBanned": { "@id": "alpha:gluedOrPottedBatteryPackBanned", "@type": "xsd:boolean" },
+    "nmcInsideResidentialR0R1Banned": { "@id": "alpha:nmcInsideResidentialR0R1Banned", "@type": "xsd:boolean" },
+    "packHardThermalCutoffMaxMk": { "@id": "alpha:packHardThermalCutoffMaxMk", "@type": "xsd:integer" },
+    "teardownBenchVentMaxPm25UgM3": { "@id": "alpha:teardownBenchVentMaxPm25UgM3", "@type": "xsd:integer" },
+    "batteryLandfillMassUg": { "@id": "alpha:batteryLandfillMassUg", "@type": "xsd:integer" },
+    "virginCellSynthesisHonestTier2Flag": { "@id": "alpha:virginCellSynthesisHonestTier2Flag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:CellbenchGradingAndPackAssemblyIntent",
+  "intentId": "urn:collective:alpha:intent:cellbench-pack:20261212-01",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-CELLBENCH",
+  "targetPackClass": "UPSILON_STATIONARY_LFP_BLACKSTART_BANK",
+  "chemistryClass": "LIFEPO4_OR_SODIUM_ION",
+  "ratedCapacityMah": 100000,
+  "measuredCapacityMah": 76000,
+  "computedSohBp": 7600,
+  "minCellIrUohm": 400,
+  "maxCellIrUohm": 414,
+  "maxSeriesCellIrSpreadBp": 350,
+  "gluedOrPottedBatteryPackBanned": true,
+  "nmcInsideResidentialR0R1Banned": true,
+  "packHardThermalCutoffMaxMk": 328150,
+  "teardownBenchVentMaxPm25UgM3": 12,
+  "batteryLandfillMassUg": 0,
+  "virginCellSynthesisHonestTier2Flag": true
+}
+```

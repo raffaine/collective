@@ -1108,3 +1108,95 @@ def validate_powerbench_electromechanical_fab(
         "highVoltageBuddyLockoutMinStewards": hv_buddy_lockout_stewards,
     }
 
+
+# ---------------------------------------------------------------------------
+# 9. Scenario Alpha v3.6 Cellbench Second-Life Cell Grading & Pack Validator
+# ---------------------------------------------------------------------------
+
+def validate_cellbench_energy_storage_pack(
+    rated_capacity_mah: int,
+    measured_capacity_mah: int,
+    target_duty: str,
+    min_cell_ir_uohm: int,
+    max_cell_ir_uohm: int,
+    chemistry_class: str,
+    deployed_in_residential_r0_r1: bool,
+    glued_or_potted_pack: bool,
+    modality6_ceramic_barriers: bool,
+    pack_thermal_cutoff_mk: int,
+    teardown_vent_pm25_ug_m3: int,
+    battery_landfill_mass_ug: int,
+    non_chemical_storage_paired: bool,
+    virgin_cell_honest_tier2_flag: bool,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Alpha Cellbench
+    (`LENS-ALPHA-CELLBENCH`, `/l6/alpha/cellbench`):
+    - Exact integer SoH grading (`>= 8,000 bp` for `BETA_EV_TRACTION`, `>= 6,500 bp` for `UPSILON_STATIONARY`;
+      `< 6,500 bp` routes to zero-landfill `Mu` black-mass recovery).
+    - Exact integer series IR spread `<= 500 bp` (`Iota` 4-wire AC IR check).
+    - Bans glued/potted packs, bans salvaged NMC/NCA inside residential R0/R1 envelopes, requires Modality 6
+      ceramic thermal barriers, `<= 328,150 mK` (`55.0 C`) cutoff, `<= 15 ug/m^3` HEPA venting, `0 ug` landfill,
+      non-chemical storage pairing, and honest Tier-2 virgin cell synthesis declaration.
+    """
+    for name, val in [
+        ("rated_capacity_mah", rated_capacity_mah),
+        ("measured_capacity_mah", measured_capacity_mah),
+        ("min_cell_ir_uohm", min_cell_ir_uohm),
+        ("max_cell_ir_uohm", max_cell_ir_uohm),
+        ("pack_thermal_cutoff_mk", pack_thermal_cutoff_mk),
+        ("teardown_vent_pm25_ug_m3", teardown_vent_pm25_ug_m3),
+        ("battery_landfill_mass_ug", battery_landfill_mass_ug),
+    ]:
+        checked_i64(val, name)
+
+    if glued_or_potted_pack:
+        raise SovereignInvariantError("ERR_CELLBENCH_GLUED_PACK_BANNED")
+    if chemistry_class == "SALVAGED_NMC_NCA" and deployed_in_residential_r0_r1:
+        raise SovereignInvariantError("ERR_CELLBENCH_NMC_RESIDENTIAL_BANNED")
+    if chemistry_class not in ("LIFEPO4", "SODIUM_ION", "SALVAGED_NMC_NCA"):
+        raise SovereignInvariantError("ERR_CELLBENCH_UNSAFE_CHEMISTRY_DEFAULT")
+    if not modality6_ceramic_barriers:
+        raise SovereignInvariantError("ERR_CELLBENCH_CERAMIC_BARRIER_REQUIRED")
+    if pack_thermal_cutoff_mk < 313_150 or pack_thermal_cutoff_mk > 328_150:
+        raise SovereignInvariantError("ERR_CELLBENCH_THERMAL_CUTOFF_EXCEEDED")
+    if teardown_vent_pm25_ug_m3 < 0 or teardown_vent_pm25_ug_m3 > 15:
+        raise SovereignInvariantError("ERR_CELLBENCH_VENT_PM25_EXCEEDED")
+    if battery_landfill_mass_ug != 0:
+        raise SovereignInvariantError("ERR_CELLBENCH_LANDFILL_BANNED")
+    if not non_chemical_storage_paired:
+        raise SovereignInvariantError("ERR_CELLBENCH_NON_CHEMICAL_PAIRING_REQUIRED")
+    if not virgin_cell_honest_tier2_flag:
+        raise SovereignInvariantError("ERR_CELLBENCH_HONEST_TIER2_REQUIRED")
+    if rated_capacity_mah <= 0 or measured_capacity_mah < 0 or measured_capacity_mah > rated_capacity_mah:
+        raise SovereignInvariantError("ERR_CELLBENCH_CAPACITY_INVALID")
+    if min_cell_ir_uohm <= 0 or max_cell_ir_uohm < min_cell_ir_uohm:
+        raise SovereignInvariantError("ERR_CELLBENCH_IR_INVALID")
+
+    soh_bp = (measured_capacity_mah * BP_SCALE) // rated_capacity_mah
+    ir_spread_bp = ((max_cell_ir_uohm - min_cell_ir_uohm) * BP_SCALE) // min_cell_ir_uohm
+    if ir_spread_bp > 500:
+        raise SovereignInvariantError("ERR_CELLBENCH_IR_SPREAD_EXCEEDED")
+
+    if target_duty == "BETA_EV_TRACTION":
+        if soh_bp < 8000:
+            raise SovereignInvariantError("ERR_CELLBENCH_TRACTION_SOH_LOW")
+        disposition = "COMMISSIONED_BETA_EV_TRACTION"
+    elif target_duty == "UPSILON_STATIONARY":
+        if soh_bp < 6500:
+            disposition = "ROUTED_MU_BLACK_MASS_RECOVERY"
+        else:
+            disposition = "COMMISSIONED_UPSILON_STATIONARY"
+    else:
+        raise SovereignInvariantError("ERR_CELLBENCH_UNKNOWN_DUTY")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-ALPHA-CELLBENCH",
+        "consoleRoute": "/l6/alpha/cellbench",
+        "computedSohBp": soh_bp,
+        "seriesIrSpreadBp": ir_spread_bp,
+        "disposition": disposition,
+        "batteryLandfillMassUg": battery_landfill_mass_ug,
+    }
+

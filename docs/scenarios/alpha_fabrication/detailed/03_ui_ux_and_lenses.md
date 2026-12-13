@@ -235,3 +235,37 @@ Mounted on an insulated rubber-mat power-test bay beside the coil-winding lathe,
 |  [TEST <5ms TRIP] [TORQUE BUSBARS]   |  [RUN MEGGER TEST] [SIGN LEDGER]      |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 9. `v3.6` ***Cellbench*** Offline Cell Grading, Bolted Pack Assembly & Thermal Containment Console (`/l6/alpha/cellbench`)
+
+Mounted beside the fire-rated sand/ceramic teardown bench, `Iota` 4-wire AC internal-resistance & capacity cycler racks, HEPA/carbon electrolyte vent hood, and `Theta` bolted compression-busbar fixture, **`/l6/alpha/cellbench`** (`LENS-ALPHA-CELLBENCH`) completes the three-bench electrical suite (`Circuitbench` + `Powerbench` + `Cellbench`) strictly offline.
+
+### 9.1 Cell-Bay Controls & Fire-Safe Ergonomics
+
+* **Automated `Iota` Grading & String Matcher:** Computes integer SoH (`bp`) and series IR spread (`<= 500 bp`), automatically sorting `>= 8,000 bp` cells to `Scenario Beta` EV traction packs, `6,500–7,999 bp` cells to `Scenario Upsilon` stationary black-start banks, and `< 6,500 bp` cells to zero-landfill `Mu` black-mass recovery.
+* **Chemistry & Residential Containment Gate:** Locks `LiFePO4` / `Na-ion` default (`BIOME-10`/`11` cold-climate ready) and hard-blocks any salvaged NMC/NCA module from receiving a residential `R0`/`R1` deployment tag (`nmcInsideResidentialR0R1Banned == true`).
+* **Triad Coupling Check:** Verifies every commissioned pack integrates Modality 6 ceramic inter-cell barriers, removable bolted `Theta` busbars (zero glue/potting), a ***Circuitbench*** open BMS (`<= 328,150 mK` cutoff), and a ***Powerbench*** `< 5 ms` mechanical contactor + fuse.
+
+### 9.2 ***Cellbench*** Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/cellbench    [FIRE VAULT · OFFLINE]     [VENT PM2.5: 12 ug/m^3]   |
++--------------------------------------+---------------------------------------+
+|  1. IOTA 4-WIRE IR & SOH GRADING     |  2. BOLTED PACK & CERAMIC BARRIERS    |
+|  Chemistry  : LiFePO4 / Na-ion   OK  |  Glue/Potting : BANNED (BOLTED ONLY)  |
+|  Batch SoH  : 7,600 bp (UPSILON) OK  |  Busbars      : THETA Cu COMPRESSION  |
+|  IR Spread  : 350 bp (<=500 bp)  OK  |  Thermal Wall : MOD-6 CERAMIC/MICA OK |
+|  NMC in R0R1: BANNED (VAULT ONLY)OK  |  Thermal Cut  : 328,150 mK (55.0C) OK |
+|  [DISCHARGE SAFE] [MATCH SERIES STR] |  [TORQUE BUSBAR] [PAIR OPEN BMS]      |
++--------------------------------------+---------------------------------------+
+|  3. TRIAD LINK & NON-CHEM PAIRING    |  4. ZERO-LANDFILL MU & TIER-2 FLAG    |
+|  Open BMS   : CIRCUITBENCH LINKED OK |  Landfill Mass: 0 ug (LOCKED)     OK  |
+|  Contactor  : POWERBENCH <5ms    OK  |  <6500 bp Path: MU BLACK-MASS BIN     |
+|  Non-Chem   : GRAVITY + THERMAL  OK  |  Virgin Cells : TIER-2 REGIONAL FLAG  |
+|  Targets: Beta EV | Upsilon | B10/11 |  Cold Na-ion  : -25C BIOME-10/11 OK   |
+|  [VERIFY <5ms TRIP] [COMMISSION PACK]|  [LOG MU RECOVERY] [SIGN LEDGER]      |
++--------------------------------------+---------------------------------------+
+```

@@ -731,3 +731,41 @@ Exécute de bout en bout la boucle récupération cuivre `Mu` $\to$ recuit/barre
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 3.4 Flux exécutable `v3.6` ***Cellbench*** — Tri de cellules, blocs boulonnés et zéro enfouissement (`AlphaCellbenchGradingAndPackAssemblyProcess`)
+
+Exécute de bout en bout la boucle démontage sécurisé `Mu` $\to$ tri 4 fils IR/SoH `Iota` $\to$ verrou résidentiel NMC $\to$ bloc boulonné `Thêta` + écrans céramiques Modalité 6 + BMS ouvert `Établi-Circuit` + contacteur `< 5 ms` `Powerbench` $\to$ récupération de masse noire zéro enfouissement `Mu` sur `/l6/alpha/cellbench` avec conformité stricte `col:zeroFloatVerified="true"` :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+  <bpmn:process id="AlphaCellbenchGradingAndPackAssemblyProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_CellbenchBatch" name="Demontage bloc retire (Mu) ou commande bloc seconde vie (Beta EV / Upsilon)" />
+
+    <bpmn:serviceTask id="Task_ControlledDischargeAndChemistryGate" name="Decharger sous hotte HEPA/charbon (PM2.5 &lt;= 15 ug/m^3) ; bloquer NMC/NCA des espaces R0/R1" />
+    <bpmn:exclusiveGateway id="Gate_ChemistryAndGlueClear" name="LiFePO4/Na-ion conforme (ou caisson exterieur), zero colle (Loi 29) et drapeau Niveau 2 actifs ?" />
+    <bpmn:endEvent id="End_RejectUnsafePackDesign" name="Arret : ERR_CELLBENCH_NMC_RESIDENTIAL_BANNED ou ERR_CELLBENCH_GLUED_PACK_BANNED" />
+
+    <bpmn:serviceTask id="Task_Iota4WireIrAndSohGrade" name="Executer le tri Iota 4 fils IR (&lt;= 500 bp ecart) et SoH (&gt;= 8000 bp Beta EV / &gt;= 6500 bp Upsilon)" />
+    <bpmn:exclusiveGateway id="Gate_SohAboveStationaryFloor" name="Cellules valides (&gt;= 6500 bp SoH et &lt;= 500 bp ecart IR) ?" />
+    <bpmn:serviceTask id="Task_RouteSubThresholdToMuBlackMass" name="Acheminer les cellules epuisees vers la recuperation scellee de masse noire Mu (batteryLandfillMassUg == 0)" />
+
+    <bpmn:serviceTask id="Task_AssembleBoltedPackAndTriadSafety" name="Assembler barres boulonnees Theta, ecrans ceramiques Mod-6, BMS Etabli-Circuit (&lt;= 328150 mK) et contacteur Powerbench &lt;5ms" />
+    <bpmn:serviceTask id="Task_SignCellbenchLedger" name="Signer CellbenchGradingAndPackAssemblyIntent au Grand Livre (/l6/alpha/cellbench) avec couplage non chimique" />
+    <bpmn:endEvent id="End_CellbenchComplete" name="Bloc stockage seconde vie mis en service ou cellules recuperees (zero enfouissement)" />
+
+    <bpmn:sequenceFlow id="CE_Flow_1" sourceRef="Start_CellbenchBatch" targetRef="Task_ControlledDischargeAndChemistryGate" />
+    <bpmn:sequenceFlow id="CE_Flow_2" sourceRef="Task_ControlledDischargeAndChemistryGate" targetRef="Gate_ChemistryAndGlueClear" />
+    <bpmn:sequenceFlow id="CE_Flow_3_Fail" sourceRef="Gate_ChemistryAndGlueClear" targetRef="End_RejectUnsafePackDesign" name="NMC en R0/R1 ou bloc colle" />
+    <bpmn:sequenceFlow id="CE_Flow_3_Pass" sourceRef="Gate_ChemistryAndGlueClear" targetRef="Task_Iota4WireIrAndSohGrade" name="Chimie sure et boulonne" />
+    <bpmn:sequenceFlow id="CE_Flow_4" sourceRef="Task_Iota4WireIrAndSohGrade" targetRef="Gate_SohAboveStationaryFloor" />
+    <bpmn:sequenceFlow id="CE_Flow_5_Recycle" sourceRef="Gate_SohAboveStationaryFloor" targetRef="Task_RouteSubThresholdToMuBlackMass" name="&lt; 6500 bp SoH (fin de vie)" />
+    <bpmn:sequenceFlow id="CE_Flow_5_Build" sourceRef="Gate_SohAboveStationaryFloor" targetRef="Task_AssembleBoltedPackAndTriadSafety" name="Tri SoH et IR reussis" />
+    <bpmn:sequenceFlow id="CE_Flow_6" sourceRef="Task_AssembleBoltedPackAndTriadSafety" targetRef="Task_SignCellbenchLedger" />
+    <bpmn:sequenceFlow id="CE_Flow_7" sourceRef="Task_RouteSubThresholdToMuBlackMass" targetRef="Task_SignCellbenchLedger" />
+    <bpmn:sequenceFlow id="CE_Flow_8" sourceRef="Task_SignCellbenchLedger" targetRef="End_CellbenchComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

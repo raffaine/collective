@@ -235,3 +235,37 @@ Montado sobre uma baia isolada com tapete dielétrico ao lado do torno bobinador
 |  [TESTAR <5ms] [TORQUEAR BARRAS]     |  [RODAR MEGOMETRO] [ASSINAR LIVRO]    |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 9. Console Offline `v3.6` ***Cellbench*** (`/l6/alpha/cellbench`) — Classificação de Células, Packs Aparafusados e Contenção Térmica
+
+Montado ao lado da bancada antichamas de desmontagem com areia/cerâmica, racks cicladores 4-fios `Iota`, capela HEPA/carvão de vapores de eletrólito e gabarito de barramentos aparafusados `Teta`, **`/l6/alpha/cellbench`** (`LENS-ALPHA-CELLBENCH`) completa a tríade elétrica (`Bancada de Circuitos` + `Powerbench` + `Cellbench`) 100 % offline.
+
+### 9.1 Controles da Baia de Células e Ergonomia Antichamas
+
+* **Classificador e Casador de Séries `Iota`:** Calcula o SoH inteiro (`bp`) e a dispersão de resistência interna em série (`<= 500 bp`), separando automaticamente células `>= 8.000 bp` para tração EV `Beta`, `6.500–7.999 bp` para bancos estacionários `Ípsilon` e `< 6.500 bp` para recuperação de massa negra `Mu`.
+* **Portão de Química e Contenção Residencial:** Trava `LiFePO4` / `Na-ion` por padrão (`BIOME-10`/`11` prontos para frio intenso) e bloqueia qualquer módulo NMC/NCA resgatado de receber etiqueta residencial `R0`/`R1` (`nmcInsideResidentialR0R1Banned == true`).
+* **Verificação de Acoplamento da Tríade:** Confirma barreiras cerâmicas Modalidade 6, barramentos aparafusados `Teta` (zero cola/resina), BMS aberto da ***Bancada de Circuitos*** (`<= 328.150 mK`) e contator mecânico `< 5 ms` da ***Powerbench***.
+
+### 9.2 Diagrama do Console ***Cellbench***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/cellbench   [COFRE ANTICHAMA · OFFLINE]  [EXAUSTAO: 12 ug/m^3]    |
++--------------------------------------+---------------------------------------+
+|  1. CLASSIFICACAO IOTA 4-FIOS & SOH  |  2. PACK APARAFUSADO & CERAMICA MOD-6 |
+|  Quimica    : LiFePO4 / Na-ion   OK  |  Cola/Resina : BANIDA (SO PARAFUSO)   |
+|  SoH Lote   : 7.600 bp (IPSILON) OK  |  Barramentos : COMPRESSAO Cu TETA     |
+|  Dispersao  : 350 bp (<=500 bp)  OK  |  Barreira    : CERAMICA/MICA MOD-6 OK |
+|  NMC R0/R1  : BANIDO (SO COFRE)  OK  |  Corte Term. : 328.150 mK (55,0C) OK  |
+|  [DESCARGA SEGURA] [CASAR SERIE]     |  [TORQUEAR BARRA] [VINCULAR BMS]      |
++--------------------------------------+---------------------------------------+
+|  3. ELO TRIADE & ARMAZEN. NAO-QUIM.  |  4. ATERRO ZERO MU & FRONTEIRA N2     |
+|  BMS Aberto : BANC. CIRCUITOS    OK  |  Aterro Massa: 0 ug (TRAVADO)     OK  |
+|  Contator   : POWERBENCH <5ms    OK  |  Rota <6500bp: MASSA NEGRA MU         |
+|  Nao-Quim.  : GRAVIDADE + TERM.  OK  |  Cel. Virgens: DOMINIO REGIONAL N2    |
+|  Alvos: Beta EV | Ipsilon | B10/11   |  Na-ion Frio : -25C BIOME-10/11 OK    |
+|  [TESTAR <5ms] [COMISSIONAR PACK]    |  [REGISTRAR MU] [ASSINAR LIVRO-CONT.] |
++--------------------------------------+---------------------------------------+
+```

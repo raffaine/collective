@@ -1447,3 +1447,138 @@ alpha:PowerbenchElectromechanicalFabShape
         sh:message "ERR_POWERBENCH_HONEST_TIER2_REQUIRED: > 1 kV breakers and sintered NdFeB magnets must be flagged as Tier-2 regional domains."
     ] .
 ```
+
+### 5.5 `v3.6` ***Cellbench*** Energy Storage & Second-Life Cell Rebuilding Ledger (`CellbenchEnergyStoragePackLedgerV50`)
+
+Closed-world JSON-LD ontology and W3C SHACL contract (`core/6_intent/shacl/shacl_alpha_cellbench_v36.jsonld`) binding `Scenario Alpha` to `Mu`, `Iota`, `Theta`, `Beta`, and `Upsilon` for `>= 8,000 bp` EV traction / `>= 6,500 bp` stationary SoH grading, `<= 500 bp` series IR matching, zero glued/potted packs, `LiFePO4`/`Na-ion` default + residential NMC ban, Modality 6 ceramic barriers, `<= 328,150 mK` thermal cutoff, `<= 15 ug/m^3` HEPA venting, zero landfill (`batteryLandfillMassUg == 0`), non-chemical storage pairing, and the honest Tier-2 virgin cell synthesis flag:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "consoleRoute": "alpha:consoleRoute",
+    "tractionPackMinSohBp": { "@id": "alpha:tractionPackMinSohBp", "@type": "xsd:integer" },
+    "stationaryBankMinSohBp": { "@id": "alpha:stationaryBankMinSohBp", "@type": "xsd:integer" },
+    "maxSeriesCellIrSpreadBp": { "@id": "alpha:maxSeriesCellIrSpreadBp", "@type": "xsd:integer" },
+    "gluedOrPottedBatteryPackBanned": { "@id": "alpha:gluedOrPottedBatteryPackBanned", "@type": "xsd:boolean" },
+    "thermalRunawaySafeChemistryDefault": { "@id": "alpha:thermalRunawaySafeChemistryDefault", "@type": "xsd:boolean" },
+    "nmcInsideResidentialR0R1Banned": { "@id": "alpha:nmcInsideResidentialR0R1Banned", "@type": "xsd:boolean" },
+    "modality6CeramicThermalBarrierRequired": { "@id": "alpha:modality6CeramicThermalBarrierRequired", "@type": "xsd:boolean" },
+    "packHardThermalCutoffMaxMk": { "@id": "alpha:packHardThermalCutoffMaxMk", "@type": "xsd:integer" },
+    "teardownBenchVentMaxPm25UgM3": { "@id": "alpha:teardownBenchVentMaxPm25UgM3", "@type": "xsd:integer" },
+    "batteryLandfillMassUg": { "@id": "alpha:batteryLandfillMassUg", "@type": "xsd:integer" },
+    "nonChemicalStoragePairingEnabled": { "@id": "alpha:nonChemicalStoragePairingEnabled", "@type": "xsd:boolean" },
+    "virginCellSynthesisHonestTier2Flag": { "@id": "alpha:virginCellSynthesisHonestTier2Flag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:CellbenchEnergyStoragePackLedgerV50",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-CELLBENCH",
+  "consoleRoute": "/l6/alpha/cellbench",
+  "tractionPackMinSohBp": 8500,
+  "stationaryBankMinSohBp": 7200,
+  "maxSeriesCellIrSpreadBp": 350,
+  "gluedOrPottedBatteryPackBanned": true,
+  "thermalRunawaySafeChemistryDefault": true,
+  "nmcInsideResidentialR0R1Banned": true,
+  "modality6CeramicThermalBarrierRequired": true,
+  "packHardThermalCutoffMaxMk": 328150,
+  "teardownBenchVentMaxPm25UgM3": 12,
+  "batteryLandfillMassUg": 0,
+  "nonChemicalStoragePairingEnabled": true,
+  "virginCellSynthesisHonestTier2Flag": true
+}
+```
+
+```turtle
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+alpha:CellbenchEnergyStoragePackShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:CellbenchEnergyStoragePackLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:tractionPackMinSohBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_CELLBENCH_TRACTION_SOH_LOW: Beta EV traction pack cells must pass >= 8000 bp SoH."
+    ] ;
+    sh:property [
+        sh:path alpha:stationaryBankMinSohBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 6500 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_CELLBENCH_STATIONARY_SOH_LOW: Upsilon stationary bank cells must pass >= 6500 bp SoH."
+    ] ;
+    sh:property [
+        sh:path alpha:maxSeriesCellIrSpreadBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 500 ;
+        sh:message "ERR_CELLBENCH_IR_SPREAD_EXCEEDED: Series-matched cell internal-resistance spread must be <= 500 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:gluedOrPottedBatteryPackBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CELLBENCH_GLUED_PACK_BANNED: Glued, potted, or non-serviceable welded battery bricks are banned (Loi 29)."
+    ] ;
+    sh:property [
+        sh:path alpha:thermalRunawaySafeChemistryDefault ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CELLBENCH_UNSAFE_CHEMISTRY_DEFAULT: Packs must default to thermally stable LiFePO4 or Sodium-Ion chemistry."
+    ] ;
+    sh:property [
+        sh:path alpha:nmcInsideResidentialR0R1Banned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CELLBENCH_NMC_RESIDENTIAL_BANNED: Salvaged high-cobalt NMC/NCA packs are banned inside residential R0/R1 spaces."
+    ] ;
+    sh:property [
+        sh:path alpha:modality6CeramicThermalBarrierRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CELLBENCH_CERAMIC_BARRIER_REQUIRED: Modality 6 ceramic/mica inter-cell thermal barriers are mandatory."
+    ] ;
+    sh:property [
+        sh:path alpha:packHardThermalCutoffMaxMk ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 313150 ;
+        sh:maxInclusive 328150 ;
+        sh:message "ERR_CELLBENCH_THERMAL_CUTOFF_EXCEEDED: Hard pack thermal cutoff must be <= 328150 mK (55.0 C)."
+    ] ;
+    sh:property [
+        sh:path alpha:teardownBenchVentMaxPm25UgM3 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 15 ;
+        sh:message "ERR_CELLBENCH_VENT_PM25_EXCEEDED: Teardown HEPA/carbon venting must stay <= 15 ug/m^3."
+    ] ;
+    sh:property [
+        sh:path alpha:batteryLandfillMassUg ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_CELLBENCH_LANDFILL_BANNED: Battery landfill or incineration mass must be strictly 0 ug (Mu black-mass recovery)."
+    ] ;
+    sh:property [
+        sh:path alpha:nonChemicalStoragePairingEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CELLBENCH_NON_CHEMICAL_PAIRING_REQUIRED: Non-chemical gravity/thermal storage pairing must remain enabled."
+    ] ;
+    sh:property [
+        sh:path alpha:virginCellSynthesisHonestTier2Flag ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_CELLBENCH_HONEST_TIER2_REQUIRED: Virgin electrode/electrolyte synthesis must be flagged as Tier-2 regional domain."
+    ] .
+```

@@ -127,3 +127,16 @@ Every ***Powerbench*** (`LENS-ALPHA-POWERBENCH`) batch executes strictly in 64-b
    * **Worked Verification:** Rewinding a `Scenario Beta` cargo-trike traction stator and copper phase busbars with $M_{\text{recycled}} = 4{,}200{,}000\,\mathrm{mg}$ (`4.20 kg`) reclaimed `Mu`/`Theta` magnet wire out of $M_{\text{total}} = 5{,}000{,}000\,\mathrm{mg}$ (`5.00 kg`):
      $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{4200000 \times 10000}{5000000} \right\rfloor = 8400\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{PASS})$$
    * Combined with `toxicDielectricOilBanned == true`, `pottedUnserviceableCoilBanned == true`, `zeroSoftwareInTripPathVerified == true`, `iotaMinInsulationResistanceMohm == 250 >= 100`, `mechanicalRedLeverTripMaxMs == 4 <= 4`, `highVoltageBuddyLockoutMinStewards == 2`, and `over1kvAndSinteredMagnetHonestTier2Flag == true`, the motor/transformer/switchgear assembly clears release; any breach fires `ERR_POWERBENCH_*`.
+
+### 6.6 `v3.6` ***Cellbench*** Second-Life Cell Grading & Containment Integer Proofs
+
+Every ***Cellbench*** (`LENS-ALPHA-CELLBENCH`) energy-storage batch validates strictly in 64-bit signed integer arithmetic across five unamendable safety, matching, and zero-landfill invariants:
+
+1. **Exact Integer State-of-Health (`SoH`) & Series IR-Spread Matching (`<= 500 bp`):** Given rated nominal capacity $C_{\text{rated}}$ ($\mathrm{mAh}$), `Iota`-measured discharge capacity $C_{\text{meas}}$ ($\mathrm{mAh}$), and minimum/maximum 4-wire internal resistance $R_{\min}, R_{\max}$ ($\mu\Omega$) across cells in a series string:
+   $$\text{SoH}_{\text{bp}} = \left\lfloor \frac{C_{\text{meas}} \times 10000}{C_{\text{rated}}} \right\rfloor \ge \begin{cases} 8000 & \text{(`Beta` EV traction)} \\ 6500 & \text{(`Upsilon` stationary)} \end{cases}, \qquad \Delta R_{\text{bp}} = \left\lfloor \frac{(R_{\max} - R_{\min}) \times 10000}{R_{\min}} \right\rfloor \le 500$$
+2. **Thermal Cutoff, HEPA Venting & Zero-Landfill Ceiling:**
+   $$T_{\text{cutoff}} \le 328150\,\mathrm{mK} \ (55.0^\circ\mathrm{C}), \qquad D_{\text{vent,pm25}} \le 15\,\mu\mathrm{g/m}^3, \qquad M_{\text{landfill}} = 0\,\mu\mathrm{g}$$
+   * **Worked Verification:** Second-life `LiFePO4` prismatic cells rated $C_{\text{rated}} = 100{,}000\,\mathrm{mAh}$ measure $C_{\text{meas}} = 76{,}000\,\mathrm{mAh}$ with $R_{\min} = 400\,\mu\Omega$ and $R_{\max} = 414\,\mu\Omega$:
+     $$\text{SoH}_{\text{bp}} = \left\lfloor \frac{76000 \times 10000}{100000} \right\rfloor = 7600\,\mathrm{bp} \ge 6500\,\mathrm{bp} \quad (\text{PASS: `Upsilon` stationary})$$
+     $$\Delta R_{\text{bp}} = \left\lfloor \frac{(414 - 400) \times 10000}{400} \right\rfloor = 350\,\mathrm{bp} \le 500\,\mathrm{bp} \quad (\text{PASS})$$
+   * Combined with `gluedOrPottedBatteryPackBanned == true`, `thermalRunawaySafeChemistryDefault == true`, `nmcInsideResidentialR0R1Banned == true`, `modality6CeramicThermalBarrierRequired == true`, `batteryLandfillMassUg == 0`, and `virginCellSynthesisHonestTier2Flag == true`, the pack clears commissioning; any breach halts with `ERR_CELLBENCH_*`.

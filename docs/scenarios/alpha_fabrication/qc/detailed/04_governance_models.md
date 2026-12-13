@@ -113,3 +113,16 @@ Chaque lot ***Powerbench*** (`LENS-ALPHA-POWERBENCH`) s'exécute strictement en 
    * **Vérification numérique :** Rebobinage d'un stator de traction électrique `Bêta` et jeux de barres de phase avec $M_{\text{recycled}} = 4{,}200{,}000\,\mathrm{mg}$ (`4,20 kg`) de fil recyclé `Mu`/`Thêta` sur $M_{\text{total}} = 5{,}000{,}000\,\mathrm{mg}$ (`5,00 kg`) :
      $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{4200000 \times 10000}{5000000} \right\rfloor = 8400\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{VALIDE})$$
    * Combiné à `toxicDielectricOilBanned == true`, `pottedUnserviceableCoilBanned == true`, `zeroSoftwareInTripPathVerified == true`, `iotaMinInsulationResistanceMohm == 250 >= 100`, `mechanicalRedLeverTripMaxMs == 4 <= 4`, `highVoltageBuddyLockoutMinStewards == 2` et `over1kvAndSinteredMagnetHonestTier2Flag == true`, l'ensemble est libéré au Grand Livre Thermodynamique ; tout écart déclenche `ERR_POWERBENCH_*`.
+
+### 5.6 Preuves exactes en entiers 64 bits de la `v3.6` ***Cellbench***
+
+Chaque lot de stockage ***Cellbench*** (`LENS-ALPHA-CELLBENCH`) s'exécute strictement en arithmétique entière signée 64 bits sur cinq verrous de tri, de confinement et de zéro enfouissement :
+
+1. **État de santé (`SoH`) entier exact et écart d'impédance en série (`<= 500 bp`) :** Soit la capacité nominale $C_{\text{rated}}$ ($\mathrm{mAh}$), la capacité mesurée par `Iota` $C_{\text{meas}}$ ($\mathrm{mAh}$) et les résistances internes 4 fils minimale/maximale $R_{\min}, R_{\max}$ ($\mu\Omega$) d'une chaîne série :
+   $$\text{SoH}_{\text{bp}} = \left\lfloor \frac{C_{\text{meas}} \times 10000}{C_{\text{rated}}} \right\rfloor \ge \begin{cases} 8000 & \text{(traction EV `Bêta`)} \\ 6500 & \text{(stationnaire `Upsilon`)} \end{cases}, \qquad \Delta R_{\text{bp}} = \left\lfloor \frac{(R_{\max} - R_{\min}) \times 10000}{R_{\min}} \right\rfloor \le 500$$
+2. **Coupure thermique, hotte HEPA et plafond zéro enfouissement :**
+   $$T_{\text{cutoff}} \le 328150\,\mathrm{mK} \ (55{,}0^\circ\mathrm{C}), \qquad D_{\text{vent,pm25}} \le 15\,\mu\mathrm{g/m}^3, \qquad M_{\text{landfill}} = 0\,\mu\mathrm{g}$$
+   * **Vérification numérique :** Des cellules prismatiques `LiFePO4` seconde vie de $C_{\text{rated}} = 100{,}000\,\mathrm{mAh}$ mesurent $C_{\text{meas}} = 76{,}000\,\mathrm{mAh}$ avec $R_{\min} = 400\,\mu\Omega$ et $R_{\max} = 414\,\mu\Omega$ :
+     $$\text{SoH}_{\text{bp}} = \left\lfloor \frac{76000 \times 10000}{100000} \right\rfloor = 7600\,\mathrm{bp} \ge 6500\,\mathrm{bp} \quad (\text{VALIDE : stationnaire `Upsilon`})$$
+     $$\Delta R_{\text{bp}} = \left\lfloor \frac{(414 - 400) \times 10000}{400} \right\rfloor = 350\,\mathrm{bp} \le 500\,\mathrm{bp} \quad (\text{VALIDE})$$
+   * Combiné à `gluedOrPottedBatteryPackBanned == true`, `thermalRunawaySafeChemistryDefault == true`, `nmcInsideResidentialR0R1Banned == true`, `modality6CeramicThermalBarrierRequired == true`, `batteryLandfillMassUg == 0` et `virginCellSynthesisHonestTier2Flag == true`, le bloc est validé au Grand Livre Thermodynamique ; tout écart déclenche `ERR_CELLBENCH_*`.

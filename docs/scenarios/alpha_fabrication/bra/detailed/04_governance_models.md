@@ -127,3 +127,16 @@ Todo lote da ***Powerbench*** (`LENS-ALPHA-POWERBENCH`) executa estritamente em 
    * **Verificação Prática:** Rebobinagem de estator de tração de triciclo elétrico `Beta` e barramentos de fase com $M_{\text{recycled}} = 4{,}200{,}000\,\mathrm{mg}$ (`4,20 kg`) de fio reciclado `Mu`/`Teta` num total de $M_{\text{total}} = 5{,}000{,}000\,\mathrm{mg}$ (`5,00 kg`):
      $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{4200000 \times 10000}{5000000} \right\rfloor = 8400\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{APROVADO})$$
    * Combinado com `toxicDielectricOilBanned == true`, `pottedUnserviceableCoilBanned == true`, `zeroSoftwareInTripPathVerified == true`, `iotaMinInsulationResistanceMohm == 250 >= 100`, `mechanicalRedLeverTripMaxMs == 4 <= 4`, `highVoltageBuddyLockoutMinStewards == 2` e `over1kvAndSinteredMagnetHonestTier2Flag == true`, o conjunto recebe liberação no Livro-Contábil; qualquer violação dispara `ERR_POWERBENCH_*`.
+
+### 6.6 Provas Exatas em Inteiros de 64 Bits da `v3.6` ***Cellbench***
+
+Todo lote de armazenamento da ***Cellbench*** (`LENS-ALPHA-CELLBENCH`) valida estritamente em inteiros assinados de 64 bits cinco invariantes de classificação, contenção e aterro zero:
+
+1. **Estado de Saúde (`SoH`) Inteiro Exato e Dispersão de Resistência Interna em Série (`<= 500 bp`):** Dados capacidade nominal $C_{\text{rated}}$ ($\mathrm{mAh}$), capacidade medida no `Iota` $C_{\text{meas}}$ ($\mathrm{mAh}$) e resistências internas 4-fios mínima e máxima $R_{\min}, R_{\max}$ ($\mu\Omega$) numa série:
+   $$\text{SoH}_{\text{bp}} = \left\lfloor \frac{C_{\text{meas}} \times 10000}{C_{\text{rated}}} \right\rfloor \ge \begin{cases} 8000 & \text{(tração EV `Beta`)} \\ 6500 & \text{(estacionário `Ípsilon`)} \end{cases}, \qquad \Delta R_{\text{bp}} = \left\lfloor \frac{(R_{\max} - R_{\min}) \times 10000}{R_{\min}} \right\rfloor \le 500$$
+2. **Corte Térmico, Exaustão HEPA e Teto de Aterro Zero:**
+   $$T_{\text{cutoff}} \le 328150\,\mathrm{mK} \ (55{,}0^\circ\mathrm{C}), \qquad D_{\text{vent,pm25}} \le 15\,\mu\mathrm{g/m}^3, \qquad M_{\text{landfill}} = 0\,\mu\mathrm{g}$$
+   * **Verificação Prática:** Células prismáticas `LiFePO4` de segunda vida nominais $C_{\text{rated}} = 100{,}000\,\mathrm{mAh}$ medem $C_{\text{meas}} = 76{,}000\,\mathrm{mAh}$ com $R_{\min} = 400\,\mu\Omega$ e $R_{\max} = 414\,\mu\Omega$:
+     $$\text{SoH}_{\text{bp}} = \left\lfloor \frac{76000 \times 10000}{100000} \right\rfloor = 7600\,\mathrm{bp} \ge 6500\,\mathrm{bp} \quad (\text{APROVADO: estacionário `Ípsilon`})$$
+     $$\Delta R_{\text{bp}} = \left\lfloor \frac{(414 - 400) \times 10000}{400} \right\rfloor = 350\,\mathrm{bp} \le 500\,\mathrm{bp} \quad (\text{APROVADO})$$
+   * Combinado com `gluedOrPottedBatteryPackBanned == true`, `thermalRunawaySafeChemistryDefault == true`, `nmcInsideResidentialR0R1Banned == true`, `modality6CeramicThermalBarrierRequired == true`, `batteryLandfillMassUg == 0` e `virginCellSynthesisHonestTier2Flag == true`, o pack recebe comissionamento no Livro-Contábil; qualquer violação dispara `ERR_CELLBENCH_*`.

@@ -43,9 +43,9 @@
       "col:critiqueId": "RT-TECH-03",
       "col:falsificationTestId": "FT-TECH-03",
       "col:severityBp": 9000,
-      "col:mitigatedCoverageBp": 9100,
-      "col:residualRiskBp": 900,
-      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO"],
+      "col:mitigatedCoverageBp": 9250,
+      "col:residualRiskBp": 750,
+      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO", "SCN-UPSILON"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-11", "BIOME-12"]
     },
     {
@@ -112,9 +112,9 @@
 * **Honest Admission:** Countless "smart village" aid deployments end up as graveyards of corroded solar controllers and dead tablets within `24` months because external engineers over-automated simple mechanical systems and left zero local repairability.
 * **`v3.5` Architectural Counter-Proof:**
   1. **Silent-By-Default & Hard Mechanical/Paper Fallbacks (`Iota` + `Xi` + `BIOME-11`):** Every life-support loop (`Gamma` hearth, `BIOME-08` gravity sand-dam & earth thermal mass, `Mu` UDDT, `BIOME-11` mechanical weir, `Iota` `300`-year rag-paper manuals/ledgers) **works `100%` with every computer unplugged**. Telemetry stays `94%` `DORMANT` and low-wattage (`<= 12 W` Stage I compute).
-  2. **Harsh-Climate Physical Hardening & *Circuitbench* / *Powerbench* Regeneration (`Alpha` + `Beta` + `Mu` + `Theta`):** `Scenario Alpha` pairs **`v3.6` *Circuitbench*** (`/l6/alpha/circuitbench`: `>= 200 um` hand-repairable PCBs, zero potted/DRM boards, `>= 20`-year socketed carriers with `IP65` conformal coating, `Mu` $\to$ `Iota` `>= 7,000 bp` salvage, `Theta` `C65500`/lead-free solder, `Rho` implant screening) with **`v3.6` *Powerbench*** (`/l6/alpha/powerbench`: `>= 7,000 bp` recycled copper winding for `Beta` EV traction motors & micro-hydro/wind alternators, zero-oil dry transformers, Modality 6 glazed porcelain insulators, `< 5 ms` zero-software mechanical Red-Lever switchgear, and `>= 100 MOhm` `Iota` Megger verification).
+  2. **Harsh-Climate Physical Hardening & Complete *Circuitbench* / *Powerbench* / *Cellbench* Triad (`Alpha` + `Beta` + `Mu` + `Theta` + `Upsilon`):** `Scenario Alpha` unites **`v3.6` *Circuitbench*** (`/l6/alpha/circuitbench`: `>= 200 um` hand-repairable PCBs, zero potted/DRM boards, `>= 20`-yr socketed carriers with `IP65` coating, `Mu` $\to$ `Iota` `>= 7,000 bp` salvage, `Rho` implant screening), **`v3.6` *Powerbench*** (`/l6/alpha/powerbench`: `>= 7,000 bp` recycled copper winding for `Beta` EV motors & micro-hydro/wind alternators, zero-oil dry transformers, Modality 6 porcelain insulators, `< 5 ms` zero-software mechanical Red-Lever switchgear), and **`v3.6` *Cellbench*** (`/l6/alpha/cellbench`: `Iota` 4-wire IR/SoH second-life cell grading `>= 8,000 bp` EV / `>= 6,500 bp` stationary, bolted compression packs with zero glue/potting, `LiFePO4`/`Na-ion` cold-climate default + residential NMC ban, Modality 6 ceramic barriers, non-chemical gravity/thermal pairing, and zero-landfill `Mu` black-mass recovery).
   3. **Zero Bus-Factor-1 (`Kappa` *Guildmark*):** No critical console or inverter may depend on a single technician; `Kappa` enforces `k >= 2` cross-trained local apprentices per critical subsystem before Stage 2 sign-off.
-* **Residual Risk & Honest Boundary (`900 bp`):** Pairing *Circuitbench* (`1,400 -> 1,100 bp`) and *Powerbench* (`1,100 -> 900 bp`) closes local repair and regeneration of both electronic boards and heavy electromechanical windings/switchgear, leaving electrochemical LiFePO4 battery cells (`10–15`-year life) and Tier-2 `> 1 kV` utility switchgear / sintered NdFeB magnets as the honest aging boundary requiring regional `BIOME-04` refurbishment guilds and phased replacement reserves.
+* **Residual Risk & Honest Boundary (`750 bp`):** Completing the electrical triad (*Circuitbench* `1,400 -> 1,100 bp`, *Powerbench* `1,100 -> 900 bp`, *Cellbench* `900 -> 750 bp`) closes local repair, rewinding, and second-life pack rebuilding, leaving an honest `750 bp` floor for century-scale physical wear and Tier-2 regional supply of virgin dry-room cell synthesis, `> 1 kV` utility breakers, and sintered NdFeB magnets.
 * **Executable Falsification Test (`FT-TECH-03`):** Unplug `100%` of `Zero`/`Layer 6` compute nodes across a simulated `BIOME-02`/`08`/`11` cluster for `14` continuous days while logging survival metrics. **Pass condition:** Potable water (`>= 25,000–40,000 mL/person/day`), passive shelter thermal envelopes, UDDT sanitation, `Gamma` cooking, and rag-paper `Iota` logging remain `100%` operational (`0` survival failures on compute blackout).
 
 ---

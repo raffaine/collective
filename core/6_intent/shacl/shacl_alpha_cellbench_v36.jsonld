@@ -1,0 +1,120 @@
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "alpha:shape.cellbench_energy_storage.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "alpha:CellbenchEnergyStoragePackLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-ALPHA-CELLBENCH"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/alpha/cellbench"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "tractionPackMinSohBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 8000,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "stationaryBankMinSohBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 6500,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "maxSeriesCellIrSpreadBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 500,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "gluedOrPottedBatteryPackBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "thermalRunawaySafeChemistryDefault",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "nmcInsideResidentialR0R1Banned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "modality6CeramicThermalBarrierRequired",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "packHardThermalCutoffMaxMk",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 313150,
+      "sh:maxInclusive": 328150,
+      "sh:minCount": 1,
+      "qudt:unit": "mK"
+    },
+    {
+      "sh:path": "teardownBenchVentMaxPm25UgM3",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 15,
+      "sh:minCount": 1,
+      "qudt:unit": "ug/m3"
+    },
+    {
+      "sh:path": "batteryLandfillMassUg",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "ug"
+    },
+    {
+      "sh:path": "nonChemicalStoragePairingEnabled",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "virginCellSynthesisHonestTier2Flag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

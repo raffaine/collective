@@ -226,3 +226,37 @@ Montée sur une baie isolée à tapis diélectrique près du tour à bobiner, de
 |  [TESTER <5ms] [SERRER BARRES]       |  [LANCER MEGGER] [SIGNER GRAND LIVRE] |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 9. Console hors ligne `v3.6` ***Cellbench*** (`/l6/alpha/cellbench`) — Tri de cellules, blocs boulonnés et confinement thermique
+
+Montée près de la table ignifuge sable/céramique, des baies de cyclage 4 fils `Iota`, de la hotte HEPA/charbon pour électrolytes et du gabarit de barres boulonnées `Thêta`, **`/l6/alpha/cellbench`** (`LENS-ALPHA-CELLBENCH`) complète la triade électrique (`Établi-Circuit` + `Powerbench` + `Cellbench`) 100 % hors ligne.
+
+### 9.1 Contrôles de baie cellules et ergonomie coupe-feu
+
+* **Tri et appariement de séries `Iota` :** Calcule le SoH entier (`bp`) et l'écart d'impédance en série (`<= 500 bp`), orientant automatiquement `>= 8 000 bp` vers `Bêta` EV, `6 500–7 999 bp` vers `Upsilon` stationnaire et `< 6 500 bp` vers la récupération de masse noire `Mu`.
+* **Porte chimie et confinement résidentiel :** Verrouille `LiFePO4` / `Na-ion` par défaut (résilience hivernale `-25 °C` au Québec `BIOME-10`/`11`) et bloque tout module NMC/NCA récupéré d'une affectation résidentielle `R0`/`R1` (`nmcInsideResidentialR0R1Banned == true`).
+* **Contrôle de couplage de la triade :** Vérifie les écrans céramiques Modalité 6, les barres boulonnées `Thêta` (zéro colle, **Loi 29**), le BMS ouvert ***Établi-Circuit*** (`<= 328 150 mK`) et le contacteur mécanique `< 5 ms` ***Powerbench***.
+
+### 9.2 Schéma de la console ***Cellbench***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/cellbench   [CAISSON FEU · HORS LIGNE]   [HOTTE PM2.5: 12 ug/m3]  |
++--------------------------------------+---------------------------------------+
+|  1. TRI IOTA 4 FILS & SOH            |  2. BLOC BOULONNE & CERAMIQUE MOD-6   |
+|  Chimie     : LiFePO4 / Na-ion   OK  |  Colle/Resine : INTERDITE (Loi 29)    |
+|  SoH Lot    : 7 600 bp (UPSILON) OK  |  Barres       : COMPRESSION Cu THETA  |
+|  Ecart IR   : 350 bp (<=500 bp)  OK  |  Ecran Therm. : CERAMIQUE/MICA MOD-6  |
+|  NMC R0/R1  : INTERDIT (CAISSON) OK  |  Coupure      : 328 150 mK (55,0C) OK |
+|  [DECHARGE SURE] [APPARIER SERIE]    |  [SERRER BARRE] [LIER BMS OUVERT]     |
++--------------------------------------+---------------------------------------+
+|  3. LIEN TRIADE & NON-CHIMIQUE       |  4. ZERO ENFOUISSEMENT MU & NIVEAU 2  |
+|  BMS Ouvert : ETABLI-CIRCUIT     OK  |  Enfouissement: 0 ug (VERROUILLE) OK  |
+|  Contacteur : POWERBENCH <5ms    OK  |  Voie <6500bp : MASSE NOIRE MU        |
+|  Non-Chim.  : GRAVITE + THERM.   OK  |  Cell. Vierges: DOMAINE REGIONAL N2   |
+|  Cibles: Beta EV | Upsilon | B10/11  |  Na-ion Hiver : -25C BIOME-10/11 OK   |
+|  [TESTER <5ms] [METTRE EN SERVICE]   |  [JOURNAL MU] [SIGNER GRAND LIVRE]    |
++--------------------------------------+---------------------------------------+
+```
