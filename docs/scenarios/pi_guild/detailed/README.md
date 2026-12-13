@@ -44,3 +44,15 @@ All six modules above are upgraded to **`v3.5`** to serve as the civic governanc
 * **Module 04:** Exact 64-bit integer $R_2$ utilization ceiling ($U_{\mathrm{R2,bp}} \ge 8{,}500\,\mathrm{bp} \implies$ horizontal `MeshGrowthBeacon`) & **Bicameral Subsidiarity Non-Interference Theorem** (Spatial Commons $\perp$ Craft Guild).
 * **Module 05:** Executable BPMN 2.0 XML `PiEnvelopingR2CivicCapacityAndEpsilonSyncProcess` (`col:zeroFloatVerified="true"`).
 * **Module 06:** 6-node `45 kW` Enveloping-$R_2$ civic allocation matrix, Québec cooperative federation carapace (`RLRQ c. C-67.2`, `RLRQ c. E-1.1.1`, `FUS` `art. 1270 C.c.Q.`), and 6 governance runbooks (`FED-01`..`FED-06`).
+
+---
+
+## 4. `v3.6` Lens Addition: ***Politeia*** Organic Ecological Civil Governance (`R3`–`R6`, `/l6/pi/politeia`)
+
+All six modules include the **`v3.6` *Politeia*** (`LENS-PI-POLITEIA`) civil-governance federation layer across `R3`–`R6` (`Horizons: Towns` & `Horizons: Earth`):
+* **Module 01:** `PoliteiaOrganicCivicFederationLedgerV50` + closed W3C `SHACL` contract [shacl_pi_politeia_v36.jsonld](../../../../core/6_intent/shacl/shacl_pi_politeia_v36.jsonld) locking organic `R3` watershed / `R4` bioregion stimulation (non-coercive), `R5` geological boundaries, and `R6` as the sole pre-existing planetary ring.
+* **Module 02:** Zero-float `@vocab: null` `PoliteiaOrganicFederationCharterIntent` and `PoliteiaDelegateMandateRotationIntent`.
+* **Module 03:** Offline E-Ink/HTML5 ***Politeia*** Civic Federation Board (`/l6/pi/politeia`) wireframe.
+* **Module 04:** Exact 64-bit integer Anti-Hegemony (`<= 1,500 bp`) & Imperative Mandate (`<= 180 d`) subsidiarity theorems + clean separation from `Pi + Epsilon` Production Guilds.
+* **Module 05:** Executable BPMN 2.0 XML `PiPoliteiaOrganicCivicFederationProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Cross-border civil-association Layer 7 compliance matrix (`MROSC` / *Loi sur les coopératives* / *CNCA* / *FARA*) & `POL-01`..`POL-04` runbooks.

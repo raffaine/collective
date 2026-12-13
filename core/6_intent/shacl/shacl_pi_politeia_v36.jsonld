@@ -1,0 +1,132 @@
+{
+  "@context": {
+    "@vocab": null,
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "pi:shape.politeia_organic_civic_federation.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "pi:PoliteiaOrganicCivicFederationLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-PI-POLITEIA"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/pi/politeia"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "organicEcologicalFormationFromR3Up",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "fixedPoliticalBorderMirroringBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "r3WatershedAlignmentStimulatedNotForced",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "r4BioregionAlignmentStimulatedNotForced",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "r5PlanetaryGeologicalBoundaryAligned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "r6SolePreExistingPlanetaryRingVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "localSurvivalFloorOverrideBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "delegateTermMaxDays",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 180,
+      "sh:minCount": 1,
+      "qudt:unit": "d"
+    },
+    {
+      "sh:path": "consecutiveDelegateReelectionBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "singleClusterMaxShareBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 1500,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "stateSovereigntyImpersonationBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "crossBorderBallotR0PiiBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "B"
+    },
+    {
+      "sh:path": "secretExecutiveBackroomBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "biome12FpicVetoPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "stateAssociationRestrictionHonestResidualFlag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

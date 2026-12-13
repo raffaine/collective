@@ -45,3 +45,15 @@ Les six modules ci-dessus sont portés à la version **`v3.5`** comme pierre ang
 * **Module 04 :** Plafond entier exact 64 bits d'utilisation $R_2$ ($U_{\mathrm{R2,bp}} \ge 8\,500\,\mathrm{bp} \implies$ balise horizontale `MeshGrowthBeacon`) et **Théorème de Non-Ingérence de la Subsidiarité Bicamérale** (Commun Spatial $\perp$ Guilde de Métier).
 * **Module 05 :** Flux BPMN 2.0 XML exécutable `PiEnvelopingR2CivicCapacityAndEpsilonSyncProcess` (`col:zeroFloatVerified="true"`).
 * **Module 06 :** Matrice civique $R_2$ à 6 nœuds (`45 kW`), carapace québécoise de fédération coopérative (`RLRQ c. C-67.2`, `RLRQ c. E-1.1.1`, `FUS` `art. 1270 C.c.Q.`) et 6 manuels de gouvernance (`FED-01`..`FED-06`).
+
+---
+
+## 4. Ajout de la Lentille `v3.6` : ***Politeia*** — Gouvernance Civique Écologique Organique (`R3`–`R6`, `/l6/pi/politeia`)
+
+Les six modules intègrent la couche **`v3.6` *Politeia*** (`LENS-PI-POLITEIA`) de gouvernance civique fédérée en `R3`–`R6` (*Villes d'Horizons* et *Terre d'Horizons*) :
+* **Module 01 :** `PoliteiaOrganicCivicFederationLedgerV50` au *Grand Livre Thermodynamique* + forme W3C `SHACL` fermée [shacl_pi_politeia_v36.jsonld](../../../../../core/6_intent/shacl/shacl_pi_politeia_v36.jsonld) verrouillant la stimulation non coercitive des bassins (`R3`) et biorégions (`R4`), les frontières géologiques (`R5`) et `R6` comme seul anneau préexistant.
+* **Module 02 :** Intentions entières `@vocab: null` `PoliteiaOrganicFederationCharterIntent` et `PoliteiaDelegateMandateRotationIntent`.
+* **Module 03 :** Tableau E-Ink/HTML5 hors ligne ***Politeia*** (`/l6/pi/politeia`).
+* **Module 04 :** Théorèmes entiers Anti-Hégémonie (`<= 1 500 bp`), Mandat Impératif (`<= 180 j`) et séparation franche avec les Guildes de Production `Pi + Epsilon`.
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `PiPoliteiaOrganicCivicFederationProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Interface associative Couche 7 (*Loi sur les coopératives* `RLRQ c. C-67.2`, `LCSA`/`CNCA`, *Loi 25*, `MROSC`, `FARA`) et manuels `POL-01`..`POL-04`.

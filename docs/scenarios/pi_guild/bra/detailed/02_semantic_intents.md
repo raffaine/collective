@@ -462,3 +462,75 @@ Todas as cargas úteis `v3.5` de alocação multicapacidade $R_2$ e sincronismo 
   "transportMassMg": 84000000
 }
 ```
+
+---
+
+## 6. Intenções `v3.6` da ***Politeia*** — Federação Ecológica Orgânica (`LENS-PI-POLITEIA`, `/l6/pi/politeia`)
+
+### 6.1 `PoliteiaOrganicFederationCharterIntent` (`@vocab: null`, Zero Floats)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "pi:intentId",
+    "intentType": "pi:intentType",
+    "lensId": "pi:lensId",
+    "targetEcologicalRing": "pi:targetEcologicalRing",
+    "ecologicalAffinityBasis": "pi:ecologicalAffinityBasis",
+    "organicEcologicalFormationFromR3Up": { "@id": "pi:organicEcologicalFormationFromR3Up", "@type": "xsd:boolean" },
+    "fixedPoliticalBorderMirroringBanned": { "@id": "pi:fixedPoliticalBorderMirroringBanned", "@type": "xsd:boolean" },
+    "ecologicalAlignmentStimulatedNotForced": { "@id": "pi:ecologicalAlignmentStimulatedNotForced", "@type": "xsd:boolean" },
+    "participatingLocalAgorasCount": { "@id": "pi:participatingLocalAgorasCount", "@type": "xsd:integer" },
+    "singleClusterMaxShareBp": { "@id": "pi:singleClusterMaxShareBp", "@type": "xsd:integer" },
+    "localSurvivalFloorOverrideBanned": { "@id": "pi:localSurvivalFloorOverrideBanned", "@type": "xsd:boolean" },
+    "stateSovereigntyImpersonationBanned": { "@id": "pi:stateSovereigntyImpersonationBanned", "@type": "xsd:boolean" },
+    "productionGuildLaborDelegatedToPiEpsilon": { "@id": "pi:productionGuildLaborDelegatedToPiEpsilon", "@type": "xsd:boolean" }
+  },
+  "intentId": "urn:uuid:a8360110-7b12-4c9a-9101-770011223311",
+  "intentType": "PoliteiaOrganicFederationCharterIntent",
+  "lensId": "LENS-PI-POLITEIA",
+  "targetEcologicalRing": "R3_SHARED_WATERSHED_ORGANIC_STIMULATED",
+  "ecologicalAffinityBasis": "BACIA_ALTO_TIETE_PIRACICABA_INTERMUNICIPAL",
+  "organicEcologicalFormationFromR3Up": true,
+  "fixedPoliticalBorderMirroringBanned": true,
+  "ecologicalAlignmentStimulatedNotForced": true,
+  "participatingLocalAgorasCount": 14,
+  "singleClusterMaxShareBp": 1200,
+  "localSurvivalFloorOverrideBanned": true,
+  "stateSovereigntyImpersonationBanned": true,
+  "productionGuildLaborDelegatedToPiEpsilon": true
+}
+```
+
+### 6.2 `PoliteiaDelegateMandateRotationIntent` (`@vocab: null`, Zero Floats)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "pi:intentId",
+    "intentType": "pi:intentType",
+    "lensId": "pi:lensId",
+    "federationRingScope": "pi:federationRingScope",
+    "delegateTermMaxDays": { "@id": "pi:delegateTermMaxDays", "@type": "xsd:integer" },
+    "consecutiveDelegateReelectionBanned": { "@id": "pi:consecutiveDelegateReelectionBanned", "@type": "xsd:boolean" },
+    "instantHomeAgoraRecallEnabled": { "@id": "pi:instantHomeAgoraRecallEnabled", "@type": "xsd:boolean" },
+    "crossBorderBallotR0PiiBytes": { "@id": "pi:crossBorderBallotR0PiiBytes", "@type": "xsd:integer" },
+    "secretExecutiveBackroomBanned": { "@id": "pi:secretExecutiveBackroomBanned", "@type": "xsd:boolean" },
+    "biome12FpicVetoPreserved": { "@id": "pi:biome12FpicVetoPreserved", "@type": "xsd:boolean" }
+  },
+  "intentId": "urn:uuid:a8360110-7b12-4c9a-9102-770011223312",
+  "intentType": "PoliteiaDelegateMandateRotationIntent",
+  "lensId": "LENS-PI-POLITEIA",
+  "federationRingScope": "R4_NATURAL_BIOREGION_TO_R6_PLANETARY_COMMONS",
+  "delegateTermMaxDays": 180,
+  "consecutiveDelegateReelectionBanned": true,
+  "instantHomeAgoraRecallEnabled": true,
+  "crossBorderBallotR0PiiBytes": 0,
+  "secretExecutiveBackroomBanned": true,
+  "biome12FpicVetoPreserved": true
+}
+```

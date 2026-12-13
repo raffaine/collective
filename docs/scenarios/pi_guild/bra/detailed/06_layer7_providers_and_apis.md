@@ -107,3 +107,21 @@ Ao lado do arcabouço brasileiro (`Lei nº 5.764/1971`, `Lei nº 12.690/2012`, `
 6. **`FED-06` — Divergência Filosófica Dentro de uma Guilda de Ofício (Bifurcação Policêntrica Serena):**
    * *Gatilho:* Dois grupos de uma oficina divergem irreconciliavelmente sobre rumo técnico ou rotina (ex.: marcenaria manual tradicional vs. produção em lote CNC).
    * *Resposta Determinística:* Honrar `polycentricForkFreedomPreserved == true` sem estigma nem confisco: aplicar o protocolo inteiro sem inveja de fissão do `Cenário Psi` caso haja ferramentas a partilhar, registrar uma guilda irmã horizontal em `Scenario Pi` e deixar o `Cenário Epsilon` (*Égide*) ajustar carapaças paralelas limpas para que ambas as linhagens floresçam em `BCC`.
+
+---
+
+## 8. Interface Civil de Camada 7 e Manuais `v3.6` da ***Politeia*** (`POL-01`..`POL-04`)
+
+Como anéis ecológicos orgânicos (`R3` bacia, `R4` biorregião, `R5` bacia geológica, `R6` planeta) atravessam naturalmente divisas municipais, estaduais e nacionais da Camada 7, a ***Politeia*** atua em par com **`Cenário Epsilon` (*Égide*)** e **`Cenário Beta` (*Xênia*)** permanecendo 100% lícita como associação civil voluntária (`stateSovereigntyImpersonationBanned == true`):
+
+| Jurisdição / Escala | Carapaça Civil Lícita de Camada 7 (via *Épsilon*) | Fronteira Constitucional |
+| :--- | :--- | :--- |
+| **Brasil (`MROSC` / Federações Cooperativas)** | *Marco Regulatório das OSCs* (`Lei 13.019/2014`), *Federação/Confederação de Cooperativas* (`Lei 5.764/1971 Art. 8–9`), *Associação Civil* (`CC Art. 53`) | Associação civil voluntária; zero poder tributário/policial; `LGPD` `0 B` de PII em votações. |
+| **Quebec e Canadá** | *Fédération de coopératives* (`RLRQ c. C-67.2`), *Canada Not-for-profit Corporations Act* (`CNCA`), *Loi sur la transparence et l'éthique en matière de lobbyisme* | Transparência pública plena; *Loi 25* `0 B` de PII transfronteiriço; zero tributação paralela. |
+| **Transnacional (*Horizons: Terra* `R5`–`R6`)** | Pactos civis de solidariedade entre OSCs e cooperativas (`FARA` / declarações estrangeiras aplicáveis) | Risco residual honesto Tier-2 (`stateAssociationRestrictionHonestResidualFlag == true`) caso estados soberanos restrinjam coordenação cívica externa. |
+
+### Quatro Manuais Operacionais da ***Politeia*** (`POL-01`..`POL-04`)
+1. **`POL-01` — Anel Orgânico de Bacia Cruza Dois Municípios ou Estados:** *Épsilon* mantém registros civis regulares em ambos os lados da divisa sem forçar a quebra da bacia `R3` por limites políticos arbitrários; *Beta* ***Xênia*** conduz qualquer fluxo físico ou energético.
+2. **`POL-02` — Polo Metropolitano Tenta Dominar Nós Rurais a Montante da Bacia:** `singleClusterMaxShareBp <= 1500` limita automaticamente o polo urbano a `<= 15%`, impedindo maiorias metropolitanas de sobrepor a proteção de nascentes ou vetos `CLPI` (`BIOME-12`).
+3. **`POL-03` — Grupo Tenta Impor Fronteiras Biorregionais Rígidas a Cidades Dissidentes:** Rejeitado por `r3WatershedAlignmentStimulatedNotForced == true` e `r4BioregionAlignmentStimulatedNotForced == true`; o alinhamento ecológico é estimulado por afinidade real, nunca imposto.
+4. **`POL-04` — Assembleia Cívica Tenta Contornar Lei Trabalhista ou Sindical de uma Guilda:** Bloqueado; a ***Politeia*** limita-se à governança cívica e encaminha salário mínimo, certificações obrigatórias e interface sindical à carapaça dedicada **`Pi + Epsilon` de Guildas de Produção**.

@@ -186,3 +186,32 @@ Accessible hors ligne sur les panneaux E-Ink communautaires et tablettes locales
 | [ PROPOSER DIFF R2 ] [ EMETTRE BALISE ] [ SYNCHRONISER CARAPACE EGIDE ]      |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. Lentille `v3.6` : ***Politeia*** — Tableau de Gouvernance Civique Écologique (`LENS-PI-POLITEIA`, `/l6/pi/politeia`)
+
+Adossé à *Agora* (`LENS-PI-08`) pour les conseils civiques fédérés `R3`–`R6` (*Villes d'Horizons* et *Terre d'Horizons*), **`/l6/pi/politeia`** affiche des anneaux écologiques organiques vivants plutôt que des frontières politiques figées, tout en confiant les obligations de travail et syndicales des Guildes de Production à la carapace `Pi + Epsilon` :
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-POLITEIA] POLITEIA — GOUVERNANCE CIVIQUE ECOLOGIQUE (/l6/pi/politeia)
+| Formation : ORGANIQUE PAR LE BAS (Calque Frontieres Politiques Fixes : OFF)  |
++------------------------------------------------------------------------------+
+| GRADIENT ECOLOGIQUE (R3-R5 Organiques | R6 Seul Anneau Preexistant) :        |
+|  [R3] Bassin Versant (Stimule, Non Impose)    : 14 Agoras (Intermunicipal)   |
+|  [R4] Bioregion Naturelle (Stimulee, Libre)   : St-Laurent / Appalaches      |
+|  [R5] Frontiere Geologique Planetaire         : Ligne de Partage / Bassin    |
+|  [R6] Seul Anneau Preexistant (Planete)       : Actif (1 Planete Partagee)   |
++------------------------------------------------------------------------------+
+| INVARIANTS CIVIQUES CONSTITUTIONNELS (Pre-Vol SHACL Ferme) :                 |
+|  • Supplantation Plancher R0-R2 : BANNIE (Subsidiarite Stricte)              |
+|  • Delegues Revocables          : Max 180 j | 0 Reelections Consecutives     |
+|  • Plafond Anti-Hegemonie       : Pole Max = 1 200 bp (<= 1 500 bp)          |
+|  • Zero Usurpation d'Etat       : Assoc. Civile Volontaire (0 Taxe/Police)   |
+|  • Transparence et Vie Privee   : 0 Coulisses Secretes | 0 B PII Loi 25      |
+|  • Ancestralite et Guildes      : Veto CLPE ON | Travail -> Carapace Pi+Eps. |
++------------------------------------------------------------------------------+
+| [ COSIGNER CHARTE ] [ REVOQUER DELEGUE ] [ APERCU OASIS 10k ] [ PSI ]        |
++------------------------------------------------------------------------------+
+```

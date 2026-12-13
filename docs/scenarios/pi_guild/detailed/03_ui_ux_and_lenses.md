@@ -185,3 +185,32 @@ Available offline on Guild Hall E-Ink boards and steward slates, **`/l6/pi/r2-ca
 | [ PROPOSE R2 SLOT DIFF ] [ EMIT GROWTH BEACON ] [ SYNC AEGIS CARAPACE ]      |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. `v3.6` Lens: ***Politeia*** — Organic Ecological Civil Governance Board (`LENS-PI-POLITEIA`, `/l6/pi/politeia`)
+
+Built atop `Agora` (`LENS-PI-08`) for `R3`–`R6` federated civic councils (`Horizons: Towns` & `Horizons: Earth`), **`/l6/pi/politeia`** renders live organic ecological rings rather than static legacy political borders, keeping pure civil governance cleanly separated from `Pi + Epsilon` Production Guild labor carapaces:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-POLITEIA] POLITEIA — ORGANIC ECOLOGICAL CIVIL GOVERNANCE (/politeia)|
+| Formation: BOTTOM-UP ORGANIC (Fixed Legacy Political Border Mirroring: OFF)  |
++------------------------------------------------------------------------------+
+| ECOLOGICAL RING GRADIENT (R3-R5 Organic Emergence | R6 Sole Pre-Existing):   |
+|  [R3] Shared Watershed (Stimulated, Not Forced) : 14 Agoras (Cross-Munic.)   |
+|  [R4] Natural Bioregion (Stimulated, Not Forced): Mata Atlantica / St-Laur.  |
+|  [R5] Planetary Geological Boundary             : Continental Divide / Basin |
+|  [R6] Sole Pre-Existing Ring (Shared Planet)    : Active (No Exit From Earth)|
++------------------------------------------------------------------------------+
+| CONSTITUTIONAL CIVIL-GOVERNANCE INVARIANTS (Closed SHACL Pre-Flight):        |
+|  • Local R0-R2 Floor Override : BANNED (Strict Bottom-Up Subsidiarity)       |
+|  • Recallable Delegates       : 180 d Max Term | 0 Consecutive Dynasties     |
+|  • Anti-Hegemony Metro Cap    : Max Cluster Share = 1,200 bp (<= 1,500 bp)   |
+|  • Zero State Impersonation   : Voluntary Civil Assoc. (0 Tax / 0 Police)    |
+|  • Open Deliberation & Privacy: 0 Secret Backrooms | 0 B R0 Ballot PII       |
+|  • Ancestral & Guild Boundary : BIOME-12 FPIC Veto ON | Labor -> Pi+Epsilon  |
++------------------------------------------------------------------------------+
+| [ CO-SIGN CHARTER DIFF ] [ RECALL DELEGATE ] [ INSPECT OASIS 10k ] [ PSI ]   |
++------------------------------------------------------------------------------+
+```

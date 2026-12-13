@@ -91,3 +91,17 @@ To prevent a multi-capacity campus from degenerating into either a central plann
 1. **Spatial Commons Chamber (`Outer Physical Boundary`):** Votes under $V_i(t) = 1 + R_i(t)$ strictly on shared physical envelopes (`mW`, `cB` acoustic windows, `mK` exhaust, `mm2` floor allocation, watershed $F_{\mathrm{eco}}$, and `B_baseline`). It holds **zero authority** to dictate internal recipes, software choices, or craft schedules inside a compliant production node (`guildAutonomyWithinEnvelopingR2Preserved == true`).
 2. **Non-Spatial Production Node (`Inner Craft Sovereignty`):** Self-governs its tooling, `Scenario Kappa` apprenticeships, quality checks, and `Scenario Sigma` pacing autonomously while respecting its leased envelope.
 3. **`Pi` $\leftrightarrow$ `Epsilon` (*Aegis*) Fluid Insulation:** When external regulators or banks require named officers for a cooperative shell (`SHELL-01`..`07`), `Scenario Epsilon` registers a **rotating statutory liaison (`<= 12 months` term)** whose external signature power is strictly bound to ratified `Agora` Semantic Diffs (`internalCivicFluidityShieldedFromCorporateRigidity == true`), preserving frictionless polycentric fork rights (`polycentricForkFreedomPreserved == true`).
+
+---
+
+## 6. `v3.6` ***Politeia*** Organic Ecological Formation & Anti-Hegemony Governance Theorems (`R3`–`R6`)
+
+1. **Organic Ecological Gradient Theorem (Stimulated, Not Coerced):**
+   - `R3`–`R5` are **never** pre-carved administrative boxes mirroring legacy counties, states, or nation-states (`fixedPoliticalBorderMirroringBanned == true`). Communities self-assemble bottom-up across political lines, while `col-commonsd` *stimulates* (never enforces) **`R3` clustering along shared watersheds** (hydrological survival interdependence) and **`R4` clustering along shared natural bioregions** (shared climate, flora, soil, and lived experience).
+   - **`R5`** reflects **planetary geological boundaries** (continental plates, mountain divides, ocean basins), and **`R6` is the sole pre-existing ring** because humanity already shares one finite planet (`r6SolePreExistingPlanetaryRingVerified == true`).
+2. **Exact Integer Anti-Hegemony & Imperative Mandate Bound:**
+   For any federated civic council of $K$ participating local *Agoras* grouped into metro or regional clusters $c \in \mathcal{C}$, delegate weight $w_c$ is strictly bounded in 64-bit integer basis points:
+   $$w_{c,\mathrm{bp}} = \left\lfloor \frac{10{,}000 \cdot d_c}{\sum_{j \in \mathcal{C}} d_j} \right\rfloor \le 1{,}500\,\mathrm{bp}\quad (15.0\%), \qquad T_{\mathrm{delegate}} \le 180\,\mathrm{d}$$
+   with zero consecutive re-election dynasties (`consecutiveDelegateReelectionBanned == true`), instant recall by the sending local *Agora*, and an absolute veto over any resolution attempting to breach local `R0`–`R2` survival floors (`localSurvivalFloorOverrideBanned == true`) or `BIOME-12` `FPIC` consent (`biome12FpicVetoPreserved == true`).
+3. **Clean Constitutional Split — Civil Governance vs. Production Guilds:**
+   ***Politeia*** governs shared ecological ceilings, watershed/bioregional solidarity charters, and *Scenario Psi* dispute routing—explicitly abstaining from regulated Production Guild labor formalization, minimum-wage/union interfacing, and trade licensing, which belong strictly to the paired **`Pi + Epsilon` Production Guilds** carapace.

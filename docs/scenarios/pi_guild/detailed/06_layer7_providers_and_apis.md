@@ -107,3 +107,21 @@ Paired with US (`UUNAA`/`Subchapter T`/`CLT`) and Brazil (`Lei 5.764/1971`/`Lei 
 6. **`FED-06` — Philosophical Split Inside a Craft Guild (Graceful Polycentric Fork):**
    * *Trigger:* Two groups within a workshop disagree irreconcilably on craft direction or schedule (e.g., traditional hand-tools vs. automated CNC batching).
    * *Deterministic Response:* Honor `polycentricForkFreedomPreserved == true` with zero stigma or asset confiscation: invoke `Scenario Psi`'s integer envy-free fission protocol if shared tooling must be divided, charter a horizontal sister guild inside `Scenario Pi`, and let `Scenario Epsilon` (*Aegis*) register clean parallel operating shells so both lineages flourish and remain peered via `BCC`.
+
+---
+
+## 8. `v3.6` ***Politeia*** Cross-Border Civil Association Layer 7 Interface & Runbooks (`POL-01`..`POL-04`)
+
+Because organic ecological rings (`R3` watershed, `R4` bioregion, `R5` geological basin, `R6` planet) routinely straddle legacy Layer 7 municipal, state, provincial, and national borders, ***Politeia*** pairs with **`Scenario Epsilon` (*Aegis*)** and **`Scenario Beta` (*Xenia*)** to stay 100% lawful as a voluntary civil federation (`stateSovereigntyImpersonationBanned == true`):
+
+| Jurisdiction / Scale | Lawful Layer 7 Civil Federation Carapace (`Epsilon` Bridged) | Constitutional Boundary |
+| :--- | :--- | :--- |
+| **Brazil (`MROSC` / Cooperative Federations)** | *Marco Regulatório das OSCs* (`Lei 13.019/2014`), *Federação/Confederação de Cooperativas* (`Lei 5.764/1971 Art. 8–9`), *Associação Civil* (`CC Art. 53`) | Voluntary civil association only; zero municipal/state sovereign power; `LGPD` `0 B` ballot PII. |
+| **Québec & Canada** | *Fédération de coopératives* (`RLRQ c. C-67.2`), *Canada Not-for-profit Corporations Act* (`CNCA`), *Loi sur la transparence et l'éthique en matière de lobbyisme* | Full public registry transparency; *Loi 25* `0 B` cross-border ballot PII; zero shadow taxation. |
+| **Cross-Country (`Horizons: Earth` `R5`–`R6`)** | Reciprocal civil NGO / inter-cooperative solidarity pacts (`FARA` / foreign-association disclosure where applicable) | Honest Tier-2 residual risk (`stateAssociationRestrictionHonestResidualFlag == true`) when sovereign states outlaw foreign civic coordination. |
+
+### Four Operational ***Politeia*** Runbooks (`POL-01`..`POL-04`)
+1. **`POL-01` — Organic Watershed Ring Crosses Two Legacy Municipalities or States:** *Epsilon* maintains compliant civil-association disclosures on both sides of the legacy border without forcing the `R3` watershed council to split along arbitrary political lines; *Beta* ***Xenia*** handles any physical goods/energy crossing.
+2. **`POL-02` — Dense Metro Cluster Attempts to Outvote Rural Upstream Watershed Nodes:** `singleClusterMaxShareBp <= 1500` caps the metro cluster automatically at `<= 15%`, preventing downstream urban majorities from overriding upstream watershed stewardship or `BIOME-12` `FPIC` vetoes.
+3. **`POL-03` — Group Attempts to Force Rigid Bioregional Boundaries on Dissenting Towns:** Rejected by `r3WatershedAlignmentStimulatedNotForced == true` / `r4BioregionAlignmentStimulatedNotForced == true`; ecological alignment is encouraged through real hydrological and bioregional beacons, never imposed by coercion.
+4. **`POL-04` — Civic Assembly Tries to Override Regulated Labor or Union Law Inside a Guild:** Blocked cleanly; ***Politeia*** handles civil/ecological governance only and hands any regulated work, minimum-wage, certification, or union-interfacing question to the paired **`Pi + Epsilon` Production Guilds** carapace.

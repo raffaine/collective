@@ -185,3 +185,32 @@ Disponível offline em quadros E-Ink comunitários e tablets locais de guardiõe
 | [ PROPOR DIFF DE SLOT R2 ] [ EMITIR FAROL ] [ SINCRONIZAR CARAPACA EGIDE ]   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. Lente `v3.6`: ***Politeia*** — Painel de Governança Cívica Ecológica Orgânica (`LENS-PI-POLITEIA`, `/l6/pi/politeia`)
+
+Construída sobre a *Ágora* (`LENS-PI-08`) para conselhos cívicos federados em `R3`–`R6` (*Horizons: Cidades* e *Horizons: Terra*), a tela **`/l6/pi/politeia`** exibe anéis ecológicos orgânicos vivos em vez de fronteiras políticas fixas, mantendo a governança cívica separada da formalização trabalhista de Guildas de Produção (`Pi + Epsilon`):
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-POLITEIA] POLITEIA — GOVERNANCA CIVICA ECOLOGICA (/l6/pi/politeia)  |
+| Formacao: ORGANICA DE BAIXO PARA CIMA (Espelhar Fronteiras Politicas: OFF)   |
++------------------------------------------------------------------------------+
+| GRADIENTE DE ANEIS ECOLOGICOS (R3-R5 Organicos | R6 Unico Pre-Existente):    |
+|  [R3] Bacia Hidrografica (Estimulada, Nao Imposta) : 14 Agoras (Intermunic.) |
+|  [R4] Biorregiao Natural (Estimulada, Nao Imposta) : Mata Atlantica / Cerrado|
+|  [R5] Fronteira Geologica Planetaria               : Bacia / Divisor Cont.   |
+|  [R6] Unico Anel Pre-Existente (Planeta Comum)     : Ativo (1 Planeta Unico) |
++------------------------------------------------------------------------------+
+| INVARIANTES CIVICAS CONSTITUCIONAIS (Pre-Voo SHACL Fechado):                 |
+|  • Sobreposicao de Piso R0-R2  : VEDADA (Subsidiariedade Estrita)            |
+|  • Delegados Revogaveis        : Max 180 d | 0 Reeleicoes Consecutivas       |
+|  • Teto Anti-Hegemonia Metrop. : Polo Maximo = 1.200 bp (<= 1.500 bp)        |
+|  • Zero Usurpacao Estatal      : Associacao Civil Voluntaria (0 Imposto)     |
+|  • Deliberacao Aberta e Sigilo : 0 Bastidores Secretos | 0 B PII em Votos    |
+|  • Ancestralidade e Guildas    : Veto CLPI ON | Trabalho -> Carapaca Pi+Eps. |
++------------------------------------------------------------------------------+
+| [ CO-ASSINAR CARTA ] [ REVOGAR DELEGADO ] [ PREVIA OASIS 10k ] [ PSI ]       |
++------------------------------------------------------------------------------+
+```

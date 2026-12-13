@@ -201,3 +201,37 @@ flowchart TD
   <bpmn:sequenceFlow id="Flow_P7_End" sourceRef="Task_SyncEpsilonAegisCarapace" targetRef="End_R2CivicCapacityBalanced"/>
 </bpmn:process>
 ```
+
+---
+
+## 6. Flux `v3.6` de ***Politeia*** — Fédération Civique Écologique Organique (`PiPoliteiaOrganicCivicFederationProcess`)
+
+```mermaid
+flowchart TD
+    A["Agoras Locales Proposent une Charte Organique R3-R6"] --> B{"Portail Ecologique et Subsidiarite\nZero Calque Politique Fixe | R3/R4 Stimules Non Imposes\nZero Supplantation R0-R2 | Zero Usurpation d'Etat"}
+    B -- "Violation" --> C["Rejeter la Charte\n(ERR_POLITEIA_ORGANIC_ECOLOGICAL_FORMATION_REQUIRED / STATE_IMPERSONATION_BANNED)"]
+    B -- "Valide" --> D{"Controle Delegues et Anti-Hegemonie\nMandat <= 180 j | 0 Dynasties | Pole <= 1 500 bp\n0 B PII Loi 25 | 0 Coulisses Secretes | CLPE OK"}
+    D -- "Violation" --> E["Rejeter Capture ou Fuite PII\n(ERR_POLITEIA_CLUSTER_HEGEMONY_EXCEEDED / BALLOT_PII_LEAK)"]
+    D -- "Valide" --> F["Couvrir les Frontieres L7 Traversees via Association Civile Epsilon\n&amp; Diriger Travail/Syndicats des Guildes vers Pi+Epsilon"]
+    F --> G["Publier Resolution Politeia Ouverte et Preuve Oasis 10 000 Ticks"]
+```
+
+```xml
+<bpmn:process id="PiPoliteiaOrganicCivicFederationProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_PoliteiaCharter" name="Recevoir PoliteiaOrganicFederationCharterIntent ou PoliteiaDelegateMandateRotationIntent"/>
+  <bpmn:serviceTask id="Task_VerifyOrganicEcologicalFormation" name="Verifier organicEcologicalFormationFromR3Up == true, fixedPoliticalBorderMirroringBanned == true, R3 Bassin et R4 Bioregion Stimules, R5 Geologique et R6 Seul Anneau Preexistant"/>
+  <bpmn:exclusiveGateway id="Gw_PoliteiaSubsidiarityAndAntiHegemony" name="Verifier Plancher Local Protege, Delegue &lt;= 180 j, Pole &lt;= 1 500 bp, 0 B PII, 0 Usurpation d'Etat et CLPE?"/>
+  <bpmn:serviceTask id="Task_RejectPoliteiaViolation" name="Rejeter Violation (ERR_POLITEIA_ORGANIC_ECOLOGICAL_FORMATION_REQUIRED / ERR_POLITEIA_CLUSTER_HEGEMONY_EXCEEDED / ERR_POLITEIA_BALLOT_PII_LEAK)"/>
+  <bpmn:serviceTask id="Task_BridgeEpsilonCivilAssociationAndPublish" name="Couvrir Frontieres Politiques L7 Traversees via Association Civile Volontaire Epsilon, Confier Travail Productif a Pi+Epsilon et Publier Resolution Signee"/>
+  <bpmn:endEvent id="End_PoliteiaRatified" name="Resolution Civique Organique Politeia Ratifiee Sans Usurpation d'Etat"/>
+  <bpmn:sequenceFlow id="Flow_Pol1" sourceRef="Start_PoliteiaCharter" targetRef="Task_VerifyOrganicEcologicalFormation"/>
+  <bpmn:sequenceFlow id="Flow_Pol2" sourceRef="Task_VerifyOrganicEcologicalFormation" targetRef="Gw_PoliteiaSubsidiarityAndAntiHegemony"/>
+  <bpmn:sequenceFlow id="Flow_Pol3_Rej" sourceRef="Gw_PoliteiaSubsidiarityAndAntiHegemony" targetRef="Task_RejectPoliteiaViolation"/>
+  <bpmn:sequenceFlow id="Flow_Pol4_Ok" sourceRef="Gw_PoliteiaSubsidiarityAndAntiHegemony" targetRef="Task_BridgeEpsilonCivilAssociationAndPublish"/>
+  <bpmn:sequenceFlow id="Flow_Pol5_End" sourceRef="Task_BridgeEpsilonCivilAssociationAndPublish" targetRef="End_PoliteiaRatified"/>
+</bpmn:process>
+```

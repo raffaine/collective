@@ -37,6 +37,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_cellbench_energy_storage_pack,
     validate_circuitbench_board_fab,
     validate_joy_of_creating_session,
+    validate_politeia_organic_civic_federation,
     validate_powerbench_electromechanical_fab,
     validate_red_team_dossier_v50,
     validate_temenos_conscience_firebreaks,
@@ -1085,6 +1086,77 @@ class TestBetaV36XeniaCrossBorder(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c3:
             validate_xenia_cross_border_five_arteries(True, True, False, 90, 4000, 8500, 900, True, 0, True, 1, True, True)
         self.assertEqual(c3.exception.code, "ERR_XENIA_COPYRIGHT_CONTRABAND_BANNED")
+
+
+class TestPiV36PoliteiaOrganicFederation(unittest.TestCase):
+    """Executable tests for Scenario Pi v3.6 Politeia (`LENS-PI-POLITEIA`)."""
+
+    def test_pi_v36_politeia_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_pi_politeia_v36.jsonld")
+        for rel in [
+            "docs/scenarios/pi_guild/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/pi_guild/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/pi_guild/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            p_blocks = [
+                b for b in blocks if b.get("@type") == "pi:PoliteiaOrganicCivicFederationLedgerV50"
+            ]
+            self.assertEqual(len(p_blocks), 1, f"Missing Politeia ledger in {rel}")
+            validate_against_shacl_shape(p_blocks[0], shape)
+
+    def test_politeia_organic_watershed_bioregion_geological_r6_passes(self) -> None:
+        out = validate_politeia_organic_civic_federation(
+            organic_ecological_formation_from_r3_up=True,
+            fixed_political_border_mirroring_attempted=False,
+            r3_watershed_coercively_enforced=False,
+            r4_bioregion_coercively_enforced=False,
+            r5_geological_boundary_aligned=True,
+            r6_sole_preexisting_planetary_ring=True,
+            local_survival_floor_override_attempted=False,
+            delegate_term_days=180,
+            consecutive_reelection_attempted=False,
+            single_cluster_share_bp=1200,
+            state_sovereignty_impersonation_attempted=False,
+            cross_border_ballot_r0_pii_bytes=0,
+            secret_executive_backroom_attempted=False,
+            biome12_fpic_veto_preserved=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["lensId"], "LENS-PI-POLITEIA")
+        self.assertEqual(out["crossBorderBallotR0PiiBytes"], 0)
+        self.assertTrue(out["r6SolePreExistingPlanetaryRingVerified"])
+
+    def test_politeia_rejects_fixed_political_mirroring_and_coerced_ecological_rings(self) -> None:
+        # Mirroring static legacy political borders is banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_politeia_organic_civic_federation(True, True, False, False, True, True, False, 180, False, 1200, False, 0, False, True)
+        self.assertEqual(c1.exception.code, "ERR_POLITEIA_ORGANIC_ECOLOGICAL_FORMATION_REQUIRED")
+        # Coercively enforcing R3 watershed or R4 bioregion boundaries (rather than stimulating) is banned
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_politeia_organic_civic_federation(True, False, True, False, True, True, False, 180, False, 1200, False, 0, False, True)
+        self.assertEqual(c2.exception.code, "ERR_POLITEIA_ECOLOGICAL_STIMULATION_ONLY")
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_politeia_organic_civic_federation(True, False, False, True, True, True, False, 180, False, 1200, False, 0, False, True)
+        self.assertEqual(c3.exception.code, "ERR_POLITEIA_ECOLOGICAL_STIMULATION_ONLY")
+
+    def test_politeia_enforces_subsidiarity_anti_hegemony_state_firebreak_and_zero_ballot_pii(self) -> None:
+        # Single metro cluster > 1,500 bp (15%) is blocked
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_politeia_organic_civic_federation(True, False, False, False, True, True, False, 180, False, 2000, False, 0, False, True)
+        self.assertEqual(c1.exception.code, "ERR_POLITEIA_CLUSTER_HEGEMONY_EXCEEDED")
+        # Consecutive delegate re-election or > 180 d term is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_politeia_organic_civic_federation(True, False, False, False, True, True, False, 180, True, 1200, False, 0, False, True)
+        self.assertEqual(c2.exception.code, "ERR_POLITEIA_DELEGATE_TERM_OR_DYNASTY_VIOLATION")
+        # Sovereign state impersonation is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_politeia_organic_civic_federation(True, False, False, False, True, True, False, 180, False, 1200, True, 0, False, True)
+        self.assertEqual(c3.exception.code, "ERR_POLITEIA_STATE_IMPERSONATION_BANNED")
+        # Non-zero R0 PII in cross-border civic ballot is blocked
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_politeia_organic_civic_federation(True, False, False, False, True, True, False, 180, False, 1200, False, 64, False, True)
+        self.assertEqual(c4.exception.code, "ERR_POLITEIA_BALLOT_PII_LEAK")
 
 
 if __name__ == "__main__":

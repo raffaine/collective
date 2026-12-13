@@ -1426,3 +1426,76 @@ def validate_xenia_cross_border_five_arteries(
     }
 
 
+def validate_politeia_organic_civic_federation(
+    organic_ecological_formation_from_r3_up: bool,
+    fixed_political_border_mirroring_attempted: bool,
+    r3_watershed_coercively_enforced: bool,
+    r4_bioregion_coercively_enforced: bool,
+    r5_geological_boundary_aligned: bool,
+    r6_sole_preexisting_planetary_ring: bool,
+    local_survival_floor_override_attempted: bool,
+    delegate_term_days: int,
+    consecutive_reelection_attempted: bool,
+    single_cluster_share_bp: int,
+    state_sovereignty_impersonation_attempted: bool,
+    cross_border_ballot_r0_pii_bytes: int,
+    secret_executive_backroom_attempted: bool,
+    biome12_fpic_veto_preserved: bool,
+    state_association_restriction_honest_residual_flag: bool = True,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Pi Politeia (`LENS-PI-POLITEIA`, `/l6/pi/politeia`):
+    Organic Ecological Civil Governance at the Federated Agora (R3-R6):
+    - Bottom-up organic ecological formation from R3 up; mirroring static legacy political
+      borders as fixed governance boxes is banned.
+    - R3 shared watershed & R4 natural bioregion alignment are stimulated, never coercively
+      enforced; R5 follows planetary geological boundaries; R6 is the sole pre-existing ring.
+    - Strict subsidiarity (zero R0-R2 floor override), recallable delegates <= 180 d with 0
+      consecutive dynasties, anti-hegemony cluster cap <= 1,500 bp (15%), zero state
+      impersonation, 0 B cross-border ballot R0 PII, 0 secret backrooms, and BIOME-12 FPIC veto.
+    """
+    for name, val in [
+        ("delegate_term_days", delegate_term_days),
+        ("single_cluster_share_bp", single_cluster_share_bp),
+        ("cross_border_ballot_r0_pii_bytes", cross_border_ballot_r0_pii_bytes),
+    ]:
+        checked_i64(val, name)
+
+    if not organic_ecological_formation_from_r3_up or fixed_political_border_mirroring_attempted:
+        raise SovereignInvariantError("ERR_POLITEIA_ORGANIC_ECOLOGICAL_FORMATION_REQUIRED")
+    if (
+        r3_watershed_coercively_enforced
+        or r4_bioregion_coercively_enforced
+        or not r5_geological_boundary_aligned
+        or not r6_sole_preexisting_planetary_ring
+    ):
+        raise SovereignInvariantError("ERR_POLITEIA_ECOLOGICAL_STIMULATION_ONLY")
+    if local_survival_floor_override_attempted:
+        raise SovereignInvariantError("ERR_POLITEIA_LOCAL_FLOOR_SUBSIDIARITY_VIOLATION")
+    if delegate_term_days < 1 or delegate_term_days > 180 or consecutive_reelection_attempted:
+        raise SovereignInvariantError("ERR_POLITEIA_DELEGATE_TERM_OR_DYNASTY_VIOLATION")
+    if single_cluster_share_bp < 1 or single_cluster_share_bp > 1500:
+        raise SovereignInvariantError("ERR_POLITEIA_CLUSTER_HEGEMONY_EXCEEDED")
+    if state_sovereignty_impersonation_attempted:
+        raise SovereignInvariantError("ERR_POLITEIA_STATE_IMPERSONATION_BANNED")
+    if cross_border_ballot_r0_pii_bytes != 0:
+        raise SovereignInvariantError("ERR_POLITEIA_BALLOT_PII_LEAK")
+    if secret_executive_backroom_attempted:
+        raise SovereignInvariantError("ERR_POLITEIA_SECRET_BACKROOM_BANNED")
+    if not biome12_fpic_veto_preserved:
+        raise SovereignInvariantError("ERR_POLITEIA_FPIC_VETO_REQUIRED")
+    if not state_association_restriction_honest_residual_flag:
+        raise SovereignInvariantError("ERR_POLITEIA_HONEST_ASSOCIATION_RESIDUAL_REQUIRED")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-PI-POLITEIA",
+        "consoleRoute": "/l6/pi/politeia",
+        "delegateTermDays": delegate_term_days,
+        "singleClusterShareBp": single_cluster_share_bp,
+        "crossBorderBallotR0PiiBytes": 0,
+        "r6SolePreExistingPlanetaryRingVerified": True,
+    }
+
+
+

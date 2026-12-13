@@ -474,3 +474,143 @@ pi:EnvelopingR2CivicCapacityShape a sh:NodeShape ;
 1. **Domain-Blind Boundary Non-Interference (`ERR_GUILD_CRAFT_MICROMANAGEMENT_VETO`):** The Spatial Commons Chamber governs only physical envelope limits (`mW`, `cB`, `mK`, `mm2`, `F_eco`, `B_baseline`); any proposal attempting to micromanage internal craft methods inside a compliant production node violates `guildAutonomyWithinEnvelopingR2Preserved == true` and is rejected at schema validation.
 2. **Anti-Corporate-Capture Shield (`ERR_EXTERNAL_CORPORATE_RIGIDITY_LEAK_VETO`):** External statutory filings orchestrated by `Scenario Epsilon` (*Aegis*) may never inject hierarchical CEO/board command powers into internal Layer 5 $V_i(t) = 1 + R_i(t)$ chambers (`internalCivicFluidityShieldedFromCorporateRigidity == true`, `centralPlanningPolitburoBanned == true`).
 3. **Go-Wide-Not-Up Physical Ceiling (`ERR_VERTICAL_MEGAFACTORY_CENTRALIZATION_VETO`):** Whenever sustained $R_2$ envelope utilization crosses `horizontalFederationTriggerBp` (`8,500 bp`) for `>= 3` lunar cycles, `col-execd` blocks vertical expansion beyond ecological limits and emits a horizontal `MeshGrowthBeacon` to seed a peer $R_2$ pod.
+
+---
+
+## 6. `v3.6` ***Politeia*** Organic Ecological Civil Governance Ledger & Closed-World SHACL (`LENS-PI-POLITEIA`, `/l6/pi/politeia`)
+
+Anchored to [shacl_pi_politeia_v36.jsonld](../../../../core/6_intent/shacl/shacl_pi_politeia_v36.jsonld), `PoliteiaOrganicCivicFederationLedgerV50` enforces organic bottom-up ecological formation (`R3` shared watershed stimulated, `R4` natural bioregion stimulated, `R5` planetary geological boundaries, `R6` sole pre-existing planetary ring), anti-hegemony caps, zero state impersonation, and zero-PII cross-border civic deliberation:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "pi:nodeId",
+    "lensId": "pi:lensId",
+    "consoleRoute": "pi:consoleRoute",
+    "organicEcologicalFormationFromR3Up": { "@id": "pi:organicEcologicalFormationFromR3Up", "@type": "xsd:boolean" },
+    "fixedPoliticalBorderMirroringBanned": { "@id": "pi:fixedPoliticalBorderMirroringBanned", "@type": "xsd:boolean" },
+    "r3WatershedAlignmentStimulatedNotForced": { "@id": "pi:r3WatershedAlignmentStimulatedNotForced", "@type": "xsd:boolean" },
+    "r4BioregionAlignmentStimulatedNotForced": { "@id": "pi:r4BioregionAlignmentStimulatedNotForced", "@type": "xsd:boolean" },
+    "r5PlanetaryGeologicalBoundaryAligned": { "@id": "pi:r5PlanetaryGeologicalBoundaryAligned", "@type": "xsd:boolean" },
+    "r6SolePreExistingPlanetaryRingVerified": { "@id": "pi:r6SolePreExistingPlanetaryRingVerified", "@type": "xsd:boolean" },
+    "localSurvivalFloorOverrideBanned": { "@id": "pi:localSurvivalFloorOverrideBanned", "@type": "xsd:boolean" },
+    "delegateTermMaxDays": { "@id": "pi:delegateTermMaxDays", "@type": "xsd:integer" },
+    "consecutiveDelegateReelectionBanned": { "@id": "pi:consecutiveDelegateReelectionBanned", "@type": "xsd:boolean" },
+    "singleClusterMaxShareBp": { "@id": "pi:singleClusterMaxShareBp", "@type": "xsd:integer" },
+    "stateSovereigntyImpersonationBanned": { "@id": "pi:stateSovereigntyImpersonationBanned", "@type": "xsd:boolean" },
+    "crossBorderBallotR0PiiBytes": { "@id": "pi:crossBorderBallotR0PiiBytes", "@type": "xsd:integer" },
+    "secretExecutiveBackroomBanned": { "@id": "pi:secretExecutiveBackroomBanned", "@type": "xsd:boolean" },
+    "biome12FpicVetoPreserved": { "@id": "pi:biome12FpicVetoPreserved", "@type": "xsd:boolean" },
+    "stateAssociationRestrictionHonestResidualFlag": { "@id": "pi:stateAssociationRestrictionHonestResidualFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "pi:PoliteiaOrganicCivicFederationLedgerV50",
+  "nodeId": "did:key:z6MkrPiPoliteiaWatershedR301",
+  "lensId": "LENS-PI-POLITEIA",
+  "consoleRoute": "/l6/pi/politeia",
+  "organicEcologicalFormationFromR3Up": true,
+  "fixedPoliticalBorderMirroringBanned": true,
+  "r3WatershedAlignmentStimulatedNotForced": true,
+  "r4BioregionAlignmentStimulatedNotForced": true,
+  "r5PlanetaryGeologicalBoundaryAligned": true,
+  "r6SolePreExistingPlanetaryRingVerified": true,
+  "localSurvivalFloorOverrideBanned": true,
+  "delegateTermMaxDays": 180,
+  "consecutiveDelegateReelectionBanned": true,
+  "singleClusterMaxShareBp": 1200,
+  "stateSovereigntyImpersonationBanned": true,
+  "crossBorderBallotR0PiiBytes": 0,
+  "secretExecutiveBackroomBanned": true,
+  "biome12FpicVetoPreserved": true,
+  "stateAssociationRestrictionHonestResidualFlag": true
+}
+```
+
+```turtle
+@prefix pi:  <https://w3id.org/collective/v1/pi#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pi:PoliteiaOrganicCivicFederationShape
+    a sh:NodeShape ;
+    sh:targetClass pi:PoliteiaOrganicCivicFederationLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path pi:organicEcologicalFormationFromR3Up ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_ORGANIC_ECOLOGICAL_FORMATION_REQUIRED: R3-R5 rings must emerge organically from local nodes rather than fixed legacy political maps."
+    ] ;
+    sh:property [
+        sh:path pi:fixedPoliticalBorderMirroringBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_ORGANIC_ECOLOGICAL_FORMATION_REQUIRED: Mirroring static county/state/national borders as fixed governance boxes is banned."
+    ] ;
+    sh:property [
+        sh:path pi:r3WatershedAlignmentStimulatedNotForced ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_ECOLOGICAL_STIMULATION_ONLY: R3 watershed clustering is stimulated via ecological beacons, never coercively forced."
+    ] ;
+    sh:property [
+        sh:path pi:r4BioregionAlignmentStimulatedNotForced ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_ECOLOGICAL_STIMULATION_ONLY: R4 natural bioregion clustering is stimulated via lived-ecology affinity, never coercively forced."
+    ] ;
+    sh:property [
+        sh:path pi:r5PlanetaryGeologicalBoundaryAligned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_ECOLOGICAL_STIMULATION_ONLY: R5 represents planetary geological boundaries (plates, divides, ocean basins)."
+    ] ;
+    sh:property [
+        sh:path pi:r6SolePreExistingPlanetaryRingVerified ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_ECOLOGICAL_STIMULATION_ONLY: R6 is the sole pre-existing ring because humanity shares one finite planet."
+    ] ;
+    sh:property [
+        sh:path pi:localSurvivalFloorOverrideBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_LOCAL_FLOOR_SUBSIDIARITY_VIOLATION: R3-R6 civic councils may never override R0-R2 survival floors or land autonomy."
+    ] ;
+    sh:property [
+        sh:path pi:delegateTermMaxDays ;
+        sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 180 ;
+        sh:message "ERR_POLITEIA_DELEGATE_TERM_OR_DYNASTY_VIOLATION: Recallable imperative-mandate delegate terms must remain <= 180 days."
+    ] ;
+    sh:property [
+        sh:path pi:consecutiveDelegateReelectionBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_DELEGATE_TERM_OR_DYNASTY_VIOLATION: Consecutive delegate re-election dynasties are banned."
+    ] ;
+    sh:property [
+        sh:path pi:singleClusterMaxShareBp ;
+        sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 1500 ;
+        sh:message "ERR_POLITEIA_CLUSTER_HEGEMONY_EXCEEDED: No single metro or cluster may hold > 1,500 bp (15%) of federated Agora voice."
+    ] ;
+    sh:property [
+        sh:path pi:stateSovereigntyImpersonationBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_STATE_IMPERSONATION_BANNED: Federated Agoras are voluntary civil associations, never shadow states or taxing/policing bodies."
+    ] ;
+    sh:property [
+        sh:path pi:crossBorderBallotR0PiiBytes ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_POLITEIA_BALLOT_PII_LEAK: Cross-border federated ballots must carry strictly 0 B of R0 personal identity data."
+    ] ;
+    sh:property [
+        sh:path pi:secretExecutiveBackroomBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_SECRET_BACKROOM_BANNED: All R3-R6 civic deliberations and delegate tallies must be publicly signed."
+    ] ;
+    sh:property [
+        sh:path pi:biome12FpicVetoPreserved ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_FPIC_VETO_REQUIRED: Ancestral BIOME-12 FPIC vetoes remain absolute across all R3-R6 civic charters."
+    ] ;
+    sh:property [
+        sh:path pi:stateAssociationRestrictionHonestResidualFlag ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_POLITEIA_HONEST_ASSOCIATION_RESIDUAL_REQUIRED: Sovereign state limits on cross-border civic association must remain flagged as Tier-2 residual risk."
+    ] .
+```

@@ -108,3 +108,21 @@ En pleine symétrie avec les États-Unis (`UUNAA`/`Subchapter T`/`CLT`) et le Br
 6. **`FED-06` — Scission Philosophique au Sein d'une Guilde de Métier (Bifurcation Polycentrique Sereine) :**
    * *Déclencheur :* Deux équipes d'un atelier divergent irréconciliablement sur l'orientation technique ou l'horaire (ex. travail manuel traditionnel c. séries CNC).
    * *Réponse Déterministe :* Respecter `polycentricForkFreedomPreserved == true` sans stigmate ni confiscation : invoquer l'algorithme entier sans envie de fission du `Scénario Psi` pour tout partage d'outillage, fonder une guilde sœur horizontale dans `Scénario Pi` et laisser `Scénario Epsilon` (*Égide*) enregistrer deux carapaces parallèles propres afin que les deux lignées prospèrent en `BCC`.
+
+---
+
+## 8. Interface Associative Couche 7 et Manuels `v3.6` de ***Politeia*** (`POL-01`..`POL-04`)
+
+Parce que les anneaux écologiques organiques (`R3` bassin versant, `R4` biorégion, `R5` bassin géologique, `R6` planète) chevauchent naturellement les frontières municipales, provinciales et nationales de la Couche 7, ***Politeia*** s'appuie sur **`Scénario Epsilon` (*Égide*)** et **`Scénario Beta` (*Xénia*)** pour rester 100 % conforme comme association civile volontaire (`stateSovereigntyImpersonationBanned == true`) :
+
+| Juridiction / Échelle | Carapace Associative Licite Couche 7 (via *Épsilon*) | Frontière Constitutionnelle |
+| :--- | :--- | :--- |
+| **Québec et Canada** | *Fédération de coopératives* (`RLRQ c. C-67.2`), *Loi canadienne sur les organisations à but non lucratif* (`CNCA`), *Loi sur la transparence et l'éthique en matière de lobbyisme* | Transparence publique intégrale ; *Loi 25* `0 B` de PII dans les votes ; zéro taxation parallèle. |
+| **Brésil (`MROSC` / Fédérations)** | *Marco Regulatório das OSCs* (`Lei 13.019/2014`), *Federação de Cooperativas* (`Lei 5.764/1971 Art. 8–9`), *Associação Civil* (`CC Art. 53`) | Association civile volontaire ; zéro pouvoir policier/fiscal ; `LGPD` `0 B` de PII. |
+| **Transnational (*Terre d'Horizons* `R5`–`R6`)** | Pactes civils d'entraide entre OBNL/coopératives (`FARA` / déclarations applicables) | Risque résiduel honnête Tier-2 (`stateAssociationRestrictionHonestResidualFlag == true`) en cas d'interdiction étatique. |
+
+### Quatre Manuels Opérationnels de ***Politeia*** (`POL-01`..`POL-04`)
+1. **`POL-01` — Un Anneau de Bassin Versant Chevauche Deux MRC, Provinces ou Pays :** *Épsilon* maintient les déclarations associatives de part et d'autre sans morceler le bassin `R3` selon des frontières politiques arbitraires ; *Beta* ***Xénia*** couvre les flux physiques et énergétiques.
+2. **`POL-02` — Un Pôle Métropolitain Tente de Mettre en Minorité l'Amont Rural :** `singleClusterMaxShareBp <= 1500` plafonne automatiquement le pôle urbain à `<= 15 %`, protégeant la gestion des sources et les vetos `CLPE` (`BIOME-12`).
+3. **`POL-03` — Tentative d'Imposer un Découpage Biorégional Rigide à des Nœuds Dissidents :** Rejetée par `r3WatershedAlignmentStimulatedNotForced == true` et `r4BioregionAlignmentStimulatedNotForced == true` ; l'alignement écologique s'encourage par affinité réelle, jamais par contrainte.
+4. **`POL-04` — Une Assemblée Civique Tente de Contourner le Droit du Travail ou Syndical d'une Guilde :** Bloqué ; ***Politeia*** gouverne uniquement le civique/écologique et confie salaire minimum, certifications (`CCQ`/`OIQ`) et relations syndicales à la carapace dédiée **`Pi + Epsilon` des Guildes de Production**.

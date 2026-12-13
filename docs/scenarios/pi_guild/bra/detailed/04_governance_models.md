@@ -91,3 +91,17 @@ Para evitar que um campus multicapacidade degenere em planejamento central buroc
 1. **Câmara Espacial Comum (`Fronteira Física Externa`):** Delibera sob $V_i(t) = 1 + R_i(t)$ exclusivamente sobre envelopes físicos compartilhados (`mW`, janelas acústicas `cB`, exaustão `mK`, área `mm2`, piso ecológico $F_{\mathrm{eco}}$ e `B_baseline`). Não possui **nenhuma autoridade** para ditar receitas internas, ferramentas ou rotinas de ofício dentro de um nó produtivo conforme (`guildAutonomyWithinEnvelopingR2Preserved == true`).
 2. **Nó Produtivo Não Espacial (`Soberania Interna do Ofício`):** Autogoverna seu ferramental, aprendizados (`Cenário Kappa`), controle de qualidade e ritmo humano (`Cenário Sigma`) respeitando apenas o envelope arrendado.
 3. **Isolamento Fluido `Pi` $\leftrightarrow$ `Epsilon` (*Égide*):** Quando bancos ou órgãos externos exigem dirigentes formais para a carapaça cooperativa (`SHELL-01`..`07`), o `Cenário Epsilon` registra um **mandatário estatutário rotativo (`<= 12 meses`)** cuja assinatura externa permanece estritamente subordinada aos Diffs Semânticos ratificados na *Ágora* (`internalCivicFluidityShieldedFromCorporateRigidity == true`), preservando livre direito de bifurcação policêntrica (`polycentricForkFreedomPreserved == true`).
+
+---
+
+## 6. Teoremas `v3.6` da ***Politeia*** — Formação Ecológica Orgânica e Anti-Hegemonia (`R3`–`R6`)
+
+1. **Teorema do Gradiente Ecológico Orgânico (Estimulado, Nunca Imposto):**
+   - Os anéis `R3`–`R5` **nunca** espelham divisões estáticas municipais, estaduais ou nacionais (`fixedPoliticalBorderMirroringBanned == true`). As comunidades se agregam organicamente atravessando fronteiras políticas, enquanto `col-commonsd` *estimula* (sem impor) **`R3` em torno de bacias hidrográficas compartilhadas** e **`R4` em torno de biorregiões naturais compartilhadas**.
+   - **`R5`** reflete as **fronteiras geológicas impostas pelo planeta** e **`R6` é o único anel pré-existente**, pois toda a humanidade já habita um único planeta finito (`r6SolePreExistingPlanetaryRingVerified == true`).
+2. **Teto Inteiro Exato de Anti-Hegemonia e Mandato Imperativo:**
+   Para qualquer conselho federado de $K$ *Ágoras* agrupadas em polos $c \in \mathcal{C}$, o peso dos delegados é travado em pontos-base inteiros de 64 bits:
+   $$w_{c,\mathrm{bp}} = \left\lfloor \frac{10.000 \cdot d_c}{\sum_{j \in \mathcal{C}} d_j} \right\rfloor \le 1.500\,\mathrm{bp}\quad (15{,}0\%), \qquad T_{\mathrm{delegado}} \le 180\,\mathrm{d}$$
+   com zero reeleição consecutiva (`consecutiveDelegateReelectionBanned == true`), revogação instantânea pela *Ágora* de origem e proteção absoluta de `R0`–`R2` (`localSurvivalFloorOverrideBanned == true`) e do veto `CLPI`/`FPIC` (`biome12FpicVetoPreserved == true`).
+3. **Separação Constitucional Clara — Governança Cívica vs. Guildas de Produção:**
+   A ***Politeia*** governa pactos ecológicos, solidariedade entre bacias/biorregiões e encaminhamento ao `Cenário Psi`, abstendo-se da formalização trabalhista, salário mínimo, certificações e interface sindical de Camada 7 — reservados à carapaça dedicada **`Pi + Epsilon` de Guildas de Produção**.

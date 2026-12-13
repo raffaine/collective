@@ -44,3 +44,15 @@ Todos os seis módulos acima foram elevados à versão **`v3.5`** como pedra ang
 * **Módulo 04:** Teto inteiro exato de 64 bits de utilização $R_2$ ($U_{\mathrm{R2,bp}} \ge 8.500\,\mathrm{bp} \implies$ `MeshGrowthBeacon` horizontal) e **Teorema de Não Interferência da Subsidiariedade Bicameral** (Comum Espacial $\perp$ Guilda de Ofício).
 * **Módulo 05:** Fluxo BPMN 2.0 XML executável `PiEnvelopingR2CivicCapacityAndEpsilonSyncProcess` (`col:zeroFloatVerified="true"`).
 * **Módulo 06:** Matriz cívica $R_2$ de 6 nós (`45 kW`), paridade federativa quebequense (`RLRQ c. C-67.2`, `RLRQ c. E-1.1.1`, `FUS` `art. 1270 C.c.Q.`) e 6 manuais de governança (`FED-01`..`FED-06`).
+
+---
+
+## 4. Adição da Lente `v3.6`: ***Politeia*** — Governança Cívica Ecológica Orgânica (`R3`–`R6`, `/l6/pi/politeia`)
+
+Os seis módulos incorporam a camada **`v3.6` *Politeia*** (`LENS-PI-POLITEIA`) de governança cívica federada em `R3`–`R6` (*Horizons: Cidades* e *Horizons: Terra*):
+* **Módulo 01:** `PoliteiaOrganicCivicFederationLedgerV50` no Livro-Contábil + forma W3C `SHACL` fechada [shacl_pi_politeia_v36.jsonld](../../../../../core/6_intent/shacl/shacl_pi_politeia_v36.jsonld) travando estímulo não coercitivo de bacia (`R3`) e biorregião (`R4`), limites geológicos (`R5`) e `R6` como único anel pré-existente.
+* **Módulo 02:** Intenções inteiras `@vocab: null` `PoliteiaOrganicFederationCharterIntent` e `PoliteiaDelegateMandateRotationIntent`.
+* **Módulo 03:** Painel E-Ink/HTML5 offline ***Politeia*** (`/l6/pi/politeia`).
+* **Módulo 04:** Teoremas inteiros de Anti-Hegemonia (`<= 1.500 bp`), Mandato Imperativo (`<= 180 d`) e separação nítida frente às Guildas de Produção `Pi + Epsilon`.
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `PiPoliteiaOrganicCivicFederationProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Interface civil de Camada 7 (`MROSC`, `Lei 5.764/1971`, *Loi sur les coopératives*, `CNCA`, `FARA`) e manuais `POL-01`..`POL-04`.
