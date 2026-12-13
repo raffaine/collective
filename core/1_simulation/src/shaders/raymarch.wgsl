@@ -148,20 +148,49 @@ fn get_voxel_material(pos: vec3<i32>) -> u32 {
     return chunk_atlas[idx] & 0xFFu;
 }
 
+fn get_world_anim_time() -> f32 {
+    if (entity_store.count > 0u) {
+        return entity_store.entities[0].vel_anim.y;
+    }
+    return select(camera.avatar_pos.w, camera.avatar_pos.w - 10.0, camera.avatar_pos.w >= 10.0);
+}
+
+fn get_sun_elevation_and_dir() -> vec4<f32> {
+    let raw_min = f32(chunk_meta.reserved_u32 & 0x7FFu);
+    let day_min = select(540.0, raw_min, chunk_meta.reserved_u32 != 0u);
+    let hour_norm = clamp((day_min - 330.0) / 840.0, 0.0, 1.0);
+    let sun_arc = sin(hour_norm * 3.14159);
+    let sun_x = mix(-0.68, 0.68, hour_norm);
+    let sun_y = mix(0.32, 0.92, sun_arc);
+    let sun_z = -0.44;
+    return vec4<f32>(normalize(vec3<f32>(sun_x, sun_y, sun_z)), clamp(sun_arc, 0.14, 1.0));
+}
+
+fn to_local_y(v: vec3<f32>, s: f32, c: f32) -> vec3<f32> {
+    return vec3<f32>(v.x * c - v.z * s, v.y, v.x * s + v.z * c);
+}
+
+fn to_world_n(n: vec3<f32>, s: f32, c: f32) -> vec3<f32> {
+    return normalize(vec3<f32>(n.x * c + n.z * s, n.y, -n.x * s + n.z * c));
+}
+
 fn get_sky_color(rd: vec3<f32>) -> vec3<f32> {
-    let diurnal_phase = sin(camera.avatar_pos.w * 0.01308997) * 0.5 + 0.5;
+    let sun_info = get_sun_elevation_and_dir();
+    let sun_dir = sun_info.xyz;
+    let sun_arc = sun_info.w;
+    let diurnal_phase = smoothstep(0.14, 0.72, sun_arc);
+    let golden_w = smoothstep(0.65, 0.22, sun_arc) * smoothstep(0.14, 0.28, sun_arc);
     let flare_w = clamp(f32(chunk_meta.horizon_flare_bp) / 10000.0, 0.0, 1.0);
     let epoch_w = clamp(f32(chunk_meta.epoch_wave_phase_bp) / 10000.0, 0.0, 1.0);
-    let day_top = vec3<f32>(0.18, 0.44, 0.78);
-    let dusk_top = vec3<f32>(0.10, 0.18, 0.38);
-    let day_horizon = vec3<f32>(0.72, 0.85, 0.96);
-    let dusk_horizon = vec3<f32>(0.84, 0.54, 0.40);
-    let sky_top = mix(dusk_top, day_top, diurnal_phase) + vec3<f32>(0.02, 0.06, 0.12) * epoch_w;
-    let sky_horizon = mix(dusk_horizon, day_horizon, diurnal_phase) + vec3<f32>(0.14, 0.08, 0.02) * flare_w;
+    let day_top = vec3<f32>(0.24, 0.54, 0.84);
+    let dusk_top = vec3<f32>(0.13, 0.20, 0.38);
+    let day_horizon = vec3<f32>(0.78, 0.90, 0.97);
+    let dusk_horizon = mix(vec3<f32>(0.36, 0.34, 0.46), vec3<f32>(0.94, 0.64, 0.44), golden_w + 0.35);
+    let sky_top = mix(dusk_top, day_top, diurnal_phase) + vec3<f32>(0.02, 0.05, 0.10) * epoch_w;
+    let sky_horizon = mix(dusk_horizon, day_horizon, diurnal_phase) + vec3<f32>(0.10, 0.06, 0.02) * flare_w;
     let t = clamp(rd.y * 0.5 + 0.5, 0.0, 1.0);
-    let sun_dir = normalize(vec3<f32>(0.5, 0.8, -0.4));
-    let sun_glow = pow(max(dot(rd, sun_dir), 0.0), 24.0) * (0.38 * diurnal_phase + 0.22 * flare_w);
-    return mix(sky_horizon, sky_top, t) + vec3<f32>(1.0, 0.94, 0.78) * sun_glow;
+    let sun_glow = pow(max(dot(rd, sun_dir), 0.0), 22.0) * (0.36 * diurnal_phase + 0.32 * golden_w);
+    return mix(sky_horizon, sky_top, t) + vec3<f32>(1.0, 0.93, 0.76) * sun_glow;
 }
 
 fn aces_tonemap(x: vec3<f32>) -> vec3<f32> {
@@ -454,6 +483,30 @@ fn intersect_subvoxel_prop(ro: vec3<f32>, rd: vec3<f32>, mapPos: vec3<i32>, mat:
             let drum = intersect_aabb_normal(lro, rd, vec3<f32>(0.24, 0.15, 0.24), vec3<f32>(0.76, 0.88, 0.76));
             if (drum.w > 0.0 && drum.w < best_hit.w) { best_hit = drum; }
         }
+    } else if (mat == 5u || mat == 13u || mat == 14u) {
+        // Slender 0.30m Neighbor-Aware Wall Ribbon (joins cleanly at T/L corners, keeps rooms airy)
+        let w_nx = is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>(-1, 0,  0)));
+        let w_px = is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>( 1, 0,  0)));
+        let w_nz = is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>( 0, 0, -1)));
+        let w_pz = is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>( 0, 0,  1)));
+        let post = intersect_aabb_normal(lro, rd, vec3<f32>(0.35, 0.0, 0.35), vec3<f32>(0.65, 1.0, 0.65));
+        if (post.w > 0.0 && post.w < best_hit.w) { best_hit = post; }
+        if (w_nx) {
+            let arm = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.35), vec3<f32>(0.65, 1.0, 0.65));
+            if (arm.w > 0.0 && arm.w < best_hit.w) { best_hit = arm; }
+        }
+        if (w_px) {
+            let arm = intersect_aabb_normal(lro, rd, vec3<f32>(0.35, 0.0, 0.35), vec3<f32>(1.0, 1.0, 0.65));
+            if (arm.w > 0.0 && arm.w < best_hit.w) { best_hit = arm; }
+        }
+        if (w_nz) {
+            let arm = intersect_aabb_normal(lro, rd, vec3<f32>(0.35, 0.0, 0.0), vec3<f32>(0.65, 1.0, 0.65));
+            if (arm.w > 0.0 && arm.w < best_hit.w) { best_hit = arm; }
+        }
+        if (w_pz) {
+            let arm = intersect_aabb_normal(lro, rd, vec3<f32>(0.35, 0.0, 0.35), vec3<f32>(0.65, 1.0, 1.0));
+            if (arm.w > 0.0 && arm.w < best_hit.w) { best_hit = arm; }
+        }
     } else if (mat == 7u) {
         let wall_z = is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>(0, 0, -1))) ||
                      is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>(0, 0,  1)));
@@ -461,18 +514,18 @@ fn intersect_subvoxel_prop(ro: vec3<f32>, rd: vec3<f32>, mapPos: vec3<i32>, mat:
                      is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>( 1, 0, 0)));
         let on_x_wall = wall_z && !wall_x;
         if (on_x_wall) {
-            let pane = intersect_aabb_normal(lro, rd, vec3<f32>(0.32, 0.0, 0.0), vec3<f32>(0.68, 1.0, 1.0));
+            let pane = intersect_aabb_normal(lro, rd, vec3<f32>(0.37, 0.0, 0.0), vec3<f32>(0.63, 1.0, 1.0));
             if (pane.w > 0.0 && pane.w < best_hit.w) { best_hit = pane; }
-            let sill = intersect_aabb_normal(lro, rd, vec3<f32>(0.08, 0.0, 0.0), vec3<f32>(0.92, 0.14, 1.0));
+            let sill = intersect_aabb_normal(lro, rd, vec3<f32>(0.22, 0.0, 0.0), vec3<f32>(0.78, 0.14, 1.0));
             if (sill.w > 0.0 && sill.w < best_hit.w) { best_hit = sill; }
-            let lintel = intersect_aabb_normal(lro, rd, vec3<f32>(0.14, 0.88, 0.0), vec3<f32>(0.86, 1.0, 1.0));
+            let lintel = intersect_aabb_normal(lro, rd, vec3<f32>(0.26, 0.88, 0.0), vec3<f32>(0.74, 1.0, 1.0));
             if (lintel.w > 0.0 && lintel.w < best_hit.w) { best_hit = lintel; }
         } else {
-            let pane = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.32), vec3<f32>(1.0, 1.0, 0.68));
+            let pane = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.37), vec3<f32>(1.0, 1.0, 0.63));
             if (pane.w > 0.0 && pane.w < best_hit.w) { best_hit = pane; }
-            let sill = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.08), vec3<f32>(1.0, 0.14, 0.92));
+            let sill = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.22), vec3<f32>(1.0, 0.14, 0.78));
             if (sill.w > 0.0 && sill.w < best_hit.w) { best_hit = sill; }
-            let lintel = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.88, 0.14), vec3<f32>(1.0, 1.0, 0.86));
+            let lintel = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.88, 0.26), vec3<f32>(1.0, 1.0, 0.74));
             if (lintel.w > 0.0 && lintel.w < best_hit.w) { best_hit = lintel; }
         }
     } else if (mat == 15u) {
@@ -482,18 +535,18 @@ fn intersect_subvoxel_prop(ro: vec3<f32>, rd: vec3<f32>, mapPos: vec3<i32>, mat:
                      is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>( 1, 0, 0)));
         let on_x_wall = wall_z && !wall_x;
         if (on_x_wall) {
-            let door = intersect_aabb_normal(lro, rd, vec3<f32>(0.30, 0.0, 0.0), vec3<f32>(0.70, 1.0, 1.0));
+            let door = intersect_aabb_normal(lro, rd, vec3<f32>(0.35, 0.0, 0.0), vec3<f32>(0.65, 1.0, 1.0));
             if (door.w > 0.0 && door.w < best_hit.w) { best_hit = door; }
-            let jamb1 = intersect_aabb_normal(lro, rd, vec3<f32>(0.12, 0.0, 0.0), vec3<f32>(0.88, 1.0, 0.10));
+            let jamb1 = intersect_aabb_normal(lro, rd, vec3<f32>(0.24, 0.0, 0.0), vec3<f32>(0.76, 1.0, 0.08));
             if (jamb1.w > 0.0 && jamb1.w < best_hit.w) { best_hit = jamb1; }
-            let jamb2 = intersect_aabb_normal(lro, rd, vec3<f32>(0.12, 0.0, 0.90), vec3<f32>(0.88, 1.0, 1.0));
+            let jamb2 = intersect_aabb_normal(lro, rd, vec3<f32>(0.24, 0.0, 0.92), vec3<f32>(0.76, 1.0, 1.0));
             if (jamb2.w > 0.0 && jamb2.w < best_hit.w) { best_hit = jamb2; }
         } else {
-            let door = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.30), vec3<f32>(1.0, 1.0, 0.70));
+            let door = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.35), vec3<f32>(1.0, 1.0, 0.65));
             if (door.w > 0.0 && door.w < best_hit.w) { best_hit = door; }
-            let jamb1 = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.12), vec3<f32>(0.10, 1.0, 0.88));
+            let jamb1 = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.24), vec3<f32>(0.08, 1.0, 0.76));
             if (jamb1.w > 0.0 && jamb1.w < best_hit.w) { best_hit = jamb1; }
-            let jamb2 = intersect_aabb_normal(lro, rd, vec3<f32>(0.90, 0.0, 0.12), vec3<f32>(1.0, 1.0, 0.88));
+            let jamb2 = intersect_aabb_normal(lro, rd, vec3<f32>(0.92, 0.0, 0.24), vec3<f32>(1.0, 1.0, 0.76));
             if (jamb2.w > 0.0 && jamb2.w < best_hit.w) { best_hit = jamb2; }
         }
     } else if (mat == 57u) {
@@ -504,10 +557,10 @@ fn intersect_subvoxel_prop(ro: vec3<f32>, rd: vec3<f32>, mapPos: vec3<i32>, mat:
                      is_wall_or_opening_neighbor(get_voxel_material(mapPos + vec3<i32>( 1, 0, 0)));
         let on_x_wall = !wall_x || wall_z;
         if (on_x_wall) {
-            let gdoor = intersect_aabb_normal(lro, rd, vec3<f32>(0.26, 0.0, 0.0), vec3<f32>(0.68, 1.0, 1.0));
+            let gdoor = intersect_aabb_normal(lro, rd, vec3<f32>(0.34, 0.0, 0.0), vec3<f32>(0.66, 1.0, 1.0));
             if (gdoor.w > 0.0 && gdoor.w < best_hit.w) { best_hit = gdoor; }
         } else {
-            let gdoor = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.26), vec3<f32>(1.0, 1.0, 0.68));
+            let gdoor = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.34), vec3<f32>(1.0, 1.0, 0.66));
             if (gdoor.w > 0.0 && gdoor.w < best_hit.w) { best_hit = gdoor; }
         }
     } else if (mat == 11u) {
@@ -790,17 +843,34 @@ fn intersect_subvoxel_prop(ro: vec3<f32>, rd: vec3<f32>, mapPos: vec3<i32>, mat:
         let ladder = intersect_aabb_normal(lro, rd, vec3<f32>(0.0, 0.0, 0.18), vec3<f32>(0.26, 1.0, 0.82));
         if (ladder.w > 0.0 && ladder.w < best_hit.w) { best_hit = ladder; }
     } else if (mat == 35u) {
-        let trunk = intersect_aabb_normal(lro, rd, vec3<f32>(0.36, 0.0, 0.36), vec3<f32>(0.64, 1.0, 0.64));
-        if (trunk.w > 0.0 && trunk.w < best_hit.w) { best_hit = trunk; }
+        let t_tr = intersect_capsule(lro, rd, vec3<f32>(0.5, 0.0, 0.5), vec3<f32>(0.5, 1.0, 0.5), 0.14);
+        if (t_tr > 0.0 && t_tr < best_hit.w) {
+            best_hit = vec4<f32>(capsule_normal(lro + rd * t_tr, vec3<f32>(0.5, 0.0, 0.5), vec3<f32>(0.5, 1.0, 0.5)), t_tr);
+        }
+        let flare_c = vec3<f32>(0.5, 0.08, 0.5);
+        let t_fl = intersect_sphere(lro, rd, flare_c, 0.21);
+        if (t_fl > 0.0 && t_fl < best_hit.w) {
+            best_hit = vec4<f32>(normalize((lro + rd * t_fl) - flare_c), t_fl);
+        }
     } else if (mat == 36u) {
+        let sway = sin(get_world_anim_time() * 1.45 + f32(mapPos.x * 3 + mapPos.z * 5)) * 0.04;
         if (mapPos.y == 2) {
-            let tier1 = intersect_octahedron(lro, rd, vec3<f32>(0.5, 0.46, 0.5), vec3<f32>(0.72, 0.76, 0.72));
-            if (tier1.w > 0.0 && tier1.w < best_hit.w) { best_hit = tier1; }
-            let tier2 = intersect_octahedron(lro, rd, vec3<f32>(0.5, 0.82, 0.5), vec3<f32>(0.58, 0.54, 0.58));
-            if (tier2.w > 0.0 && tier2.w < best_hit.w) { best_hit = tier2; }
+            let c1 = vec3<f32>(0.50 + sway, 0.50, 0.50);
+            let t1 = intersect_sphere(lro, rd, c1, 0.56);
+            if (t1 > 0.0 && t1 < best_hit.w) { best_hit = vec4<f32>(normalize((lro + rd * t1) - c1), t1); }
+            let c2 = vec3<f32>(0.26 + sway, 0.42, 0.34);
+            let t2 = intersect_sphere(lro, rd, c2, 0.44);
+            if (t2 > 0.0 && t2 < best_hit.w) { best_hit = vec4<f32>(normalize((lro + rd * t2) - c2), t2); }
+            let c3 = vec3<f32>(0.74 + sway, 0.56, 0.66);
+            let t3 = intersect_sphere(lro, rd, c3, 0.46);
+            if (t3 > 0.0 && t3 < best_hit.w) { best_hit = vec4<f32>(normalize((lro + rd * t3) - c3), t3); }
         } else {
-            let crown_top = intersect_octahedron(lro, rd, vec3<f32>(0.5, 0.28, 0.5), vec3<f32>(0.54, 0.68, 0.54));
-            if (crown_top.w > 0.0 && crown_top.w < best_hit.w) { best_hit = crown_top; }
+            let ct = vec3<f32>(0.50 + sway * 1.3, 0.30, 0.50);
+            let tt = intersect_sphere(lro, rd, ct, 0.52);
+            if (tt > 0.0 && tt < best_hit.w) { best_hit = vec4<f32>(normalize((lro + rd * tt) - ct), tt); }
+            let cu = vec3<f32>(0.52 + sway * 1.6, 0.64, 0.48);
+            let tu = intersect_sphere(lro, rd, cu, 0.36);
+            if (tu > 0.0 && tu < best_hit.w) { best_hit = vec4<f32>(normalize((lro + rd * tu) - cu), tu); }
         }
     } else if (mat == 37u) {
         let post = intersect_aabb_normal(lro, rd, vec3<f32>(0.44, 0.0, 0.44), vec3<f32>(0.56, 0.62, 0.56));
@@ -808,8 +878,13 @@ fn intersect_subvoxel_prop(ro: vec3<f32>, rd: vec3<f32>, mapPos: vec3<i32>, mat:
         let box_head = intersect_aabb_normal(lro, rd, vec3<f32>(0.30, 0.62, 0.34), vec3<f32>(0.70, 0.86, 0.66));
         if (box_head.w > 0.0 && box_head.w < best_hit.w) { best_hit = box_head; }
     } else if (mat == 38u) {
-        let shrub = intersect_octahedron(lro, rd, vec3<f32>(0.5, 0.28, 0.5), vec3<f32>(0.46, 0.38, 0.46));
-        if (shrub.w > 0.0 && shrub.w < best_hit.w) { best_hit = shrub; }
+        let sway_b = sin(get_world_anim_time() * 1.8 + f32(mapPos.x + mapPos.z)) * 0.02;
+        let b1 = vec3<f32>(0.46 + sway_b, 0.25, 0.48);
+        let tb1 = intersect_sphere(lro, rd, b1, 0.34);
+        if (tb1 > 0.0 && tb1 < best_hit.w) { best_hit = vec4<f32>(normalize((lro + rd * tb1) - b1), tb1); }
+        let b2 = vec3<f32>(0.64 + sway_b, 0.20, 0.58);
+        let tb2 = intersect_sphere(lro, rd, b2, 0.26);
+        if (tb2 > 0.0 && tb2 < best_hit.w) { best_hit = vec4<f32>(normalize((lro + rd * tb2) - b2), tb2); }
     } else if (mat == 120u || mat == 122u) {
         // Office Desk + PC Tower + Dual Low-Poly Monitors + Swivel Office Chair
         let desk = intersect_aabb_normal(lro, rd, vec3<f32>(0.04, 0.42, 0.08), vec3<f32>(0.96, 0.50, 0.70));
@@ -881,6 +956,327 @@ fn trace_sun_shadow(origin: vec3<f32>, sun_dir: vec3<f32>, z_cutaway: i32) -> f3
         }
     }
     return shadow_atten;
+}
+
+struct EntityHitResult {
+    t : f32,
+    normal : vec3<f32>,
+    color : vec3<f32>,
+    roughness : f32,
+    metallic : f32,
+    emissive : vec3<f32>,
+};
+
+fn trace_entity_shape(
+    ro: vec3<f32>,
+    rd: vec3<f32>,
+    ent: RenderEntityGpu,
+    world_time: f32,
+    overlay_mode: u32
+) -> EntityHitResult {
+    var best : EntityHitResult;
+    best.t = 1e9;
+    best.normal = vec3<f32>(0.0, 1.0, 0.0);
+    best.color = vec3<f32>(0.55, 0.65, 0.72);
+    best.roughness = 0.48;
+    best.metallic = 0.06;
+    best.emissive = vec3<f32>(0.0);
+
+    let kind = ent.kind_state.x;
+    let uid = ent.kind_state.y;
+
+    if (kind == 10u) {
+        let p_a = ent.pos_yaw.xyz - vec3<f32>(ent.vel_anim.x, 0.0, ent.vel_anim.z);
+        let p_b = ent.pos_yaw.xyz + vec3<f32>(ent.vel_anim.x, 0.0, ent.vel_anim.z);
+        let t_pipe = intersect_capsule(ro, rd, p_a, p_b, 0.055);
+        if (t_pipe > 0.0) {
+            best.t = t_pipe;
+            best.normal = capsule_normal(ro + rd * t_pipe, p_a, p_b);
+            let warm_flow = ent.extra_vec.w > 120.0 || ent.vel_anim.y > 5.0;
+            best.color = select(vec3<f32>(0.76, 0.44, 0.24), vec3<f32>(0.90, 0.50, 0.22), warm_flow);
+            best.roughness = 0.22;
+            best.metallic = 0.85;
+            if (warm_flow) {
+                best.emissive = vec3<f32>(0.18, 0.07, 0.01);
+            }
+            if (overlay_mode == 1u) {
+                best.color = vec3<f32>(1.0, 0.50, 0.12);
+                best.emissive = vec3<f32>(0.45, 0.20, 0.02);
+            }
+        }
+        return best;
+    }
+
+    let yaw = ent.pos_yaw.w;
+    let sy = sin(yaw);
+    let cy = cos(yaw);
+    let lro = to_local_y(ro - ent.pos_yaw.xyz, sy, cy);
+    let lrd = to_local_y(rd, sy, cy);
+    var local_n = vec3<f32>(0.0, 1.0, 0.0);
+
+    if (kind == 0u) {
+        let speed = ent.vel_anim.x;
+        let phase = world_time * 8.5 + ent.vel_anim.y;
+        let stride = select(0.0, sin(phase) * 0.14, speed > 0.05);
+        let breathe = sin(world_time * 2.1 + ent.vel_anim.y) * 0.012;
+        let leg_l_a = vec3<f32>(-0.09, -0.78,  stride);
+        let leg_l_b = vec3<f32>(-0.09, -0.26,  0.0);
+        let leg_r_a = vec3<f32>( 0.09, -0.78, -stride);
+        let leg_r_b = vec3<f32>( 0.09, -0.26,  0.0);
+        let body_a  = vec3<f32>( 0.0,  -0.28 + breathe, 0.0);
+        let body_b  = vec3<f32>( 0.0,   0.18 + breathe, 0.0);
+        let arm_l_a = vec3<f32>(-0.22,  0.14 + breathe, 0.0);
+        let arm_l_b = vec3<f32>(-0.23, -0.18, -stride * 0.85);
+        let arm_r_a = vec3<f32>( 0.22,  0.14 + breathe, 0.0);
+        let arm_r_b = vec3<f32>( 0.23, -0.18,  stride * 0.85);
+        let head_c  = vec3<f32>( 0.0,   0.40 + breathe, 0.0);
+
+        let is_guest = (ent.kind_state.z & 0x200u) != 0u;
+        let is_sofia = (ent.kind_state.z & 0x400u) != 0u;
+        var coat_col = select(vec3<f32>(0.78, 0.56, 0.24), vec3<f32>(0.90, 0.54, 0.32), is_guest);
+        if (is_sofia) {
+            coat_col = vec3<f32>(0.24, 0.64, 0.50);
+        }
+        if (overlay_mode == 4u) {
+            let ring = ent.kind_state.z & 7u;
+            coat_col = select(vec3<f32>(0.20, 0.88, 0.52), vec3<f32>(0.95, 0.58, 0.22), ring == 0u);
+        }
+        let pant_col = vec3<f32>(0.22, 0.26, 0.34);
+        let hair_col = select(vec3<f32>(0.28, 0.18, 0.12), vec3<f32>(0.16, 0.12, 0.10), is_sofia);
+        let skin_col = vec3<f32>(0.93, 0.78, 0.64);
+
+        let tl = intersect_capsule(lro, lrd, leg_l_a, leg_l_b, 0.075);
+        if (tl > 0.0 && tl < best.t) { best.t = tl; local_n = capsule_normal(lro + lrd * tl, leg_l_a, leg_l_b); best.color = pant_col; }
+        let tr = intersect_capsule(lro, lrd, leg_r_a, leg_r_b, 0.075);
+        if (tr > 0.0 && tr < best.t) { best.t = tr; local_n = capsule_normal(lro + lrd * tr, leg_r_a, leg_r_b); best.color = pant_col; }
+        let tb = intersect_capsule(lro, lrd, body_a, body_b, 0.185);
+        if (tb > 0.0 && tb < best.t) {
+            best.t = tb;
+            local_n = capsule_normal(lro + lrd * tb, body_a, body_b);
+            best.color = coat_col;
+            if (is_guest && ent.kind_state.w != 0u) {
+                let hp = lro + lrd * tb;
+                if (hp.z > 0.11 && abs(hp.x) < 0.06 && abs(hp.y) < 0.08) {
+                    best.color = vec3<f32>(0.96, 0.78, 0.22);
+                    best.metallic = 0.85;
+                }
+            }
+        }
+        let tal = intersect_capsule(lro, lrd, arm_l_a, arm_l_b, 0.06);
+        if (tal > 0.0 && tal < best.t) { best.t = tal; local_n = capsule_normal(lro + lrd * tal, arm_l_a, arm_l_b); best.color = coat_col * 0.92; }
+        let tar = intersect_capsule(lro, lrd, arm_r_a, arm_r_b, 0.06);
+        if (tar > 0.0 && tar < best.t) { best.t = tar; local_n = capsule_normal(lro + lrd * tar, arm_r_a, arm_r_b); best.color = coat_col * 0.92; }
+        let th = intersect_sphere(lro, lrd, head_c, 0.165);
+        if (th > 0.0 && th < best.t) {
+            best.t = th;
+            let rh = (lro + lrd * th) - head_c;
+            local_n = normalize(rh);
+            let is_hair = rh.y > 0.04 || rh.z < -0.04;
+            best.color = select(skin_col, hair_col, is_hair);
+        }
+    } else if (kind == 1u || kind == 2u) {
+        let is_cat = (kind == 2u);
+        let fur_main = select(vec3<f32>(0.78, 0.56, 0.30), vec3<f32>(0.76, 0.78, 0.82), is_cat);
+        let fur_bel = select(vec3<f32>(0.92, 0.80, 0.60), vec3<f32>(0.92, 0.92, 0.94), is_cat);
+        let trot = select(0.0, sin(world_time * 11.5 + ent.vel_anim.y) * 0.075, ent.vel_anim.x > 0.05);
+        let wag_freq = select(4.2, 9.0, ent.vel_anim.w > 0.5);
+        let tail_x = sin(world_time * wag_freq) * 0.13;
+
+        let torso_a = vec3<f32>(0.0, -0.02, -0.17);
+        let torso_b = vec3<f32>(0.0,  0.03,  0.17);
+        let tt = intersect_capsule(lro, lrd, torso_a, torso_b, 0.125);
+        if (tt > 0.0 && tt < best.t) {
+            best.t = tt;
+            let pt = lro + lrd * tt;
+            local_n = capsule_normal(pt, torso_a, torso_b);
+            best.color = select(fur_main, fur_bel, pt.y < -0.04);
+        }
+        let head_c = vec3<f32>(0.0, 0.14, 0.25);
+        let th = intersect_sphere(lro, lrd, head_c, 0.115);
+        if (th > 0.0 && th < best.t) {
+            best.t = th;
+            local_n = normalize((lro + lrd * th) - head_c);
+            best.color = fur_main * 1.04;
+        }
+        let snout_c = vec3<f32>(0.0, 0.10, 0.34);
+        let tsn = intersect_sphere(lro, lrd, snout_c, 0.065);
+        if (tsn > 0.0 && tsn < best.t) {
+            best.t = tsn;
+            let psn = lro + lrd * tsn;
+            local_n = normalize(psn - snout_c);
+            best.color = select(fur_bel, vec3<f32>(0.14, 0.12, 0.12), psn.z > 0.385 && psn.y > 0.10);
+        }
+        let col_c = vec3<f32>(0.0, 0.08, 0.19);
+        let tcol = intersect_sphere(lro, lrd, col_c, 0.105);
+        if (tcol > 0.0 && tcol < best.t) {
+            best.t = tcol;
+            local_n = normalize((lro + lrd * tcol) - col_c);
+            best.color = vec3<f32>(0.86, 0.24, 0.22);
+        }
+        let ear_la = vec3<f32>(-0.09, 0.20, 0.23);
+        let ear_lb = vec3<f32>(select(-0.12, -0.08, is_cat), select(0.08, 0.31, is_cat), 0.22);
+        let ear_ra = vec3<f32>( 0.09, 0.20, 0.23);
+        let ear_rb = vec3<f32>(select( 0.12,  0.08, is_cat), select(0.08, 0.31, is_cat), 0.22);
+        let tel = intersect_capsule(lro, lrd, ear_la, ear_lb, 0.036);
+        if (tel > 0.0 && tel < best.t) { best.t = tel; local_n = capsule_normal(lro + lrd * tel, ear_la, ear_lb); best.color = fur_main * 0.72; }
+        let ter = intersect_capsule(lro, lrd, ear_ra, ear_rb, 0.036);
+        if (ter > 0.0 && ter < best.t) { best.t = ter; local_n = capsule_normal(lro + lrd * ter, ear_ra, ear_rb); best.color = fur_main * 0.72; }
+        let tail_a = vec3<f32>(0.0, 0.04, -0.22);
+        let tail_b = vec3<f32>(tail_x, 0.18, -0.37);
+        let ttl = intersect_capsule(lro, lrd, tail_a, tail_b, 0.034);
+        if (ttl > 0.0 && ttl < best.t) { best.t = ttl; local_n = capsule_normal(lro + lrd * ttl, tail_a, tail_b); best.color = fur_bel; }
+        let p_fl = intersect_capsule(lro, lrd, vec3<f32>(-0.08, -0.32,  0.14 + trot), vec3<f32>(-0.08, -0.08, 0.14), 0.040);
+        if (p_fl > 0.0 && p_fl < best.t) { best.t = p_fl; local_n = capsule_normal(lro + lrd * p_fl, vec3<f32>(-0.08, -0.32, 0.14 + trot), vec3<f32>(-0.08, -0.08, 0.14)); best.color = fur_bel; }
+        let p_fr = intersect_capsule(lro, lrd, vec3<f32>( 0.08, -0.32,  0.14 - trot), vec3<f32>( 0.08, -0.08, 0.14), 0.040);
+        if (p_fr > 0.0 && p_fr < best.t) { best.t = p_fr; local_n = capsule_normal(lro + lrd * p_fr, vec3<f32>(0.08, -0.32, 0.14 - trot), vec3<f32>(0.08, -0.08, 0.14)); best.color = fur_bel; }
+        let p_rl = intersect_capsule(lro, lrd, vec3<f32>(-0.08, -0.32, -0.15 - trot), vec3<f32>(-0.08, -0.08, -0.15), 0.040);
+        if (p_rl > 0.0 && p_rl < best.t) { best.t = p_rl; local_n = capsule_normal(lro + lrd * p_rl, vec3<f32>(-0.08, -0.32, -0.15 - trot), vec3<f32>(-0.08, -0.08, -0.15)); best.color = fur_bel; }
+        let p_rr = intersect_capsule(lro, lrd, vec3<f32>( 0.08, -0.32, -0.15 + trot), vec3<f32>( 0.08, -0.08, -0.15), 0.040);
+        if (p_rr > 0.0 && p_rr < best.t) { best.t = p_rr; local_n = capsule_normal(lro + lrd * p_rr, vec3<f32>(0.08, -0.32, -0.15 + trot), vec3<f32>(0.08, -0.08, -0.15)); best.color = fur_bel; }
+    } else if (kind == 3u) {
+        let bob = abs(sin(world_time * 4.5 + ent.vel_anim.y)) * 0.04;
+        let hb_c = vec3<f32>(0.0, -0.04, 0.0);
+        let thb = intersect_sphere(lro, lrd, hb_c, 0.155);
+        if (thb > 0.0 && thb < best.t) { best.t = thb; local_n = normalize((lro + lrd * thb) - hb_c); best.color = vec3<f32>(0.90, 0.64, 0.28); }
+        let hh_c = vec3<f32>(0.0, 0.13 - bob, 0.12);
+        let thh = intersect_sphere(lro, lrd, hh_c, 0.085);
+        if (thh > 0.0 && thh < best.t) { best.t = thh; local_n = normalize((lro + lrd * thh) - hh_c); best.color = vec3<f32>(0.95, 0.72, 0.34); }
+        let comb_h = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.03, 0.19 - bob, 0.09), vec3<f32>(0.03, 0.26 - bob, 0.16));
+        if (comb_h.w > 0.0 && comb_h.w < best.t) { best.t = comb_h.w; local_n = comb_h.xyz; best.color = vec3<f32>(0.88, 0.22, 0.20); }
+        let beak_h = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.03, 0.10 - bob, 0.19), vec3<f32>(0.03, 0.15 - bob, 0.26));
+        if (beak_h.w > 0.0 && beak_h.w < best.t) { best.t = beak_h.w; local_n = beak_h.xyz; best.color = vec3<f32>(0.96, 0.68, 0.14); }
+    } else if (kind == 4u) {
+        let w_front = vec3<f32>(0.0, -0.40, 0.85);
+        let w_rl = vec3<f32>(-0.48, -0.40, -0.62);
+        let w_rr = vec3<f32>( 0.48, -0.40, -0.62);
+        let twf = intersect_sphere(lro, lrd, w_front, 0.23);
+        if (twf > 0.0 && twf < best.t) { best.t = twf; local_n = normalize((lro + lrd * twf) - w_front); best.color = vec3<f32>(0.18, 0.20, 0.22); best.roughness = 0.78; }
+        let twl = intersect_sphere(lro, lrd, w_rl, 0.23);
+        if (twl > 0.0 && twl < best.t) { best.t = twl; local_n = normalize((lro + lrd * twl) - w_rl); best.color = vec3<f32>(0.18, 0.20, 0.22); best.roughness = 0.78; }
+        let twr = intersect_sphere(lro, lrd, w_rr, 0.23);
+        if (twr > 0.0 && twr < best.t) { best.t = twr; local_n = normalize((lro + lrd * twr) - w_rr); best.color = vec3<f32>(0.18, 0.20, 0.22); best.roughness = 0.78; }
+        let frame_main = intersect_capsule(lro, lrd, vec3<f32>(0.0, -0.34, -0.60), vec3<f32>(0.0, -0.10, 0.78), 0.075);
+        if (frame_main > 0.0 && frame_main < best.t) {
+            best.t = frame_main;
+            local_n = capsule_normal(lro + lrd * frame_main, vec3<f32>(0.0, -0.34, -0.60), vec3<f32>(0.0, -0.10, 0.78));
+            best.color = select(vec3<f32>(0.16, 0.64, 0.44), vec3<f32>(0.98, 0.82, 0.16), overlay_mode == 2u);
+            best.metallic = 0.60;
+        }
+        let stem = intersect_capsule(lro, lrd, vec3<f32>(0.0, -0.25, 0.82), vec3<f32>(0.0, 0.34, 0.72), 0.05);
+        if (stem > 0.0 && stem < best.t) { best.t = stem; local_n = capsule_normal(lro + lrd * stem, vec3<f32>(0.0, -0.25, 0.82), vec3<f32>(0.0, 0.34, 0.72)); best.color = vec3<f32>(0.76, 0.80, 0.84); best.metallic = 0.75; }
+        let bars = intersect_capsule(lro, lrd, vec3<f32>(-0.34, 0.34, 0.72), vec3<f32>(0.34, 0.34, 0.72), 0.036);
+        if (bars > 0.0 && bars < best.t) { best.t = bars; local_n = capsule_normal(lro + lrd * bars, vec3<f32>(-0.34, 0.34, 0.72), vec3<f32>(0.34, 0.34, 0.72)); best.color = vec3<f32>(0.24, 0.26, 0.28); }
+        let lamp_c = vec3<f32>(0.0, 0.18, 0.84);
+        let t_lamp = intersect_sphere(lro, lrd, lamp_c, 0.065);
+        if (t_lamp > 0.0 && t_lamp < best.t) { best.t = t_lamp; local_n = normalize((lro + lrd * t_lamp) - lamp_c); best.color = vec3<f32>(1.0, 0.90, 0.52); best.emissive = vec3<f32>(0.75, 0.60, 0.18); }
+        let seat = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.14, 0.04, -0.02), vec3<f32>(0.14, 0.14, 0.28));
+        if (seat.w > 0.0 && seat.w < best.t) { best.t = seat.w; local_n = seat.xyz; best.color = vec3<f32>(0.42, 0.26, 0.16); }
+        let bed = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.46, -0.26, -1.04), vec3<f32>(0.46, 0.06, -0.14));
+        if (bed.w > 0.0 && bed.w < best.t) { best.t = bed.w; local_n = bed.xyz; best.color = vec3<f32>(0.68, 0.45, 0.24); }
+        if (ent.extra_vec.w > 0.5) {
+            let cargo = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.32, 0.06, -0.92), vec3<f32>(0.32, 0.44, -0.28));
+            if (cargo.w > 0.0 && cargo.w < best.t) { best.t = cargo.w; local_n = cargo.xyz; best.color = vec3<f32>(0.84, 0.62, 0.28); }
+        }
+    } else if (kind == 5u || kind == 6u) {
+        let hull_l = intersect_capsule(lro, lrd, vec3<f32>(-0.78, -0.45, -1.65), vec3<f32>(-0.78, -0.45, 1.65), 0.28);
+        if (hull_l > 0.0 && hull_l < best.t) { best.t = hull_l; local_n = capsule_normal(lro + lrd * hull_l, vec3<f32>(-0.78, -0.45, -1.65), vec3<f32>(-0.78, -0.45, 1.65)); best.color = vec3<f32>(0.18, 0.54, 0.78); }
+        let hull_r = intersect_capsule(lro, lrd, vec3<f32>( 0.78, -0.45, -1.65), vec3<f32>( 0.78, -0.45, 1.65), 0.28);
+        if (hull_r > 0.0 && hull_r < best.t) { best.t = hull_r; local_n = capsule_normal(lro + lrd * hull_r, vec3<f32>( 0.78, -0.45, -1.65), vec3<f32>( 0.78, -0.45, 1.65)); best.color = vec3<f32>(0.18, 0.54, 0.78); }
+        let deck = intersect_aabb_normal(lro, lrd, vec3<f32>(-1.08, -0.30, -1.70), vec3<f32>(1.08, -0.10, 1.70));
+        if (deck.w > 0.0 && deck.w < best.t) { best.t = deck.w; local_n = deck.xyz; best.color = vec3<f32>(0.76, 0.56, 0.34); }
+        let roof = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.96, 0.54, -1.45), vec3<f32>(0.96, 0.66, 1.45));
+        if (roof.w > 0.0 && roof.w < best.t) {
+            best.t = roof.w;
+            local_n = roof.xyz;
+            best.color = select(vec3<f32>(0.12, 0.32, 0.68), vec3<f32>(1.0, 0.85, 0.16), overlay_mode == 2u);
+            best.metallic = 0.75;
+        }
+    } else if (kind == 11u) {
+        let pier_l = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.82, -0.65, -1.25), vec3<f32>(-0.48, 0.55, 1.25));
+        if (pier_l.w > 0.0 && pier_l.w < best.t) { best.t = pier_l.w; local_n = pier_l.xyz; best.color = vec3<f32>(0.60, 0.62, 0.64); }
+        let pier_r = intersect_aabb_normal(lro, lrd, vec3<f32>( 0.48, -0.65, -1.25), vec3<f32>( 0.82, 0.55, 1.25));
+        if (pier_r.w > 0.0 && pier_r.w < best.t) { best.t = pier_r.w; local_n = pier_r.xyz; best.color = vec3<f32>(0.60, 0.62, 0.64); }
+        let gate = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.48, -0.55, -0.14), vec3<f32>(0.48, 0.25, 0.14));
+        if (gate.w > 0.0 && gate.w < best.t) {
+            best.t = gate.w;
+            local_n = gate.xyz;
+            best.color = select(vec3<f32>(0.22, 0.68, 0.82), vec3<f32>(0.0, 0.92, 0.78), overlay_mode == 3u);
+        }
+    } else if (uid == 9601u) {
+        let box_h = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.24, -0.34, -0.06), vec3<f32>(0.24, 0.34, 0.06));
+        if (box_h.w > 0.0 && box_h.w < best.t) {
+            best.t = box_h.w;
+            local_n = box_h.xyz;
+            let p = lro + lrd * box_h.w;
+            best.color = vec3<f32>(0.42, 0.46, 0.50);
+            best.metallic = 0.65;
+            best.roughness = 0.28;
+            if (p.z < -0.045 && abs(p.x) < 0.06 && p.y > 0.14 && p.y < 0.24) {
+                let tripped = ent.kind_state.w != 0u;
+                let led_pulse = 0.7 + 0.3 * sin(world_time * 7.0);
+                let led_c = select(vec3<f32>(0.15, 0.92, 0.48), vec3<f32>(0.98, 0.22, 0.18) * led_pulse, tripped);
+                best.color = led_c;
+                best.emissive = led_c * 0.95;
+            }
+        }
+        if ((ent.kind_state.z & 0x100u) != 0u) {
+            let ct = intersect_sphere(lro, lrd, vec3<f32>(0.0, -0.38, -0.02), 0.075);
+            if (ct > 0.0 && ct < best.t) {
+                best.t = ct;
+                local_n = normalize((lro + lrd * ct) - vec3<f32>(0.0, -0.38, -0.02));
+                best.color = vec3<f32>(0.12, 0.85, 0.72);
+                best.emissive = vec3<f32>(0.08, 0.55, 0.45);
+            }
+        }
+    } else if (uid == 9602u) {
+        let rack = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.24, -0.44, -0.18), vec3<f32>(0.24, 0.44, 0.18));
+        if (rack.w > 0.0 && rack.w < best.t) {
+            best.t = rack.w;
+            local_n = rack.xyz;
+            let p = lro + lrd * rack.w;
+            let batch_on = ent.kind_state.z != 0u;
+            let is_strip = abs(p.x) < 0.04 && abs(p.y) < 0.28 && p.z > 0.16;
+            let is_fin = p.y > 0.28 && abs(fract(p.x * 16.0) - 0.5) < 0.2;
+            best.color = select(vec3<f32>(0.16, 0.19, 0.23), vec3<f32>(0.82, 0.46, 0.24), is_fin);
+            best.metallic = select(0.45, 0.88, is_fin);
+            if (is_strip) {
+                let st_c = select(vec3<f32>(0.12, 0.84, 0.76), vec3<f32>(1.0, 0.62, 0.16), batch_on);
+                best.color = st_c;
+                best.emissive = st_c * 0.85;
+            }
+        }
+    } else if (uid == 9603u) {
+        let top = intersect_aabb_normal(lro, lrd, vec3<f32>(-0.32, 0.04, -0.32), vec3<f32>(0.32, 0.12, 0.32));
+        if (top.w > 0.0 && top.w < best.t) {
+            best.t = top.w;
+            local_n = top.xyz;
+            let p = lro + lrd * top.w;
+            best.color = vec3<f32>(0.68, 0.46, 0.26);
+            if (p.y > 0.115 && length(p.xz) < 0.11) {
+                best.color = select(vec3<f32>(0.84, 0.48, 0.24), vec3<f32>(0.96, 0.78, 0.24), ent.kind_state.z != 0u);
+                best.metallic = 0.80;
+            }
+        }
+        let l1 = intersect_capsule(lro, lrd, vec3<f32>(-0.24, -0.36, -0.24), vec3<f32>(-0.24, 0.04, -0.24), 0.032);
+        if (l1 > 0.0 && l1 < best.t) { best.t = l1; local_n = capsule_normal(lro + lrd * l1, vec3<f32>(-0.24, -0.36, -0.24), vec3<f32>(-0.24, 0.04, -0.24)); best.color = vec3<f32>(0.54, 0.36, 0.20); }
+        let l2 = intersect_capsule(lro, lrd, vec3<f32>( 0.24, -0.36, -0.24), vec3<f32>( 0.24, 0.04, -0.24), 0.032);
+        if (l2 > 0.0 && l2 < best.t) { best.t = l2; local_n = capsule_normal(lro + lrd * l2, vec3<f32>( 0.24, -0.36, -0.24), vec3<f32>( 0.24, 0.04, -0.24)); best.color = vec3<f32>(0.54, 0.36, 0.20); }
+        let l3 = intersect_capsule(lro, lrd, vec3<f32>(-0.24, -0.36,  0.24), vec3<f32>(-0.24, 0.04,  0.24), 0.032);
+        if (l3 > 0.0 && l3 < best.t) { best.t = l3; local_n = capsule_normal(lro + lrd * l3, vec3<f32>(-0.24, -0.36,  0.24), vec3<f32>(-0.24, 0.04,  0.24)); best.color = vec3<f32>(0.54, 0.36, 0.20); }
+        let l4 = intersect_capsule(lro, lrd, vec3<f32>( 0.24, -0.36,  0.24), vec3<f32>( 0.24, 0.04,  0.24), 0.032);
+        if (l4 > 0.0 && l4 < best.t) { best.t = l4; local_n = capsule_normal(lro + lrd * l4, vec3<f32>( 0.24, -0.36,  0.24), vec3<f32>( 0.24, 0.04,  0.24)); best.color = vec3<f32>(0.54, 0.36, 0.20); }
+    } else {
+        let he = max(ent.extra_vec.xyz, vec3<f32>(0.18, 0.18, 0.18));
+        let h = intersect_aabb_normal(lro, lrd, -he, he);
+        if (h.w > 0.0) {
+            best.t = h.w;
+            local_n = h.xyz;
+            best.color = select(vec3<f32>(0.28, 0.66, 0.24), vec3<f32>(0.72, 0.26, 0.22), kind == 7u);
+        }
+    }
+
+    best.normal = to_world_n(local_n, sy, cy);
+    return best;
 }
 
 @fragment
@@ -1087,8 +1483,8 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
                     }
                     break;
                 }
-            } else if (mat == 6u || mat == 7u || mat == 8u || mat == 9u || mat == 10u ||
-                       mat == 11u || mat == 12u || mat == 15u || mat == 16u || mat == 17u ||
+            } else if (mat == 5u || mat == 6u || mat == 7u || mat == 8u || mat == 9u || mat == 10u ||
+                       mat == 11u || mat == 12u || mat == 13u || mat == 14u || mat == 15u || mat == 16u || mat == 17u ||
                        mat == 19u || mat == 23u || mat == 24u || mat == 32u || (mat >= 34u && mat <= 38u) ||
                        (mat >= 40u && mat <= 62u) || (mat >= 70u && mat <= 72u) || mat == 120u || mat == 122u) {
                 let sub_hit = intersect_subvoxel_prop(ro, rd, mapPos, mat);
@@ -1107,136 +1503,126 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
 
     let voxel_dist = select(1e9, hit_dist, hit_mat != 0u);
 
-    // Founder Avatar: Articulated Low-Poly 3D Colonist (2 Legs + Torso Tunic + Backpack + 2 Arms + Head/Cap) + Faceted Octahedron Plumbob Crystal
+    let world_time = get_world_anim_time();
+    let sun_info = get_sun_elevation_and_dir();
+    let sun_dir_main = sun_info.xyz;
+    let sun_arc_main = sun_info.w;
+
+    // Founder Avatar: Articulated Yaw-Facing Solarpunk Steward + Floating Plumbob Crystal
     if (camera.avatar_params.w > 0.5) {
         let is_carrying = camera.avatar_pos.w >= 10.0;
         let plumbob_state = select(camera.avatar_pos.w, camera.avatar_pos.w - 10.0, is_carrying);
-        let anim_time = plumbob_state;
-        let walk_swing = sin(anim_time * 8.0) * 0.08;
+        let f_yaw = select(0.0, entity_store.entities[0].pos_yaw.w, entity_store.count > 0u);
+        let f_speed = select(0.0, entity_store.entities[0].vel_anim.x, entity_store.count > 0u);
+        let fs = sin(f_yaw);
+        let fc = cos(f_yaw);
+        let lro_f = to_local_y(ro - camera.avatar_pos.xyz, fs, fc);
+        let lrd_f = to_local_y(rd, fs, fc);
 
-        let leg_l_pa = camera.avatar_pos.xyz + vec3<f32>(-0.10, -0.52,  walk_swing);
-        let leg_l_pb = camera.avatar_pos.xyz + vec3<f32>(-0.10, -0.10,  0.0);
-        let leg_r_pa = camera.avatar_pos.xyz + vec3<f32>( 0.10, -0.52, -walk_swing);
-        let leg_r_pb = camera.avatar_pos.xyz + vec3<f32>( 0.10, -0.10,  0.0);
-        let body_pa  = camera.avatar_pos.xyz + vec3<f32>( 0.0,  -0.12,  0.0);
-        let body_pb  = camera.avatar_pos.xyz + vec3<f32>( 0.0,   0.34,  0.0);
-        let arm_l_pa = camera.avatar_pos.xyz + vec3<f32>(-0.24,  0.28,  0.0);
-        let arm_l_pb = camera.avatar_pos.xyz + vec3<f32>(-0.26, -0.04, -walk_swing * 0.8);
-        let arm_r_pa = camera.avatar_pos.xyz + vec3<f32>( 0.24,  0.28,  0.0);
-        let arm_r_pb = camera.avatar_pos.xyz + vec3<f32>( 0.26, -0.04,  walk_swing * 0.8);
-        let pack_min = camera.avatar_pos.xyz + vec3<f32>(-0.15, -0.02, -0.28);
-        let pack_max = camera.avatar_pos.xyz + vec3<f32>( 0.15,  0.30, -0.10);
+        let walk_swing = select(0.0, sin(world_time * 9.0) * 0.14, f_speed > 0.05);
+        let idle_bob = sin(world_time * 2.2) * 0.015;
 
-        let head_center = camera.avatar_pos.xyz + vec3<f32>(0.0, 0.56, 0.0);
-        let crate_center = camera.avatar_pos.xyz + vec3<f32>(0.24, 0.06, 0.22);
-        let plumbob_offset = 1.16 + sin(anim_time * 3.5) * 0.10;
-        let plumbob_center = camera.avatar_pos.xyz + vec3<f32>(0.0, plumbob_offset, 0.0);
+        let leg_l_pa = vec3<f32>(-0.10, -0.52,  walk_swing);
+        let leg_l_pb = vec3<f32>(-0.10, -0.10,  0.0);
+        let leg_r_pa = vec3<f32>( 0.10, -0.52, -walk_swing);
+        let leg_r_pb = vec3<f32>( 0.10, -0.10,  0.0);
+        let body_pa  = vec3<f32>( 0.0,  -0.12 + idle_bob, 0.0);
+        let body_pb  = vec3<f32>( 0.0,   0.34 + idle_bob, 0.0);
+        let arm_l_pa = vec3<f32>(-0.24,  0.28 + idle_bob, 0.0);
+        let arm_l_pb = vec3<f32>(-0.26, -0.04, -walk_swing * 0.85);
+        let arm_r_pa = vec3<f32>( 0.24,  0.28 + idle_bob, 0.0);
+        let arm_r_pb = vec3<f32>( 0.26, -0.04,  walk_swing * 0.85);
+        let pack_min = vec3<f32>(-0.15, -0.02 + idle_bob, -0.28);
+        let pack_max = vec3<f32>( 0.15,  0.30 + idle_bob, -0.10);
 
-        let t_leg_l = intersect_capsule(ro, rd, leg_l_pa, leg_l_pb, 0.09);
-        let t_leg_r = intersect_capsule(ro, rd, leg_r_pa, leg_r_pb, 0.09);
-        let t_body  = intersect_capsule(ro, rd, body_pa, body_pb, 0.21);
-        let t_arm_l = intersect_capsule(ro, rd, arm_l_pa, arm_l_pb, 0.07);
-        let t_arm_r = intersect_capsule(ro, rd, arm_r_pa, arm_r_pb, 0.07);
-        let pack_hit = intersect_aabb_normal(ro, rd, pack_min, pack_max);
-        let t_head  = intersect_sphere(ro, rd, head_center, 0.19);
-        let crate_hit = intersect_aabb_normal(ro, rd, crate_center - vec3<f32>(0.16, 0.14, 0.16), crate_center + vec3<f32>(0.16, 0.14, 0.16));
+        let head_center = vec3<f32>(0.0, 0.56 + idle_bob, 0.0);
+        let crate_center = vec3<f32>(0.24, 0.06, 0.22);
+        let plumbob_offset = 1.18 + sin(world_time * 3.5) * 0.09;
+        let plumbob_center = vec3<f32>(0.0, plumbob_offset, 0.0);
+
+        let t_leg_l = intersect_capsule(lro_f, lrd_f, leg_l_pa, leg_l_pb, 0.09);
+        let t_leg_r = intersect_capsule(lro_f, lrd_f, leg_r_pa, leg_r_pb, 0.09);
+        let t_body  = intersect_capsule(lro_f, lrd_f, body_pa, body_pb, 0.205);
+        let t_arm_l = intersect_capsule(lro_f, lrd_f, arm_l_pa, arm_l_pb, 0.07);
+        let t_arm_r = intersect_capsule(lro_f, lrd_f, arm_r_pa, arm_r_pb, 0.07);
+        let pack_hit = intersect_aabb_normal(lro_f, lrd_f, pack_min, pack_max);
+        let t_head  = intersect_sphere(lro_f, lrd_f, head_center, 0.185);
+        let crate_hit = intersect_aabb_normal(lro_f, lrd_f, crate_center - vec3<f32>(0.16, 0.14, 0.16), crate_center + vec3<f32>(0.16, 0.14, 0.16));
         let t_crate = select(-1.0, crate_hit.w, is_carrying);
-        let plumbob_hit = intersect_octahedron(ro, rd, plumbob_center, vec3<f32>(0.20, 0.30, 0.20));
+        let plumbob_hit = intersect_octahedron(lro_f, lrd_f, plumbob_center, vec3<f32>(0.18, 0.28, 0.18));
 
         var t_avatar: f32 = 1e9;
         var avatar_part: u32 = 0u;
         var av_norm = vec3<f32>(0.0, 1.0, 0.0);
 
-        if (t_leg_l > 0.0 && t_leg_l < t_avatar) {
-            t_avatar = t_leg_l; avatar_part = 1u; av_norm = capsule_normal(ro + rd * t_leg_l, leg_l_pa, leg_l_pb);
-        }
-        if (t_leg_r > 0.0 && t_leg_r < t_avatar) {
-            t_avatar = t_leg_r; avatar_part = 1u; av_norm = capsule_normal(ro + rd * t_leg_r, leg_r_pa, leg_r_pb);
-        }
-        if (t_body > 0.0 && t_body < t_avatar) {
-            t_avatar = t_body; avatar_part = 1u; av_norm = capsule_normal(ro + rd * t_body, body_pa, body_pb);
-        }
-        if (t_arm_l > 0.0 && t_arm_l < t_avatar) {
-            t_avatar = t_arm_l; avatar_part = 1u; av_norm = capsule_normal(ro + rd * t_arm_l, arm_l_pa, arm_l_pb);
-        }
-        if (t_arm_r > 0.0 && t_arm_r < t_avatar) {
-            t_avatar = t_arm_r; avatar_part = 1u; av_norm = capsule_normal(ro + rd * t_arm_r, arm_r_pa, arm_r_pb);
-        }
-        if (pack_hit.w > 0.0 && pack_hit.w < t_avatar) {
-            t_avatar = pack_hit.w; avatar_part = 1u; av_norm = pack_hit.xyz;
-        }
-        if (t_head > 0.0 && t_head < t_avatar) {
-            t_avatar = t_head; avatar_part = 2u; av_norm = normalize((ro + rd * t_head) - head_center);
-        }
-        if (t_crate > 0.0 && t_crate < t_avatar) {
-            t_avatar = t_crate; avatar_part = 4u; av_norm = crate_hit.xyz;
-        }
-        if (plumbob_hit.w > 0.0 && plumbob_hit.w < t_avatar) {
-            t_avatar = plumbob_hit.w; avatar_part = 3u; av_norm = plumbob_hit.xyz;
-        }
+        if (t_leg_l > 0.0 && t_leg_l < t_avatar) { t_avatar = t_leg_l; avatar_part = 1u; av_norm = capsule_normal(lro_f + lrd_f * t_leg_l, leg_l_pa, leg_l_pb); }
+        if (t_leg_r > 0.0 && t_leg_r < t_avatar) { t_avatar = t_leg_r; avatar_part = 1u; av_norm = capsule_normal(lro_f + lrd_f * t_leg_r, leg_r_pa, leg_r_pb); }
+        if (t_body > 0.0 && t_body < t_avatar)   { t_avatar = t_body;  avatar_part = 1u; av_norm = capsule_normal(lro_f + lrd_f * t_body, body_pa, body_pb); }
+        if (t_arm_l > 0.0 && t_arm_l < t_avatar) { t_avatar = t_arm_l; avatar_part = 1u; av_norm = capsule_normal(lro_f + lrd_f * t_arm_l, arm_l_pa, arm_l_pb); }
+        if (t_arm_r > 0.0 && t_arm_r < t_avatar) { t_avatar = t_arm_r; avatar_part = 1u; av_norm = capsule_normal(lro_f + lrd_f * t_arm_r, arm_r_pa, arm_r_pb); }
+        if (pack_hit.w > 0.0 && pack_hit.w < t_avatar) { t_avatar = pack_hit.w; avatar_part = 1u; av_norm = pack_hit.xyz; }
+        if (t_head > 0.0 && t_head < t_avatar)   { t_avatar = t_head;  avatar_part = 2u; av_norm = normalize((lro_f + lrd_f * t_head) - head_center); }
+        if (t_crate > 0.0 && t_crate < t_avatar) { t_avatar = t_crate; avatar_part = 4u; av_norm = crate_hit.xyz; }
+        if (plumbob_hit.w > 0.0 && plumbob_hit.w < t_avatar) { t_avatar = plumbob_hit.w; avatar_part = 3u; av_norm = plumbob_hit.xyz; }
 
         if (avatar_part != 0u && t_avatar < voxel_dist) {
-            let hit_pos = ro + rd * t_avatar;
-            let norm = av_norm;
-
+            let local_hit = lro_f + lrd_f * t_avatar;
+            let norm = to_world_n(av_norm, fs, fc);
             let view_dir = -rd;
-            let light_dir = normalize(vec3<f32>(0.5, 0.8, -0.4));
-
-            let raw_diff = max(dot(norm, light_dir), 0.0);
-            let diff = mix(raw_diff, floor(raw_diff * 4.0 + 0.5) / 4.0, 0.35);
+            let raw_diff = max(dot(norm, sun_dir_main), 0.0);
+            let diff = mix(raw_diff, floor(raw_diff * 4.0 + 0.5) / 4.0, 0.32);
             let view_dot = max(dot(norm, view_dir), 0.0);
             let fresnel = pow(1.0 - view_dot, 2.5);
 
             let param_state = u32(round(camera.avatar_params.x));
             let pb_state_u32 = u32(round(clamp(plumbob_state, 0.0, 4.0)));
             let action_state = select(param_state, pb_state_u32, is_carrying && plumbob_state <= 4.5);
-            var plumbob_base = vec3<f32>(0.00, 0.90, 0.45);
-            var plumbob_glow = vec3<f32>(0.35, 1.00, 0.65);
-
+            var plumbob_base = vec3<f32>(0.04, 0.88, 0.52);
+            var plumbob_glow = vec3<f32>(0.36, 1.00, 0.68);
             if (action_state == 1u) {
-                plumbob_base = vec3<f32>(0.00, 0.65, 0.95);
-                plumbob_glow = vec3<f32>(0.40, 0.85, 1.00);
+                plumbob_base = vec3<f32>(0.05, 0.68, 0.96);
+                plumbob_glow = vec3<f32>(0.42, 0.86, 1.00);
             } else if (action_state == 2u) {
-                plumbob_base = vec3<f32>(0.95, 0.75, 0.05);
-                plumbob_glow = vec3<f32>(1.00, 0.90, 0.40);
+                plumbob_base = vec3<f32>(0.96, 0.74, 0.10);
+                plumbob_glow = vec3<f32>(1.00, 0.90, 0.44);
             } else if (action_state == 4u) {
-                plumbob_base = vec3<f32>(0.95, 0.10, 0.15);
-                plumbob_glow = vec3<f32>(1.00, 0.40, 0.45);
+                plumbob_base = vec3<f32>(0.96, 0.16, 0.18);
+                plumbob_glow = vec3<f32>(1.00, 0.44, 0.45);
             }
 
-            let half_v = normalize(light_dir + view_dir);
+            let half_v = normalize(sun_dir_main + view_dir);
             let spec_av = pow(max(dot(norm, half_v), 0.0), 32.0);
-
             var lit_avatar = vec3<f32>(0.0);
             if (avatar_part == 1u) {
-                let rel_y = hit_pos.y - camera.avatar_pos.y;
-                let rel_z = hit_pos.z - camera.avatar_pos.z;
-                let is_belt = abs(rel_y + 0.08) < 0.05;
-                let is_legs = rel_y < -0.13;
-                let is_pack = rel_z < -0.11 && rel_y > -0.05;
-                var workwear_col = vec3<f32>(0.18, 0.56, 0.74);
-                if (is_pack) {
-                    workwear_col = vec3<f32>(0.52, 0.44, 0.26);
+                let is_scarf = local_hit.y > 0.28 && local_hit.y < 0.39;
+                let is_belt = abs(local_hit.y + 0.08) < 0.05;
+                let is_legs = local_hit.y < -0.13;
+                let is_pack = local_hit.z < -0.11 && local_hit.y > -0.05;
+                var workwear_col = vec3<f32>(0.20, 0.58, 0.76);
+                if (is_scarf) {
+                    workwear_col = vec3<f32>(0.88, 0.42, 0.24);
+                } else if (is_pack) {
+                    workwear_col = vec3<f32>(0.54, 0.44, 0.26);
                 } else if (is_belt) {
                     workwear_col = vec3<f32>(0.88, 0.60, 0.18);
                 } else if (is_legs) {
-                    workwear_col = vec3<f32>(0.18, 0.24, 0.34);
+                    workwear_col = vec3<f32>(0.20, 0.26, 0.36);
                 }
-                lit_avatar = workwear_col * (0.40 + 0.60 * diff) + vec3<f32>(0.95, 0.96, 1.0) * (spec_av * 0.22) + plumbob_glow * (fresnel * 0.22);
+                lit_avatar = workwear_col * (0.44 + 0.56 * diff) + vec3<f32>(1.0, 0.96, 0.88) * (spec_av * 0.20) + plumbob_glow * (fresnel * 0.18);
             } else if (avatar_part == 2u) {
-                let rel_head = hit_pos - head_center;
+                let rel_head = local_hit - head_center;
                 let is_hair = rel_head.y > 0.05 || (rel_head.z < -0.04 && rel_head.y > -0.04);
-                let head_col = select(vec3<f32>(0.94, 0.80, 0.66), vec3<f32>(0.22, 0.15, 0.11), is_hair);
-                lit_avatar = head_col * (0.44 + 0.56 * diff) + vec3<f32>(0.95, 0.90, 0.80) * (fresnel * 0.20 + spec_av * 0.16);
+                let head_col = select(vec3<f32>(0.94, 0.80, 0.66), vec3<f32>(0.24, 0.16, 0.11), is_hair);
+                lit_avatar = head_col * (0.46 + 0.54 * diff) + vec3<f32>(0.96, 0.90, 0.80) * (fresnel * 0.18 + spec_av * 0.14);
             } else if (avatar_part == 4u) {
-                let rel_crate = hit_pos - crate_center;
+                let rel_crate = local_hit - crate_center;
                 let strap_band = abs(rel_crate.x) < 0.035 || abs(rel_crate.z) < 0.035 || abs(rel_crate.y) < 0.028;
                 let crate_col = select(vec3<f32>(0.86, 0.60, 0.24), vec3<f32>(0.24, 0.18, 0.12), strap_band);
-                lit_avatar = crate_col * (0.40 + 0.60 * diff) + vec3<f32>(1.0, 0.92, 0.72) * (spec_av * 0.32);
+                lit_avatar = crate_col * (0.42 + 0.58 * diff) + vec3<f32>(1.0, 0.92, 0.72) * (spec_av * 0.30);
             } else {
-                let pulse = 0.85 + 0.15 * sin(anim_time * 5.0);
+                let pulse = 0.85 + 0.15 * sin(world_time * 5.0);
                 let facet_sparkle = pow(max(dot(norm, half_v), 0.0), 48.0);
-                lit_avatar = plumbob_base * (0.32 + 0.68 * raw_diff) + plumbob_glow * pulse * (fresnel * 0.75 + 0.25 + facet_sparkle * 0.65);
+                lit_avatar = plumbob_base * (0.34 + 0.66 * raw_diff) + plumbob_glow * pulse * (fresnel * 0.75 + 0.25 + facet_sparkle * 0.65);
             }
 
             let sky = get_sky_color(rd);
@@ -1246,72 +1632,53 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
         }
     }
 
-    // Dynamic Multi-Resident, Companion, Vehicle & Corridor Entity Raymarch across Kinds 0..13 (@binding(4) RenderEntityStoreGpu)
+    // Articulated Multi-Resident, Companion, Vehicle & Fixture Raymarch across Kinds 0..13 (@binding(4) RenderEntityStoreGpu)
     let ent_count = min(entity_store.count, 256u);
+    let has_hovered_ent = (chunk_meta.reserved_u32 & (1u << 14u)) != 0u;
+    let hovered_ent_idx = (chunk_meta.reserved_u32 >> 15u) & 0xFFu;
     if (ent_count > 1u) {
         var best_ent_t: f32 = voxel_dist;
         var best_ent_idx: u32 = 0xFFFFFFFFu;
-        var best_ent_norm = vec3<f32>(0.0, 1.0, 0.0);
+        var best_ent : EntityHitResult;
+        best_ent.t = 1e9;
         for (var ei: u32 = 1u; ei < ent_count; ei = ei + 1u) {
             let ent = entity_store.entities[ei];
             if (!entity_tile_active_for_pos(ent.pos_yaw.x, ent.pos_yaw.z, ei)) {
                 continue;
             }
-            let he = max(ent.extra_vec.xyz, vec3<f32>(0.18, 0.18, 0.18));
-            let bmin = ent.pos_yaw.xyz - he;
-            let bmax = ent.pos_yaw.xyz + he;
-            let hit_e = intersect_aabb_normal(ro, rd, bmin, bmax);
-            if (hit_e.w > 0.0 && hit_e.w < best_ent_t) {
-                best_ent_t = hit_e.w;
-                best_ent_idx = ei;
-                best_ent_norm = hit_e.xyz;
+            let r_xz = max(ent.extra_vec.x, ent.extra_vec.z) + 0.30;
+            let coarse_he = vec3<f32>(r_xz, ent.extra_vec.y + 0.30, r_xz);
+            let hit_coarse = intersect_aabb_normal(ro, rd, ent.pos_yaw.xyz - coarse_he, ent.pos_yaw.xyz + coarse_he);
+            if (hit_coarse.w > 0.0 && hit_coarse.w < best_ent_t) {
+                let shaped = trace_entity_shape(ro, rd, ent, world_time, overlay_mode);
+                if (shaped.t > 0.0 && shaped.t < best_ent_t) {
+                    best_ent_t = shaped.t;
+                    best_ent_idx = ei;
+                    best_ent = shaped;
+                }
             }
         }
         if (best_ent_idx != 0xFFFFFFFFu) {
-            let ent = entity_store.entities[best_ent_idx];
-            let kind = ent.kind_state.x;
-            var ecol = vec3<f32>(0.55, 0.65, 0.72);
-            if (kind == 0u) {
-                ecol = select(vec3<f32>(0.22, 0.68, 0.78), vec3<f32>(0.92, 0.62, 0.24), (ent.kind_state.z & 0x200u) != 0u);
-                if ((ent.kind_state.z & 0x400u) != 0u) { ecol = vec3<f32>(0.22, 0.76, 0.56); }
-            } else if (kind == 1u || kind == 2u) {
-                ecol = select(vec3<f32>(0.76, 0.54, 0.30), vec3<f32>(0.84, 0.78, 0.70), kind == 2u);
-            } else if (kind == 3u) {
-                ecol = vec3<f32>(0.90, 0.66, 0.30);
-            } else if (kind == 4u) {
-                ecol = vec3<f32>(0.16, 0.64, 0.42);
-            } else if (kind == 5u || kind == 6u) {
-                ecol = vec3<f32>(0.22, 0.54, 0.82);
-            } else if (kind == 7u) {
-                ecol = vec3<f32>(0.72, 0.26, 0.22);
-            } else if (kind == 8u || kind == 9u) {
-                ecol = vec3<f32>(0.28, 0.66, 0.24);
-            } else if (kind == 10u) {
-                ecol = vec3<f32>(0.86, 0.46, 0.16);
-            } else if (kind == 11u) {
-                ecol = vec3<f32>(0.18, 0.54, 0.72);
-            } else if (kind == 12u || kind == 13u) {
-                ecol = vec3<f32>(0.68, 0.48, 0.26);
+            let view_d = -rd;
+            let n_v = max(dot(best_ent.normal, view_d), 0.0);
+            let diff_e = 0.44 + 0.56 * max(dot(best_ent.normal, sun_dir_main), 0.0);
+            let half_e = normalize(sun_dir_main + view_d);
+            let spec_e = pow(max(dot(best_ent.normal, half_e), 0.0), mix(64.0, 10.0, best_ent.roughness)) * (0.15 + 0.55 * best_ent.metallic);
+            let is_sel = best_ent_idx == entity_store.selected_idx;
+            let is_hov = has_hovered_ent && best_ent_idx == hovered_ent_idx;
+            let rim_w = pow(1.0 - n_v, 2.2);
+            var rim_glow = vec3<f32>(0.0);
+            if (is_sel) {
+                rim_glow = vec3<f32>(0.25, 0.92, 0.78) * (0.28 + 0.35 * rim_w);
+            } else if (is_hov) {
+                rim_glow = vec3<f32>(1.00, 0.88, 0.48) * (0.22 + 0.32 * rim_w);
             }
-            if (overlay_mode == 1u && kind == 10u) {
-                ecol = vec3<f32>(1.0, 0.48, 0.10);
-            } else if (overlay_mode == 2u && (kind == 4u || kind == 5u)) {
-                ecol = vec3<f32>(1.0, 0.85, 0.15);
-            } else if (overlay_mode == 3u && (kind == 8u || kind == 9u || kind == 11u)) {
-                ecol = vec3<f32>(0.0, 0.92, 0.75);
-            } else if (overlay_mode == 4u && kind == 0u) {
-                let ring = ent.kind_state.z & 7u;
-                ecol = select(vec3<f32>(0.20, 0.90, 0.52), vec3<f32>(0.95, 0.58, 0.22), ring == 0u);
-            }
-            let light_d = normalize(vec3<f32>(0.5, 0.8, -0.4));
-            let diff_e = 0.42 + 0.58 * max(dot(best_ent_norm, light_d), 0.0);
-            let sel_rim = select(0.0, 0.35, best_ent_idx == entity_store.selected_idx);
-            let lit_e = ecol * diff_e + vec3<f32>(0.2, 0.9, 0.8) * sel_rim;
+            let amb_tint = mix(vec3<f32>(0.42, 0.46, 0.58), vec3<f32>(1.00, 0.96, 0.88), sun_arc_main);
+            let lit_e = best_ent.color * diff_e * amb_tint + vec3<f32>(1.0, 0.96, 0.88) * spec_e + best_ent.emissive + rim_glow;
             let fog_e = 1.0 - exp(-best_ent_t * 0.0028);
             return vec4<f32>(aces_tonemap(mix(lit_e, get_sky_color(rd), fog_e) * 1.08), 1.0);
         }
     }
-
     // Sky miss
     if (hit_mat == 0u) {
         return vec4<f32>(get_sky_color(rd), 1.0);
@@ -1420,12 +1787,13 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
                 base_color = oak_col;
             }
         } else {
-            // Exterior Lawn Turf over Sandy-Loam Topsoil Horizon
-            let checker = f32((mapPos.x + mapPos.z) & 1) * 0.022;
-            let stripe = sin(hit_pos.x * 1.5708) * 0.018;
-            let lawn_var = sin(hit_pos.x * 4.5) * cos(hit_pos.z * 4.5) * 0.022;
-            base_color = vec3<f32>(0.34, 0.62, 0.27) + vec3<f32>(checker + stripe + lawn_var);
-            roughness = 0.70;
+            // Exterior Lush Clover & Meadow Grass Turf
+            let stripe = sin(hit_pos.x * 1.5708) * 0.014;
+            let meadow = sin(hit_pos.x * 3.8 + cos(hit_pos.z * 3.2)) * 0.025;
+            let clover = step(0.92, sin(hit_pos.x * 14.0) * cos(hit_pos.z * 13.0));
+            let base_turf = vec3<f32>(0.36, 0.64, 0.28) + vec3<f32>(stripe + meadow);
+            base_color = mix(base_turf, vec3<f32>(0.90, 0.88, 0.72), clover * 0.28);
+            roughness = 0.74;
         }
     } else if (hit_mat == 5u || hit_mat == 30u) {
         if (hit_mat == 30u) {
@@ -2188,8 +2556,8 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
         base_color = vec3<f32>(0.50, 0.50, 0.50);
     }
 
-    // Stylized Low-Poly Diorama Lighting: Quantized Facet Diffuse + Warm Golden Rim Light + 16-Step Sun Shadow
-    let light_dir = normalize(vec3<f32>(0.5, 0.8, -0.4));
+    // Stylized Cozy Diorama Lighting: Dynamic Diurnal Sun + Interior Warm Lamp Pools + Soft Shadows
+    let light_dir = sun_dir_main;
     let view_dir = -rd;
     let half_vec = normalize(light_dir + view_dir);
 
@@ -2199,34 +2567,66 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
         let ey = min(hit_frac.y, 1.0 - hit_frac.y);
         let ez = min(hit_frac.z, 1.0 - hit_frac.z);
         let min_e = min(max(ex, ey), min(max(ey, ez), max(ex, ez)));
-        edge_ao = smoothstep(0.0, 0.05, min_e) * 0.10 + 0.90;
+        edge_ao = smoothstep(0.0, 0.05, min_e) * 0.08 + 0.92;
         if (mapPos.y == 1 && abs(hit_normal.y) < 0.5 && hit_frac.y < 0.15) {
-            edge_ao = edge_ao * mix(0.74, 1.0, hit_frac.y / 0.15);
+            edge_ao = edge_ao * mix(0.76, 1.0, hit_frac.y / 0.15);
         }
     }
 
     let sun_shadow = select(trace_sun_shadow(hit_pos + hit_normal * 0.03, light_dir, z_cutaway_level), 1.0, (hit_mat >= 26u && hit_mat <= 62u) || (hit_mat >= 70u && hit_mat <= 72u) || hit_mat == 6u || hit_mat == 17u || hit_mat == 19u);
     let n_dot_l = max(dot(hit_normal, light_dir), 0.0);
-    let stylized_diff = mix(n_dot_l, floor(n_dot_l * 4.0 + 0.5) / 4.0, 0.35);
+    let stylized_diff = mix(n_dot_l, floor(n_dot_l * 4.0 + 0.5) / 4.0, 0.28);
     let hemi_t = hit_normal.y * 0.5 + 0.5;
-    let hemi_ambient = mix(vec3<f32>(0.28, 0.25, 0.22), vec3<f32>(0.46, 0.52, 0.60), hemi_t);
+    let sun_strength = mix(0.32, 1.04, sun_arc_main);
+    let hemi_day = mix(vec3<f32>(0.34, 0.30, 0.26), vec3<f32>(0.50, 0.55, 0.62), hemi_t);
+    let hemi_ambient = hemi_day * mix(0.55, 1.0, sun_arc_main);
 
     let shininess = mix(96.0, 8.0, roughness);
     let spec_pow = pow(max(dot(hit_normal, half_vec), 0.0), shininess);
-    let spec_strength = mix(0.04, 0.72, 1.0 - roughness) * (0.35 + 0.65 * metallic);
+    let spec_strength = mix(0.04, 0.72, 1.0 - roughness) * (0.35 + 0.65 * metallic) * sun_strength;
     let spec_light = vec3<f32>(1.0, 0.96, 0.88) * spec_pow * spec_strength * sun_shadow;
 
     let n_dot_v = max(dot(hit_normal, view_dir), 0.0);
     let fresnel_refl = pow(1.0 - n_dot_v, 4.0) * (1.0 - roughness);
     let refl_sky = get_sky_color(reflect(rd, hit_normal)) * fresnel_refl * (0.25 + 0.55 * metallic);
-    let rim_light = vec3<f32>(1.0, 0.90, 0.70) * pow(1.0 - n_dot_v, 3.0) * 0.18 * sun_shadow;
+    let rim_light = vec3<f32>(1.0, 0.90, 0.70) * pow(1.0 - n_dot_v, 3.0) * 0.18 * sun_shadow * sun_strength;
 
-    var lit_color = (base_color * (hemi_ambient + vec3<f32>(0.96, 0.92, 0.84) * stylized_diff * sun_shadow) + spec_light + refl_sky + rim_light) * edge_ao + emissive;
+    // Warm interior lamp pools & porch lantern (dim to 12% emergency battery glow when breaker trips)
+    let breaker_tripped = (chunk_meta.reserved_u32 & (1u << 11u)) != 0u;
+    let lamp_power = select(0.58 + (1.0 - sun_arc_main) * 0.55, 0.12, breaker_tripped);
+    var lamp_accum = vec3<f32>(0.0);
+    var lamps = array<vec3<f32>, 5>(
+        vec3<f32>(11.5, 2.2, 5.5),
+        vec3<f32>(15.5, 2.2, 4.5),
+        vec3<f32>(13.0, 2.2, 3.5),
+        vec3<f32>(12.0, 2.2, 6.2),
+        vec3<f32>(8.2, 2.1, 6.0)
+    );
+    for (var li = 0; li < 5; li = li + 1) {
+        let lp = lamps[li];
+        let dl = length(hit_pos - lp);
+        let atten = clamp(1.0 - dl / 5.4, 0.0, 1.0);
+        lamp_accum = lamp_accum + vec3<f32>(1.00, 0.80, 0.50) * (atten * atten * 0.42 * lamp_power);
+    }
+
+    let sun_col = mix(vec3<f32>(0.74, 0.78, 0.92), vec3<f32>(1.00, 0.94, 0.84), smoothstep(0.14, 0.55, sun_arc_main));
+    var lit_color = (base_color * (hemi_ambient + lamp_accum + sun_col * (stylized_diff * sun_shadow * sun_strength)) + spec_light + refl_sky + rim_light) * edge_ao + emissive;
+
+    // Click-to-walk expanding golden-emerald ring on ground tiles
+    let rip_phase = entity_store.flags & 0xFFu;
+    if (rip_phase > 0u && mapPos.y == 0 && hit_normal.y > 0.5) {
+        let rip_x = f32((entity_store.flags >> 8u) & 0x7FFu) * 0.125 - 32.0;
+        let rip_z = f32((entity_store.flags >> 19u) & 0x7FFu) * 0.125 - 32.0;
+        let prog = f32(rip_phase) / 255.0;
+        let ring_r = 0.15 + prog * 0.85;
+        let dist_r = length(hit_pos.xz - vec2<f32>(rip_x, rip_z));
+        let band = smoothstep(0.11, 0.0, abs(dist_r - ring_r)) * (1.0 - prog);
+        lit_color = mix(lit_color, vec3<f32>(0.98, 0.84, 0.34), band * 0.85);
+    }
 
     // GDD §8.1 F1-F4 Info-View Shader Overlays (F1 Thermal | F2 SOR Electrical Bus | F3 Keyline Hydrology & Soil | F4 Acoustic Leases & Trust Rings)
     if (overlay_mode == 1u) {
-        // F1: Thermal & Hydronics (amber rooms/hearth/pipes, cyan envelope leaks)
-        let leak_pulse = 0.65 + 0.35 * sin(camera.avatar_pos.w * 8.0);
+        let leak_pulse = 0.65 + 0.35 * sin(world_time * 8.0);
         if (hit_mat == 25u || hit_mat == 7u) {
             lit_color = mix(lit_color, vec3<f32>(0.20, 0.85, 1.00), leak_pulse);
         } else if (hit_mat == 16u || hit_mat == 22u || hit_mat == 41u || hit_mat == 45u || hit_mat == 60u) {
@@ -2237,7 +2637,6 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
             lit_color = lit_color * 0.45;
         }
     } else if (overlay_mode == 2u) {
-        // F2: SOR Electrical Bus strictly (0 hydrology/garden color bleed)
         if (hit_mat == 8u || hit_mat == 9u || hit_mat == 11u || hit_mat == 30u || hit_mat == 49u || hit_mat == 120u || hit_mat == 122u) {
             lit_color = mix(lit_color, vec3<f32>(1.00, 0.85, 0.15), 0.78);
         } else if (hit_mat == 41u || hit_mat == 40u || hit_mat == 50u) {
@@ -2246,7 +2645,6 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
             lit_color = lit_color * 0.42;
         }
     } else if (overlay_mode == 3u) {
-        // F3: Keyline Hydrology & Living Soil (swales, creek/weir water, raised cover crops, loam & compost)
         if (hit_mat == 12u || hit_mat == 18u || hit_mat == 42u || hit_mat == 45u || hit_mat == 46u || hit_mat == 47u || hit_mat == 71u) {
             lit_color = mix(lit_color, vec3<f32>(0.10, 0.78, 0.98), 0.78);
         } else if (hit_mat == 19u || hit_mat == 34u || hit_mat == 61u || hit_mat == 62u || hit_mat == 67u || hit_mat == 127u) {
@@ -2255,7 +2653,6 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
             lit_color = lit_color * 0.42;
         }
     } else if (overlay_mode == 4u) {
-        // F4: Acoustic Leases (300/380/550/850 cB) & Trust Rings (R0..R6, 0 biometric % bars)
         if (hit_mat == 27u) {
             lit_color = mix(lit_color, vec3<f32>(0.95, 0.58, 0.22), 0.85);
         } else if (hit_mat == 28u) {
@@ -2275,46 +2672,59 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
         }
     }
 
-    // Roof / Wall Cutaway top-face architectural cross-section cap (active loaded map chunk only)
+    // Warm cream-oak cutaway cross-section cap
     if (cutaway_active && in_playable_chunk && mapPos.y == i32(floor(camera.camera_target.w + 0.5)) - 1 && hit_normal.y > 0.5) {
-        lit_color = mix(lit_color, vec3<f32>(0.88, 0.72, 0.45), 0.55);
+        lit_color = mix(lit_color, vec3<f32>(0.95, 0.86, 0.72), 0.72);
     }
 
-    // Contact shadow cast by Founder avatar onto terrain/floor
-    if (camera.avatar_params.w > 0.5) {
+    // Soft contact shadows cast by Founder, residents, and pets onto ground/floor
+    if (mapPos.y <= 1 && hit_normal.y > 0.4) {
         let voxel_pos_hit = ro + rd * hit_dist;
-        let ground_dist = length(voxel_pos_hit.xz - camera.avatar_pos.xz);
-        if (ground_dist < 0.65 && voxel_pos_hit.y <= camera.avatar_pos.y + 0.1) {
-            let shadow_factor = smoothstep(0.65, 0.15, ground_dist) * 0.45;
-            lit_color = lit_color * (1.0 - shadow_factor);
+        if (camera.avatar_params.w > 0.5) {
+            let ground_dist = length(voxel_pos_hit.xz - camera.avatar_pos.xz);
+            if (ground_dist < 0.62 && voxel_pos_hit.y <= camera.avatar_pos.y + 0.15) {
+                lit_color = lit_color * (1.0 - smoothstep(0.62, 0.14, ground_dist) * 0.42);
+            }
+        }
+        let s_lim = min(entity_store.count, 10u);
+        for (var si: u32 = 1u; si < s_lim; si = si + 1u) {
+            let se = entity_store.entities[si];
+            let sk = se.kind_state.x;
+            if (sk <= 2u) {
+                let sd = length(voxel_pos_hit.xz - se.pos_yaw.xz);
+                let rad_s = select(0.52, 0.38, sk >= 1u);
+                if (sd < rad_s && voxel_pos_hit.y <= se.pos_yaw.y + 0.15) {
+                    lit_color = lit_color * (1.0 - smoothstep(rad_s, 0.10, sd) * 0.36);
+                }
+            }
         }
     }
 
-    // 3D Wireframe POI Reticle when camera.camera_pos.w >= 2.0 (or ones digit >= 2.0)
-    if (poi_reticle_val >= 2.0 || (overlay_mode == 0u && camera.camera_pos.w >= 2.0)) {
+    // Only draw target reticle when inspecting F1-F4 info lenses (keep normal play clean)
+    if (overlay_mode != 0u && poi_reticle_val >= 2.0) {
         let poi_voxel = vec3<i32>(floor(camera.camera_target.xyz + 0.5));
         if (all(mapPos == poi_voxel) || (mapPos.x == poi_voxel.x && mapPos.z == poi_voxel.z && mapPos.y == 0)) {
             let hit_p = ro + rd * hit_dist;
             let frac_p = fract(hit_p);
             let edge_dist = min(min(frac_p.x, 1.0 - frac_p.x), min(frac_p.z, 1.0 - frac_p.z));
-            let poi_pulse = 0.5 + 0.5 * sin(camera.avatar_pos.w * 6.0);
+            let poi_pulse = 0.5 + 0.5 * sin(world_time * 6.0);
             let reticle_col = mix(vec3<f32>(1.0, 0.84, 0.0), vec3<f32>(0.0, 0.95, 1.0), poi_pulse);
             let wire_factor = select(0.35, 0.90, edge_dist < 0.12);
             lit_color = mix(lit_color, reticle_col, wire_factor);
         }
     }
 
-    // Holographic cursor selection & blueprint drag preview highlight when active
+    // Holographic blueprint drag preview highlight when build-staking
     if (camera.cursor_highlight.w > 0.5) {
         let cursor_voxel = vec3<i32>(floor(camera.cursor_highlight.xyz + 0.5));
         if (all(mapPos == cursor_voxel)) {
             if (camera.cursor_highlight.w < 1.5) {
-                lit_color = mix(lit_color, vec3<f32>(0.2, 0.9, 1.0), 0.55);
+                lit_color = mix(lit_color, vec3<f32>(0.98, 0.88, 0.45), 0.38);
             } else if (camera.cursor_highlight.w < 2.5) {
-                let bp_pulse = 0.55 + 0.20 * sin(camera.avatar_pos.w * 6.0);
+                let bp_pulse = 0.55 + 0.20 * sin(world_time * 6.0);
                 lit_color = mix(lit_color, vec3<f32>(0.0, 0.95, 0.85), bp_pulse);
             } else {
-                let err_pulse = 0.60 + 0.25 * sin(camera.avatar_pos.w * 8.0);
+                let err_pulse = 0.60 + 0.25 * sin(world_time * 8.0);
                 lit_color = mix(lit_color, vec3<f32>(1.0, 0.15, 0.25), err_pulse);
             }
         }
@@ -2332,7 +2742,7 @@ fn fs_main(in : VertexOutput) -> @location(0) vec4<f32> {
             fog = clamp(fog + extra_haze, 0.0, 0.68);
         }
     }
-    let toned_color = aces_tonemap(lit_color * 1.12);
+    let toned_color = aces_tonemap(lit_color * 1.10);
     let final_color = mix(toned_color, sky, fog);
 
     return vec4<f32>(final_color, 1.0);

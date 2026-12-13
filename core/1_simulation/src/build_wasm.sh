@@ -62,10 +62,9 @@ import os, pathlib, re
 ver = os.environ["CACHE_VER"]
 p = pathlib.Path("oasis_engine.html")
 txt = p.read_text()
-txt = txt.replace('src="oasis_engine.js"', f'src="oasis_engine.js?v={ver}"')
-txt = txt.replace('href="web/css/oasis.css"', f'href="web/css/oasis.css?v={ver}"')
-txt = txt.replace('href="web/css/eink-1bit.css"', f'href="web/css/eink-1bit.css?v={ver}"')
-txt = re.sub(r'src="(web/(?:js|components)/[^"]+\.js)"', rf'src="\1?v={ver}"', txt)
+txt = re.sub(r'src="oasis_engine\.js(?:\?v=[^"]*)?"', f'src="oasis_engine.js?v={ver}"', txt)
+txt = re.sub(r'href="(web/css/[^"]+\.css)(?:\?v=[^"]*)?"', rf'href="\1?v={ver}"', txt)
+txt = re.sub(r'src="(web/(?:js|components)/[^"]+\.js)(?:\?v=[^"]*)?"', rf'src="\1?v={ver}"', txt)
 p.write_text(txt)
 pathlib.Path("index.html").write_text(txt)
 PY

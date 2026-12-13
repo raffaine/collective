@@ -436,4 +436,36 @@ inline void CopyAsciiBounded(char* dst, size_t cap, std::string_view src) noexce
 
 } // namespace detail
 
+struct alignas(8) HomesteadGameLoopState {
+    uint64_t legacy_bank_cents{2000000ULL};
+    uint32_t drain_accum_ms{0u};
+    uint32_t daily_burn_cents{18000u};
+    uint32_t dependency_ratio_bp{7800u};
+    uint32_t sovereignty_bp{2200u};
+    uint32_t last_toast_seq{0u};
+    int32_t  toast_world_x_mm{12000};
+    int32_t  toast_world_y_mm{1800};
+    int32_t  toast_world_z_mm{6000};
+    uint32_t active_chapter_idx{1u};
+    uint32_t toast_age_ms{0u};
+    uint8_t  beat_intro_warmth_shown{0u};
+    uint8_t  beat_midday_breaker_fired{0u};
+    uint8_t  beat_guest_arrived_fired{0u};
+    uint8_t  milestone_compute_heat_done{0u};
+    uint8_t  milestone_breaker_reset_done{0u};
+    uint8_t  milestone_ct_clamp_done{0u};
+    uint8_t  milestone_bramble_calmed_done{0u};
+    uint8_t  milestone_guest_welcomed_done{0u};
+    uint8_t  toast_tone{0u};
+    uint8_t  is_headless_ci{0u};
+    uint8_t  breaker_tripped_live{0u};
+    uint8_t  ci_batch_active_live{0u};
+    uint8_t  pad_state_[4]{0u, 0u, 0u, 0u};
+    std::array<char, 96> toast_text{};
+};
+static_assert(sizeof(HomesteadGameLoopState) == 160u, "HomesteadGameLoopState must be 160 bytes");
+static_assert(alignof(HomesteadGameLoopState) == 8u, "HomesteadGameLoopState must be 8-byte aligned");
+static_assert(std::is_trivially_copyable_v<HomesteadGameLoopState>,
+              "HomesteadGameLoopState must be trivially copyable");
+
 } // namespace oasis::engine::app

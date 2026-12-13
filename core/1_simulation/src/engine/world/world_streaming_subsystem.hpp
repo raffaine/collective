@@ -323,9 +323,30 @@ public:
         return e;
     }
 
+    [[nodiscard]] uint16_t GetWorldVoxelMaterial(int32_t vx, int32_t vy, int32_t vz) const noexcept {
+        if (world_grid_.InBounds(vx, vy, vz)) {
+            return world_grid_.GetVoxel(vx, vy, vz);
+        }
+        if (active_chunk_window_ != nullptr && active_chunk_window_->Initialized()) {
+            return static_cast<uint16_t>(active_chunk_window_->GetWorldVoxel(vx, vy, vz).material_id);
+        }
+        return MAT_VOXEL_AIR;
+    }
+
+    [[nodiscard]] bool IsTilePassableForAgent(int32_t vx, int32_t vz) const noexcept {
+        if (GetWorldVoxelMaterial(vx, 0, vz) == MAT_VOXEL_AIR) {
+            return false;
+        }
+        const uint16_t m1 = GetWorldVoxelMaterial(vx, 1, vz);
+        const uint16_t m2 = GetWorldVoxelMaterial(vx, 2, vz);
+        return detail::IsVoxelPassableForAgent(m1) &&
+               (m2 == 36u || detail::IsVoxelPassableForAgent(m2));
+    }
+
     [[nodiscard]] GridCoord FindBestAdjacentStandTile(int32_t vx, int32_t vy, int32_t vz) const noexcept {
-        if (detail::IsVoxelPassableForAgent(world_grid_.GetVoxel(vx, vy, vz))) {
-            return GridCoord{vx, vy, vz};
+        (void)vy;
+        if (IsTilePassableForAgent(vx, vz)) {
+            return GridCoord{vx, 1, vz};
         }
         constexpr std::array<std::pair<int32_t, int32_t>, 4> kDirs = {
             std::pair<int32_t, int32_t>{0, 1},
@@ -336,28 +357,46 @@ public:
         for (const auto [dx, dz] : kDirs) {
             const int32_t nx = vx + dx;
             const int32_t nz = vz + dz;
-            if (world_grid_.InBounds(nx, vy, nz) &&
-                detail::IsVoxelPassableForAgent(world_grid_.GetVoxel(nx, vy, nz)) &&
-                world_grid_.GetVoxel(nx, 0, nz) != MAT_VOXEL_AIR) {
-                return GridCoord{nx, vy, nz};
+            if (world_grid_.InBounds(nx, 1, nz) && IsTilePassableForAgent(nx, nz)) {
+                return GridCoord{nx, 1, nz};
             }
         }
-        return GridCoord{vx, vy, vz};
+        for (int32_t dz = -2; dz <= 2; ++dz) {
+            for (int32_t dx = -2; dx <= 2; ++dx) {
+                if (std::abs(dx) + std::abs(dz) < 2) {
+                    continue;
+                }
+                const int32_t nx = vx + dx;
+                const int32_t nz = vz + dz;
+                if (world_grid_.InBounds(nx, 1, nz) && IsTilePassableForAgent(nx, nz)) {
+                    return GridCoord{nx, 1, nz};
+                }
+            }
+        }
+        return GridCoord{vx, 1, vz};
     }
 
-    void ComputePathIntoBuffer(GridCoord start, GridCoord goal, std::vector<GridCoord>& path) const {
+    bool ComputePathIntoBuffer(
+        GridCoord               start,
+        GridCoord               goal,
+        std::vector<GridCoord>& path,
+        bool                    fallback_direct_if_blocked = true
+    ) const {
         path.clear();
         start.y = 1;
         goal.y  = 1;
         if (!world_grid_.InBounds(goal.x, 1, goal.z)) {
-            return;
+            return false;
         }
-        if (!detail::IsVoxelPassableForAgent(world_grid_.GetVoxel(goal.x, 1, goal.z))) {
+        if (!IsTilePassableForAgent(goal.x, goal.z)) {
             goal = FindBestAdjacentStandTile(goal.x, 1, goal.z);
+        }
+        if (!world_grid_.InBounds(goal.x, 1, goal.z) || !IsTilePassableForAgent(goal.x, goal.z)) {
+            return false;
         }
         if (start == goal) {
             path.push_back(goal);
-            return;
+            return true;
         }
 
         const int32_t min_x = world_grid_.MinX();
@@ -374,8 +413,10 @@ public:
         bfs_queue_buf_.clear();
 
         if (!world_grid_.InBounds(start.x, 1, start.z)) {
-            path.push_back(goal);
-            return;
+            if (fallback_direct_if_blocked) {
+                path.push_back(goal);
+            }
+            return false;
         }
         const size_t start_idx = idx_of(start.x, start.z);
         bfs_visited_buf_[start_idx] = 1u;
@@ -407,10 +448,7 @@ public:
                 if (bfs_visited_buf_[n_idx] != 0u) {
                     continue;
                 }
-                if (world_grid_.GetVoxel(nx, 0, nz) == MAT_VOXEL_AIR) {
-                    continue;
-                }
-                if (!detail::IsVoxelPassableForAgent(world_grid_.GetVoxel(nx, 1, nz))) {
+                if (!IsTilePassableForAgent(nx, nz)) {
                     continue;
                 }
                 bfs_visited_buf_[n_idx] = 1u;
@@ -420,8 +458,10 @@ public:
         }
 
         if (!found) {
-            path.push_back(goal);
-            return;
+            if (fallback_direct_if_blocked) {
+                path.push_back(goal);
+            }
+            return false;
         }
 
         int32_t trace = static_cast<int32_t>(idx_of(goal.x, goal.z));
@@ -432,6 +472,107 @@ public:
             trace = bfs_parent_buf_[static_cast<size_t>(trace)];
         }
         std::reverse(path.begin(), path.end());
+        return true;
+    }
+
+    // Zero-allocation reverse BFS (goal -> start) emitting up to max_steps forward waypoints from start.
+    bool ComputePathIntoFixedBuffer(
+        GridCoord  start,
+        GridCoord  goal,
+        GridCoord* out_buf,
+        size_t     max_steps,
+        size_t&    out_len
+    ) const noexcept {
+        out_len = 0u;
+        start.y = 1;
+        goal.y  = 1;
+        if (out_buf == nullptr || max_steps == 0u ||
+            !world_grid_.InBounds(start.x, 1, start.z) ||
+            !world_grid_.InBounds(goal.x, 1, goal.z)) {
+            return false;
+        }
+        if (!IsTilePassableForAgent(goal.x, goal.z)) {
+            goal = FindBestAdjacentStandTile(goal.x, 1, goal.z);
+        }
+        if (!world_grid_.InBounds(goal.x, 1, goal.z) || !IsTilePassableForAgent(goal.x, goal.z)) {
+            return false;
+        }
+        if (start.x == goal.x && start.z == goal.z) {
+            return true;
+        }
+
+        const int32_t min_x = world_grid_.MinX();
+        const int32_t min_z = world_grid_.MinZ();
+        const int32_t sx    = (world_grid_.MaxX() - min_x) + 1;
+        const int32_t sz    = (world_grid_.MaxZ() - min_z) + 1;
+        const auto    idx_of = [&](int32_t x, int32_t z) noexcept -> size_t {
+            return static_cast<size_t>((z - min_z) * sx + (x - min_x));
+        };
+
+        const size_t total = static_cast<size_t>(sx * sz);
+        if (bfs_parent_buf_.capacity() < total || bfs_visited_buf_.capacity() < total || bfs_queue_buf_.capacity() < total) {
+            return false;
+        }
+        bfs_parent_buf_.assign(total, -1);
+        bfs_visited_buf_.assign(total, 0u);
+        bfs_queue_buf_.clear();
+
+        const size_t goal_idx  = idx_of(goal.x, goal.z);
+        const size_t start_idx = idx_of(start.x, start.z);
+        bfs_visited_buf_[goal_idx] = 1u;
+        bfs_queue_buf_.push_back(goal);
+
+        constexpr std::array<std::pair<int32_t, int32_t>, 4> kNeighbors = {
+            std::pair<int32_t, int32_t>{1, 0},
+            std::pair<int32_t, int32_t>{-1, 0},
+            std::pair<int32_t, int32_t>{0, 1},
+            std::pair<int32_t, int32_t>{0, -1}
+        };
+
+        bool   found  = false;
+        size_t q_head = 0u;
+        while (q_head < bfs_queue_buf_.size()) {
+            const GridCoord cur = bfs_queue_buf_[q_head++];
+            if (cur.x == start.x && cur.z == start.z) {
+                found = true;
+                break;
+            }
+            const int32_t cur_flat = static_cast<int32_t>(idx_of(cur.x, cur.z));
+            for (const auto [dx, dz] : kNeighbors) {
+                const int32_t nx = cur.x + dx;
+                const int32_t nz = cur.z + dz;
+                if (!world_grid_.InBounds(nx, 1, nz)) {
+                    continue;
+                }
+                const size_t n_idx = idx_of(nx, nz);
+                if (bfs_visited_buf_[n_idx] != 0u) {
+                    continue;
+                }
+                const bool is_start = (nx == start.x && nz == start.z);
+                if (!is_start && !IsTilePassableForAgent(nx, nz)) {
+                    continue;
+                }
+                bfs_visited_buf_[n_idx] = 1u;
+                bfs_parent_buf_[n_idx]  = cur_flat;
+                bfs_queue_buf_.push_back(GridCoord{nx, 1, nz});
+            }
+        }
+
+        if (!found) {
+            return false;
+        }
+
+        int32_t trace = bfs_parent_buf_[start_idx];
+        while (trace >= 0 && out_len < max_steps) {
+            const int32_t tx = min_x + (trace % sx);
+            const int32_t tz = min_z + (trace / sx);
+            out_buf[out_len++] = GridCoord{tx, 1, tz};
+            if (static_cast<size_t>(trace) == goal_idx) {
+                break;
+            }
+            trace = bfs_parent_buf_[static_cast<size_t>(trace)];
+        }
+        return out_len > 0u;
     }
 
     [[nodiscard]] flecs::entity FindEntityById(std::string_view entity_id) const {
@@ -523,6 +664,10 @@ public:
     [[nodiscard]] const std::vector<flecs::entity>& Entities() const noexcept { return map_entities_; }
     [[nodiscard]] glm::vec3& MutableStewardPos() noexcept { return steward_pos_; }
     [[nodiscard]] const glm::vec3& StewardPos() const noexcept { return steward_pos_; }
+    [[nodiscard]] float& MutableStewardYawRad() noexcept { return steward_yaw_rad_; }
+    [[nodiscard]] float StewardYawRad() const noexcept { return steward_yaw_rad_; }
+    [[nodiscard]] float& MutableStewardSpeedMps() noexcept { return steward_speed_mps_; }
+    [[nodiscard]] float StewardSpeedMps() const noexcept { return steward_speed_mps_; }
     [[nodiscard]] BiomeProfileKind ActiveBiomeProfile() const noexcept { return active_biome_profile_; }
     [[nodiscard]] bool ProceduralModeActive() const noexcept { return procedural_mode_active_; }
     [[nodiscard]] uint64_t NextEntityUid() noexcept { return ++next_entity_uid_; }
@@ -614,6 +759,13 @@ private:
         upsert_seed(PlacedEntitySeed{"entity.office_workstation", "arch.homelab_cad_workstation", "room.office_homelab", "", 13, 1, 3, 0u, 120u, false});
         upsert_seed(PlacedEntitySeed{"entity.office_bookshelf", "arch.reference_archive_shelf", "room.office_homelab", "", 14, 1, 3, 0u, 44u, false});
         upsert_seed(PlacedEntitySeed{"entity.node0_server_rack", "arch.sovereign_node_rack", "zone.interior_hallways", "", 12, 1, 6, 0u, 0u, false});
+        upsert_seed(PlacedEntitySeed{"entity.main_breaker_panel", "arch.main_breaker_panel_9600w", "room.garage", "", 9, 1, 10, 0u, 0u, false});
+        upsert_seed(PlacedEntitySeed{"entity.porch_welcome_table", "arch.tau_nfc_vouch_table", "zone.front_yard_berm", "", 8, 1, 5, 0u, 0u, false});
+        for (int32_t px = 6; px <= 8; ++px) {
+            if (world_grid_.InBounds(px, 0, 6)) {
+                (void)world_grid_.SetVoxel(px, 0, 6, 3u);
+            }
+        }
         upsert_seed(PlacedEntitySeed{"entity.bathroom_shower", "arch.warm_shower_stall", "room.bathroom", "", 16, 1, 3, 0u, 45u, false});
         upsert_seed(PlacedEntitySeed{"entity.bathroom_toilet", "arch.sanitation_toilet", "room.bathroom", "", 16, 1, 4, 0u, 46u, false});
         upsert_seed(PlacedEntitySeed{"entity.bathroom_sink", "arch.bathroom_vanity_sink", "room.bathroom", "", 15, 1, 3, 0u, 47u, false});
@@ -667,6 +819,8 @@ private:
     mutable std::vector<uint8_t>                    bfs_visited_buf_{};
     mutable std::vector<GridCoord>                  bfs_queue_buf_{};
     glm::vec3                                       steward_pos_{12.0f, 1.0f, 6.0f};
+    float                                           steward_yaw_rad_{0.0f};
+    float                                           steward_speed_mps_{0.0f};
     BiomeProfileKind                                active_biome_profile_{BiomeProfileKind::SUBURBAN_SPRAWL};
     bool                                            procedural_mode_active_{false};
     [[maybe_unused]] uint8_t                        pad_[2]{0u, 0u};

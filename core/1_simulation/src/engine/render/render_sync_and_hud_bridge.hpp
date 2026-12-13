@@ -72,7 +72,9 @@ public:
         uint64_t                         tick_count,
         uint32_t                         fog_engine_radius_m = 48u,
         const std::array<domains::HydronicPipeSegment, domains::kMaxHydronicPipes>* hydronic_pipes = nullptr,
-        const domains::ElectricalPanelNode* primary_panel = nullptr
+        const domains::ElectricalPanelNode* primary_panel = nullptr,
+        const SimulationClock* clock_opt = nullptr,
+        const PhysicalPlantSubsystem* plant_opt = nullptr
     ) {
         const bool carrying = !autonomy.steward_equipped_tool_.tool_id.empty();
         float      act_code = 0.0f;
@@ -98,15 +100,22 @@ public:
             : (1.0f - (static_cast<float>(autonomy.steward_drives_.leisure_bp) / 10000.0f));
         const float focus_norm = static_cast<float>(autonomy.epic2_runtime_.focus_bp) / 10000.0f;
         const float anim_sec   = static_cast<float>(tick_count) / 60.0f;
-        renderer_->SetAvatarState(world.StewardPos(), anim_sec, carrying, act_code, stress_norm, focus_norm);
+        const glm::vec3 sp     = world.StewardPos();
+        renderer_->SetAvatarState(
+            glm::vec3(sp.x + 0.5f, sp.y, sp.z + 0.5f),
+            anim_sec,
+            carrying,
+            act_code,
+            stress_norm,
+            focus_norm
+        );
 
         renderer_->ClearRenderEntities();
-        const glm::vec3 sp = world.StewardPos();
         // Slot 0: Founder 01 (humanoid resident w/ Plumbob 2.0 when selected_idx == 0)
         {
             render::RenderEntityGpu founder{};
-            founder.pos_yaw    = glm::vec4(sp.x, sp.y + 0.88f, sp.z, 0.0f);
-            founder.vel_anim   = glm::vec4(0.0f, anim_sec, 0.0f, act_code + (carrying ? 10.0f : 0.0f));
+            founder.pos_yaw    = glm::vec4(sp.x + 0.5f, sp.y + 0.88f, sp.z + 0.5f, world.StewardYawRad());
+            founder.vel_anim   = glm::vec4(world.StewardSpeedMps(), anim_sec, 0.0f, act_code + (carrying ? 10.0f : 0.0f));
             const uint32_t sprain_flag = (autonomy.steward_minor_sprain_remaining_sim_s_ > 0u) ? 0x100u : 0u;
             founder.kind_state = glm::uvec4(
                 static_cast<uint32_t>(render::RenderEntityKind::HUMAN_RESIDENT),
@@ -129,9 +138,14 @@ public:
                 static_cast<float>(r.pos_x_mm) * 0.001f,
                 static_cast<float>(r.pos_y_mm) * 0.001f + 0.88f,
                 static_cast<float>(r.pos_z_mm) * 0.001f,
-                0.0f
+                autonomy.ResidentYawRad(i)
             );
-            re.vel_anim = glm::vec4(0.0f, anim_sec + static_cast<float>(i) * 0.7f, 0.0f, static_cast<float>(r.work_bee_remaining_sim_s > 0u ? 2 : 1));
+            re.vel_anim = glm::vec4(
+                autonomy.ResidentSpeedMps(i),
+                anim_sec + static_cast<float>(i) * 0.7f,
+                0.0f,
+                static_cast<float>(r.work_bee_remaining_sim_s > 0u ? 2 : 1)
+            );
             const uint32_t flags = static_cast<uint32_t>(r.trust_ring_tier) |
                                    (r.is_r0_guest != 0u ? 0x200u : 0u) |
                                    (r.is_dr_sofia != 0u ? 0x400u : 0u);
@@ -158,9 +172,14 @@ public:
                 static_cast<float>(c.pos_x_mm) * 0.001f,
                 static_cast<float>(c.pos_y_mm) * 0.001f + 0.35f,
                 static_cast<float>(c.pos_z_mm) * 0.001f,
-                0.4f
+                autonomy.CompanionYawRad(i)
             );
-            ce.vel_anim   = glm::vec4(0.0f, anim_sec, 0.0f, (c.calm_aura_remaining_sim_s > 0u) ? 1.0f : 0.0f);
+            ce.vel_anim   = glm::vec4(
+                autonomy.CompanionSpeedMps(i),
+                anim_sec,
+                0.0f,
+                (c.calm_aura_remaining_sim_s > 0u) ? 1.0f : 0.0f
+            );
             ce.kind_state = glm::uvec4(static_cast<uint32_t>(kind), static_cast<uint32_t>(c.entity_uid & 0xFFFFFFFFULL), 0u, 0u);
             ce.extra_vec  = glm::vec4(0.32f, 0.35f, 0.45f, 1.0f);
             renderer_->PushRenderEntity(ce);
@@ -212,16 +231,44 @@ public:
 
         if (primary_panel != nullptr && primary_panel->active != 0u) {
             render::RenderEntityGpu panel_ent{};
-            panel_ent.pos_yaw    = glm::vec4(10.0f, 1.65f, 10.5f, 0.0f);
+            panel_ent.pos_yaw    = glm::vec4(9.18f, 1.65f, 10.55f, 0.0f);
             panel_ent.vel_anim   = glm::vec4(0.0f, anim_sec, 0.0f, static_cast<float>(primary_panel->total_draw_mw));
             panel_ent.kind_state = glm::uvec4(
                 static_cast<uint32_t>(render::RenderEntityKind::WORKBENCH_OR_FIXTURE_PROP),
                 9601u,
-                static_cast<uint32_t>(primary_panel->bus_flash_state),
+                static_cast<uint32_t>(primary_panel->bus_flash_state) |
+                    (primary_panel->ct_clamp_attached != 0u ? 0x100u : 0u),
                 static_cast<uint32_t>(primary_panel->breaker_tripped)
             );
-            panel_ent.extra_vec  = glm::vec4(0.35f, 0.55f, 0.20f, static_cast<float>(primary_panel->bus_voltage_mv));
+            panel_ent.extra_vec  = glm::vec4(0.28f, 0.42f, 0.09f, static_cast<float>(primary_panel->bus_voltage_mv));
             renderer_->PushRenderEntity(panel_ent);
+        }
+
+        // Node 0 Compute-Heat Cabinet (uid=9602) & Front Porch Welcome Table (uid=9603)
+        {
+            render::RenderEntityGpu node0_ent{};
+            node0_ent.pos_yaw    = glm::vec4(12.50f, 1.48f, 6.22f, 0.0f);
+            node0_ent.vel_anim   = glm::vec4(0.0f, anim_sec, 0.0f, autonomy.GameLoop().ci_batch_active_live != 0u ? 1.0f : 0.0f);
+            node0_ent.kind_state = glm::uvec4(
+                static_cast<uint32_t>(render::RenderEntityKind::WORKBENCH_OR_FIXTURE_PROP),
+                9602u,
+                autonomy.GameLoop().ci_batch_active_live,
+                0u
+            );
+            node0_ent.extra_vec  = glm::vec4(0.28f, 0.48f, 0.22f, 1.0f);
+            renderer_->PushRenderEntity(node0_ent);
+
+            render::RenderEntityGpu porch_ent{};
+            porch_ent.pos_yaw    = glm::vec4(8.50f, 1.38f, 5.50f, 0.0f);
+            porch_ent.vel_anim   = glm::vec4(0.0f, anim_sec, 0.0f, 0.0f);
+            porch_ent.kind_state = glm::uvec4(
+                static_cast<uint32_t>(render::RenderEntityKind::WORKBENCH_OR_FIXTURE_PROP),
+                9603u,
+                autonomy.GameLoop().milestone_guest_welcomed_done,
+                0u
+            );
+            porch_ent.extra_vec  = glm::vec4(0.34f, 0.38f, 0.34f, 1.0f);
+            renderer_->PushRenderEntity(porch_ent);
         }
 
         if (hydronic_pipes != nullptr) {
@@ -229,21 +276,23 @@ public:
                 if (pipe.active == 0u) {
                     continue;
                 }
-                const float mx = 0.5f * static_cast<float>(pipe.start_x + pipe.end_x) + 0.5f;
-                const float my = 0.5f * static_cast<float>(pipe.start_y + pipe.end_y) + 0.5f;
-                const float mz = 0.5f * static_cast<float>(pipe.start_z + pipe.end_z) + 0.5f;
-                const float hx = std::max(0.18f, 0.5f * static_cast<float>(std::abs(pipe.end_x - pipe.start_x)));
-                const float hz = std::max(0.18f, 0.5f * static_cast<float>(std::abs(pipe.end_z - pipe.start_z)));
+                const float mx      = 0.5f * static_cast<float>(pipe.start_x + pipe.end_x) + 0.5f;
+                const float my      = 2.72f;
+                const float mz      = 0.5f * static_cast<float>(pipe.start_z + pipe.end_z) + 0.5f;
+                const float dx_half = 0.5f * static_cast<float>(pipe.end_x - pipe.start_x);
+                const float dz_half = 0.5f * static_cast<float>(pipe.end_z - pipe.start_z);
+                const float hx      = std::max(0.18f, std::abs(dx_half) + 0.08f);
+                const float hz      = std::max(0.18f, std::abs(dz_half) + 0.08f);
                 render::RenderEntityGpu pe{};
                 pe.pos_yaw    = glm::vec4(mx, my, mz, 0.0f);
-                pe.vel_anim   = glm::vec4(0.0f, anim_sec, 0.0f, static_cast<float>(pipe.flow_ml_s));
+                pe.vel_anim   = glm::vec4(dx_half, static_cast<float>(pipe.flow_ml_s), dz_half, anim_sec);
                 pe.kind_state = glm::uvec4(
                     static_cast<uint32_t>(render::RenderEntityKind::HYDRONIC_PIPE_SEGMENT),
                     static_cast<uint32_t>(pipe.pipe_uid & 0xFFFFFFFFULL),
                     pipe.insulated,
                     pipe.bypass_diverted
                 );
-                pe.extra_vec  = glm::vec4(hx, 0.14f, hz, static_cast<float>(pipe.transported_power_mw));
+                pe.extra_vec  = glm::vec4(hx, 0.10f, hz, static_cast<float>(pipe.transported_power_mw));
                 renderer_->PushRenderEntity(pe);
             }
         }
@@ -259,6 +308,23 @@ public:
         const uint32_t flare_bp = 4500u + static_cast<uint32_t>((tick_count % 720ULL) * 5000ULL / 720ULL);
         const uint32_t epoch_bp = static_cast<uint32_t>((tick_count % 8640ULL) * 10000ULL / 8640ULL);
         renderer_->SetCorridorSkyAndFogState(fog_r, flare_bp, epoch_bp);
+        const uint32_t day_minute = clock_opt
+            ? (static_cast<uint32_t>(clock_opt->CurrentCalendar().hour) * 60u +
+               static_cast<uint32_t>(clock_opt->CurrentCalendar().minute))
+            : 480u;
+        const bool breaker_tripped = (primary_panel != nullptr && primary_panel->breaker_tripped != 0u);
+        const bool ci_warm         = (autonomy.GameLoop().ci_batch_active_live != 0u) ||
+                                     (plant_opt != nullptr && plant_opt->ThermalComputePlantTelemetry().active_ci_batch_running);
+        const bool hearth_warm     = !breaker_tripped;
+        renderer_->SetDiurnalAndSceneFlags(
+            day_minute,
+            breaker_tripped,
+            hearth_warm,
+            ci_warm,
+            hovered_entity_idx_ >= 0,
+            hovered_entity_idx_ >= 0 ? static_cast<uint32_t>(hovered_entity_idx_) : 0u,
+            static_cast<uint32_t>((tick_count / 3ULL) & 0x1FFu)
+        );
         renderer_->RefreshChunkWindowMeta(1u);
     }
 
@@ -335,6 +401,8 @@ public:
         }
         if (sym == SDLK_TAB) {
             renderer_->ToggleCameraProjectionMode();
+        } else if (sym == SDLK_SPACE) {
+            clock.TogglePause();
         } else if (sym == SDLK_LSHIFT || sym == SDLK_RSHIFT) {
             shift_down_ = true;
         } else if (sym == SDLK_PAGEUP) {
@@ -346,13 +414,21 @@ public:
         } else if (sym == SDLK_MINUS || sym == SDLK_KP_MINUS) {
             renderer_->Zoom(-2.0f);
         } else if (sym == SDLK_w || sym == SDLK_UP) {
-            renderer_->PanByKey(0.0f, 1.0f);
+            held_nav_mask_ |= 0x01u;
+            renderer_->PanByKey(0.0f, 0.35f);
         } else if (sym == SDLK_s || sym == SDLK_DOWN) {
-            renderer_->PanByKey(0.0f, -1.0f);
-        } else if (sym == SDLK_d || sym == SDLK_RIGHT) {
-            renderer_->PanByKey(1.0f, 0.0f);
+            held_nav_mask_ |= 0x02u;
+            renderer_->PanByKey(0.0f, -0.35f);
         } else if (sym == SDLK_a || sym == SDLK_LEFT) {
-            renderer_->PanByKey(-1.0f, 0.0f);
+            held_nav_mask_ |= 0x04u;
+            renderer_->PanByKey(-0.35f, 0.0f);
+        } else if (sym == SDLK_d || sym == SDLK_RIGHT) {
+            held_nav_mask_ |= 0x08u;
+            renderer_->PanByKey(0.35f, 0.0f);
+        } else if (sym == SDLK_q) {
+            held_nav_mask_ |= 0x10u;
+        } else if (sym == SDLK_e) {
+            held_nav_mask_ |= 0x20u;
         } else if (sym == SDLK_0) {
             clock.SetWarpMultiplier(0u);
         } else if (sym == SDLK_1) {
@@ -582,6 +658,169 @@ public:
         }
     }
 
+    void StepSmoothCameraInput(float dt_sec, const WorldStreamingSubsystem& world) noexcept {
+        if (!renderer_) {
+            return;
+        }
+        (void)world;
+        if (!dom_input_focused_ && held_nav_mask_ != 0u) {
+            const float fwd =
+                ((held_nav_mask_ & 0x01u) != 0u ? 1.0f : 0.0f) -
+                ((held_nav_mask_ & 0x02u) != 0u ? 1.0f : 0.0f);
+            const float right =
+                ((held_nav_mask_ & 0x08u) != 0u ? 1.0f : 0.0f) -
+                ((held_nav_mask_ & 0x04u) != 0u ? 1.0f : 0.0f);
+            const float orbit =
+                ((held_nav_mask_ & 0x20u) != 0u ? 1.0f : 0.0f) -
+                ((held_nav_mask_ & 0x10u) != 0u ? 1.0f : 0.0f);
+            if (fwd != 0.0f || right != 0.0f) {
+                renderer_->PanByKey(right * 11.0f * dt_sec, fwd * 11.0f * dt_sec);
+            }
+            if (orbit != 0.0f) {
+                renderer_->Orbit(orbit * 1.45f * dt_sec, 0.0f);
+            }
+        }
+        if (walk_ripple_age_s_ < 0.85f) {
+            walk_ripple_age_s_ += dt_sec;
+            const uint8_t phase = (walk_ripple_age_s_ < 0.85f)
+                ? static_cast<uint8_t>(std::clamp(static_cast<int>(1.0f + (walk_ripple_age_s_ / 0.85f) * 254.0f), 1, 255))
+                : 0u;
+            renderer_->SetWalkRippleState(walk_ripple_x_, walk_ripple_z_, phase);
+        } else {
+            renderer_->SetWalkRippleState(0.0f, 0.0f, 0u);
+        }
+    }
+
+    void EmitHoverTargetToBrowser(
+        const WorldStreamingSubsystem&   world,
+        const ResidentAutonomySubsystem& autonomy,
+        const ContentRegistry&           reg,
+        const render::WorldRaycastHit&   hit
+    ) {
+        if (hovered_entity_idx_ == last_emitted_hover_idx_ &&
+            (hovered_entity_idx_ >= 0 || (hit.vx == last_emitted_hover_vx_ && hit.vz == last_emitted_hover_vz_))) {
+            return;
+        }
+        last_emitted_hover_idx_ = hovered_entity_idx_;
+        last_emitted_hover_vx_  = hit.vx;
+        last_emitted_hover_vz_  = hit.vz;
+#ifdef __EMSCRIPTEN__
+        std::string label;
+        float       wx = static_cast<float>(hit.vx) + 0.5f;
+        float       wy = static_cast<float>(hit.vy) + 0.9f;
+        float       wz = static_cast<float>(hit.vz) + 0.5f;
+        if (hovered_entity_idx_ >= 0 && renderer_ &&
+            static_cast<uint32_t>(hovered_entity_idx_) < renderer_->RenderEntityStore().count) {
+            const auto& re = renderer_->RenderEntityStore().entities[static_cast<size_t>(hovered_entity_idx_)];
+            wx = re.pos_yaw.x;
+            wy = re.pos_yaw.y + 0.85f;
+            wz = re.pos_yaw.z;
+            const auto kind = static_cast<render::RenderEntityKind>(re.kind_state.x);
+            if (kind == render::RenderEntityKind::HUMAN_RESIDENT) {
+                if (hovered_entity_idx_ == 0 || re.kind_state.y == 1u) {
+                    label = "Founder";
+                } else if (re.kind_state.y == 9001u) {
+                    label = "Dr. Sofia";
+                } else if (re.kind_state.y == 9002u) {
+                    label = "R0 Guest";
+                } else {
+                    label = "Neighbor";
+                    for (const auto& r : autonomy.Roster().residents) {
+                        if (r.active != 0u && static_cast<uint32_t>(r.entity_uid & 0xFFFFFFFFULL) == re.kind_state.y) {
+                            label = r.display_name.data();
+                            break;
+                        }
+                    }
+                }
+            } else if (kind == render::RenderEntityKind::COMPANION_DOG ||
+                       kind == render::RenderEntityKind::COMPANION_CAT) {
+                label = "Bramble";
+                for (const auto& c : autonomy.Roster().companions) {
+                    if (c.active != 0u && static_cast<uint32_t>(c.entity_uid & 0xFFFFFFFFULL) == re.kind_state.y && c.name[0] != '\0') {
+                        label = c.name.data();
+                        break;
+                    }
+                }
+            } else if (kind == render::RenderEntityKind::PASTURE_HEN) {
+                label = "Pasture Hen";
+            } else if (kind >= render::RenderEntityKind::CARGO_ETRIKE_WITH_TRAILER &&
+                       kind <= render::RenderEntityKind::LEGACY_DELIVERY_TRUCK) {
+                label = (re.kind_state.y == 9502u) ? "Solar Ferry" : "Cargo E-Trike";
+            } else if (kind == render::RenderEntityKind::CREEK_WEIR_GATE) {
+                label = "Creek Weir";
+            } else if (kind == render::RenderEntityKind::HYDRONIC_PIPE_SEGMENT) {
+                label = "Hydronic Heat Pipe";
+            } else if (re.kind_state.y == 9601u) {
+                label = "Garage Breaker Panel";
+            } else if (re.kind_state.y == 9602u) {
+                label = "Node 0 Server Rack";
+            } else if (re.kind_state.y == 9603u) {
+                label = "Porch Welcome Table";
+            }
+        } else if (hit.hit && hit.vy >= 1) {
+            flecs::entity ent = world.FindEntityAtVoxel(hit.vx, hit.vy, hit.vz);
+            if (ent.is_alive() && ent.has<EntitySpatialMetaComponent>()) {
+                const auto& m = ent.get<EntitySpatialMetaComponent>();
+                if (const auto* arch = reg.FindArchetype(m.archetype_id)) {
+                    label = arch->display_name;
+                    wy    = static_cast<float>(m.y) + 1.05f;
+                }
+            }
+        }
+        float nx = 0.0f;
+        float ny = 0.0f;
+        const bool vis = !label.empty() && renderer_ && renderer_->ProjectWorldToViewportNorm(wx, wy, wz, nx, ny);
+        EM_ASM({
+            if (typeof window !== 'undefined' && window.OasisUI && typeof window.OasisUI.onHoverTarget === 'function') {
+                window.OasisUI.onHoverTarget({
+                    visible: $0 !== 0,
+                    label: UTF8ToString($1),
+                    nx: $2,
+                    ny: $3,
+                    entityIdx: $4
+                });
+            }
+        }, vis ? 1 : 0, label.c_str(), static_cast<double>(nx), static_cast<double>(ny), hovered_entity_idx_);
+#else
+        (void)world;
+        (void)autonomy;
+        (void)reg;
+#endif
+    }
+
+    void MapSdlMouseToViewport(int32_t sx, int32_t sy, int32_t& out_x, int32_t& out_y) const noexcept {
+        out_x = sx;
+        out_y = sy;
+        if (!renderer_) {
+            return;
+        }
+        SDL_Window* win = renderer_->SdlWindow();
+        if (win == nullptr) {
+            return;
+        }
+        int win_w = 0;
+        int win_h = 0;
+        SDL_GetWindowSize(win, &win_w, &win_h);
+        const uint32_t rw = renderer_->ViewportWidth();
+        const uint32_t rh = renderer_->ViewportHeight();
+        if (win_w > 0 && rw > 0u && win_w != static_cast<int>(rw)) {
+            out_x = static_cast<int32_t>(std::lround(
+                (static_cast<double>(sx) * static_cast<double>(rw)) / static_cast<double>(win_w)
+            ));
+        }
+        if (win_h > 0 && rh > 0u && win_h != static_cast<int>(rh)) {
+            out_y = static_cast<int32_t>(std::lround(
+                (static_cast<double>(sy) * static_cast<double>(rh)) / static_cast<double>(win_h)
+            ));
+        }
+        if (rw > 0u) {
+            out_x = std::clamp<int32_t>(out_x, 0, static_cast<int32_t>(rw - 1u));
+        }
+        if (rh > 0u) {
+            out_y = std::clamp<int32_t>(out_y, 0, static_cast<int32_t>(rh - 1u));
+        }
+    }
+
     [[nodiscard]] bool ProcessSdlInputEvents(
         WorldStreamingSubsystem&   world,
         PhysicalPlantSubsystem&    plant,
@@ -595,42 +834,76 @@ public:
             if (ev.type == SDL_QUIT) {
                 return false;
             }
-            if (ev.type == SDL_KEYDOWN) {
-                HandleKeyDownEvent(clock, ev.key.keysym.sym);
+            if (ev.type == SDL_WINDOWEVENT) {
+                if ((ev.window.event == SDL_WINDOWEVENT_SIZE_CHANGED ||
+                     ev.window.event == SDL_WINDOWEVENT_RESIZED) &&
+                    ev.window.data1 >= 64 && ev.window.data2 >= 64) {
+                    renderer_->ResizeViewport(
+                        static_cast<uint32_t>(ev.window.data1),
+                        static_cast<uint32_t>(ev.window.data2)
+                    );
+                }
+            } else if (ev.type == SDL_KEYDOWN) {
+                if (!dom_input_focused_ && ev.key.keysym.sym == SDLK_c) {
+                    const glm::vec3& sp = world.StewardPos();
+                    renderer_->FocusCameraOn(sp.x + 0.5f, sp.y + 0.5f, sp.z + 0.5f, 13.5f, 0);
+                } else {
+                    HandleKeyDownEvent(clock, ev.key.keysym.sym);
+                }
             } else if (ev.type == SDL_KEYUP) {
-                if (ev.key.keysym.sym == SDLK_LSHIFT || ev.key.keysym.sym == SDLK_RSHIFT) {
+                const SDL_Keycode sym = ev.key.keysym.sym;
+                if (sym == SDLK_LSHIFT || sym == SDLK_RSHIFT) {
                     shift_down_ = false;
+                } else if (sym == SDLK_w || sym == SDLK_UP) {
+                    held_nav_mask_ &= static_cast<uint8_t>(~0x01u);
+                } else if (sym == SDLK_s || sym == SDLK_DOWN) {
+                    held_nav_mask_ &= static_cast<uint8_t>(~0x02u);
+                } else if (sym == SDLK_a || sym == SDLK_LEFT) {
+                    held_nav_mask_ &= static_cast<uint8_t>(~0x04u);
+                } else if (sym == SDLK_d || sym == SDLK_RIGHT) {
+                    held_nav_mask_ &= static_cast<uint8_t>(~0x08u);
+                } else if (sym == SDLK_q) {
+                    held_nav_mask_ &= static_cast<uint8_t>(~0x10u);
+                } else if (sym == SDLK_e) {
+                    held_nav_mask_ &= static_cast<uint8_t>(~0x20u);
                 }
             } else if (ev.type == SDL_MOUSEWHEEL) {
-                float wx = (ev.wheel.preciseX != 0.0f) ? ev.wheel.preciseX : static_cast<float>(ev.wheel.x);
                 float wy = (ev.wheel.preciseY != 0.0f) ? ev.wheel.preciseY : static_cast<float>(ev.wheel.y);
                 if (ev.wheel.direction == SDL_MOUSEWHEEL_FLIPPED) {
-                    wx = -wx;
                     wy = -wy;
                 }
-                const SDL_Keymod mod      = SDL_GetModState();
-                const bool       zoom_mod = ((mod & (KMOD_SHIFT | KMOD_ALT | KMOD_CTRL | KMOD_GUI)) != 0) || shift_down_;
-                if (zoom_mod) {
-                    renderer_->Zoom(wy);
-                } else {
-                    renderer_->PanMouseOrWheel(wx, -wy, true);
-                }
+                renderer_->Zoom(wy * 1.15f);
             } else if (ev.type == SDL_MOUSEMOTION) {
-                if (orbiting_camera_) {
-                    const float dx = static_cast<float>(ev.motion.x - last_mouse_x_);
-                    const float dy = static_cast<float>(ev.motion.y - last_mouse_y_);
-                    last_mouse_x_  = ev.motion.x;
-                    last_mouse_y_  = ev.motion.y;
-                    renderer_->Orbit(dx * 0.008f, dy * 0.008f);
+                int32_t mx = ev.motion.x;
+                int32_t my = ev.motion.y;
+                MapSdlMouseToViewport(ev.motion.x, ev.motion.y, mx, my);
+                if (orbiting_camera_ || right_button_down_ != 0u) {
+                    const int32_t dist_px = std::abs(mx - mouse_down_x_) + std::abs(my - mouse_down_y_);
+                    if (orbiting_camera_ || dist_px > 6) {
+                        right_drag_moved_ = 1u;
+                        orbiting_camera_  = true;
+                        const float dx    = static_cast<float>(mx - last_mouse_x_);
+                        const float dy    = static_cast<float>(my - last_mouse_y_);
+                        last_mouse_x_     = mx;
+                        last_mouse_y_     = my;
+                        renderer_->Orbit(dx * 0.008f, dy * 0.008f);
+                    }
                 } else if (panning_camera_) {
-                    const float dx = static_cast<float>(ev.motion.x - last_mouse_x_);
-                    const float dy = static_cast<float>(ev.motion.y - last_mouse_y_);
-                    last_mouse_x_  = ev.motion.x;
-                    last_mouse_y_  = ev.motion.y;
-                    renderer_->PanMouseOrWheel(dx, dy, false);
-                    renderer_->SetCursorHighlight(0, 0, 0, false);
+                    const int32_t dist_px = std::abs(mx - mouse_down_x_) + std::abs(my - mouse_down_y_);
+                    if (left_drag_moved_ != 0u || dist_px > 6) {
+                        left_drag_moved_ = 1u;
+                        const float dx   = static_cast<float>(mx - last_mouse_x_);
+                        const float dy   = static_cast<float>(my - last_mouse_y_);
+                        last_mouse_x_    = mx;
+                        last_mouse_y_    = my;
+                        renderer_->PanMouseOrWheel(dx, dy, false);
+                        renderer_->SetCursorHighlight(0, 0, 0, false);
+                    } else {
+                        last_mouse_x_ = mx;
+                        last_mouse_y_ = my;
+                    }
                 } else if (dragging_designation_) {
-                    const auto hit = renderer_->RaycastWorldGrid(ev.motion.x, ev.motion.y, world.Grid());
+                    const auto hit = renderer_->RaycastWorldGrid(mx, my, world.Grid());
                     if (hit.hit) {
                         drag_end_voxel_ = glm::ivec3(hit.vx, hit.vy, hit.vz);
                     }
@@ -643,61 +916,132 @@ public:
                         vol.is_valid ? 2.0f : 3.0f
                     );
                 } else {
-                    const auto hit = renderer_->RaycastWorldGrid(ev.motion.x, ev.motion.y, world.Grid());
-                    renderer_->SetCursorHighlight(
-                        hit.vx, hit.vy, hit.vz, hit.hit, designator_paint_mode_ ? 2.0f : 1.0f
+                    int32_t picked_hover_idx = -1;
+                    const auto hit = renderer_->RaycastWorldGrid(
+                        mx, my, world.Grid(), 320, &picked_hover_idx
                     );
+                    hovered_entity_idx_ = hit.hit ? picked_hover_idx : -1;
+                    hovered_vx_         = hit.vx;
+                    hovered_vz_         = hit.vz;
+                    if (designator_paint_mode_ && hit.hit) {
+                        renderer_->SetCursorHighlight(hit.vx, hit.vy, hit.vz, true, 2.0f);
+                    } else {
+                        renderer_->SetCursorHighlight(0, 0, 0, false);
+                    }
+                    EmitHoverTargetToBrowser(world, autonomy, reg, hit);
                 }
             } else if (ev.type == SDL_MOUSEBUTTONDOWN) {
                 const SDL_Keymod mod      = SDL_GetModState();
                 const bool       is_shift = ((mod & KMOD_SHIFT) != 0) || shift_down_;
-                last_mouse_x_             = ev.button.x;
-                last_mouse_y_             = ev.button.y;
+                int32_t mx = ev.button.x;
+                int32_t my = ev.button.y;
+                MapSdlMouseToViewport(ev.button.x, ev.button.y, mx, my);
+                last_mouse_x_             = mx;
+                last_mouse_y_             = my;
+                mouse_down_x_             = mx;
+                mouse_down_y_             = my;
 
-                if (ev.button.button == SDL_BUTTON_RIGHT && is_shift) {
-                    orbiting_camera_ = true;
-                    const auto hit   = renderer_->RaycastWorldGrid(ev.button.x, ev.button.y, world.Grid());
-                    if (hit.hit) {
-                        renderer_->LockPoi(hit.vx, hit.vy, hit.vz);
-                    }
-                } else if (ev.button.button == SDL_BUTTON_LEFT && designator_paint_mode_ && !is_shift) {
-                    const auto hit = renderer_->RaycastWorldGrid(ev.button.x, ev.button.y, world.Grid());
+                if (ev.button.button == SDL_BUTTON_LEFT && designator_paint_mode_ && !is_shift) {
+                    const auto hit = renderer_->RaycastWorldGrid(mx, my, world.Grid());
                     if (hit.hit) {
                         dragging_designation_ = true;
                         drag_start_voxel_     = glm::ivec3(hit.vx, hit.vy, hit.vz);
                         drag_end_voxel_       = drag_start_voxel_;
                         renderer_->SetCursorHighlight(hit.vx, hit.vy, hit.vz, true, 2.0f);
                     }
-                } else if (ev.button.button == SDL_BUTTON_MIDDLE ||
-                           (ev.button.button == SDL_BUTTON_LEFT && is_shift) ||
-                           ev.button.button == SDL_BUTTON_LEFT) {
-                    panning_camera_ = true;
+                } else if (ev.button.button == SDL_BUTTON_LEFT) {
+                    left_drag_moved_ = 0u;
+                    panning_camera_  = true;
+                } else if (ev.button.button == SDL_BUTTON_MIDDLE) {
+                    orbiting_camera_  = true;
+                    right_drag_moved_ = 1u;
                 } else if (ev.button.button == SDL_BUTTON_RIGHT) {
-                    int32_t picked_entity_idx = -1;
-                    const auto hit = renderer_->RaycastWorldGrid(
-                        ev.button.x, ev.button.y, world.Grid(), 320, &picked_entity_idx
-                    );
-                    if (hit.hit) {
-                        if (picked_entity_idx >= 0) {
-                            renderer_->SetSelectedRenderEntity(static_cast<uint32_t>(picked_entity_idx));
+                    right_button_down_ = 1u;
+                    right_drag_moved_  = 0u;
+                    if (is_shift) {
+                        orbiting_camera_ = true;
+                        right_drag_moved_ = 1u;
+                        const auto hit = renderer_->RaycastWorldGrid(mx, my, world.Grid());
+                        if (hit.hit) {
+                            renderer_->LockPoi(hit.vx, hit.vy, hit.vz);
                         }
-                        (void)HandleRightClickVoxelContextMenu(
-                            world, plant, autonomy, clock, reg, ev.button.x, ev.button.y, hit, picked_entity_idx
-                        );
                     }
                 }
             } else if (ev.type == SDL_MOUSEBUTTONUP) {
+                int32_t mx = ev.button.x;
+                int32_t my = ev.button.y;
+                MapSdlMouseToViewport(ev.button.x, ev.button.y, mx, my);
                 if (ev.button.button == SDL_BUTTON_LEFT) {
                     if (dragging_designation_) {
                         dragging_designation_ = false;
                         (void)CommitDesignationDrag(sitl, autonomy, drag_start_voxel_, drag_end_voxel_);
                         renderer_->SetCursorHighlight(0, 0, 0, false);
+                    } else if (panning_camera_ && left_drag_moved_ == 0u && !designator_paint_mode_) {
+                        int32_t picked_entity_idx = -1;
+                        const auto hit = renderer_->RaycastWorldGrid(
+                            mx, my, world.Grid(), 320, &picked_entity_idx
+                        );
+                        if (hit.hit) {
+                            bool open_menu = false;
+                            if (picked_entity_idx >= 0 &&
+                                static_cast<uint32_t>(picked_entity_idx) < renderer_->RenderEntityStore().count) {
+                                const auto kind = static_cast<render::RenderEntityKind>(
+                                    renderer_->RenderEntityStore().entities[static_cast<size_t>(picked_entity_idx)].kind_state.x
+                                );
+                                open_menu = (picked_entity_idx != 0) &&
+                                            (kind != render::RenderEntityKind::HYDRONIC_PIPE_SEGMENT);
+                            }
+                            const flecs::entity ent = (hit.vy >= 1)
+                                ? world.FindEntityAtVoxel(hit.vx, hit.vy, hit.vz)
+                                : flecs::entity::null();
+                            if (open_menu || ent.is_alive()) {
+                                if (open_menu && picked_entity_idx >= 0) {
+                                    renderer_->SetSelectedRenderEntity(static_cast<uint32_t>(picked_entity_idx));
+                                }
+                                (void)HandleRightClickVoxelContextMenu(
+                                    world, plant, autonomy, clock, reg, mx, my, hit, open_menu ? picked_entity_idx : -1
+                                );
+                            } else {
+                                const bool is_solid_structural = (hit.vy >= 1) && (
+                                    hit.material_id == MAT_CLAPBOARD_WALL ||
+                                    hit.material_id == MAT_WINDOW_GLASS ||
+                                    hit.material_id == MAT_SHINGLE_ROOF ||
+                                    hit.material_id == 10u ||
+                                    hit.material_id == 13u ||
+                                    hit.material_id == 14u ||
+                                    hit.material_id == 17u
+                                );
+                                if (!is_solid_structural &&
+                                    autonomy.WalkStewardToVoxel(world, hit.vx, hit.vz)) {
+                                    walk_ripple_x_     = static_cast<float>(hit.vx) + 0.5f;
+                                    walk_ripple_z_     = static_cast<float>(hit.vz) + 0.5f;
+                                    walk_ripple_age_s_ = 0.0f;
+                                }
+                            }
+                        }
                     }
-                    panning_camera_ = false;
+                    panning_camera_  = false;
+                    left_drag_moved_ = 0u;
                 } else if (ev.button.button == SDL_BUTTON_MIDDLE) {
-                    panning_camera_ = false;
-                } else if (ev.button.button == SDL_BUTTON_RIGHT) {
                     orbiting_camera_ = false;
+                } else if (ev.button.button == SDL_BUTTON_RIGHT) {
+                    if (right_drag_moved_ == 0u) {
+                        int32_t picked_entity_idx = -1;
+                        const auto hit = renderer_->RaycastWorldGrid(
+                            mx, my, world.Grid(), 320, &picked_entity_idx
+                        );
+                        if (hit.hit) {
+                            if (picked_entity_idx >= 0) {
+                                renderer_->SetSelectedRenderEntity(static_cast<uint32_t>(picked_entity_idx));
+                            }
+                            (void)HandleRightClickVoxelContextMenu(
+                                world, plant, autonomy, clock, reg, mx, my, hit, picked_entity_idx
+                            );
+                        }
+                    }
+                    right_button_down_ = 0u;
+                    right_drag_moved_  = 0u;
+                    orbiting_camera_   = false;
                 }
             }
         }
@@ -737,7 +1081,10 @@ public:
             if (kind == render::RenderEntityKind::HUMAN_RESIDENT) {
                 arch      = reg.FindArchetype("arch.resident_human");
                 room_tag  = "corridor";
-                if (re.kind_state.y == 9001u) {
+                if (re.kind_state.y == 1u) {
+                    entity_id = "agent.steward_founder";
+                    room_tag  = "homestead";
+                } else if (re.kind_state.y == 9001u) {
                     entity_id = "entity.resident_dr_sofia";
                 } else if (re.kind_state.y == 9002u) {
                     entity_id = "entity.resident_r0_guest";
@@ -775,6 +1122,20 @@ public:
             } else if (kind == render::RenderEntityKind::CREEK_WEIR_GATE) {
                 entity_id = "entity.creek_weir_gate";
                 room_tag  = "creek_corridor";
+            } else if (kind >= render::RenderEntityKind::WORKBENCH_OR_FIXTURE_PROP) {
+                if (re.kind_state.y == 9601u) {
+                    entity_id = "entity.main_breaker_panel";
+                    room_tag  = "garage";
+                    arch      = reg.FindArchetype("arch.main_breaker_panel_9600w");
+                } else if (re.kind_state.y == 9602u) {
+                    entity_id = "entity.node0_server_rack";
+                    room_tag  = "hallway";
+                    arch      = reg.FindArchetype("arch.sovereign_node_rack");
+                } else if (re.kind_state.y == 9603u) {
+                    entity_id = "entity.porch_welcome_table";
+                    room_tag  = "front_porch";
+                    arch      = reg.FindArchetype("arch.tau_nfc_vouch_table");
+                }
             }
         }
 
@@ -1299,6 +1660,68 @@ public:
                     }
                 }
             }
+        } else if (cmd_type == "resize_viewport") {
+            int64_t w = 0;
+            int64_t h = 0;
+            (void)json_util::ReadInt64(cmd_json, "width", w);
+            (void)json_util::ReadInt64(cmd_json, "height", h);
+            if (w >= 64 && h >= 64 && renderer_) {
+                renderer_->ResizeViewport(static_cast<uint32_t>(w), static_cast<uint32_t>(h));
+            }
+        } else if (cmd_type == "focus_camera") {
+            int64_t fx       = 13;
+            int64_t fy       = 1;
+            int64_t fz       = 7;
+            int64_t radius_c = 1350;
+            int64_t cutaway  = 0;
+            (void)json_util::ReadInt64(cmd_json, "x", fx);
+            (void)json_util::ReadInt64(cmd_json, "y", fy);
+            (void)json_util::ReadInt64(cmd_json, "z", fz);
+            if (!json_util::ReadInt64(cmd_json, "radius_cm", radius_c)) {
+                int64_t r_m = 13;
+                if (json_util::ReadInt64(cmd_json, "radius", r_m)) {
+                    radius_c = r_m * 100;
+                }
+            }
+            if (!json_util::ReadInt64(cmd_json, "cutaway", cutaway)) {
+                (void)json_util::ReadInt64(cmd_json, "z_cutaway_level", cutaway);
+            }
+            if (renderer_) {
+                renderer_->FocusCameraOn(
+                    static_cast<float>(fx) + 0.5f,
+                    static_cast<float>(fy),
+                    static_cast<float>(fz) + 0.5f,
+                    static_cast<float>(radius_c) * 0.01f,
+                    static_cast<int>(cutaway)
+                );
+            }
+        } else if (cmd_type == "center_on_steward") {
+            if (renderer_) {
+                const glm::vec3& sp = world.StewardPos();
+                renderer_->FocusCameraOn(sp.x + 0.5f, sp.y + 0.5f, sp.z + 0.5f, 13.5f, 0);
+            }
+        } else if (cmd_type == "walk_to_voxel") {
+            int64_t wx = 12;
+            int64_t wz = 6;
+            (void)json_util::ReadInt64(cmd_json, "x", wx);
+            (void)json_util::ReadInt64(cmd_json, "z", wz);
+            if (autonomy.WalkStewardToVoxel(world, static_cast<int32_t>(wx), static_cast<int32_t>(wz))) {
+                walk_ripple_x_     = static_cast<float>(wx) + 0.5f;
+                walk_ripple_z_     = static_cast<float>(wz) + 0.5f;
+                walk_ripple_age_s_ = 0.0f;
+            }
+        } else if (cmd_type == "reset_main_breaker") {
+            (void)autonomy.StartAffordanceExecution(
+                world, plant, sitl, clock, reg,
+                "aff.reset_main_breaker", "entity.main_breaker_panel", 9, 1, 10, tick_count
+            );
+        } else if (cmd_type == "install_l2_ct_clamp") {
+            (void)autonomy.StartAffordanceExecution(
+                world, plant, sitl, clock, reg,
+                "aff.install_l2_ct_clamp", "entity.main_breaker_panel", 9, 1, 10, tick_count
+            );
+        } else if (cmd_type == "toggle_pause") {
+            clock.TogglePause();
         }
     }
 
@@ -1577,7 +2000,145 @@ public:
                 << "\"hold_duration_ms\":" << (thermal_pin.registers.pasteurization_hold_s * 1000u)
                 << "}";
         }
-        oss << "}}";
+        oss << "}";
+
+        // Game Craft Sprint: Live Economy/Loop & 3D World Anchors
+        {
+            const auto&    gl      = autonomy.GameLoop();
+            const auto*    panel   = plant.CircuitSolver().FindPanel(0x8100ULL);
+            const bool     tripped = (panel != nullptr && panel->breaker_tripped != 0u);
+            const uint32_t fog_r   = plant.LegacyFog().RecededFogRadiusM();
+            float          t_nx    = 0.5f;
+            float          t_ny    = 0.3f;
+            const bool     t_proj  = renderer_ && renderer_->ProjectWorldToViewportNorm(
+                static_cast<float>(gl.toast_world_x_mm) * 0.001f,
+                static_cast<float>(gl.toast_world_y_mm) * 0.001f + 0.6f,
+                static_cast<float>(gl.toast_world_z_mm) * 0.001f,
+                t_nx, t_ny
+            );
+            const bool toast_vis = t_proj && (gl.last_toast_seq > 0u) && (gl.toast_age_ms < 7500u) && (gl.toast_text[0] != '\0');
+            oss << ",\"game_loop\":{"
+                << "\"legacy_bank_cents\":" << gl.legacy_bank_cents << ","
+                << "\"daily_burn_cents\":" << gl.daily_burn_cents << ","
+                << "\"sovereignty_bp\":" << gl.sovereignty_bp << ","
+                << "\"dependency_ratio_bp\":" << gl.dependency_ratio_bp << ","
+                << "\"active_chapter_idx\":" << gl.active_chapter_idx << ","
+                << "\"breaker_tripped\":" << (tripped ? "true" : "false") << ","
+                << "\"ci_batch_active\":" << (gl.ci_batch_active_live != 0u ? "true" : "false") << ","
+                << "\"fog_radius_m\":" << fog_r << ","
+                << "\"paused\":" << (clock.IsPaused() ? "true" : "false") << ","
+                << "\"milestones\":{"
+                << "\"compute_heat\":" << (gl.milestone_compute_heat_done != 0u ? "true" : "false") << ","
+                << "\"breaker_reset\":" << (gl.milestone_breaker_reset_done != 0u ? "true" : "false") << ","
+                << "\"ct_clamp\":" << (gl.milestone_ct_clamp_done != 0u ? "true" : "false") << ","
+                << "\"bramble_calmed\":" << (gl.milestone_bramble_calmed_done != 0u ? "true" : "false") << ","
+                << "\"guest_welcomed\":" << (gl.milestone_guest_welcomed_done != 0u ? "true" : "false")
+                << "},"
+                << "\"world_toast\":{"
+                << "\"seq\":" << gl.last_toast_seq << ","
+                << "\"age_ms\":" << gl.toast_age_ms << ","
+                << "\"tone\":" << static_cast<uint32_t>(gl.toast_tone) << ","
+                << "\"nx\":" << t_nx << ","
+                << "\"ny\":" << t_ny << ","
+                << "\"visible\":" << (toast_vis ? "true" : "false") << ","
+                << "\"text\":\"" << detail::JsonEscape(gl.toast_text.data()) << "\""
+                << "}"
+                << "}";
+
+            oss << ",\"world_anchors\":[";
+            bool first_anchor = true;
+            auto append_anchor = [&](
+                const char* id,
+                const char* kind,
+                const char* label,
+                const char* state,
+                const char* alert,
+                float wx, float wy, float wz,
+                int32_t vx, int32_t vy, int32_t vz,
+                uint32_t prog
+            ) {
+                float anx = 0.0f;
+                float any = 0.0f;
+                if (!renderer_ || !renderer_->ProjectWorldToViewportNorm(wx, wy, wz, anx, any)) {
+                    return;
+                }
+                if (!first_anchor) {
+                    oss << ",";
+                }
+                first_anchor = false;
+                oss << "{"
+                    << "\"id\":\"" << detail::JsonEscape(id) << "\","
+                    << "\"kind\":\"" << detail::JsonEscape(kind) << "\","
+                    << "\"label\":\"" << detail::JsonEscape(label) << "\","
+                    << "\"state\":\"" << detail::JsonEscape(state) << "\","
+                    << "\"alert\":\"" << detail::JsonEscape(alert) << "\","
+                    << "\"nx\":" << anx << ","
+                    << "\"ny\":" << any << ","
+                    << "\"wx\":" << vx << ","
+                    << "\"wy\":" << vy << ","
+                    << "\"wz\":" << vz << ","
+                    << "\"progress\":" << prog
+                    << "}";
+            };
+            const glm::vec3 sp = world.StewardPos();
+            append_anchor(
+                "founder", "person", "You",
+                task_busy ? act_label.c_str() : "",
+                "",
+                sp.x + 0.5f, sp.y + 1.55f, sp.z + 0.5f,
+                static_cast<int32_t>(std::lround(sp.x)), 1, static_cast<int32_t>(std::lround(sp.z)),
+                task_busy ? progress_pct : 0u
+            );
+            const auto& r_list = autonomy.Roster().residents;
+            for (size_t i = 0u; i < kMaxResidentsRoster; ++i) {
+                const auto& r = r_list[i];
+                if (r.active == 0u) {
+                    continue;
+                }
+                const char* r_id    = r.is_dr_sofia ? "sofia" : (r.is_r0_guest ? "r0_guest" : "neighbor");
+                const char* r_label = (r.display_name[0] != '\0') ? r.display_name.data() : "Neighbor";
+                const char* r_alert = (r.is_r0_guest != 0u && r.has_physical_brass_key == 0u) ? "Welcome at porch" : "";
+                const char* r_state = (r.work_bee_remaining_sim_s > 0u) ? "Helping" : "";
+                const float rx = static_cast<float>(r.pos_x_mm) * 0.001f;
+                const float ry = static_cast<float>(r.pos_y_mm) * 0.001f + 1.52f;
+                const float rz = static_cast<float>(r.pos_z_mm) * 0.001f;
+                append_anchor(r_id, "person", r_label, r_state, r_alert, rx, ry, rz,
+                              static_cast<int32_t>(std::lround(rx)), 1, static_cast<int32_t>(std::lround(rz)), 0u);
+            }
+            const auto& c_list = autonomy.Roster().companions;
+            for (size_t i = 0u; i < kMaxCompanionsRoster; ++i) {
+                const auto& c = c_list[i];
+                if (c.active == 0u) {
+                    continue;
+                }
+                const float cx = static_cast<float>(c.pos_x_mm) * 0.001f;
+                const float cy = static_cast<float>(c.pos_y_mm) * 0.001f + 0.92f;
+                const float cz = static_cast<float>(c.pos_z_mm) * 0.001f;
+                append_anchor("companion_0", "pet", (c.name[0] != '\0') ? c.name.data() : "Bramble",
+                              c.calm_aura_remaining_sim_s > 0u ? "Calm aura" : "", "",
+                              cx, cy, cz, static_cast<int32_t>(std::lround(cx)), 1, static_cast<int32_t>(std::lround(cz)), 0u);
+            }
+            append_anchor(
+                "breaker_panel", "fixture", "Breaker Panel",
+                (panel && panel->ct_clamp_attached != 0u) ? "L2 CT-Clamp armed" : "",
+                tripped ? "Breaker Tripped!" : "",
+                9.18f, 2.25f, 10.55f, 9, 1, 10, 0u
+            );
+            append_anchor(
+                "node0_rack", "fixture", "Node 0",
+                gl.ci_batch_active_live != 0u ? "Warming water" : "",
+                "",
+                12.50f, 2.20f, 6.22f, 12, 1, 6, 0u
+            );
+            append_anchor(
+                "porch_table", "fixture", "Porch Welcome",
+                gl.milestone_guest_welcomed_done != 0u ? "Key gifted" : "",
+                (gl.beat_guest_arrived_fired != 0u && gl.milestone_guest_welcomed_done == 0u) ? "Guest arriving" : "",
+                8.50f, 2.08f, 5.50f, 8, 1, 5, 0u
+            );
+            oss << "]";
+        }
+        oss << "}";
 
         const std::string frame_json = oss.str();
         EM_ASM({
@@ -1615,6 +2176,17 @@ public:
     int32_t                                                      last_mouse_x_{0};
     int32_t                                                      last_mouse_y_{0};
     uint32_t                                                     peripheral_step_cap_{oasis::core::profiling::kDefaultPeripheralStepCap};
+    float                                                        walk_ripple_age_s_{10.0f};
+    float                                                        walk_ripple_x_{0.0f};
+    float                                                        walk_ripple_z_{0.0f};
+    int32_t                                                      mouse_down_x_{0};
+    int32_t                                                      mouse_down_y_{0};
+    int32_t                                                      hovered_entity_idx_{-1};
+    int32_t                                                      last_emitted_hover_idx_{-2};
+    int32_t                                                      hovered_vx_{0};
+    int32_t                                                      hovered_vz_{0};
+    int32_t                                                      last_emitted_hover_vx_{0};
+    int32_t                                                      last_emitted_hover_vz_{0};
     uint16_t                                                     selected_designator_action_id_{static_cast<uint16_t>(designator::DesignatorActionId::DIG_SWALE)};
     bool                                                         shift_down_{false};
     bool                                                         orbiting_camera_{false};
@@ -1622,7 +2194,11 @@ public:
     bool                                                         designator_paint_mode_{false};
     bool                                                         dragging_designation_{false};
     bool                                                         dom_input_focused_{false};
-    [[maybe_unused]] uint8_t                                     pad_[4]{0u, 0u, 0u, 0u};
+    uint8_t                                                      held_nav_mask_{0u};
+    uint8_t                                                      left_drag_moved_{0u};
+    uint8_t                                                      right_drag_moved_{0u};
+    uint8_t                                                      right_button_down_{0u};
+    [[maybe_unused]] uint8_t                                     pad_tail_[4]{0u, 0u, 0u, 0u};
 };
 static_assert((sizeof(RenderSyncAndHudBridge) % 8u) == 0u && alignof(RenderSyncAndHudBridge) == 8u);
 

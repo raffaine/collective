@@ -112,8 +112,12 @@
     roofCutaway: true,
     mapMode: 'static',
     cadastralMode: false,
+    designatorMode: false,
     domInputFocused: false,
     drawerOpen: false,
+    _journalOpen: false,
+    _settingsOpen: false,
+    _welcomeDismissed: false,
     availablePage: 0,
     availablePageSize: 2,
     availableTotalPages: 1,
@@ -121,6 +125,12 @@
     executingTaskState: null, // { taskId, sawEngineProgress, startedAtMs }
     _completedSentIds: new Set(),
     _inspectionTimer: null,
+
+    onHoverTarget(info) {
+      if (window.OasisWorldOverlay && typeof window.OasisWorldOverlay.onHoverTarget === 'function') {
+        window.OasisWorldOverlay.onHoverTarget(info);
+      }
+    },
 
     init() {
       ensureCommandQueue();
@@ -241,6 +251,112 @@
         });
       }
 
+      const dismissWelcome = () => {
+        if (this._welcomeDismissed) return;
+        this._welcomeDismissed = true;
+        const veil = document.getElementById('oasis-welcome-veil');
+        if (veil) veil.classList.add('dismissed');
+      };
+      const beginBtn = document.getElementById('btn-begin-day');
+      if (beginBtn) {
+        beginBtn.addEventListener('click', () => {
+          if (window.OasisAudio && typeof window.OasisAudio.playUiClick === 'function') {
+            window.OasisAudio.playUiClick();
+          }
+          dismissWelcome();
+        });
+      }
+      const veilEl = document.getElementById('oasis-welcome-veil');
+      if (veilEl) {
+        veilEl.addEventListener('click', (ev) => {
+          if (ev.target === veilEl) dismissWelcome();
+        });
+      }
+      const canvasEl = document.getElementById('canvas');
+      if (canvasEl) {
+        canvasEl.addEventListener('pointerdown', dismissWelcome, { once: true });
+        canvasEl.addEventListener('wheel', dismissWelcome, { once: true, passive: true });
+      }
+      document.addEventListener('keydown', (ev) => {
+        if (!this.domInputFocused && !this._welcomeDismissed && ev.key) {
+          dismissWelcome();
+        }
+      });
+
+      const journalDrawer = document.getElementById('hud-journal-drawer');
+      const settingsPop = document.getElementById('hud-settings-popover');
+      const journalBtn = document.getElementById('btn-journal-toggle');
+      const journalClose = document.getElementById('btn-journal-close');
+      const settingsBtn = document.getElementById('btn-settings-toggle');
+      const settingsClose = document.getElementById('btn-settings-close');
+
+      const syncPanels = () => {
+        if (journalDrawer) journalDrawer.classList.toggle('hidden', !this._journalOpen);
+        if (journalBtn) journalBtn.classList.toggle('active', this._journalOpen);
+        if (settingsPop) settingsPop.classList.toggle('hidden', !this._settingsOpen);
+        if (settingsBtn) settingsBtn.classList.toggle('active', this._settingsOpen);
+      };
+      if (journalBtn) {
+        journalBtn.addEventListener('click', () => {
+          this._journalOpen = !this._journalOpen;
+          if (this._journalOpen) this._settingsOpen = false;
+          syncPanels();
+          if (window.OasisAudio) window.OasisAudio.playClick();
+        });
+      }
+      if (journalClose) {
+        journalClose.addEventListener('click', () => {
+          this._journalOpen = false;
+          syncPanels();
+        });
+      }
+      if (settingsBtn) {
+        settingsBtn.addEventListener('click', () => {
+          this._settingsOpen = !this._settingsOpen;
+          if (this._settingsOpen) this._journalOpen = false;
+          syncPanels();
+          if (window.OasisAudio) window.OasisAudio.playClick();
+        });
+      }
+      if (settingsClose) {
+        settingsClose.addEventListener('click', () => {
+          this._settingsOpen = false;
+          syncPanels();
+        });
+      }
+
+      document.querySelectorAll('[data-overlay]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const req = Number(btn.getAttribute('data-overlay') || 0);
+          const cur = Number((this.latestFrame && this.latestFrame.overlay_mode) || 0);
+          const nextMode = cur === req ? 0 : req;
+          if (window.OasisAudio) window.OasisAudio.playClick();
+          this.enqueueEngineCommand({ type: 'set_overlay_mode', mode: nextMode });
+        });
+      });
+
+      const buildBtn = document.getElementById('btn-build-toggle');
+      if (buildBtn) {
+        buildBtn.addEventListener('click', () => {
+          this.designatorMode = !this.designatorMode;
+          buildBtn.classList.toggle('active', this.designatorMode);
+          if (window.OasisAudio) window.OasisAudio.playClick();
+          this.enqueueEngineCommand({
+            type: 'set_designator_mode',
+            active: this.designatorMode,
+            action_id: 1
+          });
+        });
+      }
+
+      const centerBtn = document.getElementById('btn-center-steward');
+      if (centerBtn) {
+        centerBtn.addEventListener('click', () => {
+          if (window.OasisAudio) window.OasisAudio.playClick();
+          this.enqueueEngineCommand({ type: 'center_on_steward' });
+        });
+      }
+
       const prevAvailBtn = document.getElementById('btn-avail-prev');
       if (prevAvailBtn) {
         prevAvailBtn.addEventListener('click', () => {
@@ -324,7 +440,7 @@
       const btn = document.getElementById('btn-roof-toggle');
       if (btn) {
         btn.classList.toggle('active', this.roofCutaway);
-        btn.textContent = this.roofCutaway ? '🏠 Roof: Cut' : '🏠 Roof: Full';
+        btn.textContent = this.roofCutaway ? '🏠 Cutaway' : '🏠 Full Roof';
       }
       if (window.OasisAudio) window.OasisAudio.playClick();
       this.enqueueEngineCommand({
@@ -437,8 +553,71 @@
         window.OasisAudio.applySomaticFrame(frame.somatic_audio);
       }
 
+      // 5d. Update Game Craft Loop HUD (runway, burn, fog, chapter whisper, milestones, lenses) + World Overlay
+      this._renderGameLoop(frame);
+      if (window.OasisWorldOverlay && typeof window.OasisWorldOverlay.updateFromFrame === 'function') {
+        window.OasisWorldOverlay.updateFromFrame(frame);
+      }
+
       // 6. Check L4 committed task completion lifecycle
       this._checkCommittedTaskLifecycle(frame);
+    },
+
+    _renderGameLoop(frame) {
+      const gl = frame.game_loop;
+      if (gl && typeof gl === 'object') {
+        const runwayEl = document.getElementById('hud-runway-val');
+        if (runwayEl) {
+          const dollars = Math.max(0, Math.round(Number(gl.legacy_bank_cents || 2000000) / 100));
+          runwayEl.textContent = `$${dollars.toLocaleString()}`;
+        }
+        const burnEl = document.getElementById('hud-burn-val');
+        if (burnEl) {
+          const burnDollars = Math.max(0, Math.round(Number(gl.daily_burn_cents || 18000) / 100));
+          burnEl.textContent = `-$${burnDollars}/d`;
+        }
+        const fogEl = document.getElementById('hud-fog-val');
+        if (fogEl) {
+          fogEl.textContent = `${Number(gl.fog_radius_m || 24)}m clear`;
+        }
+
+        const ms = gl.milestones || {};
+        const whisperEl = document.getElementById('hud-chapter-whisper');
+        if (whisperEl) {
+          const ch = Number(gl.active_chapter_idx || 1);
+          if (gl.breaker_tripped) {
+            whisperEl.textContent = `Chapter ${ch} · ⚡ Garage breaker tripped — click the panel or install an L2 CT-Clamp`;
+          } else if (Array.isArray(frame.world_anchors) && frame.world_anchors.some((a) => a && a.id === 'r0_guest' && a.alert)) {
+            whisperEl.textContent = `Chapter ${ch} · 🚶 A neighbor walked up the front stones — welcome them at the porch table`;
+          } else if (ms.compute_heat && ms.ct_clamp && ms.guest_welcomed) {
+            whisperEl.textContent = `Chapter ${ch} · ☀️ Lot 402 is humming smoothly — grid burn cut as commons warmth grows`;
+          } else {
+            whisperEl.textContent = `Chapter ${ch} · 🌿 Morning light over Lot 402 — explore, pet Bramble, or inspect Node 0`;
+          }
+        }
+
+        const msList = document.getElementById('hud-milestones-list');
+        if (msList) {
+          msList.querySelectorAll('li[data-ms]').forEach((li) => {
+            const key = li.getAttribute('data-ms');
+            const isDone = Boolean(ms[key]);
+            li.classList.toggle('done', isDone);
+            const rawText = li.textContent.replace(/^[✓○]\s*/, '');
+            li.textContent = `${isDone ? '✓' : '○'} ${rawText}`;
+          });
+        }
+      }
+
+      const activeOverlay = Number(frame.overlay_mode || 0);
+      document.querySelectorAll('[data-overlay]').forEach((btn) => {
+        btn.classList.toggle('active', Number(btn.getAttribute('data-overlay')) === activeOverlay);
+      });
+
+      const buildBtn = document.getElementById('btn-build-toggle');
+      if (buildBtn && typeof frame.designator_active === 'boolean') {
+        this.designatorMode = frame.designator_active;
+        buildBtn.classList.toggle('active', this.designatorMode);
+      }
     },
 
     _resolveAxisFeel(frame, axis) {

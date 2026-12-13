@@ -150,16 +150,16 @@ static_assert(sizeof(WorldRaycastHit) == 40u, "WorldRaycastHit must be 40 bytes.
 class alignas(16) WebGpuRenderer {
 public:
     WebGpuRenderer() noexcept {
-        // Elevated colony-sim boot framing overlooking Lot 402 6-room home (cutaway Z=3), garage & backyard
+        // Warm elevated miniature diorama framing overlooking Lot 402 6-room home (cutaway Z=3), garage & yard
         arcball_.has_poi_lock            = true;
-        arcball_.poi_origin              = glm::vec3(14.5f, 1.0f, 6.5f);
-        arcball_.target_poi              = glm::vec3(14.5f, 1.0f, 6.5f);
-        arcball_.theta_rad               = -0.62f;
-        arcball_.target_theta_rad        = -0.62f;
-        arcball_.phi_rad                 = 0.72f;
-        arcball_.target_phi_rad          = 0.72f;
-        arcball_.radius                  = 18.0f;
-        arcball_.target_radius           = 18.0f;
+        arcball_.poi_origin              = glm::vec3(13.8f, 1.0f, 7.2f);
+        arcball_.target_poi              = glm::vec3(13.8f, 1.0f, 7.2f);
+        arcball_.theta_rad               = -0.68f;
+        arcball_.target_theta_rad        = -0.68f;
+        arcball_.phi_rad                 = 0.64f;
+        arcball_.target_phi_rad          = 0.64f;
+        arcball_.radius                  = 16.5f;
+        arcball_.target_radius           = 16.5f;
         arcball_.z_cutaway_level         = 3;
         arcball_.manual_cutaway_override = true;
     }
@@ -172,8 +172,30 @@ public:
     WebGpuRenderer& operator=(const WebGpuRenderer&) = delete;
 
     bool Initialize(uint32_t width, uint32_t height, bool headless_ci) {
-        width_  = (width > 0u) ? width : 1024u;
-        height_ = (height > 0u) ? height : 720u;
+        uint32_t init_w = (width > 0u) ? width : 1024u;
+        uint32_t init_h = (height > 0u) ? height : 720u;
+#ifdef __EMSCRIPTEN__
+        if (!headless_ci) {
+            const int css_w = EM_ASM_INT({
+                var c = document.getElementById('canvas');
+                if (!c) return 0;
+                var r = c.getBoundingClientRect();
+                return Math.round(r.width || window.innerWidth || 0);
+            });
+            const int css_h = EM_ASM_INT({
+                var c = document.getElementById('canvas');
+                if (!c) return 0;
+                var r = c.getBoundingClientRect();
+                return Math.round(r.height || window.innerHeight || 0);
+            });
+            if (css_w >= 320 && css_h >= 240) {
+                init_w = std::min<uint32_t>(static_cast<uint32_t>(css_w), 3840u);
+                init_h = std::min<uint32_t>(static_cast<uint32_t>(css_h), 2160u);
+            }
+        }
+#endif
+        width_  = init_w;
+        height_ = init_h;
 
         if (headless_ci) {
             gpu_initialized_ = true;
@@ -203,6 +225,9 @@ public:
             sdl_initialized_ = false;
             return false;
         }
+#ifdef __EMSCRIPTEN__
+        (void)emscripten_set_canvas_element_size("#canvas", static_cast<int>(width_), static_cast<int>(height_));
+#endif
 
         UpdateCameraMatrices(1.0f / 60.0f);
 
@@ -241,6 +266,141 @@ public:
         chunk_meta_.horizon_flare_bp     = std::min<uint32_t>(10000u, horizon_flare_bp);
         chunk_meta_.epoch_wave_phase_bp  = std::min<uint32_t>(10000u, epoch_wave_phase_bp);
         chunk_meta_dirty_                = true;
+    }
+
+    void ResizeViewport(uint32_t new_width, uint32_t new_height) noexcept {
+        if (new_width < 64u || new_height < 64u) {
+            return;
+        }
+        const uint32_t clamped_w = std::min<uint32_t>(new_width, 3840u);
+        const uint32_t clamped_h = std::min<uint32_t>(new_height, 2160u);
+        int sdl_w = 0;
+        int sdl_h = 0;
+        if (sdl_window_ != nullptr) {
+            SDL_GetWindowSize(sdl_window_, &sdl_w, &sdl_h);
+        }
+        const bool sdl_mismatch = (sdl_window_ != nullptr) &&
+            (sdl_w != static_cast<int>(clamped_w) || sdl_h != static_cast<int>(clamped_h));
+        if (width_ == clamped_w && height_ == clamped_h && !sdl_mismatch) {
+            return;
+        }
+        width_  = clamped_w;
+        height_ = clamped_h;
+        if (sdl_window_ != nullptr && sdl_mismatch) {
+            SDL_SetWindowSize(sdl_window_, static_cast<int>(width_), static_cast<int>(height_));
+        }
+#ifdef __EMSCRIPTEN__
+        (void)emscripten_set_canvas_element_size("#canvas", static_cast<int>(width_), static_cast<int>(height_));
+        if (gpu_initialized_ && surface_ && device_) {
+            wgpu::SurfaceConfiguration cfg{};
+            cfg.device      = device_;
+            cfg.format      = format_;
+            cfg.usage       = wgpu::TextureUsage::RenderAttachment | wgpu::TextureUsage::CopySrc;
+            cfg.width       = width_;
+            cfg.height      = height_;
+            cfg.alphaMode   = wgpu::CompositeAlphaMode::Auto;
+            cfg.presentMode = wgpu::PresentMode::Fifo;
+            surface_.Configure(&cfg);
+        }
+#endif
+        UpdateCameraMatrices(0.0f);
+    }
+
+    [[nodiscard]] SDL_Window* SdlWindow() const noexcept { return sdl_window_; }
+    [[nodiscard]] uint32_t ViewportWidth() const noexcept { return width_; }
+    [[nodiscard]] uint32_t ViewportHeight() const noexcept { return height_; }
+
+    void FocusCameraOn(
+        float wx,
+        float wy,
+        float wz,
+        float target_radius = 12.5f,
+        int cutaway_level = 0
+    ) noexcept {
+        arcball_.has_poi_lock = true;
+        arcball_.target_poi   = glm::vec3(wx, wy, wz);
+        if (target_radius >= 4.0f && target_radius <= 64.0f) {
+            arcball_.target_radius = target_radius;
+        }
+        if (cutaway_level >= 1 && cutaway_level <= 32) {
+            arcball_.z_cutaway_level         = cutaway_level;
+            arcball_.manual_cutaway_override = true;
+        }
+    }
+
+    void SetDiurnalAndSceneFlags(
+        uint32_t day_minute,
+        bool breaker_tripped,
+        bool hearth_simmering,
+        bool ci_batch_warm,
+        bool has_hovered,
+        uint32_t hovered_entity_idx,
+        uint32_t anim_phase_9bit
+    ) noexcept {
+        const uint32_t clamped_min = std::min<uint32_t>(day_minute, 1439u);
+        const uint32_t packed =
+            (clamped_min & 0x7FFu) |
+            ((breaker_tripped ? 1u : 0u) << 11u) |
+            ((hearth_simmering ? 1u : 0u) << 12u) |
+            ((ci_batch_warm ? 1u : 0u) << 13u) |
+            ((has_hovered ? 1u : 0u) << 14u) |
+            ((hovered_entity_idx & 0xFFu) << 15u) |
+            ((anim_phase_9bit & 0x1FFu) << 23u);
+        if (chunk_meta_.reserved_u32 != packed) {
+            chunk_meta_.reserved_u32 = packed;
+            chunk_meta_dirty_        = true;
+        }
+    }
+
+    [[nodiscard]] static uint32_t EncodeWalkRippleFlags(
+        float wx,
+        float wz,
+        uint8_t phase_0_to_255
+    ) noexcept {
+        if (phase_0_to_255 == 0u) {
+            return 0u;
+        }
+        const int ix = std::clamp(static_cast<int>(std::lround((wx + 32.0f) * 8.0f)), 0, 2047);
+        const int iz = std::clamp(static_cast<int>(std::lround((wz + 32.0f) * 8.0f)), 0, 2047);
+        return static_cast<uint32_t>(phase_0_to_255) |
+               (static_cast<uint32_t>(ix) << 8u) |
+               (static_cast<uint32_t>(iz) << 19u);
+    }
+
+    void SetWalkRippleState(float wx, float wz, uint8_t phase_0_to_255) noexcept {
+        const uint32_t packed = EncodeWalkRippleFlags(wx, wz, phase_0_to_255);
+        if (entity_store_.flags != packed) {
+            entity_store_.flags = packed;
+            entity_store_dirty_ = true;
+        }
+    }
+
+    [[nodiscard]] const ChunkWindowMeta& ChunkMeta() const noexcept { return chunk_meta_; }
+
+    [[nodiscard]] bool ProjectWorldToViewportNorm(
+        float wx,
+        float wy,
+        float wz,
+        float& out_nx,
+        float& out_ny
+    ) const noexcept {
+        glm::mat4 view_m = camera_uniforms_.view_matrix;
+        glm::mat4 proj_m = camera_uniforms_.proj_matrix;
+        if (proj_m[1][1] == 0.0f) {
+            const float aspect = (height_ > 0u)
+                ? (static_cast<float>(width_) / static_cast<float>(height_))
+                : (1024.0f / 720.0f);
+            const glm::vec3 eye = oasis::graphics::ComputeArcballEyePosition(arcball_);
+            view_m = glm::lookAt(eye, arcball_.poi_origin, glm::vec3(0.0f, 1.0f, 0.0f));
+            proj_m = glm::perspective(glm::radians(53.13f), aspect, 0.1f, 420.0f);
+        }
+        const glm::vec4 clip = proj_m * (view_m * glm::vec4(wx, wy, wz, 1.0f));
+        if (clip.w <= 0.001f) {
+            return false;
+        }
+        out_nx = 0.5f + 0.5f * (clip.x / clip.w);
+        out_ny = 0.5f - 0.5f * (clip.y / clip.w);
+        return out_nx >= -0.25f && out_nx <= 1.25f && out_ny >= -0.25f && out_ny <= 1.25f;
     }
 
     void RefreshChunkWindowMeta(uint32_t chunk_flags = 1u) noexcept {
@@ -314,6 +474,14 @@ public:
             last_upload_us_       = 0u;
             return 0u;
         }
+#ifdef __EMSCRIPTEN__
+        // Preserve dirty chunk flags until Chrome's async WebGPU device, queue, and atlas buffers exist.
+        if (!gpu_initialized_ || queue_ == nullptr || chunk_atlas_buffer_ == nullptr) {
+            last_uploaded_chunks_ = 0u;
+            last_upload_us_       = 0u;
+            return 0u;
+        }
+#endif
 
         std::array<uint32_t, 16u> ranks{};
         const uint32_t max_batch = sync_boot_4x4 ? 16u : oasis::kSteadyStateChunkBudget;
@@ -666,6 +834,244 @@ public:
         );
     }
 
+    [[nodiscard]] uint16_t SampleWorldVoxelMat(
+        int32_t          x,
+        int32_t          y,
+        int32_t          z,
+        const WorldGrid& grid
+    ) const noexcept {
+        uint16_t mat = 0u;
+        if (bound_chunk_window_ != nullptr && bound_chunk_window_->Initialized()) {
+            mat = static_cast<uint16_t>(bound_chunk_window_->GetWorldVoxel(x, y, z).material_id);
+        }
+        if (mat == 0u) {
+            mat = grid.GetVoxel(x, y, z);
+        }
+        return mat;
+    }
+
+    [[nodiscard]] static constexpr bool IsWallOrOpeningMat(uint16_t mat) noexcept {
+        return mat == 5u || mat == 7u || mat == 13u || mat == 14u || mat == 15u || mat == 57u;
+    }
+
+    [[nodiscard]] static constexpr bool IsSubvoxelPickMaterial(uint16_t mat) noexcept {
+        return mat == 5u || mat == 7u || mat == 10u || mat == 13u || mat == 14u || mat == 15u ||
+               mat == 18u || mat == 19u || (mat >= 20u && mat <= 26u) ||
+               (mat >= 33u && mat <= 38u) || (mat >= 40u && mat <= 58u) ||
+               mat == 120u || mat == 122u || mat == 127u;
+    }
+
+    static bool IntersectLocalAabbNormal(
+        const glm::vec3& lro,
+        const glm::vec3& rd,
+        const glm::vec3& bmin,
+        const glm::vec3& bmax,
+        float&           out_t,
+        glm::vec3&       out_n
+    ) noexcept {
+        const glm::vec3 inv_rd(
+            (std::abs(rd.x) > 1e-6f) ? (1.0f / rd.x) : 1e6f,
+            (std::abs(rd.y) > 1e-6f) ? (1.0f / rd.y) : 1e6f,
+            (std::abs(rd.z) > 1e-6f) ? (1.0f / rd.z) : 1e6f
+        );
+        const glm::vec3 t0s = (bmin - lro) * inv_rd;
+        const glm::vec3 t1s = (bmax - lro) * inv_rd;
+        const glm::vec3 tsm = glm::min(t0s, t1s);
+        const glm::vec3 tbg = glm::max(t0s, t1s);
+        const float     te  = std::max(tsm.x, std::max(tsm.y, tsm.z));
+        const float     tx  = std::min(tbg.x, std::min(tbg.y, tbg.z));
+        if (te > tx || tx <= 0.0f) {
+            return false;
+        }
+        if (tsm.x >= tsm.y && tsm.x >= tsm.z) {
+            out_n = glm::vec3((rd.x >= 0.0f) ? -1.0f : 1.0f, 0.0f, 0.0f);
+        } else if (tsm.y >= tsm.x && tsm.y >= tsm.z) {
+            out_n = glm::vec3(0.0f, (rd.y >= 0.0f) ? -1.0f : 1.0f, 0.0f);
+        } else {
+            out_n = glm::vec3(0.0f, 0.0f, (rd.z >= 0.0f) ? -1.0f : 1.0f);
+        }
+        out_t = std::max(0.001f, te);
+        return true;
+    }
+
+    static bool IntersectCapsuleRay(
+        const glm::vec3& ro,
+        const glm::vec3& rd,
+        const glm::vec3& pa,
+        const glm::vec3& pb,
+        float            r,
+        float&           out_t,
+        glm::vec3&       out_n
+    ) noexcept {
+        const glm::vec3 ba   = pb - pa;
+        const glm::vec3 oa   = ro - pa;
+        const float     baba = glm::dot(ba, ba);
+        if (baba < 1e-5f) {
+            const float b  = glm::dot(rd, oa);
+            const float c  = glm::dot(oa, oa) - r * r;
+            const float h  = b * b - c;
+            if (h < 0.0f) {
+                return false;
+            }
+            const float tc = -b - std::sqrt(h);
+            if (tc <= 0.001f) {
+                return false;
+            }
+            out_t = tc;
+            out_n = glm::normalize((ro + rd * tc) - pa);
+            return true;
+        }
+        const float bard = glm::dot(ba, rd);
+        const float baoa = glm::dot(ba, oa);
+        const float rdoa = glm::dot(rd, oa);
+        const float oaoa = glm::dot(oa, oa);
+        const float a    = baba - bard * bard;
+        const float b    = baba * rdoa - baoa * bard;
+        const float c    = baba * oaoa - baoa * baoa - r * r * baba;
+        const float h    = b * b - a * c;
+        if (h >= 0.0f && std::abs(a) > 1e-6f) {
+            const float t = (-b - std::sqrt(h)) / a;
+            const float y = baoa + t * bard;
+            if (y > 0.0f && y < baba && t > 0.001f) {
+                out_t            = t;
+                const glm::vec3 p  = ro + rd * t;
+                const float     hh = std::clamp(glm::dot(p - pa, ba) / baba, 0.0f, 1.0f);
+                out_n              = glm::normalize((p - pa) - ba * hh);
+                return true;
+            }
+            const glm::vec3 cap_c = (y <= 0.0f) ? pa : pb;
+            const glm::vec3 oc    = ro - cap_c;
+            const float     b2    = glm::dot(rd, oc);
+            const float     c2    = glm::dot(oc, oc) - r * r;
+            const float     h2    = b2 * b2 - c2;
+            if (h2 >= 0.0f) {
+                const float tc = -b2 - std::sqrt(h2);
+                if (tc > 0.001f) {
+                    out_t = tc;
+                    out_n = glm::normalize((ro + rd * tc) - cap_c);
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    bool IntersectSubvoxelVoxel(
+        const glm::vec3& ro_orig,
+        const glm::vec3& rd,
+        int32_t          vx,
+        int32_t          vy,
+        int32_t          vz,
+        uint16_t         mat,
+        const WorldGrid& grid,
+        float&           out_t,
+        glm::ivec3&      out_n
+    ) const noexcept {
+        const glm::vec3 lro = ro_orig - glm::vec3(static_cast<float>(vx), static_cast<float>(vy), static_cast<float>(vz));
+        float           best_t = 1e9f;
+        glm::vec3       best_n(0.0f, 1.0f, 0.0f);
+        auto try_box = [&](const glm::vec3& bmin, const glm::vec3& bmax) noexcept {
+            float     tb = 0.0f;
+            glm::vec3 nb(0.0f, 1.0f, 0.0f);
+            if (IntersectLocalAabbNormal(lro, rd, bmin, bmax, tb, nb) && tb < best_t) {
+                best_t = tb;
+                best_n = nb;
+            }
+        };
+
+        if (mat == 5u || mat == 13u || mat == 14u) {
+            const bool w_nx = IsWallOrOpeningMat(SampleWorldVoxelMat(vx - 1, vy, vz, grid));
+            const bool w_px = IsWallOrOpeningMat(SampleWorldVoxelMat(vx + 1, vy, vz, grid));
+            const bool w_nz = IsWallOrOpeningMat(SampleWorldVoxelMat(vx, vy, vz - 1, grid));
+            const bool w_pz = IsWallOrOpeningMat(SampleWorldVoxelMat(vx, vy, vz + 1, grid));
+            try_box(glm::vec3(0.35f, 0.0f, 0.35f), glm::vec3(0.65f, 1.0f, 0.65f));
+            if (w_nx) try_box(glm::vec3(0.0f, 0.0f, 0.35f), glm::vec3(0.65f, 1.0f, 0.65f));
+            if (w_px) try_box(glm::vec3(0.35f, 0.0f, 0.35f), glm::vec3(1.0f, 1.0f, 0.65f));
+            if (w_nz) try_box(glm::vec3(0.35f, 0.0f, 0.0f), glm::vec3(0.65f, 1.0f, 0.65f));
+            if (w_pz) try_box(glm::vec3(0.35f, 0.0f, 0.35f), glm::vec3(0.65f, 1.0f, 1.0f));
+        } else if (mat == 7u || mat == 15u || mat == 57u) {
+            const bool wall_z = IsWallOrOpeningMat(SampleWorldVoxelMat(vx, vy, vz - 1, grid)) ||
+                                IsWallOrOpeningMat(SampleWorldVoxelMat(vx, vy, vz + 1, grid));
+            const bool wall_x = IsWallOrOpeningMat(SampleWorldVoxelMat(vx - 1, vy, vz, grid)) ||
+                                IsWallOrOpeningMat(SampleWorldVoxelMat(vx + 1, vy, vz, grid));
+            const bool on_x_wall = (mat == 57u) ? (!wall_x || wall_z) : (wall_z && !wall_x);
+            if (on_x_wall) {
+                try_box(glm::vec3(0.34f, 0.0f, 0.0f), glm::vec3(0.66f, 1.0f, 1.0f));
+            } else {
+                try_box(glm::vec3(0.0f, 0.0f, 0.34f), glm::vec3(1.0f, 1.0f, 0.66f));
+            }
+        } else if (mat == 10u) {
+            const bool conn_x = (SampleWorldVoxelMat(vx - 1, vy, vz, grid) == 10u) ||
+                                (SampleWorldVoxelMat(vx + 1, vy, vz, grid) == 10u);
+            const bool conn_z = (SampleWorldVoxelMat(vx, vy, vz - 1, grid) == 10u) ||
+                                (SampleWorldVoxelMat(vx, vy, vz + 1, grid) == 10u);
+            try_box(glm::vec3(0.37f, 0.0f, 0.37f), glm::vec3(0.63f, 0.92f, 0.63f));
+            if (conn_x || !conn_z) {
+                try_box(glm::vec3(0.0f, 0.26f, 0.44f), glm::vec3(1.0f, 0.74f, 0.56f));
+            }
+            if (conn_z) {
+                try_box(glm::vec3(0.44f, 0.26f, 0.0f), glm::vec3(0.56f, 0.74f, 1.0f));
+            }
+        } else if (mat == 18u) {
+            try_box(glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f, 0.05f, 1.0f));
+        } else if (mat == 20u || mat == 21u || mat == 22u || mat == 25u) {
+            try_box(glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f, 0.06f, 1.0f));
+        } else if (mat == 26u) {
+            try_box(glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f, 0.14f, 1.0f));
+        } else if (mat == 127u) {
+            try_box(glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f, 0.18f, 1.0f));
+        } else if (mat == 33u) {
+            try_box(glm::vec3(0.0f, 0.0f, 0.0f), glm::vec3(1.0f, 0.55f, 1.0f));
+        } else if (mat == 19u) {
+            try_box(glm::vec3(0.04f, 0.0f, 0.04f), glm::vec3(0.96f, 0.34f, 0.96f));
+        } else if (mat == 34u) {
+            try_box(glm::vec3(0.04f, 0.0f, 0.04f), glm::vec3(0.96f, 0.78f, 0.96f));
+        } else if (mat == 37u) {
+            try_box(glm::vec3(0.30f, 0.0f, 0.30f), glm::vec3(0.70f, 0.82f, 0.70f));
+        } else if (mat == 38u) {
+            try_box(glm::vec3(0.18f, 0.0f, 0.18f), glm::vec3(0.82f, 0.56f, 0.82f));
+        } else if (mat == 35u) {
+            try_box(glm::vec3(0.34f, 0.0f, 0.34f), glm::vec3(0.66f, 1.0f, 0.66f));
+        } else if (mat == 36u) {
+            try_box(glm::vec3(0.06f, 0.05f, 0.06f), glm::vec3(0.94f, 0.95f, 0.94f));
+        } else if (mat == 23u) {
+            try_box(glm::vec3(0.02f, 0.0f, 0.08f), glm::vec3(0.98f, 0.45f, 0.94f));
+            try_box(glm::vec3(0.02f, 0.45f, 0.76f), glm::vec3(0.98f, 0.84f, 0.94f));
+        } else if (mat == 43u) {
+            try_box(glm::vec3(0.08f, 0.0f, 0.14f), glm::vec3(0.92f, 0.56f, 0.88f));
+            try_box(glm::vec3(0.24f, 0.0f, 0.02f), glm::vec3(0.76f, 0.76f, 0.22f));
+        } else if (mat == 46u) {
+            try_box(glm::vec3(0.20f, 0.0f, 0.18f), glm::vec3(0.80f, 0.42f, 0.78f));
+            try_box(glm::vec3(0.54f, 0.42f, 0.20f), glm::vec3(0.88f, 0.80f, 0.76f));
+        } else if (mat == 47u) {
+            try_box(glm::vec3(0.12f, 0.0f, 0.08f), glm::vec3(0.88f, 0.68f, 0.68f));
+            try_box(glm::vec3(0.18f, 0.68f, 0.06f), glm::vec3(0.82f, 0.96f, 0.18f));
+        } else if (mat == 48u) {
+            try_box(glm::vec3(0.02f, 0.0f, 0.10f), glm::vec3(0.98f, 0.38f, 0.86f));
+            try_box(glm::vec3(0.02f, 0.38f, 0.08f), glm::vec3(0.98f, 0.74f, 0.32f));
+        } else if (mat == 49u) {
+            try_box(glm::vec3(0.02f, 0.0f, 0.32f), glm::vec3(0.98f, 0.36f, 0.92f));
+            try_box(glm::vec3(0.08f, 0.38f, 0.55f), glm::vec3(0.92f, 0.88f, 0.73f));
+        } else if (mat == 50u) {
+            try_box(glm::vec3(0.22f, 0.0f, 0.36f), glm::vec3(0.78f, 0.80f, 0.88f));
+        } else if (mat == 51u) {
+            try_box(glm::vec3(0.20f, 0.0f, 0.20f), glm::vec3(0.80f, 0.78f, 0.80f));
+        } else {
+            try_box(glm::vec3(0.06f, 0.0f, 0.08f), glm::vec3(0.94f, 0.94f, 0.92f));
+        }
+
+        if (best_t > 1e8f) {
+            return false;
+        }
+        out_t = best_t;
+        out_n = glm::ivec3(
+            static_cast<int32_t>(std::lround(best_n.x)),
+            static_cast<int32_t>(std::lround(best_n.y)),
+            static_cast<int32_t>(std::lround(best_n.z))
+        );
+        return true;
+    }
+
     // Map-agnostic 3D Amanatides-Woo DDA + multi-chunk RenderEntity OBB raycast (respects z_cutaway_level).
     [[nodiscard]] WorldRaycastHit RaycastWorldGrid(
         int32_t          mouse_x,
@@ -705,15 +1111,28 @@ public:
         const glm::vec3 ro_orig = glm::mix(ro_persp, ro_ortho, t);
         const glm::vec3 rd      = glm::normalize(glm::mix(rd_persp, rd_ortho, t));
 
-        // 1. Multi-chunk RenderEntity OBB ray picking in world space
-        float   best_ent_t   = 1e9f;
-        int32_t best_ent_idx = -1;
+        // 1. Multi-chunk RenderEntity capsule / OBB ray picking in world space
+        float     best_ent_t   = 1e9f;
+        int32_t   best_ent_idx = -1;
         glm::vec3 best_ent_n{0.0f, 1.0f, 0.0f};
         const int32_t  cutaway_y = static_cast<int32_t>(arcball_.z_cutaway_level);
         const uint32_t ent_limit = std::min<uint32_t>(entity_store_.count, static_cast<uint32_t>(kMaxRenderEntities));
         for (uint32_t ei = 0u; ei < ent_limit; ++ei) {
             const auto& ent = entity_store_.entities[ei];
             if (static_cast<int32_t>(std::floor(ent.pos_yaw.y)) >= cutaway_y && cutaway_y < 16) {
+                continue;
+            }
+            if (ent.kind_state.x == static_cast<uint32_t>(RenderEntityKind::HYDRONIC_PIPE_SEGMENT)) {
+                const glm::vec3 mid(ent.pos_yaw.x, ent.pos_yaw.y, ent.pos_yaw.z);
+                const glm::vec3 half_seg(ent.vel_anim.x, 0.0f, ent.vel_anim.z);
+                float           cap_t = 0.0f;
+                glm::vec3       cap_n{0.0f, 1.0f, 0.0f};
+                if (IntersectCapsuleRay(ro_orig, rd, mid - half_seg, mid + half_seg, 0.09f, cap_t, cap_n) &&
+                    cap_t < best_ent_t) {
+                    best_ent_t   = cap_t;
+                    best_ent_idx = static_cast<int32_t>(ei);
+                    best_ent_n   = cap_n;
+                }
                 continue;
             }
             const float     cy  = std::cos(-ent.pos_yaw.w);
@@ -802,27 +1221,30 @@ public:
             }
 
             if (map_y >= 0 && map_y < cutaway_y) {
-                uint16_t mat = 0u;
-                if (bound_chunk_window_ != nullptr && bound_chunk_window_->Initialized()) {
-                    mat = static_cast<uint16_t>(bound_chunk_window_->GetWorldVoxel(map_x, map_y, map_z).material_id);
-                }
-                if (mat == 0u) {
-                    mat = grid.GetVoxel(map_x, map_y, map_z);
-                }
+                const uint16_t mat = SampleWorldVoxelMat(map_x, map_y, map_z, grid);
                 if (mat != 0u) {
-                    voxel_hit        = true;
-                    vres.hit         = true;
-                    vres.vx          = map_x;
-                    vres.vy          = map_y;
-                    vres.vz          = map_z;
-                    vres.material_id = mat;
-                    vres.normal_x    = last_nx;
-                    vres.normal_y    = last_ny;
-                    vres.normal_z    = last_nz;
-                    vres.place_x     = map_x + last_nx;
-                    vres.place_y     = std::max<int32_t>(1, map_y + last_ny);
-                    vres.place_z     = map_z + last_nz;
-                    break;
+                    bool       cell_hit = true;
+                    float      hit_t    = voxel_t;
+                    glm::ivec3 hit_n(last_nx, last_ny, last_nz);
+                    if (IsSubvoxelPickMaterial(mat)) {
+                        cell_hit = IntersectSubvoxelVoxel(ro_orig, rd, map_x, map_y, map_z, mat, grid, hit_t, hit_n);
+                    }
+                    if (cell_hit) {
+                        voxel_hit        = true;
+                        voxel_t          = hit_t;
+                        vres.hit         = true;
+                        vres.vx          = map_x;
+                        vres.vy          = map_y;
+                        vres.vz          = map_z;
+                        vres.material_id = mat;
+                        vres.normal_x    = hit_n.x;
+                        vres.normal_y    = hit_n.y;
+                        vres.normal_z    = hit_n.z;
+                        vres.place_x     = map_x + hit_n.x;
+                        vres.place_y     = std::max<int32_t>(1, map_y + hit_n.y);
+                        vres.place_z     = map_z + hit_n.z;
+                        break;
+                    }
                 }
             }
 
@@ -1108,7 +1530,6 @@ private:
         bg_desc.entries    = bg_entries.data();
         bind_group_        = device_.CreateBindGroup(&bg_desc);
 
-        (void)FlushDirtyChunksToAtlas(true);
         queue_.WriteBuffer(entity_store_buffer_, 0, &entity_store_, sizeof(RenderEntityStoreGpu));
         entity_store_dirty_ = false;
     }
@@ -1203,6 +1624,12 @@ private:
 
                         SetupPipelineAndBuffers();
                         gpu_initialized_ = true;
+                        if (bound_chunk_window_ != nullptr && bound_chunk_window_->Initialized()) {
+                            bound_chunk_window_->MarkAllResidentDirty();
+                            RefreshChunkWindowMeta(chunk_meta_.flags != 0u ? chunk_meta_.flags : 1u);
+                            (void)bound_chunk_window_->ConsumeBootCoreSyncPending();
+                            (void)FlushDirtyChunksToAtlas(true);
+                        }
                         spdlog::info("[Oasis WebGPU] 3-binding WorldChunk pipeline initialized ({}x{}).", width_, height_);
                     }
                 );

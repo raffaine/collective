@@ -3443,7 +3443,43 @@
     }
   };
 
-  window.OasisQudtSiLocalizer = OasisQudtSiLocalizer;
+  const existingQudt = (typeof window !== 'undefined' && window.OasisQudtSiLocalizer)
+    ? window.OasisQudtSiLocalizer
+    : null;
+  const mergedQudtLocalizer = Object.assign({}, existingQudt || {}, OasisQudtSiLocalizer, {
+    locale: (existingQudt && typeof existingQudt.locale === 'string') ? existingQudt.locale : 'metric',
+    formatExergyMj(ujVal, localeOverride) {
+      if ((localeOverride || this.locale) === 'imperial' &&
+          existingQudt && typeof existingQudt.formatExergyMj === 'function') {
+        return existingQudt.formatExergyMj.call(this, ujVal, localeOverride);
+      }
+      return OasisQudtSiLocalizer.formatExergyMj(ujVal);
+    },
+    formatExergyKwh(ujVal, decimals = 2) {
+      return OasisQudtSiLocalizer.formatExergyKwh(ujVal, decimals);
+    }
+  });
+  if (existingQudt) {
+    if (typeof existingQudt.setLocale === 'function') {
+      mergedQudtLocalizer.setLocale = existingQudt.setLocale.bind(mergedQudtLocalizer);
+    }
+    if (typeof existingQudt.getLocale === 'function') {
+      mergedQudtLocalizer.getLocale = existingQudt.getLocale.bind(mergedQudtLocalizer);
+    }
+    if (typeof existingQudt.formatTemperatureMk === 'function') {
+      mergedQudtLocalizer.formatTemperatureMk = existingQudt.formatTemperatureMk.bind(mergedQudtLocalizer);
+    }
+    if (typeof existingQudt.formatVolumeMl === 'function') {
+      mergedQudtLocalizer.formatVolumeMl = existingQudt.formatVolumeMl.bind(mergedQudtLocalizer);
+    }
+    if (typeof existingQudt.formatMassMg === 'function') {
+      mergedQudtLocalizer.formatMassMg = existingQudt.formatMassMg.bind(mergedQudtLocalizer);
+    }
+    if (typeof existingQudt.formatMetric === 'function') {
+      mergedQudtLocalizer.formatMetric = existingQudt.formatMetric.bind(mergedQudtLocalizer);
+    }
+  }
+  window.OasisQudtSiLocalizer = mergedQudtLocalizer;
   window.OasisCompanionL6 = OasisCompanionL6;
 
   document.addEventListener('DOMContentLoaded', () => {

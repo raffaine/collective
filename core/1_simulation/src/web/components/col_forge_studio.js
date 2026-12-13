@@ -154,8 +154,16 @@
     render() {
       const st = this._status || defaultStatus();
       const loc = typeof window !== 'undefined' ? window.OasisQudtSiLocalizer : null;
-      const bpPct = (v) => loc ? loc.formatBasisPoints(v) : `${(Number(v || 0) / 100).toFixed(1)}%`;
-      const cbStr = (v) => loc ? loc.formatAcousticCb(v) : `${(Number(v || 0) / 10).toFixed(1)} dBA`;
+      const bpPct = (v) => (loc && typeof loc.formatBasisPoints === 'function')
+        ? loc.formatBasisPoints(v)
+        : (loc && typeof loc.formatBpToPercent === 'function')
+          ? loc.formatBpToPercent(v, 1)
+          : `${(Number(v || 0) / 100).toFixed(1)}%`;
+      const cbStr = (v) => (loc && typeof loc.formatAcousticCb === 'function')
+        ? loc.formatAcousticCb(v)
+        : (loc && typeof loc.formatNoiseCentiBelToDba === 'function')
+          ? loc.formatNoiseCentiBelToDba(v, 1)
+          : `${(Number(v || 0) / 10).toFixed(1)} dBA`;
       const sv = st.storage_vault || {};
       const cfh = st.compute_follows_heat || {};
       const detox = st.detox || {};

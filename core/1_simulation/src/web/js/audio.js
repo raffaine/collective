@@ -409,6 +409,35 @@
 
     playWorkTap() {
       this.playStamp();
+    },
+
+    playUiClick() {
+      if (!this.enabled || !this._ensureContext()) return;
+      this._playMarimbaNote(523.25, 0.045);
+    },
+
+    playMilestoneChime() {
+      if (!this.enabled || !this._ensureContext()) return;
+      this._playMarimbaNote(523.25, 0.065);
+      window.setTimeout(() => this._playMarimbaNote(659.25, 0.070), 85);
+      window.setTimeout(() => this._playMarimbaNote(783.99, 0.085), 175);
+    },
+
+    playBreakerTripCue() {
+      if (!this.enabled || !this._ensureContext()) return;
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(220, now);
+      osc.frequency.exponentialRampToValueAtTime(110, now + 0.18);
+      gain.gain.setValueAtTime(0.085, now);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+      osc.connect(gain);
+      gain.connect(this.masterGain || this.ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.24);
     }
   };
 

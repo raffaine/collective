@@ -3,79 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Collective — Oasis Layer 1b Homestead &amp; L6 Commons</title>
-  <link rel="stylesheet" href="web/css/oasis.css?v=v9_track0">
-  <link rel="stylesheet" href="web/css/eink-1bit.css?v=v9_track0">
+  <title>The Collective — Oasis Solarpunk Homestead</title>
+  <link rel="stylesheet" href="web/css/oasis.css">
+  <link rel="stylesheet" href="web/css/eink-1bit.css">
 </head>
 <body class="oasis-shell-body">
   <main class="oasis-viewport-container">
-    <canvas class="emscripten" id="canvas" width="1024" height="720" tabindex="-1"></canvas>
+    <canvas class="emscripten" id="canvas" width="1280" height="800" tabindex="-1"></canvas>
+    <div id="world-overlay-layer" aria-hidden="true"></div>
+
+    <!-- Non-blocking Warm Welcome Overlay (dismisses on Begin or any click/key) -->
+    <div id="oasis-welcome-veil" class="hud-interactive" role="dialog" aria-label="Begin Day 1">
+      <div class="welcome-card">
+        <div class="welcome-eyebrow">LOT 402 · DAY 1 OF TRANSITION</div>
+        <h1 class="welcome-title">The Collective: Oasis</h1>
+        <p class="welcome-copy">
+          Guide your household from fragile grid bills to warm neighborhood sufficiency.
+          Left-click paths to walk, click people or fixtures to act, right-drag to orbit, scroll to zoom.
+        </p>
+        <div class="welcome-actions">
+          <button type="button" id="btn-begin-day" class="welcome-begin-btn">Begin Day 1</button>
+          <span class="welcome-hint">Or click anywhere on the homestead to start immediately</span>
+        </div>
+      </div>
+    </div>
 
     <div class="oasis-hud-layer">
-      <!-- Top-Left: 1-to-5 Qualitative Biological Feel Strip -->
+      <!-- Top-Left: Compact Time, Runway, Burn, Fog & Stack Pill -->
+      <section id="hud-top-left-bar" class="hud-panel hud-interactive" aria-label="Homestead Time and Runway">
+        <div class="top-pill-row">
+          <span id="hud-sim-clock">Day 1 · 08:00</span>
+          <div class="warp-group" role="group" aria-label="Game Speed">
+            <button type="button" class="hud-btn" data-warp="0" title="Pause (Space)">⏸</button>
+            <button type="button" class="hud-btn active" data-warp="1" title="Normal Speed">1x</button>
+            <button type="button" class="hud-btn" data-warp="2" title="2x Speed">2x</button>
+            <button type="button" class="hud-btn" data-warp="5" title="5x Speed">5x</button>
+            <button type="button" class="hud-btn" data-warp="10" title="10x Speed">10x</button>
+          </div>
+        </div>
+        <div class="top-economy-row">
+          <span class="econ-metric" title="Remaining legacy bank savings before reaching self-sufficiency">
+            <span class="econ-k">Runway</span>
+            <strong id="hud-runway-val">$20,000</strong>
+          </span>
+          <span class="econ-metric" title="Current daily grid and utility cash drain">
+            <span class="econ-k">Burn</span>
+            <strong id="hud-burn-val">-$180/d</strong>
+          </span>
+          <span class="econ-metric" title="Cleared neighborhood Fog of Legacy radius">
+            <span class="econ-k">Fog</span>
+            <strong id="hud-fog-val">24m clear</strong>
+          </span>
+          <span id="daemon-status-badge" class="daemon-dot offline" title="Direct 3D Mode (Local Stack :8090)">🧭 Direct 3D Mode</span>
+        </div>
+      </section>
+
+      <!-- Top-Right: Chapter Whisper, Journal Drawer & Settings Popover -->
+      <section id="hud-top-right-bar" class="hud-interactive" aria-label="Chapter and Menus">
+        <div class="hud-panel whisper-pill">
+          <span id="hud-chapter-whisper">Chapter 1 · Warm morning light over Lot 402 — inspect Node 0 or explore the yard.</span>
+          <button type="button" class="hud-btn" id="btn-journal-toggle" title="Open Day 1 Journal & Tasks">📋 Journal</button>
+          <button type="button" class="hud-btn" id="btn-settings-toggle" title="Accessibility, Map & Engine Settings">⚙️</button>
+        </div>
+
+        <!-- Collapsible Journal Drawer (Milestones + L4 Workflows) -->
+        <aside id="hud-journal-drawer" class="hud-panel hidden" aria-label="Day 1 Journal">
+          <div class="hud-section-header">
+            <span class="hud-section-title">🌿 Day 1 Homestead Milestones</span>
+            <button type="button" class="hud-pager-btn" id="btn-journal-close" aria-label="Close Journal">✕</button>
+          </div>
+          <ul id="hud-milestones-list" class="milestone-list">
+            <li data-ms="compute_heat">○ Warm morning water via Node 0 compute batch</li>
+            <li data-ms="breaker_reset">○ Keep garage cold-chain &amp; lamps stable</li>
+            <li data-ms="ct_clamp">○ Clamp garage panel with L2 load monitor</li>
+            <li data-ms="bramble_calmed">○ Check in with Bramble on hearth calm</li>
+            <li data-ms="guest_welcomed">○ Welcome arriving R0 neighbor at porch table</li>
+          </ul>
+
+          <div id="hud-available-card" class="journal-subcard">
+            <div class="hud-section-header">
+              <span class="hud-section-title">📋 Available Workflows</span>
+              <div class="hud-pager-controls">
+                <span id="hud-available-count" class="hud-tag">0</span>
+                <button type="button" class="hud-pager-btn" id="btn-avail-prev" title="Previous Page" aria-label="Previous Available Tasks Page">◀</button>
+                <span id="hud-available-page" class="hud-page-indicator">1/1</span>
+                <button type="button" class="hud-pager-btn" id="btn-avail-next" title="Next Page" aria-label="Next Available Tasks Page">▶</button>
+              </div>
+            </div>
+            <div id="hud-available-list">
+              <div class="committed-empty">All core 3D station actions work directly — click objects in the world!</div>
+            </div>
+          </div>
+
+          <div id="hud-committed-card" class="journal-subcard">
+            <div class="hud-section-header">
+              <span class="hud-section-title">📌 Active Commitments</span>
+              <span id="hud-committed-count" class="hud-tag">0</span>
+            </div>
+            <div id="hud-committed-list">
+              <div class="committed-empty">No queued workflows yet.</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Collapsible Settings & Accessibility Popover -->
+        <aside id="hud-settings-popover" class="hud-panel hidden" aria-label="Accessibility and System Settings">
+          <div class="hud-section-header">
+            <span class="hud-section-title">⚙️ Accessibility &amp; Engine</span>
+            <button type="button" class="hud-pager-btn" id="btn-settings-close" aria-label="Close Settings">✕</button>
+          </div>
+          <div class="settings-block">
+            <col-accessibility-bar></col-accessibility-bar>
+          </div>
+          <div class="settings-actions-row">
+            <button type="button" class="hud-btn" id="btn-map-toggle">🗺️ Map: Static</button>
+            <button type="button" id="hud-decision-pill" class="hud-btn">🧭 Governance Alerts</button>
+          </div>
+          <div class="settings-status-row">
+            <span id="status">Initializing WebGPU &amp; WASM Homestead Engine...</span>
+            <a href="web/companion/index.html" target="_blank" rel="noopener">Open L6 Tab ↗</a>
+          </div>
+          <details class="settings-console-details">
+            <summary>Engine Runtime Console</summary>
+            <textarea id="output" rows="5" readonly></textarea>
+          </details>
+        </aside>
+      </section>
+
+      <!-- Bottom-Left: Compact Steward Feel Card & Inner Whisper -->
       <section id="hud-top-left" class="hud-panel hud-interactive" aria-label="Steward Biological Feel">
         <div class="hud-section-header">
-          <span class="hud-section-title">🌿 Biological Feel</span>
+          <span class="hud-section-title">🌿 Steward Feel</span>
           <span id="hud-feel-epistemic-tag" class="hud-tag">QUALITATIVE</span>
         </div>
         <div id="hud-feel-strip" class="feel-strip"></div>
         <div id="hud-l2-biometric-box" class="hidden"></div>
-      </section>
-
-      <!-- Top-Right: Stack Status Badge, Sim Clock, Warp/Toggles & Committed Tasks -->
-      <section id="hud-top-right" class="hud-interactive" aria-label="Simulation Controls and Committed Tasks">
-        <div id="daemon-status-badge" class="daemon-badge offline daemon-status-badge">
-          🧭 Direct 3D Mode (Stack :8090 Offline — Unblocked)
-        </div>
-
-        <div id="hud-controls-card" class="hud-panel">
-          <div class="clock-warp-row">
-            <span id="hud-sim-clock">Day 1 · 08:00</span>
-            <div class="warp-group" role="group" aria-label="Time Warp">
-              <button type="button" class="hud-btn" data-warp="0" title="Pause">⏸</button>
-              <button type="button" class="hud-btn active" data-warp="1">1x</button>
-              <button type="button" class="hud-btn" data-warp="2">2x</button>
-              <button type="button" class="hud-btn" data-warp="5">5x</button>
-              <button type="button" class="hud-btn" data-warp="10">10x</button>
-            </div>
-          </div>
-          <div class="toggles-row">
-            <button type="button" class="hud-btn active" id="btn-roof-toggle">🏠 Roof</button>
-            <button type="button" class="hud-btn" id="btn-map-toggle">🗺️ Map: Static</button>
-            <button type="button" class="hud-btn" id="btn-audio-toggle">🔇 Audio</button>
-            <col-accessibility-bar></col-accessibility-bar>
-          </div>
-        </div>
-
-        <div id="hud-available-card" class="hud-panel">
-          <div class="hud-section-header">
-            <span class="hud-section-title">📋 Available Tasks</span>
-            <div class="hud-pager-controls">
-              <span id="hud-available-count" class="hud-tag">0</span>
-              <button type="button" class="hud-pager-btn" id="btn-avail-prev" title="Previous Page" aria-label="Previous Available Tasks Page">◀</button>
-              <span id="hud-available-page" class="hud-page-indicator">1/1</span>
-              <button type="button" class="hud-pager-btn" id="btn-avail-next" title="Next Page" aria-label="Next Available Tasks Page">▶</button>
-            </div>
-          </div>
-          <div id="hud-available-list">
-            <div class="committed-empty">🧭 Connecting to L4 Orchestration (:8090) — direct 3D actions stay unblocked.</div>
-          </div>
-        </div>
-
-        <div id="hud-committed-card" class="hud-panel">
-          <div class="hud-section-header">
-            <span class="hud-section-title">📌 My Committed Tasks</span>
-            <span id="hud-committed-count" class="hud-tag">0</span>
-          </div>
-          <div id="hud-committed-list">
-            <div class="committed-empty">🧭 Guide your agent directly in 3D or claim orchestrated L4 tasks (:8090).</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Bottom-Center: Steward Inner Thought & Calm Activity Progress Ribbon -->
-      <section id="hud-bottom-center" class="hud-panel hud-interactive" aria-label="Steward Thought and Activity">
-        <div id="hud-steward-thought">“Taking in the morning air across the homestead parcel.”</div>
+        <div id="hud-steward-thought">“Morning sun on Lot 402 — everything is quiet and within reach.”</div>
         <div class="activity-ribbon-row">
           <span id="hud-activity-label">Calm Autonomy</span>
           <span class="activity-badges">
@@ -89,18 +152,26 @@
         <div id="hud-inspection-toast" class="hidden"></div>
       </section>
 
-      <!-- Bottom-Right: Stack Status & L6 Domain Companion Drawer Toggle -->
-      <section id="hud-bottom-right" class="hud-interactive" aria-label="L6 Companion Launcher">
-        <button type="button" id="hud-decision-pill" class="decision-pill-btn">
-          🧭 Direct 3D Mode (Stack :8090 Offline — Unblocked)
-        </button>
-        <button type="button" id="btn-companion-toggle" class="companion-launch-btn">
-          📱 L6 Companion
-        </button>
-      </section>
+      <!-- Bottom-Center: Compact Game Dock -->
+      <nav id="hud-game-dock" class="hud-panel hud-interactive" aria-label="Homestead Controls Dock">
+        <div class="toggles-row dock-row">
+          <button type="button" class="hud-btn active" id="btn-roof-toggle" title="Toggle Roof Cutaway">🏠 Cutaway</button>
+          <button type="button" class="hud-btn" id="btn-cadastral-toggle" title="Toggle 3D / Cadastral Axonometric Grid (Tab)">📐 View: 3D</button>
+          <div class="lens-pill-group" role="group" aria-label="Info Lenses F1 to F4">
+            <button type="button" class="hud-btn lens-btn" data-overlay="1" title="F1 Thermal &amp; Hydronics">🌡️</button>
+            <button type="button" class="hud-btn lens-btn" data-overlay="2" title="F2 SOR Electrical Bus">⚡</button>
+            <button type="button" class="hud-btn lens-btn" data-overlay="3" title="F3 Hydrology &amp; Living Soil">💧</button>
+            <button type="button" class="hud-btn lens-btn" data-overlay="4" title="F4 Acoustic Leases &amp; Trust">🔔</button>
+          </div>
+          <button type="button" class="hud-btn" id="btn-build-toggle" title="Drag to Stake Earthworks / Garden Plots (B)">🔨 Build</button>
+          <button type="button" class="hud-btn" id="btn-center-steward" title="Center Camera on Steward (C)">🎯 Center</button>
+          <button type="button" class="hud-btn" id="btn-audio-toggle" title="Toggle Cozy Soundscape">🔇 Audio</button>
+          <button type="button" class="hud-btn" id="btn-companion-toggle" title="Open L6 Commons Phone Drawer">📱 Commons</button>
+        </div>
+      </nav>
 
-      <!-- Universal Look / Inspect & Filtered Affordances Context Menu -->
-      <aside id="oasis-context-menu" class="hud-interactive hidden" aria-label="Spatial Context Menu"></aside>
+      <!-- Universal Look / Inspect & Clean Object Action Popover -->
+      <aside id="oasis-context-menu" class="hud-interactive hidden" aria-label="Action Popover"></aside>
 
       <!-- Shared 4-Tab L6 Companion Drawer -->
       <aside id="l6-companion-drawer" class="hud-interactive hidden" aria-label="L6 Commons Companion">
@@ -109,35 +180,52 @@
     </div>
   </main>
 
-  <footer class="oasis-runtime-bar">
-    <span id="status">Initializing WebGPU &amp; WASM Homestead Engine...</span>
-    <a href="web/companion/index.html?v=pillar9_scope" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none;">
-      Open Standalone L6 Companion Tab ↗
-    </a>
-  </footer>
-
-  <details style="width:1024px;max-width:calc(100vw - 20px);margin-top:4px;">
-    <summary style="cursor:pointer;font-family:var(--font-mono);font-size:9.5px;color:var(--text-muted);">
-      Engine Runtime Console
-    </summary>
-    <textarea id="output" rows="5" readonly></textarea>
-  </details>
-
-  <script src="web/components/oasis_qudt_si_localizer.js?v=v9_1_seam"></script>
-  <script src="web/components/col_accessibility_bar.js?v=v9_1_seam"></script>
-  <script src="web/components/col_nutrition_label.js?v=v9_1_seam"></script>
-  <script src="web/components/col_readback_card.js?v=v9_1_seam"></script>
-  <script src="web/components/col_shacl_form.js?v=v9_1_seam"></script>
-  <script src="web/components/col_ontology_lens.js?v=v9_1_seam"></script>
-  <script src="web/components/col_forge_studio.js?v=v9_1_seam"></script>
-  <script src="web/components/col_onboarding_slate.js?v=v9_1_seam"></script>
-  <script src="web/components/tau_inner_eye.js?v=v9_1_seam"></script>
-  <script src="web/js/audio.js?v=v9_track0"></script>
-  <script src="web/js/daemon_client.js?v=v9_track0"></script>
-  <script src="web/js/hud_feel.js?v=v9_track0"></script>
-  <script src="web/js/context_menu.js?v=v9_track0"></script>
-  <script src="web/js/companion_l6.js?v=v9_track0"></script>
+  <script src="web/components/oasis_qudt_si_localizer.js"></script>
+  <script src="web/components/col_accessibility_bar.js"></script>
+  <script src="web/components/col_nutrition_label.js"></script>
+  <script src="web/components/col_readback_card.js"></script>
+  <script src="web/components/col_shacl_form.js"></script>
+  <script src="web/components/col_ontology_lens.js"></script>
+  <script src="web/components/col_forge_studio.js"></script>
+  <script src="web/components/col_onboarding_slate.js"></script>
+  <script src="web/components/tau_inner_eye.js"></script>
+  <script src="web/js/audio.js"></script>
+  <script src="web/js/daemon_client.js"></script>
+  <script src="web/js/hud_feel.js"></script>
+  <script src="web/js/world_overlay.js"></script>
+  <script src="web/js/context_menu.js"></script>
+  <script src="web/js/companion_l6.js"></script>
   <script>
+    (function () {
+      var canvas = document.getElementById('canvas');
+      var lastW = 0;
+      var lastH = 0;
+      function syncViewportSize() {
+        if (!canvas) return;
+        var rect = canvas.getBoundingClientRect();
+        var w = Math.max(320, Math.round(rect.width || window.innerWidth || 1280));
+        var h = Math.max(240, Math.round(rect.height || window.innerHeight || 800));
+        if (w === lastW && h === lastH && canvas.width === w && canvas.height === h) return;
+        lastW = w;
+        lastH = h;
+        canvas.width = w;
+        canvas.height = h;
+        if (!Array.isArray(window._oasisEngineCommandQueue)) {
+          window._oasisEngineCommandQueue = [];
+        }
+        window._oasisEngineCommandQueue.push({ type: 'resize_viewport', width: w, height: h });
+      }
+      window.addEventListener('resize', syncViewportSize);
+      if (typeof ResizeObserver === 'function' && canvas) {
+        new ResizeObserver(syncViewportSize).observe(canvas);
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', syncViewportSize);
+      } else {
+        syncViewportSize();
+      }
+    })();
+
     var statusElement = document.getElementById('status');
     var outputElement = document.getElementById('output');
     var Module = {

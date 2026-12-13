@@ -1678,6 +1678,23 @@ else()
         )
         add_test(NAME V91TauStackVouchSanctuaryCompassCarapaceTests COMMAND test_v91_tau_stack_vouch_sanctuary_compass_carapace)
     endif()
+
+    # Oasis Game Craft Sprint: Full-Viewport Controls, Camera Projection, Day-1 Loop & Visual Shader Parity Tests (Suite #62)
+    if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_game_craft_controls_and_loop.cpp")
+        add_executable(test_game_craft_controls_and_loop tests/test_game_craft_controls_and_loop.cpp)
+        target_include_directories(test_game_craft_controls_and_loop PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+        target_compile_options(test_game_craft_controls_and_loop PRIVATE -Wall -Wextra -Wpadded -Werror)
+        target_link_libraries(test_game_craft_controls_and_loop PRIVATE
+            Catch2::Catch2WithMain
+            $<IF:$<TARGET_EXISTS:flecs::flecs>,flecs::flecs,flecs::flecs_static>
+            $<TARGET_NAME_IF_EXISTS:SDL2::SDL2main>
+            $<IF:$<TARGET_EXISTS:SDL2::SDL2>,SDL2::SDL2,SDL2::SDL2-static>
+            glm::glm
+            spdlog::spdlog
+            $<$<PLATFORM_ID:Linux>:rt>
+        )
+        add_test(NAME GameCraftControlsAndLoopTests COMMAND test_game_craft_controls_and_loop)
+    endif()
 endif()
 
 

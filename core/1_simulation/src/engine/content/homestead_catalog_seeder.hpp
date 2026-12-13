@@ -182,6 +182,9 @@ inline void SeedHomesteadCoreCatalog(ContentRegistry& reg) {
     reg_aff("aff.scrub_storage_bay_dust", "Scrub Compute/Storage Bay Filters & Verify Parity", 240u, "", 0u, "", 0u, "introspection", 1000);
     reg_aff("aff.pack_portable_media", "Pack Offline Portable Encrypted Storage Media (512 KB)", 180u, "", 0u, "item.portable_storage_drive", 1u, "social", 1200);
     reg_aff("aff.seed_cover_crop", "Broadcast Crimson Clover & Winter Rye Cover Crop (127u)", 240u, "", 0u, "", 0u, "mood", 1500);
+    reg_aff("aff.toggle_compute_heat_batch", "Route Node 0 Warmth to Shower Loop", 60u, "", 0u, "", 0u, "introspection", 1400);
+    reg_aff("aff.reset_main_breaker", "Reset Main Breaker Panel", 20u, "", 0u, "", 0u, "mood", 1200);
+    reg_aff("aff.install_l2_ct_clamp", "Install L2 CT-Clamp Load Monitor", 180u, "", 0u, "", 0u, "introspection", 2000);
 
     ApplyStagePreconditionsToCatalog(reg);
 
@@ -359,6 +362,9 @@ inline void EnsureAffordanceItemMappings(ContentRegistry& reg) {
     append_arch_aff("arch.sovereign_node_rack", "aff.forge_substrate_adapter");
     append_arch_aff("arch.sovereign_node_rack", "aff.scrub_storage_bay_dust");
     append_arch_aff("arch.sovereign_node_rack", "aff.pack_portable_media");
+    append_arch_aff("arch.sovereign_node_rack", "aff.toggle_compute_heat_batch");
+    append_arch_aff("arch.main_breaker_panel_9600w", "aff.reset_main_breaker");
+    append_arch_aff("arch.main_breaker_panel_9600w", "aff.install_l2_ct_clamp");
 
     ApplyStagePreconditionsToCatalog(reg);
 }

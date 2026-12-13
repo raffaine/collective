@@ -313,9 +313,7 @@
         <div class="ctx-header">
           <div class="ctx-header-top">
             <span class="ctx-title">${escapeHtml(title)}</span>
-            <span class="ctx-coords">${escapeHtml(coordLabel)}</span>
           </div>
-          ${strataSummary ? `<div class="ctx-strata">🪨 ${escapeHtml(strataSummary)}</div>` : ''}
         </div>
 
         <div class="ctx-epistemic-actions">
@@ -323,7 +321,7 @@
             👁️ Look
           </button>
           <button type="button" class="hud-btn" id="ctx-btn-inspect" title="Walk over and observe physical properties (${escapeHtml(inspectMinLabel)})">
-            🔍 Inspect (Walk &amp; Observe)
+            🔍 Inspect (${escapeHtml(inspectMinLabel)})
           </button>
         </div>
 
@@ -331,10 +329,20 @@
 
         ${backyardPlotStakeHtml}
 
-        <div class="ctx-divider">Available Affordances</div>
+        ${domainAffordances.length > 0 ? '<div class="ctx-divider">Actions</div>' : ''}
         <div class="ctx-affordance-list">
           ${affordanceButtonsHtml}
         </div>
+
+        ${(coordLabel || strataSummary) ? `
+          <details class="ctx-tech-details">
+            <summary>Inspect Details</summary>
+            <div class="ctx-tech-body">
+              ${coordLabel ? `<div>Location: ${escapeHtml(coordLabel)}</div>` : ''}
+              ${strataSummary ? `<div>Strata: ${escapeHtml(strataSummary)}</div>` : ''}
+            </div>
+          </details>
+        ` : ''}
       `;
 
       // Position inside viewport bounds

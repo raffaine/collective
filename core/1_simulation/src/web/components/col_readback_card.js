@@ -52,11 +52,15 @@
     render() {
       const rb = this._readback || {};
       const loc = typeof window !== 'undefined' ? window.OasisQudtSiLocalizer : null;
-      const exergyLabel = rb.exergy_uj !== undefined && loc
+      const exergyLabel = rb.exergy_uj !== undefined && loc && typeof loc.formatExergyMj === 'function'
         ? loc.formatExergyMj(rb.exergy_uj)
         : (rb.exergy_label || '0.000 MJ');
       const waterLabel = rb.water_ml !== undefined && loc
-        ? loc.formatVolumeMl(rb.water_ml)
+        ? (typeof loc.formatVolumeMl === 'function'
+          ? loc.formatVolumeMl(rb.water_ml)
+          : (typeof loc.formatWaterMlToLiters === 'function'
+            ? loc.formatWaterMlToLiters(rb.water_ml, 2)
+            : (rb.water_label || '0.00 L')))
         : (rb.water_label || '0.00 L');
       const customItemsHtml = Array.isArray(rb.items) && rb.items.length > 0
         ? rb.items.map((it) =>

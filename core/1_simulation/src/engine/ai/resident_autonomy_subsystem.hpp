@@ -33,9 +33,30 @@ namespace oasis::engine::app {
 
 class alignas(8) ResidentAutonomySubsystem {
 public:
+    struct RosterAgentPathSlot {
+        static constexpr size_t kMaxPathSteps = 64u;
+        std::array<GridCoord, kMaxPathSteps> steps{};
+        uint32_t length{0u};
+        uint32_t cursor{0u};
+        int32_t  cached_goal_vx{0};
+        int32_t  cached_goal_vz{0};
+        uint32_t wait_ms{0u};
+        uint8_t  has_path{0u};
+        uint8_t  pad_[3]{0u, 0u, 0u};
+    };
+
+    struct RosterPathCache {
+        std::array<RosterAgentPathSlot, kMaxResidentsRoster>  resident_slots{};
+        std::array<RosterAgentPathSlot, kMaxCompanionsRoster> companion_slots{};
+        std::array<uint64_t, kMaxCompanionsRoster>            companion_rng{
+            0xB4A3B1E0001ULL, 0xB4A3B1E0002ULL, 0xB4A3B1E0003ULL, 0xB4A3B1E0004ULL
+        };
+    };
+
     void Construct() {
         steward_psychology_ = std::make_unique<cognition::UnifiedPsychologyBundle>();
         roster_             = std::make_unique<MultiResidentRosterState>();
+        roster_paths_       = std::make_unique<RosterPathCache>();
     }
 
     void Initialize(uint64_t initial_sim_s, uint32_t initial_day) {
@@ -45,12 +66,86 @@ public:
         if (!roster_) {
             roster_ = std::make_unique<MultiResidentRosterState>();
         }
+        if (!roster_paths_) {
+            roster_paths_ = std::make_unique<RosterPathCache>();
+        }
         cognition::InitializeDefaultFounderPsychology(*steward_psychology_, 1ULL);
         steward_psychology_->psych.focus_bp = static_cast<uint16_t>(epic2_runtime_.focus_bp);
         steward_personality_                = cognition::ToSocraticPersonalityWeights(steward_psychology_->psych.facets);
         psych_elapsed_sim_s_                = initial_sim_s;
         strange_mood_state_.last_daily_check_day = initial_day;
         inner_thought_.assign("Morning light across Lot 402 — open backyard turf, stocked woodshop in the garage, and calm hours ahead.");
+    }
+
+    void InitializeGameLoopMode(bool headless_ci) noexcept {
+        game_loop_                = HomesteadGameLoopState{};
+        game_loop_.is_headless_ci = headless_ci ? 1u : 0u;
+    }
+
+    [[nodiscard]] const HomesteadGameLoopState& GameLoop() const noexcept { return game_loop_; }
+    [[nodiscard]] HomesteadGameLoopState& MutableGameLoop() noexcept { return game_loop_; }
+
+    [[nodiscard]] float ResidentYawRad(size_t idx) const noexcept {
+        return (idx < kMaxResidentsRoster) ? resident_yaw_rad_[idx] : 0.0f;
+    }
+    [[nodiscard]] float ResidentSpeedMps(size_t idx) const noexcept {
+        return (idx < kMaxResidentsRoster) ? resident_speed_mps_[idx] : 0.0f;
+    }
+    [[nodiscard]] float CompanionYawRad(size_t idx) const noexcept {
+        return (idx < kMaxCompanionsRoster) ? companion_yaw_rad_[idx] : 0.0f;
+    }
+    [[nodiscard]] float CompanionSpeedMps(size_t idx) const noexcept {
+        return (idx < kMaxCompanionsRoster) ? companion_speed_mps_[idx] : 0.0f;
+    }
+
+    void PushWorldToast(
+        std::string_view msg,
+        int32_t          wx_mm,
+        int32_t          wy_mm,
+        int32_t          wz_mm,
+        uint8_t          tone = 0u
+    ) noexcept {
+        detail::CopyAsciiBounded(game_loop_.toast_text.data(), game_loop_.toast_text.size(), msg);
+        game_loop_.toast_world_x_mm = wx_mm;
+        game_loop_.toast_world_y_mm = wy_mm;
+        game_loop_.toast_world_z_mm = wz_mm;
+        game_loop_.toast_tone       = tone;
+        game_loop_.toast_age_ms     = 0u;
+        ++game_loop_.last_toast_seq;
+    }
+
+    bool WalkStewardToVoxel(WorldStreamingSubsystem& world, int32_t tx, int32_t tz) noexcept {
+        if (!world.Grid().InBounds(tx, 1, tz)) {
+            return false;
+        }
+        const GridCoord dest = world.IsTilePassableForAgent(tx, tz)
+            ? GridCoord{tx, 1, tz}
+            : world.FindBestAdjacentStandTile(tx, 1, tz);
+        if (!world.Grid().InBounds(dest.x, 1, dest.z) ||
+            !world.IsTilePassableForAgent(dest.x, dest.z)) {
+            return false;
+        }
+        const auto&     steward_pos = world.StewardPos();
+        const GridCoord cur{
+            static_cast<int32_t>(std::lround(steward_pos.x)),
+            1,
+            static_cast<int32_t>(std::lround(steward_pos.z))
+        };
+        active_task_.stage                 = TaskStage::IDLE;
+        active_task_.current_path.clear();
+        steward_autonomy_.player_task_locked = false;
+        const bool reachable                 = world.ComputePathIntoBuffer(cur, dest, autonomy_walk_path_, false);
+        autonomy_walk_cursor_                = 0u;
+        if (!reachable) {
+            autonomy_walk_path_.clear();
+            manual_walk_active_ = 0u;
+            if (game_loop_.is_headless_ci == 0u) {
+                PushWorldToast("No clear path there", tx * 1000 + 500, 1800, tz * 1000 + 500, 1u);
+            }
+            return false;
+        }
+        manual_walk_active_ = 1u;
+        return true;
     }
 
     void GrantDefaultCapabilities() {
@@ -119,6 +214,10 @@ public:
             roster_ = std::make_unique<MultiResidentRosterState>();
         }
         *roster_ = MultiResidentRosterState{};
+        if (!roster_paths_) {
+            roster_paths_ = std::make_unique<RosterPathCache>();
+        }
+        *roster_paths_ = RosterPathCache{};
 
         // 0: Dr_Sofia (primary medical/commons Oak Ave neighbor, Ring 1)
         auto& sofia = roster_->residents[0];
@@ -128,11 +227,11 @@ public:
         sofia.trust_ring_tier  = 1u;
         sofia.endorsement_count = 3u;
         sofia.has_physical_brass_key = 1u;
-        sofia.pos_x_mm         = -8000;
+        sofia.pos_x_mm         = -7500;
         sofia.pos_y_mm         = 1000;
-        sofia.pos_z_mm         = 8000;
-        sofia.goal_x_mm        = 6000;
-        sofia.goal_z_mm        = 6000;
+        sofia.pos_z_mm         = 8500;
+        sofia.goal_x_mm        = 5500;
+        sofia.goal_z_mm        = 6500;
         sofia.skill_xp_bp      = 4200u;
         sofia.active           = 1u;
         detail::CopyAsciiBounded(sofia.display_name.data(), sofia.display_name.size(), "Dr_Sofia");
@@ -145,11 +244,11 @@ public:
         guest.rng_state        = 0xE060E57002ULL;
         guest.is_r0_guest      = 1u;
         guest.trust_ring_tier  = 0u;
-        guest.pos_x_mm         = -12000;
+        guest.pos_x_mm         = -11500;
         guest.pos_y_mm         = 1000;
-        guest.pos_z_mm         = 2000;
-        guest.goal_x_mm        = 5000;
-        guest.goal_z_mm        = 6000;
+        guest.pos_z_mm         = 2500;
+        guest.goal_x_mm        = 5500;
+        guest.goal_z_mm        = 6500;
         guest.skill_xp_bp      = 800u;
         guest.active           = 1u;
         detail::CopyAsciiBounded(guest.display_name.data(), guest.display_name.size(), "R0_GUEST");
@@ -162,11 +261,11 @@ public:
         peer.rng_state         = 0xB412C00003ULL;
         peer.trust_ring_tier   = 3u;
         peer.endorsement_count = 1u;
-        peer.pos_x_mm          = -10000;
+        peer.pos_x_mm          = -9500;
         peer.pos_y_mm          = 1000;
-        peer.pos_z_mm          = -4000;
-        peer.goal_x_mm         = -6000;
-        peer.goal_z_mm         = 2000;
+        peer.pos_z_mm          = -3500;
+        peer.goal_x_mm         = -4500;
+        peer.goal_z_mm         = 2500;
         peer.skill_xp_bp       = 2400u;
         peer.active            = 1u;
         detail::CopyAsciiBounded(peer.display_name.data(), peer.display_name.size(), "Marco");
@@ -178,11 +277,11 @@ public:
         auto& dog = roster_->companions[0];
         dog.entity_uid               = 9101ULL;
         dog.species                  = CompanionSpecies::DOG;
-        dog.pos_x_mm                 = 11000;
+        dog.pos_x_mm                 = 11500;
         dog.pos_y_mm                 = 1000;
-        dog.pos_z_mm                 = 8000;
-        dog.goal_x_mm                = 12000;
-        dog.goal_z_mm                = 6000;
+        dog.pos_z_mm                 = 8500;
+        dog.goal_x_mm                = 12500;
+        dog.goal_z_mm                = 6500;
         dog.hearth_bed_assigned      = 1u;
         dog.active                   = 1u;
         detail::CopyAsciiBounded(dog.name.data(), dog.name.size(), "Bramble");
@@ -657,6 +756,7 @@ public:
             fallback_aff.duration_sim_s = 240u;
             aff                         = &fallback_aff;
         }
+        manual_walk_active_ = 0u;
 
         flecs::entity target = !target_entity_id.empty() ? world.FindEntityById(target_entity_id) : world.FindEntityAtVoxel(vx, vy, vz);
         int32_t       tx     = vx;
@@ -972,10 +1072,10 @@ public:
             );
 
             protect_cognitive_thought = StepCognitivePsychologyAndDecay(world, clock, whole_sim_s);
-            StepMultiResidentRoster(whole_sim_s);
             (void)plant.EvaluateLiveBoundaryAttenuation(world.Grid(), !hens_.empty());
         }
 
+        StepMultiResidentRoster(world, sim_dt_ms, whole_sim_s);
         world.UpdateChunkWindowFocusForFounder();
 
         task_watchdog_.AdvanceCooldowns(sim_dt_ms);
@@ -1039,11 +1139,27 @@ public:
         if (!protect_cognitive_thought && !step_thought_scratch_.empty()) {
             inner_thought_.assign(step_thought_scratch_);
         }
-        if (!steward_autonomy_.player_task_locked && active_task_.stage == TaskStage::IDLE && cur_act != prev_act) {
+        world.MutableStewardSpeedMps() = 0.0f;
+        if (!steward_autonomy_.player_task_locked && active_task_.stage == TaskStage::IDLE &&
+            manual_walk_active_ == 0u && cur_act != prev_act) {
             RouteStewardToAutonomousHabitStation(world, cur_act);
         }
-        if (!steward_autonomy_.player_task_locked && active_task_.stage == TaskStage::IDLE && !autonomy_walk_path_.empty()) {
-            (void)AdvanceAgentAlongPath(world.MutableStewardPos(), autonomy_walk_path_, autonomy_walk_cursor_, sim_dt_ms, kNominalWalkSpeedBp);
+        if (active_task_.stage == TaskStage::IDLE && !autonomy_walk_path_.empty() &&
+            (!steward_autonomy_.player_task_locked || manual_walk_active_ != 0u)) {
+            if (IsPathBufferStepObstructed(world, autonomy_walk_path_, autonomy_walk_cursor_)) {
+                autonomy_walk_path_.clear();
+                autonomy_walk_cursor_ = 0u;
+                manual_walk_active_   = 0u;
+            } else if (AdvanceAgentAlongPath(
+                    world.MutableStewardPos(),
+                    autonomy_walk_path_,
+                    autonomy_walk_cursor_,
+                    sim_dt_ms,
+                    kNominalWalkSpeedBp,
+                    &world.MutableStewardYawRad(),
+                    &world.MutableStewardSpeedMps())) {
+                manual_walk_active_ = 0u;
+            }
         }
         if (roster_ && active_task_.stage == TaskStage::IDLE && !steward_autonomy_.player_task_locked) {
             ++roster_->free_discretionary_ticks;
@@ -1058,6 +1174,8 @@ public:
         if (!skip_peripheral_hen_step) {
             StepPastureChickens(world, sim_dt_ms);
         }
+
+        StepGameLoop(world, plant, clock, tick_count, sim_dt_ms);
 
         if (clock.WarpMultiplier() >= 5u &&
             (steward_drives_.hunger_bp < kEmergencyInterruptBp ||
@@ -1310,7 +1428,7 @@ public:
                     const int32_t  dz = static_cast<int32_t>((r >> 8u) % 3ULL) - 1;
                     const int32_t  nx = std::clamp(hen.x + dx, 19, 24);
                     const int32_t  nz = std::clamp(hen.z + dz, 8, 14);
-                    if (world.Grid().GetVoxel(nx, 1, nz) == MAT_VOXEL_AIR) {
+                    if (world.IsTilePassableForAgent(nx, nz)) {
                         hen.x = nx;
                         hen.z = nz;
                     }
@@ -1425,6 +1543,9 @@ public:
             cognition::InitializeDefaultFounderPsychology(r.psych_bundle, static_cast<uint64_t>(i + 10u));
             r.personality = cognition::ToSocraticPersonalityWeights(r.psych_bundle.psych.facets);
             ConfigureAssistiveGear(r, assistive_gear_flags);
+            if (roster_paths_) {
+                roster_paths_->resident_slots[i] = RosterAgentPathSlot{};
+            }
             ++roster_->active_resident_count;
             return static_cast<int32_t>(i);
         }
@@ -1484,6 +1605,9 @@ public:
         if (!was_active) {
             ++roster_->active_companion_count;
         }
+        if (roster_paths_) {
+            roster_paths_->companion_slots[slot_idx] = RosterAgentPathSlot{};
+        }
         return true;
     }
 
@@ -1519,6 +1643,9 @@ public:
         c.relief_care_active = 1u;
         c.goal_x_mm          = target_x_mm;
         c.goal_z_mm          = target_z_mm;
+        if (roster_paths_) {
+            roster_paths_->companion_slots[companion_idx] = RosterAgentPathSlot{};
+        }
         return true;
     }
 
@@ -1584,7 +1711,13 @@ public:
     AgronomySkillTier                                  steward_agronomy_skill_tier_{AgronomySkillTier::NOVICE};
     uint8_t                                            socratic_infra_flags_{SocraticInfraFlags::NONE};
     bool                                               quiet_hours_override_for_test_{false};
-    [[maybe_unused]] uint8_t                           pad_[1]{0u};
+    uint8_t                                            manual_walk_active_{0u};
+    HomesteadGameLoopState                             game_loop_{};
+    std::array<float, kMaxResidentsRoster>             resident_yaw_rad_{};
+    std::array<float, kMaxResidentsRoster>             resident_speed_mps_{};
+    std::array<float, kMaxCompanionsRoster>            companion_yaw_rad_{};
+    std::array<float, kMaxCompanionsRoster>            companion_speed_mps_{};
+    std::unique_ptr<RosterPathCache>                   roster_paths_{};
 
 private:
     [[nodiscard]] static constexpr bool aff_cold_override_check_suppressed(uint32_t ambient_mk) noexcept {
@@ -1645,11 +1778,284 @@ private:
         }
     }
 
-    void StepMultiResidentRoster(uint32_t whole_sim_s) noexcept {
+    [[nodiscard]] static constexpr int32_t FloorDiv1000(int32_t mm) noexcept {
+        return (mm >= 0) ? (mm / 1000) : ((mm - 999) / 1000);
+    }
+
+    static void PickZoneRoamGoal(
+        const WorldStreamingSubsystem& world,
+        size_t                         resident_idx,
+        const ResidentAgentRecord&     rec,
+        int32_t                        cur_vx,
+        int32_t                        cur_vz,
+        uint64_t&                      rng_state,
+        int32_t&                       out_goal_x_mm,
+        int32_t&                       out_goal_z_mm
+    ) noexcept {
+        const bool may_enter_house =
+            (resident_idx == 1u && rec.is_r0_guest != 0u && rec.has_physical_brass_key != 0u);
+        for (int attempt = 0; attempt < 24; ++attempt) {
+            const uint64_t roll = ai::NextSplitMix64(rng_state);
+            int32_t        gx   = cur_vx;
+            int32_t        gz   = cur_vz;
+            if (may_enter_house) {
+                gx = 6 + static_cast<int32_t>(roll % 11ULL);          // [6..16] front yard & interior rooms
+                gz = 3 + static_cast<int32_t>((roll >> 12u) % 7ULL);  // [3..9]
+            } else {
+                gx = -12 + static_cast<int32_t>(roll % 20ULL);        // [-12..7] Oak Ave, sidewalk & front yard
+                gz = -4 + static_cast<int32_t>((roll >> 12u) % 18ULL);// [-4..13]
+                if ((gx >= 9 && gx <= 17 && gz >= 2 && gz <= 10) ||
+                    (gx >= 8 && gx <= 12 && gz >= 10 && gz <= 14)) {
+                    continue;
+                }
+            }
+            if (gx == cur_vx && gz == cur_vz) {
+                continue;
+            }
+            if (world.IsTilePassableForAgent(gx, gz)) {
+                out_goal_x_mm = gx * 1000 + 500;
+                out_goal_z_mm = gz * 1000 + 500;
+                return;
+            }
+        }
+        out_goal_x_mm = cur_vx * 1000 + 500;
+        out_goal_z_mm = cur_vz * 1000 + 500;
+    }
+
+    static void PickCompanionRoamGoal(
+        const WorldStreamingSubsystem& world,
+        int32_t                        cur_vx,
+        int32_t                        cur_vz,
+        uint64_t&                      rng_state,
+        int32_t&                       out_goal_x_mm,
+        int32_t&                       out_goal_z_mm
+    ) noexcept {
+        const bool is_indoors = (cur_vx >= 9 && cur_vx <= 17 && cur_vz >= 2 && cur_vz <= 10);
+        for (int attempt = 0; attempt < 24; ++attempt) {
+            const uint64_t roll = ai::NextSplitMix64(rng_state);
+            int32_t        gx   = cur_vx;
+            int32_t        gz   = cur_vz;
+            if (is_indoors) {
+                gx = 10 + static_cast<int32_t>(roll % 7ULL);          // [10..16] living room / hall / kitchen / bedroom
+                gz = 3 + static_cast<int32_t>((roll >> 12u) % 7ULL);  // [3..9]
+            } else {
+                gx = cur_vx + static_cast<int32_t>(roll % 7ULL) - 3;
+                gz = cur_vz + static_cast<int32_t>((roll >> 12u) % 7ULL) - 3;
+            }
+            if (gx == cur_vx && gz == cur_vz) {
+                continue;
+            }
+            if (world.Grid().InBounds(gx, 1, gz) && world.IsTilePassableForAgent(gx, gz)) {
+                out_goal_x_mm = gx * 1000 + 500;
+                out_goal_z_mm = gz * 1000 + 500;
+                return;
+            }
+        }
+        out_goal_x_mm = cur_vx * 1000 + 500;
+        out_goal_z_mm = cur_vz * 1000 + 500;
+    }
+
+    static bool StepRosterEntityAlongBfsPath(
+        const WorldStreamingSubsystem& world,
+        int32_t&                       pos_x_mm,
+        int32_t&                       pos_z_mm,
+        int32_t&                       goal_x_mm,
+        int32_t&                       goal_z_mm,
+        RosterAgentPathSlot&           slot,
+        uint32_t                       sim_dt_ms,
+        int32_t                        speed_mm_per_s,
+        float&                         out_yaw_rad,
+        float&                         out_speed_mps
+    ) noexcept {
+        if (sim_dt_ms == 0u || speed_mm_per_s <= 0) {
+            out_speed_mps = 0.0f;
+            return false;
+        }
+        const int32_t cur_vx  = FloorDiv1000(pos_x_mm);
+        const int32_t cur_vz  = FloorDiv1000(pos_z_mm);
+        const int32_t goal_vx = FloorDiv1000(goal_x_mm);
+        const int32_t goal_vz = FloorDiv1000(goal_z_mm);
+
+        int32_t rem_mm = std::max<int32_t>(
+            1,
+            static_cast<int32_t>((static_cast<uint64_t>(sim_dt_ms) * static_cast<uint64_t>(speed_mm_per_s) + 500ULL) / 1000ULL)
+        );
+
+        // If an arrival is outside WorldGrid bounds, approach corridor cleanly with voxel collision guard
+        if (!world.Grid().InBounds(cur_vx, 1, cur_vz) || !world.Grid().InBounds(goal_vx, 1, goal_vz)) {
+            const int32_t prev_x = pos_x_mm;
+            const int32_t prev_z = pos_z_mm;
+            auto try_axis = [&](int32_t& pos_coord, int32_t target_coord, bool is_x) noexcept {
+                const int32_t diff = target_coord - pos_coord;
+                if (diff == 0) {
+                    return;
+                }
+                const int32_t delta = (std::abs(diff) <= rem_mm) ? diff : ((diff > 0) ? rem_mm : -rem_mm);
+                const int32_t cand_x = is_x ? (pos_x_mm + delta) : pos_x_mm;
+                const int32_t cand_z = is_x ? pos_z_mm : (pos_z_mm + delta);
+                const int32_t nvx = FloorDiv1000(cand_x);
+                const int32_t nvz = FloorDiv1000(cand_z);
+                if (world.IsTilePassableForAgent(nvx, nvz)) {
+                    pos_coord += delta;
+                }
+            };
+            try_axis(pos_x_mm, goal_x_mm, true);
+            try_axis(pos_z_mm, goal_z_mm, false);
+            const float dx = static_cast<float>(pos_x_mm - prev_x);
+            const float dz = static_cast<float>(pos_z_mm - prev_z);
+            if (std::abs(dx) > 0.5f || std::abs(dz) > 0.5f) {
+                out_yaw_rad   = std::atan2(dx, dz);
+                out_speed_mps = static_cast<float>(speed_mm_per_s) * 0.001f;
+            } else {
+                out_speed_mps = 0.0f;
+            }
+            return (pos_x_mm == goal_x_mm && pos_z_mm == goal_z_mm);
+        }
+
+        if (slot.has_path == 0u || slot.cursor >= slot.length ||
+            slot.cached_goal_vx != goal_vx || slot.cached_goal_vz != goal_vz) {
+            size_t out_len = 0u;
+            if (cur_vx == goal_vx && cur_vz == goal_vz && world.IsTilePassableForAgent(goal_vx, goal_vz)) {
+                slot.length         = 0u;
+                slot.cursor         = 0u;
+                slot.cached_goal_vx = goal_vx;
+                slot.cached_goal_vz = goal_vz;
+                slot.has_path       = 0u;
+            } else if (world.ComputePathIntoFixedBuffer(
+                           GridCoord{cur_vx, 1, cur_vz},
+                           GridCoord{goal_vx, 1, goal_vz},
+                           slot.steps.data(),
+                           RosterAgentPathSlot::kMaxPathSteps,
+                           out_len) && out_len > 0u) {
+                slot.length         = static_cast<uint32_t>(out_len);
+                slot.cursor         = 0u;
+                slot.cached_goal_vx = goal_vx;
+                slot.cached_goal_vz = goal_vz;
+                slot.has_path       = 1u;
+            } else {
+                slot.length   = 0u;
+                slot.cursor   = 0u;
+                slot.has_path = 0u;
+                if (world.IsTilePassableForAgent(cur_vx, cur_vz)) {
+                    goal_x_mm = cur_vx * 1000 + 500;
+                    goal_z_mm = cur_vz * 1000 + 500;
+                } else {
+                    goal_x_mm = pos_x_mm;
+                    goal_z_mm = pos_z_mm;
+                }
+                out_speed_mps = 0.0f;
+                return true;
+            }
+        }
+
+        bool moved = false;
+        while (rem_mm > 0 && slot.has_path != 0u && slot.cursor < slot.length) {
+            const GridCoord& wp    = slot.steps[slot.cursor];
+            const int32_t    at_vx = FloorDiv1000(pos_x_mm);
+            const int32_t    at_vz = FloorDiv1000(pos_z_mm);
+            if (!world.IsTilePassableForAgent(wp.x, wp.z) ||
+                (std::abs(wp.x - at_vx) + std::abs(wp.z - at_vz)) > 1) {
+                slot.has_path = 0u;
+                break;
+            }
+            const bool    is_final = (slot.cursor + 1u == slot.length) && (wp.x == goal_vx && wp.z == goal_vz);
+            const int32_t wx_mm    = is_final
+                ? std::clamp(goal_x_mm, wp.x * 1000 + 250, wp.x * 1000 + 750)
+                : (wp.x * 1000 + 500);
+            const int32_t wz_mm    = is_final
+                ? std::clamp(goal_z_mm, wp.z * 1000 + 250, wp.z * 1000 + 750)
+                : (wp.z * 1000 + 500);
+
+            const int32_t dx_mm = wx_mm - pos_x_mm;
+            const int32_t dz_mm = wz_mm - pos_z_mm;
+            const double  dist  = std::hypot(static_cast<double>(dx_mm), static_cast<double>(dz_mm));
+            if (dist < 1.0) {
+                pos_x_mm = wx_mm;
+                pos_z_mm = wz_mm;
+                ++slot.cursor;
+                continue;
+            }
+            int32_t cand_x = wx_mm;
+            int32_t cand_z = wz_mm;
+            if (dist > static_cast<double>(rem_mm)) {
+                const double scale = static_cast<double>(rem_mm) / dist;
+                cand_x = pos_x_mm + static_cast<int32_t>(std::llround(static_cast<double>(dx_mm) * scale));
+                cand_z = pos_z_mm + static_cast<int32_t>(std::llround(static_cast<double>(dz_mm) * scale));
+                rem_mm = 0;
+            } else {
+                rem_mm -= static_cast<int32_t>(std::llround(dist));
+            }
+            const int32_t nvx = FloorDiv1000(cand_x);
+            const int32_t nvz = FloorDiv1000(cand_z);
+            const bool corner_ok = (nvx == at_vx || nvz == at_vz) ||
+                (world.IsTilePassableForAgent(nvx, at_vz) && world.IsTilePassableForAgent(at_vx, nvz));
+            if (!world.IsTilePassableForAgent(nvx, nvz) || !corner_ok) {
+                slot.has_path = 0u;
+                break;
+            }
+            if (cand_x != pos_x_mm || cand_z != pos_z_mm) {
+                out_yaw_rad = std::atan2(
+                    static_cast<float>(cand_x - pos_x_mm),
+                    static_cast<float>(cand_z - pos_z_mm)
+                );
+                pos_x_mm = cand_x;
+                pos_z_mm = cand_z;
+                moved    = true;
+            }
+            if (pos_x_mm == wx_mm && pos_z_mm == wz_mm) {
+                ++slot.cursor;
+            }
+        }
+
+        if (rem_mm > 0 && slot.has_path == 0u &&
+            FloorDiv1000(pos_x_mm) == goal_vx && FloorDiv1000(pos_z_mm) == goal_vz &&
+            world.IsTilePassableForAgent(goal_vx, goal_vz)) {
+            const int32_t wx_mm = std::clamp(goal_x_mm, goal_vx * 1000 + 250, goal_vx * 1000 + 750);
+            const int32_t wz_mm = std::clamp(goal_z_mm, goal_vz * 1000 + 250, goal_vz * 1000 + 750);
+            const int32_t dx_mm = wx_mm - pos_x_mm;
+            const int32_t dz_mm = wz_mm - pos_z_mm;
+            const double  dist  = std::hypot(static_cast<double>(dx_mm), static_cast<double>(dz_mm));
+            if (dist >= 1.0) {
+                int32_t cand_x = wx_mm;
+                int32_t cand_z = wz_mm;
+                if (dist > static_cast<double>(rem_mm)) {
+                    const double scale = static_cast<double>(rem_mm) / dist;
+                    cand_x = pos_x_mm + static_cast<int32_t>(std::llround(static_cast<double>(dx_mm) * scale));
+                    cand_z = pos_z_mm + static_cast<int32_t>(std::llround(static_cast<double>(dz_mm) * scale));
+                }
+                if (FloorDiv1000(cand_x) == goal_vx && FloorDiv1000(cand_z) == goal_vz) {
+                    out_yaw_rad = std::atan2(
+                        static_cast<float>(cand_x - pos_x_mm),
+                        static_cast<float>(cand_z - pos_z_mm)
+                    );
+                    pos_x_mm = cand_x;
+                    pos_z_mm = cand_z;
+                    moved    = true;
+                }
+            }
+            if (pos_x_mm == wx_mm && pos_z_mm == wz_mm) {
+                goal_x_mm = wx_mm;
+                goal_z_mm = wz_mm;
+            }
+        }
+
+        out_speed_mps = moved ? (static_cast<float>(speed_mm_per_s) * 0.001f) : 0.0f;
+        return (slot.has_path == 0u || slot.cursor >= slot.length) &&
+               FloorDiv1000(pos_x_mm) == goal_vx &&
+               FloorDiv1000(pos_z_mm) == goal_vz &&
+               std::abs(pos_x_mm - std::clamp(goal_x_mm, goal_vx * 1000 + 250, goal_vx * 1000 + 750)) <= 4 &&
+               std::abs(pos_z_mm - std::clamp(goal_z_mm, goal_vz * 1000 + 250, goal_vz * 1000 + 750)) <= 4;
+    }
+
+    void StepMultiResidentRoster(
+        const WorldStreamingSubsystem& world,
+        uint32_t                       sim_dt_ms,
+        uint32_t                       whole_sim_s
+    ) noexcept {
         if (!roster_) {
             return;
         }
-        if (roster_->scorch_smoke_remaining_s > 0u) {
+        if (whole_sim_s > 0u && roster_->scorch_smoke_remaining_s > 0u) {
             roster_->scorch_smoke_remaining_s = (whole_sim_s >= roster_->scorch_smoke_remaining_s)
                 ? 0u
                 : (roster_->scorch_smoke_remaining_s - whole_sim_s);
@@ -1663,58 +2069,67 @@ private:
             if (r.active == 0u) {
                 continue;
             }
-            if (r.sprain_remaining_sim_s > 0u) {
-                r.sprain_remaining_sim_s = (whole_sim_s >= r.sprain_remaining_sim_s) ? 0u : (r.sprain_remaining_sim_s - whole_sim_s);
-            }
-            if (r.scorch_smoke_remaining_sim_s > 0u) {
-                r.scorch_smoke_remaining_sim_s = (whole_sim_s >= r.scorch_smoke_remaining_sim_s) ? 0u : (r.scorch_smoke_remaining_sim_s - whole_sim_s);
-            }
-            if (r.work_bee_remaining_sim_s > 0u) {
-                r.work_bee_remaining_sim_s = (whole_sim_s >= r.work_bee_remaining_sim_s) ? 0u : (r.work_bee_remaining_sim_s - whole_sim_s);
-            }
-
-            // Gentle deterministic walk toward goal along corridor (0 heap alloc)
-            const int32_t max_step_mm = static_cast<int32_t>(whole_sim_s) * 450;
-            const auto step_axis = [&](int32_t& pos, int32_t goal) {
-                const int32_t d = goal - pos;
-                if (std::abs(d) <= max_step_mm) {
-                    pos = goal;
-                } else {
-                    pos += (d > 0) ? max_step_mm : -max_step_mm;
+            if (whole_sim_s > 0u) {
+                if (r.sprain_remaining_sim_s > 0u) {
+                    r.sprain_remaining_sim_s = (whole_sim_s >= r.sprain_remaining_sim_s) ? 0u : (r.sprain_remaining_sim_s - whole_sim_s);
                 }
-            };
-            step_axis(r.pos_x_mm, r.goal_x_mm);
-            step_axis(r.pos_z_mm, r.goal_z_mm);
+                if (r.scorch_smoke_remaining_sim_s > 0u) {
+                    r.scorch_smoke_remaining_sim_s = (whole_sim_s >= r.scorch_smoke_remaining_sim_s) ? 0u : (r.scorch_smoke_remaining_sim_s - whole_sim_s);
+                }
+                if (r.work_bee_remaining_sim_s > 0u) {
+                    r.work_bee_remaining_sim_s = (whole_sim_s >= r.work_bee_remaining_sim_s) ? 0u : (r.work_bee_remaining_sim_s - whole_sim_s);
+                }
+            }
 
-            if (r.pos_x_mm == r.goal_x_mm && r.pos_z_mm == r.goal_z_mm) {
-                const uint64_t roll = ai::NextSplitMix64(r.rng_state);
-                r.goal_x_mm         = static_cast<int32_t>(roll % 28000ULL) - 14000;
-                r.goal_z_mm         = static_cast<int32_t>((roll >> 12u) % 20000ULL) - 6000;
-                r.posture           = (r.sprain_remaining_sim_s > 0u)
-                    ? ResidentPostureKind::LIMPING_SPRAIN
-                    : ((r.work_bee_remaining_sim_s > 0u) ? ResidentPostureKind::WORKING : ResidentPostureKind::CALM_STANDING);
-            } else {
+            RosterAgentPathSlot  dummy_slot{};
+            RosterAgentPathSlot& slot = roster_paths_ ? roster_paths_->resident_slots[i] : dummy_slot;
+            if (slot.wait_ms > 0u) {
+                slot.wait_ms = (sim_dt_ms >= slot.wait_ms) ? 0u : (slot.wait_ms - sim_dt_ms);
+                resident_speed_mps_[i] = 0.0f;
                 r.posture = (r.sprain_remaining_sim_s > 0u)
                     ? ResidentPostureKind::LIMPING_SPRAIN
-                    : ResidentPostureKind::WALKING;
+                    : ((r.work_bee_remaining_sim_s > 0u) ? ResidentPostureKind::WORKING : ResidentPostureKind::CALM_STANDING);
+                if (slot.wait_ms == 0u) {
+                    PickZoneRoamGoal(
+                        world, i, r, FloorDiv1000(r.pos_x_mm), FloorDiv1000(r.pos_z_mm),
+                        r.rng_state, r.goal_x_mm, r.goal_z_mm
+                    );
+                }
+            } else {
+                const bool arrived = StepRosterEntityAlongBfsPath(
+                    world, r.pos_x_mm, r.pos_z_mm, r.goal_x_mm, r.goal_z_mm,
+                    slot, sim_dt_ms, 520, resident_yaw_rad_[i], resident_speed_mps_[i]
+                );
+                if (arrived) {
+                    slot.wait_ms = 3000u;
+                    r.posture    = (r.sprain_remaining_sim_s > 0u)
+                        ? ResidentPostureKind::LIMPING_SPRAIN
+                        : ((r.work_bee_remaining_sim_s > 0u) ? ResidentPostureKind::WORKING : ResidentPostureKind::CALM_STANDING);
+                    resident_speed_mps_[i] = 0.0f;
+                } else {
+                    r.posture = (r.sprain_remaining_sim_s > 0u)
+                        ? ResidentPostureKind::LIMPING_SPRAIN
+                        : ResidentPostureKind::WALKING;
+                }
             }
 
-            // Fixed-point Lyapunov stress integration per resident (0 floats, 0 UHAI bleed)
-            const uint32_t aid_bp = (r.work_bee_remaining_sim_s > 0u || roster_->work_bee_session_count > 0u) ? 450u : 150u;
-            cognition::StepLyapunovStress(r.psych_bundle.psych, whole_sim_s, aid_bp);
-            r.stress_bp = r.psych_bundle.psych.stress_bp;
+            if (whole_sim_s > 0u) {
+                // Fixed-point Lyapunov stress integration per resident (0 floats, 0 UHAI bleed)
+                const uint32_t aid_bp = (r.work_bee_remaining_sim_s > 0u || roster_->work_bee_session_count > 0u) ? 450u : 150u;
+                cognition::StepLyapunovStress(r.psych_bundle.psych, whole_sim_s, aid_bp);
+                r.stress_bp = r.psych_bundle.psych.stress_bp;
+                // Peer warm-soup nursing when Founder or guest is strained without any L6 prompts
+                if (r.is_dr_sofia != 0u && steward_stress_bp_ >= 6500u && r.nursed_count < 3u) {
+                    steward_stress_bp_ = (steward_stress_bp_ > 900u) ? (steward_stress_bp_ - 900u) : 0u;
+                    ++r.nursed_count;
+                    ++roster_->peer_nursing_events;
+                }
+            }
             if (r.stress_bp >= 7000u) {
                 ++burnout_cnt;
             }
             if (r.is_r0_guest != 0u && r.has_physical_brass_key != 0u) {
                 ++assisted_r0;
-            }
-
-            // Peer warm-soup nursing when Founder or guest is strained without any L6 prompts
-            if (r.is_dr_sofia != 0u && steward_stress_bp_ >= 6500u && r.nursed_count < 3u) {
-                steward_stress_bp_ = (steward_stress_bp_ > 900u) ? (steward_stress_bp_ - 900u) : 0u;
-                ++r.nursed_count;
-                ++roster_->peer_nursing_events;
             }
         }
 
@@ -1723,29 +2138,149 @@ private:
             if (c.active == 0u) {
                 continue;
             }
-            const int32_t c_step_mm = static_cast<int32_t>(whole_sim_s) * 380;
-            const auto step_comp = [&](int32_t& pos, int32_t goal) {
-                const int32_t d = goal - pos;
-                if (std::abs(d) <= c_step_mm) {
-                    pos = goal;
-                } else {
-                    pos += (d > 0) ? c_step_mm : -c_step_mm;
+            RosterAgentPathSlot  dummy_slot{};
+            RosterAgentPathSlot& slot = roster_paths_ ? roster_paths_->companion_slots[i] : dummy_slot;
+            uint64_t             fallback_rng = 0xB4A3B1E0001ULL + static_cast<uint64_t>(i);
+            uint64_t&            c_rng        = roster_paths_ ? roster_paths_->companion_rng[i] : fallback_rng;
+
+            if (c.relief_care_active == 0u && slot.wait_ms > 0u) {
+                slot.wait_ms            = (sim_dt_ms >= slot.wait_ms) ? 0u : (slot.wait_ms - sim_dt_ms);
+                companion_speed_mps_[i] = 0.0f;
+                if (slot.wait_ms == 0u) {
+                    PickCompanionRoamGoal(
+                        world, FloorDiv1000(c.pos_x_mm), FloorDiv1000(c.pos_z_mm),
+                        c_rng, c.goal_x_mm, c.goal_z_mm
+                    );
                 }
-            };
-            step_comp(c.pos_x_mm, c.goal_x_mm);
-            step_comp(c.pos_z_mm, c.goal_z_mm);
-            if (c.calm_aura_remaining_sim_s > 0u) {
-                c.calm_aura_remaining_sim_s = (whole_sim_s >= c.calm_aura_remaining_sim_s)
-                    ? 0u
-                    : (c.calm_aura_remaining_sim_s - whole_sim_s);
+            } else {
+                const bool arrived = StepRosterEntityAlongBfsPath(
+                    world, c.pos_x_mm, c.pos_z_mm, c.goal_x_mm, c.goal_z_mm,
+                    slot, sim_dt_ms, 450, companion_yaw_rad_[i], companion_speed_mps_[i]
+                );
+                if (arrived && c.relief_care_active == 0u) {
+                    slot.wait_ms            = 3000u;
+                    companion_speed_mps_[i] = 0.0f;
+                }
             }
-            if (c.relief_care_active != 0u && steward_stress_bp_ > 3500u) {
-                steward_stress_bp_ = (steward_stress_bp_ > 40u * whole_sim_s) ? (steward_stress_bp_ - 40u * whole_sim_s) : 0u;
+
+            if (whole_sim_s > 0u) {
+                if (c.calm_aura_remaining_sim_s > 0u) {
+                    c.calm_aura_remaining_sim_s = (whole_sim_s >= c.calm_aura_remaining_sim_s)
+                        ? 0u
+                        : (c.calm_aura_remaining_sim_s - whole_sim_s);
+                }
+                if (c.relief_care_active != 0u && steward_stress_bp_ > 3500u) {
+                    steward_stress_bp_ = (steward_stress_bp_ > 40u * whole_sim_s) ? (steward_stress_bp_ - 40u * whole_sim_s) : 0u;
+                }
             }
         }
 
         roster_->r0_guest_assisted_count = assisted_r0;
         roster_->active_burnout_count    = burnout_cnt;
+    }
+
+    void StepGameLoop(
+        WorldStreamingSubsystem& world,
+        PhysicalPlantSubsystem&  plant,
+        const SimulationClock&   clock,
+        uint64_t                 tick_count,
+        uint32_t                 sim_dt_ms
+    ) noexcept {
+        if (game_loop_.toast_age_ms < 60000u) {
+            game_loop_.toast_age_ms = std::min<uint32_t>(60000u, game_loop_.toast_age_ms + sim_dt_ms);
+        }
+        game_loop_.breaker_tripped_live = plant.AnyElectricalBreakerTripped() ? 1u : 0u;
+        game_loop_.ci_batch_active_live = plant.ThermalComputePlantTelemetry().active_ci_batch_running ? 1u : 0u;
+
+        uint32_t sov = 2200u;
+        if (game_loop_.ci_batch_active_live != 0u || game_loop_.milestone_compute_heat_done != 0u) {
+            sov += 1400u;
+        }
+        if (game_loop_.milestone_breaker_reset_done != 0u && game_loop_.breaker_tripped_live == 0u) {
+            sov += 1200u;
+        }
+        if (game_loop_.milestone_ct_clamp_done != 0u) {
+            sov += 1800u;
+        }
+        if (game_loop_.milestone_bramble_calmed_done != 0u) {
+            sov += 1000u;
+        }
+        if ((roster_ && roster_->r0_guest_assisted_count > 0u) || game_loop_.milestone_guest_welcomed_done != 0u) {
+            sov += 1400u;
+        }
+        const uint32_t fog_r = plant.LegacyFog().RecededFogRadiusM();
+        if (fog_r > 32u) {
+            sov += std::min<uint32_t>(1000u, (fog_r - 32u) * 25u);
+        }
+        game_loop_.sovereignty_bp      = std::min<uint32_t>(10000u, sov);
+        game_loop_.dependency_ratio_bp = 10000u - game_loop_.sovereignty_bp;
+        game_loop_.daily_burn_cents    = std::max<uint32_t>(
+            2000u,
+            static_cast<uint32_t>((18000ULL * game_loop_.dependency_ratio_bp) / 10000ULL)
+        );
+
+        game_loop_.drain_accum_ms += sim_dt_ms;
+        const uint32_t ms_per_cent = std::max<uint32_t>(
+            100u,
+            86400000u / std::max<uint32_t>(1u, game_loop_.daily_burn_cents)
+        );
+        if (game_loop_.drain_accum_ms >= ms_per_cent) {
+            const uint32_t cents_due = game_loop_.drain_accum_ms / ms_per_cent;
+            game_loop_.drain_accum_ms %= ms_per_cent;
+            game_loop_.legacy_bank_cents = (game_loop_.legacy_bank_cents > cents_due)
+                ? (game_loop_.legacy_bank_cents - cents_due)
+                : 0ULL;
+        }
+
+        const uint32_t done_cnt =
+            static_cast<uint32_t>(game_loop_.milestone_compute_heat_done != 0u) +
+            static_cast<uint32_t>(game_loop_.milestone_breaker_reset_done != 0u) +
+            static_cast<uint32_t>(game_loop_.milestone_ct_clamp_done != 0u) +
+            static_cast<uint32_t>(game_loop_.milestone_bramble_calmed_done != 0u) +
+            static_cast<uint32_t>(game_loop_.milestone_guest_welcomed_done != 0u);
+        game_loop_.active_chapter_idx = 1u + std::min<uint32_t>(4u, done_cnt);
+
+        if (game_loop_.is_headless_ci == 0u) {
+            const auto& cal = clock.CurrentCalendar();
+            if (game_loop_.beat_intro_warmth_shown == 0u && tick_count >= 45ULL) {
+                game_loop_.beat_intro_warmth_shown = 1u;
+                plant.SetScenarioZeroCiBatchActiveForTest(true);
+                PushWorldToast(
+                    "Node 0 is warming morning shower water from waste compute heat",
+                    12000, 1800, 6000, 2u);
+            } else if (game_loop_.beat_midday_breaker_fired == 0u &&
+                       (cal.hour >= 12u || tick_count >= 1800ULL)) {
+                game_loop_.beat_midday_breaker_fired = 1u;
+                if (game_loop_.milestone_ct_clamp_done == 0u) {
+                    (void)plant.MutableCircuitSolver().AddLoad(
+                        0x8209ULL, 0x8102ULL, 10'800'000LL, 13'500'000LL, 1500u, true, false, true);
+                    PushWorldToast(
+                        "Midday surge tripped the garage breaker — reset panel or add L2 CT-Clamp",
+                        9000, 1800, 10000, 1u);
+                } else {
+                    PushWorldToast(
+                        "L2 CT-Clamp shed the midday pump surge smoothly — zero outage",
+                        9000, 1800, 10000, 2u);
+                }
+            } else if (game_loop_.beat_guest_arrived_fired == 0u &&
+                       (cal.hour >= 14u || tick_count >= 3600ULL)) {
+                game_loop_.beat_guest_arrived_fired = 1u;
+                if (roster_ && roster_->residents[1].active != 0u) {
+                    auto& guest    = roster_->residents[1];
+                    guest.pos_x_mm = 6500;
+                    guest.pos_z_mm = 6500;
+                    guest.goal_x_mm = 7500;
+                    guest.goal_z_mm = 5500;
+                    if (roster_paths_) {
+                        roster_paths_->resident_slots[1] = RosterAgentPathSlot{};
+                    }
+                    PushWorldToast(
+                        "A newcomer walked up the front stones — welcome them at the porch table",
+                        6500, 1800, 6000, 0u);
+                }
+            }
+        }
+        (void)world;
     }
 
     void ReleaseStrangeMoodOnInterrupt() noexcept {
@@ -2020,10 +2555,11 @@ private:
                     1,
                     static_cast<int32_t>(std::lround(steward_pos.z))
                 };
-                world.ComputePathIntoBuffer(
+                (void)world.ComputePathIntoBuffer(
                     cur,
                     GridCoord{best_warmth.transform.stand_voxel_x, 1, best_warmth.transform.stand_voxel_z},
-                    autonomy_walk_path_
+                    autonomy_walk_path_,
+                    false
                 );
                 autonomy_walk_cursor_ = 0u;
                 return;
@@ -2051,7 +2587,7 @@ private:
                 1,
                 static_cast<int32_t>(std::lround(steward_pos.z))
             };
-            world.ComputePathIntoBuffer(cur, GridCoord{m.stand_x, 1, m.stand_z}, autonomy_walk_path_);
+            (void)world.ComputePathIntoBuffer(cur, GridCoord{m.stand_x, 1, m.stand_z}, autonomy_walk_path_, false);
             autonomy_walk_cursor_ = 0u;
         }
     }
@@ -2061,16 +2597,20 @@ private:
         const std::vector<GridCoord>& path,
         size_t&                       cursor,
         uint32_t                      sim_dt_ms,
-        uint32_t                      speed_bp
+        uint32_t                      speed_bp,
+        float*                        out_yaw_rad   = nullptr,
+        float*                        out_speed_mps = nullptr
     ) noexcept {
-        if (speed_bp == 0u || sim_dt_ms == 0u) {
+        if (speed_bp == 0u || sim_dt_ms == 0u || cursor >= path.size()) {
+            if (out_speed_mps) {
+                *out_speed_mps = 0.0f;
+            }
             return cursor >= path.size();
-        }
-        if (cursor >= path.size()) {
-            return true;
         }
         const float base_m_per_sim_s = 0.55f * (static_cast<float>(speed_bp) / 10000.0f);
         float       budget_m         = std::clamp(base_m_per_sim_s * (static_cast<float>(sim_dt_ms) / 1000.0f), 0.02f, 0.85f);
+        bool        moved            = false;
+        float       last_yaw         = out_yaw_rad ? *out_yaw_rad : 0.0f;
 
         while (budget_m > 1e-4f && cursor < path.size()) {
             const glm::vec3 wp(
@@ -2080,6 +2620,10 @@ private:
             );
             const glm::vec3 delta = wp - pos;
             const float     dist  = glm::length(delta);
+            if (dist > 1e-4f) {
+                last_yaw = std::atan2(delta.x, delta.z);
+                moved    = true;
+            }
             if (dist <= budget_m) {
                 pos = wp;
                 budget_m -= dist;
@@ -2089,28 +2633,38 @@ private:
                 budget_m = 0.0f;
             }
         }
+        if (out_yaw_rad && moved) {
+            *out_yaw_rad = last_yaw;
+        }
+        if (out_speed_mps) {
+            *out_speed_mps = moved ? base_m_per_sim_s : 0.0f;
+        }
         return cursor >= path.size();
     }
 
-    [[nodiscard]] bool IsNextPathStepObstructed(const WorldStreamingSubsystem& world) const noexcept {
-        if (active_task_.path_cursor >= active_task_.current_path.size()) {
+    [[nodiscard]] static bool IsPathBufferStepObstructed(
+        const WorldStreamingSubsystem& world,
+        const std::vector<GridCoord>&  path,
+        size_t                         cursor
+    ) noexcept {
+        if (cursor >= path.size()) {
             return false;
         }
-        const GridCoord& wp = active_task_.current_path[active_task_.path_cursor];
-        if (!world.Grid().InBounds(wp.x, 1, wp.z) ||
-            world.Grid().GetVoxel(wp.x, 0, wp.z) == MAT_VOXEL_AIR ||
-            !detail::IsVoxelPassableForAgent(world.Grid().GetVoxel(wp.x, 1, wp.z))) {
+        const GridCoord& wp = path[cursor];
+        if (!world.Grid().InBounds(wp.x, 1, wp.z) || !world.IsTilePassableForAgent(wp.x, wp.z)) {
             return true;
         }
-        if (active_task_.current_path.size() == 1u) {
-            const auto&   steward_pos = world.StewardPos();
-            const int32_t cx          = static_cast<int32_t>(std::lround(steward_pos.x));
-            const int32_t cz          = static_cast<int32_t>(std::lround(steward_pos.z));
-            if ((std::abs(wp.x - cx) + std::abs(wp.z - cz)) > 1) {
-                return true;
-            }
+        const auto&   steward_pos = world.StewardPos();
+        const int32_t cx          = static_cast<int32_t>(std::lround(steward_pos.x));
+        const int32_t cz          = static_cast<int32_t>(std::lround(steward_pos.z));
+        if ((std::abs(wp.x - cx) + std::abs(wp.z - cz)) > 1) {
+            return true;
         }
         return false;
+    }
+
+    [[nodiscard]] bool IsNextPathStepObstructed(const WorldStreamingSubsystem& world) const noexcept {
+        return IsPathBufferStepObstructed(world, active_task_.current_path, active_task_.path_cursor);
     }
 
     void TransitionActiveTaskToBlocked(WorldStreamingSubsystem& world, render::WebGpuRenderer* renderer) noexcept {
@@ -2148,7 +2702,9 @@ private:
                     active_task_.current_path,
                     active_task_.path_cursor,
                     sim_dt_ms,
-                    kNominalWalkSpeedBp)) {
+                    kNominalWalkSpeedBp,
+                    &world.MutableStewardYawRad(),
+                    &world.MutableStewardSpeedMps())) {
                 EquipParkedHaulingTool(world, renderer, active_task_.required_tool_entity_id);
                 const auto&     steward_pos = world.StewardPos();
                 const GridCoord cur{
@@ -2171,10 +2727,18 @@ private:
                     active_task_.current_path,
                     active_task_.path_cursor,
                     sim_dt_ms,
-                    active_task_.walk_speed_bp)) {
+                    active_task_.walk_speed_bp,
+                    &world.MutableStewardYawRad(),
+                    &world.MutableStewardSpeedMps())) {
                 active_task_.stage = TaskStage::PERFORM_WORK;
             }
         } else if (active_task_.stage == TaskStage::PERFORM_WORK) {
+            world.MutableStewardSpeedMps() = 0.0f;
+            const float fdx = static_cast<float>(active_task_.target_x) - world.StewardPos().x;
+            const float fdz = static_cast<float>(active_task_.target_z) - world.StewardPos().z;
+            if (std::abs(fdx) > 0.05f || std::abs(fdz) > 0.05f) {
+                world.MutableStewardYawRad() = std::atan2(fdx, fdz);
+            }
             if (active_task_.work_timer.Advance(sim_dt_ms)) {
                 ApplyCompletedAffordanceEffects(world, plant, sitl, clock, ecs, reg, renderer, tick_count);
                 if (active_task_.auto_park_tool_after && !steward_equipped_tool_.source_rack_entity_id.empty()) {
@@ -2210,7 +2774,9 @@ private:
                     active_task_.current_path,
                     active_task_.path_cursor,
                     sim_dt_ms,
-                    kNominalWalkSpeedBp)) {
+                    kNominalWalkSpeedBp,
+                    &world.MutableStewardYawRad(),
+                    &world.MutableStewardSpeedMps())) {
                 ParkEquippedHaulingTool(world, renderer);
                 FinishActiveTask(world, ecs);
                 return;
@@ -2521,6 +3087,8 @@ private:
             if (roster_) {
                 (void)GrantUnconditionalHospitality(1u, 200ULL, true);
             }
+            game_loop_.milestone_guest_welcomed_done = 1u;
+            PushWorldToast("Brass key offered — porch hospitality open with 0 ID checks", 8000, 1800, 5000, 2u);
             inner_thought_ = "Placed a solid brass sanctuary key directly into the arriving R0 guest's hand (< 500 ms hospitality, 0 ID checks).";
             return;
         }
@@ -2532,6 +3100,8 @@ private:
                     peer.trust_ring_tier = 1u;
                 }
             }
+            game_loop_.milestone_guest_welcomed_done = 1u;
+            PushWorldToast("Neighbor vouched on the front porch — commons trust strengthened", 8000, 1800, 5000, 2u);
             inner_thought_ = "Endorsed Oak Ave neighbor in person across the front porch.";
             return;
         }
@@ -2546,7 +3116,11 @@ private:
                     }
                 }
             }
+            int32_t dog_x = 12000;
+            int32_t dog_z = 8000;
             if (roster_ && roster_->companions[comp_idx].active != 0u) {
+                dog_x = roster_->companions[comp_idx].pos_x_mm;
+                dog_z = roster_->companions[comp_idx].pos_z_mm;
                 if (aff_id == "aff.feed_ration") {
                     roster_->companions[comp_idx].last_fed_sim_s = static_cast<uint32_t>(clock.TotalSimSeconds());
                     (void)TriggerCompanionSomaticCalm(comp_idx, 0u);
@@ -2559,7 +3133,46 @@ private:
             } else {
                 steward_stress_bp_ = (steward_stress_bp_ > 1100u) ? (steward_stress_bp_ - 1100u) : 0u;
             }
+            game_loop_.milestone_bramble_calmed_done = 1u;
+            PushWorldToast("Bramble leans in calmly — your pace and stress ease", dog_x, 1500, dog_z, 0u);
             inner_thought_ = "Bramble leaned calmly against your knee beside the hearth, dropping tension cleanly.";
+            return;
+        }
+        if (aff_id == "aff.toggle_compute_heat_batch") {
+            const bool next_active = !plant.ThermalComputePlantTelemetry().active_ci_batch_running;
+            plant.SetScenarioZeroCiBatchActiveForTest(next_active);
+            game_loop_.ci_batch_active_live        = next_active ? 1u : 0u;
+            game_loop_.milestone_compute_heat_done = 1u;
+            PushWorldToast(
+                next_active
+                    ? "Node 0 waste heat routed to shower loop — gas hot water cut"
+                    : "Node 0 batch paused into whisper idle mode",
+                12000, 1800, 6000, next_active ? 2u : 0u);
+            inner_thought_ = next_active
+                ? "Routed Node 0 compute waste heat into the warm hydronic shower tank."
+                : "Paused Node 0 batch work to whisper idle.";
+            return;
+        }
+        if (aff_id == "aff.reset_main_breaker") {
+            (void)plant.MutableCircuitSolver().SetLoadRunning(0x8209ULL, false, 0u);
+            (void)plant.MutableCircuitSolver().ManualResetBreaker(0x8100ULL);
+            game_loop_.breaker_tripped_live         = plant.AnyElectricalBreakerTripped() ? 1u : 0u;
+            game_loop_.milestone_breaker_reset_done = 1u;
+            PushWorldToast("Main breaker reset — interior lamps & fridge back online", 9000, 1800, 10000, 2u);
+            inner_thought_ = "Reset the garage main breaker panel cleanly.";
+            return;
+        }
+        if (aff_id == "aff.install_l2_ct_clamp") {
+            auto& solver = plant.MutableCircuitSolver();
+            (void)solver.AttachSimL2CtClamp(0x8100ULL, 0x9101ULL, 0x9201ULL, 0x9301ULL);
+            (void)solver.AttachCircuitRelay(0x8102ULL, true);
+            (void)solver.SetLoadRunning(0x8209ULL, false, 0u);
+            (void)solver.ManualResetBreaker(0x8100ULL);
+            game_loop_.breaker_tripped_live         = plant.AnyElectricalBreakerTripped() ? 1u : 0u;
+            game_loop_.milestone_breaker_reset_done = 1u;
+            game_loop_.milestone_ct_clamp_done      = 1u;
+            PushWorldToast("L2 CT-Clamp armed — surge shedding automatic & grid burn cut", 9000, 1800, 10000, 2u);
+            inner_thought_ = "Mounted L2 CT-Clamp and smart shedding relay onto the garage main breaker panel.";
             return;
         }
         if (aff_id == "aff.load_unload_crate" || aff_id == "aff.roll_steer_manual" || aff_id == "aff.toggle_faraday_switch") {

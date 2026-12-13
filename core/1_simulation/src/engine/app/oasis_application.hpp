@@ -84,6 +84,7 @@ public:
         plant_.Initialize();
         world_.Initialize();
         autonomy_.Initialize(clock_.TotalSimSeconds(), clock_.CurrentCalendar().day);
+        autonomy_.InitializeGameLoopMode(config_.headless_ci);
 
         registry_.BootstrapCoreCatalog();
         detail::SeedHomesteadCoreCatalog(registry_);
@@ -124,6 +125,7 @@ public:
                 running_ = false;
                 return false;
             }
+            render_bridge_.StepSmoothCameraInput(1.0f / 60.0f, world_);
         }
         if (!running_) {
             return false;
@@ -142,7 +144,9 @@ public:
         render_bridge_.SyncDynamicVoxelsAndAvatarToRenderer(
             world_, autonomy_, tick_count_, plant_.LegacyFog().RecededFogRadiusM(),
             &plant_.HydronicNetwork().Pipes(),
-            primary_panel
+            primary_panel,
+            &clock_,
+            &plant_
         );
         const auto t_render_prep_end = Clock::now();
 
@@ -425,6 +429,10 @@ public:
     void AdvanceRendererCameraForTest(float dt_sec) noexcept { render_bridge_.MutableRenderer().UpdateCameraMatrices(dt_sec); }
     void SetDomInputFocusedForTest(bool focused) noexcept { render_bridge_.dom_input_focused_ = focused; }
     [[nodiscard]] bool DomInputFocused() const noexcept { return render_bridge_.dom_input_focused_; }
+    [[nodiscard]] const HomesteadGameLoopState& GameLoopState() const noexcept { return autonomy_.GameLoop(); }
+    [[nodiscard]] const PhysicalPlantSubsystem& PlantStateForTest() const noexcept { return plant_; }
+    [[nodiscard]] const render::WebGpuRenderer* RendererForTest() const noexcept { return render_bridge_.Renderer(); }
+    [[nodiscard]] const WorldStreamingSubsystem& WorldStateForTest() const noexcept { return world_; }
     void DispatchUiCommandJsonForTest(std::string_view cmd_json) {
         render_bridge_.DispatchBrowserCommandJson(world_, plant_, sitl_, autonomy_, clock_, ecs_, registry_, tick_count_, cmd_json);
     }
