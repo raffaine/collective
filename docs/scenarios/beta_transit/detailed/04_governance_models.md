@@ -94,3 +94,13 @@ $$\sum_k V_k \le V_{\max,\text{cm}^3}, \qquad \sum_k M_k \le M_{\max,\text{mg}},
 1. **Zero Rider Surveillance:** `gpsTrackingHardwareInstalled == false`, `biometricTransitGateBanned == true`, `gtfsReadOnlyDiodeVlan == 40`, and `singleRiderAccessibilityFeeBcc == 0`.
 2. **Physical Veto Supremacy:** `redLeverNoTransitCutoffMaxMs <= 5` and `r0GuestTransitReserveMinBp >= 1500`.
 3. **Steward Anti-Capture Quorum:** Depot and artery stewardship enforces $N_s > R_i(t) + 2$, preventing any operator from installing fleet GPS trackers, charging accessibility fares, or draining ecological river flow (`SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` / `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN`).
+
+### 5.4 `v3.6` ***Xenia*** Five-Artery Cross-Border Survival-Floor, Copyright & Border-Sterility Proofs
+
+Every ***Xenia*** (`LENS-BETA-XENIA`) cross-municipality (`Horizons: Towns`) or cross-country (`Horizons: Earth`) dispatch validates six simultaneous 64-bit signed integer invariants before releasing any vessel, vehicle, power intertie, or `DTN` drive:
+
+$$D_{\text{larder}} \ge 90\,\mathrm{d}, \qquad \text{SoC}_{\text{lifeline}} \ge 3000\,\mathrm{bp}, \qquad Q_{\text{weir}} \ge 8000\,\mathrm{bp}, \qquad T_{\text{crew}} \le 900\,\mathrm{min/wk}$$
+
+$$P_{\text{R0\_PII}} = 0\,\mathrm{B}, \qquad C_{\text{copyright\_contraband}} = 0$$
+
+* **Worked Verification:** A coastal `Horizons: Earth` wind-catamaran relay departs with $D_{\text{larder}} = 105 \ge 90\,\mathrm{d}$, $\text{SoC}_{\text{lifeline}} = 4800 \ge 3000\,\mathrm{bp}$, $Q_{\text{weir}} = 8500 \ge 8000\,\mathrm{bp}$, crew rotation $T_{\text{crew}} = 720 \le 900\,\mathrm{min/wk}$, border-sterile `DTN` drive $P_{\text{R0\_PII}} = 0\,\mathrm{B}$, and $C_{\text{copyright\_contraband}} = 0$ (`PASS`). Any attempt to export below local survival floors, skip lawful `Epsilon` customs/waybills, leak `R0` personal data across `LGPD`/`Loi 25` borders, or pack proprietary copyrighted files onto cross-border `DTN` drives halts dispatch immediately (`ERR_XENIA_*`).

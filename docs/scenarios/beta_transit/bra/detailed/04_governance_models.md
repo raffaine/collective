@@ -94,3 +94,13 @@ $$\sum_k V_k \le V_{\max,\text{cm}^3}, \qquad \sum_k M_k \le M_{\max,\text{mg}},
 1. **Zero Vigilância de Passageiros:** `gpsTrackingHardwareInstalled == false`, `biometricTransitGateBanned == true`, `gtfsReadOnlyDiodeVlan == 40` e `singleRiderAccessibilityFeeBcc == 0`.
 2. **Supremacia do Veto Físico:** `redLeverNoTransitCutoffMaxMs <= 5` e `r0GuestTransitReserveMinBp >= 1500`.
 3. **Quórum Anti-Captura:** A governança das artérias exige $N_s > R_i(t) + 2$, impedindo qualquer operador de instalar GPS na frota, cobrar tarifa de acessibilidade ou drenar vazão ecológica (`SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` / `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN`).
+
+### 5.4 Provas Inteiras `v3.6` da ***Xênia*** (Pisos Vitais, Direitos Autorais e Esterilidade Aduaneira)
+
+Todo despacho intermunicipal (`Horizons: Towns`) ou transnacional (`Horizons: Earth`) da ***Xênia*** (`LENS-BETA-XENIA`) valida seis invariantes simultâneos em inteiros assinados de 64 bits:
+
+$$D_{\text{larder}} \ge 90\,\mathrm{d}, \qquad \text{SoC}_{\text{lifeline}} \ge 3000\,\mathrm{bp}, \qquad Q_{\text{weir}} \ge 8000\,\mathrm{bp}, \qquad T_{\text{crew}} \le 900\,\mathrm{min/sem}$$
+
+$$P_{\text{R0\_PII}} = 0\,\mathrm{B}, \qquad C_{\text{copyright\_contraband}} = 0$$
+
+* **Verificação Prática:** Um catamarã costeiro `Horizons: Earth` zarpa com $D_{\text{larder}} = 105 \ge 90\,\mathrm{d}$, $\text{SoC}_{\text{lifeline}} = 4800 \ge 3000\,\mathrm{bp}$, $Q_{\text{weir}} = 8500 \ge 8000\,\mathrm{bp}$, jornada $T_{\text{crew}} = 720 \le 900\,\mathrm{min/sem}$, drive `DTN` estéril $P_{\text{R0\_PII}} = 0\,\mathrm{B}$ e $C_{\text{copyright\_contraband}} = 0$ (`APROVADO`). Qualquer violação de piso local, manifesto `Épsilon`, transferência ilegal de PII `R0` (`LGPD`/*Loi 25*) ou arquivo autoral proprietário trava imediatamente (`ERR_XENIA_*`).

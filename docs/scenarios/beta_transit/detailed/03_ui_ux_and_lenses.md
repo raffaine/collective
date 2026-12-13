@@ -183,3 +183,37 @@ Mounted at neighborhood cargo-trike hubs and transit stops, `/l6/beta/depot-tote
 |  [DISPATCH TRIKE] [SWAP ICE PACK]    |  [ PULL RED LEVER: HARDWARE CUTOFF ]  |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 6. `v3.6` ***Xenia*** Offline Five-Artery Cross-Border Corridor Console (`/l6/beta/xenia`)
+
+Deployed at inter-town rail/barge hubs (`Horizons: Towns`, `R3`–`R4`) and coastal wind-catamaran wharves / international `Epsilon` border docks (`Horizons: Earth`, `R5`–`R6`), **`/l6/beta/xenia`** (`LENS-BETA-XENIA`) pre-flights all five arteries (`People`, `Things`, `Electricity`, `Water`, `Data`) before any shipment, vessel, relay crew, or `DTN` drive crosses a municipal, state/provincial, or national border.
+
+### 6.1 Five-Artery Border Pre-Flight & Artery 5 Legal Hygiene
+
+* **Local Survival-Floor Gate (`SUSPENDED_LOCAL_FLOOR_GUARD`):** Refuses outbound surplus dispatch if local larder `< 90 d`, local lifeline SoC `< 3,000 bp`, or transboundary river weir `< 8,000 bp`.
+* **Dual-Rail Lawful Manifests (`Epsilon` *Aegis*):** Generates mundane interstate cooperative bailment/waybill packets (`ICMS`/`MDF-e`/`ANTT` or interprovincial carrier forms) for `Horizons: Towns`, and HS-coded customs + phytosanitary/closed-ballast packets + `Waystation` lawful travel advisories for `Horizons: Earth` (`smugglingAndSanctionsEvasionBanned == true`).
+* **Artery 5 Copyright & Data-Protection Sterility Scanner:** Audits every outbound `DTN` drive and `VLAN 40` relay bundle to guarantee `0 B` of `R0` personal data (`LGPD Art. 33` / Québec *Loi 25* / `GDPR` / `Rho` border-search sterility) and `0` pirated or DRM-stripped proprietary Layer 7 files (`DMCA` / `LDA` / Canadian *Copyright Act* — open/copyleft/public-domain bundles only).
+
+### 6.2 ***Xenia*** Corridor Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/beta/xenia    [TOWNS R3-R4 · EARTH R5-R6]   [0 B R0 PII · 0 CONTRABAND] |
++--------------------------------------+---------------------------------------+
+|  1. LOCAL FLOOR & WATERSHED GUARD    |  2. EPSILON LAWFUL CARAPACE & BIOSEC  |
+|  Local Larder : 105 d (>=90 d)   OK  |  Towns Rail  : MDF-e / CO-OP WAYBILL  |
+|  Lifeline SoC : 4,800 bp (>=3000)OK  |  Earth Customs: HS CODES + TARIFF OK  |
+|  River Weir   : 8,500 bp (>=8000)OK  |  Biosecurity : CLOSED-BALLAST / PHYTO |
+|  Crew Duty    : 720 min (<=900)  OK  |  Smuggling   : BANNED (LAWFUL ONLY)   |
+|  [VERIFY SURVIVAL FLOORS]            |  [COMPILE WAYBILL] [PHYTO CHECK]      |
++--------------------------------------+---------------------------------------+
+|  3. ARTERY 5 DATA, COPYRIGHT & PII   |  4. SOLIDARITY & HONEST GEOPOLITICS   |
+|  R0 PII Export: 0 B (LGPD/Loi25) OK  |  Trade Parity: ANTI-COLONIAL + FPIC   |
+|  DTN Licenses : OPEN/COPYLEFT ONLY   |  Psi Covenant: NON-BLOCKADE ACTIVE    |
+|  Copyright L7 : 0 CONTRABAND     OK  |  People Rail : WAYSTATION LAWFUL VISA |
+|  Border Drive : RHO STERILE PASS OK  |  Border Shut : TIER-2 RESIDUAL FLAG   |
+|  [AUDIT DTN LICENSES] [WIPE R0 RAM]  |  [SIGN HTLC RELAY] [ACTIVATE BIOME-09]|
++--------------------------------------+---------------------------------------+
+```

@@ -200,3 +200,37 @@ Installé aux dépôts de vélos-cargos et arrêts de quartier, `/l6/beta/depot-
 |  [DEPART CARGO] [CHANGER ACCU FROID] |  [ TIRER LEVIER ROUGE : COUPURE ]     |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 7. Console hors ligne `v3.6` ***Xénia*** de corridors transfrontaliers (`/l6/beta/xenia`)
+
+Déployée aux pôles ferroviaires/fluviaux intermunicipaux (`Horizons: Towns`, `R3`–`R4`) et aux quais côtiers de catamarans / postes `Epsilon` internationaux (`Horizons: Earth`, `R5`–`R6`), **`/l6/beta/xenia`** (`LENS-BETA-XENIA`) contrôle les cinq artères (`Personnes`, `Biens`, `Électricité`, `Eau`, `Données`) avant tout franchissement municipal, provincial ou national.
+
+### 7.1 Pré-vol des cinq artères et hygiène juridique de l'Artère 5
+
+* **Garde des planchers locaux (`SUSPENDED_LOCAL_FLOOR_GUARD`) :** Bloque toute expédition si le garde-manger local tombe `< 90 j`, le SoC vital `< 3 000 bp` ou le seuil transfrontalier `< 8 000 bp`.
+* **Manifestes licites double rail (`Epsilon` *Égide*) :** Génère les connaissements coopératifs interprovinciaux (`Towns`) et les déclarations douanières SH + biosécurité phytosanitaire/ballast fermé + visas *Passerelle* (`Earth`, `smugglingAndSanctionsEvasionBanned == true`).
+* **Auditeur droit d'auteur et stérilité Artère 5 :** Inspecte tout lecteur `DTN` et lien `VLAN 40` pour garantir `0 o` de renseignements personnels `R0` (*Loi 25* art. 17 / `LGPD` / `GDPR` / stérilité `Rhô`) et `0` œuvre propriétaire contrefaite (*Loi sur le droit d'auteur* / `DMCA` — licences ouvertes/copyleft/domaine public uniquement).
+
+### 7.2 Schéma de la console ***Xénia***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/beta/xenia    [TOWNS R3-R4 · EARTH R5-R6]   [0 o PII R0 · 0 CONTREFAC.] |
++--------------------------------------+---------------------------------------+
+|  1. PLANCHER LOCAL & BASSIN          |  2. CARAPACE EPSILON & BIOSECURITE    |
+|  Garde-manger : 105 j (>=90 j)   OK  |  Rail Towns  : CONNAISSEMENT COOP     |
+|  SoC Vital    : 4 800 bp (>=3000)OK  |  Douane Earth: CODES SH + TARIF OK    |
+|  Seuil Riv.   : 8 500 bp (>=8000)OK  |  Biosecurite : BALLAST FERME / PHYTO  |
+|  Equipage     : 720 min (<=900)  OK  |  Contrebande : INTERDITE (LICITE SEUL)|
+|  [VERIFIER PLANCHERS VITAUX]         |  [COMPIL. MANIFESTE] [CONTROLE PHYTO] |
++--------------------------------------+---------------------------------------+
+|  3. ARTERE 5 DONNEES, DROIT AUTEUR   |  4. SOLIDARITE & GEOPOLITIQUE HONNETE |
+|  Export PII R0: 0 o (Loi 25)     OK  |  Parite      : ANTICOLONIALE + FPIC   |
+|  Licences DTN : OUVERTES SEULEMENT   |  Pacte Psi   : NON-BLOCUS ACTIF       |
+|  Droit Auteur : 0 CONTREFACON    OK  |  Personnes   : PASSERELLE VISA LEGAL  |
+|  Lecteur Douan: STERILE RHO OK       |  Front. Ferm.: RISQUE RESIDUEL NIV. 2 |
+|  [AUDITER DTN] [PURGER RAM R0]       |  [SIGNER HTLC] [ACTIVER BIOME-09]     |
++--------------------------------------+---------------------------------------+
+```

@@ -1,0 +1,130 @@
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "beta:shape.xenia_cross_border.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "beta:XeniaCrossBorderFiveArteryMutualAidLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-BETA-XENIA"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/beta/xenia"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "horizonsTownsInterstateCarapaceVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "horizonsEarthCustomsAndTariffCompliant",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "smugglingAndSanctionsEvasionBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "localSurvivalFloorLarderMinDays",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 90,
+      "sh:minCount": 1,
+      "qudt:unit": "d"
+    },
+    {
+      "sh:path": "localLifelineExportMinSocBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 3000,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "transboundaryWatershedWeirMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 8000,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "courierDutyCapMaxMinPerWeek",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 900,
+      "sh:minCount": 1,
+      "qudt:unit": "min"
+    },
+    {
+      "sh:path": "zeroInvasivePestOrBallastTransferVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "borderCrossingZeroR0PiiBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "B"
+    },
+    {
+      "sh:path": "crossBorderDtnOpenLicenseOnlyVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "proprietaryCopyrightContrabandCount",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "antiColonialTradeParityVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "psiNonBlockadeCovenantActive",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "stateBorderClosureHonestResidualFlag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

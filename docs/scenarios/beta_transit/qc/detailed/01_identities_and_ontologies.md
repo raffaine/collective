@@ -676,3 +676,153 @@ beta:FiveArteryTransitAndWellspringShape
         sh:message "SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN: La vigueur autopoietique du noeud doit etre >= 8000 bp."
     ] .
 ```
+
+### 6.4 Grand Livre `v3.6` ***Xénia*** — Entraide transfrontalière sur les cinq artères (`XeniaCrossBorderFiveArteryMutualAidLedgerV50`)
+
+Ontologie JSON-LD en monde fermé et contrat W3C SHACL (`core/6_intent/shacl/shacl_beta_xenia_v36.jsonld`) régissant les cinq artères (`Personnes`, `Biens`, `Électricité`, `Eau`, `Données`) à travers frontières municipales/provinciales (`Horizons: Towns` `R3`–`R4`) et nationales (`Horizons: Earth` `R5`–`R6`) — verrouillant la carapace `Epsilon`, les planchers vitaux (`>= 90 j` / `>= 3 000 bp`), le débit transfrontalier `>= 8 000 bp`, la biosécurité, la stérilité douanière `0 o` PII `R0` (*Loi 25* art. 17 / `LGPD` / `GDPR`), zéro contrebande de droit d'auteur sur l'Artère 5, la parité anticoloniale, les Pactes `Psi` de non-blocus et la frontière géopolitique honnête :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "beta:nodeId",
+    "lensId": "beta:lensId",
+    "consoleRoute": "beta:consoleRoute",
+    "horizonsTownsInterstateCarapaceVerified": { "@id": "beta:horizonsTownsInterstateCarapaceVerified", "@type": "xsd:boolean" },
+    "horizonsEarthCustomsAndTariffCompliant": { "@id": "beta:horizonsEarthCustomsAndTariffCompliant", "@type": "xsd:boolean" },
+    "smugglingAndSanctionsEvasionBanned": { "@id": "beta:smugglingAndSanctionsEvasionBanned", "@type": "xsd:boolean" },
+    "localSurvivalFloorLarderMinDays": { "@id": "beta:localSurvivalFloorLarderMinDays", "@type": "xsd:integer" },
+    "localLifelineExportMinSocBp": { "@id": "beta:localLifelineExportMinSocBp", "@type": "xsd:integer" },
+    "transboundaryWatershedWeirMinBp": { "@id": "beta:transboundaryWatershedWeirMinBp", "@type": "xsd:integer" },
+    "courierDutyCapMaxMinPerWeek": { "@id": "beta:courierDutyCapMaxMinPerWeek", "@type": "xsd:integer" },
+    "zeroInvasivePestOrBallastTransferVerified": { "@id": "beta:zeroInvasivePestOrBallastTransferVerified", "@type": "xsd:boolean" },
+    "borderCrossingZeroR0PiiBytes": { "@id": "beta:borderCrossingZeroR0PiiBytes", "@type": "xsd:integer" },
+    "crossBorderDtnOpenLicenseOnlyVerified": { "@id": "beta:crossBorderDtnOpenLicenseOnlyVerified", "@type": "xsd:boolean" },
+    "proprietaryCopyrightContrabandCount": { "@id": "beta:proprietaryCopyrightContrabandCount", "@type": "xsd:integer" },
+    "antiColonialTradeParityVerified": { "@id": "beta:antiColonialTradeParityVerified", "@type": "xsd:boolean" },
+    "psiNonBlockadeCovenantActive": { "@id": "beta:psiNonBlockadeCovenantActive", "@type": "xsd:boolean" },
+    "stateBorderClosureHonestResidualFlag": { "@id": "beta:stateBorderClosureHonestResidualFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "beta:XeniaCrossBorderFiveArteryMutualAidLedgerV50",
+  "nodeId": "did:key:z6MkrBetaTransitDepot01",
+  "lensId": "LENS-BETA-XENIA",
+  "consoleRoute": "/l6/beta/xenia",
+  "horizonsTownsInterstateCarapaceVerified": true,
+  "horizonsEarthCustomsAndTariffCompliant": true,
+  "smugglingAndSanctionsEvasionBanned": true,
+  "localSurvivalFloorLarderMinDays": 90,
+  "localLifelineExportMinSocBp": 4000,
+  "transboundaryWatershedWeirMinBp": 8500,
+  "courierDutyCapMaxMinPerWeek": 900,
+  "zeroInvasivePestOrBallastTransferVerified": true,
+  "borderCrossingZeroR0PiiBytes": 0,
+  "crossBorderDtnOpenLicenseOnlyVerified": true,
+  "proprietaryCopyrightContrabandCount": 0,
+  "antiColonialTradeParityVerified": true,
+  "psiNonBlockadeCovenantActive": true,
+  "stateBorderClosureHonestResidualFlag": true
+}
+```
+
+```turtle
+@prefix beta: <https://w3id.org/collective/v1/beta#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+beta:XeniaCrossBorderFiveArteryShape
+    a sh:NodeShape ;
+    sh:targetClass beta:XeniaCrossBorderFiveArteryMutualAidLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path beta:horizonsTownsInterstateCarapaceVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_XENIA_INTERSTATE_CARAPACE_MISSING: Les transferts intermunicipaux/provinciaux exigent des manifestes licites Epsilon."
+    ] ;
+    sh:property [
+        sh:path beta:horizonsEarthCustomsAndTariffCompliant ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_XENIA_CUSTOMS_COMPLIANCE_REQUIRED: Les passages internationaux exigent des declarations douanieres/SH via Epsilon."
+    ] ;
+    sh:property [
+        sh:path beta:smugglingAndSanctionsEvasionBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_XENIA_SMUGGLING_BANNED: Contrebande, fraude douaniere et contournement illicite de sanctions sont interdits."
+    ] ;
+    sh:property [
+        sh:path beta:localSurvivalFloorLarderMinDays ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 90 ;
+        sh:message "ERR_XENIA_LOCAL_FLOOR_GUARD: L'exportation de vivres exige une reserve locale intacte >= 90 jours."
+    ] ;
+    sh:property [
+        sh:path beta:localLifelineExportMinSocBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 3000 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_XENIA_LOCAL_FLOOR_GUARD: L'exportation d'energie exige un SoC vital local >= 3000 bp."
+    ] ;
+    sh:property [
+        sh:path beta:transboundaryWatershedWeirMinBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 8000 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_XENIA_WATERSHED_WEAPONIZATION_BANNED: Le debit ecologique transfrontalier doit rester >= 8000 bp."
+    ] ;
+    sh:property [
+        sh:path beta:courierDutyCapMaxMinPerWeek ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 900 ;
+        sh:message "ERR_XENIA_COURIER_DUTY_EXCEEDED: Le temps d'equipage transfrontalier doit rester <= 900 min/semaine (Sigma)."
+    ] ;
+    sh:property [
+        sh:path beta:zeroInvasivePestOrBallastTransferVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_XENIA_BIOSECURITY_REQUIRED: Les controles phytosanitaires et de ballast ferme sont obligatoires."
+    ] ;
+    sh:property [
+        sh:path beta:borderCrossingZeroR0PiiBytes ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_XENIA_BORDER_PII_LEAK: Les appareils et liens DTN transfrontaliers doivent porter strictement 0 o de PII R0 (Loi 25/LGPD/Rho)."
+    ] ;
+    sh:property [
+        sh:path beta:crossBorderDtnOpenLicenseOnlyVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_XENIA_COPYRIGHT_COMPLIANCE_REQUIRED: Les paquets DTN transfrontaliers exigent des licences ouvertes/copyleft/domaine public."
+    ] ;
+    sh:property [
+        sh:path beta:proprietaryCopyrightContrabandCount ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_XENIA_COPYRIGHT_CONTRABAND_BANNED: Zero oeuvre proprietaire piratee ne peut franchir les frontieres sur l'Artere 5."
+    ] ;
+    sh:property [
+        sh:path beta:antiColonialTradeParityVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_XENIA_TRADE_PARITY_REQUIRED: Les echanges transfrontaliers doivent preserver la parite anticoloniale et les vetos FPIC BIOME-12."
+    ] ;
+    sh:property [
+        sh:path beta:psiNonBlockadeCovenantActive ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_XENIA_NON_BLOCKADE_REQUIRED: Les Pactes de non-blocus du Scenario Psi doivent demeurer actifs."
+    ] ;
+    sh:property [
+        sh:path beta:stateBorderClosureHonestResidualFlag ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_XENIA_HONEST_GEOPOLITICAL_BOUNDARY: La fermeture souveraine de frontiere (guerre/sanctions) doit etre declaree Niveau 2."
+    ] .
+```

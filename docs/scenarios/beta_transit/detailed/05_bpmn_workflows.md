@@ -522,3 +522,40 @@ The `v3.5` workflow unifies GPS-free accessibility dispatch (`0 BCC`), `< 5 ms` 
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 8.2 `v3.6` ***Xenia*** Five-Artery Cross-Border Mutual-Aid Loop (`BetaXeniaCrossBorderFiveArteryProcess`)
+
+Executes the end-to-end `Horizons: Towns` (`R3`–`R4`) and `Horizons: Earth` (`R5`–`R6`) five-artery border pre-flight on `/l6/beta/xenia`: verifying `SUSPENDED_LOCAL_FLOOR_GUARD`, `Epsilon` lawful manifests/customs, phytosanitary/closed-ballast biosecurity, Artery 5 `0 B` `R0`-PII border sterility & zero copyright contraband, and `Psi` Non-Blockade Covenant (`col:zeroFloatVerified="true"`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/beta">
+  <bpmn:process id="BetaXeniaCrossBorderFiveArteryProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_XeniaDispatch" name="Cross-Municipality/State (Towns) or Cross-Country (Earth) Five-Artery Mutual-Aid Request" />
+
+    <bpmn:serviceTask id="Task_VerifyLocalFloorsAndWatershed" name="Verify Local Floors (larder &gt;= 90 d, SoC &gt;= 3000 bp, weir &gt;= 8000 bp, crew &lt;= 900 min/wk)" />
+    <bpmn:exclusiveGateway id="Gate_LocalFloorsSafe" name="Local Survival Floors and Ecological Weir Intact?" />
+    <bpmn:endEvent id="End_SuspendExportLocalFloor" name="Halt: SUSPENDED_LOCAL_FLOOR_GUARD (ERR_XENIA_LOCAL_FLOOR_GUARD)" />
+
+    <bpmn:serviceTask id="Task_CompileEpsilonCarapaceAndBiosec" name="Compile Lawful Epsilon Waybills/Customs (Zero Smuggling), Waystation Visa Check, and Phytosanitary/Closed-Ballast Clearance" />
+    <bpmn:serviceTask id="Task_AuditArtery5CopyrightAndR0Sterility" name="Audit Artery 5 DTN/VLAN40: borderCrossingZeroR0PiiBytes == 0 (LGPD/Loi25/Rho) and proprietaryCopyrightContrabandCount == 0 (Open Licenses Only)" />
+    <bpmn:exclusiveGateway id="Gate_LegalAndDataClean" name="Customs, Biosecurity, Copyright Purity, and 0 B R0-PII Sterility Verified?" />
+    <bpmn:endEvent id="End_RejectBorderViolation" name="Halt: ERR_XENIA_BORDER_PII_LEAK / ERR_XENIA_COPYRIGHT_CONTRABAND_BANNED / ERR_XENIA_SMUGGLING_BANNED" />
+
+    <bpmn:serviceTask id="Task_DispatchFiveArteryHtlcRelay" name="Execute Pairwise HTLC Relay under Anti-Colonial Parity, BIOME-12 FPIC Respect, and Psi Non-Blockade Covenant" />
+    <bpmn:endEvent id="End_XeniaRelayComplete" name="Xenia Five-Artery Cross-Border Mutual-Aid Relay Verified (Lawful, Sterile, Copyright-Clean)" />
+
+    <bpmn:sequenceFlow id="XN_Flow_1" sourceRef="Start_XeniaDispatch" targetRef="Task_VerifyLocalFloorsAndWatershed" />
+    <bpmn:sequenceFlow id="XN_Flow_2" sourceRef="Task_VerifyLocalFloorsAndWatershed" targetRef="Gate_LocalFloorsSafe" />
+    <bpmn:sequenceFlow id="XN_Flow_3_Fail" sourceRef="Gate_LocalFloorsSafe" targetRef="End_SuspendExportLocalFloor" name="Local Survival Floor Breached" />
+    <bpmn:sequenceFlow id="XN_Flow_3_Pass" sourceRef="Gate_LocalFloorsSafe" targetRef="Task_CompileEpsilonCarapaceAndBiosec" name="Local Floors Intact" />
+    <bpmn:sequenceFlow id="XN_Flow_4" sourceRef="Task_CompileEpsilonCarapaceAndBiosec" targetRef="Task_AuditArtery5CopyrightAndR0Sterility" />
+    <bpmn:sequenceFlow id="XN_Flow_5" sourceRef="Task_AuditArtery5CopyrightAndR0Sterility" targetRef="Gate_LegalAndDataClean" />
+    <bpmn:sequenceFlow id="XN_Flow_6_Fail" sourceRef="Gate_LegalAndDataClean" targetRef="End_RejectBorderViolation" name="Legal / PII / Copyright Fault" />
+    <bpmn:sequenceFlow id="XN_Flow_6_Pass" sourceRef="Gate_LegalAndDataClean" targetRef="Task_DispatchFiveArteryHtlcRelay" name="All 5 Arteries Cleared" />
+    <bpmn:sequenceFlow id="XN_Flow_7" sourceRef="Task_DispatchFiveArteryHtlcRelay" targetRef="End_XeniaRelayComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

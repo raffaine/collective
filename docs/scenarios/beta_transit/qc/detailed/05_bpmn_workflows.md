@@ -344,3 +344,40 @@ Le flux `v3.5` réunit l'appel accessible sans GPS (`0 BCC`), la coupure physiqu
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 8.2 Flux exécutable `v3.6` ***Xénia*** — Entraide transfrontalière sur les cinq artères (`BetaXeniaCrossBorderFiveArteryProcess`)
+
+Exécute le contrôle pré-départ `Horizons: Towns` (`R3`–`R4`) et `Horizons: Earth` (`R5`–`R6`) sur les cinq artères dans `/l6/beta/xenia` : `SUSPENDED_LOCAL_FLOOR_GUARD`, manifestes/douanes `Epsilon`, biosécurité, stérilité `0 o` PII `R0` (*Loi 25* / `LGPD` / `Rhô`) et `0` contrefaçon de droit d'auteur sur l'Artère 5 (`col:zeroFloatVerified="true"`) :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/beta">
+  <bpmn:process id="BetaXeniaCrossBorderFiveArteryProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_XeniaDispatch" name="Demande intermunicipale/provinciale (Towns) ou transnationale (Earth) sur les cinq arteres" />
+
+    <bpmn:serviceTask id="Task_VerifyLocalFloorsAndWatershed" name="Verifier planchers locaux (garde-manger &gt;= 90 j, SoC &gt;= 3000 bp, debit &gt;= 8000 bp, equipage &lt;= 900 min/sem)" />
+    <bpmn:exclusiveGateway id="Gate_LocalFloorsSafe" name="Planchers vitaux locaux et debit ecologique intacts ?" />
+    <bpmn:endEvent id="End_SuspendExportLocalFloor" name="Arret : SUSPENDED_LOCAL_FLOOR_GUARD (ERR_XENIA_LOCAL_FLOOR_GUARD)" />
+
+    <bpmn:serviceTask id="Task_CompileEpsilonCarapaceAndBiosec" name="Compiler manifestes/douanes licites Epsilon (zero contrebande), visa Passerelle et biosecurite phytosanitaire/ballast ferme" />
+    <bpmn:serviceTask id="Task_AuditArtery5CopyrightAndR0Sterility" name="Auditer Artere 5 DTN/VLAN40 : borderCrossingZeroR0PiiBytes == 0 (Loi 25/LGPD/Rho) et proprietaryCopyrightContrabandCount == 0 (licences ouvertes)" />
+    <bpmn:exclusiveGateway id="Gate_LegalAndDataClean" name="Douanes, biosecurite, purete droit d'auteur et sterilite 0 o PII R0 validees ?" />
+    <bpmn:endEvent id="End_RejectBorderViolation" name="Arret : ERR_XENIA_BORDER_PII_LEAK / ERR_XENIA_COPYRIGHT_CONTRABAND_BANNED / ERR_XENIA_SMUGGLING_BANNED" />
+
+    <bpmn:serviceTask id="Task_DispatchFiveArteryHtlcRelay" name="Executer le relais HTLC sous parite anticoloniale, veto FPIC BIOME-12 et Pacte de non-blocus Psi" />
+    <bpmn:endEvent id="End_XeniaRelayComplete" name="Relais transfrontalier Xenia verifie sur les cinq arteres (licite, sterile, conforme droit d'auteur)" />
+
+    <bpmn:sequenceFlow id="XN_Flow_1" sourceRef="Start_XeniaDispatch" targetRef="Task_VerifyLocalFloorsAndWatershed" />
+    <bpmn:sequenceFlow id="XN_Flow_2" sourceRef="Task_VerifyLocalFloorsAndWatershed" targetRef="Gate_LocalFloorsSafe" />
+    <bpmn:sequenceFlow id="XN_Flow_3_Fail" sourceRef="Gate_LocalFloorsSafe" targetRef="End_SuspendExportLocalFloor" name="Plancher local franchi" />
+    <bpmn:sequenceFlow id="XN_Flow_3_Pass" sourceRef="Gate_LocalFloorsSafe" targetRef="Task_CompileEpsilonCarapaceAndBiosec" name="Planchers locaux intacts" />
+    <bpmn:sequenceFlow id="XN_Flow_4" sourceRef="Task_CompileEpsilonCarapaceAndBiosec" targetRef="Task_AuditArtery5CopyrightAndR0Sterility" />
+    <bpmn:sequenceFlow id="XN_Flow_5" sourceRef="Task_AuditArtery5CopyrightAndR0Sterility" targetRef="Gate_LegalAndDataClean" />
+    <bpmn:sequenceFlow id="XN_Flow_6_Fail" sourceRef="Gate_LegalAndDataClean" targetRef="End_RejectBorderViolation" name="Defaut douane / PII / droit d'auteur" />
+    <bpmn:sequenceFlow id="XN_Flow_6_Pass" sourceRef="Gate_LegalAndDataClean" targetRef="Task_DispatchFiveArteryHtlcRelay" name="5 arteres conformes" />
+    <bpmn:sequenceFlow id="XN_Flow_7" sourceRef="Task_DispatchFiveArteryHtlcRelay" targetRef="End_XeniaRelayComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

@@ -1348,3 +1348,81 @@ def validate_temenos_conscience_firebreaks(
         "neutralBaselineResetVerified": True,
     }
 
+
+def validate_xenia_cross_border_five_arteries(
+    horizons_towns_interstate_carapace_verified: bool,
+    horizons_earth_customs_and_tariff_compliant: bool,
+    smuggling_or_sanctions_evasion_attempted: bool,
+    local_larder_days: int,
+    local_lifeline_soc_bp: int,
+    transboundary_watershed_weir_bp: int,
+    courier_weekly_duty_min: int,
+    zero_invasive_pest_or_ballast_verified: bool,
+    border_r0_pii_bytes: int,
+    cross_border_dtn_open_license_only: bool,
+    proprietary_copyright_contraband_count: int,
+    anti_colonial_trade_parity_verified: bool,
+    psi_non_blockade_covenant_active: bool,
+    state_border_closure_honest_residual_flag: bool = True,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Beta Xenia (`LENS-BETA-XENIA`, `/l6/beta/xenia`):
+    Five-Artery Cross-Jurisdictional Mutual Aid across Horizons: Towns (R3-R4) and
+    Horizons: Earth (R5-R6) covering People, Things, Electricity, Water, and Data:
+    - Lawful Epsilon interstate/customs carapaces; smuggling & sanctions evasion banned.
+    - Local survival floor intact before export (>= 90 d larder, >= 3,000 bp lifeline SoC).
+    - Transboundary watershed weir >= 8,000 bp; Sigma courier duty <= 900 min/week; biosecurity.
+    - Artery 5 (Data-in-Motion): 0 B R0 PII crossing borders (LGPD/Loi 25/GDPR), explicit
+      open/copyleft/public-domain DTN licenses only, and 0 proprietary copyright contraband.
+    - Anti-colonial trade parity, Scenario Psi Non-Blockade Covenant, and honest Tier-2
+      geopolitical border-closure residual flag.
+    """
+    for name, val in [
+        ("local_larder_days", local_larder_days),
+        ("local_lifeline_soc_bp", local_lifeline_soc_bp),
+        ("transboundary_watershed_weir_bp", transboundary_watershed_weir_bp),
+        ("courier_weekly_duty_min", courier_weekly_duty_min),
+        ("border_r0_pii_bytes", border_r0_pii_bytes),
+        ("proprietary_copyright_contraband_count", proprietary_copyright_contraband_count),
+    ]:
+        checked_i64(val, name)
+
+    if not horizons_towns_interstate_carapace_verified:
+        raise SovereignInvariantError("ERR_XENIA_INTERSTATE_CARAPACE_MISSING")
+    if not horizons_earth_customs_and_tariff_compliant:
+        raise SovereignInvariantError("ERR_XENIA_CUSTOMS_COMPLIANCE_REQUIRED")
+    if smuggling_or_sanctions_evasion_attempted:
+        raise SovereignInvariantError("ERR_XENIA_SMUGGLING_BANNED")
+    if local_larder_days < 90 or local_lifeline_soc_bp < 3000 or local_lifeline_soc_bp > BP_SCALE:
+        raise SovereignInvariantError("ERR_XENIA_LOCAL_FLOOR_GUARD")
+    if transboundary_watershed_weir_bp < 8000 or transboundary_watershed_weir_bp > BP_SCALE:
+        raise SovereignInvariantError("ERR_XENIA_WATERSHED_WEAPONIZATION_BANNED")
+    if courier_weekly_duty_min < 1 or courier_weekly_duty_min > 900:
+        raise SovereignInvariantError("ERR_XENIA_COURIER_DUTY_EXCEEDED")
+    if not zero_invasive_pest_or_ballast_verified:
+        raise SovereignInvariantError("ERR_XENIA_BIOSECURITY_REQUIRED")
+    if border_r0_pii_bytes != 0:
+        raise SovereignInvariantError("ERR_XENIA_BORDER_PII_LEAK")
+    if not cross_border_dtn_open_license_only:
+        raise SovereignInvariantError("ERR_XENIA_COPYRIGHT_COMPLIANCE_REQUIRED")
+    if proprietary_copyright_contraband_count != 0:
+        raise SovereignInvariantError("ERR_XENIA_COPYRIGHT_CONTRABAND_BANNED")
+    if not anti_colonial_trade_parity_verified:
+        raise SovereignInvariantError("ERR_XENIA_TRADE_PARITY_REQUIRED")
+    if not psi_non_blockade_covenant_active:
+        raise SovereignInvariantError("ERR_XENIA_NON_BLOCKADE_REQUIRED")
+    if not state_border_closure_honest_residual_flag:
+        raise SovereignInvariantError("ERR_XENIA_HONEST_GEOPOLITICAL_BOUNDARY")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-BETA-XENIA",
+        "consoleRoute": "/l6/beta/xenia",
+        "localSurvivalFloorLarderDays": local_larder_days,
+        "localLifelineExportSocBp": local_lifeline_soc_bp,
+        "transboundaryWatershedWeirBp": transboundary_watershed_weir_bp,
+        "borderCrossingZeroR0PiiBytes": 0,
+        "proprietaryCopyrightContrabandCount": 0,
+    }
+
+

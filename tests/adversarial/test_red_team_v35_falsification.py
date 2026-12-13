@@ -40,6 +40,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_powerbench_electromechanical_fab,
     validate_red_team_dossier_v50,
     validate_temenos_conscience_firebreaks,
+    validate_xenia_cross_border_five_arteries,
     verify_chi_hplc_batch,
     verify_delta_holder_pasteurization,
     verify_vlan40_diode_packet,
@@ -1014,6 +1015,76 @@ class TestLambdaV36TemenosConscience(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c3:
             validate_temenos_conscience_firebreaks(True, 0, 0, 0, False, True, False, False, True, 10, 80, True)
         self.assertEqual(c3.exception.code, "ERR_TEMENOS_APOSTASY_PROTECTION_REQUIRED")
+
+
+class TestBetaV36XeniaCrossBorder(unittest.TestCase):
+    """Executable tests for Scenario Beta v3.6 Xenia (`LENS-BETA-XENIA`)."""
+
+    def test_beta_v36_xenia_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_beta_xenia_v36.jsonld")
+        for rel in [
+            "docs/scenarios/beta_transit/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/beta_transit/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/beta_transit/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            x_blocks = [
+                b for b in blocks if b.get("@type") == "beta:XeniaCrossBorderFiveArteryMutualAidLedgerV50"
+            ]
+            self.assertEqual(len(x_blocks), 1, f"Missing Xenia ledger in {rel}")
+            validate_against_shacl_shape(x_blocks[0], shape)
+
+    def test_xenia_five_artery_horizons_towns_and_earth_corridor_passes(self) -> None:
+        out = validate_xenia_cross_border_five_arteries(
+            horizons_towns_interstate_carapace_verified=True,
+            horizons_earth_customs_and_tariff_compliant=True,
+            smuggling_or_sanctions_evasion_attempted=False,
+            local_larder_days=90,
+            local_lifeline_soc_bp=4000,
+            transboundary_watershed_weir_bp=8500,
+            courier_weekly_duty_min=900,
+            zero_invasive_pest_or_ballast_verified=True,
+            border_r0_pii_bytes=0,
+            cross_border_dtn_open_license_only=True,
+            proprietary_copyright_contraband_count=0,
+            anti_colonial_trade_parity_verified=True,
+            psi_non_blockade_covenant_active=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["lensId"], "LENS-BETA-XENIA")
+        self.assertEqual(out["borderCrossingZeroR0PiiBytes"], 0)
+        self.assertEqual(out["proprietaryCopyrightContrabandCount"], 0)
+
+    def test_xenia_rejects_local_floor_drain_watershed_weaponization_and_smuggling(self) -> None:
+        # Local survival floor guard blocks export when larder < 90 d or SoC < 3000 bp
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_xenia_cross_border_five_arteries(True, True, False, 60, 4000, 8500, 900, True, 0, True, 0, True, True)
+        self.assertEqual(c1.exception.code, "ERR_XENIA_LOCAL_FLOOR_GUARD")
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_xenia_cross_border_five_arteries(True, True, False, 90, 2500, 8500, 900, True, 0, True, 0, True, True)
+        self.assertEqual(c2.exception.code, "ERR_XENIA_LOCAL_FLOOR_GUARD")
+        # Transboundary watershed weir < 8000 bp is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_xenia_cross_border_five_arteries(True, True, False, 90, 4000, 7500, 900, True, 0, True, 0, True, True)
+        self.assertEqual(c3.exception.code, "ERR_XENIA_WATERSHED_WEAPONIZATION_BANNED")
+        # Smuggling or unlicensed sanctions evasion is blocked
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_xenia_cross_border_five_arteries(True, True, True, 90, 4000, 8500, 900, True, 0, True, 0, True, True)
+        self.assertEqual(c4.exception.code, "ERR_XENIA_SMUGGLING_BANNED")
+
+    def test_xenia_artery5_data_enforces_zero_r0_pii_and_copyright_ip_hygiene(self) -> None:
+        # Artery 5: Non-zero R0 PII crossing border (LGPD/Loi 25/GDPR violation) is blocked
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_xenia_cross_border_five_arteries(True, True, False, 90, 4000, 8500, 900, True, 256, True, 0, True, True)
+        self.assertEqual(c1.exception.code, "ERR_XENIA_BORDER_PII_LEAK")
+        # Artery 5: Unlicensed / non-open DTN bundle is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_xenia_cross_border_five_arteries(True, True, False, 90, 4000, 8500, 900, True, 0, False, 0, True, True)
+        self.assertEqual(c2.exception.code, "ERR_XENIA_COPYRIGHT_COMPLIANCE_REQUIRED")
+        # Artery 5: Proprietary copyright contraband (> 0) is blocked (DMCA/LDA/Copyright Act)
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_xenia_cross_border_five_arteries(True, True, False, 90, 4000, 8500, 900, True, 0, True, 1, True, True)
+        self.assertEqual(c3.exception.code, "ERR_XENIA_COPYRIGHT_CONTRABAND_BANNED")
 
 
 if __name__ == "__main__":

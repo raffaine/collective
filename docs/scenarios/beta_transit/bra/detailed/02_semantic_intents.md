@@ -594,3 +594,48 @@ A versão `v3.5` introduz duas intenções determinísticas de auditoria verific
   "wellspringWatershedCascadeActive": true
 }
 ```
+
+### 4.3 `XeniaCrossBorderFiveArteryIntent` (`v3.6` ***Xênia*** `/l6/beta/xenia`)
+
+Emitida sempre que um polo do `Cenário Beta` despacha ajuda mútua intermunicipal/estadual (`Horizons: Towns`) ou internacional (`Horizons: Earth`) nas cinco artérias (`Pessoas`, `Coisas`, `Eletricidade`, `Água`, `Dados`)—validando carapaça `Épsilon`, pisos vitais locais (`>= 90 d` / `>= 3.000 bp`), vazão `>= 8.000 bp`, biossegurança, esterilidade `0 B` de PII `R0` (`LGPD Art. 33`/*Loi 25*) e `0` contrabando autoral na Artéria 5:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "beta": "https://w3id.org/collective/v1/beta#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "beta:intentId",
+    "nodeId": "beta:nodeId",
+    "lensId": "beta:lensId",
+    "corridorTier": "beta:corridorTier",
+    "arteryScope": "beta:arteryScope",
+    "localLarderReserveDays": { "@id": "beta:localLarderReserveDays", "@type": "xsd:integer" },
+    "localLifelineSocBp": { "@id": "beta:localLifelineSocBp", "@type": "xsd:integer" },
+    "transboundaryWeirFlowBp": { "@id": "beta:transboundaryWeirFlowBp", "@type": "xsd:integer" },
+    "courierWeeklyDutyMin": { "@id": "beta:courierWeeklyDutyMin", "@type": "xsd:integer" },
+    "borderCrossingZeroR0PiiBytes": { "@id": "beta:borderCrossingZeroR0PiiBytes", "@type": "xsd:integer" },
+    "proprietaryCopyrightContrabandCount": { "@id": "beta:proprietaryCopyrightContrabandCount", "@type": "xsd:integer" },
+    "crossBorderDtnOpenLicenseOnlyVerified": { "@id": "beta:crossBorderDtnOpenLicenseOnlyVerified", "@type": "xsd:boolean" },
+    "lawfulJurisdictionalCarapaceVerified": { "@id": "beta:lawfulJurisdictionalCarapaceVerified", "@type": "xsd:boolean" },
+    "zeroInvasivePestOrBallastTransferVerified": { "@id": "beta:zeroInvasivePestOrBallastTransferVerified", "@type": "xsd:boolean" },
+    "psiNonBlockadeCovenantActive": { "@id": "beta:psiNonBlockadeCovenantActive", "@type": "xsd:boolean" }
+  },
+  "@type": "beta:XeniaCrossBorderFiveArteryIntent",
+  "intentId": "urn:collective:beta:intent:xenia-corridor:20261213-01",
+  "nodeId": "did:key:z6MkrBetaTransitDepot01",
+  "lensId": "LENS-BETA-XENIA",
+  "corridorTier": "HORIZONS_EARTH_CROSS_COUNTRY_MUTUAL_AID",
+  "arteryScope": "FIVE_ARTERIES_PEOPLE_THINGS_ELECTRICITY_WATER_DATA",
+  "localLarderReserveDays": 105,
+  "localLifelineSocBp": 4800,
+  "transboundaryWeirFlowBp": 8500,
+  "courierWeeklyDutyMin": 720,
+  "borderCrossingZeroR0PiiBytes": 0,
+  "proprietaryCopyrightContrabandCount": 0,
+  "crossBorderDtnOpenLicenseOnlyVerified": true,
+  "lawfulJurisdictionalCarapaceVerified": true,
+  "zeroInvasivePestOrBallastTransferVerified": true,
+  "psiNonBlockadeCovenantActive": true
+}
+```

@@ -183,3 +183,37 @@ Instalado nos depósitos de bicicletas cargueiras e paradas de bairro, `/l6/beta
 |  [DESPACHAR BIKE] [TROCAR GELO]      |  [ PUXAR ALAVANCA VERMELHA: CORTE ]   |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 6. Console Offline `v3.6` ***Xênia*** de Corredores Transfronteiriços (`/l6/beta/xenia`)
+
+Instalado em polos ferroviários/fluviais intermunicipais (`Horizons: Towns`, `R3`–`R4`) e cais costeiros de catamarãs / docas internacionais `Épsilon` (`Horizons: Earth`, `R5`–`R6`), **`/l6/beta/xenia`** (`LENS-BETA-XENIA`) audita todas as cinco artérias (`Pessoas`, `Coisas`, `Eletricidade`, `Água`, `Dados`) antes de qualquer travessia municipal, estadual ou nacional.
+
+### 6.1 Pré-Voo das Cinco Artérias e Higiene Jurídica da Artéria 5
+
+* **Guarda de Pisos Locais (`SUSPENDED_LOCAL_FLOOR_GUARD`):** Impede despacho de excedente se a despensa local estiver `< 90 d`, o SoC vital `< 3.000 bp` ou a vazão do açude `< 8.000 bp`.
+* **Manifestos Lícitos em Trilho Dual (`Épsilon` *Égide*):** Gera guias estaduais comuns (`MDF-e`/`NF-e`/`ANTT` ou equivalentes) em `Towns` e pacotes aduaneiros HS + fitossanitário/lastro fechado + avisos legais da *Passarela* em `Earth` (`smugglingAndSanctionsEvasionBanned == true`).
+* **Auditor Autoral e de Esterilidade na Artéria 5:** Verifica todo drive `DTN` e enlace `VLAN 40` garantindo `0 B` de dados pessoais `R0` (`LGPD Art. 33` / *Loi 25* / `GDPR` / esterilidade `Rô`) e `0` obras proprietárias pirateadas (`LDA` / `DMCA` — apenas licenças abertas/copyleft/domínio público).
+
+### 6.2 Diagrama do Console ***Xênia***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/beta/xenia    [TOWNS R3-R4 · EARTH R5-R6]   [0 B PII R0 · 0 CONTRAB.]  |
++--------------------------------------+---------------------------------------+
+|  1. PISO LOCAL E BACIA               |  2. CARAPACA EPSILON E BIOSSEGURANCA  |
+|  Despensa     : 105 d (>=90 d)   OK  |  Trilho Towns: MDF-e / GUIA COOP      |
+|  SoC Vital    : 4.800 bp (>=3000)OK  |  Aduana Earth: CODIGOS HS + TARIFA OK |
+|  Vazao Rio    : 8.500 bp (>=8000)OK  |  Biossegur.  : LASTRO FECHADO / FITO  |
+|  Tripulacao   : 720 min (<=900)  OK  |  Contrabando : BANIDO (SO LICITO)     |
+|  [VERIFICAR PISOS VITAIS]            |  [EMITIR MDF-e/HS] [CHECAR FITO]      |
++--------------------------------------+---------------------------------------+
+|  3. ARTERIA 5 DADOS, AUTORAL E PII   |  4. SOLIDARIEDADE E GEOPOLITICA       |
+|  Export PII R0: 0 B (LGPD/Loi25) OK  |  Paridade    : ANTICOLONIAL + FPIC    |
+|  Licencas DTN : APENAS ABERTAS   OK  |  Pacto Psi   : NAO-BLOQUEIO ATIVO     |
+|  Autoral L7   : 0 CONTRABANDO    OK  |  Pessoas     : PASSARELA VISTO LEGAL  |
+|  Drive Aduana : ESTERIL RO OK        |  Fech. Front.: RISCO RESIDUAL NIVEL 2 |
+|  [AUDITAR DTN] [ZERAR RAM R0]        |  [ASSINAR HTLC] [ATIVAR BIOME-09]     |
++--------------------------------------+---------------------------------------+
+```

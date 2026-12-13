@@ -87,3 +87,13 @@ $$\sum_k V_k \le V_{\max,\text{cm}^3}, \qquad \sum_k M_k \le M_{\max,\text{mg}},
 1. **Zéro surveillance des usagers :** `gpsTrackingHardwareInstalled == false`, `biometricTransitGateBanned == true`, `gtfsReadOnlyDiodeVlan == 40` et `singleRiderAccessibilityFeeBcc == 0`.
 2. **Suprématie du veto physique :** `redLeverNoTransitCutoffMaxMs <= 5` et `r0GuestTransitReserveMinBp >= 1500`.
 3. **Quorum anti-capture :** L'intendance des artères impose $N_s > R_i(t) + 2$, empêchant tout exploitant d'installer des traceurs GPS, de facturer l'accessibilité ou d'assécher le débit écologique (`SCHEMA_VIOLATION_TRANSIT_SURVEILLANCE_OR_EXCLUSION` / `SCHEMA_VIOLATION_ARTERY_WEIR_OR_COLDCHAIN`).
+
+### 5.4 Preuves entières `v3.6` ***Xénia*** (planchers vitaux, droit d'auteur et stérilité douanière)
+
+Tout départ intermunicipal (`Horizons: Towns`) ou transnational (`Horizons: Earth`) ***Xénia*** (`LENS-BETA-XENIA`) vérifie simultanément six invariants en entiers signés 64 bits :
+
+$$D_{\text{larder}} \ge 90\,\mathrm{j}, \qquad \text{SoC}_{\text{lifeline}} \ge 3000\,\mathrm{bp}, \qquad Q_{\text{weir}} \ge 8000\,\mathrm{bp}, \qquad T_{\text{crew}} \le 900\,\mathrm{min/sem}$$
+
+$$P_{\text{R0\_PII}} = 0\,\mathrm{o}, \qquad C_{\text{copyright\_contraband}} = 0$$
+
+* **Vérification numérique :** Un catamaran côtier `Horizons: Earth` appareille avec $D_{\text{larder}} = 105 \ge 90\,\mathrm{j}$, $\text{SoC}_{\text{lifeline}} = 4800 \ge 3000\,\mathrm{bp}$, $Q_{\text{weir}} = 8500 \ge 8000\,\mathrm{bp}$, rotation $T_{\text{crew}} = 720 \le 900\,\mathrm{min/sem}$, lecteur `DTN` stérile $P_{\text{R0\_PII}} = 0\,\mathrm{o}$ et $C_{\text{copyright\_contraband}} = 0$ (`VALIDE`). Tout écart sur les planchers locaux, manifestes `Epsilon`, transfert de PII `R0` (*Loi 25* / `LGPD`) ou fichier propriétaire contrefait bloque le départ (`ERR_XENIA_*`).
