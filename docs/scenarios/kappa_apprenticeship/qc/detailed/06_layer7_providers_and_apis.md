@@ -100,3 +100,8 @@ Au Québec, le Scénario Kappa relie la maîtrise *Guildmark* sans dette directe
 1. **Déclencheur :** Une proposition tente d'instaurer des frais de formation (`tuitionAndApprenticeshipDebtBcc > 0`) ou de synchroniser les courbes BKT personnelles vers un serveur analytique central (`r0BktWorkbookLocalOnly == false`).
 2. **Action automatisée :** La validation SHACL (`kappa:DebtFreeGuildmarkAndWorkshopSafetyShape`) bloque immédiatement la transaction avec `SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE`.
 3. **Résolution :** L'apprentissage demeure strictement sans dette (`0 BCC`) et chaque apprenant conserve la garde locale souveraine de ses essais et progrès en `R0`.
+
+### `APPR-07` — Pont Transfrontalier *Guildmark* `BBS+` via ***Épistémè*** (`Iota + Kappa` $\to$ ***Technè***, `v3.6`)
+1. **Déclencheur :** Un intendant déménage entre provinces ou pays (`R3`–`R6`) avec un *Guildmark* `T2`/`T3` et souhaite rejoindre un atelier frère ou un métier réglementé Couche 7.
+2. **Action automatisée :** ***Épistémè*** (`/l6/iota/episteme`) vérifie la preuve `BBS+` avec `0 B` de PII *Loi 25* et `0 BCC` de frais (préservant *Guildmark* : `existingInquiryAndCraftLensesPreserved == true`), accorde la confiance interne immédiate, bloque toute usurpation de permis d'État (`l7StatutoryLicenseImpersonationBanned == true`) et exporte un portfolio vérifiable vers ***Technè*** / *Épsilon* (`RAC` *CÉGEP* / `CCQ` / `OIQ`).
+3. **Résolution :** Zéro déqualification migratoire dans le Collectif et équivalence statutaire 100 % licite en Couche 7.

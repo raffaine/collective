@@ -91,3 +91,14 @@ Operating in Québec under `Scenario Epsilon` (*Aegis* carapace), `Scenario Iota
 | **`LAB-04`** | **Parent or Steward Demands a Teen's Private *Socratic Tutor* Transcript** | Layer 4 enforces `studentQueryR0PrivateVerified == true` and `zeroNodeOrPeerTranscriptPersistenceVerified == true` (*Wayfinder* developmental `R0` boundary). Because transcripts exist only in volatile session RAM and vanish on close, zero surveillance record exists to surrender. |
 | **`LAB-05`** | **Attempt to Archive Living Person's Tier-2 Letters or Diaries to Tier-3 Without Consent** | Second-Layer Consent gate (`secondLayerConsentAndReviewBeforePromotionRequired == true`) blocks archival printing. If the living author or a *Hearthstone* living will invokes destruction, the papers enter the unobserved Blind Hydropulper (`<= 60 s`) and return cleanly as anonymous Tier-1 slurry. |
 | **`LAB-06`** | **External Corporation Attempts to Patent Community Botanical or Tool Discovery** | `AncestralBiopiracyAirGapVaultIntent` keeps sacred Indigenous lineages strictly air-gapped while `col-commonsd` publishes zero-knowledge cryptographic `Prior Art` timestamps (`Planetary Lighthouse` / `SISGEN` / `OPIC` / `INPI`), invalidating patent novelty claims worldwide. |
+
+---
+
+## 8. `v3.6` ***Episteme*** (`Iota + Kappa`) Cross-Border `Prior Art`, `SISGEN` & Portable *Guildmark* Runbooks (`EPI-01`..`EPI-04`)
+
+| Runbook | Cross-Border Trigger (`R3`–`R6`) | Deterministic ***Episteme*** Action |
+| :--- | :--- | :--- |
+| **`EPI-01`** | **Multi-Bioregion Null Result Contradicts Trendy Agronomy Claim** | Equal-weight null-result publication (`negativeResultsPublishedOpenly == true`) across `N >= 3` nodes (`<= 50 bp` drift) prevents sister watersheds from repeating costly failed trials. |
+| **`EPI-02`** | **Open-Science Researcher Attempts to Publish `BIOME-12` Ancestral Plant Compound Without `FPIC`** | Hard-blocked by `ERR_EPISTEME_BIOPIRACY_FPIC_SISGEN_REQUIRED`; open science never overrides `BIOME-12` `FPIC` or Brazil `SISGEN` (`Lei 13.123/2015`) / Nagoya Protocol ABS sovereignty. |
+| **`EPI-03`** | **Migrating Electrician / Paramedic Brings Portable `BBS+` *Guildmark* Across Countries** | Grants immediate internal sister-node guild recognition with `0 B` `R0` PII and `0 BCC` fee while blocking Layer 7 state-license impersonation (`l7StatutoryLicenseImpersonationBanned == true`) and exporting a verifiable bench-hours portfolio directly to ***Techne*** / *Epsilon* (`RAC` / `CCQ` / `CREA` / `Revalida`). |
+| **`EPI-04`** | **Proposal Tries to Fold *Socratic Tutor* or *Lab Notebook* Into a Monolithic Cross-Border Portal** | Rejected by `ERR_EPISTEME_EXISTING_LENSES_PRESERVATION_REQUIRED`; existing local inquiry and craft lenses remain sovereign and intact. |

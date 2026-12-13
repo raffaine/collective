@@ -91,3 +91,14 @@ Ao operar no Québec sob o `Scenario Epsilon` (carapaça *Aegis*), o `Scenario I
 | **`LAB-04`** | **Pai, Mãe ou Zelador Exige Transcrição Privada do *Socratic Tutor* de um Adolescente** | A Camada 4 impõe `studentQueryR0PrivateVerified == true` e `zeroNodeOrPeerTranscriptPersistenceVerified == true` (fronteira `R0` de desenvolvimento do *Wayfinder*). Como as consultas existem apenas em RAM volátil e somem ao encerrar, não há histórico para entregar. |
 | **`LAB-05`** | **Tentativa de Arquivar Cartas ou Diários Camada 2 em Camada 3 sem Consentimento** | O portão de Consentimento em Segunda Camada (`secondLayerConsentAndReviewBeforePromotionRequired == true`) bloqueia a impressão arquivística. Se o autor vivo ou o testamento vital *Hearthstone* acionar destruição, os papéis entram no Hidropulper Cego (`<= 60 s`) e retornam limpos como polpa anônima de Camada 1. |
 | **`LAB-06`** | **Empresa Externa Tenta Patentear Descoberta Botânica ou Ferramenta Comunitária** | `AncestralBiopiracyAirGapVaultIntent` mantém linhagens ancestrais estritamente *air-gapped* enquanto `col-commonsd` emite provas criptográficas de *Prior Art* (`Planetary Lighthouse` / `SISGEN` / `INPI Art. 11` / `OPIC`), invalidando reivindicações de novidade patenteária. |
+
+---
+
+## 8. Manuais `v3.6` da ***Episteme*** (`Iota + Kappa`) — `Prior Art`, `SISGEN` e *Guildmark* Portátil (`EPI-01`..`EPI-04`)
+
+| Manual | Gatilho Transfronteiriço (`R3`–`R6`) | Ação Determinística da ***Episteme*** |
+| :--- | :--- | :--- |
+| **`EPI-01`** | **Resultado Nulo Multibiorregional Contradiz Técnica Agronômica da Moda** | Publicação igualitária de resultados nulos (`negativeResultsPublishedOpenly == true`) em `N >= 3` nós (`<= 50 bp` de deriva) impede que bacias irmãs repitam fracassos custosos. |
+| **`EPI-02`** | **Pesquisador Tenta Publicar Composto Botânico Ancestral (`BIOME-12`) Sem `CLPI`** | Bloqueado por `ERR_EPISTEME_BIOPIRACY_FPIC_SISGEN_REQUIRED`; ciência aberta nunca sobrepõe `CLPI`/`FPIC`, `SISGEN` (`Lei 13.123/2015`) ou Protocolo de Nagoia. |
+| **`EPI-03`** | **Eletricista ou Paramédico Migrante Apresenta *Guildmark* `BBS+` em Outro País** | Reconhecimento interno imediato com `0 B` de PII `R0` e `0 BCC` de taxa, bloqueando usurpação de registro estatal (`l7StatutoryLicenseImpersonationBanned == true`) e exportando portfólio verificável à ***Tékhne*** / *Épsilon* (`CREA`/`Revalida`/`CCQ`/`RAC`). |
+| **`EPI-04`** | **Proposta Tenta Absorver o *Socratic Tutor* ou *Caderno Lab* em Portal Único** | Rejeitada por `ERR_EPISTEME_EXISTING_LENSES_PRESERVATION_REQUIRED`; as lentes locais de investigação científica e ofício permanecem soberanas e intactas. |

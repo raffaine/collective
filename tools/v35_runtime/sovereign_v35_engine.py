@@ -1579,5 +1579,77 @@ def validate_techne_production_guild_and_l7_labor(
     }
 
 
+def validate_episteme_cross_border_science_and_guildmark(
+    existing_inquiry_and_craft_lenses_preserved: bool,
+    direct_inquiry_or_teaching_replacement_attempted: bool,
+    independent_replication_node_count: int,
+    metrology_calibration_drift_bp: int,
+    negative_results_published_openly: bool,
+    defensive_prior_art_timestamped: bool,
+    patent_enclosure_attempted: bool,
+    fpic_and_sisgen_biopiracy_shield_verified: bool,
+    dual_use_or_restricted_tech_attempted: bool,
+    bbs_plus_zk_selective_disclosure_verified: bool,
+    cross_border_credential_r0_pii_bytes: int,
+    credential_rent_or_tuition_fee_bcc: int,
+    l7_statutory_license_impersonation_attempted: bool,
+    l7_prior_learning_bridge_export_enabled: bool,
+    export_control_honest_residual_flag: bool = True,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Iota + Kappa Episteme
+    (`LENS-IOTA-EPISTEME`, `/l6/iota/episteme`):
+    - Strictly preserves existing scientific inquiry & craft lenses (Lab Notebook, Replication
+      Workbench, Socratic Tutor, Almanac, Guildmark); never replaces or erases them.
+    - Cross-border R3-R6 science requires N >= 3 independent replications, <= 50 bp metrology
+      drift, equal null-result publication, defensive Prior Art, BIOME-12 FPIC/SISGEN
+      anti-biopiracy shielding, and dual-use refusal.
+    - Portable BBS+ Guildmark proofs carry 0 B R0 PII & 0 BCC rent, never impersonate Layer 7
+      state licenses, and export verifiable prior-learning portfolios directly to Techne/Epsilon.
+    """
+    for name, val in [
+        ("independent_replication_node_count", independent_replication_node_count),
+        ("metrology_calibration_drift_bp", metrology_calibration_drift_bp),
+        ("cross_border_credential_r0_pii_bytes", cross_border_credential_r0_pii_bytes),
+        ("credential_rent_or_tuition_fee_bcc", credential_rent_or_tuition_fee_bcc),
+    ]:
+        checked_i64(val, name)
+
+    if not existing_inquiry_and_craft_lenses_preserved or direct_inquiry_or_teaching_replacement_attempted:
+        raise SovereignInvariantError("ERR_EPISTEME_EXISTING_LENSES_PRESERVATION_REQUIRED")
+    if independent_replication_node_count < 3:
+        raise SovereignInvariantError("ERR_EPISTEME_REPLICATION_QUORUM_INSUFFICIENT")
+    if metrology_calibration_drift_bp < 0 or metrology_calibration_drift_bp > 50:
+        raise SovereignInvariantError("ERR_EPISTEME_METROLOGY_DRIFT_EXCEEDED")
+    if not negative_results_published_openly:
+        raise SovereignInvariantError("ERR_EPISTEME_NULL_RESULT_PARITY_REQUIRED")
+    if not defensive_prior_art_timestamped or patent_enclosure_attempted:
+        raise SovereignInvariantError("ERR_EPISTEME_PRIOR_ART_AND_ANTI_PATENT_REQUIRED")
+    if not fpic_and_sisgen_biopiracy_shield_verified:
+        raise SovereignInvariantError("ERR_EPISTEME_BIOPIRACY_FPIC_SISGEN_REQUIRED")
+    if dual_use_or_restricted_tech_attempted:
+        raise SovereignInvariantError("ERR_EPISTEME_DUAL_USE_REFUSAL_TRIGGERED")
+    if not bbs_plus_zk_selective_disclosure_verified or cross_border_credential_r0_pii_bytes != 0:
+        raise SovereignInvariantError("ERR_EPISTEME_CREDENTIAL_PII_LEAK")
+    if credential_rent_or_tuition_fee_bcc != 0:
+        raise SovereignInvariantError("ERR_EPISTEME_TUITION_OR_CREDENTIAL_RENT_BANNED")
+    if l7_statutory_license_impersonation_attempted or not l7_prior_learning_bridge_export_enabled:
+        raise SovereignInvariantError("ERR_EPISTEME_L7_LICENSE_IMPERSONATION_BANNED")
+    if not export_control_honest_residual_flag:
+        raise SovereignInvariantError("ERR_EPISTEME_HONEST_EXPORT_CONTROL_RESIDUAL_REQUIRED")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-IOTA-EPISTEME",
+        "consoleRoute": "/l6/iota/episteme",
+        "existingInquiryAndCraftLensesPreserved": True,
+        "independentReplicationNodeCount": independent_replication_node_count,
+        "metrologyCalibrationDriftBp": metrology_calibration_drift_bp,
+        "crossBorderCredentialR0PiiBytes": 0,
+        "credentialRentOrTuitionFeeBcc": 0,
+    }
+
+
+
 
 

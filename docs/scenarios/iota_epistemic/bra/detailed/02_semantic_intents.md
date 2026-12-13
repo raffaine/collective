@@ -606,3 +606,71 @@ Emitida para verificar a fronteira volátil `R0` de uma sessão do *Socratic Tut
   "issuedEpochSec": 1796952300
 }
 ```
+
+---
+
+## 5. Intenções `v3.6` da ***Episteme*** (`Iota + Kappa`) — Ponte Transfronteiriça (`LENS-IOTA-EPISTEME`, `/l6/iota/episteme`)
+
+### 5.1 `EpistemeCrossBorderReplicationAndPriorArtIntent` (`@vocab: null`, Zero Floats)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "iota": "https://w3id.org/collective/v1/iota#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "iota:intentId",
+    "intentType": "iota:intentType",
+    "lensId": "iota:lensId",
+    "upstreamSourceLens": "iota:upstreamSourceLens",
+    "existingInquiryAndCraftLensesPreserved": { "@id": "iota:existingInquiryAndCraftLensesPreserved", "@type": "xsd:boolean" },
+    "independentReplicationNodeCount": { "@id": "iota:independentReplicationNodeCount", "@type": "xsd:integer" },
+    "metrologyCalibrationDriftMaxBp": { "@id": "iota:metrologyCalibrationDriftMaxBp", "@type": "xsd:integer" },
+    "negativeResultsPublishedOpenly": { "@id": "iota:negativeResultsPublishedOpenly", "@type": "xsd:boolean" },
+    "defensivePriorArtTimestamped": { "@id": "iota:defensivePriorArtTimestamped", "@type": "xsd:boolean" },
+    "fpicAndSisgenBiopiracyShieldVerified": { "@id": "iota:fpicAndSisgenBiopiracyShieldVerified", "@type": "xsd:boolean" },
+    "dualUseWeaponsOrRestrictedTechBanned": { "@id": "iota:dualUseWeaponsOrRestrictedTechBanned", "@type": "xsd:boolean" }
+  },
+  "intentId": "urn:uuid:c9360310-9d34-4e1c-b301-990011223311",
+  "intentType": "EpistemeCrossBorderReplicationAndPriorArtIntent",
+  "lensId": "LENS-IOTA-EPISTEME",
+  "upstreamSourceLens": "EPISTEMIC_LAB_NOTEBOOK_AND_REPLICATION_WORKBENCH",
+  "existingInquiryAndCraftLensesPreserved": true,
+  "independentReplicationNodeCount": 3,
+  "metrologyCalibrationDriftMaxBp": 25,
+  "negativeResultsPublishedOpenly": true,
+  "defensivePriorArtTimestamped": true,
+  "fpicAndSisgenBiopiracyShieldVerified": true,
+  "dualUseWeaponsOrRestrictedTechBanned": true
+}
+```
+
+### 5.2 `EpistemePortableGuildmarkAndTechneBridgeIntent` (`@vocab: null`, Zero Floats)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "iota": "https://w3id.org/collective/v1/iota#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "iota:intentId",
+    "intentType": "iota:intentType",
+    "lensId": "iota:lensId",
+    "upstreamCredentialLens": "iota:upstreamCredentialLens",
+    "downstreamLaborBridgeLens": "iota:downstreamLaborBridgeLens",
+    "bbsPlusZeroKnowledgeSelectiveDisclosureVerified": { "@id": "iota:bbsPlusZeroKnowledgeSelectiveDisclosureVerified", "@type": "xsd:boolean" },
+    "crossBorderCredentialR0PiiBytes": { "@id": "iota:crossBorderCredentialR0PiiBytes", "@type": "xsd:integer" },
+    "credentialRentOrTuitionFeeBcc": { "@id": "iota:credentialRentOrTuitionFeeBcc", "@type": "xsd:integer" },
+    "l7StatutoryLicenseImpersonationBanned": { "@id": "iota:l7StatutoryLicenseImpersonationBanned", "@type": "xsd:boolean" },
+    "l7PriorLearningBridgeExportEnabled": { "@id": "iota:l7PriorLearningBridgeExportEnabled", "@type": "xsd:boolean" }
+  },
+  "intentId": "urn:uuid:c9360310-9d34-4e1c-b302-990011223312",
+  "intentType": "EpistemePortableGuildmarkAndTechneBridgeIntent",
+  "lensId": "LENS-IOTA-EPISTEME",
+  "upstreamCredentialLens": "LENS-KAPPA-GUILDMARK",
+  "downstreamLaborBridgeLens": "LENS-PI-TECHNE",
+  "bbsPlusZeroKnowledgeSelectiveDisclosureVerified": true,
+  "crossBorderCredentialR0PiiBytes": 0,
+  "credentialRentOrTuitionFeeBcc": 0,
+  "l7StatutoryLicenseImpersonationBanned": true,
+  "l7PriorLearningBridgeExportEnabled": true
+}
+```

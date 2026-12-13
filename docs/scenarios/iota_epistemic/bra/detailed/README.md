@@ -55,3 +55,15 @@ O Cenário Iota (`SCN-IOTA-EPISTEMIC`) é a espinha dorsal científica, metroló
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Prova inteira 64 bits de deriva metrológica (`<= 50 bp`), ponderação de paridade nula $N \ge 3$ (`10.000 bp`) e invariantes de Consentimento em Segunda Camada / não-persistência `R0` |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `IotaMetrologyReplicationAndThreeTierPaperProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | BOM de Hardware Estágio I Laboratório/Alexandria/Encadernação, Carapaça do Québec (`FR-CA`) `LIP`/`DEM`/`BAnQ`/`CNRC`/`Loi 25`/`OPIC`/`FPIC` e 6 Runbooks (`LAB-01`..`LAB-06`) |
+
+---
+
+## 4. Adição da Lente `v3.6`: ***Episteme*** (`Iota + Kappa`) — Ponte Transfronteiriça `R3`–`R6` de Replicação, Antibiopirataria e *Guildmark* Portátil (`/l6/iota/episteme`)
+
+Preservando integralmente todas as lentes existentes de exploração científica e ofício (*Caderno de Laboratório*, *Bancada de Replicação*, ***Socratic Tutor***, ***Almanac*** e ***Guildmark*** — `existingInquiryAndCraftLensesPreserved == true`), os seis módulos adicionam a ponte transfronteiriça **`v3.6` *Episteme*** (`LENS-IOTA-EPISTEME`):
+* **Módulo 01:** `EpistemeCrossBorderScienceAndGuildmarkLedgerV50` no Livro-Contábil + contrato W3C `SHACL` fechado [shacl_iota_episteme_v36.jsonld](../../../../../core/6_intent/shacl/shacl_iota_episteme_v36.jsonld).
+* **Módulo 02:** Intenções inteiras `@vocab: null` `EpistemeCrossBorderReplicationAndPriorArtIntent` e `EpistemePortableGuildmarkAndTechneBridgeIntent`.
+* **Módulo 03:** Console E-Ink/HTML5 offline ***Episteme*** (`/l6/iota/episteme`) exibindo entrada vinda das lentes existentes.
+* **Módulo 04:** Teorema de Não Apagamento de Lentes, Replicação `N >= 3` / Antibiopirataria e Prova de Reconhecimento em Duas Camadas (*Guildmark* $\to$ *Tékhne*).
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `IotaKappaEpistemeCrossBorderBridgeProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Matriz transfronteiriça de `Prior Art` / `SISGEN` / Nagoia / Controle de Exportação / Revalidação (`EPI-01`..`EPI-04`).

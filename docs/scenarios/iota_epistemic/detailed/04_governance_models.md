@@ -98,3 +98,16 @@ Let $\mathcal{Q}(R_0)$ be a learner's private *Socratic Tutor* inquiry stream (i
 $$\text{Persist}_{R_1..R_5}(\mathcal{Q}(R_0)) = \emptyset \quad \wedge \quad \text{Promote}(\mathcal{P}_2 \to \mathcal{P}_3) \implies \text{SecondLayerConsent}(\text{Authors} \cup \text{Subjects}) = \text{true}$$
 
 Any attempt by a parent, steward, or assembly to read `R0` Socratic logs or promote Tier-2 personal papers without active Second-Layer Consent triggers an immediate Layer 4 rejection (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`, see `LAB-04` and `LAB-05`).
+
+---
+
+## 6. `v3.6` ***Episteme*** Non-Erasure, Cross-Border Anti-Biopiracy & Two-Layer Credential Recognition Theorems
+
+1. **Lens Non-Erasure & Scope Separation Theorem:**
+   ***Episteme*** (`LENS-IOTA-EPISTEME`) holds zero authority to supersede or merge local inquiry, pedagogy, wet-lab notebooks, or mentorship lenses (*Epistemic Lab Notebook*, *Replication Workbench*, ***Socratic Tutor***, ***Almanac***, ***Guildmark***): `existingInquiryAndCraftLensesPreserved == true` and `directInquiryOrTeachingReplacementBanned == true`.
+2. **Cross-Border Replication & Anti-Biopiracy Theorem (`R3`–`R6`):**
+   Empirical knowledge crosses `R3`–`R6` borders into shared regional/planetary blueprints iff:
+   $$N_{\mathrm{rep}} \ge 3 \;\wedge\; \delta_{\mathrm{drift,bp}} \le 50 \;\wedge\; \text{NullParity} = \text{true} \;\wedge\; \text{PriorArt} = \text{true} \;\wedge\; \text{FPIC/SISGEN} = \text{true} \;\wedge\; \text{DualUse} = \text{false}$$
+   guaranteeing that open science blocks corporate patent enclosure without ever leaking `BIOME-12` ancestral biodiversity knowledge or weaponizable dual-use blueprints.
+3. **Honest Two-Layer Credential Portability Theorem (`Kappa` $\to$ `Episteme` $\to$ `Techne`/`Epsilon`):**
+   A zero-PII (`0 B`), zero-rent (`0 BCC`) `BBS+` *Guildmark* grants immediate internal Collective guild recognition across borders while **never** claiming Layer 7 statutory licensure (`l7StatutoryLicenseImpersonationBanned == true`); instead, it emits a cryptographically verifiable prior-learning & bench-hours portfolio directly into **`Pi + Epsilon` *Techne*** (`l7PriorLearningBridgeExportEnabled == true`) for lawful statutory revalidation.

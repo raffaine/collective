@@ -4,6 +4,15 @@ This log records why architectural changes were made across versions of `SCN-IOT
 
 ---
 
+## `v3.6` (2026-12-13) — ***Episteme*** (*Épistémè*, `/l6/iota/episteme`) Cross-Border `R3`–`R6` Open-Science Replication, Anti-Biopiracy `Prior Art`/`SISGEN` & Portable `BBS+` *Guildmark* Bridge (`Iota + Kappa`)
+* **What Changed:** Added the **`v3.6` *Episteme*** Lens (`LENS-IOTA-EPISTEME`, `/l6/iota/episteme`) across all tri-locale `Scenario Iota` files (`25` files), paired `Scenario Kappa` cross-border *Guildmark* portability anchors (`7` tri-locale files), `docs/horizons_scenarios/iota_epistemic/` + `kappa_apprenticeship/` (`6` files), Master Indices (`3` files), closed-world SHACL (`core/6_intent/shacl/shacl_iota_episteme_v36.jsonld`), zero-float validator (`validate_episteme_cross_border_science_and_guildmark`), and `4` executable unit tests (`73/73` passing).
+* **Key Architectural Invariants Locked in `v3.6`:**
+  1. **Strict Non-Erasure of Existing Inquiry & Craft Lenses:** *Episteme* operates strictly as the cross-border `R3`–`R6` federation, prior-art, and credential-portability bridge (`existingInquiryAndCraftLensesPreserved == true`, `directInquiryOrTeachingReplacementBanned == true`)—never replacing or absorbing *Pre-Registered Epistemic Lab Notebook*, *Replication Workbench*, ***Socratic Tutor***, ***Almanac***, or ***Guildmark***.
+  2. **Multi-Bioregion `N >= 3` Replication, Defensive `Prior Art` & `BIOME-12` `FPIC`/`SISGEN` Anti-Biopiracy:** Enforces `independentReplicationNodeCount >= 3`, `metrologyCalibrationDriftMaxBp <= 50`, equal null-result publication (`negativeResultsPublishedOpenly == true`), cryptographic defensive `Prior Art` (`patentEnclosureOfCommonsBanned == true`), strict `BIOME-12` `FPIC`/`SISGEN`/Nagoya anti-biopiracy shielding (`fpicAndSisgenBiopiracyShieldVerified == true`), dual-use refusal (`dualUseWeaponsOrRestrictedTechBanned == true`), and honest Tier-2 export-control flagging (`exportControlHonestResidualFlag == true`).
+  3. **Portable Zero-PII `BBS+` *Guildmark* Credentials (`Kappa` $\leftrightarrow$ *Techne*/*Epsilon*):** Carries `0 B` `R0` PII and `0 BCC` rent/tuition across borders, granting instant internal guild recognition while banning Layer 7 statutory license impersonation (`l7StatutoryLicenseImpersonationBanned == true`) and exporting verifiable prior-learning portfolios directly into ***Techne*** / *Epsilon* (`l7PriorLearningBridgeExportEnabled == true`).
+
+---
+
 ## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Closed-World Metrology, Socratic Tutor Privacy & Three-Tier Paper Specs
 * **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `iota_epistemic` documents.
 * **Key Architectural Additions Recorded in `v3.5`:**

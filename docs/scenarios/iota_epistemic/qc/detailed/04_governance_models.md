@@ -99,3 +99,16 @@ Soit $\mathcal{Q}(R_0)$ le flux privé de questions d'un apprenant dans *Socrati
 $$\text{Persist}_{R_1..R_5}(\mathcal{Q}(R_0)) = \emptyset \quad \wedge \quad \text{Promote}(\mathcal{P}_2 \to \mathcal{P}_3) \implies \text{SecondLayerConsent}(\text{Authors} \cup \text{Subjects}) = \text{true}$$
 
 Toute tentative d'un parent, intendant ou assemblée de lire des journaux socratiques `R0` ou de promouvoir des papiers personnels Niveau 2 sans Consentement actif de Deuxième Couche déclenche un rejet immédiat en Couche 4 (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`, voir `LAB-04` et `LAB-05`).
+
+---
+
+## 6. Théorèmes `v3.6` d'***Épistémè*** — Non-Effacement des Lentilles, Anti-Biopiraterie et Reconnaissance à Deux Niveaux
+
+1. **Théorème de Non-Effacement des Lentilles d'Enquête et de Métier :**
+   ***Épistémè*** (`LENS-IOTA-EPISTEME`) n'a aucune autorité pour remplacer ou fusionner le *Cahier Labo*, l'*Établi de Réplication*, ***Socratic Tutor***, ***Almanac*** ou ***Guildmark*** : `existingInquiryAndCraftLensesPreserved == true` et `directInquiryOrTeachingReplacementBanned == true`.
+2. **Théorème Transfrontalier de Réplication et Anti-Biopiraterie (`R3`–`R6`) :**
+   Un savoir empirique franchit `R3`–`R6` vers les communs partagés ssi :
+   $$N_{\mathrm{rep}} \ge 3 \;\wedge\; \delta_{\mathrm{d\acute{e}rive,bp}} \le 50 \;\wedge\; \text{Parit\acute{e}Nulle} = \text{true} \;\wedge\; \text{PriorArt} = \text{true} \;\wedge\; \text{CLPE/SISGEN} = \text{true} \;\wedge\; \text{DoubleUsage} = \text{false}$$
+   empêchant l'accaparement par brevet sans jamais exposer les savoirs ancestraux (`BIOME-12`) ni de plans armables.
+3. **Théorème de Portabilité Honnête à Deux Niveaux (`Kappa` $\to$ `Épistémè` $\to$ `Technè`/`Épsilon`) :**
+   Un *Guildmark* `BBS+` (`0 B` PII *Loi 25*, `0 BCC` frais) confère une reconnaissance interne immédiate entre nœuds frères sans **jamais** prétendre valoir permis statutaire Couche 7 (`l7StatutoryLicenseImpersonationBanned == true`) ; il exporte un portfolio vérifiable d'acquis directement vers **`Pi + Epsilon` *Technè*** (`l7PriorLearningBridgeExportEnabled == true`) pour `RAC` *CÉGEP*, `CCQ` et `OIQ`.

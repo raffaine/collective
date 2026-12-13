@@ -92,3 +92,14 @@ Lorsqu'il opère au Québec sous le `Scenario Epsilon` (carapace *Aegis*), le `S
 | **`LAB-04`** | **Parent ou Intendant Réclame la Transcription *Socratic Tutor* d'un Adolescent** | La Couche 4 applique `studentQueryR0PrivateVerified == true` et `zeroNodeOrPeerTranscriptPersistenceVerified == true` (frontière `R0` développementale *Wayfinder*). Les requêtes n'existant qu'en RAM volatile, aucune archive de surveillance n'existe à remettre. |
 | **`LAB-05`** | **Tentative d'Archiver des Lettres ou Journaux Niveau 2 en Niveau 3 Sans Consentement** | La porte de Consentement de Deuxième Couche (`secondLayerConsentAndReviewBeforePromotionRequired == true`) bloque l'impression archivistique. Si l'auteur vivant ou le testament *Hearthstone* demande la destruction, les pages passent au Pulpeur Aveugle (`<= 60 s`) et redeviennent pâte anonyme Niveau 1. |
 | **`LAB-06`** | **Entreprise Externe Tente de Breveter une Découverte Botanique ou un Outil Communautaire** | `AncestralBiopiracyAirGapVaultIntent` garde les lignées sacrées strictement hors réseau pendant que `col-commonsd` publie des horodatages cryptographiques d'antériorité à divulgation nulle (`Planetary Lighthouse` / `OPIC` / `SISGEN`), invalidant toute nouveauté brevetable. |
+
+---
+
+## 8. Guides `v3.6` d'***Épistémè*** (`Iota + Kappa`) — `Prior Art`, `SISGEN` et *Guildmark* Portatif (`EPI-01`..`EPI-04`)
+
+| Guide | Déclencheur Transfrontalier (`R3`–`R6`) | Action Déterministe d'***Épistémè*** |
+| :--- | :--- | :--- |
+| **`EPI-01`** | **Un Résultat Nul Multi-Biorégions Contredit une Méthode Agronomique Populaire** | Publication à parité égale des résultats nuls (`negativeResultsPublishedOpenly == true`) sur `N >= 3` nœuds (`<= 50 bp` dérive) évitant aux bassins frères de répéter des échecs coûteux. |
+| **`EPI-02`** | **Un Chercheur Tente de Publier un Composé Botanique Ancestral (`BIOME-12`) Sans `CLPE`** | Bloqué par `ERR_EPISTEME_BIOPIRACY_FPIC_SISGEN_REQUIRED` ; la science ouverte ne supplante jamais `CLPE`/`FPIC`, `SISGEN` (`Lei 13.123/2015`) ni le Protocole de Nagoya. |
+| **`EPI-03`** | **Électricien ou Paramédic Migrant Présente son *Guildmark* `BBS+` au Québec** | Reconnaissance interne immédiate (`0 B` PII *Loi 25*, `0 BCC` frais) tout en bloquant l'usurpation de permis étatique (`l7StatutoryLicenseImpersonationBanned == true`) et en exportant le portfolio vérifiable vers ***Technè*** / *Épsilon* (`RAC` *CÉGEP*, `CCQ`, `OIQ`). |
+| **`EPI-04`** | **Une Proposition Tente d'Absorber *Socratic Tutor* ou le *Cahier Labo* dans un Portail Unique** | Rejetée par `ERR_EPISTEME_EXISTING_LENSES_PRESERVATION_REQUIRED` ; les lentilles locales d'enquête scientifique et de métier restent intactes. |

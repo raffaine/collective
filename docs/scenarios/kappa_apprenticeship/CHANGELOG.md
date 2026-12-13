@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-KAP
 
 ---
 
+## `v3.6` (2026-12-13) — ***Episteme*** (*Épistémè*, `/l6/iota/episteme`) Paired `Iota + Kappa` Cross-Border Portable `BBS+` *Guildmark* & *Techne*/*Epsilon* Prior-Learning Bridge
+* **What Changed:** Added Section 9 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) plus Runbook `APPR-07` across `detailed/06_layer7_providers_and_apis.md` (`EN` / `bra/` / `qc/`), binding `Scenario Kappa` (***Guildmark*** preserved intact: `existingInquiryAndCraftLensesPreserved == true`) directly to **`Scenario Iota`'s `v3.6` *Episteme*** (`/l6/iota/episteme`) so zero-PII (`0 B`), zero-rent (`0 BCC`) `BBS+` *Guildmark* proofs cross `R3`–`R6` borders for instant internal sister-node recognition while banning Layer 7 state-license impersonation (`l7StatutoryLicenseImpersonationBanned == true`) and exporting verifiable prior-learning portfolios directly into **`Pi + Epsilon` *Techne*** (`l7PriorLearningBridgeExportEnabled == true`).
+
+---
+
 ## `v3.5` (2026-12-11) — Engineering Deep Dive: Debt-Free *Guildmark*, `<= 200 cm` Mentor Tether Interlock, Local `R0` Integer BKT & `3-of-3` Blind Capstone Hardening
 * **What Changed:** Completed the full tri-locale (`EN` / `PT-BR` / `FR-CA`) `v3.5` Engineering Deep Dive across all 24 `kappa_apprenticeship` files plus [docs/03_SCENARIOS.md](../../03_SCENARIOS.md) and [docs/SCENARIO_BIOMES.md](../../SCENARIO_BIOMES.md), completing **Wave C (`4/4` = 100%)**:
   1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §6):** Added `DebtFreeGuildmarkAndBktLedgerV50`, `SocraticBridgeAndWorkshopSafetyLedgerV50`, and `kappa:DebtFreeGuildmarkAndWorkshopSafetyShape`, locking `tuitionAndApprenticeshipDebtBcc == 0`, `tuitionAndMentorshipFeeBcc == 0`, `mentorShadowTetherMaxCm <= 200`, `capstonePeerJuryMinCount >= 3`, `zkpCredentialUnlinkable == true`, `r0BktWorkbookLocalOnly == true`, `commercialCredentialGatekeepingBanned == true`, `coldStartMentorCoSignEnabled == true`, `exWorkerZeroShameRetrainingSupported == true`, `socraticInquiryNoAnswerSpoiling == true`, `openSourceModelPreferred == true`, `trainingBayMaxAcousticCb <= 7500`, `hardwareInterlockShutdownMaxMs <= 50`, and `l7ColdBootEpistemicDiscountBp <= 5000`.

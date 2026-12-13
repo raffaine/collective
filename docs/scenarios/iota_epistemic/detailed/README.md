@@ -55,3 +55,15 @@ Scenario Iota (`SCN-IOTA-EPISTEMIC`) is the scientific, metrological, pedagogica
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer metrology drift proof (`<= 50 bp`), $N \ge 3$ null-result parity weighting (`10,000 bp`), and Second-Layer Consent / `R0` non-persistence invariants |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `IotaMetrologyReplicationAndThreeTierPaperProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Stage I Lab/Alexandria/Bindery Hardware BOM, Québec (`FR-CA`) `LIP`/`DEM`/`BAnQ`/`CNRC`/`Loi 25`/`OPIC`/`FPIC` Carapace, and 6 Field Runbooks (`LAB-01`..`LAB-06`) |
+
+---
+
+## 4. `v3.6` Lens Addition: ***Episteme*** (`Iota + Kappa`) Cross-Border `R3`–`R6` Replication, Anti-Biopiracy & Portable *Guildmark* Bridge (`/l6/iota/episteme`)
+
+Preserving every existing scientific inquiry and craft lens (*Epistemic Lab Notebook*, *Replication Workbench*, ***Socratic Tutor***, ***Almanac***, and ***Guildmark*** — `existingInquiryAndCraftLensesPreserved == true`), all six modules add the **`v3.6` *Episteme*** (`LENS-IOTA-EPISTEME`) cross-border bridge:
+* **Module 01:** `EpistemeCrossBorderScienceAndGuildmarkLedgerV50` + closed W3C `SHACL` contract [shacl_iota_episteme_v36.jsonld](../../../../core/6_intent/shacl/shacl_iota_episteme_v36.jsonld).
+* **Module 02:** Zero-float `@vocab: null` `EpistemeCrossBorderReplicationAndPriorArtIntent` and `EpistemePortableGuildmarkAndTechneBridgeIntent`.
+* **Module 03:** Offline E-Ink/HTML5 ***Episteme*** Cross-Border Bridge Console (`/l6/iota/episteme`) wireframe explicitly showing upstream handoff from existing lenses.
+* **Module 04:** Non-Erasure Theorem, `N >= 3` Bioregional Replication & Anti-Biopiracy Gate, and Two-Layer *Guildmark*-to-*Techne* Recognition Proof.
+* **Module 05:** Executable BPMN 2.0 XML `IotaKappaEpistemeCrossBorderBridgeProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Cross-border `Prior Art` / `SISGEN` / Nagoya / Export-Control / Prior-Learning Equivalence Matrix (`EPI-01`..`EPI-04`).

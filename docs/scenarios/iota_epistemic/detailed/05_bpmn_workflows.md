@@ -319,3 +319,38 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 6. `v3.6` ***Episteme*** (`Iota + Kappa`) Cross-Border Bridge Workflow (`IotaKappaEpistemeCrossBorderBridgeProcess`)
+
+```mermaid
+flowchart TD
+    A["Upstream Output From Existing Lenses\n(Lab Notebook / Replication Workbench / Guildmark — Preserved Intact)"] --> B{"Non-Erasure &amp; Dual-Use / Biopiracy Gate\nExisting Lenses Intact | N >= 3 &amp; Drift <= 50 bp\nNull Parity | FPIC/SISGEN | 0 Dual-Use"}
+    B -- "Violation" --> C["Reject Cross-Border Promotion\n(ERR_EPISTEME_BIOPIRACY_FPIC_SISGEN_REQUIRED / DUAL_USE_REFUSAL_TRIGGERED)"]
+    B -- "Valid Science" --> D["Timestamp Defensive Prior Art &amp; Publish N>=3 Positive/Null Cohort\n(Patent Enclosure Blocked | Export-Control Tier-2 Flagged)"]
+    B -- "Valid Guildmark" --> E["Verify Zero-PII BBS+ Guildmark (0 B R0 PII | 0 BCC Rent)\nGrant Internal Sister-Node Trust &amp; Export Portfolio to Techne/Epsilon\n(Zero L7 Statutory License Impersonation)"]
+    D --> F["Federated R3-R6 Episteme Bridge Complete"]
+    E --> F
+```
+
+```xml
+<bpmn:process id="IotaKappaEpistemeCrossBorderBridgeProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_EpistemeBridge" name="Receive EpistemeCrossBorderReplicationAndPriorArtIntent or EpistemePortableGuildmarkAndTechneBridgeIntent"/>
+  <bpmn:serviceTask id="Task_VerifyNonErasureAndSafety" name="Verify existingInquiryAndCraftLensesPreserved == true, directInquiryOrTeachingReplacementBanned == true, dualUseWeaponsOrRestrictedTechBanned == true &amp; fpicAndSisgenBiopiracyShieldVerified == true"/>
+  <bpmn:exclusiveGateway id="Gw_EpistemePayloadKind" name="Route Cross-Border Science Replication (N &gt;= 3, Drift &lt;= 50 bp) vs. Portable Zero-PII BBS+ Guildmark?"/>
+  <bpmn:serviceTask id="Task_PublishPriorArtAndNullParity" name="Verify N &gt;= 3, Drift &lt;= 50 bp, negativeResultsPublishedOpenly == true, Timestamp Defensive Prior Art &amp; Flag Export-Control Tier-2 Residual"/>
+  <bpmn:serviceTask id="Task_VerifyBbsGuildmarkAndBridgeTechne" name="Verify BBS+ Selective Disclosure (0 B R0 PII, 0 BCC Rent), Block L7 License Impersonation &amp; Export Prior-Learning Portfolio to Techne/Epsilon"/>
+  <bpmn:endEvent id="End_EpistemeBridged" name="Cross-Border Open Science or Portable Guildmark Bridged With Existing Lenses Intact"/>
+  <bpmn:sequenceFlow id="Flow_Epi1" sourceRef="Start_EpistemeBridge" targetRef="Task_VerifyNonErasureAndSafety"/>
+  <bpmn:sequenceFlow id="Flow_Epi2" sourceRef="Task_VerifyNonErasureAndSafety" targetRef="Gw_EpistemePayloadKind"/>
+  <bpmn:sequenceFlow id="Flow_Epi3_Sci" sourceRef="Gw_EpistemePayloadKind" targetRef="Task_PublishPriorArtAndNullParity"/>
+  <bpmn:sequenceFlow id="Flow_Epi4_Cred" sourceRef="Gw_EpistemePayloadKind" targetRef="Task_VerifyBbsGuildmarkAndBridgeTechne"/>
+  <bpmn:sequenceFlow id="Flow_Epi5_EndA" sourceRef="Task_PublishPriorArtAndNullParity" targetRef="End_EpistemeBridged"/>
+  <bpmn:sequenceFlow id="Flow_Epi6_EndB" sourceRef="Task_VerifyBbsGuildmarkAndBridgeTechne" targetRef="End_EpistemeBridged"/>
+</bpmn:process>
+```

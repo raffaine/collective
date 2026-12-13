@@ -100,3 +100,8 @@ No Quebec, o Cenário Kappa conecta a maestria *Guildmark* sem dívida diretamen
 1. **Gatilho:** Uma proposta tenta cobrar taxa de curso (`tuitionAndApprenticeshipDebtBcc > 0`) ou enviar curvas BKT pessoais para servidor analítico da guilda (`r0BktWorkbookLocalOnly == false`).
 2. **Ação Automatizada:** A validação SHACL (`kappa:DebtFreeGuildmarkAndWorkshopSafetyShape`) bloqueia imediatamente o registro com `SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE`.
 3. **Resolução:** A aprendizagem permanece estritamente gratuita (`0 BCC`) e cada aprendiz conserva guarda local soberana de seus erros e progressos em `R0`.
+
+### `APPR-07` — Ponte Transfronteiriça de *Guildmark* `BBS+` via ***Episteme*** (`Iota + Kappa` $\to$ ***Tékhne***, `v3.6`)
+1. **Gatilho:** Um zelador muda de estado ou país (`R3`–`R6`) portando *Guildmark* `T2`/`T3` e deseja atuar em oficina irmã ou ofício regulado de Camada 7.
+2. **Ação Automatizada:** A ***Episteme*** (`/l6/iota/episteme`) valida a prova `BBS+` com `0 B` de PII `R0` e `0 BCC` de taxa (preservando o *Guildmark*: `existingInquiryAndCraftLensesPreserved == true`), libera confiança interna imediata, bloqueia usurpação de licença estatal (`l7StatutoryLicenseImpersonationBanned == true`) e exporta portfólio verificável para ***Tékhne*** / *Épsilon* (`CREA`/`Revalida`/`CCQ`/`RAC`).
+3. **Resolução:** Zero apagamento de competências no Coletivo e 100% de licitude na revalidação em Camada 7.

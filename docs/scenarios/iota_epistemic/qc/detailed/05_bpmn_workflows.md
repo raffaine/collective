@@ -320,3 +320,38 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 6. Flux `v3.6` d'***Épistémè*** (`Iota + Kappa`) — Pont Transfrontalier (`IotaKappaEpistemeCrossBorderBridgeProcess`)
+
+```mermaid
+flowchart TD
+    A["Sortie des Lentilles Existantes\n(Cahier Labo / Etabli de Replication / Guildmark — Intactes)"] --> B{"Portail Non-Effacement, Double Usage et Biopiraterie\nLentilles Intactes | N >= 3 &amp; Derive <= 50 bp\nParite Nulle | CLPE/SISGEN | Zero Double Usage"}
+    B -- "Violation" --> C["Rejeter Promotion Transfrontaliere\n(ERR_EPISTEME_BIOPIRACY_FPIC_SISGEN_REQUIRED / DUAL_USE_REFUSAL_TRIGGERED)"]
+    B -- "Science Valide" --> D["Horodater Prior Art Defensif et Publier Cohorte N>=3 Positive/Nulle\n(Brevet Bloque | Controle Exportation Tier-2 Signale)"]
+    B -- "Guildmark Valide" --> E["Verifier Guildmark BBS+ Zero PII (0 B PII Loi 25 | 0 BCC)\nReconnaissance Interne et Export Portfolio vers Techne/Epsilon\n(Zero Usurpation de Permis Statutaire L7)"]
+    D --> F["Pont Federe R3-R6 Episteme Termine"]
+    E --> F
+```
+
+```xml
+<bpmn:process id="IotaKappaEpistemeCrossBorderBridgeProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_EpistemeBridge" name="Recevoir EpistemeCrossBorderReplicationAndPriorArtIntent ou EpistemePortableGuildmarkAndTechneBridgeIntent"/>
+  <bpmn:serviceTask id="Task_VerifyNonErasureAndSafety" name="Verifier existingInquiryAndCraftLensesPreserved == true, directInquiryOrTeachingReplacementBanned == true, dualUseWeaponsOrRestrictedTechBanned == true et fpicAndSisgenBiopiracyShieldVerified == true"/>
+  <bpmn:exclusiveGateway id="Gw_EpistemePayloadKind" name="Aiguiller Replication Scientifique (N &gt;= 3, Derive &lt;= 50 bp) c. Guildmark BBS+ Zero PII?"/>
+  <bpmn:serviceTask id="Task_PublishPriorArtAndNullParity" name="Verifier N &gt;= 3, Derive &lt;= 50 bp, negativeResultsPublishedOpenly == true, Horodater Prior Art Defensif et Signaler Controle Exportation Tier-2"/>
+  <bpmn:serviceTask id="Task_VerifyBbsGuildmarkAndBridgeTechne" name="Verifier Divulgation Selective BBS+ (0 B PII Loi 25, 0 BCC), Bloquer Usurpation L7 et Exporter Portfolio vers Techne/Epsilon"/>
+  <bpmn:endEvent id="End_EpistemeBridged" name="Science Ouverte ou Guildmark Portatif Relies Sans Effacer les Lentilles Existantes"/>
+  <bpmn:sequenceFlow id="Flow_Epi1" sourceRef="Start_EpistemeBridge" targetRef="Task_VerifyNonErasureAndSafety"/>
+  <bpmn:sequenceFlow id="Flow_Epi2" sourceRef="Task_VerifyNonErasureAndSafety" targetRef="Gw_EpistemePayloadKind"/>
+  <bpmn:sequenceFlow id="Flow_Epi3_Sci" sourceRef="Gw_EpistemePayloadKind" targetRef="Task_PublishPriorArtAndNullParity"/>
+  <bpmn:sequenceFlow id="Flow_Epi4_Cred" sourceRef="Gw_EpistemePayloadKind" targetRef="Task_VerifyBbsGuildmarkAndBridgeTechne"/>
+  <bpmn:sequenceFlow id="Flow_Epi5_EndA" sourceRef="Task_PublishPriorArtAndNullParity" targetRef="End_EpistemeBridged"/>
+  <bpmn:sequenceFlow id="Flow_Epi6_EndB" sourceRef="Task_VerifyBbsGuildmarkAndBridgeTechne" targetRef="End_EpistemeBridged"/>
+</bpmn:process>
+```

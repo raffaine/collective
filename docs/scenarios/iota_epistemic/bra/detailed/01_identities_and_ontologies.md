@@ -506,3 +506,128 @@ iota:MetrologySocraticAndPaperShape
         sh:message "Zero alvejante clorado é permitido nas três camadas do ciclo de vida do papel."
     ] .
 ```
+
+---
+
+## 5. Livro-Contábil e SHACL Fechado `v3.6` da ***Episteme*** (`Iota + Kappa`, `LENS-IOTA-EPISTEME`, `/l6/iota/episteme`)
+
+Ancorado em [shacl_iota_episteme_v36.jsonld](../../../../../core/6_intent/shacl/shacl_iota_episteme_v36.jsonld), o registro `EpistemeCrossBorderScienceAndGuildmarkLedgerV50` valida no Livro-Contábil a replicação `N >= 3`, `Prior Art` defensivo + escudo `BIOME-12` `CLPI`/`SISGEN`, portabilidade `BBS+` do *Guildmark* para ***Tékhne*** / *Épsilon* e a preservação estrita das lentes científicas existentes:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "iota": "https://w3id.org/collective/v1/iota#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "iota:nodeId",
+    "lensId": "iota:lensId",
+    "consoleRoute": "iota:consoleRoute",
+    "existingInquiryAndCraftLensesPreserved": { "@id": "iota:existingInquiryAndCraftLensesPreserved", "@type": "xsd:boolean" },
+    "directInquiryOrTeachingReplacementBanned": { "@id": "iota:directInquiryOrTeachingReplacementBanned", "@type": "xsd:boolean" },
+    "independentReplicationNodeCount": { "@id": "iota:independentReplicationNodeCount", "@type": "xsd:integer" },
+    "metrologyCalibrationDriftMaxBp": { "@id": "iota:metrologyCalibrationDriftMaxBp", "@type": "xsd:integer" },
+    "negativeResultsPublishedOpenly": { "@id": "iota:negativeResultsPublishedOpenly", "@type": "xsd:boolean" },
+    "defensivePriorArtTimestamped": { "@id": "iota:defensivePriorArtTimestamped", "@type": "xsd:boolean" },
+    "patentEnclosureOfCommonsBanned": { "@id": "iota:patentEnclosureOfCommonsBanned", "@type": "xsd:boolean" },
+    "fpicAndSisgenBiopiracyShieldVerified": { "@id": "iota:fpicAndSisgenBiopiracyShieldVerified", "@type": "xsd:boolean" },
+    "dualUseWeaponsOrRestrictedTechBanned": { "@id": "iota:dualUseWeaponsOrRestrictedTechBanned", "@type": "xsd:boolean" },
+    "bbsPlusZeroKnowledgeSelectiveDisclosureVerified": { "@id": "iota:bbsPlusZeroKnowledgeSelectiveDisclosureVerified", "@type": "xsd:boolean" },
+    "crossBorderCredentialR0PiiBytes": { "@id": "iota:crossBorderCredentialR0PiiBytes", "@type": "xsd:integer" },
+    "credentialRentOrTuitionFeeBcc": { "@id": "iota:credentialRentOrTuitionFeeBcc", "@type": "xsd:integer" },
+    "l7StatutoryLicenseImpersonationBanned": { "@id": "iota:l7StatutoryLicenseImpersonationBanned", "@type": "xsd:boolean" },
+    "l7PriorLearningBridgeExportEnabled": { "@id": "iota:l7PriorLearningBridgeExportEnabled", "@type": "xsd:boolean" },
+    "exportControlHonestResidualFlag": { "@id": "iota:exportControlHonestResidualFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "iota:EpistemeCrossBorderScienceAndGuildmarkLedgerV50",
+  "nodeId": "did:key:z6MkrIotaEpistemePonteBr01",
+  "lensId": "LENS-IOTA-EPISTEME",
+  "consoleRoute": "/l6/iota/episteme",
+  "existingInquiryAndCraftLensesPreserved": true,
+  "directInquiryOrTeachingReplacementBanned": true,
+  "independentReplicationNodeCount": 3,
+  "metrologyCalibrationDriftMaxBp": 25,
+  "negativeResultsPublishedOpenly": true,
+  "defensivePriorArtTimestamped": true,
+  "patentEnclosureOfCommonsBanned": true,
+  "fpicAndSisgenBiopiracyShieldVerified": true,
+  "dualUseWeaponsOrRestrictedTechBanned": true,
+  "bbsPlusZeroKnowledgeSelectiveDisclosureVerified": true,
+  "crossBorderCredentialR0PiiBytes": 0,
+  "credentialRentOrTuitionFeeBcc": 0,
+  "l7StatutoryLicenseImpersonationBanned": true,
+  "l7PriorLearningBridgeExportEnabled": true,
+  "exportControlHonestResidualFlag": true
+}
+```
+
+```turtle
+@prefix iota: <https://w3id.org/collective/v1/iota#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+iota:EpistemeCrossBorderScienceAndGuildmarkShape
+    a sh:NodeShape ;
+    sh:targetClass iota:EpistemeCrossBorderScienceAndGuildmarkLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path iota:existingInquiryAndCraftLensesPreserved ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_EPISTEME_EXISTING_LENSES_PRESERVATION_REQUIRED: Episteme conecta fronteiras sem apagar Socratic Tutor, Caderno Lab, Almanac ou Guildmark."
+    ] ;
+    sh:property [
+        sh:path iota:directInquiryOrTeachingReplacementBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_EPISTEME_EXISTING_LENSES_PRESERVATION_REQUIRED: Episteme nunca pode substituir lentes locais de investigação científica ou mentoria."
+    ] ;
+    sh:property [
+        sh:path iota:independentReplicationNodeCount ;
+        sh:datatype xsd:integer ; sh:minInclusive 3 ;
+        sh:message "ERR_EPISTEME_REPLICATION_QUORUM_INSUFFICIENT: Promoção empírica transfronteiriça exige >= 3 nós independentes."
+    ] ;
+    sh:property [
+        sh:path iota:metrologyCalibrationDriftMaxBp ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 50 ;
+        sh:message "ERR_EPISTEME_METROLOGY_DRIFT_EXCEEDED: Deriva metrológica entre laboratórios federados deve ficar <= 50 bp."
+    ] ;
+    sh:property [
+        sh:path iota:negativeResultsPublishedOpenly ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_EPISTEME_NULL_RESULT_PARITY_REQUIRED: Resultados nulos e negativos devem ser publicados com paridade total."
+    ] ;
+    sh:property [
+        sh:path iota:defensivePriorArtTimestamped ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_EPISTEME_PRIOR_ART_AND_ANTI_PATENT_REQUIRED: Achados abertos exigem carimbo criptográfico de Prior Art defensivo."
+    ] ;
+    sh:property [
+        sh:path iota:patentEnclosureOfCommonsBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_EPISTEME_PRIOR_ART_AND_ANTI_PATENT_REQUIRED: Cercamento patenteário de descobertas do comum é vedado."
+    ] ;
+    sh:property [
+        sh:path iota:fpicAndSisgenBiopiracyShieldVerified ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_EPISTEME_BIOPIRACY_FPIC_SISGEN_REQUIRED: Conhecimentos ancestrais BIOME-12 permanecem blindados por CLPI/FPIC e SISGEN/Nagoia."
+    ] ;
+    sh:property [
+        sh:path iota:dualUseWeaponsOrRestrictedTechBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_EPISTEME_DUAL_USE_REFUSAL_TRIGGERED: Projetos de patógenos de uso dual, explosivos ou armas são vedados."
+    ] ;
+    sh:property [
+        sh:path iota:crossBorderCredentialR0PiiBytes ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_EPISTEME_CREDENTIAL_PII_LEAK: Provas BBS+ portáteis de Guildmark carregam estritamente 0 B de PII R0."
+    ] ;
+    sh:property [
+        sh:path iota:credentialRentOrTuitionFeeBcc ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_EPISTEME_TUITION_OR_CREDENTIAL_RENT_BANNED: Verificação transfronteiriça de Guildmark tem custo estritamente 0 BCC."
+    ] ;
+    sh:property [
+        sh:path iota:l7StatutoryLicenseImpersonationBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_EPISTEME_L7_LICENSE_IMPERSONATION_BANNED: Guildmark portátil nunca usurpa registro estatal L7; integra-se via Tékhne/Épsilon."
+    ] .
+```

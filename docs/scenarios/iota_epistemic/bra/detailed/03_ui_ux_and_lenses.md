@@ -89,3 +89,30 @@ Construído como console E-Ink/HTML5 sem dependências externas para laboratóri
 - **Paridade Visual Estrita de Resultados Nulos:** Coortes positivas (`pValueBp < 100`) e nulas/negativas (`pValueBp >= 100`) são exibidas com tipografia, posição e peso de difusão idênticos (`10000 bp`) no `Almanac`, eliminando o viés de engavetamento diretamente na interface.
 - **Buffer Volátil sem Persistência do Socratic Tutor:** A visão `/l6/iota/socratic-tutor` roda exclusivamente em memória volátil `R0`; fechar a aba ou bloquear o leitor E-Ink zera imediatamente o histórico de perguntas sem gravar um único byte no armazenamento do nó ou em pares (`zeroNodeOrPeerTranscriptPersistenceVerified == true`).
 - **Modo Pulper Não Observado:** A estação do Hidropulper Cego expõe apenas chave mecânica de partida e temporizador `< 60 s`—sem câmera, sem leitor NFC/código de barras e sem tela de identificação.
+
+---
+
+## 5. Lente `v3.6`: ***Episteme*** — Console de Ponte Transfronteiriça `R3`–`R6` (`LENS-IOTA-EPISTEME`, `/l6/iota/episteme`)
+
+A ***Episteme*** preserva intactas todas as lentes locais de investigação científica e ofício (*Caderno de Laboratório*, *Bancada de Replicação*, ***Socratic Tutor***, ***Almanac*** e ***Guildmark*** — `existingInquiryAndCraftLensesPreserved == true`), operando apenas a ponte entre bacias, biorregiões e países:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-IOTA-EPISTEME] EPISTEME — PONTE CIENCIA & GUILDMARK (/iota/episteme)   |
+| Papel: APENAS PONTE R3-R6 (Socratic Tutor / Caderno Lab / Guildmark INTACTOS)|
++------------------------------------------------------------------------------+
+| 1. PORTAO DE REPLICACAO N >= 3 & PRIOR ART (Origem: Bancada de Replicacao):  |
+|  • Nos Independentes Replicados  : N = 3 Biorregioes (Deriva 25 <= 50 bp)    |
+|  • Paridade de Resultados Nulos  : PUBLICADOS EM PARIDADE (10.000 bp)        |
+|  • Prior Art Defensivo Assinado  : ATIVO (Cercamento Patente: VEDADO)        |
+|  • Escudos Ancestral & Uso Dual  : BIOME-12 CLPI/SISGEN ON | Uso Dual: VEDADO|
++------------------------------------------------------------------------------+
+| 2. PONTE GUILDMARK BBS+ PORTATIL (Origem: LENS-KAPPA-GUILDMARK -> TEKHNE):   |
+|  • Prova de Divulgacao Seletiva  : BBS+ Verificado | 0 B PII R0 | 0 BCC Taxa |
+|  • Reconhecimento Interno Colet. : IMEDIATO EM NOS IRMAOS                    |
+|  • Honestidade Licenca L7        : SEM USURPACAO ESTATAL ->                  |
+|    Exporta Portfolio Verificavel para Tekhne/Epsilon (CREA/Revalida/CCQ/OIQ) |
++------------------------------------------------------------------------------+
+| [ PUBLICAR N>=3 + PRIOR ART ] [ VERIFICAR BBS+ ] [ EXPORTAR P/ TEKHNE ]      |
++------------------------------------------------------------------------------+
+```

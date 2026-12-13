@@ -89,3 +89,30 @@ Built as a zero-dependency E-Ink/HTML5 console for wet-labs, reading rooms, and 
 - **Strict Null-Result Visual Parity:** Positive (`pValueBp < 100`) and null/negative (`pValueBp >= 100`) cohorts render in identical typography, placement, and `Almanac` feed weight (`10000 bp`), eliminating file-drawer bias from the interface itself.
 - **Zero-Persistence Socratic Session Buffer:** The `/l6/iota/socratic-tutor` view runs exclusively inside volatile `R0` memory; closing the tab or locking the E-Ink reader immediately zeros the inquiry buffer with zero writes to node storage or peer logs (`zeroNodeOrPeerTranscriptPersistenceVerified == true`).
 - **Unobserved Pulper Mode:** The Blind Hydropulper station provides only a mechanical start switch and `< 60 s` timer readout—no camera, no barcode/NFC scanner, and no user login prompt.
+
+---
+
+## 5. `v3.6` Lens: ***Episteme*** — Cross-Border `R3`–`R6` Replication, Anti-Biopiracy & Portable *Guildmark* Bridge Console (`LENS-IOTA-EPISTEME`, `/l6/iota/episteme`)
+
+***Episteme*** explicitly leaves all local scientific inquiry, Socratic curiosity, wet-lab notebooks, and apprenticeship mentorship inside their existing lenses (*Epistemic Lab Notebook*, *Replication Workbench*, ***Socratic Tutor***, ***Almanac***, and ***Guildmark*** — `existingInquiryAndCraftLensesPreserved == true`), surfacing only the cross-border `R3`–`R6` federation and portability bridge:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-IOTA-EPISTEME] EPISTEME — CROSS-BORDER SCIENCE & GUILDMARK (/episteme) |
+| Boundary Role: R3-R6 BRIDGE ONLY (Socratic Tutor / Lab / Guildmark INTACT)   |
++------------------------------------------------------------------------------+
+| 1. CROSS-BIOREGION N >= 3 REPLICATION & PRIOR-ART GATE (From Lab Workbench): |
+|  • Independent Replicating Nodes : N = 3 Bioregions (Drift 25 bp <= 50 bp)   |
+|  • Null / Negative Result Parity : OPENLY PUBLISHED (10,000 bp Equal Weight) |
+|  • Defensive Prior Art Timestamp : SIGNED (Patent Enclosure: BANNED)         |
+|  • Ancestral & Dual-Use Shields  : BIOME-12 FPIC/SISGEN ON | Dual-Use: BLOCK |
++------------------------------------------------------------------------------+
+| 2. PORTABLE BBS+ GUILDMARK BRIDGE (From LENS-KAPPA-GUILDMARK -> TECHNE):     |
+|  • Selective-Disclosure Proof    : BBS+ Verified | 0 B R0 PII | 0 BCC Rent   |
+|  • Internal Collective Standing  : INSTANT SISTER-NODE CRAFT RECOGNITION     |
+|  • Layer 7 License Honesty       : NO STATE LICENSE IMPERSONATION ->         |
+|    Exports Verifiable Hours Portfolio to Techne/Epsilon (CCQ/CREA/OIQ/RAC)   |
++------------------------------------------------------------------------------+
+| [ PUBLISH N>=3 + PRIOR ART ] [ VERIFY BBS+ GUILDMARK ] [ EXPORT TO TECHNE ]  |
++------------------------------------------------------------------------------+
+```

@@ -56,3 +56,15 @@ Le Scénario Iota (`SCN-IOTA-EPISTEMIC`) forme l'épine dorsale scientifique, m�
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Preuve entière 64 bits de dérive métrologique (`<= 50 bp`), pondération de parité nulle $N \ge 3$ (`10 000 bp`) et invariants de Consentement de Deuxième Couche / non-persistance `R0` |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §5 | `IotaMetrologyReplicationAndThreeTierPaperProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Nomenclature Matérielle Stade I Labo/Alexandrie/Reliure, Carapace Québec (`FR-CA`) `LIP`/`DEM`/`BAnQ`/`CNRC`/`Loi 25`/`OPIC`/`CLPE` et 6 Guides Opératoires (`LAB-01`..`LAB-06`) |
+
+---
+
+## 4. Ajout de la Lentille `v3.6` : ***Épistémè*** (`Iota + Kappa`) — Pont Transfrontalier `R3`–`R6` de Réplication, Anti-Biopiraterie et *Guildmark* Portatif (`/l6/iota/episteme`)
+
+En préservant intégralement toutes les lentilles existantes d'exploration scientifique et de métier (*Cahier Labo*, *Établi de Réplication*, ***Socratic Tutor***, ***Almanac*** et ***Guildmark*** — `existingInquiryAndCraftLensesPreserved == true`), les six modules ajoutent le pont transfrontalier **`v3.6` *Épistémè*** (`LENS-IOTA-EPISTEME`) :
+* **Module 01 :** `EpistemeCrossBorderScienceAndGuildmarkLedgerV50` au *Grand Livre Thermodynamique* + contrat W3C `SHACL` fermé [shacl_iota_episteme_v36.jsonld](../../../../../core/6_intent/shacl/shacl_iota_episteme_v36.jsonld).
+* **Module 02 :** Intentions entières `@vocab: null` `EpistemeCrossBorderReplicationAndPriorArtIntent` et `EpistemePortableGuildmarkAndTechneBridgeIntent`.
+* **Module 03 :** Console E-Ink/HTML5 hors ligne ***Épistémè*** (`/l6/iota/episteme`) reliée en amont aux lentilles existantes.
+* **Module 04 :** Théorème de Non-Effacement des Lentilles, Réplication `N >= 3` / Anti-Biopiraterie et Preuve de Reconnaissance à Deux Niveaux (*Guildmark* $\to$ *Technè*).
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `IotaKappaEpistemeCrossBorderBridgeProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Matrice transfrontalière `Prior Art` / `OPIC` / `SISGEN` / Nagoya / Contrôle d'Exportation / `RAC` (`EPI-01`..`EPI-04`).

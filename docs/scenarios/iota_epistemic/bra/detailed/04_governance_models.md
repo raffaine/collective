@@ -98,3 +98,16 @@ Seja $\mathcal{Q}(R_0)$ o fluxo privado de perguntas de um aprendiz no *Socratic
 $$\text{Persist}_{R_1..R_5}(\mathcal{Q}(R_0)) = \emptyset \quad \wedge \quad \text{Promote}(\mathcal{P}_2 \to \mathcal{P}_3) \implies \text{SecondLayerConsent}(\text{Authors} \cup \text{Subjects}) = \text{true}$$
 
 Qualquer tentativa de pais, zeladores ou assembleias de ler registros socráticos `R0` ou promover papéis pessoais da Camada 2 sem Consentimento ativo em Segunda Camada dispara rejeição imediata na Camada 4 (`SCHEMA_VIOLATION_SURVEILLANCE_OR_COERCION`, ver `LAB-04` e `LAB-05`).
+
+---
+
+## 6. Teoremas `v3.6` da ***Episteme*** — Não Apagamento de Lentes, Antibiopirataria e Reconhecimento em Duas Camadas
+
+1. **Teorema de Não Apagamento de Lentes Científicas e de Ofício:**
+   A ***Episteme*** (`LENS-IOTA-EPISTEME`) não possui autoridade para substituir ou fundir o *Caderno de Laboratório*, a *Bancada de Replicação*, o ***Socratic Tutor***, o ***Almanac*** ou o ***Guildmark***: `existingInquiryAndCraftLensesPreserved == true` e `directInquiryOrTeachingReplacementBanned == true`.
+2. **Teorema Transfronteiriço de Replicação e Antibiopirataria (`R3`–`R6`):**
+   Achados empíricos cruzam fronteiras `R3`–`R6` para o comum compartilhado se e somente se:
+   $$N_{\mathrm{rep}} \ge 3 \;\wedge\; \delta_{\mathrm{deriva,bp}} \le 50 \;\wedge\; \text{ParidadeNula} = \text{true} \;\wedge\; \text{PriorArt} = \text{true} \;\wedge\; \text{CLPI/SISGEN} = \text{true} \;\wedge\; \text{UsoDual} = \text{false}$$
+   bloqueando cercamento patenteário sem jamais expor conhecimentos ancestrais (`BIOME-12`) ou projetos de uso dual.
+3. **Teorema de Portabilidade Honesta em Duas Camadas (`Kappa` $\to$ `Episteme` $\to$ `Tékhne`/`Épsilon`):**
+   Um *Guildmark* `BBS+` (`0 B` PII, `0 BCC` taxa) garante reconhecimento interno imediato entre nós irmãos, **jamais** usurpando registro estatal de Camada 7 (`l7StatutoryLicenseImpersonationBanned == true`) — exportando um portfólio verificável de horas e práticas diretamente à ***Tékhne*** / *Épsilon* (`l7PriorLearningBridgeExportEnabled == true`) para revalidação lícita.

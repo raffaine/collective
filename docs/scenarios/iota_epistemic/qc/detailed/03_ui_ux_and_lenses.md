@@ -91,3 +91,30 @@ Conçue en E-Ink/HTML5 sans dépendance externe pour les laboratoires humides, s
 - **Parité Visuelle Stricte des Résultats Nuls :** Les cohortes positives (`pValueBp < 100`) et nulles/négatives (`pValueBp >= 100`) s'affichent avec une typographie, un emplacement et un poids `Almanac` identiques (`10000 bp`), supprimant le biais de tiroir à la source.
 - **Tampon Socratic Tutor Volatile Sans Persistance :** La vue `/l6/iota/socratic-tutor` s'exécute exclusivement en mémoire volatile `R0` ; fermer l'onglet ou verrouiller la liseuse E-Ink efface immédiatement le tampon sans aucune écriture sur le nœud ni chez les pairs (`zeroNodeOrPeerTranscriptPersistenceVerified == true`).
 - **Mode Pulpeur Non Observé :** La station du Pulpeur Aveugle ne comporte qu'un interrupteur mécanique et un minuteur `< 60 s`—aucune caméra, aucun lecteur NFC/code-barres et aucune invite d'authentification.
+
+---
+
+## 5. Lentille `v3.6` : ***Épistémè*** — Console de Pont Transfrontalier `R3`–`R6` (`LENS-IOTA-EPISTEME`, `/l6/iota/episteme`)
+
+***Épistémè*** préserve intactes toutes les lentilles locales d'enquête scientifique et de métier (*Cahier Labo*, *Établi de Réplication*, ***Socratic Tutor***, ***Almanac*** et ***Guildmark*** — `existingInquiryAndCraftLensesPreserved == true`), en ne gérant que le pont `R3`–`R6` :
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-IOTA-EPISTEME] EPISTEME — PONT SCIENCE & GUILDMARK (/iota/episteme)    |
+| Role : PONT R3-R6 UNIQUEMENT (Socratic Tutor / Labo / Guildmark INTACTS)     |
++------------------------------------------------------------------------------+
+| 1. PORTAIL REPLICATION N >= 3 & PRIOR ART (Source : Etabli de Replication) : |
+|  • Noeuds Independants           : N = 3 Bioregions (Derive 25 <= 50 bp)     |
+|  • Parite Resultats Nuls         : PUBLIES A PARITE (10 000 bp)              |
+|  • Antériorite Prior Art Signee  : ACTIF (Brevets sur Communs : BANNIS)      |
+|  • Boucliers Ancestral & Dual    : BIOME-12 CLPE/SISGEN ON | Dual : BLOQUE   |
++------------------------------------------------------------------------------+
+| 2. PONT GUILDMARK BBS+ PORTATIF (Source : LENS-KAPPA-GUILDMARK -> TECHNE) :  |
+|  • Preuve Divulgation Selective  : BBS+ Verifie | 0 B PII Loi 25 | 0 BCC     |
+|  • Reconnaissance Interne        : IMMEDIATE DANS LES NOEUDS FRERES          |
+|  • Honnetete Permis L7           : ZERO USURPATION PERMIS ETATIQUE ->        |
+|    Exporte Portfolio Heures vers Techne/Epsilon (RAC CEGEP / CCQ / OIQ)      |
++------------------------------------------------------------------------------+
+| [ PUBLIER N>=3 + PRIOR ART ] [ VERIFIER BBS+ ] [ EXPORTER VERS TECHNE ]      |
++------------------------------------------------------------------------------+
+```

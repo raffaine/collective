@@ -100,3 +100,8 @@ In Québec, Scenario Kappa bridges debt-free *Guildmark* mastery directly into r
 1. **Trigger:** A committee proposal attempts to introduce a training fee (`tuitionAndApprenticeshipDebtBcc > 0`) or sync learners' personal BKT mastery curves to a shared guild analytics server (`r0BktWorkbookLocalOnly == false`).
 2. **Automated Action:** SHACL validation (`kappa:DebtFreeGuildmarkAndWorkshopSafetyShape`) immediately halts the commit with `SCHEMA_VIOLATION_DEBT_OR_TRANSCRIPT_SURVEILLANCE`.
 3. **Resolution:** Guild education remains strictly debt-free (`0 BCC`) and learners retain sovereign local custody over every mistake and practice step inside `R0`.
+
+### `APPR-07` — Cross-Border Portable `BBS+` *Guildmark* Bridge via ***Episteme*** (`Iota + Kappa` $\to$ ***Techne***, `v3.6`)
+1. **Trigger:** A steward relocates across state or national borders (`R3`–`R6`) carrying a `T2`/`T3` *Guildmark* and wishes to join a local workshop or enter a regulated Layer 7 trade.
+2. **Automated Action:** ***Episteme*** (`/l6/iota/episteme`) verifies the unlinkable `BBS+` proof with `0 B` `R0` PII and `0 BCC` rent (keeping *Guildmark* intact: `existingInquiryAndCraftLensesPreserved == true`), unlocks immediate internal sister-node trust, blocks Layer 7 statutory license impersonation (`l7StatutoryLicenseImpersonationBanned == true`), and exports a verifiable bench-hours portfolio directly to ***Techne*** / *Epsilon* (`RAC` / `CCQ` / `CREA` / `OIQ` / `Revalida`).
+3. **Resolution:** Zero migrant skill erasure inside the Collective and 100% lawful statutory equivalence in Layer 7.

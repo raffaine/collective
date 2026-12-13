@@ -36,6 +36,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_biome_profile_v50,
     validate_cellbench_energy_storage_pack,
     validate_circuitbench_board_fab,
+    validate_episteme_cross_border_science_and_guildmark,
     validate_joy_of_creating_session,
     validate_politeia_organic_civic_federation,
     validate_powerbench_electromechanical_fab,
@@ -1252,6 +1253,78 @@ class TestPiEpsilonV36TechneProductionGuilds(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_techne_production_guild_and_l7_labor(True, False, 365, True, True, True, "MANDATORY_L7_FORMAL_CARAPACE", False, True, True, True, True, True, False, False, 128)
         self.assertEqual(c4.exception.code, "ERR_TECHNE_WORKER_PII_MESH_LEAK")
+
+
+class TestIotaKappaV36EpistemeCrossBorder(unittest.TestCase):
+    """Executable tests for Scenario Iota + Kappa v3.6 Episteme (`LENS-IOTA-EPISTEME`)."""
+
+    def test_iota_kappa_v36_episteme_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_iota_episteme_v36.jsonld")
+        for rel in [
+            "docs/scenarios/iota_epistemic/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/iota_epistemic/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/iota_epistemic/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            e_blocks = [
+                b for b in blocks if b.get("@type") == "iota:EpistemeCrossBorderScienceAndGuildmarkLedgerV50"
+            ]
+            self.assertEqual(len(e_blocks), 1, f"Missing Episteme ledger in {rel}")
+            validate_against_shacl_shape(e_blocks[0], shape)
+
+    def test_episteme_preserves_existing_lenses_and_passes_cross_border_science_and_guildmark(self) -> None:
+        out = validate_episteme_cross_border_science_and_guildmark(
+            existing_inquiry_and_craft_lenses_preserved=True,
+            direct_inquiry_or_teaching_replacement_attempted=False,
+            independent_replication_node_count=3,
+            metrology_calibration_drift_bp=25,
+            negative_results_published_openly=True,
+            defensive_prior_art_timestamped=True,
+            patent_enclosure_attempted=False,
+            fpic_and_sisgen_biopiracy_shield_verified=True,
+            dual_use_or_restricted_tech_attempted=False,
+            bbs_plus_zk_selective_disclosure_verified=True,
+            cross_border_credential_r0_pii_bytes=0,
+            credential_rent_or_tuition_fee_bcc=0,
+            l7_statutory_license_impersonation_attempted=False,
+            l7_prior_learning_bridge_export_enabled=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertTrue(out["existingInquiryAndCraftLensesPreserved"])
+        self.assertEqual(out["crossBorderCredentialR0PiiBytes"], 0)
+        self.assertEqual(out["credentialRentOrTuitionFeeBcc"], 0)
+
+    def test_episteme_rejects_erasing_existing_lenses_biopiracy_and_dual_use(self) -> None:
+        # Attempting to replace Socratic Tutor / Lab Notebook / Guildmark is blocked
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_episteme_cross_border_science_and_guildmark(True, True, 3, 25, True, True, False, True, False, True, 0, 0, False, True)
+        self.assertEqual(c1.exception.code, "ERR_EPISTEME_EXISTING_LENSES_PRESERVATION_REQUIRED")
+        # Bypassing BIOME-12 FPIC / SISGEN anti-biopiracy shield is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_episteme_cross_border_science_and_guildmark(True, False, 3, 25, True, True, False, False, False, True, 0, 0, False, True)
+        self.assertEqual(c2.exception.code, "ERR_EPISTEME_BIOPIRACY_FPIC_SISGEN_REQUIRED")
+        # Dual-use weapons/biopathogen blueprint crossing border is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_episteme_cross_border_science_and_guildmark(True, False, 3, 25, True, True, False, True, True, True, 0, 0, False, True)
+        self.assertEqual(c3.exception.code, "ERR_EPISTEME_DUAL_USE_REFUSAL_TRIGGERED")
+
+    def test_episteme_enforces_n3_drift_cap_zero_pii_guildmark_and_no_l7_license_impersonation(self) -> None:
+        # N < 3 independent replications is blocked
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_episteme_cross_border_science_and_guildmark(True, False, 2, 25, True, True, False, True, False, True, 0, 0, False, True)
+        self.assertEqual(c1.exception.code, "ERR_EPISTEME_REPLICATION_QUORUM_INSUFFICIENT")
+        # Metrology drift > 50 bp is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_episteme_cross_border_science_and_guildmark(True, False, 3, 75, True, True, False, True, False, True, 0, 0, False, True)
+        self.assertEqual(c2.exception.code, "ERR_EPISTEME_METROLOGY_DRIFT_EXCEEDED")
+        # Portable Guildmark leaking > 0 B R0 PII is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_episteme_cross_border_science_and_guildmark(True, False, 3, 25, True, True, False, True, False, True, 64, 0, False, True)
+        self.assertEqual(c3.exception.code, "ERR_EPISTEME_CREDENTIAL_PII_LEAK")
+        # Impersonating a Layer 7 state license instead of bridging via Techne/Epsilon is blocked
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_episteme_cross_border_science_and_guildmark(True, False, 3, 25, True, True, False, True, False, True, 0, 0, True, True)
+        self.assertEqual(c4.exception.code, "ERR_EPISTEME_L7_LICENSE_IMPERSONATION_BANNED")
 
 
 if __name__ == "__main__":
