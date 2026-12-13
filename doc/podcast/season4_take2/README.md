@@ -34,11 +34,11 @@ Generating **Season 4 Take 1** built a lively dramatic spine (`14` episodes acro
 | **02** | **`BIOME-01`**: Mid-Rise Vertical Tower (`4–16` fl.) | **First Hill, Seattle, WA** · *Aldercrest* (`NBIOME-07`) | **Santa Cecília / Barra Funda, SP** (`NBIOME-01`) | **Côte-des-Neiges / Verdun, QC** (`NBIOME-06`/`09`) | `Zero`, `Tau`, `Gamma`, `Delta` (*Wayfinder*), `Epsilon` (*Aegis*), `Zeta` (*Porchlight*), `Xi` (*Kintsugi*), `Rho` (*Living Shield*), `Upsilon` (*Refuge*), `Omega` (*Horizon Path*) | `02.1`..`02.3` (*Twelve Floors* -> *Light Across Skyline* -> *Skyline of Lighthouses*) | `ep02` (`54 p`) | **Pilot Ready** |
 | **03** | **`BIOME-02`**: Dense Horizontal / *Vila* / *Mutirão* | **Cedar Alley, Seattle & Tacoma, WA** (`NBIOME-07`) | **Centro São Paulo Favela** (`NBIOME-01` Alto Tietê) | **Saint-Henri / Rosemont, QC** (`NBIOME-06`) | `Zero`, **`Mu`**, `Beta`, `Gamma`, **`Chi`** (*Steady Light*, harm reduction), **`Psi`** (youth diversion, `0x01`, Graceful Fission), `Kappa` (*Guildmark*), `Xi`, `Omega` | `03.1`..`03.3` (*Red Tape* -> *Brass & Alley* -> *Symphony of the Alley*) | `ep03` (`54 p`) | **Pilot Ready** |
 | **04** | **`BIOME-10`**: Walkable Mixed-Use `2–6` St. Street | **Capitol Hill Pike/Pine, WA** (`NBIOME-07`) | **Pinheiros, SP** (*Prédinhos* & *Padarias* · `NBIOME-01`) | **Plateau–Mile End, Montréal, QC** (`NBIOME-06`) | `Zero`, `Gamma` (`85/15` Bakery), `Lambda` (*Revel*), `Nu`, `Alpha`, `Epsilon`, `Zeta` (*Porchlight*), `Xi` (*Kintsugi*), `Psi` | `04.1`..`04.3` (*For Lease* -> *Brass Sidewalk* -> *Open Street*) | `ep04` (`54 p`) | **Batch 1 Ready** |
-| **05** | **`BIOME-01/02`**: Urban Core Mega-Towers (`25–40+` fl.) | **Belltown / SLU, Seattle, WA** (`NBIOME-07`) | **Centro / República Mega-Condomínio, SP** (`NBIOME-01`) | **Griffintown / Centre-Ville, QC** (`NBIOME-06`/`09`) | `Zero` (`Tier 3 <= 100 kW`), `Alpha` BP4 pool thermal sink, `Epsilon` podium carapace, `Psi` norm nudges, `Gamma`, `Delta`, `Phi`, `Upsilon`, `Tau` (graceful exit & zero-grudge return) | `05.1`..`05.3` | `ep05` (`bible & outline`) | **Batch 1 Ready** |
+| **05** | **`BIOME-01/02`**: Urban Core Mega-Towers (`25–40+` fl.) | **Belltown / SLU, Seattle, WA** (`NBIOME-07`) | **Centro / República Mega-Condomínio, SP** (`NBIOME-01`) | **Griffintown / Centre-Ville, QC** (`NBIOME-06`/`09`) | `Zero` (`Tier 3 <= 100 kW`), `Alpha` BP4 pool thermal sink, `Epsilon` podium carapace, `Psi` norm nudges, `Gamma`, `Delta`, `Phi`, `Upsilon`, `Tau` (graceful exit & zero-grudge return) | `05.1`..`05.3` | `ep05` (`54 p` · `54/54 p` rendered) | **Batch 1 Ready** |
 | **06** | **`BIOME-03`**: Suburban Courtyard Lot | **Olympia / Bothell, WA** (`NBIOME-06`/`08`) | **Curitiba, PR** (`NBIOME-06`/`01`) | **Longueuil / Lévis, QC** (`NBIOME-06`) | `Zero`, `Beta` (scaled EV fleet & `Wellspring`), `Xi` (depaving & `4–6 R0` `R1` clusters), `Zeta` (`SHLT-05`), `Alpha`, `Gamma`, `Delta`, `Omicron` (*Wildkin*), `Mu`, `Sigma`, `Phi` (*Hearthstone*) | `06.1`..`06.3` | `ep06` (`bible & outline`) | **Batch 2 Ready** |
-| **07** | **`BIOME-04`**: Post-Industrial Brownfield | **Georgetown / SoDo, Seattle, WA** (`NBIOME-07`) | **ABC Paulista / Mooca, SP** (`NBIOME-01`) | **Bridge–Wellington / Shawinigan, QC** (`NBIOME-06`) | `Zero`, `Alpha`, `Theta` (crucible `<= 250 ms`), `Epsilon`, `Mu`, `Nu`, `Kappa` | `07.1`..`07.3` | Planned | Queued (`Batch 2`) |
-| **08** | **`BIOME-05`**: Peri-Urban Agro-Belt & Small Town | **Skagit / Snoqualmie Valley, WA** (`NBIOME-07`) | **Parelheiros / Juquitiba, SP** (`NBIOME-01`) | **Estrie (Sutton / Compton), QC** (`NBIOME-06`) | `Zero`, `Gamma`, `Beta` (*Wellspring*), `Kappa`, `Nu`, `Pi` (*Agora*), `Eta` (*Stillwater*) | `08.1`..`08.3` | Planned | Queued (`Batch 3`) |
-| **09** | **`BIOME-06`**: Deep Rural Watershed & Estate/Ranch | **Methow / Okanogan, WA** (`NBIOME-08`/`10`) | **Cerrado Goiano / Serra da Canastra** (`NBIOME-02`) | **Abitibi / Bas-Saint-Laurent, QC** (`NBIOME-06`/`09`) | `Zero`, `Gamma`, `Upsilon` (*Refuge*, wildlife buffering), `Eta`, `Beta`, `Chi`, `Phi` | `09.1`..`09.3` | Planned | Queued (`Batch 3`) |
+| **07** | **`BIOME-04`**: Post-Industrial Brownfield | **Georgetown / SoDo, Seattle, WA** (`NBIOME-07`) | **ABC Paulista / Mooca, SP** (`NBIOME-01`) | **Bridge–Wellington / Shawinigan, QC** (`NBIOME-06`) | `Zero`, `Alpha` (`Circuitbench`/`Powerbench`/`Cellbench`), `Theta` (`<= 250 ms`), `Epsilon`, `Mu`, `Nu`, `Kappa` (*Guildmark*), `Chi`, `Zeta` | `07.1`..`07.3` | `ep07` (`bible & outline`) | **Batch 2 Ready** |
+| **08** | **`BIOME-05`**: Peri-Urban Agro-Belt & Small Town | **Skagit / Snoqualmie Valley, WA** (`NBIOME-07`) | **Parelheiros / Juquitiba, SP** (`NBIOME-01`) | **Estrie (Sutton / Compton), QC** (`NBIOME-06`) | `Zero`, `Gamma` (`105.9M kcal`), `Beta` (*Wellspring* & `Excursions`), `Eta` (*Stillwater* & kiln), `Nu` (bark tannery/flax), `Delta`/`Kappa`, `Psi`, `Chi`, `Lambda` (`v3.6` ***Temenos***) | `08.1`..`08.3` | `ep08` (`bible & outline`) | **Batch 3 Ready** |
+| **09** | **`BIOME-06`**: Deep Rural Watershed & Estate/Ranch | **Methow / Okanogan, WA** (`NBIOME-08`/`10`) | **Cerrado Goiano / Serra da Canastra** (`NBIOME-02`) | **Abitibi / Bas-Saint-Laurent, QC** (`NBIOME-06`/`09`) | `Zero`, `Gamma`, `Upsilon` (*Refuge*, `B06-01..03`), `Eta`, `Beta`, `Chi` (rural addiction), `Rho`/`Tau`/`Epsilon` (migrant-labor sanctuary), `Omicron` (*Wildkin*), `Iota` (Seed Ark), `Phi` | `09.1`..`09.3` | `ep09` (`bible & outline`) | **Batch 3 Ready** |
 | **10** | **`BIOME-11`**: Forest Modern (Ex-Logging Town) | **Olympic Peninsula / Darrington, WA** (`NBIOME-07`/`10`) | **Serra da Mantiqueira / SC** (`NBIOME-10`/`06`) | **Haute-Mauricie / Saguenay, QC** (`NBIOME-09`) | `Zero`, `Eta` (*Stillwater*, Mother-Tree Vetoes), `Xi`, `Alpha`, `Iota` (*Almanac*), `Upsilon`, `Lambda` | `10.1`..`10.3` | Planned | Queued (`Batch 4`) |
 | **11** | **`BIOME-12`**: Forest Traditional (`FPIC_ANCESTRAL_OPT_IN_ONLY`) | **Olympic Coast Treaty Commons, WA** (`NBIOME-07`/`10`) | **Bacia do Tapajós, PA** (`NBIOME-01`) | **Nitassinan / Eeyou Istchee, QC** (`NBIOME-09`) | `Zero` (air-gapped), `Iota` (`Prior Art`/SISGEN), `Eta`, `Chi`, `Beta`, `Upsilon`, `Phi` | `11.1`..`11.3` | Planned | Queued (`Batch 4`) |
 | **12** | **`BIOME-07`**: Coastal, Estuarine & Island Commons | **San Juan / Port Townsend, WA** (`NBIOME-12`/`07`) | **Cananéia–Lagamar, SP/PR** (`NBIOME-12`/`01`) | **Îles-de-la-Madeleine / Gaspésie, QC** (`NBIOME-12`) | `Zero`, `Beta` (`35 kJ` sail-cats), `Omicron` (*Kindred*), `Theta`, `Mu`, `Chi` (clinic-boat), `Omega` | `12.1`..`12.3` | Planned | Queued (`Batch 5`) |
@@ -142,10 +142,55 @@ You are Theo & Maya on Radio Lambda S04E06 Pt 2 (Quiet Revolution). Ground silen
 You are Theo & Maya on Radio Lambda S04E06 Pt 3 (A New Legacy). Ground silently in Sovereign Stack (L6=Lenses, L7=Legacy Carapace, NOT OSI/internet; V=1+R is L5 voting only). Cedarbrook locks 40x Endowment & Dave cuts l6_l7.sock in 76 ms (60d islanded, D_t <= 200 bp); runs B03-03 ice-storm open refuge (40 kWh / 12,000 Wh, 32,000 L cistern), 121% Psi 0x01 audit & Graceful Fission, R5 Cultural Ballast, Walter & 7yo Leo R6 beacon & rail glide downhill to Hector in Ep 07 SoDo brownfields.
 ```
 
+### `07.1.source.pack.md` — Episode 07 Part 1 (`BIOME-04`): The Birth (`480/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E07 Pt 1 (The Birth). Tell a vivid human story—never rattle raw sensor IDs or formulas. Ground silently: L6=Lenses, L7=Legacy Carapace (NOT OSI/internet), V=1+R is L5 voting, and Oasis is an offline 3D voxel co-op game (NOT cloud/CAD). 5 laid-off SoDo workers (Hector, Simone, Farid, Inez, cynical Brett) turn an oily 400 m2 warehouse bay into Circuitbench/Powerbench/Cellbench, safe APPR-01 shop & 72h veto until Malcolm threatens eviction.
+```
+
+### `07.2.source.pack.md` — Episode 07 Part 2 (`BIOME-04`): The Quiet Revolution (`497/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E07 Pt 2 (Quiet Revolution). Keep it vivid story-first—avoid rattling raw chip/unit tables. Ground silently (L6=Lenses, L7=Legacy Carapace, V=1+R voting). Watch Ep 02-06 crews help renovate all 2,400 m2 of Ironworks Hall into 6 sunlit solar bays, rescued looms, 150-seat soup canteen & foundry-warmed bathhouse; solve B04-01 toxic soil, B04-02 furnace+CNC surges, dual-hand Theta pours & blind Guildmark; own Tier-2 chip limits; beat Malcolm B04-03 tax flip.
+```
+
+### `07.3.source.pack.md` — Episode 07 Part 3 (`BIOME-04`): A New Legacy (`500/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E07 Pt 3 (A New Legacy). Vivid human story (NOT metric dumps). Ground silently (L6=Lenses, L7=Legacy Carapace, V=1+R voting). Inside their sunlit FUS/CLT hall (40x endowment), former cynic Brett pulls the lever cutting l6_l7.sock in 74 ms; crews open the Zeta bathhouse, Na-ion clinic warmth & 0 BCC soup hall through a brutal January freeze; clear 126% Estuary Psi parity & Tacoma Fission; ship R5 freight, light R6 beacon & ride rails north to Hannah (Ep 08).
+```
+
+### `08.1.source.pack.md` — Episode 08 Part 1 (`BIOME-05`): The Birth (`455/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E08 Pt 1 (The Birth). Vivid story—never rattle raw IDs. Ground silently: L6=Lenses, L7=Legacy Carapace (NOT OSI/internet), V=1+R voting, Oasis=offline 3D voxel co-op game (NOT cloud/CAD, & NOT what they build!). Five Skagit growers (Hannah, Yusuf, Miriam, Kenji, skeptical Rachel) rehearse in Oasis, then renovate Alderbrook Commons: 10 m buffers, grazing, GN1/1 milk-run, wood kiln/flax starts & Temenos quiet room.
+```
+
+### `08.2.source.pack.md` — Episode 08 Part 2 (`BIOME-05`): The Quiet Revolution (`464/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E08 Pt 2 (Quiet Revolution). Vivid story-first—avoid raw metric/ID dumps. Ground silently (L6=Lenses, L7=Legacy Carapace, V=1+R voting; Oasis was Act I's voxel game). Alderbrook unites 12 ha: 450,000 L swales, salmon weir, 45 kWp+80 kWh+CHP bathhouse, solar kiln, bark tannery, 90-day root vault & Saturday trains; solves B05-01/02 (Ep 07 motor rewind), heals Deacon Arthur peacefully via Temenos+Psi & stops B05-03 highways.
+```
+
+### `08.3.source.pack.md` — Episode 08 Part 3 (`BIOME-05`): A New Legacy (`473/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E08 Pt 3 (A New Legacy). Vivid human story (NOT raw jargon dumps). Ground silently (L6=Lenses, L7=Legacy Carapace, V=1+R voting). Alderbrook seals CPTAQ/FUS 40x Endowment & Rachel pulls the switch cutting l6_l7.sock in 72 ms (60d islanded); runs creed-blind R4 flood sanctuary w/ Ep 07 Na-ion skids, proves 123% salmon Psi parity & Graceful Fission, ships R5 rail/sail cargo, Kenji & Sam light R6 beacon & glide east to Ep 09 ranches.
+```
+
+### `09.1.source.pack.md` — Episode 09 Part 1 (`BIOME-06`): The Birth (`477/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E09 Pt 1 (The Birth). Vivid story—never rattle raw sensor IDs. Ground silently: L6=Lenses, L7=Legacy Carapace (NOT OSI/internet), V=1+R voting, Oasis=offline 3D voxel game (NOT CAD/cloud, & NOT what they build!). Five rural stewards 90 km out (Maren, Hank hiding his node by bolts, Lydia, Joanna, Ramiro & 8yo Lucía fleeing contratistas) rehearse in Oasis, then build Benchland: Keyline weirs, LoRa & zero-ID Chi addiction+migrant refuge.
+```
+
+### `09.2.source.pack.md` — Episode 09 Part 2 (`BIOME-06`): The Quiet Revolution (`475/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E09 Pt 2 (Quiet Revolution). Keep it vivid story-first—avoid raw metric/ID dumps. Ground silently (L6=Lenses, L7=Legacy Carapace, V=1+R voting; Oasis was Act I's voxel game). Benchland unites trailers & exploited bunkhouses into an 8 ha rammed-earth co-op (dawn shifts, zero ID logs), 6.5M L Keyline sponge, biogas soaking tubs, Ep 07 rail drug-checks + zero-coercion Chi healing for Dale, defeating Boyd's wells & raid threats via CLT.
+```
+
+### `09.3.source.pack.md` — Episode 09 Part 3 (`BIOME-06`): A New Legacy (`478/500 chars`)
+```text
+You are Theo & Maya on Radio Lambda S04E09 Pt 3 (A New Legacy). Vivid human story (NOT raw ID dumps). Ground silently (L6=Lenses, L7=Legacy Carapace, V=1+R voting). Benchland seals CPTAQ/FUS 40x Endowment & cynic Hank pulls the switch cutting l6_l7.sock in 71 ms (60d off-diesel); stops an August megafire via Keyline greenbelts, microwave ER link & open zero-ID worker+addiction care; proves 121% Psi sponge & Fission; ships R5 rail wheat & lights R6 toward Ep 10 timber towns.
+```
+
 ---
 
 ## 5. Next Authoring Batches & Localization Plan
 
-1. **EN Batch 1 Complete (`Ep 04` `BIOME-10` & `Ep 05` `BIOME-01/02`) + EN Batch 2 Kickoff (`Ep 06` `BIOME-03`):** `04.1–06.3.source.pack.md` ready and synced with `ep04_biome10_walkup/`, `ep05_biome01_megatower/`, and `ep06_biome03_suburb/` (including Episode 05's Humility Bridge & `Scenario Tau` exit/return arc and Episode 06's car sell-off into scaled `Beta` EV fleet + Watershed Swarm Bee concrete depaving & dual `4–6` home `R1`/`R0` clusters).
-2. **EN Batches 2–5 (`Ep 06` through `Ep 14`):** Pair remaining biomes in 2–3 episode batches, transplanting any new `doc/living_biomes/` scripts first.
+1. **EN Batch 1 (`Ep 04`–`05`), Batch 2 (`Ep 06`–`07`) & Batch 3 (`Ep 08`–`09`) Ready:** `04.1–09.3.source.pack.md` ready and synced with `ep04`–`ep09` (`visual_addendum` & `story_outline`).
+2. **EN Batches 4–5 (`Ep 10` through `Ep 14`):** Finish remaining biomes (`BIOME-11`, `12`, `07`, `08`, `09`) in 2–3 episode batches, transplanting any new `doc/living_biomes/` scripts first.
 3. **Localization (`pt-br/` & `fr-ca/`):** Mirror verified `en-us` Take 2 packs cleanly using [`locales/pt-br/REGIONALIZATION_BIBLE.md`](../../../locales/pt-br/REGIONALIZATION_BIBLE.md) and [`locales/fr-ca/REGIONALIZATION_BIBLE.md`](../../../locales/fr-ca/REGIONALIZATION_BIBLE.md) (splitting Episode `01` into `01a` + `01b`).

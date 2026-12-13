@@ -1,0 +1,83 @@
+# EPISODE 09 VISUAL CONTINUITY ADDENDUM
+### *BIOME-06: Rivers Without Fences* — *Benchland & Creek Commons*, Methow / Okanogan, WA (`NBIOME-08`/`10`)
+
+This addendum extends [`../visual_production_bible.md`](../visual_production_bible.md) with Mode B 35mm live-action architectural locks, cast model sheets (`no name collisions Ep 01–08`), practical `v3.5` deep-rural Keyline, clinic, farmworker-sanctuary, and `R4`/`R5`/`R6` props anchored to [`BIOME-06_deep_rural_watershed.md`](../../../docs/biomes/BIOME-06_deep_rural_watershed.md) and [`chi_paramedic`](../../../docs/scenarios/chi_paramedic/README.md), plus the three-part palette and musical progression for **Episode 09** (`54` Pages · `144` Shots future production target). It picks up directly from Episode 08's eastward glide across snowy mountain timber passes into high-plains ranch canyons (`Ep 08` Part 3 closing).
+
+> [!NOTE]
+> **Canon Architecture — Continental Aquifer Sponge + Invisible Rural Addiction Sanctuary + Farmworker Solidarity:** Grounded simultaneously in [`docs/biomes/BIOME-06_deep_rural_watershed.md`](../../../docs/biomes/BIOME-06_deep_rural_watershed.md) (`400 ha` / `4,000,000 m²` regenerated estate `75–90 km` from metro hospitals; `8 ha` walkable rammed-earth & *Kigumi* hamlet of `~48` clustered cottages housing `~140` stewards serving `2,400` regional peers; `6,500,000 L` Keyline swales & leaky-woody-weir dams; `>= 8,000 bp` salmon stream weir `TRNS-02`; `72 ha` gallery forest & firebreak greenbelt; `240 ha` `>= 35 d` rotational silvopasture with `syntheticPesticideUg == 0` & `humanEdibleGrainFedMg == 0`; `80 ha` heritage grain & subterranean `Iota` Seed Ark; `120 kWp` barn PV + hill wind + manure `Mu` biodigesters CHP + `180 kWh` LiFePO4 `63,000 Wh` lifeline; `TIER_2` heated rammed-earth `Zeta` bathhouse & `Nu` scouring vats; `Omicron` *Wildkin* outer wildlife troughs; `wbgtOutdoorShiftInversionRequired == true`; `B06-01..B06-03`; paired [`bra/BIOME-06_deep_rural_watershed.md`](../../../docs/biomes/bra/BIOME-06_deep_rural_watershed.md) & [`qc/BIOME-06_deep_rural_watershed.md`](../../../docs/biomes/qc/BIOME-06_deep_rural_watershed.md)), [`chi_paramedic`](../../../docs/scenarios/chi_paramedic/README.md) (`SubstanceUseHarmReductionAndTherapeuticRecoveryMontageV50`, zero-police `< 500 ms` dispatch, `LocalFirstR0PersonalPocketDriveV50`, `Ep 07` rail-bag `HPLC`/`GC-MS`/`FTIR` drug checking, `Sigma` Care Leave), and `Rho`/`Tau`/`Epsilon` zero-registry worker protection (`0 B` immigration/guest/status tracking, `V = 1 + R` equal hamlet citizenship, `0` *contratista* bondage).
+
+---
+
+## 1. Architectural Location Locks & Continuity Bridge (*Benchland & Creek Commons*)
+
+1. **Direct Continuity from Episode 08 (`Part 3` Closing Mountain-Pass Glide):**
+   - Opens at clear amber late afternoon sweeping down off steep Cascade timber ridges onto baked golden-dun dryland benchlands, wind-rattled corrugated steel grain bins, dry gravel stream cobbles, a peeling corporate `FOR SALE / BANK FORECLOSURE AUCTION` notice, and an adjacent barbed-wire-fenced migrant bunkhouse trailer camp baking beside corporate feedlot sprinklers.
+   - Inside her cool dusty timber machine shop `90 km` off the county highway, third-generation watershed steward **Maren (`41`)** turns the dial of a crackling AC/DC shop radio catching Skagit Valley's closing broadcast beside warm mug rings and a scribbled grease-slate: **`EIGHTY ACRES + KEYLINE? · RADIO LAMBDA · NO BROKERS`** (**zero dropped-off Seed Kit crates**).
+2. **`400 Hectare` (`4,000,000 m²`) Metabolic Zoning Locks (*8 ha Walkable Rammed-Earth Hamlet · 392 ha Keyline Sponge, Grain, Silvopasture & Gallery Creek*):**
+   - **Walkable Rammed-Earth & *Kigumi* Hamlet Core (`8 ha`, `~48` Dwellings within `300 m`):** Replacing isolated trailers and segregated worker bunkhouses with thick thermal-mass rammed-earth cottages (`<= 650 cB` day / `<= 350 cB` night, `R0_INTERIOR_DARK`, zero status/guest/immigration registries, `>= 500 bp` standing refuge capacity) ringing four communal hubs:
+     1. **Shared `Gamma` Stone Mill, Hermetic Heritage Silos (`<= 1,200 bp`), Subterranean `Iota` Seed Ark & `Beta` Rail/Flatbed Dock:** Storing dry turkey-red wheat, oats, lentils, flaxseed & non-GMO heirloom seed vaults, plus a weekly `Beta` electric flatbed/branch-line rail dock trading grain, scoured wool & bark leather (`Nu`) for `Ep 07` (`BIOME-04`) machined parts & `Ep 08` (`BIOME-05`) valley starts.
+     2. **`120 kWp` Agrivoltaic Machine Shed, Ridge Wind Turbines & `Mu` Manure Biodigester CHP (`180 kWh` LFP):** Supplying solar grain driers, electric field tractors, upgraded biomethane engines, and `63,000 Wh` (`>= 3,500 bp`) hard-reserved medical & pump power.
+     3. **`Zeta` Rammed-Earth Bathhouse (`TIER_2`), `Nu` Wool/Hide Tannery & `Delta` Bilingual Forest School:** Heated by server racks (`TIER_2_COOLING_CHAMBER`) and biodigester loops, uniting visiting urban apprentices (`Kappa`), elder zero-step porches (`Phi`), and former bunkhouse families on equal ground.
+     4. **`Chi` Rural Trauma Stabilization, Microwave Telemedicine & Unlocked Harm-Reduction Sanctuary (`<= 300 cB`):** Cooled `[275,150, 281,150] mK` vaccine/naloxone/blood-product fridge, `B06-02` `5/24 GHz` encrypted telemedicine link `75 km` past washed-out roads, zero-ID walk-in exam door (`AnonymousClinicalAndEmergencySanctuaryPassV50`), and direct patient pocket-drive clinical handoff (`0 B` clinic retention).
+   - **Regenerated Ranch & Aquifer Sponge (`392 ha`):**
+     - `240 ha` contour Keyline rotational silvopasture (`>= 35 d` rest, `syntheticPesticideUg == 0`, `humanEdibleGrainFedMg == 0`), `80 ha` cover-cropped no-till heritage grain & dry legumes, **`6,500,000 L` Keyline swales & leaky-woody-weir dams**, **`72 ha` cottonwood/willow gallery-forest & `20 m` firebreak greenbelt (`>= 8,000 bp` weir)**, and outer **`Omicron` *Wildkin*** wildlife troughs + beehive fences (`0` predator poison).
+
+---
+
+## 2. Core Cast, Seasonals, Exploitative Neighbors & Watershed Peers (`No Name Collisions Ep 01–08`)
+
+### MAREN (Age 41) — Third-Generation Watershed Hydrologist & Family Ranch Steward
+- **Role:** Catches Episode 08's mountain-pass radio wave in her machine shed, seeds the first Keyline subsoiling contours and leaky-woody-weir cascades across foreclosed hardpan, invites isolated workers and neighbors into equal `V = 1 + R` assembly citizenship, and proves `Psi 0x01` Benign Sponge Recharge in Part 3.
+- **Appearance & Wardrobe:** 41-year-old sun-weathered white Pacific Northwest rancher-hydrologist, chestnut braids pinned back under a dusty canvas slouch hat, chambray workshirt over cream thermal tee, faded leather belt with folding surveyor's level & steel stream ruler.
+- **Prompt Token:**
+  > `41-year-old female dryland ranch hydrologist, chestnut braid under canvas slouch hat, washed blue chambray shirt, worn denim work pants, keen hopeful eyes holding wooden contour map, 35mm realism`
+
+### HANK (Age 62) — Skeptical Diesel Mechanic & Hidden-Pain Ranch Hand ("Total Disinterest" -> Omega Switch)
+- **Role:** Burnt by decades of foreclosed farm-credit notes and broken machinery auctions (*"Apps don't drill wells or weld axles, Maren"*), hides his chronic wrecked lower back pain quietly; bolts his silent Tier 1 box behind a heavy steel bolt-and-grease cabinet in his shop—until Benchland Creek sings cold clear over cobbles, welding a snapped trailer axle off `Iota`'s offline blue-print library alongside Ramiro turns his heart, and Lydia's zero-ID clinic heals his back without lecture; throws the **`71 ms` Omega switch** in Part 3.
+- **Appearance & Wardrobe:** 62-year-old weathered Anglo ranch mechanic with salt-and-pepper handlebar mustache, deep laugh lines, faded Carhartt duck vest over red plaid flannel, oil-stained work jeans, brass welding goggles hung round his neck.
+- **Prompt Token:**
+  > `62-year-old veteran ranch diesel mechanic, salt-and-pepper handlebar mustache, weathered tan canvas vest over plaid flannel, brass welding goggles at collar, guarded skepticism softening into steady warmth, 35mm realism`
+
+### LYDIA (Age 45) — Rural Trauma Paramedic, Midwife & Zero-Police `Chi` Sanctuary Lead
+- **Role:** Runs `Chi` medical stabilization `75–90 km` from town; answers `< 500 ms` LoRa overdose/withdrawal alerts without sheriff dispatch, coordinates weekly electric rail drug-checking bags to Inez (`Ep 07`), runs unlocked `MAT`/detox & `B06-02` microwave surgical links, and guards zero-ID trauma care so undocumented or coerced seasonal workers seek help immediately without fear of arrest or deportation.
+- **Appearance & Wardrobe:** 45-year-old Native-Pacific Islander/Black rural paramedic & midwife, thick silver-streaked curls gathered back cleanly, crisp terracotta-burgundy medical canvas utility jacket with copper stethoscope in pocket, soft trauma pack sling.
+- **Prompt Token:**
+  > `45-year-old female rural trauma paramedic and midwife, silver-streaked curls pinned back, terracotta utility jacket with brass-and-black stethoscope, calm authoritative gentle expression, 35mm realism`
+
+### RAMIRO (Age 36) & LUCÍA (Age 8 -> Age 10) — Dryland Heirloom Agronomist & Former Exploited *Contratista* Hand
+- **Role:** Oaxacan-born master dryland grain & *milpa*-keyline agronomist trapped with twelve fellow migrant fieldworkers on Boyd's adjacent mega-feedlot bunkhouse trailer camp under confiscated papers, illegal payday deductions, midday `38 °C` sun shifts, spray drift, and deportation threats when his crushed left shoulder goes untreated; escapes into Benchland's zero-registry `Epsilon` worker co-op, repairs Boyd's forgotten heirloom wheat trials inside `Iota`'s Seed Ark, implements **`wbgtOutdoorShiftInversionRequired`** dawn shifts, and watches bright bilingual daughter **Lucía (`8 -> 10`)** co-design watershed maps at the `Delta` forest-school and ignite the **`R6` Grain-Silo Beacon** beside Hank in Part 3!
+- **Appearance & Wardrobe:** **Ramiro (`36`)**: Sun-bronzed Oaxacan agronomist with crisp short dark beard, straw wide-brim field hat hanging on back cord, olive cotton field shirt with rolled sleeves, stitched woven wool vest, soil-dusted boots; **Lucía (`8 -> 10`)**: Two glossy braided pigtails, warm saffron-ochre knit hoodie over plaid shirt & overalls carrying field-sketch clipboard.
+- **Prompt Token:**
+  > `36-year-old Oaxacan male agronomist with short beard, olive rolled-sleeve work shirt and straw hat behind collar, beside bright 9-year-old braided daughter Lucía in saffron knit hoodie carrying field sketchpad, warm dignified resolve, 35mm realism`
+
+### JOANNA (Age 38) — Rammed-Earth Builder, `Zeta` Bathhouse Steward & `Nu` Wool/Hide Tanner
+- **Role:** Transforms lonely trailers and bleak segregated bunkhouses into one unified `8 ha` rammed-earth & *Kigumi* walkable courtyard heated by biodigester CHP and `TIER_2` server racks, spinning sheared ranch wool and bark-tanned leather cleanly without toxic chromium.
+- **Appearance & Wardrobe:** 38-year-old stocky white-Latina timber & earthen mason, short dark wavy bob dusted lightly with clay limestone, dark slate canvas bib apron over cream ribbed knit sweater, wooden slicker & brass trowel at hip.
+- **Prompt Token:**
+  > `38-year-old female rammed-earth mason and leather artisan, wavy dark bob dusted with pale clay, slate canvas apron over cream sweater holding wooden trowel, focused craft pride, 35mm realism`
+
+### Neighborhood Crisis Pair & Cross-Biome Cast
+- **Boyd (`56` — Neighboring Mega-Feedlot Owner & *Contratista* Enforcer):** Expensive crisp clean cowboy hat, quilted leather vest, diesel pickup chrome keys—runs extractive deep groundwater center-pivots and *contratista* bunkhouse wage-theft; defeated legally and ecologically via `Iota` hydrographs, permanent `CLT`/`RPPN`/`FUS` covenants, and worker solidarity (`0` violence).
+- **Dale (`51` — Isolated Neighboring Ranch Hand in Hidden Withdrawal):** Lean gaunt Anglo hand in faded denim pearl-snap shirt secretly battling alcohol/opioid dependence after an old tractor rollover; rescued safely via `< 500 ms` zero-police LoRa dispatch, `Ep 07` batch warnings, `Sigma` Care Leave, earthen soaking tubs, and quiet herd-dog grounding cleanly without village gossip.
+- **Watershed Peers (`Ep 07`, `Ep 08`, `Ep 10`):** **Inez (`58`, `Ep 07`)** inspecting anonymous rail drug-checking samples inside SoDo's `HPLC`/`GC-MS` wet-lab; **Hector & Simone (`Ep 07`)** machining biogas regulators & trailer axles shipped up electric spurs; **Hannah & Yusuf (`Ep 08`)** syncing Skagit valley grain & `160 kJ` cold-chain consolidation; and upstream **Soren (`Ep 10 · BIOME-11`)** waving from misty conifer logging hills.
+
+---
+
+## 3. Signature Practical Props & Offline `v3.5` Consoles (`BIOME-06`)
+
+1. **Countertop Shop Radio & Bolt-Rack Seed Kit (`Ep 08` Bridge -> Part 1):** Dented red-enamel shop radio beside coffee-ringed ranch ledger (`EIGHTY ACRES + KEYLINE? · RADIO LAMBDA · NO BROKERS`) while Hank's Tier 1 node hums quietly behind oiled tractor-wrench drawers (**zero dropped crates**).
+2. **Zero-ID `Chi` Pocket-Drive Dock & Locked-Out Sheriff Dispatch Guard:** Wooden clinic exam alcove holding a tactile red `< 500 ms` LoRa emergency fob, insulated `+3.4 °C` medical cooler, clean `LocalFirstR0PersonalPocketDriveV50` USB/NFC dock (`0 B CLINICAL OR STATUS RETENTION`), and small brass **`RHO SHIELD // 0 POLICE DISPATCH · 0 ID LOGGING`** tag.
+3. **`Beta` Electric Rail-Bag Drug-Checking Pouch & Blinded Alert Slate:** Padded steel return pouch tucked inside `Beta` wool/grain rail shipments carrying anonymous backcountry reagent samples to `Ep 07` (`HPLC`/`GC-MS`) and lighting up a crisp monochrome shop-shed notice: `BLINDED K >= 5 ALERT // CONTAMINATED BATCH DETECTED — STAY SAFE, ZERO NAMES LOGGED`.
+4. **`WBGT` Dawn Heat-Shift Slate & *Contratista*-Free Co-Op Payroll Board:** Wooden field chalkboard beside irrigated Keyline trees reading `WBGT >= 303,150 mK // DAWN & DUSK SHIFT INVERSION · SPRAY = 0` opposite Ramiro's clean non-custodial co-op ledger (`B = 1 EQUAL VOTE · ZERO PAYROLL SKIMMING`).
+5. **Keyline Aquifer Gauge, Biodigester Manifold & *Wildkin* Outer Trough (`6,500,000 L`, `>= 8,000 bp`):** Hand-carved cedar creek depth board across Benchland's leaky-woody-weir stream reading `WEIR >= 80% BASEFLOW (TRNS-02)` alongside distant sagebrush wildlife waterers ringed by beehive posts (`0 mg` poison).
+6. **`Iota` Subterranean Heritage Seed Ark & `R6` Grain-Silo Optical Lighthouse:** Earth-bermed stone door opening onto labeled glass Mason jars of turkey-red wheat, Oaxacan flint maize, amaranth & drought lentils (`ZERO GMO PATENTS`) beneath the towering restored silver aluminum grain silo crowned with a glowing white `R6` optical lantern dome.
+
+---
+
+## 4. Three-Part Color Script & Musical Arc (With Regional Mirrors)
+
+| Part | Dominant Palette (`#HEX` Strict) | Key Practical Light & Sound | Regional Musical Mirrors (`PT-BR` & `FR-CA`) |
+| :--- | :--- | :--- | :--- |
+| **Part 1: *The Birth*** (`Pages 01–18`) | Cracked Hardpan Clay (`#A67B5B`), Dry Bunchgrass Straw (`#C9B17E`), Shop Grease Charcoal (`#3B3531`), Creek Spring Silver (`#A3BAC0`) | Harsh blinding high-plains glare through corrugated barn gaps turning to cool silver creek water over cobbles (`09.1.music.m4a`: 84 BPM weeping lap-steel, parlor guitar & lonely harmonica) | **Cerrado Goiano, BR:** Poignant *viola caipira*, acoustic *modão* & haunting Cerrado flute · **Abitibi / Bas-Saint-Laurent, QC:** Sparse wistful northern folk acoustic & harmonica |
+| **Part 2: *The Quiet Revolution*** (`Pages 19–36`) | Rammed-Earth Terracotta (`#B56E4A`), Alfalfa & Willow Green (`#5F804B`), Copper Grain Brass (`#D19B43`), Warm Limestone (`#EAE0CF`) | Sunlit plaster courtyard warmth, biogas flame glow, `TIER_2` bathhouse steam, gentle equine twilight & humming electric grain trains (`09.2.music.m4a`: 116 BPM heartland folk-country stomp with fiddle & banjo) | **Cerrado Goiano, BR:** Lively driving *catira* / *xote-sertanejo* & festive *sanfona* · **Abitibi, QC:** Joyful high-energy *rigodon* fiddle & Telecaster folk |
+| **Part 3: *A New Legacy*** (`Pages 37–54`) | Wildfire Amber Indigo (`#2B323E`), Greenbelt Emerald (`#4A7049`), Silo Aluminum (`#C9CFD4`), Lighthouse White (`#F8F9FA`) | Blazing August smoke-amber horizon held back cleanly by emerald wet shelterbelts, open fire-aid lanterns & glowing silver silo beacon lifting toward misty spruce hills (`09.3.music.m4a`: 102 BPM orchestral prairie & highlands anthem) | **Cerrado Goiano & Abitibi:** Soaring symphonic *viola* / cello / French horns rising over vast plains toward mountain spruce canyons |
