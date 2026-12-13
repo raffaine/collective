@@ -214,3 +214,31 @@ Built atop `Agora` (`LENS-PI-08`) for `R3`–`R6` federated civic councils (`Hor
 | [ CO-SIGN CHARTER DIFF ] [ RECALL DELEGATE ] [ INSPECT OASIS 10k ] [ PSI ]   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 6. `v3.6` Lens: ***Techne*** — Production Guild Temporal Fluidity & *Epsilon* Labor/Union Triage Board (`LENS-PI-TECHNE`, `/l6/pi/techne`)
+
+Paired across **`Scenario Pi`** and **`Scenario Epsilon` (*Aegis*)**, **`/l6/pi/techne`** keeps living production guilds volatile and non-tyrannical while clearly distinguishing lawful internal cooperative self-organization from mandatory Layer 7 wage, certification, and union bridging:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-TECHNE] TECHNE — PRODUCTION GUILDS & EPSILON L7 BRIDGE (/pi/techne) |
+| Organizing Axis: TIME ITSELF (Deep-Time Units vs. Fluid Volatile Guilds)     |
++------------------------------------------------------------------------------+
+| 1. TEMPORAL VOLATILITY GRADIENT (Zero Perpetual Production Tyranny):         |
+|  [Deep-Time R6] Building Units Only : SI Metrology, Zero-Float, Proven Spec  |
+|  [Coalescence ] Proven by Reality   : Promoted to Dormant R6 Commons -> Free |
+|  [Foundation  ] Living Guild Charter: 365 d Fluid Sunset (Max <= 730 d)      |
++------------------------------------------------------------------------------+
+| 2. EPSILON (AEGIS) TWO-PATH LAYER 7 LEGAL-LABOR TRIAGE GATE:                 |
+|  [Path A] Lawful Internal Co-op Self-Org : Lean Mutual Aid (0 Unneeded Corp) |
+|  [Path B] Mandatory L7 Carapace (ACTIVE) : Non-Optional Statutory Protection |
+|   • Minimum Wage / Overtime / Comp  : VERIFIED (CLT / CNESST / FLSA Floor)   |
+|   • Regulated Trade Certifications  : VERIFIED (CREA / CCQ / OIQ / OSHA)     |
+|   • Union & Collective Bargaining   : COMPLIANT (Loi R-20 / CCT / Hiring Hall|
+|   • Metabolic & Privacy Airgap      : 0 B Payroll PII in R2 | 0 R_i Inflation|
++------------------------------------------------------------------------------+
+| [ RUN EPSILON TRIAGE ] [ PROMOTE PROVEN PATTERN TO R6 ] [ RENEW/SUNSET ]     |
++------------------------------------------------------------------------------+
+```

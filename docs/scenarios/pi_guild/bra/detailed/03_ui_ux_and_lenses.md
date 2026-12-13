@@ -214,3 +214,31 @@ Construída sobre a *Ágora* (`LENS-PI-08`) para conselhos cívicos federados em
 | [ CO-ASSINAR CARTA ] [ REVOGAR DELEGADO ] [ PREVIA OASIS 10k ] [ PSI ]       |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 6. Lente `v3.6`: ***Tékhne*** — Painel de Fluidez Temporal de Guildas e Triagem Trabalhista/Sindical *Épsilon* (`LENS-PI-TECHNE`, `/l6/pi/techne`)
+
+Pareada entre **`Cenário Pi`** e **`Cenário Epsilon` (*Égide*)**, a tela **`/l6/pi/techne`** mantém guildas produtivas ágeis e sem tirania perpétua, distinguindo claramente cooperação interna lícita de formalização trabalhista/sindical obrigatória na Camada 7:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-TECHNE] TEKHNE — GUILDAS DE PRODUCAO E PONTE EPSILON (/pi/techne)   |
+| Eixo Organizador: O TEMPO (Unidades de Tempo Longo vs. Guildas Volateis)     |
++------------------------------------------------------------------------------+
+| 1. GRADIENTE DE VOLATILIDADE TEMPORAL (Zero Tirania Perpetua de Producao):   |
+|  [Tempo Longo R6] Unidades Base     : Metrologia SI, Zero-Float, Padroes     |
+|  [Coalescencia  ] Provado na Realid.: Promovido ao Comum R6 -> Seguimos Livre|
+|  [Guilda de Base] Carta Fluida Viva : 365 d Renovavel/Extincao (Max <= 730 d)|
++------------------------------------------------------------------------------+
+| 2. PORTAO DE TRIAGEM TRABALHISTA EM DUAS VIAS (EPSILON EGIDE):               |
+|  [Via A] Auto-Org. Cooperativa Licita   : Mutirao/Coop Leve (0 Burocracia)   |
+|  [Via B] Carapaca L7 Obrigatoria (ATIVA): Protecao Estatutaria Inegociavel   |
+|   • Salario Minimo / Encargos / CLT : VERIFICADO (CLT / CNESST / FLSA)       |
+|   • Certificacoes Obrigatorias      : VERIFICADO (CREA / CAU / CCQ / OIQ)    |
+|   • Sindicatos e Convencoes (CCT)   : CONFORME (CCT / Loi R-20 / Sindicatos) |
+|   • Airgap Metabolico e LGPD        : 0 B PII Salarial em R2 | 0 Inflacao R_i|
++------------------------------------------------------------------------------+
+| [ RODAR TRIAGEM EPSILON ] [ PROMOVER PADRAO AO R6 ] [ RENOVAR / ENCERRAR ]   |
++------------------------------------------------------------------------------+
+```

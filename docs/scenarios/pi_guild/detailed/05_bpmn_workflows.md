@@ -234,3 +234,41 @@ flowchart TD
   <bpmn:sequenceFlow id="Flow_Pol5_End" sourceRef="Task_BridgeEpsilonCivilAssociationAndPublish" targetRef="End_PoliteiaRatified"/>
 </bpmn:process>
 ```
+
+---
+
+## 7. `v3.6` ***Techne*** (`Pi + Epsilon`) Temporal Fluidity & Layer 7 Labor/Union Triage Workflow (`PiEpsilonTechneProductionGuildLaborBridgeProcess`)
+
+```mermaid
+flowchart TD
+    A["Production Guild Charters Fluid Work Stream (<= 730 d Horizon)"] --> B{"Temporal Anti-Tyranny Check\nPerennial Production Tyranny = BANNED\nDeep-Time R6 = Building Units Only"}
+    B -- "Violation" --> C["Reject Perpetual Production Authority\n(ERR_TECHNE_TEMPORAL_GRADIENT_REQUIRED / GUILD_HORIZON_TOO_RIGID)"]
+    B -- "Valid" --> D{"Scenario Epsilon (Aegis) Layer 7 Labor Triage\nIs L7 Employment, Trade Licensing or Union Law Mandatory?"}
+    D -- "No (Lawful Co-op Reciprocity)" --> E["Dispatch INTERNAL_COOP_SELF_ORGANIZATION\n(Lean Cooperative Self-Org | Zero Unnecessary Corporate Bloat)"]
+    D -- "Yes (Mandatory L7 Formalization)" --> F["Activate MANDATORY_L7_FORMAL_CARAPACE (Epsilon SHELL-02/07)\nVerify Min Wage + Trade Certs (CREA/CCQ/OIQ/OSHA) + Union Interface\nEnforce 0 B Payroll PII in R2 &amp; 0 R_i Inflation"]
+    E --> G["Execute Fluid Guild Work; Promote Reality-Proven Patterns to Dormant R6 &amp; Move On"]
+    F --> G
+```
+
+```xml
+<bpmn:process id="PiEpsilonTechneProductionGuildLaborBridgeProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_TechneGuildCharter" name="Receive TechneGuildTemporalCharterAndCoalescenceIntent and TechneEpsilonLaborAndUnionBridgeIntent"/>
+  <bpmn:serviceTask id="Task_CheckTemporalVolatilityGradient" name="Verify timeHorizonGradientEnforced == true, perennialProductionTyrannyBanned == true &amp; foundationGuildMaxCharterHorizonDays &lt;= 730"/>
+  <bpmn:exclusiveGateway id="Gw_EpsilonL7LaborTriage" name="Does Layer 7 Law Mandate Employment Formalization, Regulated Trade Certification or Union Interfacing?"/>
+  <bpmn:serviceTask id="Task_DispatchInternalCoopSelfOrg" name="Route as INTERNAL_COOP_SELF_ORGANIZATION (unnecessaryCorporateOverheadAvoidedWhenCoopLawful == true, subordinatedEmploymentMisclassificationBanned == true)"/>
+  <bpmn:serviceTask id="Task_BridgeMandatoryEpsilonCarapace" name="Bridge MANDATORY_L7_FORMAL_CARAPACE via Epsilon Aegis: Verify Statutory Min Wage, Regulated Certs (CREA/CCQ/OIQ/OSHA), Union Compliance, 0 B Payroll PII in R2 &amp; 0 R_i Inflation"/>
+  <bpmn:serviceTask id="Task_CoalesceProvenPatternAndSunset" name="Promote Reality-Stabilized Patterns to Dormant R6 Commons (realityCoalescedPatternPromotedToPlanetaryCommons == true) &amp; Keep Living Guild Timely Fluid"/>
+  <bpmn:endEvent id="End_TechneProductionGuildBalanced" name="Fluid Production Guild Dispatched With Lawful Epsilon Carapace &amp; Zero Production Tyranny"/>
+  <bpmn:sequenceFlow id="Flow_Tec1" sourceRef="Start_TechneGuildCharter" targetRef="Task_CheckTemporalVolatilityGradient"/>
+  <bpmn:sequenceFlow id="Flow_Tec2" sourceRef="Task_CheckTemporalVolatilityGradient" targetRef="Gw_EpsilonL7LaborTriage"/>
+  <bpmn:sequenceFlow id="Flow_Tec3_Coop" sourceRef="Gw_EpsilonL7LaborTriage" targetRef="Task_DispatchInternalCoopSelfOrg"/>
+  <bpmn:sequenceFlow id="Flow_Tec4_L7" sourceRef="Gw_EpsilonL7LaborTriage" targetRef="Task_BridgeMandatoryEpsilonCarapace"/>
+  <bpmn:sequenceFlow id="Flow_Tec5_JoinA" sourceRef="Task_DispatchInternalCoopSelfOrg" targetRef="Task_CoalesceProvenPatternAndSunset"/>
+  <bpmn:sequenceFlow id="Flow_Tec6_JoinB" sourceRef="Task_BridgeMandatoryEpsilonCarapace" targetRef="Task_CoalesceProvenPatternAndSunset"/>
+  <bpmn:sequenceFlow id="Flow_Tec7_End" sourceRef="Task_CoalesceProvenPatternAndSunset" targetRef="End_TechneProductionGuildBalanced"/>
+</bpmn:process>
+```

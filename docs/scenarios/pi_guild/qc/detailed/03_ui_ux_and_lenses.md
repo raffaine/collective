@@ -215,3 +215,31 @@ Adossé à *Agora* (`LENS-PI-08`) pour les conseils civiques fédérés `R3`–`
 | [ COSIGNER CHARTE ] [ REVOQUER DELEGUE ] [ APERCU OASIS 10k ] [ PSI ]        |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 6. Lentille `v3.6` : ***Technè*** — Tableau de Fluidité Temporelle et Triage Travail/Syndicats *Épsilon* (`LENS-PI-TECHNE`, `/l6/pi/techne`)
+
+Jumelée entre **`Scénario Pi`** et **`Scénario Epsilon` (*Égide*)**, **`/l6/pi/techne`** maintient les guildes productives fluides et sans tyrannie perpétuelle tout en séparant l'entraide coopérative licite de la formalisation obligatoire Couche 7 :
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PI-TECHNE] TECHNE — GUILDES DE PRODUCTION & PONT EPSILON (/pi/techne)  |
+| Axe Organisateur : LE TEMPS (Briques Temps Long c. Guildes Volatiles)        |
++------------------------------------------------------------------------------+
+| 1. GRADIENT DE VOLATILITE TEMPORELLE (Zero Tyrannie Perpetuelle) :           |
+|  [Temps Long R6] Briques de Base    : Metrologie SI, Zero-Flottant, Normes   |
+|  [Coalescence  ] Prouve par le Reel : Promu au Commun R6 -> Guildes Libres   |
+|  [Guilde Base  ] Charte Fluide Vive : 365 j Renouvelable/Fin (Max <= 730 j)  |
++------------------------------------------------------------------------------+
+| 2. PORTAIL DE TRIAGE TRAVAIL EN DEUX VOIES (EPSILON EGIDE) :                 |
+|  [Voie A] Auto-Org. Cooperative Licite  : Entraide Legere (0 Bureaucratie)   |
+|  [Voie B] Carapace L7 Obligatoire (ON)  : Protection Statutaire Non-Option.  |
+|   • Salaire Minimum / LNT / CNESST  : VERIFIE (CNESST / CLT / FLSA)          |
+|   • Certifications Reglementees     : VERIFIE (CCQ / RBQ / CMEQ / OIQ / CREA)|
+|   • Syndicats et Decrets Collectifs : CONFORME (Loi R-20 / CCT / Syndicats)  |
+|   • Pare-Feu Metabolique et Loi 25  : 0 B PII Paie en R2 | 0 Inflation R_i   |
++------------------------------------------------------------------------------+
+| [ LANCER TRIAGE EPSILON ] [ PROMOUVOIR MOTIF R6 ] [ RENOUVELER / CLORE ]     |
++------------------------------------------------------------------------------+
+```

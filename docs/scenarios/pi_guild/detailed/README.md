@@ -56,3 +56,15 @@ All six modules include the **`v3.6` *Politeia*** (`LENS-PI-POLITEIA`) civil-gov
 * **Module 04:** Exact 64-bit integer Anti-Hegemony (`<= 1,500 bp`) & Imperative Mandate (`<= 180 d`) subsidiarity theorems + clean separation from `Pi + Epsilon` Production Guilds.
 * **Module 05:** Executable BPMN 2.0 XML `PiPoliteiaOrganicCivicFederationProcess` (`col:zeroFloatVerified="true"`).
 * **Module 06:** Cross-border civil-association Layer 7 compliance matrix (`MROSC` / *Loi sur les coopératives* / *CNCA* / *FARA*) & `POL-01`..`POL-04` runbooks.
+
+---
+
+## 5. `v3.6` Lens Addition: ***Techne*** (`Pi + Epsilon`) Production Guilds Temporal Fluidity & Layer 7 Labor/Union Triage (`/l6/pi/techne`)
+
+All six modules include the **`v3.6` *Techne*** (`LENS-PI-TECHNE`) production-guild layer paired with **`Scenario Epsilon` (*Aegis*)**:
+* **Module 01:** `TechneProductionGuildAndEpsilonLaborLedgerV50` + closed W3C `SHACL` contract [shacl_pi_techne_v36.jsonld](../../../../core/6_intent/shacl/shacl_pi_techne_v36.jsonld) locking the Temporal Volatility Gradient (deep-time planetary building units vs. `<= 730 d` fluid foundation guilds) and two-path `Epsilon` labor/certification/union triage.
+* **Module 02:** Zero-float `@vocab: null` `TechneGuildTemporalCharterAndCoalescenceIntent` and `TechneEpsilonLaborAndUnionBridgeIntent`.
+* **Module 03:** Offline E-Ink/HTML5 ***Techne*** Production Guild & *Epsilon* Triage Board (`/l6/pi/techne`) wireframe.
+* **Module 04:** Temporal Volatility Anti-Tyranny Theorem (pattern coalescence to dormant planetary commons) & Two-Path Cooperative-vs-Mandatory-L7 Legal Decision Proof.
+* **Module 05:** Executable BPMN 2.0 XML `PiEpsilonTechneProductionGuildLaborBridgeProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Tri-jurisdiction Labor, Trade Certification & Union Interfacing Matrix (`CLT`/`CREA`/`CCT`, Québec `CNESST`/`CCQ`/`OIQ`/`Loi R-20`, `FLSA`/`OSHA`/Building Trades) & `TEC-01`..`TEC-04` runbooks.

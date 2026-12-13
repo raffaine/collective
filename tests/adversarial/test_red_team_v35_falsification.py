@@ -40,6 +40,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_politeia_organic_civic_federation,
     validate_powerbench_electromechanical_fab,
     validate_red_team_dossier_v50,
+    validate_techne_production_guild_and_l7_labor,
     validate_temenos_conscience_firebreaks,
     validate_xenia_cross_border_five_arteries,
     verify_chi_hplc_batch,
@@ -1157,6 +1158,100 @@ class TestPiV36PoliteiaOrganicFederation(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_politeia_organic_civic_federation(True, False, False, False, True, True, False, 180, False, 1200, False, 64, False, True)
         self.assertEqual(c4.exception.code, "ERR_POLITEIA_BALLOT_PII_LEAK")
+
+
+class TestPiEpsilonV36TechneProductionGuilds(unittest.TestCase):
+    """Executable tests for Scenario Pi + Epsilon v3.6 Techne (`LENS-PI-TECHNE`)."""
+
+    def test_pi_epsilon_v36_techne_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_pi_techne_v36.jsonld")
+        for rel in [
+            "docs/scenarios/pi_guild/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/pi_guild/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/pi_guild/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            t_blocks = [
+                b for b in blocks if b.get("@type") == "pi:TechneProductionGuildAndEpsilonLaborLedgerV50"
+            ]
+            self.assertEqual(len(t_blocks), 1, f"Missing Techne ledger in {rel}")
+            validate_against_shacl_shape(t_blocks[0], shape)
+
+    def test_techne_two_path_triage_passes_both_lawful_coop_and_mandatory_l7_carapace(self) -> None:
+        # Path A: Lawful internal cooperative self-organization (no unnecessary L7 corporate overhead)
+        out_coop = validate_techne_production_guild_and_l7_labor(
+            time_horizon_gradient_enforced=True,
+            perennial_production_tyranny_attempted=False,
+            foundation_guild_charter_horizon_days=365,
+            reality_coalesced_pattern_promoted=True,
+            epsilon_l7_labor_triage_completed=True,
+            l7_strict_formalization_required=False,
+            labor_carapace_mode="INTERNAL_COOP_SELF_ORGANIZATION",
+            subordinated_misclassification_attempted=False,
+            statutory_minimum_wage_floor_verified=True,
+            regulated_trade_certification_required=False,
+            mandatory_trade_certification_verified=True,
+            union_jurisdiction_required=False,
+            union_jurisdiction_interface_compliant=True,
+            anti_union_evasion_attempted=False,
+            l7_payroll_inflated_internal_reputation=False,
+            r2_mesh_leaked_payroll_pii_bytes=0,
+        )
+        self.assertTrue(out_coop["verified"])
+        self.assertEqual(out_coop["laborCarapaceMode"], "INTERNAL_COOP_SELF_ORGANIZATION")
+        # Path B: Non-optional L7 employment, regulated trade certification & union jurisdiction
+        out_l7 = validate_techne_production_guild_and_l7_labor(
+            time_horizon_gradient_enforced=True,
+            perennial_production_tyranny_attempted=False,
+            foundation_guild_charter_horizon_days=180,
+            reality_coalesced_pattern_promoted=True,
+            epsilon_l7_labor_triage_completed=True,
+            l7_strict_formalization_required=True,
+            labor_carapace_mode="MANDATORY_L7_FORMAL_CARAPACE",
+            subordinated_misclassification_attempted=False,
+            statutory_minimum_wage_floor_verified=True,
+            regulated_trade_certification_required=True,
+            mandatory_trade_certification_verified=True,
+            union_jurisdiction_required=True,
+            union_jurisdiction_interface_compliant=True,
+            anti_union_evasion_attempted=False,
+            l7_payroll_inflated_internal_reputation=False,
+            r2_mesh_leaked_payroll_pii_bytes=0,
+        )
+        self.assertTrue(out_l7["verified"])
+        self.assertEqual(out_l7["laborCarapaceMode"], "MANDATORY_L7_FORMAL_CARAPACE")
+
+    def test_techne_rejects_perennial_production_tyranny_and_overly_rigid_guild_charters(self) -> None:
+        # Perennial overarching authority dictating production is banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_techne_production_guild_and_l7_labor(True, True, 365, True, True, False, "INTERNAL_COOP_SELF_ORGANIZATION", False, True, False, True, False, True, False, False, 0)
+        self.assertEqual(c1.exception.code, "ERR_TECHNE_TEMPORAL_GRADIENT_REQUIRED")
+        # Rigid foundation guild charter > 730 days violates temporal volatility
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_techne_production_guild_and_l7_labor(True, False, 1825, True, True, False, "INTERNAL_COOP_SELF_ORGANIZATION", False, True, False, True, False, True, False, False, 0)
+        self.assertEqual(c2.exception.code, "ERR_TECHNE_GUILD_HORIZON_TOO_RIGID")
+        # Imposing unnecessary L7 corporate carapace when lawful internal co-op suffices is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_techne_production_guild_and_l7_labor(True, False, 365, True, True, False, "MANDATORY_L7_FORMAL_CARAPACE", False, True, False, True, False, True, False, False, 0)
+        self.assertEqual(c3.exception.code, "ERR_TECHNE_UNNECESSARY_L7_BUREAUCRACY")
+
+    def test_techne_enforces_misclassification_ban_min_wage_certs_union_and_metabolic_airgap(self) -> None:
+        # Misclassifying mandatory L7 work as informal co-op is blocked
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_techne_production_guild_and_l7_labor(True, False, 365, True, True, True, "INTERNAL_COOP_SELF_ORGANIZATION", False, True, True, True, True, True, False, False, 0)
+        self.assertEqual(c1.exception.code, "ERR_TECHNE_MISCLASSIFICATION_BANNED")
+        # Missing mandatory regulated trade certification (CREA/CCQ/OIQ/OSHA) is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_techne_production_guild_and_l7_labor(True, False, 365, True, True, True, "MANDATORY_L7_FORMAL_CARAPACE", False, True, True, False, True, True, False, False, 0)
+        self.assertEqual(c2.exception.code, "ERR_TECHNE_MANDATORY_CERTIFICATION_MISSING")
+        # Bypassing mandatory union jurisdiction / collective agreement is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_techne_production_guild_and_l7_labor(True, False, 365, True, True, True, "MANDATORY_L7_FORMAL_CARAPACE", False, True, True, True, True, False, False, False, 0)
+        self.assertEqual(c3.exception.code, "ERR_TECHNE_UNION_INTERFACE_VIOLATION")
+        # Leaking payroll PII into internal R2 mesh (> 0 B) is blocked
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_techne_production_guild_and_l7_labor(True, False, 365, True, True, True, "MANDATORY_L7_FORMAL_CARAPACE", False, True, True, True, True, True, False, False, 128)
+        self.assertEqual(c4.exception.code, "ERR_TECHNE_WORKER_PII_MESH_LEAK")
 
 
 if __name__ == "__main__":

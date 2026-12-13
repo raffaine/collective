@@ -534,3 +534,73 @@ All `v3.5` Enveloping-$R_2$ multi-capacity and `Pi` $\leftrightarrow$ `Epsilon` 
   "biome12FpicVetoPreserved": true
 }
 ```
+
+---
+
+## 7. `v3.6` ***Techne*** (`Pi + Epsilon`) Production Guild Intents (`LENS-PI-TECHNE`, `/l6/pi/techne`)
+
+### 7.1 `TechneGuildTemporalCharterAndCoalescenceIntent` (`@vocab: null`, Zero-Float)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "pi:intentId",
+    "intentType": "pi:intentType",
+    "lensId": "pi:lensId",
+    "temporalLayerRole": "pi:temporalLayerRole",
+    "timeHorizonGradientEnforced": { "@id": "pi:timeHorizonGradientEnforced", "@type": "xsd:boolean" },
+    "perennialProductionTyrannyBanned": { "@id": "pi:perennialProductionTyrannyBanned", "@type": "xsd:boolean" },
+    "foundationGuildMaxCharterHorizonDays": { "@id": "pi:foundationGuildMaxCharterHorizonDays", "@type": "xsd:integer" },
+    "realityCoalescedPatternPromotedToPlanetaryCommons": { "@id": "pi:realityCoalescedPatternPromotedToPlanetaryCommons", "@type": "xsd:boolean" },
+    "promotedPatternArtifactCid": "pi:promotedPatternArtifactCid"
+  },
+  "intentId": "urn:uuid:b9360210-8c23-4d0b-a201-880011223301",
+  "intentType": "TechneGuildTemporalCharterAndCoalescenceIntent",
+  "lensId": "LENS-PI-TECHNE",
+  "temporalLayerRole": "FLUID_FOUNDATION_PRODUCTION_GUILD_TO_DORMANT_R6_PATTERN",
+  "timeHorizonGradientEnforced": true,
+  "perennialProductionTyrannyBanned": true,
+  "foundationGuildMaxCharterHorizonDays": 365,
+  "realityCoalescedPatternPromotedToPlanetaryCommons": true,
+  "promotedPatternArtifactCid": "bafybeitechnezerofloatsiconnectorpatternv36"
+}
+```
+
+### 7.2 `TechneEpsilonLaborAndUnionBridgeIntent` (`@vocab: null`, Zero-Float)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "pi:intentId",
+    "intentType": "pi:intentType",
+    "lensId": "pi:lensId",
+    "epsilonAegisShellRef": "pi:epsilonAegisShellRef",
+    "laborCarapaceMode": "pi:laborCarapaceMode",
+    "unnecessaryCorporateOverheadAvoidedWhenCoopLawful": { "@id": "pi:unnecessaryCorporateOverheadAvoidedWhenCoopLawful", "@type": "xsd:boolean" },
+    "subordinatedEmploymentMisclassificationBanned": { "@id": "pi:subordinatedEmploymentMisclassificationBanned", "@type": "xsd:boolean" },
+    "statutoryMinimumWageFloorVerified": { "@id": "pi:statutoryMinimumWageFloorVerified", "@type": "xsd:boolean" },
+    "mandatoryTradeCertificationVerified": { "@id": "pi:mandatoryTradeCertificationVerified", "@type": "xsd:boolean" },
+    "unionJurisdictionInterfaceCompliant": { "@id": "pi:unionJurisdictionInterfaceCompliant", "@type": "xsd:boolean" },
+    "antiUnionEvasionBanned": { "@id": "pi:antiUnionEvasionBanned", "@type": "xsd:boolean" },
+    "l7PayrollNeverInflatesInternalReputation": { "@id": "pi:l7PayrollNeverInflatesInternalReputation", "@type": "xsd:boolean" },
+    "l7WorkerPiiIsolatedInEpsilonShellBytes": { "@id": "pi:l7WorkerPiiIsolatedInEpsilonShellBytes", "@type": "xsd:integer" }
+  },
+  "intentId": "urn:uuid:b9360210-8c23-4d0b-a202-880011223302",
+  "intentType": "TechneEpsilonLaborAndUnionBridgeIntent",
+  "lensId": "LENS-PI-TECHNE",
+  "epsilonAegisShellRef": "SHELL_02_COOP_PAYROLL_AND_UNION_BRIDGE",
+  "laborCarapaceMode": "MANDATORY_L7_FORMAL_CARAPACE",
+  "unnecessaryCorporateOverheadAvoidedWhenCoopLawful": true,
+  "subordinatedEmploymentMisclassificationBanned": true,
+  "statutoryMinimumWageFloorVerified": true,
+  "mandatoryTradeCertificationVerified": true,
+  "unionJurisdictionInterfaceCompliant": true,
+  "antiUnionEvasionBanned": true,
+  "l7PayrollNeverInflatesInternalReputation": true,
+  "l7WorkerPiiIsolatedInEpsilonShellBytes": 0
+}
+```

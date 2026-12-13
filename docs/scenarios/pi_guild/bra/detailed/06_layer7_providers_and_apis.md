@@ -125,3 +125,19 @@ Como anéis ecológicos orgânicos (`R3` bacia, `R4` biorregião, `R5` bacia geo
 2. **`POL-02` — Polo Metropolitano Tenta Dominar Nós Rurais a Montante da Bacia:** `singleClusterMaxShareBp <= 1500` limita automaticamente o polo urbano a `<= 15%`, impedindo maiorias metropolitanas de sobrepor a proteção de nascentes ou vetos `CLPI` (`BIOME-12`).
 3. **`POL-03` — Grupo Tenta Impor Fronteiras Biorregionais Rígidas a Cidades Dissidentes:** Rejeitado por `r3WatershedAlignmentStimulatedNotForced == true` e `r4BioregionAlignmentStimulatedNotForced == true`; o alinhamento ecológico é estimulado por afinidade real, nunca imposto.
 4. **`POL-04` — Assembleia Cívica Tenta Contornar Lei Trabalhista ou Sindical de uma Guilda:** Bloqueado; a ***Politeia*** limita-se à governança cívica e encaminha salário mínimo, certificações obrigatórias e interface sindical à carapaça dedicada **`Pi + Epsilon` de Guildas de Produção**.
+
+---
+
+## 9. Matriz `v3.6` da ***Tékhne*** (`Pi + Epsilon`) — Trabalho, Certificações Reguladas e Sindicatos (`TEC-01`..`TEC-04`)
+
+| Jurisdição | Auto-Organização Cooperativa Lícita (Via A) | Carapaça Formal Obrigatória de Salário, Certificação e Sindicato (Via B via `Epsilon` *Égide*) |
+| :--- | :--- | :--- |
+| **Brasil** | Cooperação genuína sem subordinação (*Lei 12.690/2012* Cooperativas de Trabalho, `Lei 5.764/1971`) | Folha `CLT` + `FGTS`/`INSS`/salário mínimo quando houver vínculo; `ART/RRT` de `CREA`/`CAU`/`CFT`/`ANVISA`; pisos de *Sindicatos* e *Convenções Coletivas de Trabalho (`CCT`)*. |
+| **Quebec e Canadá** | Ajuda mútua em cooperativa de trabalho (*Loi sur les coopératives* `RLRQ c. C-67.2`) | *Normes du travail* (`CNESST`) salário mínimo/horas extras/saúde; cartões `CCQ`, `RBQ`, `CMEQ`, `CMMTQ`, `OIQ`; decretos e bolsas sindicais da *Loi R-20*. |
+| **EUA / Transfronteiriço** | Trabalho cooperativo de membros (*Subchapter T* / estatutos estaduais) | `FLSA` salário mínimo/horas extras + seguro acidentes; licenças `PE`/`OSHA`; sindicatos de ofício (*Building Trades*) e pisos *Davis-Bacon*. |
+
+### Quatro Manuais Operacionais da ***Tékhne*** (`TEC-01`..`TEC-04`)
+1. **`TEC-01` — Turno de Padaria ou Reparo Comunitário (Via A Cooperativa):** *Épsilon* confirma ausência de subordinação, de licença regulada obrigatória e de decreto sindical; ***Tékhne*** opera enxuta em `INTERNAL_COOP_SELF_ORGANIZATION` sem burocracia corporativa.
+2. **`TEC-02` — Retrofit Elétrico de Alta Tensão ou Obra Estrutural (Via B Obrigatória):** *Épsilon* identifica exigência legal de `CREA`/`CMEQ` e convenção sindical (`CCT`/*Loi R-20*); ativa `MANDATORY_L7_FORMAL_CARAPACE` (`SHELL-02`), valida registros, cumpre pisos salariais com `0 B` de PII na malha `R2` e evita processos trabalhistas fatais.
+3. **`TEC-03` — Guilda Madura Tenta se Tornar Monopólio Perpétuo de Produção:** Bloqueado por `foundationGuildMaxCharterHorizonDays <= 730` e `perennialProductionTyrannyBanned == true`; padrões provados pela realidade coalescem no comum planetário dormente `R6`, mantendo a produção viva fluida.
+4. **`TEC-04` — Tentativa de Converter Salário de Camada 7 em Hierarquia Interna:** Bloqueado por `l7PayrollNeverInflatesInternalReputation == true`; folha L7 nunca altera a voz horizontal $V_i(t) = 1 + R_i(t)$.

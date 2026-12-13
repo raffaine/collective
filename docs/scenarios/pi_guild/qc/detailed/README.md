@@ -57,3 +57,15 @@ Les six modules intègrent la couche **`v3.6` *Politeia*** (`LENS-PI-POLITEIA`) 
 * **Module 04 :** Théorèmes entiers Anti-Hégémonie (`<= 1 500 bp`), Mandat Impératif (`<= 180 j`) et séparation franche avec les Guildes de Production `Pi + Epsilon`.
 * **Module 05 :** Flux BPMN 2.0 XML exécutable `PiPoliteiaOrganicCivicFederationProcess` (`col:zeroFloatVerified="true"`).
 * **Module 06 :** Interface associative Couche 7 (*Loi sur les coopératives* `RLRQ c. C-67.2`, `LCSA`/`CNCA`, *Loi 25*, `MROSC`, `FARA`) et manuels `POL-01`..`POL-04`.
+
+---
+
+## 5. Ajout de la Lentille `v3.6` : ***Technè*** (`Pi + Epsilon`) — Fluidité Temporelle des Guildes et Triage Travail/Syndicats (`/l6/pi/techne`)
+
+Les six modules intègrent la couche **`v3.6` *Technè*** (`LENS-PI-TECHNE`) jumelée au **`Scénario Epsilon` (*Égide*)** :
+* **Module 01 :** `TechneProductionGuildAndEpsilonLaborLedgerV50` au *Grand Livre Thermodynamique* + forme W3C `SHACL` fermée [shacl_pi_techne_v36.jsonld](../../../../../core/6_intent/shacl/shacl_pi_techne_v36.jsonld) verrouillant le Gradient de Volatilité Temporelle (`<= 730 j` aux guildes de base c. briques planétaires de temps long) et le triage travail/syndicats en deux voies.
+* **Module 02 :** Intentions entières `@vocab: null` `TechneGuildTemporalCharterAndCoalescenceIntent` et `TechneEpsilonLaborAndUnionBridgeIntent`.
+* **Module 03 :** Tableau E-Ink/HTML5 hors ligne ***Technè*** (`/l6/pi/techne`).
+* **Module 04 :** Théorème Anti-Tyrannie de Volatilité Temporelle (coalescence au commun planétaire) et Preuve de Décision en Deux Voies (Coopérative Interne c. Carapace L7 Obligatoire).
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `PiEpsilonTechneProductionGuildLaborBridgeProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Matrice tri-juridictionnelle Travail, Certifications et Syndicats (`CNESST`/`CCQ`/`OIQ`/`Loi R-20`, `CLT`/`CREA`/`CCT`, `FLSA`/`OSHA`) et manuels `TEC-01`..`TEC-04`.

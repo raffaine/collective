@@ -105,3 +105,16 @@ Para evitar que um campus multicapacidade degenere em planejamento central buroc
    com zero reeleição consecutiva (`consecutiveDelegateReelectionBanned == true`), revogação instantânea pela *Ágora* de origem e proteção absoluta de `R0`–`R2` (`localSurvivalFloorOverrideBanned == true`) e do veto `CLPI`/`FPIC` (`biome12FpicVetoPreserved == true`).
 3. **Separação Constitucional Clara — Governança Cívica vs. Guildas de Produção:**
    A ***Politeia*** governa pactos ecológicos, solidariedade entre bacias/biorregiões e encaminhamento ao `Cenário Psi`, abstendo-se da formalização trabalhista, salário mínimo, certificações e interface sindical de Camada 7 — reservados à carapaça dedicada **`Pi + Epsilon` de Guildas de Produção**.
+
+---
+
+## 7. Teoremas `v3.6` da ***Tékhne*** — Volatilidade Temporal Antitirania e Decisão Trabalhista em Duas Vias
+
+1. **Teorema da Volatilidade Temporal Inversa (Zero Autoridade Perpétua sobre a Produção):**
+   Enquanto a ***Politeia*** se organiza pelo espaço ecológico (`R3`–`R6`), a ***Tékhne*** se organiza inversamente pelo **próprio tempo**:
+   - **Camada Planetária de Tempo Longo (`R6` Dormente):** Guarda **apenas** as unidades construtivas imutáveis do Coletivo (SI inteiro, regra zero-float, constantes de segurança e padrões comprovados pela própria realidade), com **zero comando perpétuo** sobre a produção viva (`perennialProductionTyrannyBanned == true`).
+   - **Guildas de Produção de Base:** Operam com fluidez temporal explícita (`foundationGuildMaxCharterHorizonDays <= 730 d`), dissolvendo-se ou evoluindo livremente. Quando a realidade estabiliza um padrão útil à humanidade, ele coalesce no comum planetário dormente (`realityCoalescedPatternPromotedToPlanetaryCommons == true`) e novas guildas fluidas seguem adiante.
+2. **Teorema da Decisão Trabalhista em Duas Vias (`Epsilon` *Égide*):**
+   Toda frente produtiva passa por um portão determinístico no `Cenário Epsilon`:
+   - Se a lei admite **auto-organização cooperativa sem subordinação** (`l7_strict_formalization_required == false`), ***Tékhne*** aplica `INTERNAL_COOP_SELF_ORGANIZATION`, evitando burocracia corporativa desnecessária.
+   - Se a lei exige **vínculo formal, salário mínimo, registro profissional ou enquadramento sindical** (`l7_strict_formalization_required == true`), ***Tékhne*** ativa `MANDATORY_L7_FORMAL_CARAPACE` (`SHELL-02`/`SHELL-07`), assegurando pisos salariais, certificações (`CREA`/`CAU`/`CCQ`/`OIQ`) e convenções sindicais (`CCT`/`Loi R-20`), com `0 B` de PII salarial na malha `R2` e zero conversão de salário L7 em voz interna $V_i(t)$.

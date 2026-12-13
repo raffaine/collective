@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-EPS
 
 ---
 
+## `v3.6` (2026-12-13) — ***Techne*** (*Tékhne* / *Technè*, `/l6/pi/techne`) Paired `Pi + Epsilon` Production Guild Layer 7 Labor, Trade-Certification & Union Triage Bridge
+* **What Changed:** Added Section 10 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) plus Layer 7 Triage Runbook row `7` across `detailed/06_layer7_providers_and_apis.md` (`EN` / `bra/` / `qc/`), binding `Scenario Epsilon` (*Aegis*) directly to **`Scenario Pi`'s `v3.6` *Techne*** (`LENS-PI-TECHNE`, `/l6/pi/techne`) as the mandatory Two-Path Legal-Labor Triage Engine (`INTERNAL_COOP_SELF_ORGANIZATION` when lawfully non-subordinated vs. `MANDATORY_L7_FORMAL_CARAPACE` enforcing statutory minimum wage, regulated trade certifications `CREA`/`CAU`/`CCQ`/`OIQ`/`OSHA`, and union hiring-hall/collective-bargaining compliance with `0 B` payroll PII in `R2` and `0` reputation inflation).
+
+---
+
 ## `v3.5.1` (2026-12-11) — ***Waystation*** (*Passarela* / *Passerelle*, `/l6/tau/waystation`) Primary Legal, Immigration-Risk & Equity Unbinding Anchor
 * **What Changed:** Added Section 9 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Epsilon` (*Aegis*) as the primary legal, $R_0$-private immigration-risk assessment (`WAY-07`, `SAFE_IMMIGRATION_CARAPACE_PATH`, `immigrationStatusNeverStoredInR2Ledger == true`), Page-1 Exit Rights disclosure, statutory resignation/safety release (`C.c.Q. art. 1974.1`), and zero-forfeiture equity refund anchor for **`Scenario Tau`'s *Waystation* (*Passarela* / *Passerelle*)** lens.
 

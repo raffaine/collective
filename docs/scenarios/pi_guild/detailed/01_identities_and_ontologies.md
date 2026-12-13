@@ -614,3 +614,134 @@ pi:PoliteiaOrganicCivicFederationShape
         sh:message "ERR_POLITEIA_HONEST_ASSOCIATION_RESIDUAL_REQUIRED: Sovereign state limits on cross-border civic association must remain flagged as Tier-2 residual risk."
     ] .
 ```
+
+---
+
+## 7. `v3.6` ***Techne*** (`Pi + Epsilon`) Production Guilds Temporal Fluidity & Layer 7 Labor Triage Ledger (`LENS-PI-TECHNE`, `/l6/pi/techne`)
+
+Anchored to [shacl_pi_techne_v36.jsonld](../../../../core/6_intent/shacl/shacl_pi_techne_v36.jsonld), `TechneProductionGuildAndEpsilonLaborLedgerV50` enforces the **Temporal Volatility Gradient** (perennial planetary building units vs. volatile, non-perpetual foundation production guilds) and **`Scenario Epsilon`'s Two-Path Layer 7 Labor, Trade-Certification & Union Triage**:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "pi": "https://w3id.org/collective/v1/pi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "pi:nodeId",
+    "lensId": "pi:lensId",
+    "consoleRoute": "pi:consoleRoute",
+    "timeHorizonGradientEnforced": { "@id": "pi:timeHorizonGradientEnforced", "@type": "xsd:boolean" },
+    "perennialProductionTyrannyBanned": { "@id": "pi:perennialProductionTyrannyBanned", "@type": "xsd:boolean" },
+    "foundationGuildMaxCharterHorizonDays": { "@id": "pi:foundationGuildMaxCharterHorizonDays", "@type": "xsd:integer" },
+    "realityCoalescedPatternPromotedToPlanetaryCommons": { "@id": "pi:realityCoalescedPatternPromotedToPlanetaryCommons", "@type": "xsd:boolean" },
+    "epsilonL7LaborTriageCompleted": { "@id": "pi:epsilonL7LaborTriageCompleted", "@type": "xsd:boolean" },
+    "laborCarapaceMode": "pi:laborCarapaceMode",
+    "unnecessaryCorporateOverheadAvoidedWhenCoopLawful": { "@id": "pi:unnecessaryCorporateOverheadAvoidedWhenCoopLawful", "@type": "xsd:boolean" },
+    "subordinatedEmploymentMisclassificationBanned": { "@id": "pi:subordinatedEmploymentMisclassificationBanned", "@type": "xsd:boolean" },
+    "statutoryMinimumWageFloorVerified": { "@id": "pi:statutoryMinimumWageFloorVerified", "@type": "xsd:boolean" },
+    "mandatoryTradeCertificationVerified": { "@id": "pi:mandatoryTradeCertificationVerified", "@type": "xsd:boolean" },
+    "unionJurisdictionInterfaceCompliant": { "@id": "pi:unionJurisdictionInterfaceCompliant", "@type": "xsd:boolean" },
+    "antiUnionEvasionBanned": { "@id": "pi:antiUnionEvasionBanned", "@type": "xsd:boolean" },
+    "l7PayrollNeverInflatesInternalReputation": { "@id": "pi:l7PayrollNeverInflatesInternalReputation", "@type": "xsd:boolean" },
+    "l7WorkerPiiIsolatedInEpsilonShellBytes": { "@id": "pi:l7WorkerPiiIsolatedInEpsilonShellBytes", "@type": "xsd:integer" },
+    "statutoryLaborJurisdictionHonestResidualFlag": { "@id": "pi:statutoryLaborJurisdictionHonestResidualFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "pi:TechneProductionGuildAndEpsilonLaborLedgerV50",
+  "nodeId": "did:key:z6MkrPiTechneGuildWorkshop01",
+  "lensId": "LENS-PI-TECHNE",
+  "consoleRoute": "/l6/pi/techne",
+  "timeHorizonGradientEnforced": true,
+  "perennialProductionTyrannyBanned": true,
+  "foundationGuildMaxCharterHorizonDays": 365,
+  "realityCoalescedPatternPromotedToPlanetaryCommons": true,
+  "epsilonL7LaborTriageCompleted": true,
+  "laborCarapaceMode": "MANDATORY_L7_FORMAL_CARAPACE",
+  "unnecessaryCorporateOverheadAvoidedWhenCoopLawful": true,
+  "subordinatedEmploymentMisclassificationBanned": true,
+  "statutoryMinimumWageFloorVerified": true,
+  "mandatoryTradeCertificationVerified": true,
+  "unionJurisdictionInterfaceCompliant": true,
+  "antiUnionEvasionBanned": true,
+  "l7PayrollNeverInflatesInternalReputation": true,
+  "l7WorkerPiiIsolatedInEpsilonShellBytes": 0,
+  "statutoryLaborJurisdictionHonestResidualFlag": true
+}
+```
+
+```turtle
+@prefix pi:  <https://w3id.org/collective/v1/pi#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+pi:TechneProductionGuildAndEpsilonLaborShape
+    a sh:NodeShape ;
+    sh:targetClass pi:TechneProductionGuildAndEpsilonLaborLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path pi:timeHorizonGradientEnforced ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_TEMPORAL_GRADIENT_REQUIRED: Planetary orgs define deep-time building units only; living production guilds remain timely fluid."
+    ] ;
+    sh:property [
+        sh:path pi:perennialProductionTyrannyBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_TEMPORAL_GRADIENT_REQUIRED: Perpetual overarching command organizations over production are constitutionally banned."
+    ] ;
+    sh:property [
+        sh:path pi:foundationGuildMaxCharterHorizonDays ;
+        sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 730 ;
+        sh:message "ERR_TECHNE_GUILD_HORIZON_TOO_RIGID: Foundation production guild charters must carry a fluid <= 730 day renewal/sunset horizon."
+    ] ;
+    sh:property [
+        sh:path pi:realityCoalescedPatternPromotedToPlanetaryCommons ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_TEMPORAL_GRADIENT_REQUIRED: Mature patterns stabilized by reality coalesce upward to dormant planetary commons while guilds move on."
+    ] ;
+    sh:property [
+        sh:path pi:epsilonL7LaborTriageCompleted ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_EPSILON_TRIAGE_REQUIRED: Scenario Epsilon legal-labor triage is mandatory before dispatching Layer 7 exposed guild work."
+    ] ;
+    sh:property [
+        sh:path pi:laborCarapaceMode ;
+        sh:datatype xsd:string ;
+        sh:in ( "INTERNAL_COOP_SELF_ORGANIZATION" "MANDATORY_L7_FORMAL_CARAPACE" ) ;
+        sh:message "ERR_TECHNE_EPSILON_TRIAGE_REQUIRED: Labor carapace must resolve explicitly to INTERNAL_COOP_SELF_ORGANIZATION or MANDATORY_L7_FORMAL_CARAPACE."
+    ] ;
+    sh:property [
+        sh:path pi:subordinatedEmploymentMisclassificationBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_MISCLASSIFICATION_BANNED: Sham volunteer/contractor evasion when statutory employment applies is strictly banned."
+    ] ;
+    sh:property [
+        sh:path pi:statutoryMinimumWageFloorVerified ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_MINIMUM_WAGE_VIOLATION: Statutory minimum wage, overtime, and workers comp must be verified whenever L7 employment applies."
+    ] ;
+    sh:property [
+        sh:path pi:mandatoryTradeCertificationVerified ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_MANDATORY_CERTIFICATION_MISSING: Non-optional regulated trade/professional licenses (CREA/CCQ/OIQ/OSHA) must be verified before dispatch."
+    ] ;
+    sh:property [
+        sh:path pi:unionJurisdictionInterfaceCompliant ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_UNION_INTERFACE_VIOLATION: Mandatory union hiring halls and collective agreements (Loi R-20/CCT/Trades) must be honored."
+    ] ;
+    sh:property [
+        sh:path pi:antiUnionEvasionBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_UNION_INTERFACE_VIOLATION: Anti-union undercutting and union-busting evasion are constitutionally banned."
+    ] ;
+    sh:property [
+        sh:path pi:l7PayrollNeverInflatesInternalReputation ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_TECHNE_METABOLIC_REPUTATION_LEAK: Layer 7 payroll administered by Epsilon may never inflate internal V_i(t) governance voice or BCC."
+    ] ;
+    sh:property [
+        sh:path pi:l7WorkerPiiIsolatedInEpsilonShellBytes ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_TECHNE_WORKER_PII_MESH_LEAK: Zero bytes of statutory payroll/tax PII may leak from Epsilon shells into the internal R2 mesh."
+    ] .
+```

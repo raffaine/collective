@@ -105,3 +105,16 @@ To prevent a multi-capacity campus from degenerating into either a central plann
    with zero consecutive re-election dynasties (`consecutiveDelegateReelectionBanned == true`), instant recall by the sending local *Agora*, and an absolute veto over any resolution attempting to breach local `R0`–`R2` survival floors (`localSurvivalFloorOverrideBanned == true`) or `BIOME-12` `FPIC` consent (`biome12FpicVetoPreserved == true`).
 3. **Clean Constitutional Split — Civil Governance vs. Production Guilds:**
    ***Politeia*** governs shared ecological ceilings, watershed/bioregional solidarity charters, and *Scenario Psi* dispute routing—explicitly abstaining from regulated Production Guild labor formalization, minimum-wage/union interfacing, and trade licensing, which belong strictly to the paired **`Pi + Epsilon` Production Guilds** carapace.
+
+---
+
+## 7. `v3.6` ***Techne*** Temporal Anti-Tyranny & Two-Path `Epsilon` Legal-Labor Theorems
+
+1. **Inverse Temporal Volatility Theorem (No Perpetual Production Authority):**
+   Whereas ***Politeia*** scales across ecological space (`R3`–`R6`), ***Techne*** scales inversely across **time itself**:
+   - **Long-Time / Planetary Layer (`R6` Dormant Commons):** Holds **only** the immutable building units of The Collective (SI integer units, the zero-float rule, safety constants, and mature patterns proven by physical reality itself). It holds **zero operational authority** over active production (`perennialProductionTyrannyBanned == true`).
+   - **Living Foundation Production Guilds:** Operate with explicit timely fluidity (`foundationGuildMaxCharterHorizonDays <= 730 d`), dissolving or morphing freely once their work concludes. Whenever reality stabilizes a reusable pattern, the pattern coalesces into the dormant planetary commons (`realityCoalescedPatternPromotedToPlanetaryCommons == true`) and humanity moves on with agile, non-perpetual production guilds.
+2. **Two-Path `Epsilon` Legal-Labor Decision Theorem (Zero Corporate Bloat, Zero Lawful-Labor Evasion):**
+   Every production work stream passes through a deterministic binary gate in `Scenario Epsilon` (*Aegis*):
+   - If statutory law permits **non-subordinated cooperative member reciprocity** (`l7_strict_formalization_required == false`), ***Techne*** enforces `INTERNAL_COOP_SELF_ORGANIZATION` so guilds are never strangled by unnecessary corporate bureaucracy.
+   - If statutory law mandates **formal employment, minimum wage, regulated trade licensing, or union jurisdiction** (`l7_strict_formalization_required == true`), ***Techne*** mandates `MANDATORY_L7_FORMAL_CARAPACE` (`SHELL-02` / `SHELL-07`), verifying statutory wages, active certifications, and union collective-bargaining compliance while airgapping `0 B` of payroll PII from `R2` and blocking any conversion of Layer 7 payroll into internal $V_i(t)$ voting weight.

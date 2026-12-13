@@ -125,3 +125,19 @@ Because organic ecological rings (`R3` watershed, `R4` bioregion, `R5` geologica
 2. **`POL-02` — Dense Metro Cluster Attempts to Outvote Rural Upstream Watershed Nodes:** `singleClusterMaxShareBp <= 1500` caps the metro cluster automatically at `<= 15%`, preventing downstream urban majorities from overriding upstream watershed stewardship or `BIOME-12` `FPIC` vetoes.
 3. **`POL-03` — Group Attempts to Force Rigid Bioregional Boundaries on Dissenting Towns:** Rejected by `r3WatershedAlignmentStimulatedNotForced == true` / `r4BioregionAlignmentStimulatedNotForced == true`; ecological alignment is encouraged through real hydrological and bioregional beacons, never imposed by coercion.
 4. **`POL-04` — Civic Assembly Tries to Override Regulated Labor or Union Law Inside a Guild:** Blocked cleanly; ***Politeia*** handles civil/ecological governance only and hands any regulated work, minimum-wage, certification, or union-interfacing question to the paired **`Pi + Epsilon` Production Guilds** carapace.
+
+---
+
+## 9. `v3.6` ***Techne*** (`Pi + Epsilon`) Layer 7 Labor, Regulated Certification & Union Interface Matrix (`TEC-01`..`TEC-04`)
+
+| Jurisdiction | Lawful Cooperative Self-Org (Path A) | Mandatory Formal Employment, Licensing & Union Carapace (Path B via `Epsilon` *Aegis*) |
+| :--- | :--- | :--- |
+| **Brazil** | Genuine non-subordinated cooperative member reciprocity (*Lei 12.690/2012* Cooperativas de Trabalho, `Lei 5.764/1971`) | Statutory `CLT` payroll + `FGTS`/`INSS`/minimum wage when subordination exists; mandatory `CREA`/`CAU`/`CFT`/`ANVISA` *ART/RRT* stamps; *Sindicato* & *Convenção Coletiva de Trabalho (`CCT`)* floors. |
+| **Québec & Canada** | Non-subordinated worker-cooperative mutual aid (*Loi sur les coopératives* `RLRQ c. C-67.2`) | Mandatory *Normes du travail* (`CNESST`) minimum wage/overtime/health-safety; regulated `CCQ` competency cards, `RBQ`, `CMEQ`, `CMMTQ`, `OIQ` seals; *Loi R-20* construction union hiring halls & sector decrees. |
+| **US / Cross-Border** | Lawful cooperative member labor (*Subchapter T* / state worker-coop statutes where exempt) | `FLSA` minimum wage/overtime + state workers' comp; `PE`/master-electrician/`OSHA` certifications; building-trades union hiring halls & prevailing-wage agreements (`Davis-Bacon` / `PLA`). |
+
+### Four Operational ***Techne*** Runbooks (`TEC-01`..`TEC-04`)
+1. **`TEC-01` — Neighbor-to-Neighbor Bakery / Repair Shift (Path A Co-op Self-Org):** *Epsilon* confirms zero statutory subordination, no regulated-trade licensing mandate, and zero union decree overlap; ***Techne*** runs lean under `INTERNAL_COOP_SELF_ORGANIZATION` with zero corporate overhead.
+2. **`TEC-02` — High-Voltage Microgrid Retrofit or Timber Structural Build (Path B Mandatory Carapace):** *Epsilon* detects non-optional `CMEQ`/`CREA`/`PE` licensing and *Loi R-20* / union trade jurisdiction; automatically activates `MANDATORY_L7_FORMAL_CARAPACE` (`SHELL-02`), verifies active trade cards, pays statutory minimum/union wages inside the isolated shell (`0 B` payroll PII in `R2`), and prevents catastrophic misclassification lawsuits.
+3. **`TEC-03` — Mature Guild Attempts to Become a Perpetual Monopoly Charter:** Blocked by `foundationGuildMaxCharterHorizonDays <= 730` and `perennialProductionTyrannyBanned == true`; mature open blueprints coalesce upward into the dormant `R6` commons (`realityCoalescedPatternPromotedToPlanetaryCommons == true`), while living production stays fluid.
+4. **`TEC-04` — Attempt to Convert Layer 7 Payroll Seniority Into Internal Governance Rank:** Hard-blocked by `l7PayrollNeverInflatesInternalReputation == true`; wages belong strictly to Layer 7 compliance inside *Epsilon* and never alter flat Layer 5 $V_i(t) = 1 + R_i(t)$ voice.

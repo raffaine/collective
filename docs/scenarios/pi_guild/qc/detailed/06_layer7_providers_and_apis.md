@@ -126,3 +126,19 @@ Parce que les anneaux écologiques organiques (`R3` bassin versant, `R4` biorég
 2. **`POL-02` — Un Pôle Métropolitain Tente de Mettre en Minorité l'Amont Rural :** `singleClusterMaxShareBp <= 1500` plafonne automatiquement le pôle urbain à `<= 15 %`, protégeant la gestion des sources et les vetos `CLPE` (`BIOME-12`).
 3. **`POL-03` — Tentative d'Imposer un Découpage Biorégional Rigide à des Nœuds Dissidents :** Rejetée par `r3WatershedAlignmentStimulatedNotForced == true` et `r4BioregionAlignmentStimulatedNotForced == true` ; l'alignement écologique s'encourage par affinité réelle, jamais par contrainte.
 4. **`POL-04` — Une Assemblée Civique Tente de Contourner le Droit du Travail ou Syndical d'une Guilde :** Bloqué ; ***Politeia*** gouverne uniquement le civique/écologique et confie salaire minimum, certifications (`CCQ`/`OIQ`) et relations syndicales à la carapace dédiée **`Pi + Epsilon` des Guildes de Production**.
+
+---
+
+## 9. Matrice `v3.6` de ***Technè*** (`Pi + Epsilon`) — Travail, Certifications Réglementées et Syndicats (`TEC-01`..`TEC-04`)
+
+| Juridiction | Auto-Organisation Coopérative Licite (Voie A) | Carapace Formelle Obligatoire Salaire, Cartes et Syndicats (Voie B via `Epsilon` *Égide*) |
+| :--- | :--- | :--- |
+| **Québec et Canada** | Entraide en coopérative de travailleurs sans subordination (*Loi sur les coopératives* `RLRQ c. C-67.2`) | *Normes du travail* (`CNESST`) salaire minimum/heures sup./SST ; cartes `CCQ`, `RBQ`, `CMEQ`, `CMMTQ`, `OIQ` ; juridictions syndicales et décrets *Loi R-20*. |
+| **Brésil** | Coopération sans subordination (*Lei 12.690/2012*, `Lei 5.764/1971`) | Paie `CLT` + `FGTS`/`INSS`/salaire minimum dès qu'il y a subordination ; sceaux `CREA`/`CAU`/`ANVISA` ; *Sindicatos* et *CCT*. |
+| **É.-U. / Transfrontalier** | Travail coopératif de membres (*Subchapter T* / lois d'État) | `FLSA` salaire minimum/heures sup. + assurance accident ; licences `PE`/`OSHA` ; syndicats de métiers (*Building Trades*) et salaires prévalants. |
+
+### Quatre Manuels Opérationnels de ***Technè*** (`TEC-01`..`TEC-04`)
+1. **`TEC-01` — Quart de Boulangerie ou Réparation Communautaire (Voie A Coopérative) :** *Épsilon* confirme l'absence de subordination, de carte réglementée obligatoire et de décret syndical ; ***Technè*** tourne léger en `INTERNAL_COOP_SELF_ORGANIZATION` sans bureaucratie superflue.
+2. **`TEC-02` — Rétrofit Électrique Haute Tension ou Charpente Majeure (Voie B Obligatoire) :** *Épsilon* détecte l'obligation légale `CMEQ`/`CCQ`/`OIQ` et *Loi R-20* ; active `MANDATORY_L7_FORMAL_CARAPACE` (`SHELL-02`), vérifie les cartes actives, verse les salaires minimums/syndicaux dans la coque isolée (`0 B` de PII en `R2`) et prévient toute poursuite existentielle.
+3. **`TEC-03` — Une Guilde Mature Tente de Devenir un Monopole Perpétuel de Production :** Bloqué par `foundationGuildMaxCharterHorizonDays <= 730` et `perennialProductionTyrannyBanned == true` ; les motifs prouvés par le réel coalescent au commun planétaire dormant `R6` tandis que les guildes vivantes restent fluides.
+4. **`TEC-04` — Tentative de Convertir l'Ancienneté Salariale L7 en Grade Interne :** Bloqué par `l7PayrollNeverInflatesInternalReputation == true` ; la paie L7 ne modifie jamais la voix horizontale $V_i(t) = 1 + R_i(t)$.

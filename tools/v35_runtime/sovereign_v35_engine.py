@@ -1498,4 +1498,86 @@ def validate_politeia_organic_civic_federation(
     }
 
 
+def validate_techne_production_guild_and_l7_labor(
+    time_horizon_gradient_enforced: bool,
+    perennial_production_tyranny_attempted: bool,
+    foundation_guild_charter_horizon_days: int,
+    reality_coalesced_pattern_promoted: bool,
+    epsilon_l7_labor_triage_completed: bool,
+    l7_strict_formalization_required: bool,
+    labor_carapace_mode: str,
+    subordinated_misclassification_attempted: bool,
+    statutory_minimum_wage_floor_verified: bool,
+    regulated_trade_certification_required: bool,
+    mandatory_trade_certification_verified: bool,
+    union_jurisdiction_required: bool,
+    union_jurisdiction_interface_compliant: bool,
+    anti_union_evasion_attempted: bool,
+    l7_payroll_inflated_internal_reputation: bool,
+    r2_mesh_leaked_payroll_pii_bytes: int,
+    statutory_labor_jurisdiction_honest_residual_flag: bool = True,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Pi + Epsilon Techne (`LENS-PI-TECHNE`, `/l6/pi/techne`):
+    - Temporal Volatility Gradient: overarching planetary orgs handle deep-time building units
+      only (SI, zero-float, reality-coalesced patterns); foundation production guilds remain
+      timely fluid (<= 730 d) so perennial production tyranny never establishes.
+    - Epsilon Two-Path Layer 7 Legal-Labor Triage:
+      * If L7 strict formalization is NOT required -> INTERNAL_COOP_SELF_ORGANIZATION (no
+        unnecessary corporate overhead).
+      * If L7 strict formalization IS required -> MANDATORY_L7_FORMAL_CARAPACE enforcing
+        statutory minimum wage, non-optional trade certifications (CREA/CCQ/OIQ/OSHA), and
+        union hiring-hall/collective-bargaining compliance, with 0 B payroll PII leaked to R2
+        and 0 internal governance reputation inflation.
+    """
+    for name, val in [
+        ("foundation_guild_charter_horizon_days", foundation_guild_charter_horizon_days),
+        ("r2_mesh_leaked_payroll_pii_bytes", r2_mesh_leaked_payroll_pii_bytes),
+    ]:
+        checked_i64(val, name)
+
+    if (
+        not time_horizon_gradient_enforced
+        or perennial_production_tyranny_attempted
+        or not reality_coalesced_pattern_promoted
+    ):
+        raise SovereignInvariantError("ERR_TECHNE_TEMPORAL_GRADIENT_REQUIRED")
+    if foundation_guild_charter_horizon_days < 1 or foundation_guild_charter_horizon_days > 730:
+        raise SovereignInvariantError("ERR_TECHNE_GUILD_HORIZON_TOO_RIGID")
+    if not epsilon_l7_labor_triage_completed or labor_carapace_mode not in (
+        "INTERNAL_COOP_SELF_ORGANIZATION",
+        "MANDATORY_L7_FORMAL_CARAPACE",
+    ):
+        raise SovereignInvariantError("ERR_TECHNE_EPSILON_TRIAGE_REQUIRED")
+    if subordinated_misclassification_attempted or (
+        l7_strict_formalization_required and labor_carapace_mode != "MANDATORY_L7_FORMAL_CARAPACE"
+    ):
+        raise SovereignInvariantError("ERR_TECHNE_MISCLASSIFICATION_BANNED")
+    if (not l7_strict_formalization_required) and labor_carapace_mode != "INTERNAL_COOP_SELF_ORGANIZATION":
+        raise SovereignInvariantError("ERR_TECHNE_UNNECESSARY_L7_BUREAUCRACY")
+    if l7_strict_formalization_required and not statutory_minimum_wage_floor_verified:
+        raise SovereignInvariantError("ERR_TECHNE_MINIMUM_WAGE_VIOLATION")
+    if regulated_trade_certification_required and not mandatory_trade_certification_verified:
+        raise SovereignInvariantError("ERR_TECHNE_MANDATORY_CERTIFICATION_MISSING")
+    if (union_jurisdiction_required and not union_jurisdiction_interface_compliant) or anti_union_evasion_attempted:
+        raise SovereignInvariantError("ERR_TECHNE_UNION_INTERFACE_VIOLATION")
+    if l7_payroll_inflated_internal_reputation:
+        raise SovereignInvariantError("ERR_TECHNE_METABOLIC_REPUTATION_LEAK")
+    if r2_mesh_leaked_payroll_pii_bytes != 0:
+        raise SovereignInvariantError("ERR_TECHNE_WORKER_PII_MESH_LEAK")
+    if not statutory_labor_jurisdiction_honest_residual_flag:
+        raise SovereignInvariantError("ERR_TECHNE_HONEST_LABOR_RESIDUAL_REQUIRED")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-PI-TECHNE",
+        "consoleRoute": "/l6/pi/techne",
+        "laborCarapaceMode": labor_carapace_mode,
+        "foundationGuildCharterHorizonDays": foundation_guild_charter_horizon_days,
+        "r2MeshLeakedPayrollPiiBytes": 0,
+        "realityCoalescedPatternPromoted": True,
+    }
+
+
+
 

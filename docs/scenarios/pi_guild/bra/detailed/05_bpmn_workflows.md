@@ -234,3 +234,41 @@ flowchart TD
   <bpmn:sequenceFlow id="Flow_Pol5_End" sourceRef="Task_BridgeEpsilonCivilAssociationAndPublish" targetRef="End_PoliteiaRatified"/>
 </bpmn:process>
 ```
+
+---
+
+## 7. Fluxo `v3.6` da ***Tékhne*** (`Pi + Epsilon`) — Fluidez Temporal e Triagem Trabalhista/Sindical (`PiEpsilonTechneProductionGuildLaborBridgeProcess`)
+
+```mermaid
+flowchart TD
+    A["Guilda de Producao Abre Carta Fluida (Horizonte <= 730 d)"] --> B{"Checagem Temporal Antitirania\nTirania Perpetua de Producao = VEDADA\nR6 Tempo Longo = Apenas Unidades Base"}
+    B -- "Violacao" --> C["Rejeitar Autoridade Perpetua\n(ERR_TECHNE_TEMPORAL_GRADIENT_REQUIRED / GUILD_HORIZON_TOO_RIGID)"]
+    B -- "Valido" --> D{"Triagem Trabalhista Camada 7 (Epsilon Egide)\nLei Exige Vinculo, Certificacao Regulada ou Sindicato?"}
+    D -- "Nao (Cooperacao Interna Licita)" --> E["Despachar INTERNAL_COOP_SELF_ORGANIZATION\n(Auto-Org. Cooperativa Leve | Zero Burocracia Inutil)"]
+    D -- "Sim (Formalizacao L7 Obrigatoria)" --> F["Ativar MANDATORY_L7_FORMAL_CARAPACE (Epsilon SHELL-02/07)\nVerificar Salario Minimo + Certs (CREA/CCQ/OIQ) + Sindicato/CCT\nGarantir 0 B PII Salarial em R2 &amp; 0 Inflacao R_i"]
+    E --> G["Executar Oficio; Promover Padroes Provados pela Realidade ao R6 Dormente e Seguir"]
+    F --> G
+```
+
+```xml
+<bpmn:process id="PiEpsilonTechneProductionGuildLaborBridgeProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_TechneGuildCharter" name="Receber TechneGuildTemporalCharterAndCoalescenceIntent e TechneEpsilonLaborAndUnionBridgeIntent"/>
+  <bpmn:serviceTask id="Task_CheckTemporalVolatilityGradient" name="Verificar timeHorizonGradientEnforced == true, perennialProductionTyrannyBanned == true e foundationGuildMaxCharterHorizonDays &lt;= 730"/>
+  <bpmn:exclusiveGateway id="Gw_EpsilonL7LaborTriage" name="A Lei de Camada 7 Exige Formalizacao Trabalhista, Certificacao Profissional ou Interface Sindical?"/>
+  <bpmn:serviceTask id="Task_DispatchInternalCoopSelfOrg" name="Operar como INTERNAL_COOP_SELF_ORGANIZATION (unnecessaryCorporateOverheadAvoidedWhenCoopLawful == true, subordinatedEmploymentMisclassificationBanned == true)"/>
+  <bpmn:serviceTask id="Task_BridgeMandatoryEpsilonCarapace" name="Construir MANDATORY_L7_FORMAL_CARAPACE via Epsilon Egide: Verificar Salario Minimo, Certificacoes (CREA/CCQ/OIQ), Sindicatos/CCT, 0 B PII em R2 e 0 Inflacao R_i"/>
+  <bpmn:serviceTask id="Task_CoalesceProvenPatternAndSunset" name="Promover Padroes Estabilizados pela Realidade ao Comum R6 Dormente (realityCoalescedPatternPromotedToPlanetaryCommons == true) e Manter Guilda Fluida"/>
+  <bpmn:endEvent id="End_TechneProductionGuildBalanced" name="Guilda Produtiva Fluida Despachada com Carapaca Licita Epsilon e Zero Tirania"/>
+  <bpmn:sequenceFlow id="Flow_Tec1" sourceRef="Start_TechneGuildCharter" targetRef="Task_CheckTemporalVolatilityGradient"/>
+  <bpmn:sequenceFlow id="Flow_Tec2" sourceRef="Task_CheckTemporalVolatilityGradient" targetRef="Gw_EpsilonL7LaborTriage"/>
+  <bpmn:sequenceFlow id="Flow_Tec3_Coop" sourceRef="Gw_EpsilonL7LaborTriage" targetRef="Task_DispatchInternalCoopSelfOrg"/>
+  <bpmn:sequenceFlow id="Flow_Tec4_L7" sourceRef="Gw_EpsilonL7LaborTriage" targetRef="Task_BridgeMandatoryEpsilonCarapace"/>
+  <bpmn:sequenceFlow id="Flow_Tec5_JoinA" sourceRef="Task_DispatchInternalCoopSelfOrg" targetRef="Task_CoalesceProvenPatternAndSunset"/>
+  <bpmn:sequenceFlow id="Flow_Tec6_JoinB" sourceRef="Task_BridgeMandatoryEpsilonCarapace" targetRef="Task_CoalesceProvenPatternAndSunset"/>
+  <bpmn:sequenceFlow id="Flow_Tec7_End" sourceRef="Task_CoalesceProvenPatternAndSunset" targetRef="End_TechneProductionGuildBalanced"/>
+</bpmn:process>
+```

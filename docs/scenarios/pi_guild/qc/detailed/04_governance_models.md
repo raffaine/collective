@@ -106,3 +106,16 @@ Pour empêcher un campus multi-capacités de dériver en bureau central de plani
    sans réélection consécutive (`consecutiveDelegateReelectionBanned == true`), avec révocation instantanée par l'*Agora* locale et protection absolue de `R0`–`R2` (`localSurvivalFloorOverrideBanned == true`) ainsi que du veto `CLPE`/`FPIC` (`biome12FpicVetoPreserved == true`).
 3. **Séparation Constitutionnelle Franche — Gouvernance Civique c. Guildes de Production :**
    ***Politeia*** gouverne les chartes écologiques, la solidarité de bassin/biorégion et l'aiguillage vers `Scénario Psi`, en confiant strictement la formalisation salariale, les certifications réglementées (`CCQ`, `OIQ`) et les relations syndicales Couche 7 à la carapace dédiée **`Pi + Epsilon` des Guildes de Production**.
+
+---
+
+## 7. Théorèmes `v3.6` de ***Technè*** — Volatilité Temporelle Anti-Tyrannie et Décision Travail en Deux Voies
+
+1. **Théorème de Volatilité Temporelle Inverse (Zéro Autorité Perpétuelle sur la Production) :**
+   Tandis que ***Politeia*** s'organise dans l'espace écologique (`R3`–`R6`), ***Technè*** s'organise inversement selon **le temps lui-même** :
+   - **Couche Planétaire de Temps Long (`R6` Dormant) :** Ne définit que les briques fondamentales du Collectif (SI entier, règle zéro flottant, constantes de sécurité et motifs prouvés par le réel), avec **zéro commandement perpétuel** sur la production vivante (`perennialProductionTyrannyBanned == true`).
+   - **Guildes de Production de Base :** Fonctionnent avec une fluidité temporelle explicite (`foundationGuildMaxCharterHorizonDays <= 730 j`). Dès que la réalité stabilise un motif durable, il coalesce dans le commun planétaire dormant (`realityCoalescedPatternPromotedToPlanetaryCommons == true`) et les équipes poursuivent avec de nouvelles organisations fluides.
+2. **Théorème de Décision Juridique-Travail en Deux Voies (`Epsilon` *Égide*) :**
+   Chaque flux productif franchit un portail déterministe dans `Scénario Epsilon` :
+   - Si la loi permet l'**auto-organisation coopérative sans subordination** (`l7_strict_formalization_required == false`), ***Technè*** applique `INTERNAL_COOP_SELF_ORGANIZATION`, évitant toute lourdeur corporative inutile.
+   - Si la loi impose **salariat, salaire minimum, carte de compétence réglementée ou juridiction syndicale** (`l7_strict_formalization_required == true`), ***Technè*** active `MANDATORY_L7_FORMAL_CARAPACE` (`SHELL-02`/`SHELL-07`), garantissant planchers `CNESST`/`CLT`/`FLSA`, cartes `CCQ`/`OIQ`/`CREA` et conformité *Loi R-20*/`CCT`, avec `0 B` de PII paie dans `R2` et zéro gonflement de la voix $V_i(t)$.
