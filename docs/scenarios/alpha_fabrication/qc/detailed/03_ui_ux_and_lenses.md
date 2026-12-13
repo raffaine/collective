@@ -192,3 +192,37 @@ Montée sur un établi mis à la terre (ESD) à côté de la fraiseuse CNC d'iso
 |  [VERNIR IP65] [FLASHER BOOT OUVERT] |  [CHAMBRE RF RHO] [SIGNER GRAND LIVRE]|
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 8. Console hors ligne `v3.6` ***Powerbench*** (`/l6/alpha/powerbench`) — Bobinage, transformateurs secs et coupure
+
+Montée sur une baie isolée à tapis diélectrique près du tour à bobiner, de l'étuve de vernis faible COV, de la plieuse de barres `Thêta`, du râtelier d'isolateurs en porcelaine Modalité 6 et de la cage d'essai `Iota` (mégohmmètre/hi-pot), **`/l6/alpha/powerbench`** (`LENS-ALPHA-POWERBENCH`) orchestre l'électromécanique lourde et le rebobinage de la flotte électrique `Bêta` 100 % hors ligne sous cadenassage en binôme.
+
+### 8.1 Contrôles de baie puissance et ergonomie choc-zéro
+
+* **Cadenassage NFC en binôme haute tension (`> 48 V CC` / `> 30 V CA`) :** Verrouille physiquement le transformateur d'essai (`<= 4 500 000 mW`) et la cage hi-pot jusqu'à ce que `>= 2` gardiens habilités présentent leur carte et posent leurs cadenas physiques (*CNESST*/*RSST*).
+* **Compteur de spires et transformateur sec :** Suit la part de cuivre recyclé `Mu`/`Thêta` (`>= 7 000 bp`), impose les règles sec sans huile / non noyé et surveille le `PM2.5/COV` de l'étuve (`<= 15 ug/m^3`).
+* **Mégohmmètre `Iota`, chronomètre Levier-Rouge et banc EV `Bêta` :** Mesure la résistance d'isolement (`>= 100 MOhm`), la continuité, l'ouverture mécanique Levier-Rouge (`<= 4 ms`, zéro logiciel) et l'équilibre des phases moteur `Bêta` avant toute mise en service.
+
+### 8.2 Schéma de la console ***Powerbench***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/powerbench  [CADENASSAGE: 2 GARDIENS OK]  [ETUVE: 12 ug/m3]       |
++--------------------------------------+---------------------------------------+
+|  1. BOBINAGE & MOTEURS EV BETA       |  2. TRANSFOS SECS & CERAMIQUE MOD-6   |
+|  Cible      : MOTEUR TRACTION BETA   |  Huile Dielect. : INTERDITE (SEC SEUL)|
+|  Cu Recycle : 8 400 bp (>=7000)  OK  |  Bobine Noyee   : INTERDITE (DEMONT.) |
+|  Vernis     : FAIBLE-COV CLASSE-F/H  |  Isolateurs     : PORCELAINE MOD-6 OK |
+|  Puissance  : 3 100 000 mW (<=4.5)OK |  Faisceaux Xi/Z : CONDUIT SERTI/BOUL. |
+|  [COMPTER SPIRES] [CUIRE VERNIS]     |  [TIRER PORCELAINE] [VERIFIER TAGS]   |
++--------------------------------------+---------------------------------------+
+|  3. BARRES, CONTACTEURS & LEVIER     |  4. MEGOHMMETRE IOTA & FRONTIERE N2   |
+|  Jeu Barres : Cu THETA + C65500      |  Megohmmetre IR: 250 MOhm (>=100) OK  |
+|  Levier Rge : 4 ms (<5 ms)       OK  |  Hi-Pot/Terre  : CONFORME (0 FUITE)OK |
+|  Declench.  : 100% MECANIQUE     OK  |  Cadenassage HT: k=2 CADENAS OK       |
+|  Cibles: Beta EV | Upsilon | Xi      |  >1kV / NdFeB  : DOMAINE REGIONAL N2  |
+|  [TESTER <5ms] [SERRER BARRES]       |  [LANCER MEGGER] [SIGNER GRAND LIVRE] |
++--------------------------------------+---------------------------------------+
+```

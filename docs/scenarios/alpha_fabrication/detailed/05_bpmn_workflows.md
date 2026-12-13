@@ -825,3 +825,42 @@ Executes the end-to-end `Mu` salvage $\to$ `Iota` verification $\to$ zero-acid d
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 3.3 `v3.6` ***Powerbench*** Motor Winding, Dry Transformer & Mechanical Switchgear Loop (`AlphaPowerbenchWindingAndSwitchgearProcess`)
+
+Executes the end-to-end `Mu` copper reclaim $\to$ `Theta` annealing/busbar machining $\to$ Modality 6 porcelain insulator pairing $\to$ dry coil winding & low-VOC curing $\to$ `< 5 ms` zero-software Red-Lever test $\to$ `k >= 2` locked `Iota` `>= 100 MOhm` Megger qualification on `/l6/alpha/powerbench` with strict `col:zeroFloatVerified="true"` compliance:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+  <bpmn:process id="AlphaPowerbenchWindingAndSwitchgearProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_PowerbenchJob" name="Beta EV Motor Rewind, Micro-Hydro Alternator, Dry Transformer, or Switchgear Request" />
+
+    <bpmn:serviceTask id="Task_CheckDryOilAndLoomSpec" name="Verify alpha:PowerbenchElectromechanicalFabShape (zero dielectric oil, zero potted coils, serviceable conduit looms, &gt;1kV Tier-2 flag)" />
+    <bpmn:exclusiveGateway id="Gate_PowerSpecValid" name="Dry-Type, Reclaimable, and Zero-Software Trip Specs Pass?" />
+    <bpmn:endEvent id="End_RejectPowerViolation" name="Halt: ERR_POWERBENCH_TOXIC_OIL_BANNED or ERR_POWERBENCH_POTTED_COIL_BANNED" />
+
+    <bpmn:serviceTask id="Task_ReclaimCopperAndPullPorcelain" name="Draw Mu/Theta Recycled Magnet Wire (&gt;= 7000 bp Cu) and Pull Modality 6 Glazed Porcelain Insulators" />
+    <bpmn:serviceTask id="Task_WindCoilsAndLowVocBake" name="Wind Stator/Transformer Coils, Machine Copper/C65500 Busbars, and Cure Low-VOC Varnish (PM2.5 &lt;= 15 ug/m^3)" />
+    <bpmn:serviceTask id="Task_VerifyBuddyLockoutAndIotaMegger" name="Confirm k &gt;= 2 HV Buddy Lockout, Test Mechanical Red-Lever (&lt;= 4 ms, zero software), and Run Iota Megger (&gt;= 100 MOhm)" />
+    <bpmn:exclusiveGateway id="Gate_PowerSafetyPass" name="Megger &gt;= 100 MOhm, Red-Lever &lt;= 4 ms, and Lockout k &gt;= 2 Verified?" />
+    <bpmn:endEvent id="End_QuarantineElectricalFault" name="Quarantine Assembly: ERR_POWERBENCH_INSULATION_RESISTANCE_LOW or ERR_POWERBENCH_RED_LEVER_SLOW" />
+
+    <bpmn:serviceTask id="Task_SignPowerbenchLedger" name="Sign PowerbenchWindingAndSwitchgearIntent to /l6/alpha/powerbench and Release to Beta/Upsilon/Xi" />
+    <bpmn:endEvent id="End_PowerbenchComplete" name="Electromechanical Apparatus Certified for Field Service (Dry-Type, Reclaimable, &lt; 5 ms Mechanical Safety)" />
+
+    <bpmn:sequenceFlow id="PB_Flow_1" sourceRef="Start_PowerbenchJob" targetRef="Task_CheckDryOilAndLoomSpec" />
+    <bpmn:sequenceFlow id="PB_Flow_2" sourceRef="Task_CheckDryOilAndLoomSpec" targetRef="Gate_PowerSpecValid" />
+    <bpmn:sequenceFlow id="PB_Flow_3_Fail" sourceRef="Gate_PowerSpecValid" targetRef="End_RejectPowerViolation" name="Oil / Potting / Trip Violation" />
+    <bpmn:sequenceFlow id="PB_Flow_3_Pass" sourceRef="Gate_PowerSpecValid" targetRef="Task_ReclaimCopperAndPullPorcelain" name="Specs Pass" />
+    <bpmn:sequenceFlow id="PB_Flow_4" sourceRef="Task_ReclaimCopperAndPullPorcelain" targetRef="Task_WindCoilsAndLowVocBake" />
+    <bpmn:sequenceFlow id="PB_Flow_5" sourceRef="Task_WindCoilsAndLowVocBake" targetRef="Task_VerifyBuddyLockoutAndIotaMegger" />
+    <bpmn:sequenceFlow id="PB_Flow_6" sourceRef="Task_VerifyBuddyLockoutAndIotaMegger" targetRef="Gate_PowerSafetyPass" />
+    <bpmn:sequenceFlow id="PB_Flow_7_Fail" sourceRef="Gate_PowerSafetyPass" targetRef="End_QuarantineElectricalFault" name="Megger / Trip / Lockout Fault" />
+    <bpmn:sequenceFlow id="PB_Flow_7_Pass" sourceRef="Gate_PowerSafetyPass" targetRef="Task_SignPowerbenchLedger" name="All Safety Checks Pass" />
+    <bpmn:sequenceFlow id="PB_Flow_8" sourceRef="Task_SignPowerbenchLedger" targetRef="End_PowerbenchComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

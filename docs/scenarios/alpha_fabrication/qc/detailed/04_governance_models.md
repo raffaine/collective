@@ -101,3 +101,15 @@ Chaque lot de cartes d'***Établi-Circuit*** (`LENS-ALPHA-CIRCUITBENCH`) s'exéc
    * **Vérification numérique :** Le dessoudage d'un onduleur solaire retiré produit $N_{\text{tested}} = 40$ MOSFET, inductances, régulateurs et borniers dont $N_{\text{passed}} = 32$ réussissent la validation `Iota` :
      $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{32 \times 10000}{40} \right\rfloor = 8000\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{VALIDE})$$
    * Combiné à `heavyMetalEffluentUg == 0`, `minHandRepairableTraceSpaceUm == 250 >= 200`, `benchSolderFumeMaxPm25UgM3 == 12 <= 15`, `thetaLeadFreeSolderMaxLeadPpm == 500 <= 1000`, `rhoHardwareImplantScreeningVerified == true` et `sub28nmSiliconHonestPlanetaryCommonsFlag == true`, la carte est libérée vers `Zéro`/`Bêta`/`Zêta`/`Rhô`/`Chi` ; tout écart bloque la fabrication (`ERR_CIRCUITBENCH_*`).
+
+### 5.5 Preuves exactes en entiers 64 bits de la `v3.6` ***Powerbench***
+
+Chaque lot ***Powerbench*** (`LENS-ALPHA-POWERBENCH`) s'exécute strictement en arithmétique entière signée 64 bits sur cinq verrous inaltérables de sécurité électrique, de cuivre circulaire et de coupure mécanique :
+
+1. **Levier-Rouge mécanique sans logiciel et cadenassage en binôme haute tension :**
+   $$t_{\text{trip}} \le 4\,\mathrm{ms} \ (< 5\,\mathrm{ms}), \qquad R_{\text{insul}} \ge 100\,\mathrm{M}\Omega, \qquad k_{\text{lockout}} \ge 2, \qquad D_{\text{varnish,pm25}} \le 15\,\mu\mathrm{g/m}^3$$
+2. **Part entière exacte de cuivre recyclé `Mu` $\to$ `Thêta` (`>= 7 000 bp`) :** Soit la masse de fil/barre de cuivre récupéré $M_{\text{recycled}}$ ($\mathrm{mg}$) sur la masse conductrice totale $M_{\text{total}}$ ($\mathrm{mg}$) :
+   $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{M_{\text{recycled}} \times 10000}{M_{\text{total}}} \right\rfloor \ge 7000$$
+   * **Vérification numérique :** Rebobinage d'un stator de traction électrique `Bêta` et jeux de barres de phase avec $M_{\text{recycled}} = 4{,}200{,}000\,\mathrm{mg}$ (`4,20 kg`) de fil recyclé `Mu`/`Thêta` sur $M_{\text{total}} = 5{,}000{,}000\,\mathrm{mg}$ (`5,00 kg`) :
+     $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{4200000 \times 10000}{5000000} \right\rfloor = 8400\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{VALIDE})$$
+   * Combiné à `toxicDielectricOilBanned == true`, `pottedUnserviceableCoilBanned == true`, `zeroSoftwareInTripPathVerified == true`, `iotaMinInsulationResistanceMohm == 250 >= 100`, `mechanicalRedLeverTripMaxMs == 4 <= 4`, `highVoltageBuddyLockoutMinStewards == 2` et `over1kvAndSinteredMagnetHonestTier2Flag == true`, l'ensemble est libéré au Grand Livre Thermodynamique ; tout écart déclenche `ERR_POWERBENCH_*`.

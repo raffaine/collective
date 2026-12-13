@@ -115,3 +115,15 @@ Every ***Circuitbench*** (`LENS-ALPHA-CIRCUITBENCH`) board batch executes strict
    * **Worked Verification:** Desoldering a retired legacy solar inverter yields $N_{\text{tested}} = 40$ MOSFETs, inductors, regulators, and terminal blocks with $N_{\text{passed}} = 32$ passing `Iota` verification:
      $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{32 \times 10000}{40} \right\rfloor = 8000\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{PASS})$$
    * Combined with `heavyMetalEffluentUg == 0`, `minHandRepairableTraceSpaceUm == 250 >= 200`, `benchSolderFumeMaxPm25UgM3 == 12 <= 15`, `thetaLeadFreeSolderMaxLeadPpm == 500 <= 1000`, `rhoHardwareImplantScreeningVerified == true`, and `sub28nmSiliconHonestPlanetaryCommonsFlag == true`, the board passes into active `Zero`/`Beta`/`Zeta`/`Rho`/`Chi` stock; any violation halts fabrication (`ERR_CIRCUITBENCH_*`).
+
+### 6.5 `v3.6` ***Powerbench*** Heavy Electrical, Motor Winding & Switchgear Integer Proofs
+
+Every ***Powerbench*** (`LENS-ALPHA-POWERBENCH`) batch executes strictly in 64-bit signed integer arithmetic across five unamendable electrical-safety, circular-copper, and mechanical-disconnect invariants:
+
+1. **Zero-Software Mechanical Red-Lever & High-Voltage Buddy Lockout:**
+   $$t_{\text{trip}} \le 4\,\mathrm{ms} \ (< 5\,\mathrm{ms}), \qquad R_{\text{insul}} \ge 100\,\mathrm{M}\Omega, \qquad k_{\text{lockout}} \ge 2, \qquad D_{\text{varnish,pm25}} \le 15\,\mu\mathrm{g/m}^3$$
+2. **Exact Integer `Mu` $\to$ `Theta` Recycled Copper Winding Share (`>= 7,000 bp`):** Given reclaimed stripped/annealed copper wire or busbar mass $M_{\text{recycled}}$ ($\mathrm{mg}$) and total conductor mass $M_{\text{total}}$ ($\mathrm{mg}$):
+   $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{M_{\text{recycled}} \times 10000}{M_{\text{total}}} \right\rfloor \ge 7000$$
+   * **Worked Verification:** Rewinding a `Scenario Beta` cargo-trike traction stator and copper phase busbars with $M_{\text{recycled}} = 4{,}200{,}000\,\mathrm{mg}$ (`4.20 kg`) reclaimed `Mu`/`Theta` magnet wire out of $M_{\text{total}} = 5{,}000{,}000\,\mathrm{mg}$ (`5.00 kg`):
+     $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{4200000 \times 10000}{5000000} \right\rfloor = 8400\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{PASS})$$
+   * Combined with `toxicDielectricOilBanned == true`, `pottedUnserviceableCoilBanned == true`, `zeroSoftwareInTripPathVerified == true`, `iotaMinInsulationResistanceMohm == 250 >= 100`, `mechanicalRedLeverTripMaxMs == 4 <= 4`, `highVoltageBuddyLockoutMinStewards == 2`, and `over1kvAndSinteredMagnetHonestTier2Flag == true`, the motor/transformer/switchgear assembly clears release; any breach fires `ERR_POWERBENCH_*`.

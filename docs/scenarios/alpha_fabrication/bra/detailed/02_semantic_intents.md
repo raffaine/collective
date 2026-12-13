@@ -1503,3 +1503,48 @@ Emitida sempre que uma bancada eletrônica do `Cenário Alfa` fabrica uma placa 
   "sub28nmSiliconHonestPlanetaryCommonsFlag": true
 }
 ```
+
+### 4.4 `PowerbenchWindingAndSwitchgearIntent` (`v3.6` ***Powerbench*** `/l6/alpha/powerbench`)
+
+Emitida sempre que uma baia elétrica pesada do `Cenário Alfa` rebobina um motor de tração EV do `Cenário Beta` ou alternador micro-hídrico/eólico, enrola um transformador a seco, queima isoladores de porcelana da Modalidade 6 ou qualifica manobra mecânica Alavanca-Vermelha `< 5 ms` sob megôhmetro `Iota` `>= 100 MOhm` e bloqueio em dupla `k >= 2`:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "alpha:intentId",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "apparatusClass": "alpha:apparatusClass",
+    "recycledCopperMassMg": { "@id": "alpha:recycledCopperMassMg", "@type": "xsd:integer" },
+    "totalCopperMassMg": { "@id": "alpha:totalCopperMassMg", "@type": "xsd:integer" },
+    "muRecycledCopperWindingRatioBp": { "@id": "alpha:muRecycledCopperWindingRatioBp", "@type": "xsd:integer" },
+    "toxicDielectricOilBanned": { "@id": "alpha:toxicDielectricOilBanned", "@type": "xsd:boolean" },
+    "pottedUnserviceableCoilBanned": { "@id": "alpha:pottedUnserviceableCoilBanned", "@type": "xsd:boolean" },
+    "varnishCureBenchMaxPm25UgM3": { "@id": "alpha:varnishCureBenchMaxPm25UgM3", "@type": "xsd:integer" },
+    "mechanicalRedLeverTripMaxMs": { "@id": "alpha:mechanicalRedLeverTripMaxMs", "@type": "xsd:integer" },
+    "zeroSoftwareInTripPathVerified": { "@id": "alpha:zeroSoftwareInTripPathVerified", "@type": "xsd:boolean" },
+    "iotaMinInsulationResistanceMohm": { "@id": "alpha:iotaMinInsulationResistanceMohm", "@type": "xsd:integer" },
+    "highVoltageBuddyLockoutMinStewards": { "@id": "alpha:highVoltageBuddyLockoutMinStewards", "@type": "xsd:integer" },
+    "over1kvAndSinteredMagnetHonestTier2Flag": { "@id": "alpha:over1kvAndSinteredMagnetHonestTier2Flag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:PowerbenchWindingAndSwitchgearIntent",
+  "intentId": "urn:collective:alpha:intent:powerbench-rewind:20261212-01",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-POWERBENCH",
+  "apparatusClass": "BETA_EV_TRACTION_MOTOR_AND_RED_LEVER_CONTACTOR",
+  "recycledCopperMassMg": 4200000,
+  "totalCopperMassMg": 5000000,
+  "muRecycledCopperWindingRatioBp": 8400,
+  "toxicDielectricOilBanned": true,
+  "pottedUnserviceableCoilBanned": true,
+  "varnishCureBenchMaxPm25UgM3": 12,
+  "mechanicalRedLeverTripMaxMs": 4,
+  "zeroSoftwareInTripPathVerified": true,
+  "iotaMinInsulationResistanceMohm": 250,
+  "highVoltageBuddyLockoutMinStewards": 2,
+  "over1kvAndSinteredMagnetHonestTier2Flag": true
+}
+```

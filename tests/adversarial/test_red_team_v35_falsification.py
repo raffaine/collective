@@ -35,6 +35,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_atrium_cluster_balance,
     validate_biome_profile_v50,
     validate_circuitbench_board_fab,
+    validate_powerbench_electromechanical_fab,
     validate_red_team_dossier_v50,
     verify_chi_hplc_batch,
     verify_delta_holder_pasteurization,
@@ -737,6 +738,74 @@ class TestAlphaV36CircuitbenchBoardFab(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_circuitbench_board_fab(True, 0, 250, False, 40, 32, True, 500, 12, True, 25, True, True, False)
         self.assertEqual(c4.exception.code, "ERR_CIRCUITBENCH_HONEST_BOUNDARY_REQUIRED")
+
+
+class TestAlphaV36PowerbenchElectromechanicalFab(unittest.TestCase):
+    """Executable tests for Scenario Alpha v3.6 Powerbench (`LENS-ALPHA-POWERBENCH`)."""
+
+    def test_alpha_v36_powerbench_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_alpha_powerbench_v36.jsonld")
+        for rel in [
+            "docs/scenarios/alpha_fabrication/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/alpha_fabrication/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/alpha_fabrication/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            pb_blocks = [b for b in blocks if b.get("@type") == "alpha:PowerbenchElectromechanicalFabLedgerV50"]
+            self.assertEqual(len(pb_blocks), 1, f"Missing Powerbench ledger in {rel}")
+            validate_against_shacl_shape(pb_blocks[0], shape)
+
+    def test_powerbench_reference_beta_ev_motor_rewind_and_switchgear_passes(self) -> None:
+        out = validate_powerbench_electromechanical_fab(
+            recycled_copper_mass_mg=4_200_000,
+            total_copper_mass_mg=5_000_000,
+            toxic_dielectric_oil_used=False,
+            potted_unserviceable_coil=False,
+            varnish_cure_pm25_ug_m3=12,
+            modality6_ceramic_insulator_supported=True,
+            mechanical_red_lever_trip_ms=4,
+            zero_software_in_trip_path=True,
+            iota_insulation_resistance_mohm=250,
+            conduit_serviceable_loom=True,
+            hv_buddy_lockout_stewards=2,
+            beta_ev_traction_rewind_supported=True,
+            over1kv_honest_tier2_flag=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["muRecycledCopperWindingRatioBp"], 8400)
+        self.assertEqual(out["mechanicalRedLeverTripMaxMs"], 4)
+
+    def test_powerbench_rejects_toxic_oil_potted_coils_and_low_copper_recycle(self) -> None:
+        # Toxic dielectric transformer oil is banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_powerbench_electromechanical_fab(4_200_000, 5_000_000, True, False, 12, True, 4, True, 250, True, 2, True, True)
+        self.assertEqual(c1.exception.code, "ERR_POWERBENCH_TOXIC_OIL_BANNED")
+        # Epoxy-potted unserviceable coil is banned
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_powerbench_electromechanical_fab(4_200_000, 5_000_000, False, True, 12, True, 4, True, 250, True, 2, True, True)
+        self.assertEqual(c2.exception.code, "ERR_POWERBENCH_POTTED_COIL_BANNED")
+        # Recycled copper share below 7,000 bp is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_powerbench_electromechanical_fab(2_500_000, 5_000_000, False, False, 12, True, 4, True, 250, True, 2, True, True)
+        self.assertEqual(c3.exception.code, "ERR_POWERBENCH_COPPER_RECYCLE_LOW")
+
+    def test_powerbench_enforces_red_lever_megger_buddy_lockout_and_tier2_boundary(self) -> None:
+        # Red-Lever disconnect >= 5 ms is rejected
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_powerbench_electromechanical_fab(4_200_000, 5_000_000, False, False, 12, True, 6, True, 250, True, 2, True, True)
+        self.assertEqual(c1.exception.code, "ERR_POWERBENCH_RED_LEVER_SLOW")
+        # Software in emergency trip path is rejected
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_powerbench_electromechanical_fab(4_200_000, 5_000_000, False, False, 12, True, 4, False, 250, True, 2, True, True)
+        self.assertEqual(c2.exception.code, "ERR_POWERBENCH_SOFTWARE_IN_TRIP_PATH")
+        # Iota Megger insulation < 100 MOhm is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_powerbench_electromechanical_fab(4_200_000, 5_000_000, False, False, 12, True, 4, True, 60, True, 2, True, True)
+        self.assertEqual(c3.exception.code, "ERR_POWERBENCH_INSULATION_RESISTANCE_LOW")
+        # Solo steward (< 2) HV test without buddy lockout is rejected
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_powerbench_electromechanical_fab(4_200_000, 5_000_000, False, False, 12, True, 4, True, 250, True, 1, True, True)
+        self.assertEqual(c4.exception.code, "ERR_POWERBENCH_BUDDY_LOCKOUT_REQUIRED")
 
 
 if __name__ == "__main__":

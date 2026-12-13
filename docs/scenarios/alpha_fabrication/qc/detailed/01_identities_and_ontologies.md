@@ -1121,3 +1121,135 @@ alpha:CircuitbenchElectronicBoardFabShape
         sh:message "ERR_CIRCUITBENCH_HONEST_BOUNDARY_REQUIRED: Le silicium EUV sous 28 nm doit etre declare Commun Planetaire Niveau 2."
     ] .
 ```
+
+### 5.4 Grand Livre `v3.6` ***Powerbench*** — Électromécanique lourde, bobinage et coupure (`PowerbenchElectromechanicalFabLedgerV50`)
+
+Ontologie JSON-LD en monde fermé et contrat W3C SHACL (`core/6_intent/shacl/shacl_alpha_powerbench_v36.jsonld`) reliant le `Scénario Alpha` à `Bêta` (propulsion électrique et alternateurs), `Mu`, `Thêta`, `Upsilon`, `Xi`/`Zêta` et `Iota` pour le bobinage cuivre recyclé (`>= 7 000 bp`), l'interdiction des huiles toxiques et bobines noyées, les isolateurs céramiques Modalité 6, le Levier-Rouge `< 5 ms` sans logiciel, le mégohmmètre `Iota` `>= 100 MOhm`, les faisceaux sous conduit, le cadenassage `k >= 2` et la frontière honnête `> 1 kV` / aimants frittés :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "consoleRoute": "alpha:consoleRoute",
+    "muRecycledCopperWindingRatioBp": { "@id": "alpha:muRecycledCopperWindingRatioBp", "@type": "xsd:integer" },
+    "toxicDielectricOilBanned": { "@id": "alpha:toxicDielectricOilBanned", "@type": "xsd:boolean" },
+    "pottedUnserviceableCoilBanned": { "@id": "alpha:pottedUnserviceableCoilBanned", "@type": "xsd:boolean" },
+    "varnishCureBenchMaxPm25UgM3": { "@id": "alpha:varnishCureBenchMaxPm25UgM3", "@type": "xsd:integer" },
+    "modality6CeramicInsulatorSupported": { "@id": "alpha:modality6CeramicInsulatorSupported", "@type": "xsd:boolean" },
+    "mechanicalRedLeverTripMaxMs": { "@id": "alpha:mechanicalRedLeverTripMaxMs", "@type": "xsd:integer" },
+    "zeroSoftwareInTripPathVerified": { "@id": "alpha:zeroSoftwareInTripPathVerified", "@type": "xsd:boolean" },
+    "iotaMinInsulationResistanceMohm": { "@id": "alpha:iotaMinInsulationResistanceMohm", "@type": "xsd:integer" },
+    "conduitServiceableWiringLoomRequired": { "@id": "alpha:conduitServiceableWiringLoomRequired", "@type": "xsd:boolean" },
+    "highVoltageBuddyLockoutMinStewards": { "@id": "alpha:highVoltageBuddyLockoutMinStewards", "@type": "xsd:integer" },
+    "betaEvTractionMotorRewindSupported": { "@id": "alpha:betaEvTractionMotorRewindSupported", "@type": "xsd:boolean" },
+    "over1kvAndSinteredMagnetHonestTier2Flag": { "@id": "alpha:over1kvAndSinteredMagnetHonestTier2Flag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:PowerbenchElectromechanicalFabLedgerV50",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-POWERBENCH",
+  "consoleRoute": "/l6/alpha/powerbench",
+  "muRecycledCopperWindingRatioBp": 8000,
+  "toxicDielectricOilBanned": true,
+  "pottedUnserviceableCoilBanned": true,
+  "varnishCureBenchMaxPm25UgM3": 12,
+  "modality6CeramicInsulatorSupported": true,
+  "mechanicalRedLeverTripMaxMs": 4,
+  "zeroSoftwareInTripPathVerified": true,
+  "iotaMinInsulationResistanceMohm": 250,
+  "conduitServiceableWiringLoomRequired": true,
+  "highVoltageBuddyLockoutMinStewards": 2,
+  "betaEvTractionMotorRewindSupported": true,
+  "over1kvAndSinteredMagnetHonestTier2Flag": true
+}
+```
+
+```turtle
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+alpha:PowerbenchElectromechanicalFabShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:PowerbenchElectromechanicalFabLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:muRecycledCopperWindingRatioBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 7000 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_POWERBENCH_COPPER_RECYCLE_LOW: La part de cuivre recycle Mu/Theta dans les bobinages doit etre >= 7000 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:toxicDielectricOilBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_TOXIC_OIL_BANNED: Les huiles dielectriques BPC/minerales toxiques sont interdites ; utiliser des transformateurs secs."
+    ] ;
+    sh:property [
+        sh:path alpha:pottedUnserviceableCoilBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_POTTED_COIL_BANNED: Les bobines noyees en epoxy sont interdites ; tout bobinage doit rester demontable."
+    ] ;
+    sh:property [
+        sh:path alpha:varnishCureBenchMaxPm25UgM3 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 15 ;
+        sh:message "ERR_POWERBENCH_VARNISH_FUME_EXCEEDED: Les emissions du four de vernis doivent rester <= 15 ug/m^3."
+    ] ;
+    sh:property [
+        sh:path alpha:modality6CeramicInsulatorSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_CERAMIC_INSULATOR_REQUIRED: La fabrication d'isolateurs en porcelaine/mica Modalite 6 doit etre prise en charge."
+    ] ;
+    sh:property [
+        sh:path alpha:mechanicalRedLeverTripMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 4 ;
+        sh:message "ERR_POWERBENCH_RED_LEVER_SLOW: Le sectionneur mecanique Levier-Rouge doit ouvrir en < 5 ms (<= 4 ms)."
+    ] ;
+    sh:property [
+        sh:path alpha:zeroSoftwareInTripPathVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_SOFTWARE_IN_TRIP_PATH: Aucun logiciel n'est autorise dans la chaine de declenchement d'urgence."
+    ] ;
+    sh:property [
+        sh:path alpha:iotaMinInsulationResistanceMohm ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 100 ;
+        sh:message "ERR_POWERBENCH_INSULATION_RESISTANCE_LOW: La resistance d'isolement au megohmmetre Iota doit etre >= 100 MOhm."
+    ] ;
+    sh:property [
+        sh:path alpha:conduitServiceableWiringLoomRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_UNSERVICEABLE_LOOM: Les faisceaux doivent passer sous conduit accessible avec cosses serties/boulonnees."
+    ] ;
+    sh:property [
+        sh:path alpha:highVoltageBuddyLockoutMinStewards ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 2 ;
+        sh:message "ERR_POWERBENCH_BUDDY_LOCKOUT_REQUIRED: Tout circuit > 48V CC / > 30V CA exige >= 2 gardiens et cadenassage physique."
+    ] ;
+    sh:property [
+        sh:path alpha:betaEvTractionMotorRewindSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_BETA_EV_SUPPORT_REQUIRED: Le rebobinage des moteurs de traction electriques Beta doit etre pris en charge."
+    ] ;
+    sh:property [
+        sh:path alpha:over1kvAndSinteredMagnetHonestTier2Flag ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_HONEST_TIER2_REQUIRED: Les disjoncteurs > 1 kV et aimants NdFeB frittes doivent etre signales Niveau 2."
+    ] .
+```

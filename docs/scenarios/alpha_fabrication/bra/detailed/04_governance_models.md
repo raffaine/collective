@@ -115,3 +115,15 @@ Todo lote de placas da ***Bancada de Circuitos*** (`LENS-ALPHA-CIRCUITBENCH`) va
    * **Verificação Prática:** A dessoldagem de um inversor solar legado fornece $N_{\text{tested}} = 40$ MOSFETs, indutores, reguladores e bornes com $N_{\text{passed}} = 32$ aprovados no `Iota`:
      $$\eta_{\text{salvage,bp}} = \left\lfloor \frac{32 \times 10000}{40} \right\rfloor = 8000\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{APROVADO})$$
    * Combinado com `heavyMetalEffluentUg == 0`, `minHandRepairableTraceSpaceUm == 250 >= 200`, `benchSolderFumeMaxPm25UgM3 == 12 <= 15`, `thetaLeadFreeSolderMaxLeadPpm == 500 <= 1000`, `rhoHardwareImplantScreeningVerified == true` e `sub28nmSiliconHonestPlanetaryCommonsFlag == true`, a placa entra em serviço nos cenários `Zero`/`Beta`/`Zeta`/`Rô`/`Qui`; qualquer violação trava o processo (`ERR_CIRCUITBENCH_*`).
+
+### 6.5 Provas Exatas em Inteiros de 64 Bits da `v3.6` ***Powerbench***
+
+Todo lote da ***Powerbench*** (`LENS-ALPHA-POWERBENCH`) executa estritamente em inteiros assinados de 64 bits cinco travas inalteráveis de segurança elétrica, cobre circular e abertura mecânica:
+
+1. **Alavanca-Vermelha Mecânica Sem Software e Bloqueio em Dupla de Alta Tensão:**
+   $$t_{\text{trip}} \le 4\,\mathrm{ms} \ (< 5\,\mathrm{ms}), \qquad R_{\text{insul}} \ge 100\,\mathrm{M}\Omega, \qquad k_{\text{lockout}} \ge 2, \qquad D_{\text{varnish,pm25}} \le 15\,\mu\mathrm{g/m}^3$$
+2. **Proporção Inteira Exata de Cobre Reciclado `Mu` $\to$ `Teta` (`>= 7.000 bp`):** Dada a massa de fio/barramento de cobre recuperado $M_{\text{recycled}}$ ($\mathrm{mg}$) e a massa total condutora $M_{\text{total}}$ ($\mathrm{mg}$):
+   $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{M_{\text{recycled}} \times 10000}{M_{\text{total}}} \right\rfloor \ge 7000$$
+   * **Verificação Prática:** Rebobinagem de estator de tração de triciclo elétrico `Beta` e barramentos de fase com $M_{\text{recycled}} = 4{,}200{,}000\,\mathrm{mg}$ (`4,20 kg`) de fio reciclado `Mu`/`Teta` num total de $M_{\text{total}} = 5{,}000{,}000\,\mathrm{mg}$ (`5,00 kg`):
+     $$\eta_{\text{Cu,bp}} = \left\lfloor \frac{4200000 \times 10000}{5000000} \right\rfloor = 8400\,\mathrm{bp} \ge 7000\,\mathrm{bp} \quad (\text{APROVADO})$$
+   * Combinado com `toxicDielectricOilBanned == true`, `pottedUnserviceableCoilBanned == true`, `zeroSoftwareInTripPathVerified == true`, `iotaMinInsulationResistanceMohm == 250 >= 100`, `mechanicalRedLeverTripMaxMs == 4 <= 4`, `highVoltageBuddyLockoutMinStewards == 2` e `over1kvAndSinteredMagnetHonestTier2Flag == true`, o conjunto recebe liberação no Livro-Contábil; qualquer violação dispara `ERR_POWERBENCH_*`.

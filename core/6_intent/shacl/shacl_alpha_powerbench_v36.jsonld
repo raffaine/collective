@@ -1,0 +1,115 @@
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "alpha:shape.powerbench_electromechanical_fab.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "alpha:PowerbenchElectromechanicalFabLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-ALPHA-POWERBENCH"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/alpha/powerbench"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "muRecycledCopperWindingRatioBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 7000,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "toxicDielectricOilBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "pottedUnserviceableCoilBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "varnishCureBenchMaxPm25UgM3",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 15,
+      "sh:minCount": 1,
+      "qudt:unit": "ug/m3"
+    },
+    {
+      "sh:path": "modality6CeramicInsulatorSupported",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "mechanicalRedLeverTripMaxMs",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 4,
+      "sh:minCount": 1,
+      "qudt:unit": "ms"
+    },
+    {
+      "sh:path": "zeroSoftwareInTripPathVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "iotaMinInsulationResistanceMohm",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 100,
+      "sh:minCount": 1,
+      "qudt:unit": "MOhm"
+    },
+    {
+      "sh:path": "conduitServiceableWiringLoomRequired",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "highVoltageBuddyLockoutMinStewards",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 2,
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "betaEvTractionMotorRewindSupported",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "over1kvAndSinteredMagnetHonestTier2Flag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

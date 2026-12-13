@@ -1315,3 +1315,135 @@ alpha:CircuitbenchElectronicBoardFabShape
         sh:message "ERR_CIRCUITBENCH_HONEST_BOUNDARY_REQUIRED: Sub-28nm EUV silicon must be declared Tier-2 Planetary Commons."
     ] .
 ```
+
+### 5.4 `v3.6` ***Powerbench*** Heavy Electrical, Motor Winding & Switchgear Ledger (`PowerbenchElectromechanicalFabLedgerV50`)
+
+Closed-world JSON-LD ontology and W3C SHACL contract (`core/6_intent/shacl/shacl_alpha_powerbench_v36.jsonld`) binding `Scenario Alpha` to `Beta` (EV traction propulsion & alternators), `Mu`, `Theta`, `Upsilon`, `Xi`/`Zeta`, and `Iota` for recycled copper winding (`>= 7,000 bp`), zero toxic transformer oils, zero potted coils, Modality 6 ceramic insulators, `< 5 ms` zero-software mechanical Red-Lever disconnects, `>= 100 MOhm` `Iota` insulation verification, serviceable conduit looms, `k >= 2` high-voltage lockout, and the honest `> 1 kV` / sintered-magnet Tier-2 boundary:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "alpha": "https://w3id.org/collective/v1/alpha#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "alpha:nodeId",
+    "lensId": "alpha:lensId",
+    "consoleRoute": "alpha:consoleRoute",
+    "muRecycledCopperWindingRatioBp": { "@id": "alpha:muRecycledCopperWindingRatioBp", "@type": "xsd:integer" },
+    "toxicDielectricOilBanned": { "@id": "alpha:toxicDielectricOilBanned", "@type": "xsd:boolean" },
+    "pottedUnserviceableCoilBanned": { "@id": "alpha:pottedUnserviceableCoilBanned", "@type": "xsd:boolean" },
+    "varnishCureBenchMaxPm25UgM3": { "@id": "alpha:varnishCureBenchMaxPm25UgM3", "@type": "xsd:integer" },
+    "modality6CeramicInsulatorSupported": { "@id": "alpha:modality6CeramicInsulatorSupported", "@type": "xsd:boolean" },
+    "mechanicalRedLeverTripMaxMs": { "@id": "alpha:mechanicalRedLeverTripMaxMs", "@type": "xsd:integer" },
+    "zeroSoftwareInTripPathVerified": { "@id": "alpha:zeroSoftwareInTripPathVerified", "@type": "xsd:boolean" },
+    "iotaMinInsulationResistanceMohm": { "@id": "alpha:iotaMinInsulationResistanceMohm", "@type": "xsd:integer" },
+    "conduitServiceableWiringLoomRequired": { "@id": "alpha:conduitServiceableWiringLoomRequired", "@type": "xsd:boolean" },
+    "highVoltageBuddyLockoutMinStewards": { "@id": "alpha:highVoltageBuddyLockoutMinStewards", "@type": "xsd:integer" },
+    "betaEvTractionMotorRewindSupported": { "@id": "alpha:betaEvTractionMotorRewindSupported", "@type": "xsd:boolean" },
+    "over1kvAndSinteredMagnetHonestTier2Flag": { "@id": "alpha:over1kvAndSinteredMagnetHonestTier2Flag", "@type": "xsd:boolean" }
+  },
+  "@type": "alpha:PowerbenchElectromechanicalFabLedgerV50",
+  "nodeId": "did:key:z6MkrAlphaWorkshopCrib01",
+  "lensId": "LENS-ALPHA-POWERBENCH",
+  "consoleRoute": "/l6/alpha/powerbench",
+  "muRecycledCopperWindingRatioBp": 8000,
+  "toxicDielectricOilBanned": true,
+  "pottedUnserviceableCoilBanned": true,
+  "varnishCureBenchMaxPm25UgM3": 12,
+  "modality6CeramicInsulatorSupported": true,
+  "mechanicalRedLeverTripMaxMs": 4,
+  "zeroSoftwareInTripPathVerified": true,
+  "iotaMinInsulationResistanceMohm": 250,
+  "conduitServiceableWiringLoomRequired": true,
+  "highVoltageBuddyLockoutMinStewards": 2,
+  "betaEvTractionMotorRewindSupported": true,
+  "over1kvAndSinteredMagnetHonestTier2Flag": true
+}
+```
+
+```turtle
+@prefix alpha: <https://w3id.org/collective/v1/alpha#> .
+@prefix sh:    <http://www.w3.org/ns/shacl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+alpha:PowerbenchElectromechanicalFabShape
+    a sh:NodeShape ;
+    sh:targetClass alpha:PowerbenchElectromechanicalFabLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path alpha:muRecycledCopperWindingRatioBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 7000 ;
+        sh:maxInclusive 10000 ;
+        sh:message "ERR_POWERBENCH_COPPER_RECYCLE_LOW: Mu/Theta recycled copper winding share must be >= 7000 bp."
+    ] ;
+    sh:property [
+        sh:path alpha:toxicDielectricOilBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_TOXIC_OIL_BANNED: PCB and toxic mineral transformer oils are constitutionally banned; use dry-type coils."
+    ] ;
+    sh:property [
+        sh:path alpha:pottedUnserviceableCoilBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_POTTED_COIL_BANNED: Epoxy-potted unserviceable coils are banned; windings must stay reclaimable."
+    ] ;
+    sh:property [
+        sh:path alpha:varnishCureBenchMaxPm25UgM3 ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 15 ;
+        sh:message "ERR_POWERBENCH_VARNISH_FUME_EXCEEDED: Winding varnish curing hood PM2.5/VOC must remain <= 15 ug/m^3."
+    ] ;
+    sh:property [
+        sh:path alpha:modality6CeramicInsulatorSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_CERAMIC_INSULATOR_REQUIRED: Modality 6 porcelain/mica insulator production must be supported."
+    ] ;
+    sh:property [
+        sh:path alpha:mechanicalRedLeverTripMaxMs ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 1 ;
+        sh:maxInclusive 4 ;
+        sh:message "ERR_POWERBENCH_RED_LEVER_SLOW: Physical air-gap Red-Lever disconnect must trip in < 5 ms (<= 4 ms)."
+    ] ;
+    sh:property [
+        sh:path alpha:zeroSoftwareInTripPathVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_SOFTWARE_IN_TRIP_PATH: Zero software is permitted in emergency disconnect trip paths."
+    ] ;
+    sh:property [
+        sh:path alpha:iotaMinInsulationResistanceMohm ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 100 ;
+        sh:message "ERR_POWERBENCH_INSULATION_RESISTANCE_LOW: Iota Megger insulation resistance must be >= 100 MOhm before energization."
+    ] ;
+    sh:property [
+        sh:path alpha:conduitServiceableWiringLoomRequired ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_UNSERVICEABLE_LOOM: Wiring harnesses must use labeled conduit-routed crimp-and-bolt looms."
+    ] ;
+    sh:property [
+        sh:path alpha:highVoltageBuddyLockoutMinStewards ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 2 ;
+        sh:message "ERR_POWERBENCH_BUDDY_LOCKOUT_REQUIRED: Circuits > 48V DC / > 30V AC require >= 2 stewards and physical lockout-tagout."
+    ] ;
+    sh:property [
+        sh:path alpha:betaEvTractionMotorRewindSupported ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_BETA_EV_SUPPORT_REQUIRED: Scenario Beta EV traction motor rewinding must be supported."
+    ] ;
+    sh:property [
+        sh:path alpha:over1kvAndSinteredMagnetHonestTier2Flag ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_POWERBENCH_HONEST_TIER2_REQUIRED: > 1 kV breakers and sintered NdFeB magnets must be flagged as Tier-2 regional domains."
+    ] .
+```

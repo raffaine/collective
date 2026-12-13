@@ -201,3 +201,37 @@ Mounted on an ESD-safe grounded bench beside the dry CNC PCB isolation mill, `Mu
 |  [COAT IP65] [FLASH OPEN BOOTLOADER] |  [RHO RF CHAMBER] [SIGN BOARD LEDGER] |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 8. `v3.6` ***Powerbench*** Offline Motor Winding, Dry Transformer & Switchgear Console (`/l6/alpha/powerbench`)
+
+Mounted on an insulated rubber-mat power-test bay beside the coil-winding lathe, low-VOC varnish baking oven, `Theta` copper busbar bender, Modality 6 porcelain-insulator rack, and `Iota` Megger/hi-pot test cage, **`/l6/alpha/powerbench`** (`LENS-ALPHA-POWERBENCH`) orchestrates heavy non-electronic electrical fabrication and `Scenario Beta` EV propulsion rewinding strictly offline with mandatory two-steward lockout-tagout.
+
+### 8.1 Power-Bay Controls & Zero-Shock Ergonomics
+
+* **Dual-NFC High-Voltage Buddy Lockout (`> 48 V DC` / `> 30 V AC`):** Physically locks out the `<= 4,500,000 mW` test transformer and hi-pot cage until `>= 2` credentialed stewards tap in and hang physical lockout padlocks (*cadenassage*).
+* **Coil-Winding & Dry-Transformer Turn Counter:** Tracks recycled `Mu`/`Theta` copper winding share (`>= 7,000 bp`), enforces dry-type zero-oil and zero-potted rules, and logs varnish cure oven `PM2.5/VOC` (`<= 15 ug/m^3`).
+* **`Iota` Megger, Red-Lever Trip Timer & `Beta` EV Dyno Card:** Measures insulation resistance (`>= 100 MOhm`), continuity, mechanical Red-Lever air-gap break time (`<= 4 ms`, zero software in trip path), and `Scenario Beta` traction motor phase balance before releasing any motor, alternator, busbar panel, or `Xi`/`Zeta` wiring loom into field service.
+
+### 8.2 ***Powerbench*** Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/powerbench   [HV LOCKOUT: 2 STEWARDS OK]  [OVEN PM2.5: 12 ug/m^3] |
++--------------------------------------+---------------------------------------+
+|  1. WINDING LATHE & BETA EV MOTORS   |  2. DRY TRANSFORMERS & MOD-6 CERAMIC  |
+|  Target    : BETA EV TRACTION MOTOR  |  Dielectric Oil : BANNED (DRY ONLY)   |
+|  Cu Recycle: 8,400 bp (>=7000)   OK  |  Potted Coils   : BANNED (RECLAIMABLE)|
+|  Varnish   : LOW-VOC CLASS-F/H   OK  |  Insulators     : MOD-6 PORCELAIN OK  |
+|  Bay Power : 3,100,000 mW (<=4.5)OK  |  Looms (Xi/Zeta): CONDUIT CRIMP/BOLT  |
+|  [LOG WINDING TURNS] [BAKE VARNISH]  |  [PULL PORCELAIN] [VERIFY LOOM TAGS]  |
++--------------------------------------+---------------------------------------+
+|  3. BUSBARS, CONTACTORS & RED-LEVER  |  4. IOTA MEGGER & HONEST TIER-2 FLAG  |
+|  Busbar    : THETA Cu + C65500 LUGS  |  Megger IR   : 250 MOhm (>=100)   OK  |
+|  Red-Lever : 4 ms (<5 ms)        OK  |  Hi-Pot/Gnd  : PASS (0 LEAKAGE)   OK  |
+|  Trip Path : 100% MECHANICAL     OK  |  HV Lockout  : k=2 BUDDY PADLOCKS OK  |
+|  Targets: Beta EV | Upsilon | Xi     |  >1kV / NdFeB: TIER-2 REGIONAL FLAG   |
+|  [TEST <5ms TRIP] [TORQUE BUSBARS]   |  [RUN MEGGER TEST] [SIGN LEDGER]      |
++--------------------------------------+---------------------------------------+
+```

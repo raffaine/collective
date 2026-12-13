@@ -43,9 +43,9 @@
       "col:critiqueId": "RT-TECH-03",
       "col:falsificationTestId": "FT-TECH-03",
       "col:severityBp": 9000,
-      "col:mitigatedCoverageBp": 8900,
-      "col:residualRiskBp": 1100,
-      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO"],
+      "col:mitigatedCoverageBp": 9100,
+      "col:residualRiskBp": 900,
+      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-11", "BIOME-12"]
     },
     {
@@ -112,9 +112,9 @@
 * **Aveu honnête :** Maintes « cités intelligentes » finissent en cimetières de régulateurs solaires corrodés et de tablettes mortes en `24` mois parce qu'on a sur-automatisé des systèmes mécaniques simples sans réparabilité locale.
 * **Contre-preuve architecturale `v3.5` :**
   1. **Silence par défaut et repli mécanique/papier (`Iota` + `Xi` + `BIOME-11`) :** Chaque boucle vitale (foyer `Gamma`, barrage de sable et masse thermique `BIOME-08`, toilettes sèches `Mu`, seuil mécanique `BIOME-11`, registres sur papier chiffon `300` ans `Iota`) **fonctionne à `100 %` avec tous les ordinateurs débranchés**. La télémétrie reste `94 %` `DORMANT` et très basse consommation (`<= 12 W`).
-  2. **Durcissement climatique et régénération de cartes sous *Établi-Circuit* (`Alpha` *Établi-Circuit* et *Kintsugi* + `Mu` + `Theta`) :** La **`v3.6` *Établi-Circuit*** (`/l6/alpha/circuitbench`) impose des pistes réparables `>= 200 um`, bannit les cartes noyées ou verrouillées par DRM (**Loi 29**), exige des cartes porteuses sur support `>= 20` ans à vernis retirable `IP65` (`BIOME-07`/`08`/`12`), associe bronze au silicium marin `C65500` et brasure sans plomb recyclée `Thêta` (`<= 1 000 ppm` Pb) à la récupération validée `Mu` $\to$ `Iota` (`>= 7 000 bp`), et applique le criblage `Rhô` contre les implants matériels/RF non autorisés.
+  2. **Durcissement climatique et régénération sous *Établi-Circuit* et *Powerbench* (`Alpha` + `Beta` + `Mu` + `Theta`) :** Le `Scénario Alpha` associe **`v3.6` *Établi-Circuit*** (`/l6/alpha/circuitbench` : pistes `>= 200 um` **Loi 29**, zéro résine/DRM, porteuses `>= 20` ans sous vernis `IP65`, récupération `Mu` $\to$ `Iota` `>= 7 000 bp`, `Thêta` `C65500`/sans plomb, criblage `Rhô`) à **`v3.6` *Powerbench*** (`/l6/alpha/powerbench` : bobinage `>= 7 000 bp` cuivre recyclé pour moteurs de traction EV `Bêta` et alternateurs, transformateurs secs sans huile, isolateurs porcelaine Modalité 6, sectionneur mécanique Levier-Rouge `< 5 ms` sans logiciel et mégohmmètre `Iota` `>= 100 MOhm`).
   3. **Zéro facteur-autobus-1 (`Kappa` *Marque de Guilde*) :** Aucun sous-système critique ne dépend d'une seule personne ; `Kappa` exige `k >= 2` apprentis locaux formés par équipement vital avant validation du Stade 2.
-* **Risque résiduel et limite honnête (`1 100 bp`) :** *Établi-Circuit* abaisse la fragilité des cartes électroniques de `1 400 -> 1 100 bp` grâce à la résurrection locale zéro effluent et au vernis `IP65`, tandis que les cellules LiFePO4 (`10–15` ans) et l'appareillage électrique lourd non électronique (moteurs, transformateurs, coupure) vieillissent physiquement et requièrent les guildes `BIOME-04` et des réserves de renouvellement.
+* **Risque résiduel et limite honnête (`900 bp`) :** Le duo *Établi-Circuit* (`1 400 -> 1 100 bp`) et *Powerbench* (`1 100 -> 900 bp`) couvre localement la régénération des cartes électroniques et de l'électromécanique lourde, laissant les cellules électrochimiques LiFePO4 (`10–15` ans) et les disjoncteurs réseau `> 1 kV` / aimants NdFeB frittés Niveau 2 comme limite physique honnête confiée aux guildes régionales `BIOME-04` et aux réserves de renouvellement.
 * **Test de falsification exécutable (`FT-TECH-03`) :** Débrancher `100 %` des nœuds informatiques `Zero`/`Couche 6` sur une grappe simulée `BIOME-02`/`08`/`11` pendant `14` jours continus. **Critère de réussite :** Eau potable (`>= 25 000–40 000 mL/personne/jour`), confort thermique passif, assainissement UDDT, cuisine `Gamma` et tenue de registres papier `Iota` demeurent `100 %` opérationnels (`0` panne vitale en panne informatique).
 
 ---

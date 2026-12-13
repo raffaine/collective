@@ -201,3 +201,37 @@ Montado sobre uma bancada aterrada antiestática (ESD) ao lado da fresadora CNC 
 |  [APLICAR IP65] [GRAVAR BOOT ABERTO] |  [CAMARA RF RO] [ASSINAR LIVRO-CONT.] |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 8. Console Offline `v3.6` ***Powerbench*** (`/l6/alpha/powerbench`) — Rebobinagem, Transformadores Secos e Manobra
+
+Montado sobre uma baia isolada com tapete dielétrico ao lado do torno bobinador, estufa de verniz de baixo VOC, dobradeira de barramentos `Teta`, prateleira de isoladores de porcelana da Modalidade 6 e gaiola de ensaio `Iota` (megôhmetro/hi-pot), **`/l6/alpha/powerbench`** (`LENS-ALPHA-POWERBENCH`) conduz a elétrica pesada não eletrônica e a rebobinagem da frota EV do `Cenário Beta` totalmente offline com bloqueio físico em dupla.
+
+### 8.1 Controles da Baia de Potência e Ergonomia Choque-Zero
+
+* **Bloqueio NFC em Dupla para Alta Tensão (`> 48 V DC` / `> 30 V AC`):** Trava fisicamente o transformador de ensaio (`<= 4.500.000 mW`) e a gaiola hi-pot até que `>= 2` guardiões habilitados batam os cartões e instalem cadeados físicos.
+* **Contador de Espiras e Transformador a Seco:** Registra a proporção de cobre reciclado `Mu`/`Teta` (`>= 7.000 bp`), impõe regras de transformador a seco sem óleo e bobinas não resinadas, e monitora o `PM2.5/VOC` da estufa (`<= 15 ug/m^3`).
+* **Megôhmetro `Iota`, Cronômetro Alavanca-Vermelha e Dinamômetro EV `Beta`:** Mede resistência de isolamento (`>= 100 MOhm`), continuidade, abertura mecânica Alavanca-Vermelha (`<= 4 ms`, zero software) e equilíbrio de fases do motor de tração do `Beta` antes da liberação.
+
+### 8.2 Diagrama do Console ***Powerbench***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/alpha/powerbench  [BLOQUEIO AT: 2 GUARDIOES OK] [ESTUFA: 12 ug/m^3]     |
++--------------------------------------+---------------------------------------+
+|  1. BOBINADOR & MOTORES EV BETA      |  2. TRAFOS SECOS & CERAMICA MOD-6     |
+|  Alvo       : MOTOR TRACAO EV BETA   |  Oleo Dieletrico: BANIDO (SO SECO)    |
+|  Cobre Rec. : 8.400 bp (>=7000)  OK  |  Bobina Resinada: BANIDA (DESMONTAVEL)|
+|  Verniz     : BAIXO-VOC CLASSE-F/H   |  Isoladores     : PORCELANA MOD-6 OK  |
+|  Potencia   : 3.100.000 mW (<=4.5)OK |  Chicotes Xi/Zt : ELETRODUTO CRIMPADO |
+|  [CONTAR ESPIRAS] [CURAR VERNIZ]     |  [PUXAR PORCELANA] [CHECAR ETIQUETAS] |
++--------------------------------------+---------------------------------------+
+|  3. BARRAMENTOS & ALAVANCA VERMELHA  |  4. MEGOMETRO IOTA & FRONTEIRA N2     |
+|  Barramento : Cu TETA + C65500       |  Megometro IR: 250 MOhm (>=100)   OK  |
+|  Alav. Verm.: 4 ms (<5 ms)       OK  |  Hi-Pot/Terra: APROVADO (0 FUGA)  OK  |
+|  Disparo    : 100% MECANICO      OK  |  Bloqueio AT : k=2 CADEADOS OK        |
+|  Alvos: Beta EV | Ipsilon | Xi       |  >1kV / NdFeB: DOMINIO REGIONAL N2    |
+|  [TESTAR <5ms] [TORQUEAR BARRAS]     |  [RODAR MEGOMETRO] [ASSINAR LIVRO]    |
++--------------------------------------+---------------------------------------+
+```

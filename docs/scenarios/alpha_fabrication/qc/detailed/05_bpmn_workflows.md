@@ -692,3 +692,42 @@ Exécute de bout en bout la boucle récupération `Mu` $\to$ validation `Iota` $
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 3.3 Flux exécutable `v3.6` ***Powerbench*** — Bobinage, transformateurs secs et coupure (`AlphaPowerbenchWindingAndSwitchgearProcess`)
+
+Exécute de bout en bout la boucle récupération cuivre `Mu` $\to$ recuit/barres `Thêta` $\to$ isolateurs porcelaine Modalité 6 $\to$ bobinage sec et cuisson faible COV $\to$ essai mécanique Levier-Rouge `< 5 ms` $\to$ qualification `Iota` `>= 100 MOhm` sous cadenassage `k >= 2` sur `/l6/alpha/powerbench` avec conformité stricte `col:zeroFloatVerified="true"` :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/alpha">
+  <bpmn:process id="AlphaPowerbenchWindingAndSwitchgearProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_PowerbenchJob" name="Demande de rebobinage moteur EV Beta, alternateur micro-hydro, transfo sec ou coupure" />
+
+    <bpmn:serviceTask id="Task_CheckDryOilAndLoomSpec" name="Verifier alpha:PowerbenchElectromechanicalFabShape (zero huile toxique, zero bobine noyee, conduit CSA C22.1, drapeau &gt;1kV)" />
+    <bpmn:exclusiveGateway id="Gate_PowerSpecValid" name="Specifications sec, demontable et declenchement sans logiciel conformes ?" />
+    <bpmn:endEvent id="End_RejectPowerViolation" name="Arret : ERR_POWERBENCH_TOXIC_OIL_BANNED ou ERR_POWERBENCH_POTTED_COIL_BANNED" />
+
+    <bpmn:serviceTask id="Task_ReclaimCopperAndPullPorcelain" name="Trefiler le fil de cuivre recycle Mu/Theta (&gt;= 7000 bp) et prelever les isolateurs porcelaine Modalite 6" />
+    <bpmn:serviceTask id="Task_WindCoilsAndLowVocBake" name="Bobiner stators/transfos, usiner barres Cu/C65500 et cuire le vernis faible COV (PM2.5 &lt;= 15 ug/m^3)" />
+    <bpmn:serviceTask id="Task_VerifyBuddyLockoutAndIotaMegger" name="Confirmer cadenassage HT en binome k &gt;= 2, tester Levier-Rouge (&lt;= 4 ms, zero logiciel) et executer megohmmetre Iota (&gt;= 100 MOhm)" />
+    <bpmn:exclusiveGateway id="Gate_PowerSafetyPass" name="Megohmmetre &gt;= 100 MOhm, Levier-Rouge &lt;= 4 ms et cadenassage k &gt;= 2 valides ?" />
+    <bpmn:endEvent id="End_QuarantineElectricalFault" name="Quarantaine electrique : ERR_POWERBENCH_INSULATION_RESISTANCE_LOW ou ERR_POWERBENCH_RED_LEVER_SLOW" />
+
+    <bpmn:serviceTask id="Task_SignPowerbenchLedger" name="Signer PowerbenchWindingAndSwitchgearIntent au Grand Livre (/l6/alpha/powerbench) et livrer a Beta/Upsilon/Xi" />
+    <bpmn:endEvent id="End_PowerbenchComplete" name="Appareillage electromecanique certifie pour le terrain (sec, demontable, securite mecanique &lt; 5 ms)" />
+
+    <bpmn:sequenceFlow id="PB_Flow_1" sourceRef="Start_PowerbenchJob" targetRef="Task_CheckDryOilAndLoomSpec" />
+    <bpmn:sequenceFlow id="PB_Flow_2" sourceRef="Task_CheckDryOilAndLoomSpec" targetRef="Gate_PowerSpecValid" />
+    <bpmn:sequenceFlow id="PB_Flow_3_Fail" sourceRef="Gate_PowerSpecValid" targetRef="End_RejectPowerViolation" name="Violation huile / resine / coupure" />
+    <bpmn:sequenceFlow id="PB_Flow_3_Pass" sourceRef="Gate_PowerSpecValid" targetRef="Task_ReclaimCopperAndPullPorcelain" name="Specifications conformes" />
+    <bpmn:sequenceFlow id="PB_Flow_4" sourceRef="Task_ReclaimCopperAndPullPorcelain" targetRef="Task_WindCoilsAndLowVocBake" />
+    <bpmn:sequenceFlow id="PB_Flow_5" sourceRef="Task_WindCoilsAndLowVocBake" targetRef="Task_VerifyBuddyLockoutAndIotaMegger" />
+    <bpmn:sequenceFlow id="PB_Flow_6" sourceRef="Task_VerifyBuddyLockoutAndIotaMegger" targetRef="Gate_PowerSafetyPass" />
+    <bpmn:sequenceFlow id="PB_Flow_7_Fail" sourceRef="Gate_PowerSafetyPass" targetRef="End_QuarantineElectricalFault" name="Defaut isolement / coupure / cadenassage" />
+    <bpmn:sequenceFlow id="PB_Flow_7_Pass" sourceRef="Gate_PowerSafetyPass" targetRef="Task_SignPowerbenchLedger" name="Securite validee" />
+    <bpmn:sequenceFlow id="PB_Flow_8" sourceRef="Task_SignPowerbenchLedger" targetRef="End_PowerbenchComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

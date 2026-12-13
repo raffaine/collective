@@ -1030,3 +1030,81 @@ def validate_circuitbench_board_fab(
         "carrierBoardServiceLifeMinYears": carrier_service_life_years,
     }
 
+
+# ---------------------------------------------------------------------------
+# 8. Scenario Alpha v3.6 Powerbench Electromechanical & Switchgear Validator
+# ---------------------------------------------------------------------------
+
+def validate_powerbench_electromechanical_fab(
+    recycled_copper_mass_mg: int,
+    total_copper_mass_mg: int,
+    toxic_dielectric_oil_used: bool,
+    potted_unserviceable_coil: bool,
+    varnish_cure_pm25_ug_m3: int,
+    modality6_ceramic_insulator_supported: bool,
+    mechanical_red_lever_trip_ms: int,
+    zero_software_in_trip_path: bool,
+    iota_insulation_resistance_mohm: int,
+    conduit_serviceable_loom: bool,
+    hv_buddy_lockout_stewards: int,
+    beta_ev_traction_rewind_supported: bool,
+    over1kv_honest_tier2_flag: bool,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Alpha Powerbench
+    (`LENS-ALPHA-POWERBENCH`, `/l6/alpha/powerbench`):
+    - >= 7,000 bp `Mu`/`Theta` recycled copper winding share (integer floor division).
+    - Dry-type transformers only (toxic PCB/mineral dielectric oils and potted coils banned).
+    - Low-VOC Class-F/H varnish curing hood `<= 15 ug/m^3` and Modality 6 porcelain insulators.
+    - Mechanical Red-Lever air-gap disconnect `< 5 ms` (`<= 4 ms`) with zero software in trip path.
+    - `Iota` Megger insulation `>= 100 MOhm`, labeled conduit crimp/bolt looms, `k >= 2` HV lockout,
+      `Scenario Beta` EV traction motor rewind support, and honest `> 1 kV` / NdFeB Tier-2 flag.
+    """
+    for name, val in [
+        ("recycled_copper_mass_mg", recycled_copper_mass_mg),
+        ("total_copper_mass_mg", total_copper_mass_mg),
+        ("varnish_cure_pm25_ug_m3", varnish_cure_pm25_ug_m3),
+        ("mechanical_red_lever_trip_ms", mechanical_red_lever_trip_ms),
+        ("iota_insulation_resistance_mohm", iota_insulation_resistance_mohm),
+        ("hv_buddy_lockout_stewards", hv_buddy_lockout_stewards),
+    ]:
+        checked_i64(val, name)
+
+    if total_copper_mass_mg <= 0 or recycled_copper_mass_mg < 0 or recycled_copper_mass_mg > total_copper_mass_mg:
+        raise SovereignInvariantError("ERR_POWERBENCH_COPPER_MASS_INVALID")
+    copper_ratio_bp = (recycled_copper_mass_mg * BP_SCALE) // total_copper_mass_mg
+    if copper_ratio_bp < 7000:
+        raise SovereignInvariantError("ERR_POWERBENCH_COPPER_RECYCLE_LOW")
+    if toxic_dielectric_oil_used:
+        raise SovereignInvariantError("ERR_POWERBENCH_TOXIC_OIL_BANNED")
+    if potted_unserviceable_coil:
+        raise SovereignInvariantError("ERR_POWERBENCH_POTTED_COIL_BANNED")
+    if varnish_cure_pm25_ug_m3 < 0 or varnish_cure_pm25_ug_m3 > 15:
+        raise SovereignInvariantError("ERR_POWERBENCH_VARNISH_FUME_EXCEEDED")
+    if not modality6_ceramic_insulator_supported:
+        raise SovereignInvariantError("ERR_POWERBENCH_CERAMIC_INSULATOR_REQUIRED")
+    if mechanical_red_lever_trip_ms < 1 or mechanical_red_lever_trip_ms > 4:
+        raise SovereignInvariantError("ERR_POWERBENCH_RED_LEVER_SLOW")
+    if not zero_software_in_trip_path:
+        raise SovereignInvariantError("ERR_POWERBENCH_SOFTWARE_IN_TRIP_PATH")
+    if iota_insulation_resistance_mohm < 100:
+        raise SovereignInvariantError("ERR_POWERBENCH_INSULATION_RESISTANCE_LOW")
+    if not conduit_serviceable_loom:
+        raise SovereignInvariantError("ERR_POWERBENCH_UNSERVICEABLE_LOOM")
+    if hv_buddy_lockout_stewards < 2:
+        raise SovereignInvariantError("ERR_POWERBENCH_BUDDY_LOCKOUT_REQUIRED")
+    if not beta_ev_traction_rewind_supported:
+        raise SovereignInvariantError("ERR_POWERBENCH_BETA_EV_SUPPORT_REQUIRED")
+    if not over1kv_honest_tier2_flag:
+        raise SovereignInvariantError("ERR_POWERBENCH_HONEST_TIER2_REQUIRED")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-ALPHA-POWERBENCH",
+        "consoleRoute": "/l6/alpha/powerbench",
+        "muRecycledCopperWindingRatioBp": copper_ratio_bp,
+        "mechanicalRedLeverTripMaxMs": mechanical_red_lever_trip_ms,
+        "iotaMinInsulationResistanceMohm": iota_insulation_resistance_mohm,
+        "highVoltageBuddyLockoutMinStewards": hv_buddy_lockout_stewards,
+    }
+
