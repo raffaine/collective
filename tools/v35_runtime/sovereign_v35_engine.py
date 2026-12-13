@@ -1277,3 +1277,74 @@ def validate_joy_of_creating_session(
         "watchHistoryRetainedBytes": 0,
     }
 
+
+# ---------------------------------------------------------------------------
+# 11. Scenario Lambda v3.6 Temenos Freedom of Conscience & Secular Firebreaks
+# ---------------------------------------------------------------------------
+
+def validate_temenos_conscience_firebreaks(
+    freedom_of_conscience_and_nonbelief: bool,
+    creed_registry_bytes: int,
+    creed_civic_governance_weight_bp: int,
+    civic_funding_for_clergy_bcc: int,
+    doctrinal_override_of_science_attempted: bool,
+    minor_care_or_science_protected: bool,
+    social_moralism_or_proselytism_attempted: bool,
+    mutual_aid_conditioned_on_belief: bool,
+    apostasy_penalized: bool,
+    group_booked_hours: int,
+    total_quiet_room_hours: int,
+    returns_to_neutral_baseline: bool,
+    biome12_fpic_autonomy_respected: bool = True,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Lambda Temenos
+    (`LENS-LAMBDA-TEMENOS`, `/l6/lambda/temenos`):
+    - Equal freedom of belief, skepticism, and non-belief with 0 B creed registry.
+    - Firebreak 1: 0 bp civic governance weight and 0 BCC civic funding for sectarian clergy/shrines.
+    - Firebreak 2: Zero doctrinal override of empirical science/Chi care; minors' care & science protected.
+    - Firebreak 3: Zero social moralism policing R0 lives, zero coercive proselytism, zero
+      mutual-aid conversion traps, and zero apostasy/non-belief penalty.
+    - Neutral rotational shared R2 quiet space capped at <= 2,000 bp (20%) per group with neutral reset.
+    """
+    for name, val in [
+        ("creed_registry_bytes", creed_registry_bytes),
+        ("creed_civic_governance_weight_bp", creed_civic_governance_weight_bp),
+        ("civic_funding_for_clergy_bcc", civic_funding_for_clergy_bcc),
+        ("group_booked_hours", group_booked_hours),
+        ("total_quiet_room_hours", total_quiet_room_hours),
+    ]:
+        checked_i64(val, name)
+
+    if not freedom_of_conscience_and_nonbelief:
+        raise SovereignInvariantError("ERR_TEMENOS_CONSCIENCE_VIOLATION")
+    if creed_registry_bytes != 0:
+        raise SovereignInvariantError("ERR_TEMENOS_CREED_REGISTRY_BANNED")
+    if creed_civic_governance_weight_bp != 0 or civic_funding_for_clergy_bcc != 0:
+        raise SovereignInvariantError("ERR_TEMENOS_CIVIC_LAICITE_VIOLATION")
+    if doctrinal_override_of_science_attempted or not minor_care_or_science_protected:
+        raise SovereignInvariantError("ERR_TEMENOS_SCIENCE_OVERRIDE_BANNED")
+    if social_moralism_or_proselytism_attempted or mutual_aid_conditioned_on_belief:
+        raise SovereignInvariantError("ERR_TEMENOS_MORALISM_BANNED")
+    if apostasy_penalized:
+        raise SovereignInvariantError("ERR_TEMENOS_APOSTASY_PROTECTION_REQUIRED")
+    if total_quiet_room_hours <= 0 or group_booked_hours < 0 or group_booked_hours > total_quiet_room_hours:
+        raise SovereignInvariantError("ERR_TEMENOS_SCHEDULE_INVALID")
+    group_share_bp = (group_booked_hours * BP_SCALE) // total_quiet_room_hours
+    if group_share_bp > 2000:
+        raise SovereignInvariantError("ERR_TEMENOS_SHARED_SPACE_MONOPOLY")
+    if not returns_to_neutral_baseline:
+        raise SovereignInvariantError("ERR_TEMENOS_NEUTRAL_BASELINE_REQUIRED")
+    if not biome12_fpic_autonomy_respected:
+        raise SovereignInvariantError("ERR_TEMENOS_FPIC_AUTONOMY_REQUIRED")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-LAMBDA-TEMENOS",
+        "consoleRoute": "/l6/lambda/temenos",
+        "groupWeeklyShareBp": group_share_bp,
+        "creedRegistryRetainedBytes": 0,
+        "creedCivicGovernanceWeightBp": 0,
+        "neutralBaselineResetVerified": True,
+    }
+

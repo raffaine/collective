@@ -110,3 +110,13 @@ $$U_{\text{companion}} = 0\,\mathrm{B}, \qquad H_{\text{watch}} = 0\,\mathrm{B},
 $$2500\,\mathrm{bp} \le \tau_{\text{tempo,bp}} \le 10000\,\mathrm{bp}$$
 
 * **Verificação Prática:** Um aprendiz acompanha um guia local de piano via USB-MIDI a `75%` de andamento ($\tau_{\text{tempo,bp}} = 7500 \in [2500, 10000]$) e substitui intencionalmente uma abertura de acorde (`intentionalDivergenceWelcomeNoScore == true`). O acompanhador exibe um traço descritivo calmo em RAM efêmera `R0` com $S_{\text{scores}} = 0$, $U_{\text{companion}} = 0\,\mathrm{B}$, $H_{\text{watch}} = 0\,\mathrm{B}$ e $M_{\text{BCC}/R_i} = 0$ (`APROVADO`). Qualquer plugin tentando calcular percentuais de acerto, reter histórico de visualização, enviar dados MIDI ou adicionar contadores falha imediatamente (`ERR_JOY_CREATING_*`).
+
+### 5.5 Provas Inteiras `v3.6` de Corta-Fogos Laicos e Espaço Neutro da ***Têmenos***
+
+Toda reserva ou auditoria da ***Têmenos*** (`LENS-LAMBDA-TEMENOS`) aplica quatro travas inalteráveis em inteiros de 64 bits mais o teto rotativo antimonopólio:
+
+$$W_{\text{creed,L5}} = 0\,\mathrm{bp}, \qquad F_{\text{clergy}} = 0\,\mathrm{BCC}, \qquad R_{\text{creed}} = 0\,\mathrm{B}, \qquad S_{\text{group,bp}} = \left\lfloor \frac{H_{\text{group}} \times 10000}{H_{\text{total}}} \right\rfloor \le 2000\,\mathrm{bp}$$
+
+* **Verificação Prática:** De `80` horas semanais da sala silenciosa compartilhada ($H_{\text{total}} = 80$), um círculo contemplativo reserva `10` horas ($H_{\text{group}} = 10$):
+  $$S_{\text{group,bp}} = \left\lfloor \frac{10 \times 10000}{80} \right\rfloor = 1250\,\mathrm{bp} \le 2000\,\mathrm{bp} \quad (\text{APROVADO})$$
+* Combinado com $W_{\text{creed,L5}} = 0$, $F_{\text{clergy}} = 0$, $R_{\text{creed}} = 0$, `creedOverrideOfScientificEvidenceBanned == true`, `minorEvidenceBasedCareAndScienceProtected == true`, `socialMoralismAndCoerciveProselytismBanned == true`, `mutualAidReligiousConditioningBanned == true` e `sharedSpaceReturnsToNeutralBaseline == true`, a agenda fecha no Livro-Contábil; qualquer violação dispara `ERR_TEMENOS_*`.

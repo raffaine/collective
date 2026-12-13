@@ -203,3 +203,36 @@ Pensado para acompanhamento sereno e sem pressa em qualquer ofício—pintura a 
 |  [GUARDAR R0] [COMPOSTAR RASCUNHO]   |  [GRAVAR CAPITULOS] [CARTAO OBRIGADO] |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 6. Console Offline `v3.6` ***Têmenos*** (`/l6/lambda/temenos`) — Consciência, Espaço Silencioso Neutro e Corta-Fogos Laicos
+
+Montado na entrada da sala silenciosa neutra, pavilhão de pátio ou agenda do salão comunitário, **`/l6/lambda/temenos`** (`LENS-LAMBDA-TEMENOS`) organiza reservas rotativas e logística prática anônima (faixas alimentares, pratos tardios de jejum, vigílias `Fi`) mantendo visíveis os três corta-fogos laicos com `0 B` de registro de credo.
+
+### 6.1 Ergonomia Neutra e Zero Moralismo
+
+* **Agenda Rotativa Neutra (`<= 2.000 bp`):** Qualquer círculo—oração, silêncio meditativo, leitura humanista secular, diálogo inter-religioso/descrente ou luto—reserva horários com objetos portáteis e teto `<= 20%`, devolvendo a sala limpa e sem símbolos.
+* **Registro Zero de Credo e Logística Anônima:** Nunca pergunta nem armazena fé ou descrença (`0 B`). Encaminha pratos de jejum e dietas apenas via `AnonymousAppetiteLeaseV50` no `Gama`.
+* **Escudo Visível dos Três Corta-Fogos:** Barra de estado clara confirmando `0 bp` de peso de credo na governança (`Pi`), integridade científica (`Qui`/`Iota`/`Delta`) e zero moralismo ou condicionamento de ajuda mútua (`Psi`/`Omega`).
+
+### 6.2 Diagrama do Console ***Têmenos***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/lambda/temenos    [OFFLINE · 0 B REGISTRO CREDO]   [BASE NEUTRA]        |
++--------------------------------------+---------------------------------------+
+|  1. SALA SILENCIOSA NEUTRA (R2)      |  2. TRES CORTA-FOGOS CONSTITUCIONAIS  |
+|  Teto Grupo : <= 2.000 bp / grupo OK |  1. Peso Civico L5   : 0 bp (TRAVADO) |
+|  Slot Ativo : 1.250 bp (Neutro)   OK |     Verba Clero/Templo: 0 BCC (TRAV.) |
+|  Simbolos   : APENAS PORTATEIS    OK |  2. Ciencia / Qui    : EMPIRICA APENAS|
+|  Acustica   : 480 cB (<=550 Dia)  OK |     Menores (Delta)  : PROTEGIDOS     |
+|  [RESERVAR HORARIO] [REPOR NEUTRO]   |  3. Moralismo/Coercao: BANIDO         |
++--------------------------------------+---------------------------------------+
+|  3. LOGISTICA PRATICA ANONIMA        |  4. ESCUDO CONSCIENCIA E APOSTASIA    |
+|  Dieta Gama : FAIXAS ANONIMAS     OK |  Crentes e Descrentes: IGUAIS         |
+|  Jejum      : PRATO TARDIO (0 ID) OK |  Ajuda Condicionada : BANIDA          |
+|  Vigilia Fi : LAREIRA SEM GRAV.   OK |  Pena por Apostasia : 0 (OMEGA/PSI)   |
+|  BIOME-12   : AUTONOMIA FPIC OK      |  [TRIAGEM PSI] [RESERVA SAIDA OMEGA]  |
++--------------------------------------+---------------------------------------+
+```

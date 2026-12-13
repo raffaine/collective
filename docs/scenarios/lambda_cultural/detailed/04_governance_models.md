@@ -110,3 +110,13 @@ $$U_{\text{companion}} = 0\,\mathrm{B}, \qquad H_{\text{watch}} = 0\,\mathrm{B},
 $$2500\,\mathrm{bp} \le \tau_{\text{tempo,bp}} \le 10000\,\mathrm{bp}$$
 
 * **Worked Verification:** A learner follows a local piano walkthrough over USB-MIDI at `75%` calm tempo ($\tau_{\text{tempo,bp}} = 7500 \in [2500, 10000]$) and intentionally substitutes a warmer chord voicing (`intentionalDivergenceWelcomeNoScore == true`). The local companion renders a quiet descriptive trace in ephemeral `R0` RAM with $S_{\text{scores}} = 0$, $U_{\text{companion}} = 0\,\mathrm{B}$, $H_{\text{watch}} = 0\,\mathrm{B}$, and $M_{\text{BCC}/R_i} = 0$ (`PASS`). Any plugin or update attempting to compute accuracy percentages, persist watch-history profiles, upload MIDI telemetry, or attach follower/view counters fails immediately (`ERR_JOY_CREATING_*`).
+
+### 5.5 `v3.6` ***Temenos*** Secular Firebreak & Rotational Neutral Space Integer Proofs
+
+Every ***Temenos*** (`LENS-LAMBDA-TEMENOS`) scheduling or governance audit enforces four unamendable 64-bit integer separation locks plus the rotational anti-monopoly cap:
+
+$$W_{\text{creed,L5}} = 0\,\mathrm{bp}, \qquad F_{\text{clergy}} = 0\,\mathrm{BCC}, \qquad R_{\text{creed}} = 0\,\mathrm{B}, \qquad S_{\text{group,bp}} = \left\lfloor \frac{H_{\text{group}} \times 10000}{H_{\text{total}}} \right\rfloor \le 2000\,\mathrm{bp}$$
+
+* **Worked Verification:** Out of `80` weekly shared quiet-room hours ($H_{\text{total}} = 80$), a contemplative circle books `10` hours ($H_{\text{group}} = 10$):
+  $$S_{\text{group,bp}} = \left\lfloor \frac{10 \times 10000}{80} \right\rfloor = 1250\,\mathrm{bp} \le 2000\,\mathrm{bp} \quad (\text{PASS})$$
+* Combined with $W_{\text{creed,L5}} = 0$, $F_{\text{clergy}} = 0$, $R_{\text{creed}} = 0$, `creedOverrideOfScientificEvidenceBanned == true`, `minorEvidenceBasedCareAndScienceProtected == true`, `socialMoralismAndCoerciveProselytismBanned == true`, `mutualAidReligiousConditioningBanned == true`, and `sharedSpaceReturnsToNeutralBaseline == true`, the schedule commits cleanly; any breach fires `ERR_TEMENOS_*`.

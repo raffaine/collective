@@ -111,3 +111,13 @@ $$U_{\text{companion}} = 0\,\mathrm{o}, \qquad H_{\text{watch}} = 0\,\mathrm{o},
 $$2500\,\mathrm{bp} \le \tau_{\text{tempo,bp}} \le 10000\,\mathrm{bp}$$
 
 * **Vérification numérique :** Un apprenant suit un parcours local de piano en USB-MIDI à `75 %` du tempo ($\tau_{\text{tempo,bp}} = 7500 \in [2500, 10000]$) et substitue volontairement un renversement d'accord plus chaleureux (`intentionalDivergenceWelcomeNoScore == true`). Le compagnon local affiche un tracé descriptif apaisé en RAM éphémère `R0` avec $S_{\text{scores}} = 0$, $U_{\text{companion}} = 0\,\mathrm{o}$, $H_{\text{watch}} = 0\,\mathrm{o}$ et $M_{\text{BCC}/R_i} = 0$ (`VALIDE`). Tout module tentant de calculer un pourcentage de justesse, de retenir un historique de visionnement, de téléverser des données MIDI ou d'ajouter des compteurs échoue aussitôt (`ERR_JOY_CREATING_*`).
+
+### 5.5 Preuves entières `v3.6` des coupe-feu laïques et de l'espace neutre ***Téménos***
+
+Toute réservation ou vérification ***Téménos*** (`LENS-LAMBDA-TEMENOS`) applique quatre verrous inaltérables en entiers 64 bits ainsi que le plafond rotatif anti-monopole :
+
+$$W_{\text{creed,L5}} = 0\,\mathrm{bp}, \qquad F_{\text{clergy}} = 0\,\mathrm{BCC}, \qquad R_{\text{creed}} = 0\,\mathrm{o}, \qquad S_{\text{group,bp}} = \left\lfloor \frac{H_{\text{group}} \times 10000}{H_{\text{total}}} \right\rfloor \le 2000\,\mathrm{bp}$$
+
+* **Vérification numérique :** Sur `80` heures hebdomadaires de salle calme partagée ($H_{\text{total}} = 80$), un cercle contemplatif réserve `10` heures ($H_{\text{group}} = 10$) :
+  $$S_{\text{group,bp}} = \left\lfloor \frac{10 \times 10000}{80} \right\rfloor = 1250\,\mathrm{bp} \le 2000\,\mathrm{bp} \quad (\text{VALIDE})$$
+* Combiné à $W_{\text{creed,L5}} = 0$, $F_{\text{clergy}} = 0$, $R_{\text{creed}} = 0$, `creedOverrideOfScientificEvidenceBanned == true`, `minorEvidenceBasedCareAndScienceProtected == true`, `socialMoralismAndCoerciveProselytismBanned == true`, `mutualAidReligiousConditioningBanned == true` et `sharedSpaceReturnsToNeutralBaseline == true`, le créneau s'inscrit au Grand Livre Thermodynamique ; tout manquement déclenche `ERR_TEMENOS_*`.

@@ -1,0 +1,122 @@
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "lambda:shape.temenos_conscience.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "lambda:TemenosConscienceAndLaiciteLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-LAMBDA-TEMENOS"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/lambda/temenos"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "freedomOfConscienceAndNonBeliefProtected",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "creedRegistryRetainedBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "B"
+    },
+    {
+      "sh:path": "creedCivicGovernanceWeightBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "civicCommonsFundingForSectarianClergyBcc",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "BCC"
+    },
+    {
+      "sh:path": "creedOverrideOfScientificEvidenceBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "minorEvidenceBasedCareAndScienceProtected",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "socialMoralismAndCoerciveProselytismBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "mutualAidReligiousConditioningBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "apostasyAndNonBeliefProtectionVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "singleCreedSharedSpaceMaxBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 2000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "sharedSpaceReturnsToNeutralBaseline",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "anonymousDietaryAndMourningLogisticsEnabled",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "biome12AncestralFpicAutonomyRespected",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

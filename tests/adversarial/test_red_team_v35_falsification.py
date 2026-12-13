@@ -39,6 +39,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_joy_of_creating_session,
     validate_powerbench_electromechanical_fab,
     validate_red_team_dossier_v50,
+    validate_temenos_conscience_firebreaks,
     verify_chi_hplc_batch,
     verify_delta_holder_pasteurization,
     verify_vlan40_diode_packet,
@@ -950,6 +951,69 @@ class TestLambdaV36JoyOfCreating(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c3:
             validate_joy_of_creating_session(True, False, 0, 0, False, False, 0, True, False, False, False, 0, 10_000, kappa_exam_or_credential_gated=True)
         self.assertEqual(c3.exception.code, "ERR_JOY_CREATING_CREDENTIAL_CREEP_BANNED")
+
+
+class TestLambdaV36TemenosConscience(unittest.TestCase):
+    """Executable tests for Scenario Lambda v3.6 Temenos (`LENS-LAMBDA-TEMENOS`)."""
+
+    def test_lambda_v36_temenos_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_lambda_temenos_v36.jsonld")
+        for rel in [
+            "docs/scenarios/lambda_cultural/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/lambda_cultural/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/lambda_cultural/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            t_blocks = [b for b in blocks if b.get("@type") == "lambda:TemenosConscienceAndLaiciteLedgerV50"]
+            self.assertEqual(len(t_blocks), 1, f"Missing Temenos ledger in {rel}")
+            validate_against_shacl_shape(t_blocks[0], shape)
+
+    def test_temenos_neutral_rotational_quiet_space_and_zero_creed_registry_passes(self) -> None:
+        out = validate_temenos_conscience_firebreaks(
+            freedom_of_conscience_and_nonbelief=True,
+            creed_registry_bytes=0,
+            creed_civic_governance_weight_bp=0,
+            civic_funding_for_clergy_bcc=0,
+            doctrinal_override_of_science_attempted=False,
+            minor_care_or_science_protected=True,
+            social_moralism_or_proselytism_attempted=False,
+            mutual_aid_conditioned_on_belief=False,
+            apostasy_penalized=False,
+            group_booked_hours=10,
+            total_quiet_room_hours=80,
+            returns_to_neutral_baseline=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["groupWeeklyShareBp"], 1250)
+        self.assertEqual(out["creedRegistryRetainedBytes"], 0)
+
+    def test_temenos_enforces_three_secular_firebreaks_governance_science_moralism(self) -> None:
+        # Firebreak 1: Non-zero civic governance weight for a creed is blocked
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_temenos_conscience_firebreaks(True, 0, 500, 0, False, True, False, False, False, 10, 80, True)
+        self.assertEqual(c1.exception.code, "ERR_TEMENOS_CIVIC_LAICITE_VIOLATION")
+        # Firebreak 2: Doctrinal override of scientific reality / Chi care is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_temenos_conscience_firebreaks(True, 0, 0, 0, True, True, False, False, False, 10, 80, True)
+        self.assertEqual(c2.exception.code, "ERR_TEMENOS_SCIENCE_OVERRIDE_BANNED")
+        # Firebreak 3: Conditioning mutual aid on religious belief ("conversion trap") is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_temenos_conscience_firebreaks(True, 0, 0, 0, False, True, False, True, False, 10, 80, True)
+        self.assertEqual(c3.exception.code, "ERR_TEMENOS_MORALISM_BANNED")
+
+    def test_temenos_rejects_creed_registry_space_monopoly_and_apostasy_penalties(self) -> None:
+        # Retaining a creed/non-belief registry (> 0 B) is banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_temenos_conscience_firebreaks(True, 32, 0, 0, False, True, False, False, False, 10, 80, True)
+        self.assertEqual(c1.exception.code, "ERR_TEMENOS_CREED_REGISTRY_BANNED")
+        # Single creed booking > 2,000 bp (24/80 = 3,000 bp) of shared quiet space is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_temenos_conscience_firebreaks(True, 0, 0, 0, False, True, False, False, False, 24, 80, True)
+        self.assertEqual(c2.exception.code, "ERR_TEMENOS_SHARED_SPACE_MONOPOLY")
+        # Penalizing apostasy or leaving a faith is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_temenos_conscience_firebreaks(True, 0, 0, 0, False, True, False, False, True, 10, 80, True)
+        self.assertEqual(c3.exception.code, "ERR_TEMENOS_APOSTASY_PROTECTION_REQUIRED")
 
 
 if __name__ == "__main__":

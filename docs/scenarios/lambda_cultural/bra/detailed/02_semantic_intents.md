@@ -540,3 +540,44 @@ Contrato de sessão estritamente local `R0` (jamais enviado ou pontuado) regendo
   "privateUnsharedR0WorkProtected": true
 }
 ```
+
+### 6.4 `TemenosQuietSpaceAndLaiciteAuditIntent` (`v3.6` ***Têmenos*** `/l6/lambda/temenos`)
+
+Emitida ao agendar um horário rotativo em sala silenciosa neutra `R2`, coordenar logística anônima de jejum/dieta (`Gama`) ou vigília de luto (`Fi`), ou auditar os três corta-fogos laicos (registro zero de credo, zero peso na Camada 5, zero interferência na ciência, zero moralismo):
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "lambda:intentId",
+    "nodeId": "lambda:nodeId",
+    "lensId": "lambda:lensId",
+    "slotPurpose": "lambda:slotPurpose",
+    "groupWeeklyShareBp": { "@id": "lambda:groupWeeklyShareBp", "@type": "xsd:integer" },
+    "sharedSpaceReturnsToNeutralBaseline": { "@id": "lambda:sharedSpaceReturnsToNeutralBaseline", "@type": "xsd:boolean" },
+    "creedRegistryRetainedBytes": { "@id": "lambda:creedRegistryRetainedBytes", "@type": "xsd:integer" },
+    "creedCivicGovernanceWeightBp": { "@id": "lambda:creedCivicGovernanceWeightBp", "@type": "xsd:integer" },
+    "civicCommonsFundingForSectarianClergyBcc": { "@id": "lambda:civicCommonsFundingForSectarianClergyBcc", "@type": "xsd:integer" },
+    "creedOverrideOfScientificEvidenceBanned": { "@id": "lambda:creedOverrideOfScientificEvidenceBanned", "@type": "xsd:boolean" },
+    "socialMoralismAndCoerciveProselytismBanned": { "@id": "lambda:socialMoralismAndCoerciveProselytismBanned", "@type": "xsd:boolean" },
+    "mutualAidReligiousConditioningBanned": { "@id": "lambda:mutualAidReligiousConditioningBanned", "@type": "xsd:boolean" },
+    "daytimePerimeterMaxCb": { "@id": "lambda:daytimePerimeterMaxCb", "@type": "xsd:integer" }
+  },
+  "@type": "lambda:TemenosQuietSpaceAndLaiciteAuditIntent",
+  "intentId": "urn:collective:lambda:intent:temenos-slot:20261212-01",
+  "nodeId": "did:key:z6MkrLambdaCulturalHearth01",
+  "lensId": "LENS-LAMBDA-TEMENOS",
+  "slotPurpose": "NEUTRAL_QUIET_CONTEMPLATION_OR_REMEMBRANCE_VIGIL",
+  "groupWeeklyShareBp": 1250,
+  "sharedSpaceReturnsToNeutralBaseline": true,
+  "creedRegistryRetainedBytes": 0,
+  "creedCivicGovernanceWeightBp": 0,
+  "civicCommonsFundingForSectarianClergyBcc": 0,
+  "creedOverrideOfScientificEvidenceBanned": true,
+  "socialMoralismAndCoerciveProselytismBanned": true,
+  "mutualAidReligiousConditioningBanned": true,
+  "daytimePerimeterMaxCb": 480
+}
+```

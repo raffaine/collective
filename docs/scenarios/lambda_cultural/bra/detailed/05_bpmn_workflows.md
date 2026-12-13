@@ -322,3 +322,33 @@ Executa o ciclo `100%` local de publicação ou acompanhamento em `/l6/lambda/jo
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 6.3 Fluxo Executável `v3.6` ***Têmenos*** — Espaço Neutro e Três Corta-Fogos Laicos (`LambdaTemenosConscienceAndLaiciteProcess`)
+
+Executa a reserva rotativa de sala silenciosa neutra, logística prática anônima `Gama`/`Fi` e validação rígida dos três corta-fogos constitucionais em `/l6/lambda/temenos` (`col:zeroFloatVerified="true"`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/lambda">
+  <bpmn:process id="LambdaTemenosConscienceAndLaiciteProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_TemenosRequest" name="Reserva de Sala Silenciosa Neutra, Logistica Anonima Dieta/Luto ou Auditoria de Corta-Fogos" />
+
+    <bpmn:serviceTask id="Task_ValidateThreeSecularFirebreaks" name="Validar lambda:TemenosConscienceAndLaiciteShape (0 bp peso L5, 0 BCC clero, trava cientifica, zero moralismo, 0 B registro credo)" />
+    <bpmn:exclusiveGateway id="Gate_SecularFirebreaksIntact" name="Os Tres Corta-Fogos Laicos e o Registro Zero de Credo Estao Intactos?" />
+    <bpmn:endEvent id="End_HaltTemenosFirebreakBreach" name="Travar: ERR_TEMENOS_CIVIC_LAICITE_VIOLATION / ERR_TEMENOS_SCIENCE_OVERRIDE_BANNED / ERR_TEMENOS_MORALISM_BANNED" />
+
+    <bpmn:serviceTask id="Task_CheckRotationalCapAndNeutralReset" name="Verificar Teto Rotativo &lt;= 2000 bp, Acustica (&lt;= 550 cB Dia / &lt;= 380 cB Noite) e Retorno a Base Neutra Sem Simbolos" />
+    <bpmn:serviceTask id="Task_RouteAnonymousGammaPhiLogistics" name="Encaminhar Faixas Anonimas de Jejum/Dieta Gama (0 ID) ou Vigilia de Luto Fi Sem Gravacao" />
+    <bpmn:endEvent id="End_TemenosSlotComplete" name="Espaco Neutro Temenos e Igual Liberdade de Consciencia Verificados (0 B Registro, Agora Laica Intacta)" />
+
+    <bpmn:sequenceFlow id="TM_Flow_1" sourceRef="Start_TemenosRequest" targetRef="Task_ValidateThreeSecularFirebreaks" />
+    <bpmn:sequenceFlow id="TM_Flow_2" sourceRef="Task_ValidateThreeSecularFirebreaks" targetRef="Gate_SecularFirebreaksIntact" />
+    <bpmn:sequenceFlow id="TM_Flow_3_Fail" sourceRef="Gate_SecularFirebreaksIntact" targetRef="End_HaltTemenosFirebreakBreach" name="Violacao de Corta-Fogo / Registro" />
+    <bpmn:sequenceFlow id="TM_Flow_3_Pass" sourceRef="Gate_SecularFirebreaksIntact" targetRef="Task_CheckRotationalCapAndNeutralReset" name="3 Corta-Fogos OK" />
+    <bpmn:sequenceFlow id="TM_Flow_4" sourceRef="Task_CheckRotationalCapAndNeutralReset" targetRef="Task_RouteAnonymousGammaPhiLogistics" />
+    <bpmn:sequenceFlow id="TM_Flow_5" sourceRef="Task_RouteAnonymousGammaPhiLogistics" targetRef="End_TemenosSlotComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

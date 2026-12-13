@@ -801,3 +801,144 @@ lambda:JoyOfCreatingFollowAlongShape
         sh:message "ERR_JOY_CREATING_CREDENTIAL_CREEP_BANNED: Alegria de Criar permanece nao credenciada e separada dos exames do Kapa."
     ] .
 ```
+
+### 4.5 Livro-Contábil `v3.6` ***Têmenos*** — Liberdade de Consciência e Corta-Fogos Laicos (`TemenosConscienceAndLaiciteLedgerV50`)
+
+Ontologia JSON-LD em mundo fechado e contrato W3C SHACL (`core/6_intent/shacl/shacl_lambda_temenos_v36.jsonld`) protegendo igual liberdade de crença e descrença com `0 B` de registro de credo e impondo três corta-fogos constitucionais separando credo de governança cívica, ciência empírica e moralismo social:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "lambda": "https://w3id.org/collective/v1/lambda#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "lambda:nodeId",
+    "lensId": "lambda:lensId",
+    "consoleRoute": "lambda:consoleRoute",
+    "freedomOfConscienceAndNonBeliefProtected": { "@id": "lambda:freedomOfConscienceAndNonBeliefProtected", "@type": "xsd:boolean" },
+    "creedRegistryRetainedBytes": { "@id": "lambda:creedRegistryRetainedBytes", "@type": "xsd:integer" },
+    "creedCivicGovernanceWeightBp": { "@id": "lambda:creedCivicGovernanceWeightBp", "@type": "xsd:integer" },
+    "civicCommonsFundingForSectarianClergyBcc": { "@id": "lambda:civicCommonsFundingForSectarianClergyBcc", "@type": "xsd:integer" },
+    "creedOverrideOfScientificEvidenceBanned": { "@id": "lambda:creedOverrideOfScientificEvidenceBanned", "@type": "xsd:boolean" },
+    "minorEvidenceBasedCareAndScienceProtected": { "@id": "lambda:minorEvidenceBasedCareAndScienceProtected", "@type": "xsd:boolean" },
+    "socialMoralismAndCoerciveProselytismBanned": { "@id": "lambda:socialMoralismAndCoerciveProselytismBanned", "@type": "xsd:boolean" },
+    "mutualAidReligiousConditioningBanned": { "@id": "lambda:mutualAidReligiousConditioningBanned", "@type": "xsd:boolean" },
+    "apostasyAndNonBeliefProtectionVerified": { "@id": "lambda:apostasyAndNonBeliefProtectionVerified", "@type": "xsd:boolean" },
+    "singleCreedSharedSpaceMaxBp": { "@id": "lambda:singleCreedSharedSpaceMaxBp", "@type": "xsd:integer" },
+    "sharedSpaceReturnsToNeutralBaseline": { "@id": "lambda:sharedSpaceReturnsToNeutralBaseline", "@type": "xsd:boolean" },
+    "anonymousDietaryAndMourningLogisticsEnabled": { "@id": "lambda:anonymousDietaryAndMourningLogisticsEnabled", "@type": "xsd:boolean" },
+    "biome12AncestralFpicAutonomyRespected": { "@id": "lambda:biome12AncestralFpicAutonomyRespected", "@type": "xsd:boolean" }
+  },
+  "@type": "lambda:TemenosConscienceAndLaiciteLedgerV50",
+  "nodeId": "did:key:z6MkrLambdaCulturalHearth01",
+  "lensId": "LENS-LAMBDA-TEMENOS",
+  "consoleRoute": "/l6/lambda/temenos",
+  "freedomOfConscienceAndNonBeliefProtected": true,
+  "creedRegistryRetainedBytes": 0,
+  "creedCivicGovernanceWeightBp": 0,
+  "civicCommonsFundingForSectarianClergyBcc": 0,
+  "creedOverrideOfScientificEvidenceBanned": true,
+  "minorEvidenceBasedCareAndScienceProtected": true,
+  "socialMoralismAndCoerciveProselytismBanned": true,
+  "mutualAidReligiousConditioningBanned": true,
+  "apostasyAndNonBeliefProtectionVerified": true,
+  "singleCreedSharedSpaceMaxBp": 2000,
+  "sharedSpaceReturnsToNeutralBaseline": true,
+  "anonymousDietaryAndMourningLogisticsEnabled": true,
+  "biome12AncestralFpicAutonomyRespected": true
+}
+```
+
+```turtle
+@prefix lambda: <https://w3id.org/collective/v1/lambda#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+
+lambda:TemenosConscienceAndLaiciteShape
+    a sh:NodeShape ;
+    sh:targetClass lambda:TemenosConscienceAndLaiciteLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path lambda:freedomOfConscienceAndNonBeliefProtected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_CONSCIENCE_VIOLATION: Igual liberdade de crenca, ceticismo e descrenca deve ser protegida."
+    ] ;
+    sh:property [
+        sh:path lambda:creedRegistryRetainedBytes ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_TEMENOS_CREED_REGISTRY_BANNED: Registrar ou indexar afiliacao religiosa ou descrenca e proibido (0 B)."
+    ] ;
+    sh:property [
+        sh:path lambda:creedCivicGovernanceWeightBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_TEMENOS_CIVIC_LAICITE_VIOLATION: Credo religioso tem estritamente 0 bp de peso na governanca civica Camada 5."
+    ] ;
+    sh:property [
+        sh:path lambda:civicCommonsFundingForSectarianClergyBcc ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 0 ;
+        sh:message "ERR_TEMENOS_CIVIC_LAICITE_VIOLATION: BCC civicos e fundos comuns jamais subsidiam clero ou templos sectarios."
+    ] ;
+    sh:property [
+        sh:path lambda:creedOverrideOfScientificEvidenceBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_SCIENCE_OVERRIDE_BANNED: Sobreposicao doutrinaria a ciencia empirica, cuidados Qui ou curriculo Iota e banida."
+    ] ;
+    sh:property [
+        sh:path lambda:minorEvidenceBasedCareAndScienceProtected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_SCIENCE_OVERRIDE_BANNED: Cuidado medico vital baseado em evidencias e ciencia para menores sao protegidos."
+    ] ;
+    sh:property [
+        sh:path lambda:socialMoralismAndCoerciveProselytismBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_MORALISM_BANNED: Moralismo social policiando vidas R0 e proselitismo coercitivo sao banidos."
+    ] ;
+    sh:property [
+        sh:path lambda:mutualAidReligiousConditioningBanned ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_MORALISM_BANNED: Condicionar moradia, comida, saude ou Passarela a crenca religiosa e proibido."
+    ] ;
+    sh:property [
+        sh:path lambda:apostasyAndNonBeliefProtectionVerified ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_APOSTASY_PROTECTION_REQUIRED: Deixar uma fe ou manter descrenca nao pode gerar penalidade social ou material."
+    ] ;
+    sh:property [
+        sh:path lambda:singleCreedSharedSpaceMaxBp ;
+        sh:datatype xsd:integer ;
+        sh:minInclusive 0 ;
+        sh:maxInclusive 2000 ;
+        sh:message "ERR_TEMENOS_SHARED_SPACE_MONOPOLY: Nenhum grupo de credo pode ocupar mais de 2000 bp (20%) do espaco silencioso R2."
+    ] ;
+    sh:property [
+        sh:path lambda:sharedSpaceReturnsToNeutralBaseline ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_NEUTRAL_BASELINE_REQUIRED: Espacos silenciosos compartilhados devem voltar a linha de base neutra sem simbolos."
+    ] ;
+    sh:property [
+        sh:path lambda:anonymousDietaryAndMourningLogisticsEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_PRACTICAL_LOGISTICS_REQUIRED: Faixas alimentares/jejum anonimas no Gama e luto no Fi devem permanecer ativos."
+    ] ;
+    sh:property [
+        sh:path lambda:biome12AncestralFpicAutonomyRespected ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:message "ERR_TEMENOS_FPIC_AUTONOMY_REQUIRED: Autonomia FPIC de territorios ancestrais BIOME-12 deve ser respeitada sob pactos laicos."
+    ] .
+```

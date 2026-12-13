@@ -322,3 +322,33 @@ Executes the `100%` data-local creator publishing or learner follow-along workfl
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 6.3 `v3.6` ***Temenos*** Neutral Space & Three-Firebreak Secular Enforcement Process (`LambdaTemenosConscienceAndLaiciteProcess`)
+
+Executes rotational neutral quiet-room booking, anonymous `Gamma`/`Phi` practical logistics, and hard validation of all three secular constitutional firebreaks on `/l6/lambda/temenos` (`col:zeroFloatVerified="true"`):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/lambda">
+  <bpmn:process id="LambdaTemenosConscienceAndLaiciteProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_TemenosRequest" name="Neutral Quiet-Room Booking, Anonymous Dietary/Mourning Logistics, or Civic Firebreak Audit" />
+
+    <bpmn:serviceTask id="Task_ValidateThreeSecularFirebreaks" name="Verify lambda:TemenosConscienceAndLaiciteShape (0 bp L5 creed weight, 0 BCC clergy funding, empirical science lock, zero moralism, 0 B creed registry)" />
+    <bpmn:exclusiveGateway id="Gate_SecularFirebreaksIntact" name="All Three Secular Firebreaks and Zero Creed Registry Intact?" />
+    <bpmn:endEvent id="End_HaltTemenosFirebreakBreach" name="Halt: ERR_TEMENOS_CIVIC_LAICITE_VIOLATION / ERR_TEMENOS_SCIENCE_OVERRIDE_BANNED / ERR_TEMENOS_MORALISM_BANNED" />
+
+    <bpmn:serviceTask id="Task_CheckRotationalCapAndNeutralReset" name="Verify Group Share &lt;= 2000 bp, Standard Acoustic Ceiling (&lt;= 550 cB Day / &lt;= 380 cB Night), and Neutral Symbol-Free Reset" />
+    <bpmn:serviceTask id="Task_RouteAnonymousGammaPhiLogistics" name="Route Optional Anonymous Gamma Fasting/Dietary Lanes (0 ID) or Unrecorded Phi Hearthstone Mourning Vigil" />
+    <bpmn:endEvent id="End_TemenosSlotComplete" name="Temenos Neutral Space and Equal Conscience Verified (0 B Creed Registry, Secular Agora Intact)" />
+
+    <bpmn:sequenceFlow id="TM_Flow_1" sourceRef="Start_TemenosRequest" targetRef="Task_ValidateThreeSecularFirebreaks" />
+    <bpmn:sequenceFlow id="TM_Flow_2" sourceRef="Task_ValidateThreeSecularFirebreaks" targetRef="Gate_SecularFirebreaksIntact" />
+    <bpmn:sequenceFlow id="TM_Flow_3_Fail" sourceRef="Gate_SecularFirebreaksIntact" targetRef="End_HaltTemenosFirebreakBreach" name="Firebreak / Registry Breach" />
+    <bpmn:sequenceFlow id="TM_Flow_3_Pass" sourceRef="Gate_SecularFirebreaksIntact" targetRef="Task_CheckRotationalCapAndNeutralReset" name="All 3 Firebreaks Pass" />
+    <bpmn:sequenceFlow id="TM_Flow_4" sourceRef="Task_CheckRotationalCapAndNeutralReset" targetRef="Task_RouteAnonymousGammaPhiLogistics" />
+    <bpmn:sequenceFlow id="TM_Flow_5" sourceRef="Task_RouteAnonymousGammaPhiLogistics" targetRef="End_TemenosSlotComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

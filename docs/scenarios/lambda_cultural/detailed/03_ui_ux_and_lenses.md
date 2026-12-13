@@ -203,3 +203,36 @@ Designed for serene, unhurried solitary or parlor accompaniment across every med
 |  [KEEP PRIVATE] [COMPOST/PAINT OVER] |  [RECORD CHAPTERS] [SEND THANK-YOU]   |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 6. `v3.6` ***Temenos*** Offline Conscience, Neutral Quiet-Space & Secular Firebreak Console (`/l6/lambda/temenos`)
+
+Mounted at the threshold of a community's shared neutral quiet room, courtyard pavilion, or parlor calendar, **`/l6/lambda/temenos`** (`LENS-LAMBDA-TEMENOS`) coordinates rotational quiet-space bookings and anonymous practical accommodations (dietary lanes, fasting late-plate pickups, `Phi` mourning vigils) while displaying the three unamendable secular firebreaks with `0 B` creed registry.
+
+### 6.1 Neutral-Space & Zero-Moralism Ergonomics
+
+* **Rotational Neutral Calendar (`<= 2,000 bp` Cap):** Any circle—prayer, silent meditation, secular humanist reading, interfaith/nonbeliever dialogue, or grief vigil—books portable-item slots with a hard `<= 20%` share ceiling, returning the room cleanly to a symbol-free neutral baseline afterward.
+* **Zero Creed Registry & Anonymous Practical Lanes:** Never asks or stores anyone's religion or non-belief (`0 B`). Routes fasting-hour meal pickups or dietary preferences strictly through `Scenario Gamma`'s anonymous `AnonymousAppetiteLeaseV50`.
+* **Visible Three-Firebreak Shield:** Plain-language status bar confirming `0 bp` creed weight in Layer 5 governance (`Pi`), empirical scientific integrity (`Chi`/`Iota`/`Delta`), and zero moralism / zero conversion-conditioned mutual aid (`Psi`/`Omega`).
+
+### 6.2 ***Temenos*** Console Wireframe Layout
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/lambda/temenos    [OFFLINE · 0 B CREED REGISTRY]   [NEUTRAL BASELINE]   |
++--------------------------------------+---------------------------------------+
+|  1. SHARED NEUTRAL QUIET SPACE (R2)  |  2. THREE CONSTITUTIONAL FIREBREAKS   |
+|  Slot Cap   : <= 2,000 bp / group OK |  1. Civic Gov Weight  : 0 bp (LOCKED) |
+|  Active Slot: 1,250 bp (Neutral)  OK |     Sectarian Funding : 0 BCC (LOCKED)|
+|  Symbols    : PORTABLE ONLY       OK |  2. Science / Chi Care: EMPIRICAL ONLY|
+|  Acoustics  : 480 cB (<=550 Day)  OK |     Minor Care/Science: PROTECTED     |
+|  [BOOK QUIET SLOT] [RESET NEUTRAL]   |  3. Moralism / Coerce : BANNED        |
++--------------------------------------+---------------------------------------+
+|  3. ANONYMOUS PRACTICAL LOGISTICS    |  4. CONSCIENCE & APOSTASY SHIELD      |
+|  Gamma Diet : ANONYMOUS LANE TAGS OK |  Believers & Nonbelievers: EQUAL      |
+|  Fasting    : LATE PLATE (0 ID)   OK |  Aid Conditioning  : BANNED           |
+|  Phi Vigil  : UNRECORDED HEARTH   OK |  Apostasy Penalty  : 0 (OMEGA/PSI)    |
+|  BIOME-12   : FPIC AUTONOMY OK       |  [PSI ANTI-MORALISM] [OMEGA EXIT]     |
++--------------------------------------+---------------------------------------+
+```

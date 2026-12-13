@@ -323,3 +323,33 @@ Exécute le flux `100 %` local de partage ou d'accompagnement sur `/l6/lambda/jo
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+### 6.3 Flux exécutable `v3.6` ***Téménos*** — Espace neutre et trois coupe-feu laïques (`LambdaTemenosConscienceAndLaiciteProcess`)
+
+Exécute la réservation rotative d'espace calme neutre, la logistique anonyme `Gamma`/`Phi` et le contrôle strict des trois coupe-feu constitutionnels sur `/l6/lambda/temenos` (`col:zeroFloatVerified="true"`) :
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+                  targetNamespace="https://w3id.org/collective/v1/lambda">
+  <bpmn:process id="LambdaTemenosConscienceAndLaiciteProcess" isExecutable="true" col:zeroFloatVerified="true">
+    <bpmn:startEvent id="Start_TemenosRequest" name="Reservation de salle calme neutre, logistique anonyme diete/deuil ou audit des coupe-feu" />
+
+    <bpmn:serviceTask id="Task_ValidateThreeSecularFirebreaks" name="Valider lambda:TemenosConscienceAndLaiciteShape (0 bp poids L5, 0 BCC clerge, verrou scientifique, zero moralisme, 0 o registre credo)" />
+    <bpmn:exclusiveGateway id="Gate_SecularFirebreaksIntact" name="Les trois coupe-feu laiques et le registre zero de credo sont-ils intacts ?" />
+    <bpmn:endEvent id="End_HaltTemenosFirebreakBreach" name="Arret : ERR_TEMENOS_CIVIC_LAICITE_VIOLATION / ERR_TEMENOS_SCIENCE_OVERRIDE_BANNED / ERR_TEMENOS_MORALISM_BANNED" />
+
+    <bpmn:serviceTask id="Task_CheckRotationalCapAndNeutralReset" name="Verifier plafond rotatif &lt;= 2000 bp, acoustique (&lt;= 550 cB jour / &lt;= 380 cB nuit) et retour a la base neutre sans symbole" />
+    <bpmn:serviceTask id="Task_RouteAnonymousGammaPhiLogistics" name="Orienter les voies anonymes de jeune/diete Gamma (0 ID) ou la veillee de deuil Phi non enregistree" />
+    <bpmn:endEvent id="End_TemenosSlotComplete" name="Espace neutre Temenos et egale liberte de conscience verifies (0 o registre, Agora laique intacte)" />
+
+    <bpmn:sequenceFlow id="TM_Flow_1" sourceRef="Start_TemenosRequest" targetRef="Task_ValidateThreeSecularFirebreaks" />
+    <bpmn:sequenceFlow id="TM_Flow_2" sourceRef="Task_ValidateThreeSecularFirebreaks" targetRef="Gate_SecularFirebreaksIntact" />
+    <bpmn:sequenceFlow id="TM_Flow_3_Fail" sourceRef="Gate_SecularFirebreaksIntact" targetRef="End_HaltTemenosFirebreakBreach" name="Violation coupe-feu / registre" />
+    <bpmn:sequenceFlow id="TM_Flow_3_Pass" sourceRef="Gate_SecularFirebreaksIntact" targetRef="Task_CheckRotationalCapAndNeutralReset" name="3 coupe-feu conformes" />
+    <bpmn:sequenceFlow id="TM_Flow_4" sourceRef="Task_CheckRotationalCapAndNeutralReset" targetRef="Task_RouteAnonymousGammaPhiLogistics" />
+    <bpmn:sequenceFlow id="TM_Flow_5" sourceRef="Task_RouteAnonymousGammaPhiLogistics" targetRef="End_TemenosSlotComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

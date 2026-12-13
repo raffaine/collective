@@ -206,3 +206,36 @@ Conçue pour l'accompagnement serein et sans hâte dans tous les arts — peintu
 |  [GARDER R0] [COMPOSTER EBAUCHE]     |  [ENREG. CHAPITRES] [CARTE MERCI]     |
 +--------------------------------------+---------------------------------------+
 ```
+
+---
+
+## 6. Console hors ligne `v3.6` ***Téménos*** (`/l6/lambda/temenos`) — Conscience, espace calme neutre et coupe-feu laïques
+
+Montée à l'entrée de la salle calme neutre, du pavillon de cour ou du calendrier communautaire, **`/l6/lambda/temenos`** (`LENS-LAMBDA-TEMENOS`) organise la rotation des créneaux calmes et la logistique pratique anonyme (voies alimentaires, repas tardifs de jeûne, veillées `Phi`) tout en affichant les trois coupe-feu laïques avec `0 o` de registre de credo (*Loi 25* et *Charte québécoise*).
+
+### 6.1 Ergonomie neutre et zéro moralisme
+
+* **Calendrier rotatif neutre (`<= 2 000 bp`) :** Tout cercle — prière, méditation silencieuse, lecture humaniste laïque, dialogue interconvictionnel ou veillée de deuil — réserve des créneaux avec objets portatifs (`<= 20 %` max), remettant la salle en base neutre sans symbole ensuite.
+* **Registre zéro de credo et logistique anonyme :** Ne demande ni ne stocke jamais la foi ou l'incroyance (`0 o`). Oriente les repas de jeûne et régimes uniquement via `AnonymousAppetiteLeaseV50` dans `Gamma`.
+* **Bouclier visible des trois coupe-feu :** Bandeau clair confirmant `0 bp` de poids confessionnel en gouvernance (`Pi`), intégrité scientifique (`Chi`/`Iota`/`Delta`) et zéro moralisme ou conditionnement de l'entraide (`Psi`/`Omega`).
+
+### 6.2 Schéma de la console ***Téménos***
+
+```text
++------------------------------------------------------------------------------+
+|  /l6/lambda/temenos   [HORS LIGNE · 0 o REGISTRE CREDO]   [BASE NEUTRE]      |
++--------------------------------------+---------------------------------------+
+|  1. SALLE CALME NEUTRE (R2)          |  2. TROIS COUPE-FEU CONSTITUTIONNELS  |
+|  Plafond    : <= 2 000 bp / groupe OK|  1. Poids Civique L5  : 0 bp (VERR.)  |
+|  Creneau    : 1 250 bp (Neutre)    OK|     Fonds Clerge/Culte: 0 BCC (VERR.) |
+|  Symboles   : PORTATIFS SEULEMENT  OK|  2. Science / Chi     : EMPIRIQUE SEUL|
+|  Acoustique : 480 cB (<=550 Jour)  OK|     Mineurs (Delta)   : PROTEGES      |
+|  [RESERVER CRENEAU] [REMETTRE NEUTRE]|  3. Moralisme/Coerc.  : INTERDIT      |
++--------------------------------------+---------------------------------------+
+|  3. LOGISTIQUE PRATIQUE ANONYME      |  4. BOUCLIER CONSCIENCE & APOSTASIE   |
+|  Diete Gamma: VOIES ANONYMES      OK |  Croyants & Incroyants: EGAUX         |
+|  Jeune      : REPAS TARDIF (0 ID) OK |  Aide Conditionnee    : INTERDITE     |
+|  Veillee Phi: ATRE NON ENREGISTRE OK |  Penalite d'Apostasie : 0 (OMEGA/PSI) |
+|  BIOME-12   : AUTONOMIE FPIC OK      |  [TRIAGE PSI] [RESERVE SORTIE OMEGA]  |
++--------------------------------------+---------------------------------------+
+```
