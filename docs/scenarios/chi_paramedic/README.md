@@ -207,3 +207,12 @@ Launching Wave F's clinical, harm-reduction, disability, and veterinary sanctuar
    - Adds `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`), coupling `< 500 ms` Zero-LLM rescue and volatile-RAM pocket-drive handovers with solenoid-gated `HPLC`/`GC-MS` dispensation and `Scenario Mu` pyrolysis (`material_id = 99`).
 6. **Stage I Clinical/Lab BOM, Québec Carapace & Operational Runbooks ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)):**
    - Delivers a bootstrap trauma-ring/clinic/dispensary hardware BOM, the Québec (`FR-CA`) clinical & harm-reduction carapace (`LSSSS`/`RAMQ`, `CMQ`/`OIIQ`/`OPQ`, `P-38.001` / `C.c.Q. art. 11–25`, *CACTUS*/*SIS*, `LRSSS`/`Loi 25`), and six real-world medical runbooks (`MED-01`..`MED-06`).
+
+---
+
+## 9. ***Harborline*** (`Upsilon + Chi`) Cross-Border Clinical Cold-Chain & Surge Bridge (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`, `v3.6`)
+
+Paired with **`Scenario Upsilon`'s `v3.6` *Harborline*** ([upsilon_shock/README.md](../upsilon_shock/README.md)), `Scenario Chi` keeps ***Steady Light*** (`/l6/chi/steady-light`), local `< 500 ms` Zero-LLM trauma pagers, non-custodial $R_0$ pocket drives, and local `HPLC` slates **100% intact** (`existingRefugeAndClinicalLensesPreserved == true`), while governing the clinical half of cross-border `R3`–`R6` surge corridors:
+
+1. **Unbroken Cold-Chain & `>= 9,950 bp` Purity Gate Across Borders:** Essential medicines, insulin, vaccines, and antivenom moving via ***Harborline*** / ***Xenia*** carry hardware-signed `[275150, 277150] mK` (`2.0–4.0 °C`) telemetry and `>= 9,950 bp` `HPLC`/`GC-MS` purity proofs; any compromised lot auto-quarantines to `Scenario Mu` pyrolysis (`ERR_HARBORLINE_COLD_CHAIN_BREACH`).
+2. **Lawful Emergency Regulatory Carapace & Zero-PII Triage:** Cross-border pharmaceuticals and visiting clinicians operate strictly under *Epsilon*-verified `ANVISA`/`Health Canada`/`FDA`/`EMAC`/`WHO` emergency waivers (`l7EmergencyPharmaCarapaceCompliant == true`, `unlicensedCrossBorderDrugSmugglingBanned == true`, `foreignMedicalLicenseImpersonationBanned == true`), broadcasting `0 B` of `R0` patient PII (`crossBorderTriageR0PiiBytes == 0`) at `0 BCC` / `$0` fee (`humanitarianAidFeeBcc == 0`). Closed-world SHACL contract: [shacl_upsilon_harborline_v36.jsonld](../../../core/6_intent/shacl/shacl_upsilon_harborline_v36.jsonld).

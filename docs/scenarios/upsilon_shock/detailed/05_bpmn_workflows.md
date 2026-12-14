@@ -215,3 +215,36 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 7. `v3.6` ***Harborline*** (`Upsilon + Chi`) Cross-Border Disaster & Clinical Surge Workflow (`UpsilonChiHarborlineCrossBorderSurgeProcess`)
+
+```mermaid
+flowchart TD
+    A["Regional Climate Shock or Acute Clinical Shortage Detected\n(Local Refuge &amp; Steady Light Stay Intact)"] --> B{"Zero-LLM, 72 h Sunset &amp; Regulatory Gate\nZero-LLM Dispatch | Sunset <= 259,200 s | 0 Martial Law\nANVISA/HC/FDA/WHO Waiver | 0 Smuggling | 0 License Impersonation"}
+    B -- "Violation" --> C["Reject Corridor Dispatch\n(ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION / L7_EMERGENCY_CARAPACE_REQUIRED)"]
+    B -- "Valid" --> D{"Clinical Cold-Chain &amp; Privacy Check\n[275150, 277150] mK | HPLC >= 9,950 bp\n0 B Triage R0 PII | 0 BCC Fee | Wildkin Parity"}
+    D -- "Thermal/Purity Breach" --> E["Auto-Quarantine Compromised Lot to Scenario Mu Pyrolysis\n(ERR_HARBORLINE_COLD_CHAIN_BREACH / PHARMA_PURITY_INSUFFICIENT)"]
+    D -- "Verified Safe" --> F["Dispatch BIOME-09 Relief Fleet &amp; Clinical Relay via Xenia Corridor\nTrigger Shock-Verified Commons Jubilee &amp; Auto-Sunset at 72 h"]
+```
+
+```xml
+<bpmn:process id="UpsilonChiHarborlineCrossBorderSurgeProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_HarborlineSurge" name="Receive HarborlineCrossBorderDisasterSurgeIntent and HarborlineClinicalColdChainRelayIntent"/>
+  <bpmn:serviceTask id="Task_VerifyHarborlineSunsetAndCarapace" name="Verify existingRefugeAndClinicalLensesPreserved == true, zeroLlmDeterministicSurgeDispatch == true, emergencyCorridorSunsetMaxSec &lt;= 259200, martialLawOrCivicRightsSuspensionBanned == true &amp; Epsilon L7 Emergency Pharma Waiver"/>
+  <bpmn:exclusiveGateway id="Gw_ColdChainAndPurity" name="Check [275150, 277150] mK Cold Chain, HPLC &gt;= 9,950 bp, 0 B Triage PII &amp; 0 BCC Fee?"/>
+  <bpmn:serviceTask id="Task_QuarantineBreachedLot" name="Quarantine Thermally Breached or Unassayed Lot (ERR_HARBORLINE_COLD_CHAIN_BREACH / ERR_HARBORLINE_PHARMA_PURITY_INSUFFICIENT)"/>
+  <bpmn:serviceTask id="Task_DispatchCorridorAndJubilee" name="Dispatch Cross-Border BIOME-09 &amp; Clinical Relay via Xenia With Companion-Animal Parity, Shock-Verified Jubilee &amp; 72 h Hardware Sunset"/>
+  <bpmn:endEvent id="End_HarborlineComplete" name="Harborline Cross-Border Surge Delivered &amp; Returned Cleanly to Peacetime"/>
+  <bpmn:sequenceFlow id="Flow_Hbl1" sourceRef="Start_HarborlineSurge" targetRef="Task_VerifyHarborlineSunsetAndCarapace"/>
+  <bpmn:sequenceFlow id="Flow_Hbl2" sourceRef="Task_VerifyHarborlineSunsetAndCarapace" targetRef="Gw_ColdChainAndPurity"/>
+  <bpmn:sequenceFlow id="Flow_Hbl3_Quar" sourceRef="Gw_ColdChainAndPurity" targetRef="Task_QuarantineBreachedLot"/>
+  <bpmn:sequenceFlow id="Flow_Hbl4_Ok" sourceRef="Gw_ColdChainAndPurity" targetRef="Task_DispatchCorridorAndJubilee"/>
+  <bpmn:sequenceFlow id="Flow_Hbl5_End" sourceRef="Task_DispatchCorridorAndJubilee" targetRef="End_HarborlineComplete"/>
+</bpmn:process>
+```

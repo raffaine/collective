@@ -37,6 +37,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_cellbench_energy_storage_pack,
     validate_circuitbench_board_fab,
     validate_episteme_cross_border_science_and_guildmark,
+    validate_harborline_cross_border_disaster_clinical_surge,
     validate_joy_of_creating_session,
     validate_politeia_organic_civic_federation,
     validate_powerbench_electromechanical_fab,
@@ -1325,6 +1326,78 @@ class TestIotaKappaV36EpistemeCrossBorder(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_episteme_cross_border_science_and_guildmark(True, False, 3, 25, True, True, False, True, False, True, 0, 0, True, True)
         self.assertEqual(c4.exception.code, "ERR_EPISTEME_L7_LICENSE_IMPERSONATION_BANNED")
+
+
+class TestUpsilonChiV36HarborlineCrossBorderSurge(unittest.TestCase):
+    """Executable tests for Scenario Upsilon + Chi v3.6 Harborline (`LENS-UPSILON-HARBORLINE`)."""
+
+    def test_upsilon_chi_v36_harborline_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_upsilon_harborline_v36.jsonld")
+        for rel in [
+            "docs/scenarios/upsilon_shock/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/upsilon_shock/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/upsilon_shock/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            h_blocks = [
+                b for b in blocks if b.get("@type") == "upsilon:HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50"
+            ]
+            self.assertEqual(len(h_blocks), 1, f"Missing Harborline ledger in {rel}")
+            validate_against_shacl_shape(h_blocks[0], shape)
+
+    def test_harborline_cross_border_disaster_and_clinical_cold_chain_passes(self) -> None:
+        out = validate_harborline_cross_border_disaster_clinical_surge(
+            existing_refuge_and_clinical_lenses_preserved=True,
+            zero_llm_deterministic_surge_dispatch=True,
+            emergency_corridor_sunset_sec=259200,
+            martial_law_or_rights_suspension_attempted=False,
+            cold_chain_min_mk=275650,
+            cold_chain_max_mk=276650,
+            pharma_assay_purity_bp=9965,
+            l7_emergency_pharma_carapace_compliant=True,
+            unlicensed_drug_smuggling_attempted=False,
+            foreign_medical_license_impersonation_attempted=False,
+            cross_border_triage_r0_pii_bytes=0,
+            humanitarian_aid_fee_bcc=0,
+            companion_animal_evacuation_parity_preserved=True,
+            shock_verified_jubilee_enabled=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["lensId"], "LENS-UPSILON-HARBORLINE")
+        self.assertEqual(out["crossBorderTriageR0PiiBytes"], 0)
+        self.assertEqual(out["humanitarianAidFeeBcc"], 0)
+
+    def test_harborline_rejects_cold_chain_breach_low_purity_and_unlicensed_smuggling(self) -> None:
+        # Cold-chain thermal excursion > 277,150 mK auto-quarantines lot
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_harborline_cross_border_disaster_clinical_surge(True, True, 259200, False, 275650, 281000, 9965, True, False, False, 0, 0, True, True)
+        self.assertEqual(c1.exception.code, "ERR_HARBORLINE_COLD_CHAIN_BREACH")
+        # HPLC purity < 9,950 bp is rejected
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_harborline_cross_border_disaster_clinical_surge(True, True, 259200, False, 275650, 276650, 9800, True, False, False, 0, 0, True, True)
+        self.assertEqual(c2.exception.code, "ERR_HARBORLINE_PHARMA_PURITY_INSUFFICIENT")
+        # Underground unlicensed drug smuggling or missing regulatory waiver is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_harborline_cross_border_disaster_clinical_surge(True, True, 259200, False, 275650, 276650, 9965, True, True, False, 0, 0, True, True)
+        self.assertEqual(c3.exception.code, "ERR_HARBORLINE_L7_EMERGENCY_CARAPACE_REQUIRED")
+
+    def test_harborline_enforces_72h_sunset_zero_pii_zero_fee_and_wildkin_parity(self) -> None:
+        # Extending emergency corridor powers > 72 h (259,200 s) is blocked
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_harborline_cross_border_disaster_clinical_surge(True, True, 300000, False, 275650, 276650, 9965, True, False, False, 0, 0, True, True)
+        self.assertEqual(c1.exception.code, "ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION")
+        # Broadcasting > 0 B patient PII in cross-border triage is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_harborline_cross_border_disaster_clinical_surge(True, True, 259200, False, 275650, 276650, 9965, True, False, False, 128, 0, True, True)
+        self.assertEqual(c2.exception.code, "ERR_HARBORLINE_TRIAGE_PII_LEAK")
+        # Charging > 0 BCC for disaster/clinical aid is banned
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_harborline_cross_border_disaster_clinical_surge(True, True, 259200, False, 275650, 276650, 9965, True, False, False, 0, 50, True, True)
+        self.assertEqual(c3.exception.code, "ERR_HARBORLINE_HUMANITARIAN_FEE_BANNED")
+        # Dropping Wildkin companion-animal evacuation parity is blocked
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_harborline_cross_border_disaster_clinical_surge(True, True, 259200, False, 275650, 276650, 9965, True, False, False, 0, 0, False, True)
+        self.assertEqual(c4.exception.code, "ERR_HARBORLINE_COMPANION_ANIMAL_PARITY_REQUIRED")
 
 
 if __name__ == "__main__":

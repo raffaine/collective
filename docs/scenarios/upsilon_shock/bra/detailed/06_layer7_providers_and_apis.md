@@ -89,3 +89,19 @@ Operando no Québec sob o `Scenario Epsilon` (*Égide*)—em paralelo ao `NUDEC`
 | **`SHK-04`** | **Predador ou Fauna Peçonhenta Deslocada Aproxima-se do Perímetro** | Aciona barreira bioacústica/colmeia não-letal e chama zeladores de fauna via `LoRa` para translocação segura (`lethalPoisonAndTrapWildlifeControlBanned == true`); confirma soro antiofídico em `Chi`. |
 | **`SHK-05`** | **Coordenador Tenta Estender Poderes Além de `72 h` ou Suspender Assembleia** | Temporizador monotônico de hardware reverte automaticamente delegações em `t = 259.200 s`; Camada 4 rejeita qualquer contorno com `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS`. |
 | **`SHK-06`** | **Nó Irmão Sofre Destruição Assimétrica por Tempestade ou Enchente** | `MicrogridIslandingAndLandscapeAttestation` assinada dispara **Jubileu dos Comuns Verificado por Choque**, zerando déficits bilaterais `BCC` (`shockVerifiedJubileeDeficitZeroed == true`) e enviando mutirões `Pi`/`Xi`. |
+
+---
+
+## 8. Matriz de Carapaças Emergenciais e Manuais `v3.6` da ***Linha de Abrigo*** (`HBL-01`..`HBL-04`)
+
+| Jurisdição | Carapaça Emergencial Lícita de Camada 7 (via *Épsilon*) | Linha Vermelha Rígida |
+| :--- | :--- | :--- |
+| **Brasil** | *Defesa Civil* (`Lei 12.608/2012`), encaminhamento `SUS`, importação humanitária emergencial `ANVISA` (`RDC 488/2021`) | Zero contrabando de medicamentos; zero usurpação de `CRM`; `0 B` PII na triagem (`LGPD`). |
+| **Quebec e Canadá** | *Loi sur la sécurité civile* (`LSC`), *Health Canada Special Access Program*, pactos interprovinciais | Zero lei marcial; cadeia fria `[275150, 277150] mK` ininterrupta; `0 B` PII (*Loi 25*). |
+| **EUA e Internacional** | Pacto interestadual `EMAC`, `FDA` `EUA`, equipes médicas emergenciais `OMS` e Cruz Vermelha | Risco residual honesto Tier-2 (`geopoliticalHumanitarianBlockadeHonestResidualFlag == true`) em bloqueios de guerra/sanções. |
+
+### Quatro Manuais Operacionais da ***Linha de Abrigo*** (`HBL-01`..`HBL-04`)
+1. **`HBL-01` — Enchente Interestadual Interrompe Cadeia Fria de Insulina e Soro Antiofídico:** Nós irmãos intactos despacham câmaras solares móveis `BIOME-09` via ***Xênia*** sob dispensa `ANVISA`/`EMAC` com provas `[275150, 277150] mK` e `HPLC >= 9.950 bp` (`0 BCC`).
+2. **`HBL-02` — Desvio Térmico Detectado no Meio da Rota (`281.000 mK`):** `ERR_HARBORLINE_COLD_CHAIN_BREACH` bloqueia o solenoide e encaminha o lote à pirólise no `Scenario Mu`, protegendo pacientes.
+3. **`HBL-03` — Evacuação Regional Inclui Famílias e Animais de Companhia:** `companionAnimalEvacuationParityPreserved == true` garante abrigo humano + baias *Wildkin* sem abandono e com `0 B` de PII em rádio LoRa.
+4. **`HBL-04` — Coordenador Regional Tenta Manter Poderes Emergenciais Além de `72 h`:** Relógio monotônico físico revoga poderes em `259.200 s` (`ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION`).

@@ -1,0 +1,138 @@
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "upsilon:shape.harborline_cross_border_disaster_and_clinical_surge.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "upsilon:HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-UPSILON-HARBORLINE"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/upsilon/harborline"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "existingRefugeAndClinicalLensesPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "zeroLlmDeterministicSurgeDispatch",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "emergencyCorridorSunsetMaxSec",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 259200,
+      "sh:minCount": 1,
+      "qudt:unit": "s"
+    },
+    {
+      "sh:path": "martialLawOrCivicRightsSuspensionBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "coldChainMinMk",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 275150,
+      "sh:maxInclusive": 277150,
+      "sh:minCount": 1,
+      "qudt:unit": "mK"
+    },
+    {
+      "sh:path": "coldChainMaxMk",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 275150,
+      "sh:maxInclusive": 277150,
+      "sh:minCount": 1,
+      "qudt:unit": "mK"
+    },
+    {
+      "sh:path": "pharmaAssayPurityMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 9950,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "l7EmergencyPharmaCarapaceCompliant",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "unlicensedCrossBorderDrugSmugglingBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "foreignMedicalLicenseImpersonationBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "crossBorderTriageR0PiiBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "B"
+    },
+    {
+      "sh:path": "humanitarianAidFeeBcc",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "BCC"
+    },
+    {
+      "sh:path": "companionAnimalEvacuationParityPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "shockVerifiedJubileeEnabled",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "geopoliticalHumanitarianBlockadeHonestResidualFlag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

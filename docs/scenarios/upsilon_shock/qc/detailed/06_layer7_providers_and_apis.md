@@ -90,3 +90,19 @@ Opérant au Québec sous le `Scenario Epsilon` (*Aegis*), le `Scenario Upsilon` 
 | **`SHK-04`** | **Prédateur ou Faune Venimeuse Déplacée Approchant le Périmètre** | Active la barrière bioacoustique/ruche non létale et alerte les intendants faune par `LoRa` pour translocation sans danger (`lethalPoisonAndTrapWildlifeControlBanned == true`) ; vérifie les antivenins `Chi`. |
 | **`SHK-05`** | **Coordinateur Tente de Prolonger les Pouvoirs au-delà de `72 h` ou Suspendre l'Assemblée** | La minuterie matérielle monotone révoque automatiquement les délégations à `t = 259 200 s` ; la Couche 4 rejette tout contournement avec `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS`. |
 | **`SHK-06`** | **Nœud Frère Subit une Destruction Asymétrique par Tempête ou Crue** | L'`MicrogridIslandingAndLandscapeAttestation` signée déclenche le **Jubilé des Communs Vérifié par Choc**, annulant les déficits bilatéraux `BCC` (`shockVerifiedJubileeDeficitZeroed == true`) et mobilisant les brigades `Pi`/`Xi`. |
+
+---
+
+## 8. Matrice de Carapaces d'Urgence et Guides `v3.6` de ***Ligne de Havre*** (`HBL-01`..`HBL-04`)
+
+| Juridiction | Carapace d'Urgence Licite Couche 7 (via *Épsilon*) | Ligne Rouge Stricte |
+| :--- | :--- | :--- |
+| **Québec et Canada** | *Loi sur la sécurité civile* (`LSC`), *Programme d'accès spécial de Santé Canada*, pactes interprovinciaux | Zéro loi martiale ; chaîne du froid `[275150, 277150] mK` ; `0 B` PII (*Loi 25*). |
+| **Brésil** | *Defesa Civil* (`Lei 12.608/2012`), `SUS`, importation humanitaire `ANVISA` (`RDC 488/2021`) | Zéro contrebande pharmaceutique ; zéro usurpation `CRM` ; `0 B` PII (`LGPD`). |
+| **É.-U. et International** | Pacte `EMAC`, `FDA` `EUA`, équipes médicales `OMS` et Croix-Rouge | Risque résiduel honnête Tier-2 (`geopoliticalHumanitarianBlockadeHonestResidualFlag == true`) en cas de blocus. |
+
+### Quatre Guides Opérationnels de ***Ligne de Havre*** (`HBL-01`..`HBL-04`)
+1. **`HBL-01` — Verglas ou Crue Interprovinciale Coupe la Chaîne du Froid d'Insuline :** Les nœuds intacts dépêchent des caissons solaires `BIOME-09` via ***Xénia*** sous dérogation *Santé Canada*/`LSC` avec preuves `[275150, 277150] mK` et `HPLC >= 9 950 bp` (`0 BCC`).
+2. **`HBL-02` — Écart Thermique Détecté en Transit (`281 000 mK`) :** `ERR_HARBORLINE_COLD_CHAIN_BREACH` verrouille le solénoïde et achemine le lot vers la pyrolyse `Scenario Mu` plutôt que de risquer la santé des patients.
+3. **`HBL-03` — Évacuation Régionale Avec Animaux de Compagnie :** `companionAnimalEvacuationParityPreserved == true` ouvre abris humains + loges *Wildkin* sans abandon et avec `0 B` de PII sur LoRa.
+4. **`HBL-04` — Un Coordinateur Tente de Prolonger les Pouvoirs d'Urgence Après `72 h` :** L'horloge matérielle monotone révoque les délégations à `259 200 s` (`ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION`).

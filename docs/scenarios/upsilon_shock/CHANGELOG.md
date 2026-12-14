@@ -4,6 +4,15 @@ This log records why architectural changes were made across versions of `SCN-UPS
 
 ---
 
+## `v3.6` (2026-12-13) — ***Harborline*** (*Linha de Abrigo* / *Ligne de Havre*, `/l6/upsilon/harborline`) Cross-Border `R3`–`R6` Disaster & Clinical Surge Corridor Bridge (`Upsilon + Chi`)
+* **What Changed:** Added the **`v3.6` *Harborline*** Lens (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`) across all tri-locale `Scenario Upsilon` files (`25` files), paired `Scenario Chi` cross-border clinical surge & cold-chain anchors (`7` tri-locale files), `docs/horizons_scenarios/upsilon_shock/` + `chi_paramedic/` (`6` files), Master Indices (`3` files), closed-world SHACL (`core/6_intent/shacl/shacl_upsilon_harborline_v36.jsonld`), zero-float validator (`validate_harborline_cross_border_disaster_clinical_surge`), and `4` executable unit tests (`77/77` passing).
+* **Key Disaster & Clinical Corridor Invariants Locked in `v3.6`:**
+  1. **Strict Non-Erasure of Existing Local Lenses:** Preserves ***Refuge*** (`/l6/upsilon/refuge`), ***Steady Light*** (`/l6/chi/steady-light`), local `< 500 ms` Zero-LLM trauma pagers, and local `HPLC` slates (`existingRefugeAndClinicalLensesPreserved == true`), governing strictly the cross-watershed, cross-state (`R3`–`R4`), and cross-country (`R5`–`R6`) surge corridor bridge.
+  2. **Zero-LLM Deterministic Surge Dispatch & 72-Hour Anti-Authoritarian Sunset:** Zero LLMs in clinical/evacuation routing (`zeroLlmDeterministicSurgeDispatch == true`), hard `<= 259,200 s` (`72 h`) hardware sunset, and absolute ban on martial law or civic-rights suspension (`martialLawOrCivicRightsSuspensionBanned == true`).
+  3. **Unbroken Cold-Chain, `>= 9,950 bp` Purity & Lawful `ANVISA`/`Health Canada`/`FDA`/`WHO` Carapaces:** Enforces `[275150, 277150] mK` (`2.0–4.0 °C`) hardware-signed cold-chain and `>= 9,950 bp` `HPLC`/`GC-MS` purity across borders, strict *Epsilon* emergency humanitarian waivers (`l7EmergencyPharmaCarapaceCompliant == true`, `unlicensedCrossBorderDrugSmugglingBanned == true`, `foreignMedicalLicenseImpersonationBanned == true`), `0 B` cross-border triage `R0` PII, `0 BCC` aid fee, companion-animal evacuation parity, automatic Shock-Verified Commons Jubilee, and honest Tier-2 flagging of wartime/sanctions humanitarian blockades (`geopoliticalHumanitarianBlockadeHonestResidualFlag == true`).
+
+---
+
 ## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Sub-16ms Black-Start, Drought/Wildlife Buffering & 72-Hour Anti-Authoritarian Refuge
 * **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `upsilon_shock` documents (advancing **Wave F** to 2/3 complete alongside `Scenario Chi`).
 * **Key Architectural Additions Recorded in `v3.5`:**

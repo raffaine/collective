@@ -450,3 +450,128 @@ upsilon:BlackStartRefugeAndWildlifeShape
         sh:message "A paridade de evacuação para animais de companhia Wildkin é obrigatória em todo plano de Refúgio."
     ] .
 ```
+
+---
+
+## 5. Livro-Contábil e SHACL Fechado `v3.6` da ***Linha de Abrigo*** (*Harborline*, `Upsilon + Chi`, `LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`)
+
+Ancorado em [shacl_upsilon_harborline_v36.jsonld](../../../../../core/6_intent/shacl/shacl_upsilon_harborline_v36.jsonld), o registro `HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50` valida no Livro-Contábil despacho Zero-LLM, pôr-do-sol de 72 h, cadeia fria `[275150, 277150] mK`, pureza `>= 9.950 bp`, autorizações `ANVISA`/`Health Canada`/`FDA`/`OMS`, `0 B` de PII na triagem, taxa `0 BCC`, paridade animal e Jubileu Verificado por Choque:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "upsilon:nodeId",
+    "lensId": "upsilon:lensId",
+    "consoleRoute": "upsilon:consoleRoute",
+    "existingRefugeAndClinicalLensesPreserved": { "@id": "upsilon:existingRefugeAndClinicalLensesPreserved", "@type": "xsd:boolean" },
+    "zeroLlmDeterministicSurgeDispatch": { "@id": "upsilon:zeroLlmDeterministicSurgeDispatch", "@type": "xsd:boolean" },
+    "emergencyCorridorSunsetMaxSec": { "@id": "upsilon:emergencyCorridorSunsetMaxSec", "@type": "xsd:integer" },
+    "martialLawOrCivicRightsSuspensionBanned": { "@id": "upsilon:martialLawOrCivicRightsSuspensionBanned", "@type": "xsd:boolean" },
+    "coldChainMinMk": { "@id": "upsilon:coldChainMinMk", "@type": "xsd:integer" },
+    "coldChainMaxMk": { "@id": "upsilon:coldChainMaxMk", "@type": "xsd:integer" },
+    "pharmaAssayPurityMinBp": { "@id": "upsilon:pharmaAssayPurityMinBp", "@type": "xsd:integer" },
+    "l7EmergencyPharmaCarapaceCompliant": { "@id": "upsilon:l7EmergencyPharmaCarapaceCompliant", "@type": "xsd:boolean" },
+    "unlicensedCrossBorderDrugSmugglingBanned": { "@id": "upsilon:unlicensedCrossBorderDrugSmugglingBanned", "@type": "xsd:boolean" },
+    "foreignMedicalLicenseImpersonationBanned": { "@id": "upsilon:foreignMedicalLicenseImpersonationBanned", "@type": "xsd:boolean" },
+    "crossBorderTriageR0PiiBytes": { "@id": "upsilon:crossBorderTriageR0PiiBytes", "@type": "xsd:integer" },
+    "humanitarianAidFeeBcc": { "@id": "upsilon:humanitarianAidFeeBcc", "@type": "xsd:integer" },
+    "companionAnimalEvacuationParityPreserved": { "@id": "upsilon:companionAnimalEvacuationParityPreserved", "@type": "xsd:boolean" },
+    "shockVerifiedJubileeEnabled": { "@id": "upsilon:shockVerifiedJubileeEnabled", "@type": "xsd:boolean" },
+    "geopoliticalHumanitarianBlockadeHonestResidualFlag": { "@id": "upsilon:geopoliticalHumanitarianBlockadeHonestResidualFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "upsilon:HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50",
+  "nodeId": "did:key:z6MkrUpsilonLinhaDeAbrigoBr01",
+  "lensId": "LENS-UPSILON-HARBORLINE",
+  "consoleRoute": "/l6/upsilon/harborline",
+  "existingRefugeAndClinicalLensesPreserved": true,
+  "zeroLlmDeterministicSurgeDispatch": true,
+  "emergencyCorridorSunsetMaxSec": 259200,
+  "martialLawOrCivicRightsSuspensionBanned": true,
+  "coldChainMinMk": 275650,
+  "coldChainMaxMk": 276650,
+  "pharmaAssayPurityMinBp": 9965,
+  "l7EmergencyPharmaCarapaceCompliant": true,
+  "unlicensedCrossBorderDrugSmugglingBanned": true,
+  "foreignMedicalLicenseImpersonationBanned": true,
+  "crossBorderTriageR0PiiBytes": 0,
+  "humanitarianAidFeeBcc": 0,
+  "companionAnimalEvacuationParityPreserved": true,
+  "shockVerifiedJubileeEnabled": true,
+  "geopoliticalHumanitarianBlockadeHonestResidualFlag": true
+}
+```
+
+```turtle
+@prefix upsilon: <https://w3id.org/collective/v1/upsilon#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+upsilon:HarborlineCrossBorderDisasterAndClinicalSurgeShape
+    a sh:NodeShape ;
+    sh:targetClass upsilon:HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path upsilon:existingRefugeAndClinicalLensesPreserved ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_EXISTING_LENSES_PRESERVATION_REQUIRED: Linha de Abrigo conecta R3-R6 sem apagar Refúgio nem Luz Serena."
+    ] ;
+    sh:property [
+        sh:path upsilon:zeroLlmDeterministicSurgeDispatch ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_ZERO_LLM_DISPATCH_REQUIRED: Despacho clínico e de desastre deve permanecer 100% determinístico sem LLMs."
+    ] ;
+    sh:property [
+        sh:path upsilon:emergencyCorridorSunsetMaxSec ;
+        sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 259200 ;
+        sh:message "ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION: Delegações emergenciais expiram automaticamente em <= 259.200 s (72 h)."
+    ] ;
+    sh:property [
+        sh:path upsilon:martialLawOrCivicRightsSuspensionBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION: Lei marcial e suspensão de direitos cívicos são vedadas."
+    ] ;
+    sh:property [
+        sh:path upsilon:coldChainMinMk ;
+        sh:datatype xsd:integer ; sh:minInclusive 275150 ; sh:maxInclusive 277150 ;
+        sh:message "ERR_HARBORLINE_COLD_CHAIN_BREACH: Cadeia fria clínica deve permanecer em [275150, 277150] mK (2,0-4,0 C)."
+    ] ;
+    sh:property [
+        sh:path upsilon:coldChainMaxMk ;
+        sh:datatype xsd:integer ; sh:minInclusive 275150 ; sh:maxInclusive 277150 ;
+        sh:message "ERR_HARBORLINE_COLD_CHAIN_BREACH: Limite superior da cadeia fria clínica deve ficar <= 277150 mK."
+    ] ;
+    sh:property [
+        sh:path upsilon:pharmaAssayPurityMinBp ;
+        sh:datatype xsd:integer ; sh:minInclusive 9950 ; sh:maxInclusive 10000 ;
+        sh:message "ERR_HARBORLINE_PHARMA_PURITY_INSUFFICIENT: Medicamentos essenciais transfronteiriços exigem pureza >= 9.950 bp."
+    ] ;
+    sh:property [
+        sh:path upsilon:l7EmergencyPharmaCarapaceCompliant ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_L7_EMERGENCY_CARAPACE_REQUIRED: Envios farmacêuticos exigem autorizações emergenciais ANVISA/Health Canada/FDA/OMS."
+    ] ;
+    sh:property [
+        sh:path upsilon:unlicensedCrossBorderDrugSmugglingBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_L7_EMERGENCY_CARAPACE_REQUIRED: Contrabando informal de medicamentos através de fronteiras é vedado."
+    ] ;
+    sh:property [
+        sh:path upsilon:foreignMedicalLicenseImpersonationBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_L7_EMERGENCY_CARAPACE_REQUIRED: Equipes visitantes nunca usurpam CRM ou licenças médicas estrangeiras."
+    ] ;
+    sh:property [
+        sh:path upsilon:crossBorderTriageR0PiiBytes ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_HARBORLINE_TRIAGE_PII_LEAK: Telemetria regional de triagem deve carregar estritamente 0 B de PII R0 (LGPD)."
+    ] ;
+    sh:property [
+        sh:path upsilon:humanitarianAidFeeBcc ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_HARBORLINE_HUMANITARIAN_FEE_BANNED: Socorro humanitário e clínico transfronteiriço é estritamente 0 BCC / R$ 0."
+    ] .
+```

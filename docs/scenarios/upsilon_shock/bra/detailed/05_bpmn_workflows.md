@@ -215,3 +215,36 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 7. Fluxo `v3.6` da ***Linha de Abrigo*** (*Harborline*, `Upsilon + Chi`) — Corredor Transfronteiriço (`UpsilonChiHarborlineCrossBorderSurgeProcess`)
+
+```mermaid
+flowchart TD
+    A["Choque Climatico Regional ou Escassez Clinica Aguda\n(Refugio e Luz Serena Locais Permanecem Intactos)"] --> B{"Portao Zero-LLM, Por-do-Sol 72 h e Carapaca\nZero-LLM | <= 259.200 s | 0 Lei Marcial\nDispensa ANVISA/HC/FDA/OMS | 0 Contrabando | 0 Usurpacao CRM"}
+    B -- "Violacao" --> C["Rejeitar Despacho de Corredor\n(ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION / L7_EMERGENCY_CARAPACE_REQUIRED)"]
+    B -- "Valido" --> D{"Cadeia Fria Clinica e Privacidade\n[275150, 277150] mK | HPLC >= 9.950 bp\n0 B PII Triagem | 0 BCC Taxa | Paridade Wildkin"}
+    D -- "Desvio Termico/Pureza" --> E["Quarentenar Lote Comprometido para Pirolise Mu\n(ERR_HARBORLINE_COLD_CHAIN_BREACH / PHARMA_PURITY_INSUFFICIENT)"]
+    D -- "Verificado Seguro" --> F["Despachar Comboio BIOME-09 e Lote Clinico via Xenia\nAcionar Jubileu Verificado por Choque e Expirar em 72 h"]
+```
+
+```xml
+<bpmn:process id="UpsilonChiHarborlineCrossBorderSurgeProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_HarborlineSurge" name="Receber HarborlineCrossBorderDisasterSurgeIntent e HarborlineClinicalColdChainRelayIntent"/>
+  <bpmn:serviceTask id="Task_VerifyHarborlineSunsetAndCarapace" name="Verificar existingRefugeAndClinicalLensesPreserved == true, zeroLlmDeterministicSurgeDispatch == true, emergencyCorridorSunsetMaxSec &lt;= 259200, martialLawOrCivicRightsSuspensionBanned == true e Dispensa Emergencial Epsilon"/>
+  <bpmn:exclusiveGateway id="Gw_ColdChainAndPurity" name="Verificar Cadeia Fria [275150, 277150] mK, HPLC &gt;= 9.950 bp, 0 B PII Triagem e 0 BCC Taxa?"/>
+  <bpmn:serviceTask id="Task_QuarantineBreachedLot" name="Quarentenar Lote com Falha Termica ou Pureza (ERR_HARBORLINE_COLD_CHAIN_BREACH / ERR_HARBORLINE_PHARMA_PURITY_INSUFFICIENT)"/>
+  <bpmn:serviceTask id="Task_DispatchCorridorAndJubilee" name="Despachar Comboio BIOME-09 e Lote Clinico via Xenia com Paridade Animal, Jubileu Verificado por Choque e Por-do-Sol 72 h"/>
+  <bpmn:endEvent id="End_HarborlineComplete" name="Corredor Linha de Abrigo Entregue e Retornado com Seguranca a Paz"/>
+  <bpmn:sequenceFlow id="Flow_Hbl1" sourceRef="Start_HarborlineSurge" targetRef="Task_VerifyHarborlineSunsetAndCarapace"/>
+  <bpmn:sequenceFlow id="Flow_Hbl2" sourceRef="Task_VerifyHarborlineSunsetAndCarapace" targetRef="Gw_ColdChainAndPurity"/>
+  <bpmn:sequenceFlow id="Flow_Hbl3_Quar" sourceRef="Gw_ColdChainAndPurity" targetRef="Task_QuarantineBreachedLot"/>
+  <bpmn:sequenceFlow id="Flow_Hbl4_Ok" sourceRef="Gw_ColdChainAndPurity" targetRef="Task_DispatchCorridorAndJubilee"/>
+  <bpmn:sequenceFlow id="Flow_Hbl5_End" sourceRef="Task_DispatchCorridorAndJubilee" targetRef="End_HarborlineComplete"/>
+</bpmn:process>
+```

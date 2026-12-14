@@ -130,3 +130,29 @@ Installée dans l'alcôve de commutation du micro-réseau et reflétée sur les 
 - **Continuité Zéro-Nuage et Zéro-Cellulaire :** Toute télémétrie provient directement des contacts `L2`, capteurs PT100/PM2.5/limnimètres et paquets `LoRa Reticulum` (`zeroCloudOrCellularDependencyVerified == true`).
 - **Compte à Rebours Matériel 72 h :** L'horloge lit directement la minuterie monotone de commutation (`<= 259200 s`) ; aucun bouton logiciel ne prolonge les pouvoirs d'urgence au-delà de 72 h sans nouvelle ratification (`SHK-05`).
 - **Accueil de Rue Sans Identité :** Les portails captifs et panneaux de rue ne demandent jamais nom, téléphone ni frais—affichant uniquement salles HEPA, eau potable, soupe chaude et accueil *Wildkin*.
+
+---
+
+## 5. Lentille `v3.6` : ***Ligne de Havre*** (*Harborline*) — Console Transfrontalière `R3`–`R6` (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`)
+
+En laissant ***Refuge*** (`/l6/upsilon/refuge`) et ***Lumière Douce*** (`/l6/chi/steady-light`) intacts pour l'action locale, **`/l6/upsilon/harborline`** fonctionne sur E-Ink 0-mW et LoRa/DTN pour coordonner les corridors interprovinciaux et internationaux :
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-UPSILON-HARBORLINE] LIGNE DE HAVRE — SECOURS R3-R6 (/upsilon/harbor)   |
+| Mode : ZERO-LLM DETERMINISTE | Refuge & Lumiere Douce Preserves INTACTS      |
++------------------------------------------------------------------------------+
+| 1. CORRIDOR TRANSFRONTALIER & CADUCITE ANTI-AUTORITAIRE 72 h :               |
+|  • Minuterie Materielle   : 259 200 s (Max 72 h) | Loi Martiale : BANNIE     |
+|  • Frais Humanitaires     : 0 BCC / 0 $ | Parite Animaux Wildkin : GARANTIE  |
+|  • Jubile Verifie Choc    : ACTIF (Annule Deficits BCC des Noeuds Touches)   |
++------------------------------------------------------------------------------+
+| 2. CHAINE DU FROID CLINIQUE & CARAPACE REGLEMENTAIRE (Chi + Xenia + Epsilon):|
+|  • Telemetrie Froid       : 275 650 - 276 650 mK (2,5 - 3,5 C) ININTERROMPUE |
+|  • Portail HPLC/GC-MS     : 9 965 bp (>= 9 950 bp) | Ecart -> Pyrolyse Mu    |
+|  • Carapace L7 Urgence    : Sante Canada PAS / LSC / ANVISA / FDA / OMS      |
+|  • Vie Privee Triage      : 0 B PII Loi 25 (Cle R0 + FHIR sur Consentement)  |
++------------------------------------------------------------------------------+
+| [ DEPECHER CONVOI BIOME-09 ] [ VERIFIER FROID ] [ RATIFIER JUBILE ]          |
++------------------------------------------------------------------------------+
+```

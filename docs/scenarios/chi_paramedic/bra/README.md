@@ -208,3 +208,12 @@ Iniciando a espinha dorsal clínica, de redução de danos, deficiência e veter
    - Adiciona `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`), acoplando resgate Zero-LLM `< 500 ms` e entrega em drive `R0` à liberação solenoide `HPLC`/`GC-MS` e pirólise no `Scenario Mu` (`material_id = 99`).
 6. **BOM Clínico/Lab Estágio I, Carapaça do Québec e Runbooks ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)):**
    - Entrega a lista de hardware de bootstrap para anel de trauma/clínica/dispensário, a carapaça clínica do Québec (`LSSSS`/`RAMQ`, `CMQ`/`OIIQ`/`OPQ`, `P-38.001` / `C.c.Q. art. 11–25`, *CACTUS*/*SIS*, `LRSSS`/`Loi 25`) e seis runbooks médicos reais (`MED-01`..`MED-06`).
+
+---
+
+## 9. Ponte ***Linha de Abrigo*** (*Harborline*, `Upsilon + Chi`) — Cadeia Fria Clínica e Pico Emergencial Transfronteiriço (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`, `v3.6`)
+
+Pareado à ***Linha de Abrigo* `v3.6` do `Cenário Upsilon`** ([upsilon_shock/bra/README.md](../../upsilon_shock/bra/README.md)), o `Cenário Chi` mantém ***Luz Serena*** (`/l6/chi/steady-light`), pagers locais Zero-LLM `< 500 ms`, drives `R0` e bancadas `HPLC` **100% intactos** (`existingRefugeAndClinicalLensesPreserved == true`), governando a metade clínica dos corredores `R3`–`R6`:
+
+1. **Cadeia Fria Ininterrupta e Pureza `>= 9.950 bp` Entre Fronteiras:** Insulina, vacinas e antiofídicos via ***Linha de Abrigo*** / ***Xênia*** portam telemetria `[275150, 277150] mK` e ensaio `HPLC`/`GC-MS >= 9.950 bp`; qualquer desvio quarentena o lote para pirólise no `Scenario Mu`.
+2. **Carapaça Emergencial Lícita e Triagem Zero PII:** Envios e equipes visitantes operam sob autorizações emergenciais verificadas pelo *Épsilon* (`ANVISA`/`Health Canada`/`FDA`/`OMS`; `unlicensedCrossBorderDrugSmugglingBanned == true`, `foreignMedicalLicenseImpersonationBanned == true`), com `0 B` de PII `R0` (`LGPD`) e taxa `0 BCC` / `R$ 0`. Contrato SHACL fechado: [shacl_upsilon_harborline_v36.jsonld](../../../../core/6_intent/shacl/shacl_upsilon_harborline_v36.jsonld).

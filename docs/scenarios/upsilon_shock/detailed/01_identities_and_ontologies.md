@@ -450,3 +450,128 @@ upsilon:BlackStartRefugeAndWildlifeShape
         sh:message "Wildkin companion-animal evacuation parity is mandatory in all Refuge plans."
     ] .
 ```
+
+---
+
+## 5. `v3.6` ***Harborline*** (`Upsilon + Chi`) Cross-Border Disaster & Clinical Surge Ledger (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`)
+
+Anchored to [shacl_upsilon_harborline_v36.jsonld](../../../../core/6_intent/shacl/shacl_upsilon_harborline_v36.jsonld), `HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50` enforces Zero-LLM surge dispatch, the 72-hour hardware sunset, unbroken `[275150, 277150] mK` cold-chain and `>= 9,950 bp` `HPLC` purity across borders, lawful `ANVISA`/`Health Canada`/`FDA`/`WHO` emergency carapaces, `0 B` triage PII, `0 BCC` aid fee, companion-animal evacuation parity, and Shock-Verified Jubilee:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "upsilon:nodeId",
+    "lensId": "upsilon:lensId",
+    "consoleRoute": "upsilon:consoleRoute",
+    "existingRefugeAndClinicalLensesPreserved": { "@id": "upsilon:existingRefugeAndClinicalLensesPreserved", "@type": "xsd:boolean" },
+    "zeroLlmDeterministicSurgeDispatch": { "@id": "upsilon:zeroLlmDeterministicSurgeDispatch", "@type": "xsd:boolean" },
+    "emergencyCorridorSunsetMaxSec": { "@id": "upsilon:emergencyCorridorSunsetMaxSec", "@type": "xsd:integer" },
+    "martialLawOrCivicRightsSuspensionBanned": { "@id": "upsilon:martialLawOrCivicRightsSuspensionBanned", "@type": "xsd:boolean" },
+    "coldChainMinMk": { "@id": "upsilon:coldChainMinMk", "@type": "xsd:integer" },
+    "coldChainMaxMk": { "@id": "upsilon:coldChainMaxMk", "@type": "xsd:integer" },
+    "pharmaAssayPurityMinBp": { "@id": "upsilon:pharmaAssayPurityMinBp", "@type": "xsd:integer" },
+    "l7EmergencyPharmaCarapaceCompliant": { "@id": "upsilon:l7EmergencyPharmaCarapaceCompliant", "@type": "xsd:boolean" },
+    "unlicensedCrossBorderDrugSmugglingBanned": { "@id": "upsilon:unlicensedCrossBorderDrugSmugglingBanned", "@type": "xsd:boolean" },
+    "foreignMedicalLicenseImpersonationBanned": { "@id": "upsilon:foreignMedicalLicenseImpersonationBanned", "@type": "xsd:boolean" },
+    "crossBorderTriageR0PiiBytes": { "@id": "upsilon:crossBorderTriageR0PiiBytes", "@type": "xsd:integer" },
+    "humanitarianAidFeeBcc": { "@id": "upsilon:humanitarianAidFeeBcc", "@type": "xsd:integer" },
+    "companionAnimalEvacuationParityPreserved": { "@id": "upsilon:companionAnimalEvacuationParityPreserved", "@type": "xsd:boolean" },
+    "shockVerifiedJubileeEnabled": { "@id": "upsilon:shockVerifiedJubileeEnabled", "@type": "xsd:boolean" },
+    "geopoliticalHumanitarianBlockadeHonestResidualFlag": { "@id": "upsilon:geopoliticalHumanitarianBlockadeHonestResidualFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "upsilon:HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50",
+  "nodeId": "did:key:z6MkrUpsilonHarborlineCorridor01",
+  "lensId": "LENS-UPSILON-HARBORLINE",
+  "consoleRoute": "/l6/upsilon/harborline",
+  "existingRefugeAndClinicalLensesPreserved": true,
+  "zeroLlmDeterministicSurgeDispatch": true,
+  "emergencyCorridorSunsetMaxSec": 259200,
+  "martialLawOrCivicRightsSuspensionBanned": true,
+  "coldChainMinMk": 275650,
+  "coldChainMaxMk": 276650,
+  "pharmaAssayPurityMinBp": 9965,
+  "l7EmergencyPharmaCarapaceCompliant": true,
+  "unlicensedCrossBorderDrugSmugglingBanned": true,
+  "foreignMedicalLicenseImpersonationBanned": true,
+  "crossBorderTriageR0PiiBytes": 0,
+  "humanitarianAidFeeBcc": 0,
+  "companionAnimalEvacuationParityPreserved": true,
+  "shockVerifiedJubileeEnabled": true,
+  "geopoliticalHumanitarianBlockadeHonestResidualFlag": true
+}
+```
+
+```turtle
+@prefix upsilon: <https://w3id.org/collective/v1/upsilon#> .
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+
+upsilon:HarborlineCrossBorderDisasterAndClinicalSurgeShape
+    a sh:NodeShape ;
+    sh:targetClass upsilon:HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path upsilon:existingRefugeAndClinicalLensesPreserved ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_EXISTING_LENSES_PRESERVATION_REQUIRED: Harborline bridges R3-R6 without erasing Refuge or Steady Light."
+    ] ;
+    sh:property [
+        sh:path upsilon:zeroLlmDeterministicSurgeDispatch ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_ZERO_LLM_DISPATCH_REQUIRED: Cross-border clinical and disaster dispatch must remain 100% Zero-LLM deterministic."
+    ] ;
+    sh:property [
+        sh:path upsilon:emergencyCorridorSunsetMaxSec ;
+        sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 259200 ;
+        sh:message "ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION: Emergency surge delegations expire automatically at <= 259,200 s (72 h)."
+    ] ;
+    sh:property [
+        sh:path upsilon:martialLawOrCivicRightsSuspensionBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION: Martial law and civic-rights suspension are banned across all surge corridors."
+    ] ;
+    sh:property [
+        sh:path upsilon:coldChainMinMk ;
+        sh:datatype xsd:integer ; sh:minInclusive 275150 ; sh:maxInclusive 277150 ;
+        sh:message "ERR_HARBORLINE_COLD_CHAIN_BREACH: Cross-border clinical cold-chain must remain inside [275150, 277150] mK (2.0-4.0 C)."
+    ] ;
+    sh:property [
+        sh:path upsilon:coldChainMaxMk ;
+        sh:datatype xsd:integer ; sh:minInclusive 275150 ; sh:maxInclusive 277150 ;
+        sh:message "ERR_HARBORLINE_COLD_CHAIN_BREACH: Cross-border clinical cold-chain upper bound must remain <= 277150 mK."
+    ] ;
+    sh:property [
+        sh:path upsilon:pharmaAssayPurityMinBp ;
+        sh:datatype xsd:integer ; sh:minInclusive 9950 ; sh:maxInclusive 10000 ;
+        sh:message "ERR_HARBORLINE_PHARMA_PURITY_INSUFFICIENT: Cross-border essential medicines require >= 9,950 bp HPLC/GC-MS purity."
+    ] ;
+    sh:property [
+        sh:path upsilon:l7EmergencyPharmaCarapaceCompliant ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_L7_EMERGENCY_CARAPACE_REQUIRED: Cross-border pharma relays require ANVISA/Health Canada/FDA/WHO emergency waivers."
+    ] ;
+    sh:property [
+        sh:path upsilon:unlicensedCrossBorderDrugSmugglingBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_L7_EMERGENCY_CARAPACE_REQUIRED: Unlicensed underground cross-border pharmaceutical smuggling is strictly banned."
+    ] ;
+    sh:property [
+        sh:path upsilon:foreignMedicalLicenseImpersonationBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_HARBORLINE_L7_EMERGENCY_CARAPACE_REQUIRED: Visiting medics never impersonate foreign Layer 7 clinical licenses."
+    ] ;
+    sh:property [
+        sh:path upsilon:crossBorderTriageR0PiiBytes ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_HARBORLINE_TRIAGE_PII_LEAK: Regional surge telemetry must carry strictly 0 B of R0 patient PII."
+    ] ;
+    sh:property [
+        sh:path upsilon:humanitarianAidFeeBcc ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_HARBORLINE_HUMANITARIAN_FEE_BANNED: Cross-border disaster and clinical surge aid is strictly 0 BCC / $0."
+    ] .
+```

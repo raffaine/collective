@@ -1650,6 +1650,90 @@ def validate_episteme_cross_border_science_and_guildmark(
     }
 
 
+def validate_harborline_cross_border_disaster_clinical_surge(
+    existing_refuge_and_clinical_lenses_preserved: bool,
+    zero_llm_deterministic_surge_dispatch: bool,
+    emergency_corridor_sunset_sec: int,
+    martial_law_or_rights_suspension_attempted: bool,
+    cold_chain_min_mk: int,
+    cold_chain_max_mk: int,
+    pharma_assay_purity_bp: int,
+    l7_emergency_pharma_carapace_compliant: bool,
+    unlicensed_drug_smuggling_attempted: bool,
+    foreign_medical_license_impersonation_attempted: bool,
+    cross_border_triage_r0_pii_bytes: int,
+    humanitarian_aid_fee_bcc: int,
+    companion_animal_evacuation_parity_preserved: bool,
+    shock_verified_jubilee_enabled: bool,
+    geopolitical_humanitarian_blockade_honest_residual_flag: bool = True,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Upsilon + Chi Harborline
+    (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`):
+    - Preserves local Refuge and Steady Light lenses intact while coordinating R3-R6 disaster
+      & clinical surge corridors.
+    - Enforces Zero-LLM deterministic dispatch, hard <= 259,200 s (72 h) sunset, and zero
+      martial law or civic-rights suspension.
+    - Enforces unbroken [275150, 277150] mK (2.0-4.0 C) cold chain, >= 9,950 bp HPLC/GC-MS
+      purity, lawful ANVISA/Health Canada/FDA/WHO emergency waivers (0 smuggling, 0 foreign
+      medical license impersonation), 0 B triage R0 PII, 0 BCC aid fee, Wildkin evacuation
+      parity, and Shock-Verified Commons Jubilee.
+    """
+    for name, val in [
+        ("emergency_corridor_sunset_sec", emergency_corridor_sunset_sec),
+        ("cold_chain_min_mk", cold_chain_min_mk),
+        ("cold_chain_max_mk", cold_chain_max_mk),
+        ("pharma_assay_purity_bp", pharma_assay_purity_bp),
+        ("cross_border_triage_r0_pii_bytes", cross_border_triage_r0_pii_bytes),
+        ("humanitarian_aid_fee_bcc", humanitarian_aid_fee_bcc),
+    ]:
+        checked_i64(val, name)
+
+    if not existing_refuge_and_clinical_lenses_preserved:
+        raise SovereignInvariantError("ERR_HARBORLINE_EXISTING_LENSES_PRESERVATION_REQUIRED")
+    if not zero_llm_deterministic_surge_dispatch:
+        raise SovereignInvariantError("ERR_HARBORLINE_ZERO_LLM_DISPATCH_REQUIRED")
+    if (
+        emergency_corridor_sunset_sec < 1
+        or emergency_corridor_sunset_sec > 259200
+        or martial_law_or_rights_suspension_attempted
+    ):
+        raise SovereignInvariantError("ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION")
+    if cold_chain_min_mk < 275150 or cold_chain_max_mk > 277150 or cold_chain_min_mk > cold_chain_max_mk:
+        raise SovereignInvariantError("ERR_HARBORLINE_COLD_CHAIN_BREACH")
+    if pharma_assay_purity_bp < 9950 or pharma_assay_purity_bp > BP_SCALE:
+        raise SovereignInvariantError("ERR_HARBORLINE_PHARMA_PURITY_INSUFFICIENT")
+    if (
+        not l7_emergency_pharma_carapace_compliant
+        or unlicensed_drug_smuggling_attempted
+        or foreign_medical_license_impersonation_attempted
+    ):
+        raise SovereignInvariantError("ERR_HARBORLINE_L7_EMERGENCY_CARAPACE_REQUIRED")
+    if cross_border_triage_r0_pii_bytes != 0:
+        raise SovereignInvariantError("ERR_HARBORLINE_TRIAGE_PII_LEAK")
+    if humanitarian_aid_fee_bcc != 0:
+        raise SovereignInvariantError("ERR_HARBORLINE_HUMANITARIAN_FEE_BANNED")
+    if not companion_animal_evacuation_parity_preserved:
+        raise SovereignInvariantError("ERR_HARBORLINE_COMPANION_ANIMAL_PARITY_REQUIRED")
+    if not shock_verified_jubilee_enabled:
+        raise SovereignInvariantError("ERR_HARBORLINE_JUBILEE_REQUIRED")
+    if not geopolitical_humanitarian_blockade_honest_residual_flag:
+        raise SovereignInvariantError("ERR_HARBORLINE_HONEST_BLOCKADE_RESIDUAL_REQUIRED")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-UPSILON-HARBORLINE",
+        "consoleRoute": "/l6/upsilon/harborline",
+        "emergencyCorridorSunsetSec": emergency_corridor_sunset_sec,
+        "coldChainMinMk": cold_chain_min_mk,
+        "coldChainMaxMk": cold_chain_max_mk,
+        "pharmaAssayPurityBp": pharma_assay_purity_bp,
+        "crossBorderTriageR0PiiBytes": 0,
+        "humanitarianAidFeeBcc": 0,
+    }
+
+
+
 
 
 

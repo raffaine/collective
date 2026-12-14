@@ -98,3 +98,16 @@ A Camada 4 e o temporizador monotônico de hardware impõem:
 $$t_{\text{emerg}} \le 259\,200\text{ s} \;\wedge\; \text{martialLawOrCivicRightsSuspensionBanned} \equiv \text{true} \;\wedge\; \text{openHearthNeighborRefugeFeeUj} \equiv 0$$
 
 Qualquer comando tentando estender poderes emergenciais além de $259\,200\text{ s}$ sem nova ratificação da assembleia $V_i(t) = 1 + R_i(t)$, suspender o piso $B=1$ ou cobrar vizinhos falha com `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` (`SHK-05`).
+
+---
+
+## 6. Teoremas `v3.6` da ***Linha de Abrigo*** (*Harborline*) — Socorro Transfronteiriço, Cadeia Fria e Antiautoritarismo (`R3`–`R6`)
+
+1. **Teorema de Pôr-do-Sol Zero-LLM e Não Apagamento:**
+   Corredores transfronteiriços herdam o temporizador monotônico de `<= 259.200 s` (`72 h`) do `Upsilon` e o despacho Zero-LLM do `Chi` (`zeroLlmDeterministicSurgeDispatch == true`), preservando integralmente ***Refúgio*** e ***Luz Serena*** (`existingRefugeAndClinicalLensesPreserved == true`).
+2. **Portão Inteiro Exato de Cadeia Fria e Pureza Analítica entre Fronteiras:**
+   Todo lote de medicamentos, insulina, vacinas ou antiofídicos cruzando `R3`–`R6` via ***Xênia*** cumpre:
+   $$275.150\,\mathrm{mK} \le T_{\min} \le T_{\max} \le 277.150\,\mathrm{mK} \;\wedge\; P_{\mathrm{HPLC,bp}} \ge 9.950\,\mathrm{bp}$$
+   sob dispensa emergencial *Épsilon* (`ANVISA`/`Health Canada`/`FDA`/`OMS`); qualquer desvio trava o lote em quarentena.
+3. **Solidariedade Zero-Taxa, Zero-PII e Risco Residual Honesto de Bloqueio:**
+   Socorro estritamente gratuito (`0 BCC` / `R$ 0`), `0 B` de PII `R0` (`LGPD`) na triagem regional, paridade de evacuação animal intacta, **Jubileu Verificado por Choque** automático e sinalização honesta Tier-2 para bloqueios humanitários geopolíticos (`geopoliticalHumanitarianBlockadeHonestResidualFlag == true`).

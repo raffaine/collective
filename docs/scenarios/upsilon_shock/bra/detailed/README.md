@@ -44,3 +44,15 @@ Para evitar que a engenharia física de manobra de microgrids e hidrologia da ba
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Provas inteiras 64 bits de autonomia `>= 72 h`, águas cinzas `>= 8.500 bp`, vazão ecológica `>= 8.000 bp` e trava `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `UpsilonBlackStartRefugeSunsetAndJubileeProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | BOM Estágio I Black-Start/LoRa/HEPA/Seca/Fauna, Carapaça do Québec (`FR-CA`) `LSC`/`CSA C22.3`/`LCMVF`/`MELCCFP` e 6 Runbooks (`SHK-01`..`SHK-06`) |
+
+---
+
+## 4. Adição da Lente `v3.6`: ***Linha de Abrigo*** (*Harborline*, `Upsilon + Chi`) — Corredores Transfronteiriços `R3`–`R6` de Desastre e Pico Clínico (`/l6/upsilon/harborline`)
+
+Preservando ***Refúgio*** (`/l6/upsilon/refuge`) e ***Luz Serena*** (`/l6/chi/steady-light`) intactos (`existingRefugeAndClinicalLensesPreserved == true`), os seis módulos adicionam a ponte **`v3.6` *Linha de Abrigo*** (`LENS-UPSILON-HARBORLINE`):
+* **Módulo 01:** `HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50` no Livro-Contábil + contrato W3C `SHACL` fechado [shacl_upsilon_harborline_v36.jsonld](../../../../../core/6_intent/shacl/shacl_upsilon_harborline_v36.jsonld).
+* **Módulo 02:** Intenções inteiras `@vocab: null` `HarborlineCrossBorderDisasterSurgeIntent` e `HarborlineClinicalColdChainRelayIntent`.
+* **Módulo 03:** Console offline E-Ink 0-mW / LoRa ***Linha de Abrigo*** (`/l6/upsilon/harborline`).
+* **Módulo 04:** Provas de Não Apagamento, Pôr-do-Sol de 72 h, Limites Térmicos `[275150, 277150] mK` e Jubileu Verificado por Choque.
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `UpsilonChiHarborlineCrossBorderSurgeProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Matriz de Carapaças Emergenciais (`ANVISA`/`Defesa Civil`/`Health Canada`/`FDA`/`OMS`) e manuais `HBL-01`..`HBL-04`.

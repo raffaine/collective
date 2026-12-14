@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-CHI
 
 ---
 
+## `v3.6` (2026-12-13) — ***Harborline*** (*Linha de Abrigo* / *Ligne de Havre*, `/l6/upsilon/harborline`) Paired `Upsilon + Chi` Cross-Border Clinical Cold-Chain, Assay & Surge Relay Bridge
+* **What Changed:** Added Section 9 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) plus Runbook `MED-07` across `detailed/06_layer7_providers_and_apis.md` (`EN` / `bra/` / `qc/`), binding `Scenario Chi` (preserving ***Steady Light***, local Zero-LLM trauma pagers, and local `HPLC` slates intact: `existingRefugeAndClinicalLensesPreserved == true`) directly to **`Scenario Upsilon`'s `v3.6` *Harborline*** (`/l6/upsilon/harborline`) for cross-border `[275150, 277150] mK` cold-chain & `>= 9,950 bp` `HPLC`/`GC-MS` essential medicine relays under lawful `ANVISA`/`Health Canada`/`FDA`/`WHO` emergency carapaces with `0 B` triage PII and `0 BCC` aid fee.
+
+---
+
 ## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Zero-LLM Triage, Non-Custodial `R0` Charts & Assay-Gated Pharmacopoeia
 * **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `chi_paramedic` documents, launching **Wave F** (`Chi`, `Upsilon`, `Phi`).
 * **Key Architectural Additions Recorded in `v3.5`:**

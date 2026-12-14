@@ -129,3 +129,29 @@ Montado na alcova de manobra da microrrede e espelhado para quadros Wi-Fi `R0_GU
 - **Continuidade Zero-Nuvem e Zero-Celular:** Toda telemetria vem diretamente de contatos locais `L2`, sensores PT100/PM2.5/nível fluvial e pacotes `LoRa Reticulum` (`zeroCloudOrCellularDependencyVerified == true`).
 - **Contagem Regressiva de 72 h em Hardware:** O relógio lê diretamente o temporizador monotônico do quadro de manobra (`<= 259200 s`); nenhum botão de software estende poderes emergenciais além de 72 h sem nova ratificação da assembleia (`SHK-05`).
 - **Boas-Vindas de Rua sem Identificação:** Telas públicas e portais cativos jamais pedem nome, telefone ou pagamento—exibindo apenas salões HEPA, água potável, sopa quente e áreas para animais *Wildkin*.
+
+---
+
+## 5. Lente `v3.6`: ***Linha de Abrigo*** (*Harborline*) — Console Transfronteiriço `R3`–`R6` (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`)
+
+Preservando ***Refúgio*** (`/l6/upsilon/refuge`) e ***Luz Serena*** (`/l6/chi/steady-light`) intactos no cuidado local, **`/l6/upsilon/harborline`** opera em E-Ink 0-mW e LoRa/DTN coordenando corredores regionais e internacionais de socorro:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-UPSILON-HARBORLINE] LINHA DE ABRIGO — SOCORRO R3-R6 (/upsilon/harbor)  |
+| Modo: ZERO-LLM DETERMINISTICO | Refugio & Luz Serena Preservados INTACTOS    |
++------------------------------------------------------------------------------+
+| 1. CORREDOR TRANSFRONTEIRICO & POR-DO-SOL ANTIAUTORITARIO DE 72 h:           |
+|  • Temporizador Hardware  : 259.200 s (Max 72 h) | Lei Marcial: VEDADA       |
+|  • Taxa Humanitaria       : 0 BCC / R$ 0 | Paridade Animais Wildkin: ATIVA   |
+|  • Jubileu de Choque      : ATIVO (Zera Deficits BCC de Nos Atingidos)       |
++------------------------------------------------------------------------------+
+| 2. CADEIA FRIA CLINICA & CARAPACA REGULATORIA (Chi + Xenia + Epsilon):       |
+|  • Telemetria Cadeia Fria : 275.650 - 276.650 mK (2,5 - 3,5 C) ININTERRUPTA  |
+|  • Portao HPLC/GC-MS      : 9.965 bp (>= 9.950 bp) | Lote Quebrado -> Pirol. |
+|  • Carapaca L7 Emergencia : ANVISA RDC / Health Canada / FDA / OMS           |
+|  • Privacidade Triagem    : 0 B PII R0 LGPD (Drive de Bolso + FHIR Consent.) |
++------------------------------------------------------------------------------+
+| [ DESPACHAR COMBOIO BIOME-09 ] [ VERIFICAR CADEIA FRIA ] [ RATIFICAR JUBILEU]|
++------------------------------------------------------------------------------+
+```

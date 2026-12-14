@@ -89,3 +89,19 @@ Operating in Québec under `Scenario Epsilon` (*Aegis*), `Scenario Upsilon` brid
 | **`SHK-04`** | **Drought- or Fire-Displaced Predator or Venomous Fauna Approaches Perimeter** | Activates non-lethal bio-acoustic/beehive perimeter deterrent and pages wildlife stewards over `LoRa` for humane translocation (`lethalPoisonAndTrapWildlifeControlBanned == true`); verifies `Chi` antivenom cold chain. |
 | **`SHK-05`** | **Coordinator Attempts to Extend Emergency Powers Past `72 h` or Suspend Assembly** | Monotonic switchgear hardware timer automatically reverts emergency delegations at `t = 259,200 s`; Layer 4 rejects any override with `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS`. |
 | **`SHK-06`** | **Sister Node Suffers Asymmetric Storm or Flood Destruction** | Hardware-signed `MicrogridIslandingAndLandscapeAttestation` triggers **Shock-Verified Commons Jubilee**, zeroing bilateral `BCC` deficits (`shockVerifiedJubileeDeficitZeroed == true`) and dispatching `Pi`/`Xi` rebuilding swarms. |
+
+---
+
+## 8. `v3.6` ***Harborline*** (`Upsilon + Chi`) Cross-Border Emergency Carapace Matrix & Runbooks (`HBL-01`..`HBL-04`)
+
+| Jurisdiction | Lawful Layer 7 Emergency Disaster & Clinical Carapace (`Epsilon` Bridged) | Hard Red Line |
+| :--- | :--- | :--- |
+| **Brazil** | *Defesa Civil* (`Lei 12.608/2012`), `SUS` emergency referral, `ANVISA` humanitarian emergency import waivers (`RDC 488/2021`) | Zero unlicensed drug smuggling; zero foreign CRM impersonation; `0 B` triage PII (`LGPD`). |
+| **Québec & Canada** | *Loi sur la sécurité civile* (`LSC`), *Health Canada Special Access Program / Emergency Order*, interprovincial mutual-aid compacts | Zero martial law; `[275150, 277150] mK` unbroken cold chain; `0 B` triage PII (*Loi 25*). |
+| **US & International** | `EMAC` interstate compact, `FDA` Emergency Use Authorization (`EUA`), `WHO` Emergency Medical Team & Red Cross/Crescent corridors | Honest Tier-2 residual flag (`geopoliticalHumanitarianBlockadeHonestResidualFlag == true`) when war/sanctions blockade corridors. |
+
+### Four Operational ***Harborline*** Runbooks (`HBL-01`..`HBL-04`)
+1. **`HBL-01` — Cross-State Flood Cuts Insulin & Antivenom Cold Chain:** Intact sister nodes dispatch mobile `BIOME-09` solar reefers along ***Xenia*** corridors under *Epsilon* `ANVISA`/`EMAC` waivers with hardware-signed `[275150, 277150] mK` and `>= 9,950 bp` `HPLC` proofs (`0 BCC` fee).
+2. **`HBL-02` — Cold-Chain Thermal Excursion Detected Mid-Relay (`281,000 mK`):** `ERR_HARBORLINE_COLD_CHAIN_BREACH` locks solenoid release immediately and routes the compromised vial lot to `Scenario Mu` pyrolysis instead of risking patient harm.
+3. **`HBL-03` — Regional Evacuation Includes Displaced Residents + Companion Animals:** `companionAnimalEvacuationParityPreserved == true` ensures receiving sister nodes open warm shelter + *Wildkin* care bays (`0` abandonment) with `0 B` PII broadcast on public LoRa feeds.
+4. **`HBL-04` — Regional Surge Coordinator Attempts to Hold Emergency Powers Past `72 h`:** Hardware monotonic clock auto-reverts authority at `259,200 s` (`ERR_HARBORLINE_SUNSET_OR_MARTIAL_LAW_VIOLATION`), returning cleanly to flat $V_i(t) = 1 + R_i(t)$ governance.

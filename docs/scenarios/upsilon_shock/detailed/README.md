@@ -44,3 +44,15 @@ To prevent physical microgrid/watershed switchgear engineering from being entang
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer Tier-1/2 `>= 72 h` autonomy, `>= 8,500 bp` greywater & `>= 8,000 bp` instream flow proofs, and `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` lock |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `UpsilonBlackStartRefugeSunsetAndJubileeProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Stage I Black-Start/LoRa/HEPA/Drought/Wildlife Hardware BOM, Québec (`FR-CA`) `LSC`/`CSA C22.3`/`LCMVF`/`MELCCFP` Carapace, and 6 Field Runbooks (`SHK-01`..`SHK-06`) |
+
+---
+
+## 4. `v3.6` Lens Addition: ***Harborline*** (`Upsilon + Chi`) Cross-Border `R3`–`R6` Disaster & Clinical Surge Corridors (`/l6/upsilon/harborline`)
+
+Preserving ***Refuge*** (`/l6/upsilon/refuge`) and ***Steady Light*** (`/l6/chi/steady-light`) intact (`existingRefugeAndClinicalLensesPreserved == true`), all six modules add the **`v3.6` *Harborline*** (`LENS-UPSILON-HARBORLINE`) cross-border disaster & clinical surge corridor bridge:
+* **Module 01:** `HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50` + closed W3C `SHACL` contract [shacl_upsilon_harborline_v36.jsonld](../../../../core/6_intent/shacl/shacl_upsilon_harborline_v36.jsonld).
+* **Module 02:** Zero-float `@vocab: null` `HarborlineCrossBorderDisasterSurgeIntent` and `HarborlineClinicalColdChainRelayIntent`.
+* **Module 03:** Offline 0-mW E-Ink / LoRa ***Harborline*** Cross-Border Surge Console (`/l6/upsilon/harborline`) wireframe.
+* **Module 04:** Non-Erasure, 72-Hour Anti-Authoritarian Sunset, Cold-Chain Thermal Bounds (`[275150, 277150] mK`) & Shock-Verified Jubilee Proofs.
+* **Module 05:** Executable BPMN 2.0 XML `UpsilonChiHarborlineCrossBorderSurgeProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** `ANVISA` / *Health Canada* / `FDA` / `EMAC` / `WHO` Emergency Regulatory Carapace Matrix & `HBL-01`..`HBL-04` runbooks.

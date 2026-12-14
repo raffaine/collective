@@ -98,3 +98,16 @@ Layer 4 and the switchgear monotonic timer enforce:
 $$t_{\text{emerg}} \le 259\,200\text{ s} \;\wedge\; \text{martialLawOrCivicRightsSuspensionBanned} \equiv \text{true} \;\wedge\; \text{openHearthNeighborRefugeFeeUj} \equiv 0$$
 
 Any coordinator command attempting to extend emergency delegation past $259\,200\text{ s}$ without fresh $V_i(t) = 1 + R_i(t)$ assembly ratification, suspend $B=1$ civic rights, or charge neighbors fails with `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` (`SHK-05`).
+
+---
+
+## 6. `v3.6` ***Harborline*** Cross-Border Surge, Cold-Chain & Anti-Authoritarian Theorems (`R3`–`R6`)
+
+1. **Zero-LLM Sunset & Non-Erasure Theorem:**
+   Cross-border surge corridors inherit `Upsilon`'s monotonic hardware sunset (`<= 259,200 s`) and `Chi`'s Zero-LLM deterministic dispatch (`zeroLlmDeterministicSurgeDispatch == true`) while strictly preserving local ***Refuge*** and ***Steady Light*** lenses (`existingRefugeAndClinicalLensesPreserved == true`).
+2. **Exact Integer Cold-Chain & Analytical Purity Gate Across Borders:**
+   Every pharmaceutical, vaccine, insulin, or antivenom relay crossing `R3`–`R6` via ***Xenia*** satisfies:
+   $$275{,}150\,\mathrm{mK} \le T_{\min} \le T_{\max} \le 277{,}150\,\mathrm{mK} \;\wedge\; P_{\mathrm{HPLC,bp}} \ge 9{,}950\,\mathrm{bp}$$
+   under an active *Epsilon* Layer 7 emergency waiver (`ANVISA`/`Health Canada`/`FDA`/`EMAC`/`WHO`); any breached lot auto-quarantines rather than reaching patients.
+3. **Zero-Fee, Zero-PII Solidarity & Honest Blockade Residual:**
+   Aid remains strictly `0 BCC` / `$0` with `0 B` of `R0` patient PII in regional triage feeds, companion-animal evacuation parity intact, automatic **Shock-Verified Commons Jubilee**, and honest Tier-2 flagging of wartime/sanctions humanitarian blockades (`geopoliticalHumanitarianBlockadeHonestResidualFlag == true`).

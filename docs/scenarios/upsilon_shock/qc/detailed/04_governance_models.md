@@ -99,3 +99,16 @@ La Couche 4 et la minuterie monotone matérielle imposent :
 $$t_{\text{emerg}} \le 259\,200\text{ s} \;\wedge\; \text{martialLawOrCivicRightsSuspensionBanned} \equiv \text{true} \;\wedge\; \text{openHearthNeighborRefugeFeeUj} \equiv 0$$
 
 Toute commande tentant de prolonger un mandat d'urgence au-delà de $259\,200\text{ s}$ sans nouvelle ratification $V_i(t) = 1 + R_i(t)$, de suspendre le socle $B=1$ ou de facturer des voisins échoue avec `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` (`SHK-05`).
+
+---
+
+## 6. Théorèmes `v3.6` de ***Ligne de Havre*** (*Harborline*) — Secours Transfrontalier, Chaîne du Froid et Anti-Autoritarisme (`R3`–`R6`)
+
+1. **Théorème de Caducité Zéro-LLM et Non-Effacement :**
+   Les corridors transfrontaliers héritent de l'horloge matérielle monotone `<= 259 200 s` (`72 h`) d'`Upsilon` et du dispatch Zéro-LLM de `Chi` (`zeroLlmDeterministicSurgeDispatch == true`), tout en préservant ***Refuge*** et ***Lumière Douce*** (`existingRefugeAndClinicalLensesPreserved == true`).
+2. **Portail Entier Exact Chaîne du Froid & Pureté Analytique :**
+   Tout lot d'insuline, vaccin ou antivenin franchissant `R3`–`R6` via ***Xénia*** respecte :
+   $$275\,150\,\mathrm{mK} \le T_{\min} \le T_{\max} \le 277\,150\,\mathrm{mK} \;\wedge\; P_{\mathrm{HPLC,bp}} \ge 9\,950\,\mathrm{bp}$$
+   sous dérogation d'urgence *Épsilon* (*Santé Canada*/`ANVISA`/`FDA`/`OMS`) ; tout écart déclenche une quarantaine immédiate.
+3. **Solidarité Zéro Frais, Zéro PII et Risque Résiduel Honnête de Blocus :**
+   Aide strictement gratuite (`0 BCC` / `0 $`), `0 B` de PII `R0` (*Loi 25*) en triage régional, parité animale intacte, **Jubilé Vérifié par Choc** automatique et signalement honnête Tier-2 des blocus humanitaires (`geopoliticalHumanitarianBlockadeHonestResidualFlag == true`).

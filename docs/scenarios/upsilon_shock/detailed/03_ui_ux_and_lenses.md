@@ -129,3 +129,29 @@ Mounted inside the microgrid switchgear alcove and mirrored to street-side `R0_G
 - **Zero-Cloud & Zero-Cell Continuity:** All telemetry derives strictly from local `L2` breaker contacts, PT100/PM2.5/river-gauge sensors, and `915 MHz` `LoRa Reticulum` packets (`zeroCloudOrCellularDependencyVerified == true`).
 - **Hardware-Locked 72-Hour Countdown:** The countdown clock reads directly from the monotonic switchgear timer (`<= 259200 s`); no software UI control can extend emergency powers past 72 hours without fresh assembly ratification (`SHK-05`).
 - **Street-Side Zero-ID Welcome:** Public captive-portal and street E-Ink displays never request names, phone numbers, or payment—showing only open warm/cooled HEPA halls, potable water, hot soup, and *Wildkin* companion-animal spaces.
+
+---
+
+## 5. `v3.6` Lens: ***Harborline*** — Cross-Border `R3`–`R6` Disaster & Clinical Surge Console (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`)
+
+Leaving ***Refuge*** (`/l6/upsilon/refuge`) and ***Steady Light*** (`/l6/chi/steady-light`) 100% intact for local block care, **`/l6/upsilon/harborline`** runs on 0-mW E-Ink and LoRa/DTN relays to coordinate cross-watershed, cross-state, and cross-country relief corridors:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-UPSILON-HARBORLINE] HARBORLINE — CROSS-BORDER SURGE (/upsilon/harbor)  |
+| Mode: ZERO-LLM DETERMINISTIC | Refuge & Steady Light Preserved INTACT        |
++------------------------------------------------------------------------------+
+| 1. CROSS-BORDER CORRIDOR & 72-HOUR ANTI-AUTHORITARIAN SUNSET:                |
+|  • Hardware Sunset Timer  : 259,200 s (72 h Max) | Martial Law: BANNED       |
+|  • Humanitarian Aid Fee   : 0 BCC / $0 | Companion-Animal Parity: GUARANTEED |
+|  • Shock-Verified Jubilee : ACTIVE (Auto-Zeroes Damaged Sister BCC Deficits) |
++------------------------------------------------------------------------------+
+| 2. CLINICAL COLD-CHAIN & REGULATORY CARAPACE (Chi + Xenia + Epsilon):        |
+|  • Cold-Chain Telemetry   : 275,650 - 276,650 mK (2.5 - 3.5 C) UNBROKEN      |
+|  • HPLC/GC-MS Purity Gate : 9,965 bp (>= 9,950 bp) | Broken Lot -> Pyrolysis |
+|  • L7 Emergency Carapace  : ANVISA / Health Canada / FDA / EMAC / WHO WAIVER |
+|  • Triage Privacy         : 0 B R0 Patient PII (Pocket Drive + Consented FHIR|
++------------------------------------------------------------------------------+
+| [ DISPATCH BIOME-09 CONVOY ] [ VERIFY COLD CHAIN ] [ RATIFY JUBILEE ]        |
++------------------------------------------------------------------------------+
+```

@@ -45,3 +45,15 @@ Pour éviter que l'ingénierie physique des disjoncteurs de micro-réseau et de 
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Preuves entières 64 bits d'autonomie `>= 72 h`, eaux grises `>= 8 500 bp`, débit écologique `>= 8 000 bp` et verrou `SCHEMA_VIOLATION_MARTIAL_LAW_OR_SUNSET_BYPASS` |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §6 | `UpsilonBlackStartRefugeSunsetAndJubileeProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Nomenclature Matérielle Stade I Îlotage/LoRa/HEPA/Sécheresse/Faune, Carapace Québec (`FR-CA`) `LSC`/`CSA C22.3`/`LCMVF`/`MELCCFP` et 6 Guides (`SHK-01`..`SHK-06`) |
+
+---
+
+## 4. Ajout de la Lentille `v3.6` : ***Ligne de Havre*** (*Harborline*, `Upsilon + Chi`) — Corridors Transfrontaliers `R3`–`R6` de Catastrophe et d'Afflux Clinique (`/l6/upsilon/harborline`)
+
+En préservant ***Refuge*** (`/l6/upsilon/refuge`) et ***Lumière Douce*** (`/l6/chi/steady-light`) intacts (`existingRefugeAndClinicalLensesPreserved == true`), les six modules ajoutent le pont **`v3.6` *Ligne de Havre*** (`LENS-UPSILON-HARBORLINE`) :
+* **Module 01 :** `HarborlineCrossBorderDisasterAndClinicalSurgeLedgerV50` au *Grand Livre Thermodynamique* + contrat W3C `SHACL` fermé [shacl_upsilon_harborline_v36.jsonld](../../../../../core/6_intent/shacl/shacl_upsilon_harborline_v36.jsonld).
+* **Module 02 :** Intentions entières `@vocab: null` `HarborlineCrossBorderDisasterSurgeIntent` et `HarborlineClinicalColdChainRelayIntent`.
+* **Module 03 :** Console hors ligne E-Ink 0-mW / LoRa ***Ligne de Havre*** (`/l6/upsilon/harborline`).
+* **Module 04 :** Preuves de Non-Effacement, Caducité 72 h, Bornes Thermiques `[275150, 277150] mK` et Jubilé Vérifié par Choc.
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `UpsilonChiHarborlineCrossBorderSurgeProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Matrice de Carapaces d'Urgence (*Santé Canada*/`LSC`/`ANVISA`/`FDA`/`OMS`) et guides `HBL-01`..`HBL-04`.

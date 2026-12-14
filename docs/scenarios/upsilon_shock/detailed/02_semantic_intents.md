@@ -363,3 +363,73 @@ Both `v3.5` intents enforce strict `@vocab: null` closed-world semantics and 64-
   "issuedEpochSec": 1796966400
 }
 ```
+
+---
+
+## 5. `v3.6` ***Harborline*** (`Upsilon + Chi`) Cross-Border Surge Intents (`LENS-UPSILON-HARBORLINE`, `/l6/upsilon/harborline`)
+
+### 5.1 `HarborlineCrossBorderDisasterSurgeIntent` (`@vocab: null`, Zero-Float)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "upsilon:intentId",
+    "intentType": "upsilon:intentType",
+    "lensId": "upsilon:lensId",
+    "corridorRingScope": "upsilon:corridorRingScope",
+    "existingRefugeAndClinicalLensesPreserved": { "@id": "upsilon:existingRefugeAndClinicalLensesPreserved", "@type": "xsd:boolean" },
+    "zeroLlmDeterministicSurgeDispatch": { "@id": "upsilon:zeroLlmDeterministicSurgeDispatch", "@type": "xsd:boolean" },
+    "emergencyCorridorSunsetMaxSec": { "@id": "upsilon:emergencyCorridorSunsetMaxSec", "@type": "xsd:integer" },
+    "martialLawOrCivicRightsSuspensionBanned": { "@id": "upsilon:martialLawOrCivicRightsSuspensionBanned", "@type": "xsd:boolean" },
+    "humanitarianAidFeeBcc": { "@id": "upsilon:humanitarianAidFeeBcc", "@type": "xsd:integer" },
+    "companionAnimalEvacuationParityPreserved": { "@id": "upsilon:companionAnimalEvacuationParityPreserved", "@type": "xsd:boolean" },
+    "shockVerifiedJubileeEnabled": { "@id": "upsilon:shockVerifiedJubileeEnabled", "@type": "xsd:boolean" }
+  },
+  "intentId": "urn:uuid:d9360410-0e45-4f2d-c401-110022334401",
+  "intentType": "HarborlineCrossBorderDisasterSurgeIntent",
+  "lensId": "LENS-UPSILON-HARBORLINE",
+  "corridorRingScope": "R3_WATERSHED_TO_R6_CROSS_BORDER_RELIEF_CORRIDOR",
+  "existingRefugeAndClinicalLensesPreserved": true,
+  "zeroLlmDeterministicSurgeDispatch": true,
+  "emergencyCorridorSunsetMaxSec": 259200,
+  "martialLawOrCivicRightsSuspensionBanned": true,
+  "humanitarianAidFeeBcc": 0,
+  "companionAnimalEvacuationParityPreserved": true,
+  "shockVerifiedJubileeEnabled": true
+}
+```
+
+### 5.2 `HarborlineClinicalColdChainRelayIntent` (`@vocab: null`, Zero-Float)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "upsilon": "https://w3id.org/collective/v1/upsilon#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "upsilon:intentId",
+    "intentType": "upsilon:intentType",
+    "lensId": "upsilon:lensId",
+    "regulatoryCarapaceRef": "upsilon:regulatoryCarapaceRef",
+    "coldChainMinMk": { "@id": "upsilon:coldChainMinMk", "@type": "xsd:integer" },
+    "coldChainMaxMk": { "@id": "upsilon:coldChainMaxMk", "@type": "xsd:integer" },
+    "pharmaAssayPurityMinBp": { "@id": "upsilon:pharmaAssayPurityMinBp", "@type": "xsd:integer" },
+    "l7EmergencyPharmaCarapaceCompliant": { "@id": "upsilon:l7EmergencyPharmaCarapaceCompliant", "@type": "xsd:boolean" },
+    "unlicensedCrossBorderDrugSmugglingBanned": { "@id": "upsilon:unlicensedCrossBorderDrugSmugglingBanned", "@type": "xsd:boolean" },
+    "foreignMedicalLicenseImpersonationBanned": { "@id": "upsilon:foreignMedicalLicenseImpersonationBanned", "@type": "xsd:boolean" },
+    "crossBorderTriageR0PiiBytes": { "@id": "upsilon:crossBorderTriageR0PiiBytes", "@type": "xsd:integer" }
+  },
+  "intentId": "urn:uuid:d9360410-0e45-4f2d-c402-110022334402",
+  "intentType": "HarborlineClinicalColdChainRelayIntent",
+  "lensId": "LENS-UPSILON-HARBORLINE",
+  "regulatoryCarapaceRef": "EPSILON_ANVISA_HEALTH_CANADA_FDA_WHO_EMERGENCY_WAIVER",
+  "coldChainMinMk": 275650,
+  "coldChainMaxMk": 276650,
+  "pharmaAssayPurityMinBp": 9965,
+  "l7EmergencyPharmaCarapaceCompliant": true,
+  "unlicensedCrossBorderDrugSmugglingBanned": true,
+  "foreignMedicalLicenseImpersonationBanned": true,
+  "crossBorderTriageR0PiiBytes": 0
+}
+```
