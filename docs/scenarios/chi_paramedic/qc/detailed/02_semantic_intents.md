@@ -473,3 +473,42 @@ Les deux intentions `v3.5` imposent une sémantique stricte en monde fermé (`@v
   "issuedEpochSec": 1796962800
 }
 ```
+
+---
+
+## 5. Intention `v3.6` ***Materia Medica*** de pharmacopée ouverte, MedTech et confidentialité clinique (`MateriaMedicaOpenPharmaAndMedtechIntent`)
+
+Coordonne les diagnostics `MED-1` (MedTech/IRM Halbach ouverte), les lots `MED-2` `cGMP` sous libération indépendante `Iota` et la remise non custodiale sur clé `R0` sous la triade `Chi`/`Tau`/`Phi` :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:intent:materia-medica-cgmp-lot-001-qc",
+  "@type": "chi:MateriaMedicaOpenPharmaAndMedtechIntent",
+  "chi:lensId": "LENS-CHI-MATERIA-MEDICA",
+  "chi:consoleRoute": "/l6/chi/materia-medica",
+  "chi:medicalEmancipationTier": "MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS",
+  "chi:r2NeighborhoodInjectableSynthesisBanned": true,
+  "chi:independentIotaQcReleaseSeparationVerified": true,
+  "chi:hplcGcMsPurityMinBp": 9965,
+  "chi:endotoxinMaxMeuPerMl": 250,
+  "chi:failedLotMuPyrolysisZeroRunoffVerified": true,
+  "chi:openMedtechZeroDrmHeliumFreeMriSupported": true,
+  "chi:statutoryClinicalAndCgmpLicensureBridged": true,
+  "chi:clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:cameraFreeR0DignityAndLivingWillHonored": true,
+  "chi:pharmacovigilanceKAnonymityMin": 5,
+  "chi:pharmacovigilancePiiBytes": 0,
+  "chi:zeroMedicalPatentEnclosureVerified": true,
+  "chi:existingChiTauPhiLensesPreserved": true,
+  "chi:tertiaryOncologyAndNovelTrialsHonestTier2Flag": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```
+
+> **Lecture déterministe — ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`) :** Lot biorégional `MED-2` `cGMP` (`9 965 bp` `HPLC`/`GC-MS`, `250 mEU/mL` endotoxine, double libération indépendante `Iota`, pyrolyse `Mu 99`) couplé à l'IRM Halbach/MedTech libre `MED-1` et à la **Triade de confidentialité `Chi` + `Tau` + `Phi`** (*Loi 25* : `0` garde clinique, `0 B` flash mobile, `R0` sans caméras + `DMA` honorée, pharmacovigilance `k >= 5` / `0 B` PII, `0` jeton de soin ; passerelle tertiaire *RAMQ*/*SUS* `HL7/FHIR` préservée).

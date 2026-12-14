@@ -472,3 +472,42 @@ Ambas as intenções `v3.5` impõem semântica estrita em mundo fechado (`@vocab
   "issuedEpochSec": 1796962800
 }
 ```
+
+---
+
+## 5. Intenção `v3.6` ***Materia Medica*** de Farmacopeia Aberta, MedTech e Privacidade Clínica (`MateriaMedicaOpenPharmaAndMedtechIntent`)
+
+Coordena diagnósticos `MED-1` (MedTech/RM Halbach aberta), lotes `MED-2` `cGMP` sob liberação independente `Iota` e entrega não-custodial no drive `R0` sob a tríade `Chi`/`Tau`/`Fi`:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:intent:materia-medica-cgmp-lot-001-bra",
+  "@type": "chi:MateriaMedicaOpenPharmaAndMedtechIntent",
+  "chi:lensId": "LENS-CHI-MATERIA-MEDICA",
+  "chi:consoleRoute": "/l6/chi/materia-medica",
+  "chi:medicalEmancipationTier": "MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS",
+  "chi:r2NeighborhoodInjectableSynthesisBanned": true,
+  "chi:independentIotaQcReleaseSeparationVerified": true,
+  "chi:hplcGcMsPurityMinBp": 9965,
+  "chi:endotoxinMaxMeuPerMl": 250,
+  "chi:failedLotMuPyrolysisZeroRunoffVerified": true,
+  "chi:openMedtechZeroDrmHeliumFreeMriSupported": true,
+  "chi:statutoryClinicalAndCgmpLicensureBridged": true,
+  "chi:clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:cameraFreeR0DignityAndLivingWillHonored": true,
+  "chi:pharmacovigilanceKAnonymityMin": 5,
+  "chi:pharmacovigilancePiiBytes": 0,
+  "chi:zeroMedicalPatentEnclosureVerified": true,
+  "chi:existingChiTauPhiLensesPreserved": true,
+  "chi:tertiaryOncologyAndNovelTrialsHonestTier2Flag": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```
+
+> **Leitura Determinística — ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`):** Lote biorregional `MED-2` `cGMP` (`9.965 bp` `HPLC`/`GC-MS`, `250 mEU/mL` endotoxina, liberação dupla independente `Iota`, pirólise `Mu 99`) pareado a MedTech/RM Halbach aberta `MED-1` e à **Tríade de Privacidade `Chi` + `Tau` + `Fi`** (`0` custódia clínica, `0 B` flash em smartphone, `R0` sem câmeras + `DMA` honrada, farmacovigilância `k >= 5` / `0 B` PII, `0` tokens de cuidado; ponte terciária *SUS*/*RAMQ* `HL7/FHIR` intacta).

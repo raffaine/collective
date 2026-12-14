@@ -633,3 +633,40 @@ chi:ClinicalTriageAndPharmacopoeiaShape
         sh:message "O santuário veterinário Wildkin proíbe estritamente a eutanásia econômica."
     ] .
 ```
+
+---
+
+## 7. Ontologia de Lente `v3.6`: ***Materia Medica*** — Farmacopeia Aberta, MedTech e Privacidade `Chi`/`Tau`/`Fi` (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`)
+
+`MateriaMedicaOpenHealthEmancipationLedgerV50` (`chi:shape.materia_medica_open_health_emancipation.v36` — arquivo canônico [`shacl_chi_materia_medica_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) impõe no Livro-Contábil o contrato fechado (`@vocab: null`, `sh:closed: true`, zero floats) de `MED_0`–`MED_3` e a **Tríade de Privacidade `Chi` + `Tau` + `Fi`**:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:materia-medica:med2-bioregional-cgmp-v36-bra",
+  "@type": "chi:MateriaMedicaOpenHealthEmancipationLedgerV50",
+  "chi:lensId": "LENS-CHI-MATERIA-MEDICA",
+  "chi:consoleRoute": "/l6/chi/materia-medica",
+  "chi:medicalEmancipationTier": "MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS",
+  "chi:r2NeighborhoodInjectableSynthesisBanned": true,
+  "chi:independentIotaQcReleaseSeparationVerified": true,
+  "chi:hplcGcMsPurityMinBp": 9965,
+  "chi:endotoxinMaxMeuPerMl": 250,
+  "chi:failedLotMuPyrolysisZeroRunoffVerified": true,
+  "chi:openMedtechZeroDrmHeliumFreeMriSupported": true,
+  "chi:statutoryClinicalAndCgmpLicensureBridged": true,
+  "chi:clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:cameraFreeR0DignityAndLivingWillHonored": true,
+  "chi:pharmacovigilanceKAnonymityMin": 5,
+  "chi:pharmacovigilancePiiBytes": 0,
+  "chi:zeroMedicalPatentEnclosureVerified": true,
+  "chi:existingChiTauPhiLensesPreserved": true,
+  "chi:tertiaryOncologyAndNovelTrialsHonestTier2Flag": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```

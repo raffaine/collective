@@ -99,3 +99,13 @@ A Camada 4 impõe uma trava tripla incondicional em todos os fluxos clínicos, d
 $$\text{clinicCustodyOfPersonalMedicalDataForbidden} \equiv \text{true} \;\wedge\; \text{carceralPoliceDispatchBanned} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0$$
 
 Qualquer esquema ou fluxo que tente reter prontuários pessoais no disco da clínica, acionar polícia armada para saúde mental/overdose ou cobrar tokens falha imediatamente com `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` (`MED-03`, `MED-05`).
+
+---
+
+## 6. Provas Inteiras `v3.6` ***Materia Medica*** de Separação `cGMP` e Privacidade `Chi`/`Tau`/`Fi`
+
+1. **Zero Autoliberação e Fronteira Dura de Injetáveis em `R2`:** Nenhuma clínica de bairro `R2` sintetiza injetáveis (`r2NeighborhoodInjectableSynthesisBanned == true`), e nas plantas cooperativas `MED-2`/`MED-3` a equipe produtora (`N_fab`) e a equipe analítica `Iota` (`N_qc`) obedecem a $N_{\mathrm{fab}} \cap N_{\mathrm{qc}} = \emptyset$ (`hplcGcMsPurityMinBp >= 9950`, `endotoxinMaxMeuPerMl <= 500`), roteando rejeitados à pirólise `Mu 99`.
+2. **Invariante Matemático de Privacidade `Chi` + `Tau` + `Fi` no Livro-Contábil:**
+   $$\text{clinicCustody} \equiv \text{false} \;\wedge\; \text{mobileFlashBytes} \equiv 0 \;\wedge\; \text{cameraCount}_{R0} \equiv 0 \;\wedge\; k_{\mathrm{vigilance}} \ge 5 \;\wedge\; \text{PII}_{\mathrm{vigilance}} \equiv 0$$
+   Exames (inclusive RM Halbach `MED-1`) e receitas gravam apenas no `LocalFirstR0PersonalPocketDriveV50`, respeitam a `DMA` do `Fi` na transferência `HL7/FHIR` e emitem somente contagens agregadas `k >= 5` sem PII.
+3. **Zero Prática Sem Licença:** Toda atividade clínica e `cGMP` integra a formação sem dívida (`Capa`) aos conselhos (`CRM`/`COREN`/`CRF`/`CMQ`/`OIIQ`/`OPQ` + `ANVISA`/`Health Canada`/`OMS`) sob $V_i(t) = 1 + R_i(t)$ com `domesticCareTokenMinting == 0`.

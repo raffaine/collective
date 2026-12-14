@@ -1,0 +1,164 @@
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "chi:shape.materia_medica_open_health_emancipation.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "chi:MateriaMedicaOpenHealthEmancipationLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "chi:lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-CHI-MATERIA-MEDICA"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/chi/materia-medica"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:medicalEmancipationTier",
+      "sh:datatype": "xsd:string",
+      "sh:in": [
+        "MED_0_PRIMARY_SANCTUARY",
+        "MED_1_OPEN_MEDTECH_AND_STERILE_BASICS",
+        "MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS",
+        "MED_3_PLANETARY_MEDICAL_COMMONS"
+      ],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:r2NeighborhoodInjectableSynthesisBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:independentIotaQcReleaseSeparationVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:hplcGcMsPurityMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 9950,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:endotoxinMaxMeuPerMl",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 500,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:failedLotMuPyrolysisZeroRunoffVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:openMedtechZeroDrmHeliumFreeMriSupported",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:statutoryClinicalAndCgmpLicensureBridged",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:clinicCustodyOfPersonalMedicalDataForbidden",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:smartphonePermanentStorageForbidden",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:rightToDestroyPersonalDataGuaranteed",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:cameraFreeR0DignityAndLivingWillHonored",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:pharmacovigilanceKAnonymityMin",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 5,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:pharmacovigilancePiiBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:zeroMedicalPatentEnclosureVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:existingChiTauPhiLensesPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:tertiaryOncologyAndNovelTrialsHonestTier2Flag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:domesticCareTokenMinting",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    }
+  ]
+}

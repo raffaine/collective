@@ -195,3 +195,9 @@ Parachevant la triade électrique du `Scénario Alpha` avec ***Établi-Circuit**
 Prolongeant *Établi-Circuit* (`SIL-0`) tout en préservant intégralement *Établi-Circuit*, *Powerbench* et *Cellbench* (`existingZeroAndAlphaLensesPreserved == true`), le `Scénario Alpha` agit comme co-pilier optomécanique et d'encapsulation de la lentille **`v3.6` *Lithos* du `Scénario Zéro`** ([zero_software/qc/README.md](../../zero_software/qc/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) :
 1. **`OSAT` céramique ouvert (`openOsatCeramicPackagingSupported == true`) :** Maîtrise la découpe de tranches, le câblage fil, le scellement céramique hermétique `Al2O3`/`AlN` (Modalité 6) et le sondage `ATE` en `R3`/`BIOME-04` (`SIL-1`) afin de bloquer toute altération en fin de chaîne.
 2. **Outillage de fabrique ouvert et chiplets :** Fabrique des tables XY granit à paliers à air, mini-salles blanches `ISO-5` SMIF (`> 80 %` moins de CVCA), têtes de lithographie directe `405/365 nm` (`1–10 um`) et interposeurs chiplets montant des puces `SIL-2` (`130–180 nm`) sur les cartes porteuses `>= 20` ans d'*Établi-Circuit*.
+
+---
+
+## 14. ***Materia Medica*** (`Chi + Iota + Alpha + Thêta + Kappa + Tau + Phi`) MedTech libre et IRM Halbach sans hélium (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
+
+Relié à la lentille **`v3.6` *Materia Medica* du `Scénario Chi`** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), le `Scénario Alpha` (`Zéro`/`Lithos`) fabrique et répare l'équipement clinique `MED-1` sans DRM (*Loi 29*, `openMedtechZeroDrmHeliumFreeMriSupported == true` : autoclaves, oxygène PSA, pompes à perfusion, `HPLC`, échographe et IRM Halbach `0,05–0,5 T` sans hélium liquide), en écrivant les clichés uniquement sur la clé `R0` du patient avec effacement RAM immédiat.

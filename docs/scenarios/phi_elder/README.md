@@ -134,3 +134,9 @@ Closing **100% of Wave F** alongside `Scenario Chi` (*Steady Light*) and `Scenar
    - Adds `PhiEmeritusCarePodAndHearthstoneMemorialProcess` (`col:zeroFloatVerified="true"`), uniting zero-camera mmWave fall response and care-pod balancing with unmediated hospice vigils, posthumous Blind Hydropulper execution, and 40-day Bereavement Cocoons.
 6. **Stage I Elder-Suite BOM, Québec Carapace & Operational Runbooks ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)):**
    - Delivers a bootstrap zero-camera mmWave/tactile/hospice BOM, the Québec (`FR-CA`) elder & end-of-life carapace (`C.c.Q. art. 2166–2174` *Mandat de protection*, `RLRQ c. S-32.0001` `DMA`, `RLRQ c. A-5.02` green burial, `Loi 25`), and six real-world elder-care runbooks (`ELD-01`..`ELD-06`).
+
+---
+
+## 10. ***Materia Medica*** (`Chi + Tau + Phi`) Zero-Camera Dignity & `DMA` Living-Will Continuity (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
+
+Preserving ***Hearthstone*** (`/l6/phi/hearthstone`) 100% intact (`existingChiTauPhiLensesPreserved == true`), `Scenario Phi` anchors elder privacy and end-of-life sovereignty inside **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)): locking `cameraFreeR0DignityAndLivingWillHonored == true` (`0` cameras in `R0` elder/palliative/diagnostic rooms, `60 GHz` mmWave fall sensing only), carrying *Hearthstone* `DMA` Living Wills cleanly across `MED-3` *SUS*/*RAMQ* `HL7/FHIR` escalations, and protecting elder medication monitoring under blinded `k >= 5` / `0 B` PII pharmacovigilance.

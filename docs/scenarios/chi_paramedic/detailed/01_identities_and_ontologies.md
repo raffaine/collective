@@ -633,3 +633,40 @@ chi:ClinicalTriageAndPharmacopoeiaShape
         sh:message "Wildkin community veterinary sanctuary strictly forbids economic euthanasia."
     ] .
 ```
+
+---
+
+## 7. `v3.6` Lens Ontology: ***Materia Medica*** Open-Society Pharma, MedTech & `Chi`/`Tau`/`Phi` Privacy (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`)
+
+`MateriaMedicaOpenHealthEmancipationLedgerV50` (`chi:shape.materia_medica_open_health_emancipation.v36` — canonical file [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) enforces the closed-world (`@vocab: null`, `sh:closed: true`, zero floats) `MED_0`–`MED_3` health emancipation contract and the **`Chi` + `Tau` + `Phi` Privacy Triad**:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:materia-medica:med2-bioregional-cgmp-v36",
+  "@type": "chi:MateriaMedicaOpenHealthEmancipationLedgerV50",
+  "chi:lensId": "LENS-CHI-MATERIA-MEDICA",
+  "chi:consoleRoute": "/l6/chi/materia-medica",
+  "chi:medicalEmancipationTier": "MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS",
+  "chi:r2NeighborhoodInjectableSynthesisBanned": true,
+  "chi:independentIotaQcReleaseSeparationVerified": true,
+  "chi:hplcGcMsPurityMinBp": 9965,
+  "chi:endotoxinMaxMeuPerMl": 250,
+  "chi:failedLotMuPyrolysisZeroRunoffVerified": true,
+  "chi:openMedtechZeroDrmHeliumFreeMriSupported": true,
+  "chi:statutoryClinicalAndCgmpLicensureBridged": true,
+  "chi:clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:cameraFreeR0DignityAndLivingWillHonored": true,
+  "chi:pharmacovigilanceKAnonymityMin": 5,
+  "chi:pharmacovigilancePiiBytes": 0,
+  "chi:zeroMedicalPatentEnclosureVerified": true,
+  "chi:existingChiTauPhiLensesPreserved": true,
+  "chi:tertiaryOncologyAndNovelTrialsHonestTier2Flag": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```

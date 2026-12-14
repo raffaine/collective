@@ -1908,6 +1908,100 @@ def validate_lithos_open_silicon_emancipation(
     }
 
 
+def validate_materia_medica_open_health_emancipation(
+    medical_emancipation_tier: str,
+    r2_injectable_synthesis_attempted: bool,
+    independent_iota_qc_release_separation_verified: bool,
+    hplc_gcms_purity_bp: int,
+    endotoxin_meu_per_ml: int,
+    failed_lot_mu_pyrolysis_zero_runoff_verified: bool,
+    open_medtech_zero_drm_helium_free_mri_supported: bool,
+    statutory_clinical_and_cgmp_licensure_bridged: bool,
+    clinic_custody_of_personal_medical_data_attempted: bool,
+    smartphone_permanent_storage_attempted: bool,
+    right_to_destroy_personal_data_guaranteed: bool,
+    camera_free_r0_dignity_and_living_will_honored: bool,
+    pharmacovigilance_k_anonymity: int,
+    pharmacovigilance_pii_bytes: int,
+    zero_medical_patent_enclosure_verified: bool,
+    existing_chi_tau_phi_lenses_preserved: bool,
+    tertiary_oncology_and_novel_trials_honest_tier2_flag: bool = True,
+    domestic_care_token_minting: int = 0,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Chi + Iota + Alpha + Theta + Kappa + Tau + Phi
+    Materia Medica (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`):
+    - Enforces four-tier medical/pharma emancipation (`MED_0`..`MED_3`), banning R2 neighborhood
+      injectable synthesis and locking independent Iota cGMP QC release (`>= 9,950 bp` HPLC,
+      `<= 500 mEU/mL` endotoxin, failed-lot Mu 99 pyrolysis).
+    - Enforces the Chi + Tau + Phi Privacy Triad: zero clinic chart custody, zero smartphone
+      flash persistence, unilateral right to destroy personal medical data, camera-free R0
+      elder/diagnostic dignity + DMA Living Will continuity, and blinded `k >= 5` / `0 B` PII
+      pharmacovigilance.
+    - Locks open MedTech/helium-free Halbach MRI, accredited clinical/cGMP licensure, zero medical
+      patent enclosure, zero care billing (`0 BCC`), preservation of existing lenses, and honest
+      tertiary oncology/surgery/blood Tier-2 transition handoffs.
+    """
+    valid_tiers = {
+        "MED_0_PRIMARY_SANCTUARY",
+        "MED_1_OPEN_MEDTECH_AND_STERILE_BASICS",
+        "MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS",
+        "MED_3_PLANETARY_MEDICAL_COMMONS",
+    }
+    if medical_emancipation_tier not in valid_tiers:
+        raise SovereignInvariantError("ERR_MATERIA_MEDICA_INVALID_TIER", medical_emancipation_tier)
+
+    for name, val in [
+        ("hplc_gcms_purity_bp", hplc_gcms_purity_bp),
+        ("endotoxin_meu_per_ml", endotoxin_meu_per_ml),
+        ("pharmacovigilance_k_anonymity", pharmacovigilance_k_anonymity),
+        ("pharmacovigilance_pii_bytes", pharmacovigilance_pii_bytes),
+        ("domestic_care_token_minting", domestic_care_token_minting),
+    ]:
+        checked_i64(val, name)
+
+    if not existing_chi_tau_phi_lenses_preserved:
+        raise SovereignInvariantError("ERR_MATERIA_MEDICA_EXISTING_LENSES_PRESERVATION_REQUIRED")
+    if r2_injectable_synthesis_attempted:
+        raise SovereignInvariantError("ERR_MATERIA_MEDICA_R2_INJECTABLE_SYNTHESIS_BANNED")
+    if (
+        not independent_iota_qc_release_separation_verified
+        or hplc_gcms_purity_bp < 9950
+        or hplc_gcms_purity_bp > BP_SCALE
+        or endotoxin_meu_per_ml < 0
+        or endotoxin_meu_per_ml > 500
+        or not failed_lot_mu_pyrolysis_zero_runoff_verified
+    ):
+        raise SovereignInvariantError("ERR_MATERIA_MEDICA_INDEPENDENT_CGMP_QC_BREACH")
+    if (
+        clinic_custody_of_personal_medical_data_attempted
+        or smartphone_permanent_storage_attempted
+        or not right_to_destroy_personal_data_guaranteed
+        or not camera_free_r0_dignity_and_living_will_honored
+        or pharmacovigilance_k_anonymity < 5
+        or pharmacovigilance_pii_bytes != 0
+    ):
+        raise SovereignInvariantError("ERR_MATERIA_MEDICA_CHI_TAU_PHI_PRIVACY_TRIAD_BREACH")
+    if (
+        not open_medtech_zero_drm_helium_free_mri_supported
+        or not statutory_clinical_and_cgmp_licensure_bridged
+        or not zero_medical_patent_enclosure_verified
+    ):
+        raise SovereignInvariantError("ERR_MATERIA_MEDICA_LICENSURE_OR_OPEN_MEDTECH_BREACH")
+    if not tertiary_oncology_and_novel_trials_honest_tier2_flag or domestic_care_token_minting != 0:
+        raise SovereignInvariantError("ERR_MATERIA_MEDICA_BOUNDARY_OR_BILLING_VIOLATION")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-CHI-MATERIA-MEDICA",
+        "consoleRoute": "/l6/chi/materia-medica",
+        "medicalEmancipationTier": medical_emancipation_tier,
+        "hplcGcMsPurityBp": hplc_gcms_purity_bp,
+        "pharmacovigilancePiiBytes": 0,
+        "domesticCareTokenMinting": 0,
+    }
+
+
 
 
 

@@ -45,3 +45,14 @@ Pour garantir que l'intervention clinique d'urgence et la confidentialité des d
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Preuves entières 64 bits de tolérance posologique (`<= 200 bp`), pureté (`>= 9 950 bp`), latence `< 500 ms` et `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §7 | `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`) Mermaid + BPMN 2.0 XML exécutable |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Nomenclature Matérielle Stade I Trauma/Clinique/Dispensaire, Carapace Québec (`FR-CA`) `LSSSS`/`CMQ`/`P-38.001`/`CACTUS`/`LRSSS` et 6 Guides (`MED-01`..`MED-06`) |
+
+---
+
+## 3. Extension de lentille `v3.6` : ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`) — Pharmacopée ouverte, MedTech et confidentialité `Chi`/`Tau`/`Phi`
+
+* **Ontologies et SHACL monde fermé (`01` §7) :** Ajoute `MateriaMedicaOpenHealthEmancipationLedgerV50` et `chi:shape.materia_medica_open_health_emancipation.v36` ([`shacl_chi_materia_medica_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) verrouillant `MED_0`–`MED_3`, l'interdiction des injectables en `R2`, la libération indépendante `Iota` (`HPLC >= 9 950 bp`, endotoxine `<= 500 mEU/mL`), la pyrolyse `Mu 99`, l'IRM Halbach sans hélium, les permis cliniques/`cGMP`, la **triade de confidentialité `Chi` + `Tau` + `Phi`** et `domesticCareTokenMinting == 0`.
+* **Intention sémantique (`02` §5) :** Ajoute `MateriaMedicaOpenPharmaAndMedtechIntent` (`@vocab: null`, zéro flottant).
+* **Console wireframe (`03` §5) :** Ajoute la console `/l6/chi/materia-medica` ***Materia Medica***.
+* **Gouvernance et preuves entières (`04` §6) :** Formalise la séparation `Iota`, la pharmacovigilance `k >= 5` / `0 B` PII et l'effacement RAM `Chi`/`Tau`/`Phi` dans le Grand Livre Thermodynamique.
+* **BPMN 2.0 exécutable (`05` §8) :** Ajoute `ChiMateriaMedicaOpenPharmaAndPrivacyProcess` (`col:zeroFloatVerified="true"`).
+* **Guides (`06` §7) :** Ajoute `MED-08`–`MED-10` couvrant la mise en service MedTech/IRM `MED-1`, la libération `cGMP` `MED-2` + pyrolyse `Mu 99` et l'escalade tertiaire *RAMQ*/*SUS* sous la triade `Chi`/`Tau`/`Phi`.

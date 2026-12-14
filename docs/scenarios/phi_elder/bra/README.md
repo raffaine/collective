@@ -135,3 +135,9 @@ Concluindo **100% da Onda F** ao lado do `Scenario Chi` (*Luz Serena*) e do `Sce
    - Adiciona `PhiEmeritusCarePodAndHearthstoneMemorialProcess` (`col:zeroFloatVerified="true"`), integrando reflexo mmWave sem câmera e equilíbrio do círculo de cuidado a vigílias não-mediadas, Hidropulper Cego póstumo e Casulos de Luto de 40 dias.
 6. **BOM Estágio I, Carapaça do Québec e Runbooks Operacionais ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)):**
    - Entrega a lista de hardware de bootstrap (mmWave/tátil/hospício), a carapaça jurídica do Québec (`C.c.Q. art. 2166–2174` *Mandat de protection*, `RLRQ c. S-32.0001` `DMA`, `RLRQ c. A-5.02` sepultamento ecológico, `Loi 25`) e seis runbooks de cuidado sênior (`ELD-01`..`ELD-06`).
+
+---
+
+## 10. ***Materia Medica*** (`Chi + Tau + Fi`) Dignidade Sem Câmeras e Continuidade das `DMA` (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
+
+Preservando ***Lareira*** (`/l6/phi/hearthstone`) intacta (`existingChiTauPhiLensesPreserved == true`), o `Cenário Fi` ancora a privacidade sênior na lente **`v3.6` *Materia Medica* do `Cenário Chi`** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)): garante `cameraFreeR0DignityAndLivingWillHonored == true` (`0` câmeras em quartos/diagnósticos `R0`, apenas mmWave `60 GHz`), leva Diretivas Antecipadas (`DMA`) nas transferências `HL7/FHIR` ao *SUS*/*RAMQ* e blinda a farmacovigilância sênior com `k >= 5` e `0 B` de PII.

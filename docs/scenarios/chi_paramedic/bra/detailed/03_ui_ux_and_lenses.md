@@ -138,3 +138,34 @@ Construído como terminal E-Ink/HTML5 calmo e sem cintilação (`0 Hz`) para con
 - **Caminho Crítico Zero-LLM:** Alertas de trauma, overdose e parada cardíaca ignoram qualquer modelo de linguagem ou dependência em nuvem (`0` tokens de LLM no trajeto).
 - **Zeragem Obrigatória de RAM ao Fim da Consulta:** Ejetar o `LocalFirstR0PersonalPocketDriveV50` do paciente zera imediatamente a RAM volátil do terminal e exibe `[RAM ZERADA]` (`clinicCustodyOfPersonalMedicalDataForbidden == true`).
 - **Trava Solenoide do Dispensário:** Caso `hplcGcMsPurityMinBp < 9950`, `dosageToleranceMaxBp > 200` ou `observedColdChainTempMk` saia de `[275150, 277150] mK`, o armário trava fisicamente e destaca `[4] Enviar Mu 99` (`MED-02`).
+
+---
+
+## 5. Console `v3.6`: ***Materia Medica*** — Farmacopeia Aberta, MedTech e Privacidade (`/l6/chi/materia-medica`)
+
+Opera estritamente em RAM volátil sem disco nas estações clínicas, de MedTech/RM aberta `MED-1` e controle `cGMP` `MED-2`—preservando *Luz Serena*, *Linha de Abrigo*, *Olho Interior* e *Lareira*:
+
+```text
++------------------------------------------------------------------------------+
+| MATERIA MEDICA (/l6/chi/materia-medica) — SAÚDE & FARMA ABERTA [v3.6 0-FLT]  |
++------------------------------------------------------------------------------+
+| NÍVEL ATIVO : MED-2 (Planta Cooperativa cGMP ISO-5/7 Essenciais e Biológicos)|
+| ESCADA      : [MED-0 Clínica] -> [MED-1 RM/MedTech] -> [*MED-2 cGMP*]        |
+| TRAVA R2    : Injetáveis em R2 PROIBIDOS [OK] | Cobrança Cuidado: 0 BCC [OK] |
++------------------------------------------------------------------------------+
+| TRAVAS QC INDEPENDENTE & MEDTECH (CHI + IOTA + ALFA + TETA + CAPA)           |
+|  * IOTA QC Duplo  : Produtor != Liberador| HPLC: 9.965 bp | LAL: 250 mEU [OK]|
+|  * TETA/MU Ciclo  : Borossilicato Tipo I | Rejeitado -> Pirólise Mu 99   [OK]|
+|  * ALFA/LITHOS    : RM Halbach 0,05-0,5T sem Hélio + O2 PSA + HPLC Aberto[OK]|
+|  * CAPA/ÉPSILON   : CRM/COREN/CRF/CMQ + ANVISA/Health Canada cGMP Ativos [OK]|
++------------------------------------------------------------------------------+
+| TRÍADE DE PRIVACIDADE CHI + TAU + FI                                         |
+|  * CHI Drive R0   : Exame/Receita -> Drive R0 | RAM da Sala: ZERADA      [OK]|
+|  * TAU Olho Int.  : Projeção Opt-In APENAS    | Flash Celular: 0 Bytes   [OK]|
+|  * FI Dignidade   : 0 Câmeras (mmWave 60GHz)  | Testamento Vital DMA ON  [OK]|
+|  * Farmacovigil.  : Agregado Cego k >= 5      | PII Exportada: 0 Bytes   [OK]|
++------------------------------------------------------------------------------+
+| PONTE HONESTA NÍVEL 2: Cirurgia Terciária/Oncologia/Sangue -> SUS/RAMQ FHIR  |
+| [ ASSINAR QC IOTA ] [ EJETAR DRIVE R0 + ZERAR RAM ] [ IMPRIMIR HL7/FHIR ]    |
++------------------------------------------------------------------------------+
+```

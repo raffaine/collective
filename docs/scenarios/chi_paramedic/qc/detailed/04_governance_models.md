@@ -100,3 +100,13 @@ La Couche 4 impose un triple verrou inconditionnel sur tous les parcours cliniqu
 $$\text{clinicCustodyOfPersonalMedicalDataForbidden} \equiv \text{true} \;\wedge\; \text{carceralPoliceDispatchBanned} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0$$
 
 Tout schéma ou flux tentant de conserver des dossiers patients sur disque clinique, de dépêcher la police armée pour une crise psychique/surdose ou de facturer des jetons échoue immédiatement avec `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` (`MED-03`, `MED-05`).
+
+---
+
+## 6. Preuves entières `v3.6` ***Materia Medica*** de séparation `cGMP` et confidentialité `Chi`/`Tau`/`Phi`
+
+1. **Zéro auto-libération et frontière stricte des injectables en `R2` :** Aucune clinique de quartier `R2` ne synthétise d'injectables (`r2NeighborhoodInjectableSynthesisBanned == true`), et en `MED-2`/`MED-3` la guilde productrice (`N_fab`) et le laboratoire analytique indépendant `Iota` (`N_qc`) vérifient $N_{\mathrm{fab}} \cap N_{\mathrm{qc}} = \emptyset$ (`hplcGcMsPurityMinBp >= 9950`, `endotoxinMaxMeuPerMl <= 500`), envoyant tout lot refusé vers la pyrolyse `Mu 99`.
+2. **Invariant mathématique de confidentialité `Chi` + `Tau` + `Phi` (*Loi 25*) :**
+   $$\text{clinicCustody} \equiv \text{false} \;\wedge\; \text{mobileFlashBytes} \equiv 0 \;\wedge\; \text{cameraCount}_{R0} \equiv 0 \;\wedge\; k_{\mathrm{vigilance}} \ge 5 \;\wedge\; \text{PII}_{\mathrm{vigilance}} \equiv 0$$
+   Examens (dont IRM Halbach `MED-1`) et ordonnances s'écrivent uniquement sur la `LocalFirstR0PersonalPocketDriveV50`, honorent la `DMA` (`Phi`) lors de l'escalade `HL7/FHIR` et n'émettent que des agrégats aveugles `k >= 5` sans PII.
+3. **Zéro exercice sans permis :** Toute activité clinique et `cGMP` arrime l'apprentissage sans dette (`Kappa`) aux ordres statutaires (`CMQ`/`OIIQ`/`OPQ` + *Santé Canada*/`OMS`) sous $V_i(t) = 1 + R_i(t)$ avec `domesticCareTokenMinting == 0`.

@@ -44,3 +44,14 @@ Para evitar que a resposta clínica de emergência e o cuidado privado ao pacien
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Provas inteiras 64 bits de tolerância de dosagem (`<= 200 bp`), pureza (`>= 9.950 bp`), despacho `< 500 ms` e `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §7 | `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`) em Mermaid + BPMN 2.0 XML executável |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | BOM Estágio I Trauma/Clínica/Dispensário, Carapaça do Québec (`FR-CA`) `LSSSS`/`CMQ`/`P-38.001`/`CACTUS`/`LRSSS` e 6 Runbooks (`MED-01`..`MED-06`) |
+
+---
+
+## 3. Expansão de Lente `v3.6`: ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`) — Farmacopeia Aberta, MedTech e Privacidade `Chi`/`Tau`/`Fi`
+
+* **Ontologias & SHACL de Mundo Fechado (`01` §7):** Adiciona `MateriaMedicaOpenHealthEmancipationLedgerV50` e `chi:shape.materia_medica_open_health_emancipation.v36` ([`shacl_chi_materia_medica_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) travando `MED_0`–`MED_3`, proibição de injetáveis em `R2`, liberação independente `Iota` (`HPLC >= 9.950 bp`, endotoxina `<= 500 mEU/mL`), pirólise `Mu 99`, MedTech/RM Halbach sem hélio, licenciamento `cGMP`/clínico, a **tríade de privacidade `Chi` + `Tau` + `Fi`** e `domesticCareTokenMinting == 0`.
+* **Intenção Semântica (`02` §5):** Adiciona `MateriaMedicaOpenPharmaAndMedtechIntent` (`@vocab: null`, zero floats).
+* **Console Wireframe (`03` §5):** Adiciona o console `/l6/chi/materia-medica` ***Materia Medica***.
+* **Governança & Provas Inteiras (`04` §6):** Formaliza separação de liberação `Iota`, farmacovigilância `k >= 5` / `0 B` PII e zeragem de RAM `Chi`/`Tau`/`Fi` no Livro-Contábil.
+* **BPMN 2.0 Executável (`05` §8):** Adiciona `ChiMateriaMedicaOpenPharmaAndPrivacyProcess` (`col:zeroFloatVerified="true"`).
+* **Runbooks (`06` §7):** Acrescenta `MED-08`–`MED-10` cobrindo `MED-1` MedTech/RM aberta, `MED-2` liberação `cGMP` independente + pirólise `Mu 99` e transferência terciária `SUS`/`RAMQ` sob a tríade `Chi`/`Tau`/`Fi`.

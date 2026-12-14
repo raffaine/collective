@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-THE
 
 ---
 
+## `v3.6` (2026-12-13) — ***Materia Medica*** (`/l6/chi/materia-medica`) `Type-I` Borosilicate Vials, Surgical `316L` & Closed-Loop Pharma Abatement Co-Pillar (`Chi` + `Iota` + `Alpha` + `Theta` + `Kappa` + `Tau` + `Phi`)
+* **What Changed:** Added Section 11 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Theta` into **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) for low-iron `Type-I` borosilicate ampoules/vials (`0 mg` heavy-metal leaching), `316L`/titanium surgical steel, USP inorganic electrolytes/buffers, and closed-loop solvent recovery paired with `Scenario Mu` `material_id = 99` pyrolysis (`failedLotMuPyrolysisZeroRunoffVerified == true`).
+
+---
+
 ## `v3.6` (2026-12-13) — ***Lithos*** (`/l6/zero/lithos`) Wafer Reclamation, Solar Quartz/Polysilicon, Closed-Loop `UPW` & Ceramic Packaging Co-Pillar (`Zero` + `Alpha` + `Theta` + `Iota` + `Kappa`)
 * **What Changed:** Added Section 10 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Theta` as the elemental, chemical-abatement, and hydrogeological co-pillar of **`Scenario Zero`'s `v3.6` *Lithos*** ([zero_software/README.md](../zero_software/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld))—locking `Mu` $\to$ `Theta` wafer reclamation, `NBIOME-04` solar quartz/polysilicon feedstock, hermetic `Al2O3`/`AlN` ceramic packages, `>= 9,000 bp` (`9,800 bp` hydro-basin target) closed-loop `UPW` recycling, hard dry-aquitard wet-fab siting prohibition, and `0 ug` untreated fluoride/solvent effluent via `CaF2` mineralization.
 

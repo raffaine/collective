@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-ALP
 
 ---
 
+## `v3.6` (2026-12-13) — ***Materia Medica*** (`/l6/chi/materia-medica`) Open MedTech Hardware & Helium-Free `0.05–0.5 T` Halbach Open MRI Co-Pillar (`Chi` + `Iota` + `Alpha` + `Theta` + `Kappa` + `Tau` + `Phi`)
+* **What Changed:** Added Section 14 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Alpha` into **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) for zero-DRM `MED-1` open clinical hardware (autoclaves, PSA oxygen concentrators, infusion pumps, open `HPLC`, open ultrasound, helium-free `0.05–0.5 T` Halbach Open MRI) streaming scans strictly onto `Chi`/`Tau` `R0` pocket drives.
+
+---
+
 ## `v3.6` (2026-12-13) — ***Lithos*** (`/l6/zero/lithos`) Open `OSAT` Ceramic Packaging, `ISO-5` Mini-Cleanrooms & Direct-Write Tooling Co-Pillar (`Zero` + `Alpha` + `Theta` + `Iota` + `Kappa`)
 * **What Changed:** Added Section 13 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Alpha` (preserving *Circuitbench*, *Powerbench*, and *Cellbench* 100% intact) as a core co-pillar of **`Scenario Zero`'s `v3.6` *Lithos*** ([zero_software/README.md](../zero_software/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld))—delivering `SIL-1` open `OSAT` dicing, wire-bonding, and hermetic ceramic `Al2O3`/`AlN` packaging, granite air-bearing stages, `ISO-5` SMIF mini-cleanrooms, `405/365 nm` direct-write litho tooling, and modular chiplet interposers on `>= 20`-year *Circuitbench* carriers.
 

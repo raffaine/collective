@@ -138,3 +138,34 @@ Built as a calm, flicker-free (`0 Hz`) E-Ink/HTML5 terminal for clinic exam benc
 - **Zero-LLM Critical Path:** Trauma, overdose, and cardiac alerts bypass every language model and network cloud dependency (`0` LLM tokens in path).
 - **Mandatory Exam-End RAM Wipe:** Ejecting the patient's `LocalFirstR0PersonalPocketDriveV50` immediately zeroes the exam terminal's volatile RAM buffer and displays `[RAM WIPED]` (`clinicCustodyOfPersonalMedicalDataForbidden == true`).
 - **Solenoid-Coupled Dispensary Lock:** If `hplcGcMsPurityMinBp < 9950`, `dosageToleranceMaxBp > 200`, or `observedColdChainTempMk` drifts outside `[275150, 277150] mK`, the cabinet solenoid locks physically and highlights `[4] Route to Mu 99` (`MED-02`).
+
+---
+
+## 5. `v3.6` Lens Console: ***Materia Medica*** Open Pharmacopoeia, MedTech & Privacy Console (`/l6/chi/materia-medica`)
+
+Operates strictly in diskless volatile RAM on clinic, `MED-1` Open-MedTech/MRI, and `MED-2` `cGMP` analytical slates—never displacing *Steady Light*, *Harborline*, *Inner Eye*, or *Hearthstone*:
+
+```text
++------------------------------------------------------------------------------+
+| MATERIA MEDICA (/l6/chi/materia-medica) — OPEN HEALTH & PHARMA [v3.6 0-FLT]  |
++------------------------------------------------------------------------------+
+| ACTIVE TIER : MED-2 (Bioregional cGMP ISO-5/7 Essential Medicines & Biologics|
+| LADDER      : [MED-0 Clinic] -> [MED-1 Open MRI/MedTech] -> [*MED-2 cGMP*]   |
+| R2 GUARD    : R2 Injectable Synthesis BANNED [OK] | Care Billing: 0 BCC [OK] |
++------------------------------------------------------------------------------+
+| INDEPENDENT QC & MEDTECH INTERLOCKS (CHI + IOTA + ALPHA + THETA + KAPPA)     |
+|  * IOTA Dual QC   : Maker != Releaser | HPLC: 9,965 bp | LAL: 250 mEU/mL [OK]|
+|  * THETA/MU Loop  : Type-I Borosilicate | Failed Lot -> Mu 99 Pyrolysis  [OK]|
+|  * ALPHA/LITHOS   : 0.05-0.5T Halbach Open MRI + PSA O2 + Open HPLC      [OK]|
+|  * KAPPA/EPSILON  : CRM/CMQ/OIIQ/OPQ + ANVISA/Health Canada cGMP Bridged [OK]|
++------------------------------------------------------------------------------+
+| CHI + TAU + PHI PRIVACY TRIAD                                                |
+|  * CHI Pocket Drive : Scan/Rx -> R0 Drive ONLY | Exam RAM: WIPED ON EJECT[OK]|
+|  * TAU Inner Eye    : Opt-In Projection ONLY   | Mobile Flash: 0 Bytes   [OK]|
+|  * PHI Dignity      : 0 Cameras (60GHz mmWave) | DMA Living Will Linked  [OK]|
+|  * Pharmacovigilance: k >= 5 Blinded Aggregate | PII Exported: 0 Bytes   [OK]|
++------------------------------------------------------------------------------+
+| HONEST TIER-2 BRIDGE: Tertiary Surgery/Oncology/Blood -> SUS/RAMQ HL7/FHIR   |
+| [ IOTA QC SIGN-OFF ] [ EJECT R0 DRIVE + WIPE RAM ] [ PRINT MINIMAL HL7/FHIR ]|
++------------------------------------------------------------------------------+
+```

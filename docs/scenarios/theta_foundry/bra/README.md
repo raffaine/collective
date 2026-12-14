@@ -158,3 +158,9 @@ Para inaugurar a **Onda D** (`Theta`, `Eta`, `Mu`, `Nu`, `Xi`) com especificaç�
 Expandindo a redução solar de quartzo de `BIOME-08` e o Domínio B de vidro/reagentes para a lente **`v3.6` *Lithos* do `Cenário Zero`** ([zero_software/bra/README.md](../../zero_software/bra/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)), o `Cenário Teta` sustenta a base elementar e ambiental do silício aberto (`SIL-1` $\to$ `SIL-3`):
 1. **Recuperação de Wafers, Polissilício Solar e Cerâmica Hermética:** Recondiciona wafers de teste e fios de ligação do minério urbano `Mu` (`>= 9.500 bp`), refina quartzo/polissilício solar em `NBIOME-04` (`>= 9.999 bp`) e produz cadinhos de sílica fundida e pacotes cerâmicos herméticos `Al2O3`/`AlN` de `50+` anos para o `OSAT` do `Alfa`.
 2. **Travas Hidrogeológicas e Efluente Zero:** Impõe `dryAquitardWetFabSitingBanned == true` (quartzo seco em `NBIOME-04`; fábricas úmidas somente em bacias hídricas `NBIOME-06`/`07` com `upwClosedLoopRecycleMinBp >= 9000` / meta `9.800 bp`) e `untreatedFluorideOrSolventEffluentUg == 0` via mineralização `CaF2` e lavadores de gases (`<= -150 Pa`).
+
+---
+
+## 11. ***Materia Medica*** (`Chi + Iota + Alfa + Teta + Capa + Tau + Fi`) Frascos Borossilicato `Tipo I`, Aço Cirúrgico e Abatimento Zero Efluente (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
+
+Vinculado à lente **`v3.6` *Materia Medica* do `Cenário Chi`** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), o `Cenário Teta` fornece ampolas/frascos borossilicato `Tipo I` de baixo ferro (`0 mg` de lixiviação), instrumentos cirúrgicos `316L`/titânio, sais USP e recuperação fechada de solventes integrada à pirólise `Mu 99` (`failedLotMuPyrolysisZeroRunoffVerified == true`).

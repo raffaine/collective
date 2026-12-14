@@ -185,3 +185,9 @@ Pareada ao **`Cenário Kappa`** ([kappa_apprenticeship/bra/README.md](../../kapp
 Preservando integralmente *Caderno Epistêmico*, ***Tutor Socrático***, ***Almanaque*** e ***Episteme***, o `Cenário Iota` atua como pilar epistêmico, metrológico e químico da lente **`v3.6` *Lithos* do `Cenário Zero`** ([zero_software/bra/README.md](../../zero_software/bra/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)):
 1. **PDKs Abertos sem NDA e `Prior Art` Defensivo (`ndaFreeOpenPdkReplicatedMinNodesN >= 3`, `metrologyDriftMaxBp <= 50`):** Replica modelos SPICE, regras DRC/LVS e bibliotecas de células/SRAM em `N >= 3` laboratórios independentes com deriva metrológica `<= 50 bp`, carimbando `Prior Art` defensivo contra cercamento patentário.
 2. **Auditoria Óptica/MEV Chip vs. GDSII (`gdsiiToDieOpticalSemAuditVerified == true`) e Fotorresistes sem PFAS (`pfasFreePhotoresistMandateActive == true`):** Em parceria com o `Cenário Rô`, decapa aleatoriamente chips fabricados para validar a geometria física contra o GDSII público, impondo fotorresistes livres de PFAS e monitoramento hídrico aberto.
+
+---
+
+## 11. ***Materia Medica*** (`Chi + Iota + Alfa + Teta + Capa + Tau + Fi`) Controle `cGMP` Independente e Paridade de Ensaios (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
+
+Atuando como pilar independente de controle analítico da lente **`v3.6` *Materia Medica* do `Cenário Chi`** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), o `Cenário Iota` impõe `independentIotaQcReleaseSeparationVerified == true` (`N_fab ∩ N_qc = ∅`, `HPLC`/`GC-MS >= 9.950 bp`, endotoxina `<= 500 mEU/mL`), bioequivalência `N >= 3` com paridade de resultados nulos (`zeroMedicalPatentEnclosureVerified == true`) e farmacovigilância `k >= 5` / `0 B` PII sob a tríade `Chi` + `Tau` + `Fi`.

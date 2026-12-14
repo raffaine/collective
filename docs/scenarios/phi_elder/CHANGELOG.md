@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-PHI
 
 ---
 
+## `v3.6` (2026-12-13) — ***Materia Medica*** (`/l6/chi/materia-medica`) `Chi` + `Tau` + `Phi` Elder Privacy, Zero-Camera Dignity & `DMA` Living-Will Co-Link
+* **What Changed:** Added Section 10 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Phi` (*Hearthstone* preserved intact) directly into **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) to guarantee camera-free `R0` diagnostic/palliative care (`60 GHz` mmWave only), unconditional `DMA` Living Will continuity across `HL7/FHIR` tertiary handoffs, and blinded `k >= 5` / `0 B` PII elder pharmacovigilance.
+
+---
+
 ## `v3.5` (2026-12-11) — Deep-Dive Engineering Hardening: Zero-Camera mmWave Safety, Care-Pod Dispersion & *Hearthstone* Hospice Specs (`Wave F` 100% Complete)
 * **What Changed:** Completed the full tri-locale (`EN`, `PT-BR`, `FR-CA`) `v3.5` engineering deep dive across all 24 `phi_elder` documents, closing **100% of Wave F** (`Chi`, `Upsilon`, `Phi`).
 * **Key Architectural Additions Recorded in `v3.5`:**

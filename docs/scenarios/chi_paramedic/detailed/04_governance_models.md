@@ -99,3 +99,13 @@ Layer 4 enforces an unconditional triple lock across all clinical, mental-health
 $$\text{clinicCustodyOfPersonalMedicalDataForbidden} \equiv \text{true} \;\wedge\; \text{carceralPoliceDispatchBanned} \equiv \text{true} \;\wedge\; \text{domesticCareTokenMinting} \equiv 0$$
 
 Any schema or workflow attempting to retain personal patient charts on clinic disks, route mental-health/overdose calls to armed police, or bill care tokens fails immediately with `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` (`MED-03`, `MED-05`).
+
+---
+
+## 6. `v3.6` ***Materia Medica*** Integer `cGMP` Release Separation & `Chi`/`Tau`/`Phi` Privacy Proofs
+
+1. **Zero Self-Release & Strict `R2` Injectable Boundary:** No neighborhood `R2` clinic may synthesize injectables (`r2NeighborhoodInjectableSynthesisBanned == true`), and at `MED-2`/`MED-3` cooperative `cGMP` plants, the manufacturing guild (`N_fab`) and independent `Iota` analytical release guild (`N_qc`) satisfy $N_{\mathrm{fab}} \cap N_{\mathrm{qc}} = \emptyset$ (`hplcGcMsPurityMinBp >= 9950`, `endotoxinMaxMeuPerMl <= 500`); any rejected lot locks physically to `Scenario Mu` `material_id = 99` pyrolysis.
+2. **Mathematical `Chi` + `Tau` + `Phi` Privacy Invariant:**
+   $$\text{clinicCustody} \equiv \text{false} \;\wedge\; \text{mobileFlashBytes} \equiv 0 \;\wedge\; \text{cameraCount}_{R0} \equiv 0 \;\wedge\; k_{\mathrm{vigilance}} \ge 5 \;\wedge\; \text{PII}_{\mathrm{vigilance}} \equiv 0$$
+   Diagnostic images (including `MED-1` Halbach Open MRI), lab results, and prescriptions write strictly to the patient's `LocalFirstR0PersonalPocketDriveV50`, honor `Phi` `DMA` Living Wills on `HL7/FHIR` escalation, and export only blinded `k >= 5` zero-PII adverse-event counts.
+3. **Zero Unlicensed Practice:** All clinical and `cGMP` operations bridge `Kappa` debt-free training directly into statutory licensure (`CRM`/`COREN`/`CRF`/`CMQ`/`OIIQ`/`OPQ` + `ANVISA`/`Health Canada`/`WHO`) under $V_i(t) = 1 + R_i(t)$ with `domesticCareTokenMinting == 0`.

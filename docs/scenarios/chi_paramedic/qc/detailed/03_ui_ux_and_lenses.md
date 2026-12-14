@@ -139,3 +139,34 @@ Conçue comme terminal E-Ink/HTML5 calme sans scintillement (`0 Hz`) pour salles
 - **Chemin Critique Zéro-LLM :** Les alertes trauma, surdose et cardiaques contournent tout modèle de langage et toute dépendance infonuagique (`0` jeton LLM dans la boucle).
 - **Effacement Obligatoire de la RAM en Fin d'Examen :** Éjecter la `LocalFirstR0PersonalPocketDriveV50` du patient remet immédiatement à zéro la RAM volatile et affiche `[RAM EFFACEE]` (`clinicCustodyOfPersonalMedicalDataForbidden == true`).
 - **Verrou Solénoïde du Dispensaire :** Si `hplcGcMsPurityMinBp < 9950`, `dosageToleranceMaxBp > 200` ou si `observedColdChainTempMk` sort de `[275150, 277150] mK`, l'armoire se verrouille matériellement et met en évidence `[4] Envoyer Mu 99` (`MED-02`).
+
+---
+
+## 5. Console `v3.6` : ***Materia Medica*** — Pharmacopée ouverte, MedTech et confidentialité (`/l6/chi/materia-medica`)
+
+Fonctionne strictement en RAM volatile sans disque sur les stations cliniques, MedTech/IRM ouverte `MED-1` et contrôle `cGMP` `MED-2` — préservant *Lumière Douce*, *Ligne de Havre*, *L'Œil Intérieur* et *Pierre d'Âtre* :
+
+```text
++------------------------------------------------------------------------------+
+| MATERIA MEDICA (/l6/chi/materia-medica) — SANTÉ & PHARMA LIBRE [v3.6 0-FLOT] |
++------------------------------------------------------------------------------+
+| PALIER ACTIF: MED-2 (Usine coopérative cGMP ISO-5/7 Essentiels & Biologiques)|
+| ÉCHELLE     : [MED-0 Clinique] -> [MED-1 IRM/MedTech] -> [*MED-2 cGMP*]      |
+| GARDE R2    : Injectables en R2 INTERDITS [OK] | Facturation Soins: 0 BCC[OK]|
++------------------------------------------------------------------------------+
+| VERROUS CQ INDÉPENDANT & MEDTECH (CHI + IOTA + ALPHA + THÊTA + KAPPA)        |
+|  * IOTA CQ Double : Fab != Libérateur   | HPLC: 9 965 bp | LAL: 250 mEU  [OK]|
+|  * THÊTA/MU Boucle: Borosilicate Type I | Rejet -> Pyrolyse Mu 99        [OK]|
+|  * ALPHA/LITHOS   : IRM Halbach 0,05-0,5T sans hélium + O2 PSA + HPLC    [OK]|
+|  * KAPPA/ÉPSILON  : CMQ/OIIQ/OPQ + Santé Canada/OMS cGMP Arrimage Actif  [OK]|
++------------------------------------------------------------------------------+
+| TRIADE DE CONFIDENTIALITÉ CHI + TAU + PHI (LOI 25)                           |
+|  * CHI Clé R0     : Scan/Ord. -> Clé R0 SEULE | RAM Salle : EFFACÉE      [OK]|
+|  * TAU Œil Int.   : Projection Opt-In SEULE   | Flash Mobile : 0 Octet   [OK]|
+|  * PHI Dignité    : 0 Caméra (60 GHz mmWave)  | DMA (S-32.0001) Liée     [OK]|
+|  * Pharmacovigil. : Agrégat Aveugle k >= 5    | PII Exportée : 0 Octet   [OK]|
++------------------------------------------------------------------------------+
+| PONT HONNÊTE NIVEAU 2 : Chirurgie/Oncologie/Sang -> RAMQ/SUS HL7/FHIR        |
+| [ SIGNER CQ IOTA ] [ ÉJECTER CLÉ R0 + EFFACER RAM ] [ IMPRIMER HL7/FHIR ]    |
++------------------------------------------------------------------------------+
+```

@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-IOT
 
 ---
 
+## `v3.6` (2026-12-13) — ***Materia Medica*** (`/l6/chi/materia-medica`) Independent `cGMP` QC Release, Bioequivalence & Zero-Patent Trial Parity Co-Pillar (`Chi` + `Iota` + `Alpha` + `Theta` + `Kappa` + `Tau` + `Phi`)
+* **What Changed:** Added Section 11 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Iota` as the independent analytical release authority (`N_fab ∩ N_qc = ∅`, `HPLC`/`GC-MS >= 9,950 bp`, `<= 500 mEU/mL` endotoxin, `N >= 3` bioequivalence, null-result trial parity, Defensive `Prior Art`, and `k >= 5` / `0 B` PII pharmacovigilance) for **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)).
+
+---
+
 ## `v3.6` (2026-12-13) — ***Lithos*** (`/l6/zero/lithos`) Open-PDK Replication, GDSII-to-Die SEM Verification & PFAS-Free Chemistry Co-Pillar (`Zero` + `Alpha` + `Theta` + `Iota` + `Kappa`)
 * **What Changed:** Added Section 10 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Iota` (preserving *Socratic Tutor*, *Lab Notebook*, *Almanac*, and *Episteme* 100% intact) as the open-PDK, sub-micron metrology (`<= 50 bp`), `N >= 3` recipe replication, Defensive `Prior Art`, PFAS-free photoresist, and `Rho`-paired GDSII-to-die optical/SEM delayering co-pillar of **`Scenario Zero`'s `v3.6` *Lithos*** ([zero_software/README.md](../zero_software/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)).
 

@@ -152,3 +152,9 @@ Achevant **100 % de la Vague F** aux côtés du `Scenario Chi` (*Lumière Douce*
    - Ajoute `PhiEmeritusCarePodAndHearthstoneMemorialProcess` (`col:zeroFloatVerified="true"`), reliant réflexe mmWave sans caméra et équilibrage du cercle de soins aux veillées palliatives non médiatisées, au Pulpeur Aveugle posthume et aux Cocons de Deuil de 40 jours.
 6. **Nomenclature Matérielle Stade I, Carapace Québec et Guides Opératoires ([`06_layer7_providers_and_apis.md`](./detailed/06_layer7_providers_and_apis.md)) :**
    - Fournit la nomenclature matérielle d'amorçage (mmWave/tactile/palliatif), la carapace québécoise (`C.c.Q. art. 2166–2174` *Mandat de protection*, `RLRQ c. S-32.0001` `DMA`, `RLRQ c. A-5.02` inhumation écologique, `Loi 25`) et six guides de terrain (`ELD-01`..`ELD-06`).
+
+---
+
+## 10. ***Materia Medica*** (`Chi + Tau + Phi`) Dignité sans caméras et continuité des `DMA` (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
+
+Préservant ***Pierre d'Âtre*** (`/l6/phi/hearthstone`) intégralement (`existingChiTauPhiLensesPreserved == true`), le `Scénario Phi` ancre la dignité des aînés dans la lentille **`v3.6` *Materia Medica* du `Scénario Chi`** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) : verrouille `cameraFreeR0DignityAndLivingWillHonored == true` (`0` caméra en espace `R0`, mmWave `60 GHz` uniquement), transmet les `DMA` (`RLRQ c. S-32.0001`) lors des transferts `HL7/FHIR` vers le réseau *RAMQ*/*SUS* et protège la pharmacovigilance sous `k >= 5` / `0 B` PII (*Loi 25*).

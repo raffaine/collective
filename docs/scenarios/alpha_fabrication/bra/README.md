@@ -303,3 +303,9 @@ Completando a tríade elétrica do `Cenário Alfa` ao lado da ***Bancada de Circ
 Avançando acima da *Bancada de Circuitos* (`SIL-0`) e preservando integralmente *Bancada de Circuitos*, *Powerbench* e *Cellbench* (`existingZeroAndAlphaLensesPreserved == true`), o `Cenário Alfa` atua como co-pilar optomecânico e de encapsulamento da lente **`v3.6` *Lithos* do `Cenário Zero`** ([zero_software/bra/README.md](../../zero_software/bra/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)):
 1. **`OSAT` Cerâmico Aberto (`openOsatCeramicPackagingSupported == true`):** Executa corte de wafer, *wire-bonding*, selagem cerâmica hermética `Al2O3`/`AlN` (Modalidade 6) e sondagem `ATE` em `R3`/`BIOME-04` (`SIL-1`), fechando adulterações na etapa de encapsulamento.
 2. **Ferramental Aberto de Fábrica e Chiplets:** Fabrica estágios XY de granito com mancais a ar, mini-salas limpas `ISO-5` SMIF (`> 80%` menos energia de climatização), cabeçotes de litografia direta `405/365 nm` (`1–10 um`) e interposers modulares que acoplam chiplets `SIL-2` (`130–180 nm`) às placas portadoras de `>= 20` anos da *Bancada de Circuitos*.
+
+---
+
+## 14. ***Materia Medica*** (`Chi + Iota + Alfa + Teta + Capa + Tau + Fi`) MedTech Aberta e RM Halbach Sem Hélio (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
+
+Vinculado à lente **`v3.6` *Materia Medica* do `Cenário Chi`** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), o `Cenário Alfa` (`Zero`/`Lithos`) fabrica e repara equipamentos `MED-1` sem DRM (`openMedtechZeroDrmHeliumFreeMriSupported == true`: autoclaves, oxigênio PSA, bombas de infusão, `HPLC` aberto, ultrassom e RM Halbach `0,05–0,5 T` sem hélio líquido), gravando imagens apenas no drive `R0` do paciente com zeragem imediata da RAM.

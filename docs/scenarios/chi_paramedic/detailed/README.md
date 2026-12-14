@@ -44,3 +44,14 @@ To prevent clinical emergency response and private patient care from ever being 
 | [`04_governance_models.md`](./04_governance_models.md) | §5 | Exact 64-bit integer dosage tolerance (`<= 200 bp`), purity (`>= 9,950 bp`), `< 500 ms` dispatch latency budget & `SCHEMA_VIOLATION_CLINICAL_CUSTODY_OR_CARCERAL_BREACH` proofs |
 | [`05_bpmn_workflows.md`](./05_bpmn_workflows.md) | §7 | `ChiZeroLlmTriagePocketDriveAndAssayDispensaryProcess` (`col:zeroFloatVerified="true"`) Mermaid + executable BPMN 2.0 XML |
 | [`06_layer7_providers_and_apis.md`](./06_layer7_providers_and_apis.md) | §5–§7 | Stage I Trauma/Clinic/Dispensary Hardware BOM, Québec (`FR-CA`) `LSSSS`/`CMQ`/`P-38.001`/`CACTUS`/`LRSSS` Carapace, and 6 Field Runbooks (`MED-01`..`MED-06`) |
+
+---
+
+## 3. `v3.6` Lens Expansion: ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`) — Open-Society Pharma, MedTech & `Chi`/`Tau`/`Phi` Privacy
+
+* **Ontologies & Closed-World SHACL (`01` §7):** Adds `MateriaMedicaOpenHealthEmancipationLedgerV50` and `chi:shape.materia_medica_open_health_emancipation.v36` ([`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) locking `MED_0`–`MED_3` tiers, hard ban on `R2` injectable synthesis, independent `Iota` QC release (`>= 9,950 bp` `HPLC`, `<= 500 mEU/mL` endotoxin), `Mu` `material_id = 99` zero-runoff pyrolysis, open helium-free `0.05–0.5 T` Halbach MRI & MedTech, statutory clinical/`cGMP` licensure, the **`Chi` + `Tau` + `Phi` privacy triad** (zero clinic custody, zero smartphone flash, camera-free `R0` dignity + `DMA` Living Wills, `k >= 5` / `0 B` PII pharmacovigilance), and `domesticCareTokenMinting == 0`.
+* **Semantic Intent (`02` §5):** Adds zero-float `@vocab: null` `MateriaMedicaOpenPharmaAndMedtechIntent`.
+* **Console Wireframe (`03` §5):** Adds `/l6/chi/materia-medica` ***Materia Medica*** Open Pharmacopoeia, MedTech & Privacy Console.
+* **Governance & Integer Proofs (`04` §6):** Formalizes independent `Iota` release separation, `k >= 5` zero-PII pharmacovigilance, and `Chi`/`Tau`/`Phi` non-custodial diagnostic RAM-wipe invariants.
+* **Executable BPMN 2.0 (`05` §8):** Adds `ChiMateriaMedicaOpenPharmaAndPrivacyProcess` (`col:zeroFloatVerified="true"`).
+* **BOM, `cGMP` Carapace & Runbooks (`06` §7):** Appends `MED-08`–`MED-10` covering `MED-1` Open-MRI/MedTech bring-up, `MED-2` independent `cGMP` batch release & pyrolysis, and `Chi`/`Tau`/`Phi` non-custodial diagnostic pocket-drive handover.

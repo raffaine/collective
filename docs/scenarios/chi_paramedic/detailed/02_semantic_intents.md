@@ -472,3 +472,42 @@ Both `v3.5` intents enforce strict `@vocab: null` closed-world semantics and 64-
   "issuedEpochSec": 1796962800
 }
 ```
+
+---
+
+## 5. `v3.6` ***Materia Medica*** Open-Pharma, MedTech & Privacy-Preserving Clinical Intent (`MateriaMedicaOpenPharmaAndMedtechIntent`)
+
+Coordinates `MED-1` Open-MedTech/Halbach-MRI diagnostics, `MED-2` accredited `cGMP` essential-medicine / *Open Insulin* lots under independent `Iota` QC separation, and `Chi`/`Tau`/`Phi` non-custodial `R0` pocket-drive patient handover with `k >= 5` zero-PII pharmacovigilance:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:intent:materia-medica-cgmp-lot-001",
+  "@type": "chi:MateriaMedicaOpenPharmaAndMedtechIntent",
+  "chi:lensId": "LENS-CHI-MATERIA-MEDICA",
+  "chi:consoleRoute": "/l6/chi/materia-medica",
+  "chi:medicalEmancipationTier": "MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS",
+  "chi:r2NeighborhoodInjectableSynthesisBanned": true,
+  "chi:independentIotaQcReleaseSeparationVerified": true,
+  "chi:hplcGcMsPurityMinBp": 9965,
+  "chi:endotoxinMaxMeuPerMl": 250,
+  "chi:failedLotMuPyrolysisZeroRunoffVerified": true,
+  "chi:openMedtechZeroDrmHeliumFreeMriSupported": true,
+  "chi:statutoryClinicalAndCgmpLicensureBridged": true,
+  "chi:clinicCustodyOfPersonalMedicalDataForbidden": true,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:cameraFreeR0DignityAndLivingWillHonored": true,
+  "chi:pharmacovigilanceKAnonymityMin": 5,
+  "chi:pharmacovigilancePiiBytes": 0,
+  "chi:zeroMedicalPatentEnclosureVerified": true,
+  "chi:existingChiTauPhiLensesPreserved": true,
+  "chi:tertiaryOncologyAndNovelTrialsHonestTier2Flag": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```
+
+> **Deterministic Read-Back — ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`):** `MED-2` accredited `cGMP` bioregional lot (`9,965 bp` `HPLC`/`GC-MS`, `250 mEU/mL` endotoxin, independent `Iota` dual-chemist release, `Mu` `material_id = 99` failed-lot pyrolysis) paired with `MED-1` open helium-free `0.05–0.5 T` MRI/MedTech and the **`Chi` + `Tau` + `Phi` Privacy Triad** (`0` clinic chart custody, `0 B` smartphone flash, camera-free `R0` dignity & `DMA` Living Will continuity, `k >= 5` / `0 B` PII pharmacovigilance, `0` care tokens; tertiary oncology/blood/novel trials cleanly bridged via *SUS*/*RAMQ* `HL7/FHIR`).

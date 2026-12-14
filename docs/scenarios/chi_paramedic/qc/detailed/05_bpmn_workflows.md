@@ -290,3 +290,30 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 8. BPMN 2.0 exécutable `v3.6` : Pharmacopée ouverte, MedTech et confidentialité `Chi`/`Tau`/`Phi` ***Materia Medica*** (`ChiMateriaMedicaOpenPharmaAndPrivacyProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  targetNamespace="https://w3id.org/collective/v1/chi/materia-medica"
+                  col:zeroFloatVerified="true">
+  <bpmn:process id="ChiMateriaMedicaOpenPharmaAndPrivacyProcess" isExecutable="true">
+    <bpmn:startEvent id="Start_MateriaMedicaBatch" name="Recevoir MateriaMedicaOpenPharmaAndMedtechIntent (MED-0..MED-3)" />
+    <bpmn:serviceTask id="Task_VerifyTierAndLicensure" name="Chi/Kappa/Épsilon : Interdire injectables R2, vérifier permis cliniques/cGMP et facturation 0 BCC" col:daemon="col-adversaryd" />
+    <bpmn:userTask id="Task_IotaIndependentQcGate" name="Iota/Thêta : Double contrôle indépendant HPLC &gt;= 9 950 bp, endotoxine &lt;= 500 mEU/mL et ampoule Type I" />
+    <bpmn:serviceTask id="Task_AlphaMedtechAndColdChain" name="Alpha/Lithos/Chi : Diagnostics IRM ouverte/MedTech et chaîne du froid [275150, 277150] mK (Rejet -&gt; Mu 99)" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_ChiTauPhiPrivacyHandover" name="Chi/Tau/Phi : Écrire sur clé R0 seule, effacer RAM, honorer DMA et émettre vigilance k &gt;= 5 0-B PII" col:daemon="col-kmsd" />
+    <bpmn:endEvent id="End_MateriaMedicaComplete" name="Soins vérifiés livrés avec zéro garde clinique et passerelle RAMQ/SUS HL7/FHIR prête" />
+
+    <bpmn:sequenceFlow id="mm1" sourceRef="Start_MateriaMedicaBatch" targetRef="Task_VerifyTierAndLicensure" />
+    <bpmn:sequenceFlow id="mm2" sourceRef="Task_VerifyTierAndLicensure" targetRef="Task_IotaIndependentQcGate" />
+    <bpmn:sequenceFlow id="mm3" sourceRef="Task_IotaIndependentQcGate" targetRef="Task_AlphaMedtechAndColdChain" />
+    <bpmn:sequenceFlow id="mm4" sourceRef="Task_AlphaMedtechAndColdChain" targetRef="Task_ChiTauPhiPrivacyHandover" />
+    <bpmn:sequenceFlow id="mm5" sourceRef="Task_ChiTauPhiPrivacyHandover" targetRef="End_MateriaMedicaComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

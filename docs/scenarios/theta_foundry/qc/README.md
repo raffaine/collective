@@ -158,3 +158,9 @@ Pour ouvrir la **Vague D** (`Theta`, `Eta`, `Mu`, `Nu`, `Xi`) avec des spécific
 Prolongeant la réduction solaire du quartz `BIOME-08` et le Domaine B verre/réactifs vers la lentille **`v3.6` *Lithos* du `Scénario Zéro`** ([zero_software/qc/README.md](../../zero_software/qc/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)), le `Scénario Thêta` fournit l'épine dorsale matérielle et environnementale du silicium libre (`SIL-1` $\to$ `SIL-3`) :
 1. **Récupération de tranches, polysilicium solaire et boîtiers céramiques :** Récupère tranches d'essai et fils de liaison du minerai urbain `Mu` (`>= 9 500 bp`), raffine le quartz solaire en `NBIOME-04` (`>= 9 999 bp`) et cuit creusets en silice fondue et boîtiers hermétiques `Al2O3`/`AlN` (`50+` ans) pour l'`OSAT` d'`Alpha`.
 2. **Verrous hydrogéologiques et zéro rejet :** Impose `dryAquitardWetFabSitingBanned == true` (quartz sec en `NBIOME-04` ; fabriques humides exclusivement en bassins hydro `NBIOME-06`/`07` avec `upwClosedLoopRecycleMinBp >= 9000` / cible `9 800 bp`) et `untreatedFluorideOrSolventEffluentUg == 0` par minéralisation `CaF2` et épurateurs (`<= -150 Pa`).
+
+---
+
+## 11. ***Materia Medica*** (`Chi + Iota + Alpha + Thêta + Kappa + Tau + Phi`) Ampoules borosilicate `Type I`, acier chirurgical et abattement zéro rejet (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
+
+Relié à la lentille **`v3.6` *Materia Medica* du `Scénario Chi`** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), le `Scénario Thêta` produit des ampoules borosilicate `Type I` bas fer (`0 mg` de lixiviation), des instruments chirurgicaux `316L`/titane, des tampons USP et la récupération fermée de solvants couplée à la pyrolyse `Mu 99` (`failedLotMuPyrolysisZeroRunoffVerified == true`).

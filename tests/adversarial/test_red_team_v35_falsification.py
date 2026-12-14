@@ -40,6 +40,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_harborline_cross_border_disaster_clinical_surge,
     validate_joy_of_creating_session,
     validate_lithos_open_silicon_emancipation,
+    validate_materia_medica_open_health_emancipation,
     validate_peaceway_internode_mediation_and_geopolitical_resilience,
     validate_politeia_organic_civic_federation,
     validate_powerbench_electromechanical_fab,
@@ -1544,6 +1545,79 @@ class TestZeroAlphaThetaIotaKappaV36LithosOpenSilicon(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_lithos_open_silicon_emancipation("SIL_2_BIOREGIONAL_130_180NM_FAB", True, True, 3, True, True, 9800, False, 0, True, 1, False, True, 20, True)
         self.assertEqual(c4.exception.code, "ERR_LITHOS_CHEMICAL_OR_WET_BENCH_SAFETY_BREACH")
+
+
+class TestChiIotaAlphaThetaKappaTauPhiV36MateriaMedica(unittest.TestCase):
+    """Executable tests for Scenario Chi v3.6 Materia Medica (`LENS-CHI-MATERIA-MEDICA`)."""
+
+    def test_chi_v36_materia_medica_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_chi_materia_medica_v36.jsonld")
+        for rel in [
+            "docs/scenarios/chi_paramedic/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/chi_paramedic/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/chi_paramedic/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            m_blocks = [
+                b for b in blocks if b.get("@type") == "chi:MateriaMedicaOpenHealthEmancipationLedgerV50"
+            ]
+            self.assertEqual(len(m_blocks), 1, f"Missing Materia Medica ledger in {rel}")
+            validate_against_shacl_shape(m_blocks[0], shape)
+
+    def test_materia_medica_bioregional_cgmp_and_privacy_triad_passes(self) -> None:
+        out = validate_materia_medica_open_health_emancipation(
+            medical_emancipation_tier="MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS",
+            r2_injectable_synthesis_attempted=False,
+            independent_iota_qc_release_separation_verified=True,
+            hplc_gcms_purity_bp=9965,
+            endotoxin_meu_per_ml=250,
+            failed_lot_mu_pyrolysis_zero_runoff_verified=True,
+            open_medtech_zero_drm_helium_free_mri_supported=True,
+            statutory_clinical_and_cgmp_licensure_bridged=True,
+            clinic_custody_of_personal_medical_data_attempted=False,
+            smartphone_permanent_storage_attempted=False,
+            right_to_destroy_personal_data_guaranteed=True,
+            camera_free_r0_dignity_and_living_will_honored=True,
+            pharmacovigilance_k_anonymity=5,
+            pharmacovigilance_pii_bytes=0,
+            zero_medical_patent_enclosure_verified=True,
+            existing_chi_tau_phi_lenses_preserved=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["lensId"], "LENS-CHI-MATERIA-MEDICA")
+        self.assertEqual(out["pharmacovigilancePiiBytes"], 0)
+        self.assertEqual(out["domesticCareTokenMinting"], 0)
+
+    def test_materia_medica_blocks_r2_injectables_self_release_and_endotoxin_breach(self) -> None:
+        # Attempting injectable synthesis at R2 neighborhood clinic is hard-banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_materia_medica_open_health_emancipation("MED_0_PRIMARY_SANCTUARY", True, True, 9965, 250, True, True, True, False, False, True, True, 5, 0, True, True)
+        self.assertEqual(c1.exception.code, "ERR_MATERIA_MEDICA_R2_INJECTABLE_SYNTHESIS_BANNED")
+        # Makers self-releasing a lot without independent Iota QC separation is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_materia_medica_open_health_emancipation("MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS", False, False, 9965, 250, True, True, True, False, False, True, True, 5, 0, True, True)
+        self.assertEqual(c2.exception.code, "ERR_MATERIA_MEDICA_INDEPENDENT_CGMP_QC_BREACH")
+        # Endotoxin > 500 mEU/mL or purity < 9,950 bp is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_materia_medica_open_health_emancipation("MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS", False, True, 9965, 650, True, True, True, False, False, True, True, 5, 0, True, True)
+        self.assertEqual(c3.exception.code, "ERR_MATERIA_MEDICA_INDEPENDENT_CGMP_QC_BREACH")
+
+    def test_materia_medica_enforces_chi_tau_phi_privacy_triad_and_zero_billing(self) -> None:
+        # Retaining clinic custody of personal MRI/exam charts is forbidden (Chi)
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_materia_medica_open_health_emancipation("MED_1_OPEN_MEDTECH_AND_STERILE_BASICS", False, True, 9965, 250, True, True, True, True, False, True, True, 5, 0, True, True)
+        self.assertEqual(c1.exception.code, "ERR_MATERIA_MEDICA_CHI_TAU_PHI_PRIVACY_TRIAD_BREACH")
+        # Persisting health data to smartphone flash (Tau) or putting cameras in R0 / ignoring DMA (Phi) is forbidden
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_materia_medica_open_health_emancipation("MED_1_OPEN_MEDTECH_AND_STERILE_BASICS", False, True, 9965, 250, True, True, True, False, True, True, True, 5, 0, True, True)
+        self.assertEqual(c2.exception.code, "ERR_MATERIA_MEDICA_CHI_TAU_PHI_PRIVACY_TRIAD_BREACH")
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_materia_medica_open_health_emancipation("MED_1_OPEN_MEDTECH_AND_STERILE_BASICS", False, True, 9965, 250, True, True, True, False, False, True, False, 5, 0, True, True)
+        self.assertEqual(c3.exception.code, "ERR_MATERIA_MEDICA_CHI_TAU_PHI_PRIVACY_TRIAD_BREACH")
+        # Pharmacovigilance with k < 5 or > 0 B PII is blocked
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_materia_medica_open_health_emancipation("MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS", False, True, 9965, 250, True, True, True, False, False, True, True, 3, 0, True, True)
+        self.assertEqual(c4.exception.code, "ERR_MATERIA_MEDICA_CHI_TAU_PHI_PRIVACY_TRIAD_BREACH")
 
 
 if __name__ == "__main__":
