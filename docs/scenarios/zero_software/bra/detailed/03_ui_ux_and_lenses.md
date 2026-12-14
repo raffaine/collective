@@ -183,3 +183,32 @@ Toda partida no `Oasis` inicia com `seedKitHostCount = 5` amigos dispostos a dei
 | [ EXECUTAR APERTO SHAMIR 3-DE-5 E ENTRAR ]      [ PERSONALIZAR CONTROLES ]   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. Console `v3.6`: ***Lithos*** — Silício Aberto e Ônibus MPW (`/l6/zero/lithos`)
+
+Projetado para lousas E-Ink de antessalas limpas e estações Linux/RISC-V resgatadas (`<= 256 MiB` SO), `/l6/zero/lithos` coordena compilações abertas RTL-para-GDSII, blocos MPW federados, filas `OSAT` cerâmicas (`Alfa`), abatimento `UPW`/`HF` (`Teta`), auditorias MEV (`Iota`/`Rô`) e vagas `T1`–`T4` (`Capa`) sem substituir *O Limiar*, *Estúdio Forja* ou *Bancada de Circuitos*:
+
+```text
++------------------------------------------------------------------------------+
+| LITHOS (/l6/zero/lithos) — EMANCIPAÇÃO DO SILÍCIO ABERTO [v3.6 ZERO-FLOAT]   |
++------------------------------------------------------------------------------+
+| NÍVEL ATIVO : SIL-2 (130 nm / 248 nm KrF Fábrica Cooperativa Biorregional)   |
+| ESCADA      : [SIL-0 PCB] -> [SIL-1 OSAT/405nm] -> [*SIL-2 130nm*] -> [SIL-3]|
+| EDA ABERTO  : Yosys + OpenROAD + Verilator + Magic + KLayout [0 RENDA L7]    |
+| ISA ABERTA  : RV64GC + Raiz col-kmsd Ed25519 [0 BACKDOORS IME/PSP]           |
++------------------------------------------------------------------------------+
+| TRAVAS DOS CO-PILARES (ZERO + ALFA + TETA + IOTA + CAPA + RÔ)                |
+|  * TETA Hidrogeologia : Bacia NBIOME-06       | Reciclo UPW: 9.800 bp [OK]   |
+|  * TETA Abatimento    : HF->CaF2 Mineralizado | Efluente   : 0 ug     [OK]   |
+|  * IOTA PDK Aberto    : N=4 Labs Replicados   | Deriva: 18 <= 50 bp   [OK]   |
+|  * IOTA/RÔ Auditor MEV: Chip vs GDSII Limpo   | Resiste sem PFAS: ON  [OK]   |
+|  * ALFA Bancada OSAT  : Cerâmica Al2O3/AlN + Wire-Bond Prontos        [OK]   |
+|  * CAPA Bancada Úmida : Trava Dupla k=2 ATIVA | Zona BIOME-04 APENAS  [OK]   |
+|  * Vagas Ônibus MPW   : 14/24 Blocos Livres (Aprendiz T1 + Guilda)    [0 BCC]|
++------------------------------------------------------------------------------+
+| FRONTEIRA HONESTA: < 28 nm EUV = NÃO É DEPENDÊNCIA | DRAM/NAND: SIL-3 / L7   |
+| [ ENVIAR BLOCO MPW ABERTO ] [ INSPECIONAR DIFF MEV ] [ ABRIR OSAT CERÂMICO ] |
++------------------------------------------------------------------------------+
+```

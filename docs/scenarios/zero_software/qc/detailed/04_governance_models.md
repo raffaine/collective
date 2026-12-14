@@ -69,3 +69,13 @@ Le **Groupe Numérique du Collectif (`GNC` / `CDG` — `CollectiveDigitalGroupCh
 | **`EPOCH_1_MAINTAINER_GUILD`** *(Équipe initiale de livraison)* | Mainteneurs code, sécurité, matériel et traduction ($N_s = 3 \to 15$) | Signature matérielle `M-sur-N` (`>= 2/3`) de compilations reproductibles ; $V_i(t) = 1 + R_i(t)$ sur RFC ; zéro clé unique. | S'élargit dès que `>= 5` nœuds de quartier réels exploitent la pile. |
 | **`EPOCH_2_FEDERATED_NODE_ASSEMBLY`** *(Commun multi-biomes)* | Mainteneurs + gardiens délégués de nœuds vivants ($N_s > 15$) | Équilibre bicaméral : aucun changement de protocole disruptif sans ratification des gardiens de nœuds actifs ($N_s > R_i(t) + 2$). | Se stabilise lorsque le protocole `v50` atteint une maturité pluriannuelle ($\dot{r}_i \to 0$). |
 | **`EPOCH_3_DORMANT_TEX_ASYMPTOTE`** *(Commun de protocole mûr)* | Anneau fédéré de garde | Les contrats `v50` SI/SHACL/`RDFC-1.0` se figent tel $\TeX$ ; le `GNC` agit comme gardien léger des avis de sécurité et des Trois Bibliothèques Souveraines. | Équilibre stable permanent, réveillé uniquement par *Semantic Diffs* de dérive matérielle. |
+
+---
+
+## 5. Preuves entières de gouvernance `v3.6` ***Lithos*** et verrous hydrogéologiques / de sécurité
+
+1. **Conservation `UPW` en circuit fermé et verrou d'aquitard sec (entiers SI 64 bits dans le Grand Livre Thermodynamique) :**
+   $$\eta_{\mathrm{UPW,bp}} = \left\lfloor \frac{V_{\mathrm{reclaimed,mL}} \cdot 10\,000}{V_{\mathrm{rinse,mL}}} \right\rfloor \ge 9\,000\,\mathrm{bp} \quad (\text{cible } \ge 9\,800\,\mathrm{bp}\text{ en } \texttt{NBIOME-06/07})$$
+   Toute implantation humide au-dessus d'aquitards argileux secs (`NBIOME-04`/`08`, `dryAquitardWetFabSitingBanned == false`) ou en zone résidentielle (`residentialZoneWetFabColocationBanned == false`) est bloquée en Couche 4 (`ERR_LITHOS_HYDROGEOLOGY_OR_ZONING_VIOLATION`).
+2. **Preuve anti-accaparement des PDK et silicium sans porte dérobée :** Toute recette coopérative exige `ndaFreeOpenPdkReplicatedMinNodesN >= 3` réplications indépendantes (`Iota`, dérive `<= 50 bp`) et des audits aléatoires optiques/MEB puce vs GDSII (`Iota`/`Rhô`, `gdsiiToDieOpticalSemAuditVerified == true`).
+3. **Rotation anti-caste (`Technè` + `Kappa`) :** Les maîtres de procédé `T3`/`T4` gouvernent sous $V_i(t) = 1 + R_i(t)$ (`N_s > R_i(t) + 2`) au sein de guildes temporaires fluides (*Technè*), avec verrou binôme `k >= 2` obligatoire en banc humide (`hazardousWetBenchBuddyMinStewards >= 2`) et accès `0 BCC` aux navettes MPW pour les apprentis `T1`.

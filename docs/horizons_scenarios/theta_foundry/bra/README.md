@@ -178,3 +178,9 @@ flowchart LR
 * **`HG4`:** Sinais positivos de `k3_producer_redundancy_bp`, `stage3_corridor_ratio_bp` e `bcc_clearing_velocity_bp` reduzem monotonicamente riscos metálicos acima de `irreducible_floor_bp >= 50 bp`.
 * **`HG5`:** Fechamento de ligas `>= 9 500 bp`, beneficiamento `<= 2 kg/pessoa/ano`, cinturões `>= 100 m` (`0 mg/L` carste), recuperação em teleféricos `NBIOME-10` e **Teste da Mesa da Cozinha** verificados.
 * **`HG6`:** `QUALITY_HARDWARE_ROOT (0x02)` rejeitado (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`); intertravamentos bimanuais `<= 250 ms` e de lavador verificados; zero ingestão ao vivo da L7 (`H-SBR-7`).
+
+---
+
+## 9. Ponte Co-Pilar `v3.6`: ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`)
+
+Vincula a redução solar de quartzo/polissilício em `NBIOME-04`, a recuperação de wafers e fios de `Mu`, as embalagens cerâmicas herméticas `Al2O3`/`AlN` e o reciclo fechado `UPW` (`>= 9.000/9.800 bp`) + mineralização `CaF2` (`0 ug` de efluente) em `NBIOME-06`/`07` diretamente à lente ***Lithos* do `Cenário Zero`** ([shacl_zero_lithos_v36.jsonld](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)).

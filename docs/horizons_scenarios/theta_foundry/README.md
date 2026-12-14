@@ -178,3 +178,9 @@ flowchart LR
 * **`HG4`:** Positive `k3_producer_redundancy_bp`, `stage3_corridor_ratio_bp`, and `bcc_clearing_velocity_bp` cut metal disruption priors monotonically above `irreducible_floor_bp >= 50 bp`.
 * **`HG5`:** `>= 9,500 bp` alloy closure, `<= 2 kg/person/yr` beneficiation, `>= 100 m` phyto-belts (`0 mg/L` karst), `NBIOME-10` cableway recovery, and **Citizen's Kitchen Table Test** verified.
 * **`HG6`:** `QUALITY_HARDWARE_ROOT (0x02)` rejected (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`); `<= 250 ms` dead-man & scrubber interlocks; zero live L7 ingestion (`H-SBR-7`).
+
+---
+
+## 9. `v3.6` Co-Pillar Bridge: ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`)
+
+Binds `Scenario Theta`'s `NBIOME-04` solar quartz/polysilicon reduction, `Mu` wafer/bond-wire reclamation, hermetic `Al2O3`/`AlN` ceramic packages, and `NBIOME-06`/`07` closed-loop `UPW` (`>= 9,000 bp`/`9,800 bp`) + `CaF2` fluoride-mineralization (`0 ug` effluent) locks directly into **`Scenario Zero`'s *Lithos*** ([shacl_zero_lithos_v36.jsonld](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)).

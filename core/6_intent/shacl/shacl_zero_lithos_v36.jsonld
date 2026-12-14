@@ -1,0 +1,157 @@
+{
+  "@context": {
+    "@vocab": null,
+    "zero": "https://collective.network/ontology/v1/zero/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "zero:shape.lithos_open_silicon_emancipation.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "zero:LithosOpenSiliconEmancipationLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "zero:lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-ZERO-LITHOS"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/zero/lithos"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:siliconEmancipationTier",
+      "sh:datatype": "xsd:string",
+      "sh:in": [
+        "SIL_0_BOARD_SALVAGE",
+        "SIL_1_OSAT_AND_DIRECT_WRITE",
+        "SIL_2_BIOREGIONAL_130_180NM_FAB",
+        "SIL_3_PLANETARY_28_65NM_DUV_FAB"
+      ],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:openRtlToGdsiiToolchainVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:openIsaNoProprietaryManagementEngineVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:ndaFreeOpenPdkReplicatedMinNodesN",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 3,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:gdsiiToDieOpticalSemAuditVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:openOsatCeramicPackagingSupported",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:upwClosedLoopRecycleMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 9000,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:dryAquitardWetFabSitingBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:untreatedFluorideOrSolventEffluentUg",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:pfasFreePhotoresistMandateActive",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:hazardousWetBenchBuddyMinStewards",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 2,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:residentialZoneWetFabColocationBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:mpwShuttleApprenticeAccessEnabled",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:metrologyDriftMaxBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 50,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:existingZeroAndAlphaLensesPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:sub28nmEuvNotSurvivalDependencyFlag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "zero:internalRentBcc",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    }
+  ]
+}

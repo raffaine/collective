@@ -180,3 +180,9 @@ flowchart LR
 * **`HG4`:** Adoção positiva de Especificação Aberta `Estágio III`, dispersão `k >= 3` e `bcc_clearing_velocity_bp` reduzem monotonicamente os *priors* de parada acima de `irreducible_floor_bp >= 50 bp`.
 * **`HG5`:** Fito-tampões `>= 100 m` (`0 mg/L`), talhadia `<= 7 000 bp`, ligas `>= 9 500 bp`, precursores `<= 2 kg/pessoa/ano`, litologia de mós de granito e **Teste da Mesa da Cozinha do Cidadão** verificados.
 * **`HG6`:** `QUALITY_HARDWARE_ROOT (0x02)` rejeitado (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`); atuação falha-segura em `< 60 s` na oficina `0x02`; zero ingestão viva da Camada 7 (`H-SBR-7`).
+
+---
+
+## 9. Ponte Co-Pilar `v3.6`: ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`)
+
+Conecta os galpões regionais `BIOME-04` à lente ***Lithos* do `Cenário Zero`** ([shacl_zero_lithos_v36.jsonld](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) para encapsulamento cerâmico `OSAT` aberto `SIL-1`, mini-salas `ISO-5` SMIF, ferramental de escrita direta `405/365 nm` e interposers de chiplets nas placas portadoras de `>= 20` anos da *Bancada de Circuitos*.

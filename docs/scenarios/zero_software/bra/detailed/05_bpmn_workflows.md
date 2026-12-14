@@ -173,3 +173,30 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 5. BPMN 2.0 Executável `v3.6`: Emancipação do Silício Aberto e Ônibus MPW ***Lithos*** (`ZeroLithosOpenSiliconEmancipationProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  targetNamespace="https://w3id.org/collective/v1/zero/lithos"
+                  col:zeroFloatVerified="true">
+  <bpmn:process id="ZeroLithosOpenSiliconEmancipationProcess" isExecutable="true">
+    <bpmn:startEvent id="Start_LithosMpwRequest" name="Receber LithosOpenSiliconTapeoutAndEmancipationIntent (SIL-0..SIL-3)" />
+    <bpmn:serviceTask id="Task_OpenEdaAndFormalVerify" name="Zero: Executar RTL-para-GDSII Aberto (Yosys/OpenROAD/Magic/KLayout) e Verificar Zero IME/PSP" col:daemon="col-execd" />
+    <bpmn:serviceTask id="Task_CheckHydrogeologyAndAbatement" name="Teta/Iota: Verificar Bacia NBIOME-06/07, Reciclo UPW &gt;= 9.000 bp, 0 ug HF e Resiste sem PFAS" col:daemon="col-telemetryd" />
+    <bpmn:userTask id="Task_KappaBuddyWetBenchAndFab" name="Capa/Teta: Executar Lote com Dupla k &gt;= 2 e Metrologia PDK Aberto N &gt;= 3 (&lt;= 50 bp)" />
+    <bpmn:serviceTask id="Task_AlphaOsatAndRhoSemAudit" name="Alfa/Iota/Rô: Corte, Encapsulamento Cerâmico OSAT, Placa Portadora e Auditoria MEV Chip vs GDSII" col:daemon="col-adversaryd" />
+    <bpmn:endEvent id="End_SovereignSiliconDelivered" name="Silício Aberto Soberano Verificado Retornado ao Zero / Bancada de Circuitos (0 BCC)" />
+
+    <bpmn:sequenceFlow id="lt1" sourceRef="Start_LithosMpwRequest" targetRef="Task_OpenEdaAndFormalVerify" />
+    <bpmn:sequenceFlow id="lt2" sourceRef="Task_OpenEdaAndFormalVerify" targetRef="Task_CheckHydrogeologyAndAbatement" />
+    <bpmn:sequenceFlow id="lt3" sourceRef="Task_CheckHydrogeologyAndAbatement" targetRef="Task_KappaBuddyWetBenchAndFab" />
+    <bpmn:sequenceFlow id="lt4" sourceRef="Task_KappaBuddyWetBenchAndFab" targetRef="Task_AlphaOsatAndRhoSemAudit" />
+    <bpmn:sequenceFlow id="lt5" sourceRef="Task_AlphaOsatAndRhoSemAudit" targetRef="End_SovereignSiliconDelivered" />
+  </bpmn:process>
+</bpmn:definitions>
+```

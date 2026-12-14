@@ -195,3 +195,11 @@ Pareado à ***Episteme* `v3.6` do `Cenário Iota`** ([iota_epistemic/bra/README.
 
 1. **Portabilidade `BBS+` com Zero PII e Zero Taxa:** Zeladores migrantes apresentam provas seletivas `BBS+` (`crossBorderCredentialR0PiiBytes == 0`, `credentialRentOrTuitionFeeBcc == 0`) para reconhecimento interno imediato em nós irmãos — bloqueando o apagamento de competências.
 2. **Separação Honesta frente a Licenças Estatais de Camada 7:** Um *Guildmark* portátil **nunca usurpa registro profissional de Camada 7** (`l7StatutoryLicenseImpersonationBanned == true`); em vez disso, exporta portfólio verificável de horas e práticas diretamente à ***Tékhne*** / *Épsilon* (`l7PriorLearningBridgeExportEnabled == true`) para revalidação lícita (`CREA`/`Revalida`/`CCQ`/`RAC`). Contrato SHACL fechado: [shacl_iota_episteme_v36.jsonld](../../../../core/6_intent/shacl/shacl_iota_episteme_v36.jsonld).
+
+---
+
+## 10. ***Lithos*** (`Zero + Alfa + Teta + Iota + Capa`) Guilda Aberta de Silício `T1`–`T4` Sem Dívida (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`, `v3.6`)
+
+Preservando ***Guildmark*** (`/l6/kappa/guildmark`) intacto, o `Cenário Capa` transforma o projeto de chips e a sala limpa em ofício polimático sem dívida estudantil na lente **`v3.6` *Lithos* do `Cenário Zero`** ([zero_software/bra/README.md](../../zero_software/bra/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)):
+1. **Formação Aberta `T1`–`T2` (`mpwShuttleApprenticeAccessEnabled == true`):** Jovens e adultos dominam Verilog/Chisel, SPICE e layout aberto RTL-para-GDSII (`BKT` privado em `R0`), gravando blocos reais a `0 BCC` em ônibus MPW federados (`T1`) e avançando para `OSAT`, sondagem de wafer e sala `ISO-5` (`T2`).
+2. **Intertravamento de Bancada Úmida `T3`–`T4` (`hazardousWetBenchBuddyMinStewards >= 2`, `residentialZoneWetFabColocationBanned == true`):** Trava bancadas de `HF`/solventes, fornos de difusão e linhas de gases estritamente em zonas industriais `BIOME-04` sob cinto de mentor `<= 200 cm`, dupla `k >= 2`, Capstones `3-de-3` sem parentesco e credenciais `BBS+` portáteis (*Episteme*) para mestres `T4` rotativos (*Tékhne*).

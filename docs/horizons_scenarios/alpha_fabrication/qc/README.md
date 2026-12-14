@@ -180,3 +180,9 @@ flowchart LR
 * **`HG4` :** Adoption positive `Stade III`, dispersion `k >= 3` et vélocité `bcc_clearing_velocity_bp` réduisent monotoniquement les pannes au-dessus de `irreducible_floor_bp >= 50 bp`.
 * **`HG5` :** Phyto-noues `>= 100 m` (`0 mg/L`), taillis `<= 7 000 bp`, alliages `>= 9 500 bp`, précurseurs `<= 2 kg/pers./an`, lithologie meulière granite et **Test de la table de cuisine** vérifiés.
 * **`HG6` :** `QUALITY_HARDWARE_ROOT (0x02)` rejeté (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`), actionnement fail-closed `< 60 s`, zéro ingestion L7 en direct (`H-SBR-7`).
+
+---
+
+## 9. Passerelle co-pilier `v3.6` : ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`)
+
+Relie les friches industrielles `BIOME-04` à la lentille ***Lithos* du `Scénario Zéro`** ([shacl_zero_lithos_v36.jsonld](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) pour l'encapsulation céramique `OSAT` ouverte `SIL-1`, les mini-salles `ISO-5` SMIF, l'outillage d'écriture directe `405/365 nm` et les interposeurs chiplets sur cartes porteuses `>= 20` ans d'*Établi-Circuit*.

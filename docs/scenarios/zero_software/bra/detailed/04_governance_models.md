@@ -58,3 +58,13 @@ O **Grupo Digital do Coletivo (`GDC` / `CDG` — `CollectiveDigitalGroupCharterV
 | **`EPOCH_1_MAINTAINER_GUILD`** *(Equipe Inicial Pós-Envio)* | Mantenedores de Código, Segurança, Hardware & Tradução ($N_s = 3 \to 15$) | Assinatura `M-de-N` (`>= 2/3`) em hardware para builds reproduzíveis; $V_i(t) = 1 + R_i(t)$ em RFCs; zero chave solo. | Expande assim que `>= 5` nós reais operarem em produção. |
 | **`EPOCH_2_FEDERATED_NODE_ASSEMBLY`** *(Comum Multi-Biomas)* | Mantenedores + Guardiões Delegados de Nós Reais ($N_s > 15$) | Harmonia bicameral: desenvolvedores não aprovam mudanças disruptivas sem ratificação de guardiões de nós vivos ($N_s > R_i(t) + 2$). | Estabiliza quando o protocolo `v50` atingir maturidade plurianual ($\dot{r}_i \to 0$). |
 | **`EPOCH_3_DORMANT_TEX_ASYMPTOTE`** *(Comum de Protocolo Maduro)* | Anel Federado de Custódia | Contratos `v50` SI/SHACL/`RDFC-1.0` congelam como o $\TeX$; o `GDC` atua apenas como guardião de alertas de segurança e das Três Bibliotecas Soberanas. | Equilíbrio permanente desperto apenas por *Semantic Diffs* de deriva física. |
+
+---
+
+## 5. Provas Inteiras de Governança `v3.6` ***Lithos*** & Travas Hidrogeológicas / de Segurança Inegociáveis
+
+1. **Conservação em Ciclo Fechado de `UPW` e Trava de Aquitardo Seco (Inteiros SI 64-bit no Livro-Contábil):**
+   $$\eta_{\mathrm{UPW,bp}} = \left\lfloor \frac{V_{\mathrm{reclaimed,mL}} \cdot 10.000}{V_{\mathrm{rinse,mL}}} \right\rfloor \ge 9.000\,\mathrm{bp} \quad (\text{meta } \ge 9.800\,\mathrm{bp}\text{ em } \texttt{NBIOME-06/07})$$
+   Qualquer tentativa de instalar fábrica úmida sobre aquitardos argilosos secos (`NBIOME-04`/`08`, `dryAquitardWetFabSitingBanned == false`) ou em áreas residenciais (`residentialZoneWetFabColocationBanned == false`) sofre bloqueio duro na Camada 4 (`ERR_LITHOS_HYDROGEOLOGY_OR_ZONING_VIOLATION`).
+2. **Prova Contra Cercamento de PDK e Silício Sem Backdoor:** Toda receita cooperativa exige `ndaFreeOpenPdkReplicatedMinNodesN >= 3` replicações independentes (`Iota`, deriva `<= 50 bp`) e auditoria aleatória óptica/MEV de chip vs. GDSII (`Iota`/`Rô`, `gdsiiToDieOpticalSemAuditVerified == true`).
+3. **Rotação Anti-Castas (`Tékhne` + `Capa`):** Mestres de processo `T3`/`T4` governam sob $V_i(t) = 1 + R_i(t)$ (`N_s > R_i(t) + 2`) em guildas temporalmente fluidas (*Tékhne*), com trava de dupla `k >= 2` obrigatória em bancada úmida (`hazardousWetBenchBuddyMinStewards >= 2`) e acesso gratuito (`0 BCC`) a ônibus MPW para aprendizes `T1`.

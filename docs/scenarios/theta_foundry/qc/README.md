@@ -150,3 +150,11 @@ Pour ouvrir la **Vague D** (`Theta`, `Eta`, `Mu`, `Nu`, `Xi`) avec des spécific
 * **Mathématiques Entières d'Enthalpie de Fusion et Verrous de Sécurité (`04`) :** Formalise en entiers 64 bits l'enthalpie spécifique de fusion ($E_{\mathrm{melt,kJ}}$), le taux de remplissage ($\eta_{\mathrm{fill,bp}} \ge 8\,500\,\mathrm{bp}$) et les verrous constitutionnels Niveau 3 + caution écologique $10\times \lambda_{\mathrm{ERC}}$.
 * **BPMN Exécutable de Creuset et Cascade Thermique (`05`) :** Ajoute le diagramme Mermaid et le XML BPMN 2.0 valide `ThetaSolarCrucibleSafetyAndHeatCascadeProcess` (`col:zeroFloatVerified="true"`).
 * **Nomenclature Stade I, Carapace Québécoise et 6 Manuels de Fonderie (`06`) :** Détaille la micro-fonderie par induction `15–35 kW` et le four verre/céramique de Stade I, la carapace québécoise (`RLRQ c. Q-2` / `RAA`, `RSST` / `CNESST`, `MELCCFP`) et six manuels déterministes (`MELT-01`..`MELT-06`).
+
+---
+
+## 10. ***Lithos*** (`Zéro + Alpha + Thêta + Iota + Kappa`) Récupération de tranches, quartz solaire, `UPW` fermé et céramique hermétique (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`, `v3.6`)
+
+Prolongeant la réduction solaire du quartz `BIOME-08` et le Domaine B verre/réactifs vers la lentille **`v3.6` *Lithos* du `Scénario Zéro`** ([zero_software/qc/README.md](../../zero_software/qc/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)), le `Scénario Thêta` fournit l'épine dorsale matérielle et environnementale du silicium libre (`SIL-1` $\to$ `SIL-3`) :
+1. **Récupération de tranches, polysilicium solaire et boîtiers céramiques :** Récupère tranches d'essai et fils de liaison du minerai urbain `Mu` (`>= 9 500 bp`), raffine le quartz solaire en `NBIOME-04` (`>= 9 999 bp`) et cuit creusets en silice fondue et boîtiers hermétiques `Al2O3`/`AlN` (`50+` ans) pour l'`OSAT` d'`Alpha`.
+2. **Verrous hydrogéologiques et zéro rejet :** Impose `dryAquitardWetFabSitingBanned == true` (quartz sec en `NBIOME-04` ; fabriques humides exclusivement en bassins hydro `NBIOME-06`/`07` avec `upwClosedLoopRecycleMinBp >= 9000` / cible `9 800 bp`) et `untreatedFluorideOrSolventEffluentUg == 0` par minéralisation `CaF2` et épurateurs (`<= -150 Pa`).

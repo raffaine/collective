@@ -149,3 +149,11 @@ To kick off **Wave D** (`Theta`, `Eta`, `Mu`, `Nu`, `Xi`) with buildable primary
 * **Exact 64-Bit Integer Melt Enthalpy & Safety Interlock Math (`04`):** Formalizes pure integer specific melt enthalpy ($E_{\mathrm{melt,kJ}}$), crucible fill efficiency ($\eta_{\mathrm{fill,bp}} \ge 8{,}500\,\mathrm{bp}$), and non-overridable Tier-3 safety & $10\times \lambda_{\mathrm{ERC}}$ anti-mining locks.
 * **Executable Crucible & Heat-Cascade BPMN (`05`):** Adds Mermaid + valid BPMN 2.0 XML `ThetaSolarCrucibleSafetyAndHeatCascadeProcess` (`col:zeroFloatVerified="true"`).
 * **Stage I Micro-Foundry BOM, Québec Clean-Air Carapace & 6 Foundry Runbooks (`06`):** Details a buildable `15–35 kW` Stage I induction micro-foundry & glass/ceramic kiln BOM, the Québec statutory carapace (`RLRQ c. Q-2` / `RAA`, `RSST` / `CNESST`, `MELCCFP`), and six deterministic hazard & sourcing runbooks (`MELT-01`..`MELT-06`).
+
+---
+
+## 10. ***Lithos*** (`Zero + Alpha + Theta + Iota + Kappa`) Wafer Reclamation, Solar Quartz, Closed-Loop `UPW` & Ceramic Packaging Co-Pillar (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`, `v3.6`)
+
+Extending `BIOME-08` solar quartz reduction (`ConcentratedSolarMetallurgyAndQuartzIntent`) and Domain B glass/reagent synthesis into **`Scenario Zero`'s `v3.6` *Lithos*** ([zero_software/README.md](../zero_software/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)), `Scenario Theta` supplies the elemental and abatement backbone for open-society silicon (`SIL-1` $\to$ `SIL-3`):
+1. **Wafer Reclamation, Solar Polysilicon & Hermetic Ceramic Packages:** Reclaims/re-polishes prime/test wafers and bond-wire metals from `Scenario Mu` urban ore (`>= 9,500 bp` closure), refines `NBIOME-04` solar-arc quartz/polysilicon (`>= 9,999 bp`, `20–40 t/yr` per `10M` residents), and fires fused-silica crucibles plus `50+`-year hermetic `Al2O3`/`AlN` ceramic packages for `Alpha` `OSAT`.
+2. **Hard Hydrogeological & Zero-Effluent Abatement Locks:** Enforces `dryAquitardWetFabSitingBanned == true` (dry quartz reduction in `NBIOME-04`; wet wafer fabs exclusively inside renewable `NBIOME-06`/`07` hydro basins with `upwClosedLoopRecycleMinBp >= 9000` / `9,800 bp` target) and `untreatedFluorideOrSolventEffluentUg == 0` via closed-loop `CaF2` mineralization and negative-pressure toxic-gas scrubbers (`<= -150 Pa`).

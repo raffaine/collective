@@ -189,3 +189,9 @@ flowchart LR
 * **`HG4`:** Adoção positiva no Oasis/Cidades/Pares reduz monotonicamente o risco de bloqueio/queda sem violar `irreducible_floor_bp >= 50 bp`.
 * **`HG5`:** Proteções de `NBIOME-01`/`09`/`11`, aquitardos e carste cumpridas junto com o obrigatório **Teste da Mesa da Cozinha do Cidadão**.
 * **`HG6`:** `QUALITY_HARDWARE_ROOT (0x02)` rejeitado (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`), zero ingestão viva da Camada 7 (`H-SBR-7`), `l7TenantSandboxEscapePacketsCount == 0` e `dataTransferDelegatedToScenarioBeta == true`.
+
+---
+
+## 9. Ponte de Lente `v3.6`: ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos` — `Zero` + `Alfa` + `Teta` + `Iota` + `Capa`)
+
+Operacionaliza a geologia de silício aberto da Seção 3.3 em **`Horizons: Towns` (`R3`–`R4`)** e **`Horizons: Earth` (`R5`–`R6`)** em quatro níveis estratificados ([shacl_zero_lithos_v36.jsonld](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)): **`SIL-0`** (`R2` *Bancada de Circuitos*), **`SIL-1`** (`R3`/`BIOME-04` escrita direta `405/365 nm` + `OSAT` cerâmico aberto), **`SIL-2`** (`R4`/`R5` fábricas cooperativas `180–130 nm` em bacias `NBIOME-06`/`07` produzindo `95%+` do silício da Pilha Soberana) e **`SIL-3`** (`R5`/`R6` `65–28 nm` `193 nm ArF` DUV—mantendo `< 28 nm` EUV fora da dependência de sobrevivência com reciclo `UPW >= 9.000/9.800 bp`, proibição em aquitardos secos, `0 ug` `HF`, fotorresiste sem PFAS, `N >= 3` PDK aberto, auditoria MEV `Rô` e formação MPW `Capa` sem dívida).

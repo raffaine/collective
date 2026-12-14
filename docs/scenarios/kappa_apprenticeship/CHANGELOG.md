@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-KAP
 
 ---
 
+## `v3.6` (2026-12-13) — ***Lithos*** (`/l6/zero/lithos`) Debt-Free `T1`–`T4` Open Silicon Craft Guild & `k >= 2` Hazardous Wet-Bench Interlock Co-Pillar (`Zero` + `Alpha` + `Theta` + `Iota` + `Kappa`)
+* **What Changed:** Added Section 10 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Kappa` (preserving ***Guildmark*** 100% intact) as the debt-free apprenticeship and physical safety co-pillar of **`Scenario Zero`'s `v3.6` *Lithos*** ([zero_software/README.md](../zero_software/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld))—mapping `T1` RTL/MPW apprentice tiles (`0 BCC`), `T2` `OSAT`/wafer-probing/`ISO-5`, `T3` hazardous wet-bench `HF`/gas operations under `k >= 2` buddy locks & `<= 200 cm` tethers (`BIOME-04` only), and `T4` rotating *Techne* process masters.
+
+---
+
 ## `v3.6` (2026-12-13) — ***Episteme*** (*Épistémè*, `/l6/iota/episteme`) Paired `Iota + Kappa` Cross-Border Portable `BBS+` *Guildmark* & *Techne*/*Epsilon* Prior-Learning Bridge
 * **What Changed:** Added Section 9 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) plus Runbook `APPR-07` across `detailed/06_layer7_providers_and_apis.md` (`EN` / `bra/` / `qc/`), binding `Scenario Kappa` (***Guildmark*** preserved intact: `existingInquiryAndCraftLensesPreserved == true`) directly to **`Scenario Iota`'s `v3.6` *Episteme*** (`/l6/iota/episteme`) so zero-PII (`0 B`), zero-rent (`0 BCC`) `BBS+` *Guildmark* proofs cross `R3`–`R6` borders for instant internal sister-node recognition while banning Layer 7 state-license impersonation (`l7StatutoryLicenseImpersonationBanned == true`) and exporting verifiable prior-learning portfolios directly into **`Pi + Epsilon` *Techne*** (`l7PriorLearningBridgeExportEnabled == true`).
 

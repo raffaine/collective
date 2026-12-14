@@ -189,3 +189,9 @@ flowchart LR
 * **`HG4`:** Positive Oasis/Towns/Peer adoption monotonically lowers lockout/outage hazard without violating `irreducible_floor_bp >= 50 bp`.
 * **`HG5`:** `NBIOME-01`/`09`/`11` & aquitard/karst protections satisfied alongside mandatory **Citizen's Kitchen Table Test**.
 * **`HG6`:** `QUALITY_HARDWARE_ROOT (0x02)` rejected (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`), zero live Layer 7 ingestion (`H-SBR-7`), `l7TenantSandboxEscapePacketsCount == 0`, and `dataTransferDelegatedToScenarioBeta == true`.
+
+---
+
+## 9. `v3.6` Lens Bridge: ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos` — `Zero` + `Alpha` + `Theta` + `Iota` + `Kappa`)
+
+Operationalizes Section 3.3's deep-time open-silicon geology across **`Horizons: Towns` (`R3`–`R4`)** and **`Horizons: Earth` (`R5`–`R6`)** via a four-tier stratified emancipation ladder ([shacl_zero_lithos_v36.jsonld](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)): **`SIL-0`** (`R2` *Circuitbench* carriers), **`SIL-1`** (`R3`/`BIOME-04` `405/365 nm` direct-write + Open `OSAT` hermetic ceramic packaging & probing), **`SIL-2`** (`R4`/`R5` `180–130 nm` `365/248 nm` cooperative fabs in renewable `NBIOME-06`/`07` hydro basins producing `95%+` of Sovereign Stack silicon), and **`SIL-3`** (`R5`/`R6` `65–28 nm` `193 nm ArF` DUV planetary cooperative fabs—deliberately excluding `< 28 nm` EUV from survival scope while locking `>= 9,000 bp`/`9,800 bp` UPW recycling, zero dry-aquitard wet siting, `0 ug` `HF` discharge, PFAS-free resists, `N >= 3` Open-PDK replication, `Rho` GDSII-to-die SEM audits, and debt-free `Kappa` `T1`–`T4` MPW shuttle apprenticeships).

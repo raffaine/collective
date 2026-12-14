@@ -1815,6 +1815,99 @@ def validate_peaceway_internode_mediation_and_geopolitical_resilience(
     }
 
 
+def validate_lithos_open_silicon_emancipation(
+    silicon_emancipation_tier: str,
+    open_rtl_to_gdsii_toolchain_verified: bool,
+    open_isa_no_proprietary_management_engine_verified: bool,
+    nda_free_open_pdk_replicated_nodes_n: int,
+    gdsii_to_die_optical_sem_audit_verified: bool,
+    open_osat_ceramic_packaging_supported: bool,
+    upw_closed_loop_recycle_bp: int,
+    dry_aquitard_wet_fab_siting_attempted: bool,
+    untreated_fluoride_or_solvent_effluent_ug: int,
+    pfas_free_photoresist_mandate_active: bool,
+    hazardous_wet_bench_buddy_stewards: int,
+    residential_zone_wet_fab_colocation_attempted: bool,
+    mpw_shuttle_apprentice_access_enabled: bool,
+    metrology_drift_bp: int,
+    existing_zero_and_alpha_lenses_preserved: bool,
+    sub_28nm_euv_not_survival_dependency_flag: bool = True,
+    internal_rent_bcc: int = 0,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Zero + Alpha + Theta + Iota + Kappa Lithos
+    (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`):
+    - Enforces four-tier stratified silicon emancipation (`SIL_0`..`SIL_3`), 100% open RTL-to-GDSII
+      EDA, pure open RISC-V without proprietary management engines, and apprentice MPW shuttle access.
+    - Locks Theta hydrogeology & abatement (`>= 9,000 bp` UPW recycle, zero dry-aquitard wet siting,
+      `0 ug` untreated fluoride/solvent discharge), Iota/Rho `N >= 3` Open-PDK replication (`<= 50 bp`
+      drift) + GDSII-to-die SEM delayering + PFAS-free resists, Alpha open ceramic OSAT packaging,
+      and Kappa `k >= 2` hazardous wet-bench buddy locks strictly outside residential zones.
+    - Preserves existing Zero/Alpha/Iota/Kappa lenses intact and keeps `< 28 nm` EUV honestly
+      flagged as non-survival scope (`0 BCC` rent).
+    """
+    valid_tiers = {
+        "SIL_0_BOARD_SALVAGE",
+        "SIL_1_OSAT_AND_DIRECT_WRITE",
+        "SIL_2_BIOREGIONAL_130_180NM_FAB",
+        "SIL_3_PLANETARY_28_65NM_DUV_FAB",
+    }
+    if silicon_emancipation_tier not in valid_tiers:
+        raise SovereignInvariantError("ERR_LITHOS_INVALID_SILICON_TIER", silicon_emancipation_tier)
+
+    for name, val in [
+        ("nda_free_open_pdk_replicated_nodes_n", nda_free_open_pdk_replicated_nodes_n),
+        ("upw_closed_loop_recycle_bp", upw_closed_loop_recycle_bp),
+        ("untreated_fluoride_or_solvent_effluent_ug", untreated_fluoride_or_solvent_effluent_ug),
+        ("hazardous_wet_bench_buddy_stewards", hazardous_wet_bench_buddy_stewards),
+        ("metrology_drift_bp", metrology_drift_bp),
+        ("internal_rent_bcc", internal_rent_bcc),
+    ]:
+        checked_i64(val, name)
+
+    if not existing_zero_and_alpha_lenses_preserved:
+        raise SovereignInvariantError("ERR_LITHOS_EXISTING_LENSES_PRESERVATION_REQUIRED")
+    if (
+        not open_rtl_to_gdsii_toolchain_verified
+        or not open_isa_no_proprietary_management_engine_verified
+        or not mpw_shuttle_apprentice_access_enabled
+    ):
+        raise SovereignInvariantError("ERR_LITHOS_OPEN_EDA_AND_ISA_REQUIRED")
+    if (
+        nda_free_open_pdk_replicated_nodes_n < 3
+        or metrology_drift_bp < 0
+        or metrology_drift_bp > 50
+        or not gdsii_to_die_optical_sem_audit_verified
+        or not open_osat_ceramic_packaging_supported
+    ):
+        raise SovereignInvariantError("ERR_LITHOS_OPEN_PDK_OR_SEM_AUDIT_BREACH")
+    if (
+        dry_aquitard_wet_fab_siting_attempted
+        or residential_zone_wet_fab_colocation_attempted
+        or upw_closed_loop_recycle_bp < 9000
+        or upw_closed_loop_recycle_bp > BP_SCALE
+    ):
+        raise SovereignInvariantError("ERR_LITHOS_HYDROGEOLOGY_OR_ZONING_VIOLATION")
+    if (
+        untreated_fluoride_or_solvent_effluent_ug != 0
+        or not pfas_free_photoresist_mandate_active
+        or hazardous_wet_bench_buddy_stewards < 2
+    ):
+        raise SovereignInvariantError("ERR_LITHOS_CHEMICAL_OR_WET_BENCH_SAFETY_BREACH")
+    if not sub_28nm_euv_not_survival_dependency_flag or internal_rent_bcc != 0:
+        raise SovereignInvariantError("ERR_LITHOS_BOUNDARY_OR_RENT_VIOLATION")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-ZERO-LITHOS",
+        "consoleRoute": "/l6/zero/lithos",
+        "siliconEmancipationTier": silicon_emancipation_tier,
+        "upwClosedLoopRecycleBp": upw_closed_loop_recycle_bp,
+        "untreatedFluorideOrSolventEffluentUg": 0,
+        "internalRentBcc": 0,
+    }
+
+
 
 
 

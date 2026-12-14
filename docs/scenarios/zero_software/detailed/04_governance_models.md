@@ -69,3 +69,13 @@ Software specifications, reference daemons (`col-commonsd`, `col-execd`, `col-km
 | **`EPOCH_1_MAINTAINER_GUILD`** *(Initial Shipping Dev Team)* | Core Dev, Security, Hardware & Translation Maintainers ($N_s = 3 \to 15$) | `M-of-N` (`>= 2/3`) hardware-key reproducible-build signing; `V_i(t) = 1 + R_i(t)` over engineering RFCs; zero single-maintainer release keys. | Automatically expands once `>= 5` live neighborhood nodes run the stack in production. |
 | **`EPOCH_2_FEDERATED_NODE_ASSEMBLY`** *(Live Multi-Biome Commons)* | Maintainers + Delegated Live Node Stewards across Biomes ($N_s > 15$) | Two-chamber harmony: software maintainers cannot ratify breaking wire/UX changes without live node-steward ratification ($N_s > R_i(t) + 2$). | Settles naturally once wire protocol `v50` reaches multi-year stability ($\dot{r}_i \to 0$). |
 | **`EPOCH_3_DORMANT_TEX_ASYMPTOTE`** *(Mature Protocol Commons)* | Federated Custodian Ring | Core `v50` SI/SHACL/`RDFC-1.0` contracts freeze like $\TeX$; `CDG` operates strictly as a low-ceremony security-advisory & Three Sovereign Libraries archive custodian. | Permanent stable equilibrium; Substrate-Drift Semantic Diffs wake working groups only when real physics/hardware changes require it. |
+
+---
+
+## 5. `v3.6` ***Lithos*** Integer Governance Proofs & Non-Overridable Hydrogeological / Safety Locks
+
+1. **UPW Closed-Loop Conservation & Hydrogeological Aquitard Lock (64-Bit Integer SI):**
+   $$\eta_{\mathrm{UPW,bp}} = \left\lfloor \frac{V_{\mathrm{reclaimed,mL}} \cdot 10{,}000}{V_{\mathrm{rinse,mL}}} \right\rfloor \ge 9{,}000\,\mathrm{bp} \quad (\text{target } \ge 9{,}800\,\mathrm{bp}\text{ in } \texttt{NBIOME-06/07})$$
+   Any wet-fab siting proposal inside dry Pleistocene clay aquitards (`NBIOME-04`/`08`, `dryAquitardWetFabSitingBanned == false`) or residential envelopes (`residentialZoneWetFabColocationBanned == false`) is hard-blocked at Layer 4 (`ERR_LITHOS_HYDROGEOLOGY_OR_ZONING_VIOLATION`) regardless of guild majority.
+2. **Anti-Enclosure Open-PDK & Backdoor-Free Silicon Proof:** Every cooperative fab recipe requires `ndaFreeOpenPdkReplicatedMinNodesN >= 3` independent `Iota` replications (`metrologyDriftMaxBp <= 50`) plus randomized `Iota`/`Rho` GDSII-to-die optical/SEM delayering verification (`gdsiiToDieOpticalSemAuditVerified == true`).
+3. **Anti-Priesthood Guild Rotation (`Techne` + `Kappa`):** `T3`/`T4` silicon process masters govern strictly under $V_i(t) = 1 + R_i(t)$ (`N_s > R_i(t) + 2`) inside temporally fluid *Techne* production guilds with mandatory `k >= 2` hazardous wet-bench buddy locks (`hazardousWetBenchBuddyMinStewards >= 2`) and open `0 BCC` MPW shuttle access for `T1` apprentices—preventing permanent semiconductor oligarchies.

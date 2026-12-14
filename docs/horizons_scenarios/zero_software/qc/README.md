@@ -189,3 +189,9 @@ flowchart LR
 * **`HG4` :** L'adoption positive Oasis/Villes/Pairs réduit monotoniquement le risque de blocage et de panne sans enfreindre `irreducible_floor_bp >= 50 bp`.
 * **`HG5` :** Protections `NBIOME-01`/`09`/`11` et aquitards/karsts satisfaites en plus du **Test obligatoire de la table de cuisine**.
 * **`HG6` :** Paquets `QUALITY_HARDWARE_ROOT (0x02)` rejetés (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`), zéro ingestion Couche 7 en direct (`H-SBR-7`), `l7TenantSandboxEscapePacketsCount == 0` et `dataTransferDelegatedToScenarioBeta == true`.
+
+---
+
+## 9. Passerelle de lentille `v3.6` : ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos` — `Zéro` + `Alpha` + `Thêta` + `Iota` + `Kappa`)
+
+Opérationnalise la géologie du silicium ouvert de la Section 3.3 dans **`Horizons: Towns` (`R3`–`R4`)** et **`Horizons: Earth` (`R5`–`R6`)** en quatre paliers ([shacl_zero_lithos_v36.jsonld](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) : **`SIL-0`** (`R2` *Établi-Circuit*), **`SIL-1`** (`R3`/`BIOME-04` écriture directe `405/365 nm` + `OSAT` céramique ouvert), **`SIL-2`** (`R4`/`R5` fabriques coopératives `180–130 nm` en bassins hydro `NBIOME-06`/`07` couvrant `95 %+` du silicium de la Pile) et **`SIL-3`** (`R5`/`R6` `65–28 nm` `193 nm ArF` DUV — excluant `< 28 nm` EUV du périmètre vital avec recyclage `UPW >= 9 000/9 800 bp`, interdiction sur aquitards secs, `0 ug` `HF`, résine sans PFAS, PDK `N >= 3`, audit MEB `Rhô` et apprentissage MPW `Kappa` sans dette).

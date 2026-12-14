@@ -196,3 +196,11 @@ Jumelé à ***Épistémè* `v3.6` du `Scénario Iota`** ([iota_epistemic/qc/READ
 
 1. **Portabilité `BBS+` Zéro PII et Zéro Frais :** Les intendants migrants présentent des preuves sélectives `BBS+` (`crossBorderCredentialR0PiiBytes == 0`, `credentialRentOrTuitionFeeBcc == 0`) pour une reconnaissance interne immédiate dans les nœuds frères — empêchant la déqualification migratoire.
 2. **Séparation Honnête des Permis Statutaires Couche 7 :** Un *Guildmark* portatif **n'usurpe jamais un permis professionnel d'État** (`l7StatutoryLicenseImpersonationBanned == true`) ; il exporte un portfolio vérifiable d'heures vers ***Technè*** / *Épsilon* (`l7PriorLearningBridgeExportEnabled == true`) pour accélérer la `RAC` *CÉGEP*, la `CCQ`, l'`OIQ` et l'*Évaluation comparative*. Contrat SHACL fermé : [shacl_iota_episteme_v36.jsonld](../../../../core/6_intent/shacl/shacl_iota_episteme_v36.jsonld).
+
+---
+
+## 10. ***Lithos*** (`Zéro + Alpha + Thêta + Iota + Kappa`) Guilde ouverte du silicium `T1`–`T4` sans dette (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`, `v3.6`)
+
+Préservant ***Guildmark*** (`/l6/kappa/guildmark`) intégralement, le `Scénario Kappa` fait de la conception de puces et de la salle blanche un artisanat polymathique sans dette au sein de la lentille **`v3.6` *Lithos* du `Scénario Zéro`** ([zero_software/qc/README.md](../../zero_software/qc/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) :
+1. **Parcours ouvert `T1`–`T2` (`mpwShuttleApprenticeAccessEnabled == true`) :** Jeunes et adultes apprennent Verilog/Chisel, SPICE et le tracé RTL-vers-GDSII libre (`BKT` privé `R0`), soumettent de vraies tuiles à `0 BCC` sur navettes MPW fédérées (`T1`) et passent à l'`OSAT` céramique, au sondage et à la salle `ISO-5` (`T2`).
+2. **Verrous de banc humide `T3`–`T4` (`hazardousWetBenchBuddyMinStewards >= 2`, `residentialZoneWetFabColocationBanned == true`) :** Verrouille bancs `HF`/solvants, fours de diffusion et lignes de gaz exclusivement en friche industrielle `BIOME-04` sous longe `<= 200 cm`, binôme `k >= 2`, jurys `3-sur-3` hors parenté et titres `BBS+` portatifs (*Épistémè*) pour maîtres `T4` tournants (*Technè*).

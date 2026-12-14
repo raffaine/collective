@@ -114,3 +114,19 @@ Whenever a member opens ***The Threshold Lens*** on a legacy smartphone browser 
 1. **Single-Source Diegetic UI Bridge:** Embed `/l6/zero/home` inside an off-screen/native WebView bound directly to the `Oasis` `0x01` headless tick bus via local IPC (`localhost`/Unix socket) passing exact `@vocab: null` 64-bit integer JSON-LD intents (`OasisFiveFriendStartConfigIntent`). Never fork separate game-only UI dialogs for node/member/animal creation.
 2. **Deterministic `PASSIVE_ANCHOR_HOST` Agent Behavior:** Seed all 5 friends deterministically from `OasisFiveFriendStartConfigIntent`. Passive hosts keep their box powered (`98–99%` uptime, occasional realistic router reboot events!), fulfill `3-of-5` Shamir lost-drive recovery requests within `<= 900 s` (`15 min`) when the player visits or texts them, and **ignore** governance ballots until organic convivial events (`Gamma` feast attendance, borrowing an `Alpha` tool, or receiving `Upsilon` blackout help) cross their individual integer `warmthThresholdBp`—at which point they voluntarily offer to step up to `ACTIVE_PARTICIPANT` or `ACTIVE_STEWARD` (and can smoothly step back down if `Sigma` fatigue rises, with zero punitive game-over screens).
 3. **`CDG` Open-Source Release Pipeline (`Scenario Epsilon` `SHELL-06`):** Until `EPOCH_1_MAINTAINER_GUILD` (`>= 3` human co-signers) activates, all `Oasis` and Sovereign Stack commits publish reproducibly via Nix/Guix + `Software Heritage` (`SWHID`) under permanent copyleft (`AGPLv3` / `CERN-OHL-S v2`), ready for the incoming dev team to inherit cleanly with zero founder lock-in.
+
+---
+
+## 4. `v3.6` ***Lithos*** Stage I `SIL-1` Open `OSAT` / Direct-Write BOM, Statutory Carapace & Field Runbooks (`SIL-01`–`SIL-04`)
+
+* **Stage I `SIL-1` Watershed Lab BOM (`BIOME-04` Industrial Brownfield — `\$50k–\$250k` Co-Op / University Scale):**
+  1. Localized **`ISO-5` SMIF laminar mini-cleanroom bench** (HEPA/ULPA `99.999%`, `> 80%` less HVAC draw than ballroom cleanrooms).
+  2. Open **`405/365 nm` DMD/laser maskless direct-write lithography head** on an `Alpha` granite air-bearing XY stage (`1–5 um` discrete/sensor/pedagogical dies).
+  3. Manual/semi-auto **wafer dicer, wedge/ball wire-bonder, ceramic `Al2O3`/`AlN` lid-sealer, and open parametric wafer prober (`ATE`)** closing back-end `OSAT` tampering immediately.
+  4. **Closed-loop `18.2 MOhm·cm` UPW skid (`>= 9,000 bp` recycle)**, negative-pressure scrubber, and `CaF2` fluoride-mineralization neutralization sump (`0 ug` untreated discharge).
+* **Transitional Layer 7 & Statutory Carapace (`Epsilon` + *Techne*):** During `SIL-1` $\to$ `SIL-2` ramp, nodes contract open-PDK MPW shuttles (`SKY130`/`GF180`/`SG13G2` or regional university fabs) strictly under NDA-free `CERN-OHL`/`Apache-2.0` terms (`Epsilon` `SHELL-06`), complying fully with Québec `MELCCFP` / `CNESST` (`RSST` chemical handling) / `OIQ` / *Loi 29* and Brazil `CONAMA` / `IBAMA` / `NR-15` / `CREA` industrial chemical zoning.
+* **Deterministic Field Runbooks (`SIL-01`–`SIL-04`):**
+  * **`SIL-01` (MPW Shuttle Tape-Out):** `Zero` open EDA RTL-to-GDSII build $\to$ `SymbiYosys` formal check $\to$ `Iota` `N >= 3` Open-PDK DRC/LVS $\to$ apprentice tile submission (`0 BCC`).
+  * **`SIL-02` (Open `OSAT` Bring-Up):** Incoming wafer optical check $\to$ `Alpha` dicing + wire-bonding + hermetic ceramic lid seal $\to$ *Circuitbench* socket carrier mount + ATE test.
+  * **`SIL-03` (GDSII-to-Die `Rho` Delayering Audit):** Randomly select sample die from shuttle lot $\to$ `Iota` optical/SEM delayering $\to$ compare physical metal/poly mask against public GDSII hash; quarantine entire lot on any undocumented gate discrepancy.
+  * **`SIL-04` (Wet-Bench `HF`/Gas Interlock Drill):** Verify `k >= 2` `Kappa` `T3` buddy presence, negative-pressure scrubber (`<= -150 Pa`), calcium-gluconate first-aid station, and `CaF2` mineralization tank before unlocking wet-bench valves.

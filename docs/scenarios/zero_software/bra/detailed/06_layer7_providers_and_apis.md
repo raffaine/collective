@@ -89,3 +89,19 @@ Sempre que ***O Limiar*** for aberto em navegador ou WebView de smartphone legad
 1. **Interface Diegética Única:** Embutir `/l6/zero/home` em WebView conectado diretamente ao barramento de ticks `0x01` do `Oasis` via IPC local trocando intenções JSON-LD inteiras de 64 bits (`OasisFiveFriendStartConfigIntent`), sem duplicar telas exclusivas de jogo.
 2. **Comportamento Determinístico `PASSIVE_ANCHOR_HOST`:** Amigos passivos mantêm a caixa ligada, atendem recuperações Shamir `3-de-5` de drive perdido em `<= 900 s` (`15 min`) e **ignoram** votações até que interações conviviais reais (almoço `Gama`, empréstimo `Alfa`, apoio em apagão `Upsilon`) ultrapassem seu `warmthThresholdBp` individual — podendo então subir voluntariamente para `ACTIVE_PARTICIPANT` ou `ACTIVE_STEWARD` (e recuar sem punição se houver fadiga `Sigma`).
 3. **Pipeline Aberto do `GDC`/`CDG` (`Épsilon` `SHELL-06`):** Até a ativação da `EPOCH_1_MAINTAINER_GUILD` (`>= 3` coassinantes humanos), todos os artefatos do `Oasis` e da Pilha Soberana são publicados de forma reproduzível via Nix/Guix + `Software Heritage` sob copyleft permanente (`AGPLv3` / `CERN-OHL-S v2`), prontos para a equipe de desenvolvimento herdar sem bloqueio de fundador.
+
+---
+
+## 4. BOM `SIL-1` ***Lithos*** (`OSAT` Aberto / Escrita Direta), Carapaça Legal e Runbooks (`SIL-01`–`SIL-04`)
+
+* **BOM Estágio I `SIL-1` em Bacia (`BIOME-04` Galpão Industrial — Escala Cooperativa/Universitária):**
+  1. **Mini-sala limpa laminar `ISO-5` SMIF** (HEPA/ULPA `99,999%`, `> 80%` menos consumo de climatização que salas limpas gigantes).
+  2. **Cabeçote aberto de litografia direta `405/365 nm` DMD/laser** sobre estágio XY de granito com mancais a ar (`Alfa`, dispositivos `1–5 um` discretos/sensores/pedagógicos).
+  3. **Cortadora de wafer, *wire-bonder*, seladora de tampas cerâmicas `Al2O3`/`AlN` e testador paramétrico de wafer (`ATE`)** fechando imediatamente adulterações de encapsulamento `OSAT`.
+  4. **Unidade `UPW` `18,2 MOhm·cm` em circuito fechado (`>= 9.000 bp` reciclo)**, lavador de gases em pressão negativa e tanque de mineralização `CaF2` (`0 ug` de descarte sem tratamento).
+* **Carapaça Transitória Camada 7 (`Épsilon` + *Tékhne*):** Durante a transição `SIL-1` $\to$ `SIL-2`, os nós contratam lotes MPW abertos (`SKY130`/`GF180`/`SG13G2` ou centros públicos/universitários como `CTI Renato Archer` / `CEITEC` em parcerias abertas) sob licenças `CERN-OHL`/`Apache-2.0` (`SHELL-06`), em total conformidade com `CONAMA`, `IBAMA`, `NR-15` e `CREA`.
+* **Runbooks Determinísticos (`SIL-01`–`SIL-04`):**
+  * **`SIL-01` (Tape-Out MPW):** Compilação aberta RTL-para-GDSII (`Zero`) $\to$ prova formal `SymbiYosys` $\to$ DRC/LVS em PDK aberto `N >= 3` (`Iota`) $\to$ envio de bloco de aprendiz (`0 BCC`).
+  * **`SIL-02` (Bring-Up `OSAT` Aberto):** Inspeção óptica do wafer $\to$ corte, *wire-bond* e selagem cerâmica (`Alfa`) $\to$ montagem em placa portadora *Bancada de Circuitos* + teste `ATE`.
+  * **`SIL-03` (Auditoria MEV Chip vs. GDSII `Rô`):** Amostragem aleatória de chip do lote $\to$ decapagem óptica/MEV (`Iota`) $\to$ comparação da máscara física contra o hash GDSII público; quarentena imediata em qualquer divergência.
+  * **`SIL-04` (Intertravamento de Bancada Úmida `HF`/Gases):** Conferir dupla `k >= 2` `Capa` `T3`, exaustão `<= -150 Pa`, kit de gluconato de cálcio e tanque `CaF2` antes de destravar válvulas.

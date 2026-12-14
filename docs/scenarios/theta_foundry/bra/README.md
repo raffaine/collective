@@ -150,3 +150,11 @@ Para inaugurar a **Onda D** (`Theta`, `Eta`, `Mu`, `Nu`, `Xi`) com especificaç�
 * **Matemática Inteira Exata de Entalpia de Fusão e Travas de Segurança (`04`):** Formaliza em inteiros de 64 bits a entalpia específica de fusão ($E_{\mathrm{melt,kJ}}$), eficiência de carga ($\eta_{\mathrm{fill,bp}} \ge 8.500\,\mathrm{bp}$) e travas constitucionais Nível 3 + caução ecológica $10\times \lambda_{\mathrm{ERC}}$.
 * **BPMN Executável de Cadinho e Cascata Térmica (`05`):** Adiciona diagrama Mermaid e XML BPMN 2.0 válido `ThetaSolarCrucibleSafetyAndHeatCascadeProcess` (`col:zeroFloatVerified="true"`).
 * **Lista de Materiais Estágio I, Paridade Quebequense e 6 Manuais de Fundição (`06`):** Detalha o kit construível de microfundição por indução `15–35 kW` e forno de vidro/cerâmica, a paridade estatutária quebequense (`RLRQ c. Q-2` / `RAA`, `RSST` / `CNESST`, `MELCCFP`) e seis manuais determinísticos de contenção (`MELT-01`..`MELT-06`).
+
+---
+
+## 10. ***Lithos*** (`Zero + Alfa + Teta + Iota + Capa`) Recuperação de Wafers, Quartzo Solar, `UPW` Fechado e Embalagem Cerâmica (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`, `v3.6`)
+
+Expandindo a redução solar de quartzo de `BIOME-08` e o Domínio B de vidro/reagentes para a lente **`v3.6` *Lithos* do `Cenário Zero`** ([zero_software/bra/README.md](../../zero_software/bra/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)), o `Cenário Teta` sustenta a base elementar e ambiental do silício aberto (`SIL-1` $\to$ `SIL-3`):
+1. **Recuperação de Wafers, Polissilício Solar e Cerâmica Hermética:** Recondiciona wafers de teste e fios de ligação do minério urbano `Mu` (`>= 9.500 bp`), refina quartzo/polissilício solar em `NBIOME-04` (`>= 9.999 bp`) e produz cadinhos de sílica fundida e pacotes cerâmicos herméticos `Al2O3`/`AlN` de `50+` anos para o `OSAT` do `Alfa`.
+2. **Travas Hidrogeológicas e Efluente Zero:** Impõe `dryAquitardWetFabSitingBanned == true` (quartzo seco em `NBIOME-04`; fábricas úmidas somente em bacias hídricas `NBIOME-06`/`07` com `upwClosedLoopRecycleMinBp >= 9000` / meta `9.800 bp`) e `untreatedFluorideOrSolventEffluentUg == 0` via mineralização `CaF2` e lavadores de gases (`<= -150 Pa`).

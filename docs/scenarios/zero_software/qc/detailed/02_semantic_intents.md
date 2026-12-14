@@ -537,3 +537,43 @@ Qu'un vieux ThinkPad du `Scénario Tau` délègue une compilation multi-architec
   ]
 }
 ```
+
+---
+
+## 11. Intention `v3.6` ***Lithos*** de gravure et d'émancipation silicium ouvert (`LithosOpenSiliconTapeoutAndEmancipationIntent`)
+
+Ordonnance une navette Multi-Project Wafer (`MPW`) ouverte RTL-vers-GDSII, un lot `SIL-1` d'encapsulation céramique `OSAT` / lithographie directe ou un lot coopératif `SIL-2`/`SIL-3` unissant `Zéro`, `Alpha`, `Thêta`, `Iota` et `Kappa` sans virgule flottante :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zero": "https://collective.network/ontology/v1/zero/"
+  },
+  "@id": "urn:collective:zero:intent:lithos-mpw-tapeout-001-qc",
+  "@type": "zero:LithosOpenSiliconTapeoutAndEmancipationIntent",
+  "zero:lensId": "LENS-ZERO-LITHOS",
+  "zero:consoleRoute": "/l6/zero/lithos",
+  "zero:siliconEmancipationTier": "SIL_2_BIOREGIONAL_130_180NM_FAB",
+  "zero:targetProcessNodeNm": 130,
+  "zero:lithographyWavelengthNm": 248,
+  "zero:openRtlToGdsiiToolchainVerified": true,
+  "zero:openIsaNoProprietaryManagementEngineVerified": true,
+  "zero:ndaFreeOpenPdkReplicatedMinNodesN": 3,
+  "zero:gdsiiToDieOpticalSemAuditVerified": true,
+  "zero:openOsatCeramicPackagingSupported": true,
+  "zero:upwClosedLoopRecycleMinBp": 9800,
+  "zero:dryAquitardWetFabSitingBanned": true,
+  "zero:untreatedFluorideOrSolventEffluentUg": 0,
+  "zero:pfasFreePhotoresistMandateActive": true,
+  "zero:hazardousWetBenchBuddyMinStewards": 2,
+  "zero:residentialZoneWetFabColocationBanned": true,
+  "zero:mpwShuttleApprenticeAccessEnabled": true,
+  "zero:metrologyDriftMaxBp": 50,
+  "zero:existingZeroAndAlphaLensesPreserved": true,
+  "zero:sub28nmEuvNotSurvivalDependencyFlag": true,
+  "zero:internalRentBcc": 0
+}
+```
+
+> **Lecture déterministe — ***Lithos*** (`LENS-ZERO-LITHOS`) :** Lot MPW ouvert `130 nm` (`248 nm KrF`) compilé à 100 % sous Yosys/OpenROAD/Magic/KLayout (`0` licence EDA propriétaire, RISC-V pur sans moteur de gestion), implanté uniquement en friche industrielle `BIOME-04` dans un bassin hydro `NBIOME-06` (`>= 9 800 bp` recyclage `UPW`, `0 ug` d'effluent `HF`/solvant, résine sans PFAS), appuyé par la réplication `N >= 3` de PDK libre (`Iota`), l'audit optique/MEB puce vs GDSII (`Rhô`), l'`OSAT` céramique (`Alpha`/`Thêta`) et le binôme `k >= 2` (`Kappa` ; `0 BCC` de rente ; `< 28 nm` EUV hors dépendance vitale).

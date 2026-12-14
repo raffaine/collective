@@ -240,3 +240,32 @@ Every `Oasis` run starts with `seedKitHostCount = 5` friends willing to plug in 
 | [ RUN 3-OF-5 SHAMIR HANDSHAKE & ENTER THRESHOLD ]   [ CUSTOMIZE SLIDERS ]    |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. `v3.6` Lens Console: ***Lithos*** Open-Silicon & MPW Shuttle Console (`/l6/zero/lithos`)
+
+Designed for E-Ink cleanroom anteroom slates and salvaged Linux/RISC-V workstations (`<= 256 MiB` OS headroom), `/l6/zero/lithos` coordinates open RTL-to-GDSII builds, federated MPW shuttle tiles, `Alpha` `OSAT` ceramic packaging queues, `Theta` UPW/reagent abatement, `Iota`/`Rho` GDSII-to-die SEM audits, and `Kappa` `T1`–`T4` apprenticeship slots without displacing *The Threshold Lens*, *Forge Studio*, or *Circuitbench*:
+
+```text
++------------------------------------------------------------------------------+
+| LITHOS (/l6/zero/lithos) — OPEN-SOCIETY SILICON EMANCIPATION [v3.6 ZERO-FLT] |
++------------------------------------------------------------------------------+
+| ACTIVE TIER : SIL-2 (130 nm / 248 nm KrF Bioregional Cooperative Fab)        |
+| LADDER      : [SIL-0 PCB] -> [SIL-1 OSAT/405nm] -> [*SIL-2 130nm*] -> [SIL-3]|
+| OPEN EDA    : Yosys + OpenROAD + Verilator + Magic + KLayout [0 L7 RENT]     |
+| OPEN ISA    : RV64GC + col-kmsd Ed25519 Root-of-Trust [0 IME/PSP BACKDOORS]  |
++------------------------------------------------------------------------------+
+| CO-PILLAR INTERLOCKS (ZERO + ALPHA + THETA + IOTA + KAPPA + RHO)             |
+|  * THETA Hydrogeology : NBIOME-06 Hydro Basin | UPW Recycle: 9,800 bp [OK]   |
+|  * THETA Abatement    : HF->CaF2 Mineralized  | Effluent   : 0 ug     [OK]   |
+|  * IOTA Open-PDK      : N=4 Labs Replicated   | Drift: 18 bp <= 50 bp [OK]   |
+|  * IOTA/RHO SEM Audit : Die vs GDSII Verified | PFAS-Free Resist: ON  [OK]   |
+|  * ALPHA OSAT Bay     : Hermetic Al2O3/AlN Ceramic + Wire-Bond Ready  [OK]   |
+|  * KAPPA Wet-Bench    : k=2 Buddy Lock ACTIVE | BIOME-04 Zoning ONLY  [OK]   |
+|  * MPW Shuttle Slots  : 14/24 Tiles Open (T1 Apprentice + Guild Free) [0 BCC]|
++------------------------------------------------------------------------------+
+| HONEST BOUNDARY: < 28 nm EUV = NOT SURVIVAL DEPENDENCY | DRAM/NAND: SIL-3/L7 |
+| [ SUBMIT OPEN MPW TILE ]   [ INSPECT SEM DIFF ]   [ OPEN OSAT PACKAGING ]    |
++------------------------------------------------------------------------------+
+```

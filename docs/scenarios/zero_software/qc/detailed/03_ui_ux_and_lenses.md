@@ -243,3 +243,32 @@ Chaque partie d'`Oasis` démarre avec `seedKitHostCount = 5` amis prêts à bran
 | [ LANCER POIGNÉE SHAMIR 3-SUR-5 ET ENTRER ]     [ PERSONNALISER CURSEURS ]   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. Console `v3.6` : ***Lithos*** — Silicium ouvert et navette MPW (`/l6/zero/lithos`)
+
+Conçue pour les ardoises E-Ink de sas propres et les postes Linux/RISC-V récupérés (`<= 256 MiB` OS), `/l6/zero/lithos` coordonne les compilations RTL-vers-GDSII ouvertes, les tuiles MPW fédérées, les files `OSAT` céramiques (`Alpha`), l'abattement `UPW`/`HF` (`Thêta`), les audits MEB (`Iota`/`Rhô`) et les places `T1`–`T4` (`Kappa`) sans effacer *Le Seuil*, *Studio Forge* ni *Établi-Circuit* :
+
+```text
++------------------------------------------------------------------------------+
+| LITHOS (/l6/zero/lithos) — ÉMANCIPATION DU SILICIUM OUVERT [v3.6 ZÉRO-FLOT]  |
++------------------------------------------------------------------------------+
+| PALIER ACTIF: SIL-2 (130 nm / 248 nm KrF Fabrique coopérative biorégionale)  |
+| ÉCHELLE     : [SIL-0 PCB] -> [SIL-1 OSAT/405nm] -> [*SIL-2 130nm*] -> [SIL-3]|
+| EDA LIBRE   : Yosys + OpenROAD + Verilator + Magic + KLayout [0 RENTE L7]    |
+| ISA OUVERTE : RV64GC + Racine col-kmsd Ed25519 [0 PORTES DÉROBÉES IME/PSP]   |
++------------------------------------------------------------------------------+
+| VERROUS CO-PILIERS (ZÉRO + ALPHA + THÊTA + IOTA + KAPPA + RHÔ)               |
+|  * THÊTA Hydrogéol.   : Bassin NBIOME-06      | Recyclage UPW: 9 800 bp [OK] |
+|  * THÊTA Abattement   : HF->CaF2 Minéralisé   | Effluent     : 0 ug     [OK] |
+|  * IOTA PDK Libre     : N=4 Labos Répliqués   | Dérive: 18 <= 50 bp     [OK] |
+|  * IOTA/RHÔ Audit MEB : Puce vs GDSII Propre  | Résine sans PFAS : ON   [OK] |
+|  * ALPHA Banc OSAT    : Céramique Al2O3/AlN + Câblage fil prêts         [OK] |
+|  * KAPPA Banc Humide  : Verrou Binôme k=2 ON  | Zone BIOME-04 SEULEMENT [OK] |
+|  * Places Navette MPW : 14/24 Tuiles Libres (Apprenti T1 + Guilde)   [0 BCC] |
++------------------------------------------------------------------------------+
+| FRONTIÈRE HONNÊTE : < 28 nm EUV = NON VITAL | DRAM/NAND : SIL-3 / L7         |
+| [ SOUMETTRE TUILE MPW ]   [ VOIR DIFF MEB ]   [ OUVRIR OSAT CÉRAMIQUE ]      |
++------------------------------------------------------------------------------+
+```

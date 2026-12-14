@@ -180,3 +180,9 @@ flowchart LR
 * **`HG4`:** Positive `Stage III` Open-Spec adoption, `k >= 3` dispersion, and `bcc_clearing_velocity_bp` cut downtime priors monotonically above `irreducible_floor_bp >= 50 bp`.
 * **`HG5`:** `>= 100 m` phyto-buffers (`0 mg/L`), `<= 7,000 bp` coppice, `>= 9,500 bp` alloys, `<= 2 kg/person/yr` precursors, granite millstone lithology, and **Citizen's Kitchen Table Test** verified.
 * **`HG6`:** `QUALITY_HARDWARE_ROOT (0x02)` rejected (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`); `< 60 s` fail-closed `0x02` shop actuation; zero live L7 ingestion (`H-SBR-7`).
+
+---
+
+## 9. `v3.6` Co-Pillar Bridge: ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`)
+
+Binds `BIOME-04` regional fabrication hubs into **`Scenario Zero`'s *Lithos*** ([shacl_zero_lithos_v36.jsonld](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) for `SIL-1` Open `OSAT` ceramic packaging & wafer probing, `ISO-5` SMIF mini-cleanrooms, granite-stage `405/365 nm` direct-write tooling, and modular chiplet interposers mounted on `>= 20`-year *Circuitbench* carriers.

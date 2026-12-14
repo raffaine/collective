@@ -37,3 +37,14 @@ Enquanto o [README Principal do Cenário Zero](../README.md) apresenta a visão 
 * ***Grupo Digital do Coletivo* (`GDC`/`CDG`):** Representação inicial do corpo governante da Pilha Soberana (`CollectiveDigitalGroupCharterV50`, `Épocas 0–3`, `aiAgentVotingWeightZeroVerified == true`, `founderCustodianDilutionRatchetEnforced == true`, escudo `SHELL-06` do `Épsilon`) nos Módulos `01`, `02`, `04` e `06`.
 * **Notas para a Equipe Dev do *Oasis* (`OasisThresholdFiveFriendBootstrapSpecV50`):** Contrato completo de integração do **Oasis (`Camada 1b`, `0x01`)** abrindo na própria lente ***O Limiar*** (`/l6/zero/home`) com início escalonado dos 5 amigos (*Centelha Solitária*, *Lareira em Parceria*, *Círculo Convivial*, controles livres) e máquina de estados `PASSIVE_ANCHOR_HOST` nos Módulos `01`, `02`, `03`, `05` e `06`.
 * **Pilha de Engenharia do Kit Semente `5-Pack` Dia 0:** Lista de materiais (BOM) Estágio I, protocolo somente-RAM zero-flash em smartphones, cerimônia Shamir `3-de-5` e firewall `VLAN 30/40` nos Módulos `03`, `05` e `06`.
+
+---
+
+## 5. Expansão de Lente `v3.6`: ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`) — Emancipação do Silício em Sociedade Aberta (`Zero` + `Alfa` + `Teta` + `Iota` + `Capa`)
+
+* **Ontologias & SHACL de Mundo Fechado (`01` §5):** Adiciona `LithosOpenSiliconEmancipationLedgerV50` e `zero:shape.lithos_open_silicon_emancipation.v36` ([`shacl_zero_lithos_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) travando os níveis `SIL_0`–`SIL_3`, EDA aberto RTL-para-GDSII, RISC-V sem *management engine* proprietário, replicação `N >= 3` de PDK sem NDA, auditoria óptica/MEV chip vs. GDSII, `OSAT` cerâmico aberto, reciclo `UPW >= 9.000 bp`, proibição de fábricas úmidas em aquitardos secos, `0 ug` de efluente `HF`/solvente, fotorresistes sem PFAS, dupla `k >= 2` em bancada úmida, proibição residencial, acesso MPW para aprendizes e deriva metrológica `<= 50 bp`.
+* **Intenção Semântica (`02` §11):** Adiciona `LithosOpenSiliconTapeoutAndEmancipationIntent` (`@vocab: null`, zero floats).
+* **Console Wireframe (`03` §5):** Adiciona o console `/l6/zero/lithos` ***Lithos***.
+* **Governança & Provas Inteiras (`04` §5):** Formaliza conservação inteira de `UPW`, trava hidrogeológica, paridade `N >= 3` e segurança `k >= 2` no Livro-Contábil.
+* **BPMN 2.0 Executável (`05` §5):** Adiciona `ZeroLithosOpenSiliconEmancipationProcess` (`col:zeroFloatVerified="true"`).
+* **BOM, Carapaça & Runbooks (`06` §4):** Detalha BOM `SIL-1` (`OSAT` aberto + escrita direta `405/365 nm`), carapaça `CONAMA`/`IBAMA`/`NR-15`/`CREA` e runbooks `SIL-01`–`SIL-04`.

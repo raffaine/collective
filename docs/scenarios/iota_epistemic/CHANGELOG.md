@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-IOT
 
 ---
 
+## `v3.6` (2026-12-13) — ***Lithos*** (`/l6/zero/lithos`) Open-PDK Replication, GDSII-to-Die SEM Verification & PFAS-Free Chemistry Co-Pillar (`Zero` + `Alpha` + `Theta` + `Iota` + `Kappa`)
+* **What Changed:** Added Section 10 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Iota` (preserving *Socratic Tutor*, *Lab Notebook*, *Almanac*, and *Episteme* 100% intact) as the open-PDK, sub-micron metrology (`<= 50 bp`), `N >= 3` recipe replication, Defensive `Prior Art`, PFAS-free photoresist, and `Rho`-paired GDSII-to-die optical/SEM delayering co-pillar of **`Scenario Zero`'s `v3.6` *Lithos*** ([zero_software/README.md](../zero_software/README.md), [`shacl_zero_lithos_v36.jsonld`](../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)).
+
+---
+
 ## `v3.6` (2026-12-13) — ***Episteme*** (*Épistémè*, `/l6/iota/episteme`) Cross-Border `R3`–`R6` Open-Science Replication, Anti-Biopiracy `Prior Art`/`SISGEN` & Portable `BBS+` *Guildmark* Bridge (`Iota + Kappa`)
 * **What Changed:** Added the **`v3.6` *Episteme*** Lens (`LENS-IOTA-EPISTEME`, `/l6/iota/episteme`) across all tri-locale `Scenario Iota` files (`25` files), paired `Scenario Kappa` cross-border *Guildmark* portability anchors (`7` tri-locale files), `docs/horizons_scenarios/iota_epistemic/` + `kappa_apprenticeship/` (`6` files), Master Indices (`3` files), closed-world SHACL (`core/6_intent/shacl/shacl_iota_episteme_v36.jsonld`), zero-float validator (`validate_episteme_cross_border_science_and_guildmark`), and `4` executable unit tests (`73/73` passing).
 * **Key Architectural Invariants Locked in `v3.6`:**

@@ -537,3 +537,43 @@ Whether a 20-year-old salvaged ThinkPad in `Scenario Tau` offloads a multi-archi
   ]
 }
 ```
+
+---
+
+## 11. `v3.6` ***Lithos*** Open-Silicon Tape-Out & Emancipation Intent (`LithosOpenSiliconTapeoutAndEmancipationIntent`)
+
+Dispatches an open RTL-to-GDSII Multi-Project Wafer (`MPW`) shuttle tape-out, `SIL-1` Open `OSAT` ceramic packaging & direct-write batch, or `SIL-2`/`SIL-3` cooperative fab lot uniting `Zero`, `Alpha`, `Theta`, `Iota`, and `Kappa` under `@vocab: null` pure integer SI contracts:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zero": "https://collective.network/ontology/v1/zero/"
+  },
+  "@id": "urn:collective:zero:intent:lithos-mpw-tapeout-001",
+  "@type": "zero:LithosOpenSiliconTapeoutAndEmancipationIntent",
+  "zero:lensId": "LENS-ZERO-LITHOS",
+  "zero:consoleRoute": "/l6/zero/lithos",
+  "zero:siliconEmancipationTier": "SIL_2_BIOREGIONAL_130_180NM_FAB",
+  "zero:targetProcessNodeNm": 130,
+  "zero:lithographyWavelengthNm": 248,
+  "zero:openRtlToGdsiiToolchainVerified": true,
+  "zero:openIsaNoProprietaryManagementEngineVerified": true,
+  "zero:ndaFreeOpenPdkReplicatedMinNodesN": 3,
+  "zero:gdsiiToDieOpticalSemAuditVerified": true,
+  "zero:openOsatCeramicPackagingSupported": true,
+  "zero:upwClosedLoopRecycleMinBp": 9800,
+  "zero:dryAquitardWetFabSitingBanned": true,
+  "zero:untreatedFluorideOrSolventEffluentUg": 0,
+  "zero:pfasFreePhotoresistMandateActive": true,
+  "zero:hazardousWetBenchBuddyMinStewards": 2,
+  "zero:residentialZoneWetFabColocationBanned": true,
+  "zero:mpwShuttleApprenticeAccessEnabled": true,
+  "zero:metrologyDriftMaxBp": 50,
+  "zero:existingZeroAndAlphaLensesPreserved": true,
+  "zero:sub28nmEuvNotSurvivalDependencyFlag": true,
+  "zero:internalRentBcc": 0
+}
+```
+
+> **Deterministic Read-Back — ***Lithos*** (`LENS-ZERO-LITHOS`):** `130 nm` (`248 nm KrF`) open-PDK MPW shuttle lot compiled 100% via Yosys/OpenROAD/Magic/KLayout (`0` proprietary EDA seats, pure open RISC-V without management engine), sited strictly inside an `NBIOME-06` `BIOME-04` hydro brownfield (`>= 9,800 bp` UPW closed-loop recycle, `0 ug` untreated `HF`/solvent discharge, PFAS-free resist), backed by `Iota` `N >= 3` Open-PDK replication + `Rho` GDSII-to-die SEM delayering, `Alpha`/`Theta` hermetic ceramic `OSAT` packaging, and `Kappa` `k >= 2` wet-bench buddy interlocks (`0 BCC` rent; `< 28 nm` EUV remains outside survival scope).

@@ -44,3 +44,14 @@ Chaque scénario du Collectif (`tau_genesis` jusqu'à `omega_decoupling`) repren
 * ***Groupe Numérique du Collectif* (`GNC`/`CDG`) :** Organe initial de gouvernance de la Pile Souveraine (`CollectiveDigitalGroupCharterV50`, `Époques 0–3`, `aiAgentVotingWeightZeroVerified == true`, `founderCustodianDilutionRatchetEnforced == true`, coque `SHELL-06` d'`Épsilon`) dans les Modules `01`, `02`, `04` et `06`.
 * **Notes d'intégration pour l'équipe *Oasis* (`OasisThresholdFiveFriendBootstrapSpecV50`) :** Contrat complet pour démarrer **Oasis (`Couche 1b`, `0x01`)** directement dans la lentille ***Le Seuil*** (`/l6/zero/home`) avec le départ modulable à 5 amis (*Étincelle solitaire*, *Foyer en duo*, *Cercle convivial*, curseurs libres) et automate `PASSIVE_ANCHOR_HOST` dans les Modules `01`, `02`, `03`, `05` et `06`.
 * **Pile d'ingénierie Trousse Semence `5-Pack` Jour 0 :** Nomenclature matérielle (BOM) Stade I, protocole RAM uniquement sans flash sur téléphone, cérémonie Shamir `3-sur-5` et pare-feu `VLAN 30/40` dans les Modules `03`, `05` et `06`.
+
+---
+
+## 5. Extension de lentille `v3.6` : ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`) — Émancipation du silicium en société ouverte (`Zéro` + `Alpha` + `Thêta` + `Iota` + `Kappa`)
+
+* **Ontologies et SHACL monde fermé (`01` §5) :** Ajoute `LithosOpenSiliconEmancipationLedgerV50` et `zero:shape.lithos_open_silicon_emancipation.v36` ([`shacl_zero_lithos_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) verrouillant les paliers `SIL_0`–`SIL_3`, la chaîne EDA ouverte RTL-vers-GDSII, RISC-V sans moteur de gestion propriétaire, la réplication `N >= 3` des PDK sans NDA, l'audit optique/MEB puce vs GDSII, l'`OSAT` céramique ouvert, le recyclage `UPW >= 9 000 bp`, l'interdiction sur aquitards secs, `0 ug` d'effluent `HF`/solvant, les résines sans PFAS, le binôme `k >= 2` en banc humide, l'exclusion résidentielle, l'accès MPW apprentis et la dérive `<= 50 bp`.
+* **Intention sémantique (`02` §11) :** Ajoute `LithosOpenSiliconTapeoutAndEmancipationIntent` (`@vocab: null`, zéro flottant).
+* **Console wireframe (`03` §5) :** Ajoute la console `/l6/zero/lithos` ***Lithos***.
+* **Gouvernance et preuves entières (`04` §5) :** Formalise la conservation `UPW`, le verrou hydrogéologique, la parité `N >= 3` et la sécurité `k >= 2` dans le Grand Livre Thermodynamique.
+* **BPMN 2.0 exécutable (`05` §5) :** Ajoute `ZeroLithosOpenSiliconEmancipationProcess` (`col:zeroFloatVerified="true"`).
+* **BOM, carapace québécoise et guides (`06` §4) :** Détaille la BOM `SIL-1` (`OSAT` ouvert + écriture directe `405/365 nm`), la carapace `MELCCFP`/`CNESST`/`RSST`/`OIQ`/`Loi 29` et les guides `SIL-01`–`SIL-04`.

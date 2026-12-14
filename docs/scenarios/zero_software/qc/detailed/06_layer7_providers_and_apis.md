@@ -104,3 +104,19 @@ Dès qu'un membre ouvre ***Le Seuil*** sur un téléphone intelligent, `col-gate
 1. **Passerelle UI diégétique unique :** Embarquer `/l6/zero/home` dans une WebView reliée directement au bus de ticks `0x01` d'`Oasis` par IPC local échangeant les intentions JSON-LD entières 64 bits (`OasisFiveFriendStartConfigIntent`), sans dupliquer d'écrans propres au jeu.
 2. **Automate déterministe `PASSIVE_ANCHOR_HOST` :** Les hôtes passifs gardent leur boîtier branché, honorent la récupération Shamir `3-sur-5` d'un lecteur perdu en `<= 900 s` (`15 min`) et **ignorent** les scrutins tant que des gestes conviviaux réels (repas `Gamma`, prêt d'outil `Alpha`, refuge verglas `Upsilon`) n'ont pas franchi leur `warmthThresholdBp` individuel — leur permettant alors de passer volontairement à `ACTIVE_PARTICIPANT` ou `ACTIVE_STEWARD` (et de redescendre sans pénalité en cas de fatigue `Sigma`).
 3. **Chaîne ouverte du `GNC`/`CDG` (`Épsilon` `SHELL-06`) :** Jusqu'à l'activation d'`EPOCH_1_MAINTAINER_GUILD` (`>= 3` cosignataires humains), les dépôts `Oasis` et Pile Souveraine sont publiés de manière reproductible via Nix/Guix + `Software Heritage` sous copyleft permanent (`AGPLv3` / `CERN-OHL-S v2`), prêts à être repris sans verrouillage par l'équipe entrante.
+
+---
+
+## 4. BOM `SIL-1` ***Lithos*** (`OSAT` ouvert / écriture directe), carapace québécoise et guides (`SIL-01`–`SIL-04`)
+
+* **BOM Stade I `SIL-1` de bassin (`BIOME-04` friche industrielle — échelle coopérative / universitaire) :**
+  1. **Mini-salle blanche laminaire `ISO-5` SMIF** (HEPA/ULPA `99,999 %`, `> 80 %` moins de CVCA qu'une salle blanche géante).
+  2. **Tête ouverte de lithographie directe `405/365 nm` DMD/laser** sur table XY granit à paliers à air (`Alpha`, composants `1–5 um` discrets/capteurs/pédagogiques).
+  3. **Scie à tranches, soudeuse par fil (*wire-bonder*), scelleuse céramique `Al2O3`/`AlN` et testeur paramétrique (`ATE`)** verrouillant l'étape d'encapsulation `OSAT` (inspiré de l'écosystème d'encapsulation québécois tel que Bromont/`C2MI` en mode ouvert sans NDA).
+  4. **Boucle fermée `UPW` `18,2 MOhm·cm` (`>= 9 000 bp` recyclage)**, épurateur sous pression négative et bac de minéralisation `CaF2` (`0 ug` de rejet non traité).
+* **Carapace transitoire Couche 7 (`Épsilon` + *Technè*) :** Pendant la montée `SIL-1` $\to$ `SIL-2`, les nœuds réservent des navettes MPW ouvertes (`SKY130`/`GF180`/`SG13G2` ou laboratoires universitaires) sous licences `CERN-OHL`/`Apache-2.0` (`SHELL-06`), en conformité complète avec le `MELCCFP` (`RLRQ c. Q-2`), la `CNESST` (`RSST` chimie), l'`OIQ` et la *Loi 29*.
+* **Guides de terrain déterministes (`SIL-01`–`SIL-04`) :**
+  * **`SIL-01` (Tape-Out MPW) :** Compilation RTL-vers-GDSII libre (`Zéro`) $\to$ preuve `SymbiYosys` $\to$ DRC/LVS sur PDK ouvert `N >= 3` (`Iota`) $\to$ soumission de tuile apprenti (`0 BCC`).
+  * **`SIL-02` (Mise en route `OSAT` ouverte) :** Contrôle optique tranche $\to$ découpe, câblage fil et scellement céramique (`Alpha`) $\to$ montage sur carte porteuse *Établi-Circuit* + test `ATE`.
+  * **`SIL-03` (Audit MEB puce vs GDSII `Rhô`) :** Prélèvement aléatoire sur le lot $\to$ décapage optique/MEB (`Iota`) $\to$ comparaison pixel par pixel contre l'empreinte GDSII publique ; mise en quarantaine immédiate en cas d'écart.
+  * **`SIL-04` (Exercice banc humide `HF`/gaz) :** Vérifier le binôme `k >= 2` `Kappa` `T3`, la dépression `<= -150 Pa`, la trousse de gluconate de calcium et le bac `CaF2` avant l'ouverture des vannes.

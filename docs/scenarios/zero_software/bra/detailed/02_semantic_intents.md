@@ -366,3 +366,43 @@ Seja quando um notebook ThinkPad resgatado de 20 anos no `Cenário Tau` delega u
   ]
 }
 ```
+
+---
+
+## 11. Intenção `v3.6` ***Lithos*** de Tape-Out e Emancipação em Silício Aberto (`LithosOpenSiliconTapeoutAndEmancipationIntent`)
+
+Despacha um lote de ônibus Multi-Project Wafer (`MPW`) aberto RTL-para-GDSII, um lote `SIL-1` de encapsulamento cerâmico `OSAT` / litografia direta ou uma rodada cooperativa `SIL-2`/`SIL-3` integrando `Zero`, `Alfa`, `Teta`, `Iota` e `Capa` no Livro-Contábil sem ponto flutuante:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zero": "https://collective.network/ontology/v1/zero/"
+  },
+  "@id": "urn:collective:zero:intent:lithos-mpw-tapeout-001-bra",
+  "@type": "zero:LithosOpenSiliconTapeoutAndEmancipationIntent",
+  "zero:lensId": "LENS-ZERO-LITHOS",
+  "zero:consoleRoute": "/l6/zero/lithos",
+  "zero:siliconEmancipationTier": "SIL_2_BIOREGIONAL_130_180NM_FAB",
+  "zero:targetProcessNodeNm": 130,
+  "zero:lithographyWavelengthNm": 248,
+  "zero:openRtlToGdsiiToolchainVerified": true,
+  "zero:openIsaNoProprietaryManagementEngineVerified": true,
+  "zero:ndaFreeOpenPdkReplicatedMinNodesN": 3,
+  "zero:gdsiiToDieOpticalSemAuditVerified": true,
+  "zero:openOsatCeramicPackagingSupported": true,
+  "zero:upwClosedLoopRecycleMinBp": 9800,
+  "zero:dryAquitardWetFabSitingBanned": true,
+  "zero:untreatedFluorideOrSolventEffluentUg": 0,
+  "zero:pfasFreePhotoresistMandateActive": true,
+  "zero:hazardousWetBenchBuddyMinStewards": 2,
+  "zero:residentialZoneWetFabColocationBanned": true,
+  "zero:mpwShuttleApprenticeAccessEnabled": true,
+  "zero:metrologyDriftMaxBp": 50,
+  "zero:existingZeroAndAlphaLensesPreserved": true,
+  "zero:sub28nmEuvNotSurvivalDependencyFlag": true,
+  "zero:internalRentBcc": 0
+}
+```
+
+> **Leitura Determinística — ***Lithos*** (`LENS-ZERO-LITHOS`):** Lote MPW aberto `130 nm` (`248 nm KrF`) compilado 100% em Yosys/OpenROAD/Magic/KLayout (`0` licenças EDA proprietárias, RISC-V puro sem *management engine*), instalado exclusivamente em galpão industrial `BIOME-04` em bacia hídrica `NBIOME-06` (`>= 9.800 bp` reciclo `UPW`, `0 ug` de efluente `HF`/solvente, fotorresiste sem PFAS), com replicação `N >= 3` de PDK aberto (`Iota`), auditoria óptica/MEV chip vs. GDSII (`Rô`), `OSAT` cerâmico (`Alfa`/`Teta`) e dupla `k >= 2` (`Capa`; `0 BCC` de renda; `< 28 nm` EUV fora da dependência de sobrevivência).

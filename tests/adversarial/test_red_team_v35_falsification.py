@@ -39,6 +39,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_episteme_cross_border_science_and_guildmark,
     validate_harborline_cross_border_disaster_clinical_surge,
     validate_joy_of_creating_session,
+    validate_lithos_open_silicon_emancipation,
     validate_peaceway_internode_mediation_and_geopolitical_resilience,
     validate_politeia_organic_civic_federation,
     validate_powerbench_electromechanical_fab,
@@ -1471,6 +1472,78 @@ class TestPsiRhoOmegaV36PeacewayInterNodeResilience(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_peaceway_internode_mediation_and_geopolitical_resilience(True, True, 0, False, 8500, True, True, True, 0, 3000, 45, False, False, 200)
         self.assertEqual(c4.exception.code, "ERR_PEACEWAY_LIGHTHOUSE_SOLIDARITY_REQUIRED")
+
+
+class TestZeroAlphaThetaIotaKappaV36LithosOpenSilicon(unittest.TestCase):
+    """Executable tests for Scenario Zero + Alpha + Theta + Iota + Kappa v3.6 Lithos (`LENS-ZERO-LITHOS`)."""
+
+    def test_zero_v36_lithos_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_zero_lithos_v36.jsonld")
+        for rel in [
+            "docs/scenarios/zero_software/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/zero_software/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/zero_software/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            l_blocks = [
+                b for b in blocks if b.get("@type") == "zero:LithosOpenSiliconEmancipationLedgerV50"
+            ]
+            self.assertEqual(len(l_blocks), 1, f"Missing Lithos ledger in {rel}")
+            validate_against_shacl_shape(l_blocks[0], shape)
+
+    def test_lithos_bioregional_130nm_open_silicon_fab_passes(self) -> None:
+        out = validate_lithos_open_silicon_emancipation(
+            silicon_emancipation_tier="SIL_2_BIOREGIONAL_130_180NM_FAB",
+            open_rtl_to_gdsii_toolchain_verified=True,
+            open_isa_no_proprietary_management_engine_verified=True,
+            nda_free_open_pdk_replicated_nodes_n=4,
+            gdsii_to_die_optical_sem_audit_verified=True,
+            open_osat_ceramic_packaging_supported=True,
+            upw_closed_loop_recycle_bp=9800,
+            dry_aquitard_wet_fab_siting_attempted=False,
+            untreated_fluoride_or_solvent_effluent_ug=0,
+            pfas_free_photoresist_mandate_active=True,
+            hazardous_wet_bench_buddy_stewards=2,
+            residential_zone_wet_fab_colocation_attempted=False,
+            mpw_shuttle_apprentice_access_enabled=True,
+            metrology_drift_bp=18,
+            existing_zero_and_alpha_lenses_preserved=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["lensId"], "LENS-ZERO-LITHOS")
+        self.assertEqual(out["upwClosedLoopRecycleBp"], 9800)
+        self.assertEqual(out["untreatedFluorideOrSolventEffluentUg"], 0)
+
+    def test_lithos_blocks_dry_aquitard_residential_siting_and_low_upw_recycle(self) -> None:
+        # Wet wafer fab sited over a dry Pleistocene clay aquitard is banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_lithos_open_silicon_emancipation("SIL_2_BIOREGIONAL_130_180NM_FAB", True, True, 3, True, True, 9800, True, 0, True, 2, False, True, 20, True)
+        self.assertEqual(c1.exception.code, "ERR_LITHOS_HYDROGEOLOGY_OR_ZONING_VIOLATION")
+        # Co-locating wet fab chemistry inside a residential R0/R1 building is banned
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_lithos_open_silicon_emancipation("SIL_1_OSAT_AND_DIRECT_WRITE", True, True, 3, True, True, 9500, False, 0, True, 2, True, True, 20, True)
+        self.assertEqual(c2.exception.code, "ERR_LITHOS_HYDROGEOLOGY_OR_ZONING_VIOLATION")
+        # Dropping UPW closed-loop recycling below 9,000 bp is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_lithos_open_silicon_emancipation("SIL_2_BIOREGIONAL_130_180NM_FAB", True, True, 3, True, True, 8500, False, 0, True, 2, False, True, 20, True)
+        self.assertEqual(c3.exception.code, "ERR_LITHOS_HYDROGEOLOGY_OR_ZONING_VIOLATION")
+
+    def test_lithos_enforces_open_eda_sem_audit_zero_hf_effluent_and_buddy_lock(self) -> None:
+        # Proprietary management engine / closed EDA is rejected
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_lithos_open_silicon_emancipation("SIL_2_BIOREGIONAL_130_180NM_FAB", True, False, 3, True, True, 9800, False, 0, True, 2, False, True, 20, True)
+        self.assertEqual(c1.exception.code, "ERR_LITHOS_OPEN_EDA_AND_ISA_REQUIRED")
+        # Skipping GDSII-to-die SEM delayering audit or N < 3 Open-PDK is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_lithos_open_silicon_emancipation("SIL_2_BIOREGIONAL_130_180NM_FAB", True, True, 2, True, True, 9800, False, 0, True, 2, False, True, 20, True)
+        self.assertEqual(c2.exception.code, "ERR_LITHOS_OPEN_PDK_OR_SEM_AUDIT_BREACH")
+        # Any untreated fluoride/solvent effluent (> 0 ug) or solo wet-bench (k < 2) is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_lithos_open_silicon_emancipation("SIL_2_BIOREGIONAL_130_180NM_FAB", True, True, 3, True, True, 9800, False, 10, True, 2, False, True, 20, True)
+        self.assertEqual(c3.exception.code, "ERR_LITHOS_CHEMICAL_OR_WET_BENCH_SAFETY_BREACH")
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_lithos_open_silicon_emancipation("SIL_2_BIOREGIONAL_130_180NM_FAB", True, True, 3, True, True, 9800, False, 0, True, 1, False, True, 20, True)
+        self.assertEqual(c4.exception.code, "ERR_LITHOS_CHEMICAL_OR_WET_BENCH_SAFETY_BREACH")
 
 
 if __name__ == "__main__":

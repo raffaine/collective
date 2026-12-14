@@ -86,3 +86,39 @@ forge:OasisFiveFriendStartShape a sh:NodeShape ;
     sh:property [ sh:path col:coerciveXpOrNaggingBarsBanned ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
     sh:property [ sh:path col:smartphonePermanentStorageForbidden ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] .
 ```
+
+---
+
+## 5. Ontologia de Lente `v3.6`: ***Lithos*** — Emancipação do Silício em Sociedade Aberta (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`)
+
+`LithosOpenSiliconEmancipationLedgerV50` (`zero:shape.lithos_open_silicon_emancipation.v36` — arquivo canônico [`shacl_zero_lithos_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)) formaliza no Livro-Contábil o contrato de mundo fechado (`@vocab: null`, `sh:closed: true`, zero floats) unindo `Zero`, `Alfa`, `Teta`, `Iota` e `Capa` nos níveis `SIL_0`–`SIL_3`:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "zero": "https://collective.network/ontology/v1/zero/"
+  },
+  "@id": "urn:collective:zero:lithos:sil2-bioregional-130nm-v36-bra",
+  "@type": "zero:LithosOpenSiliconEmancipationLedgerV50",
+  "zero:lensId": "LENS-ZERO-LITHOS",
+  "zero:consoleRoute": "/l6/zero/lithos",
+  "zero:siliconEmancipationTier": "SIL_2_BIOREGIONAL_130_180NM_FAB",
+  "zero:openRtlToGdsiiToolchainVerified": true,
+  "zero:openIsaNoProprietaryManagementEngineVerified": true,
+  "zero:ndaFreeOpenPdkReplicatedMinNodesN": 3,
+  "zero:gdsiiToDieOpticalSemAuditVerified": true,
+  "zero:openOsatCeramicPackagingSupported": true,
+  "zero:upwClosedLoopRecycleMinBp": 9800,
+  "zero:dryAquitardWetFabSitingBanned": true,
+  "zero:untreatedFluorideOrSolventEffluentUg": 0,
+  "zero:pfasFreePhotoresistMandateActive": true,
+  "zero:hazardousWetBenchBuddyMinStewards": 2,
+  "zero:residentialZoneWetFabColocationBanned": true,
+  "zero:mpwShuttleApprenticeAccessEnabled": true,
+  "zero:metrologyDriftMaxBp": 50,
+  "zero:existingZeroAndAlphaLensesPreserved": true,
+  "zero:sub28nmEuvNotSurvivalDependencyFlag": true,
+  "zero:internalRentBcc": 0
+}
+```

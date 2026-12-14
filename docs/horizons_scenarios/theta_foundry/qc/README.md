@@ -178,3 +178,9 @@ flowchart LR
 * **`HG4` :** Des valeurs positives de `k3_producer_redundancy_bp`, `stage3_corridor_ratio_bp` et `bcc_clearing_velocity_bp` réduisent de façon monotone le risque au-dessus de `irreducible_floor_bp >= 50 bp`.
 * **`HG5` :** Bouclage `>= 9 500 bp`, enrichissement `<= 2 kg/personne/an`, phyto-ceintures `>= 100 m` (`0 mg/L` karst), câbles `NBIOME-10` et **Test de la table de cuisine** vérifiés.
 * **`HG6` :** Paquets `QUALITY_HARDWARE_ROOT (0x02)` rejetés (`REJECTED_HARDWARE_ROOT_AIRGAP`, `H-SBR-6`) ; interverrouillages `<= 250 ms` / dépoussiéreur et verrou batterie `LiFePO4 <= 0 °C` vérifiés ; zéro ingestion L7 réelle (`H-SBR-7`).
+
+---
+
+## 9. Passerelle co-pilier `v3.6` : ***Lithos*** (`LENS-ZERO-LITHOS`, `/l6/zero/lithos`)
+
+Relie la réduction solaire du quartz/polysilicium en `NBIOME-04`, la récupération de tranches/fils `Mu`, les boîtiers céramiques hermétiques `Al2O3`/`AlN` et les verrous `UPW` (`>= 9 000/9 800 bp`) + minéralisation `CaF2` (`0 ug` d'effluent) en bassins `NBIOME-06`/`07` directement à la lentille ***Lithos* du `Scénario Zéro`** ([shacl_zero_lithos_v36.jsonld](../../../../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld)).
