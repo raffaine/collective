@@ -84,3 +84,29 @@ Unificando ***Luz da Varanda*** e ***Escudo Vivo*** (`/l6/psi/living-shield`), e
 |    [ Alerta Silencioso (0 Listas) ]  [ Lacrar Registro de Testemunha em R0 ] |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. Lente `v3.6`: ***Via de Paz*** (*Peaceway*) — Console de Mediação Inter-Nós e Resiliência Geopolítica (`LENS-PSI-PEACEWAY`, `/l6/psi/peaceway`)
+
+Preservando *Lareira da Paz*, *Fissão Graciosa*, ***Escudo Vivo*** e ***Caminho do Horizonte*** intactos (`existingWaveGLensesPreserved == true`), **`/l6/psi/peaceway`** coordena a paz entre comunidades e a contenção zero-contágio em `R3`–`R6`:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PSI-PEACEWAY] VIA DE PAZ — MEDIACAO INTER-NOS & ESCUDO (/psi/peaceway) |
+| Papel: APENAS R3-R6 (Lareira da Paz / Escudo Vivo / Horizonte INTACTOS)      |
++------------------------------------------------------------------------------+
+| 1. MEDIACAO NEUTRA DE TERCEIRA BACIA & PACTO DE NAO-BLOQUEIO (Psi):          |
+|  • Mediadores Neutros VRF : Sorteados em 3a Bacia Sem Vinculo (0 B Logs)     |
+|  • Pacto de Nao-Bloqueio  : Embargo Comida/Agua/Remedio = VEDADO (8.500 bp)  |
+|  • Via Irreconciliavel    : Desacoplamento Inter-Nos Gracioso (BCC -> 0)     |
++------------------------------------------------------------------------------+
+| 2. DEFESA TRANSFRONTEIRICA ZERO-CONTAGIO & FAROL (Rho + Omega + Epsilon):    |
+|  • Parede Anti-Contagio   : ISOLADO | VLAN 40 DIDs de Nos Irmaos = 0         |
+|  • Escudo Bancario/SLAPP  : Banco Max 3.000 bp (<= 3.300) | Failover <= 45 s |
+|  • Nao-Violencia & Lei    : 0 Milicias Armadas | 0 Evasao Ilicita de Sancoes |
+|  • Farol Planetario R6    : ABERTO (>= 500 bp Semente) | Cerco Tier-2 Sinal. |
++------------------------------------------------------------------------------+
+| [ CONVOCAR 3a BACIA ] [ ACIONAR ANTI-SLAPP ] [ DESACOPLAR COM DIGNIDADE ]    |
++------------------------------------------------------------------------------+
+```

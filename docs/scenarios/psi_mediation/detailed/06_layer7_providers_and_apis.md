@@ -67,3 +67,14 @@ All hardware transitions are rehearsed across **10,000 ticks in Oasis (`Layer 1b
 | **4. Persistent Refusal of Safety Boundaries / Chronic Theft** | Runs `Sigma`/`Chi` care check first $\to$ `T1_Supervised` tool step-down (preserving `B=1` survival) $\to$ if persistently refused, executes dignified non-violent dissociation returning `100%` of `Tau` $R_0$ possessions (`0` cages). | `retributiveVengeanceOrCagesCount == 0`. |
 | **5. Dual Predatory Threat (`BIOME-02` Abusive Police Raid / Armed Extortion)** | Triggers `DualThreatNonOstensiveShieldIntent` silent witness cascade, seals encrypted bystander evidence on `R0` pocket drives, enforces `Rho` Mundane Camouflage + `Epsilon` `SHELL-07` counsel, and bans armed retaliation. | `armedVigilantismAndRetaliationBanned == true`. |
 | **6. Hostile Ex-Member Dragging Internal Compact Into Commercial Court** | `Epsilon` ***Aegis*** files statutory arbitration stay (`FAA`/`Lei 9.307/1996`/`art. 622 C.p.c.`) while hardware kill-switch guarantees `0` audio transcripts exist to subpoena. | `audioOrVideoTranscriptBytes == 0`. |
+
+---
+
+## 7. `v3.6` ***Peaceway*** (`Psi + Rho + Omega`) Inter-Node & Geopolitical Resilience Runbooks (`PCE-01`..`PCE-04`)
+
+| Runbook | Cross-Border Trigger (`R3`–`R6`) | Deterministic ***Peaceway*** Action |
+| :--- | :--- | :--- |
+| **`PCE-01`** | **Upstream & Downstream Towns Clash Over Dry-Season Irrigation Draw** | Convenes `VRF` mediators from an unrelated third watershed (`0 B` recordings); hardware weir lock guarantees `>= 8,000 bp` downstream flow (`ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION`). |
+| **`PCE-02`** | **Two Regional Federations Diverge Irreconcilably on Cultural or Technical Policy** | Executes **Graceful Inter-Node Decoupling**: settles bilateral `BCC` channels to `0`, unbinds peering cleanly without trade embargoes on food/medicine, and preserves peaceful watershed coexistence. |
+| **`PCE-03`** | **Coordinated Cross-State SLAPP Suits & Bank De-Risking Hit One Cooperative Shell** | `singleJurisdictionContagionFirewallVerified == true` isolates the targeted shell (`0` cross-node DIDs in `VLAN 40`, `<= 3,300 bp` bank cap, `<= 60 s` failover) while sister nodes rally pooled Anti-SLAPP counsel (`art. 51–54 C.p.c.` / state Anti-SLAPP statutes). |
+| **`PCE-04`** | **Geopolitical Sanctions or Sovereign Border Closure Cuts Cross-Country Corridors** | Rejects armed retaliation (`mimeticViolencePremiseRejected == true`) and illicit sanctions bypass (`sanctionsComplianceNoIllicitBypassVerified == true`); keeps `Omega`'s $R_6$ Planetary Lighthouse broadcasting open cures/blueprints (`>= 500 bp`) and flags sovereign blockade honestly as Tier-2 residual risk. |

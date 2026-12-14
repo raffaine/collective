@@ -65,3 +65,14 @@ Todas as transições de hardware são ensaiadas ao longo de **10.000 ticks no O
 | **4. Recusa Persistente de Limites de Segurança / Furto Crônico** | Checagem `Sigma`/`Qui` primeiro $\to$ recuo `T1_Supervised` (preservando piso `B=1`) $\to$ dissociação digna não violenta devolvendo `100%` dos bens `Tau` $R_0$ (`0` jaulas). | `retributiveVengeanceOrCagesCount == 0`. |
 | **5. Dupla Ameaça Urbana (`BIOME-02` Incursão Abusiva / Extorsão Armada)** | Dispara `DualThreatNonOstensiveShieldIntent` com testemunho silencioso sem listas, registro criptografado em `R0`, Camuflagem `Rô` + defesa `Égide` `SHELL-07` e veto a retaliação armada. | `armedVigilantismAndRetaliationBanned == true`. |
 | **6. Ex-Membro Hostil Judicializando Acordo ou Fissão** | `Épsilon` ***Égide*** invoca cláusula compromissória (`Lei 9.307/1996`, `CPC Art. 485 VII`) enquanto a chave física garante `0` gravações intimáveis. | `audioOrVideoTranscriptBytes == 0`. |
+
+---
+
+## 7. Manuais `v3.6` da ***Via de Paz*** (*Peaceway*, `Psi + Rho + Omega`) — Mediação Inter-Nós e Resiliência Geopolítica (`PCE-01`..`PCE-04`)
+
+| Manual | Gatilho Transfronteiriço (`R3`–`R6`) | Ação Determinística da ***Via de Paz*** |
+| :--- | :--- | :--- |
+| **`PCE-01`** | **Cidades a Montante e a Jusante Divergem Sobre Captação Hídrica na Seca** | Convoca mediadores `VRF` de uma terceira bacia neutra (`0 B` de gravações); vertedouro físico garante vazão `>= 8.000 bp` (`ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION`). |
+| **`PCE-02`** | **Duas Federações Regionais Divergem Irreconciliavelmente em Diretriz Cultural/Técnica** | Executa **Desacoplamento Inter-Nós Gracioso**: zera canais bilaterais `BCC` e desvincula peering sem embargar comida ou remédios. |
+| **`PCE-03`** | **Ações SLAPP Coordenadas e Congelamento Bancário Atingem um Casco Cooperativo** | `singleJurisdictionContagionFirewallVerified == true` isola o casco alvo (`0` DIDs de nós irmãos em `VLAN 40`, banco `<= 3.300 bp`, failover `<= 60 s`) enquanto nós irmãos mobilizam defesa jurídica Anti-SLAPP solidária. |
+| **`PCE-04`** | **Sanções Geopolíticas ou Fechamento Estatal de Fronteira Cortam Corredores** | Rejeita retaliação armada (`mimeticViolencePremiseRejected == true`) e evasão ilícita de sanções (`sanctionsComplianceNoIllicitBypassVerified == true`); mantém o Farol Planetário `Omega` $R_6$ aberto (`>= 500 bp`) e sinaliza honestamente o bloqueio estatal como risco residual Tier-2. |

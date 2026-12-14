@@ -39,6 +39,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_episteme_cross_border_science_and_guildmark,
     validate_harborline_cross_border_disaster_clinical_surge,
     validate_joy_of_creating_session,
+    validate_peaceway_internode_mediation_and_geopolitical_resilience,
     validate_politeia_organic_civic_federation,
     validate_powerbench_electromechanical_fab,
     validate_red_team_dossier_v50,
@@ -1398,6 +1399,78 @@ class TestUpsilonChiV36HarborlineCrossBorderSurge(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_harborline_cross_border_disaster_clinical_surge(True, True, 259200, False, 275650, 276650, 9965, True, False, False, 0, 0, False, True)
         self.assertEqual(c4.exception.code, "ERR_HARBORLINE_COMPANION_ANIMAL_PARITY_REQUIRED")
+
+
+class TestPsiRhoOmegaV36PeacewayInterNodeResilience(unittest.TestCase):
+    """Executable tests for Scenario Psi + Rho + Omega v3.6 Peaceway (`LENS-PSI-PEACEWAY`)."""
+
+    def test_psi_rho_omega_v36_peaceway_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_psi_peaceway_v36.jsonld")
+        for rel in [
+            "docs/scenarios/psi_mediation/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/psi_mediation/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/psi_mediation/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            p_blocks = [
+                b for b in blocks if b.get("@type") == "psi:PeacewayInterNodeMediationAndGeopoliticalResilienceLedgerV50"
+            ]
+            self.assertEqual(len(p_blocks), 1, f"Missing Peaceway ledger in {rel}")
+            validate_against_shacl_shape(p_blocks[0], shape)
+
+    def test_peaceway_third_watershed_mediation_and_zero_contagion_defense_passes(self) -> None:
+        out = validate_peaceway_internode_mediation_and_geopolitical_resilience(
+            existing_wave_g_lenses_preserved=True,
+            unrelated_watershed_mediator_vrf_required=True,
+            inter_node_mediation_transcript_bytes=0,
+            food_water_medicine_blockade_attempted=False,
+            watershed_weir_floor_bp=8500,
+            graceful_inter_node_decoupling_preserved=True,
+            cross_border_anti_slapp_solidarity_active=True,
+            single_jurisdiction_contagion_firewall_verified=True,
+            subpoena_sterile_cross_node_did_count=0,
+            single_external_bank_share_bp=3000,
+            carapace_failover_sec=45,
+            armed_militia_or_retaliation_attempted=False,
+            illicit_sanctions_bypass_attempted=False,
+            planetary_lighthouse_seedbed_bp=500,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["lensId"], "LENS-PSI-PEACEWAY")
+        self.assertEqual(out["interNodeMediationTranscriptBytes"], 0)
+        self.assertEqual(out["subpoenaSterileZeroCrossNodeDidCount"], 0)
+
+    def test_peaceway_rejects_blockades_weir_cut_and_recorded_mediation_transcripts(self) -> None:
+        # Food/water/medicine blockade during an inter-node dispute is banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_peaceway_internode_mediation_and_geopolitical_resilience(True, True, 0, True, 8500, True, True, True, 0, 3000, 45, False, False, 500)
+        self.assertEqual(c1.exception.code, "ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION")
+        # Dropping watershed weir < 8,000 bp is blocked
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_peaceway_internode_mediation_and_geopolitical_resilience(True, True, 0, False, 7000, True, True, True, 0, 3000, 45, False, False, 500)
+        self.assertEqual(c2.exception.code, "ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION")
+        # Retaining > 0 B inter-node Peace Hearth mediation transcript is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_peaceway_internode_mediation_and_geopolitical_resilience(True, True, 512, False, 8500, True, True, True, 0, 3000, 45, False, False, 500)
+        self.assertEqual(c3.exception.code, "ERR_PEACEWAY_NEUTRAL_VRF_MEDIATION_REQUIRED")
+
+    def test_peaceway_enforces_contagion_firewall_anti_militia_sanctions_and_lighthouse_floor(self) -> None:
+        # Storing > 0 cross-node DIDs in VLAN 40 breaks subpoena sterility
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_peaceway_internode_mediation_and_geopolitical_resilience(True, True, 0, False, 8500, True, True, True, 5, 3000, 45, False, False, 500)
+        self.assertEqual(c1.exception.code, "ERR_PEACEWAY_CONTAGION_FIREWALL_BREACH")
+        # Armed cross-border militia retaliation is constitutionally banned
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_peaceway_internode_mediation_and_geopolitical_resilience(True, True, 0, False, 8500, True, True, True, 0, 3000, 45, True, False, 500)
+        self.assertEqual(c2.exception.code, "ERR_PEACEWAY_MIMETIC_VIOLENCE_BANNED")
+        # Illicit sanctions evasion is banned
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_peaceway_internode_mediation_and_geopolitical_resilience(True, True, 0, False, 8500, True, True, True, 0, 3000, 45, False, True, 500)
+        self.assertEqual(c3.exception.code, "ERR_PEACEWAY_ILLICIT_SANCTIONS_BYPASS_BANNED")
+        # Dropping Omega Planetary Lighthouse solidarity below 500 bp is blocked
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_peaceway_internode_mediation_and_geopolitical_resilience(True, True, 0, False, 8500, True, True, True, 0, 3000, 45, False, False, 200)
+        self.assertEqual(c4.exception.code, "ERR_PEACEWAY_LIGHTHOUSE_SOLIDARITY_REQUIRED")
 
 
 if __name__ == "__main__":

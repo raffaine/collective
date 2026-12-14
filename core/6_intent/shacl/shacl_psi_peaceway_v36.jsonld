@@ -1,0 +1,137 @@
+{
+  "@context": {
+    "@vocab": null,
+    "psi": "https://w3id.org/collective/v1/psi#",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "qudt": "http://qudt.org/schema/qudt/"
+  },
+  "@id": "psi:shape.peaceway_internode_mediation_and_geopolitical_resilience.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "psi:PeacewayInterNodeMediationAndGeopoliticalResilienceLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "nodeId",
+      "sh:datatype": "xsd:string",
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-PSI-PEACEWAY"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/psi/peaceway"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "existingWaveGLensesPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "unrelatedWatershedMediatorVrfRequired",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "interNodeMediationTranscriptBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "qudt:unit": "B"
+    },
+    {
+      "sh:path": "foodWaterMedicineBlockadeBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "watershedWeirFloorPreservedMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 8000,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "gracefulInterNodeDecouplingPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "crossBorderAntiSlappSolidarityActive",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "singleJurisdictionContagionFirewallVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "subpoenaSterileZeroCrossNodeDidCount",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "singleExternalBankMaxShareBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 3300,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "carapaceFailoverMaxSec",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 1,
+      "sh:maxInclusive": 60,
+      "sh:minCount": 1,
+      "qudt:unit": "s"
+    },
+    {
+      "sh:path": "mimeticViolencePremiseRejected",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "sanctionsComplianceNoIllicitBypassVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    },
+    {
+      "sh:path": "planetaryLighthouseSeedbedMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 500,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "qudt:unit": "bp"
+    },
+    {
+      "sh:path": "geopoliticalSiegeHonestResidualFlag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1
+    }
+  ]
+}

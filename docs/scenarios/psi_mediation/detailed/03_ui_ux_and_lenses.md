@@ -84,3 +84,29 @@ Unifying ***Porchlight*** and ***Living Shield*** (`/l6/psi/living-shield`), thi
 |    [ Silent Witness Alert (0 Roster) ]  [ Seal Bystander Testimony to R0 ]   |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. `v3.6` Lens: ***Peaceway*** — Inter-Node Mediation & Geopolitical Resilience Console (`LENS-PSI-PEACEWAY`, `/l6/psi/peaceway`)
+
+Preserving *Unmediated Peace Hearth*, *Graceful Fission*, ***Living Shield***, and ***Horizon Path*** intact (`existingWaveGLensesPreserved == true`), **`/l6/psi/peaceway`** coordinates inter-community peacemaking and zero-contagion geopolitical defense across `R3`–`R6`:
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PSI-PEACEWAY] PEACEWAY — INTER-NODE MEDIATION & SHIELD (/psi/peaceway) |
+| Boundary Role: R3-R6 ONLY (Peace Hearth / Living Shield / Horizon Path ON)   |
++------------------------------------------------------------------------------+
+| 1. NEUTRAL THIRD-WATERSHED MEDIATION & NON-BLOCKADE COVENANT (Psi):          |
+|  • VRF Neutral Mediators  : Drawn From Unrelated 3rd Watershed (0 B Logs)    |
+|  • Non-Blockade Covenant  : Food/Water/Medicine Embargo = BANNED (Weir 8500) |
+|  • Irreconcilable Path    : Graceful Inter-Node Decoupling (BCC -> 0, 0 War) |
++------------------------------------------------------------------------------+
+| 2. ZERO-CONTAGION CROSS-BORDER DEFENSE & LIGHTHOUSE (Rho + Omega + Epsilon): |
+|  • Seizure Contagion Wall : ISOLATED | VLAN 40 Cross-Node DIDs = 0           |
+|  • Bank & SLAPP Shield    : Max Bank 3,000 bp (<= 3,300) | Failover <= 45 s  |
+|  • Non-Violence & Law     : 0 Armed Militias | 0 Illicit Sanctions Evasion   |
+|  • Omega R6 Lighthouse    : OPEN (>= 500 bp Seedbed) | Siege Tier-2 Flagged  |
++------------------------------------------------------------------------------+
+| [ CONVENE 3RD-WATERSHED CIRCLE ] [ TRIGGER ANTI-SLAPP ] [ DECOUPLE CLEANLY ] |
++------------------------------------------------------------------------------+
+```

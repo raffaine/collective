@@ -32,3 +32,15 @@ This directory decomposes Scenario Psi (`SCN-PSI-MEDIATION`) into six operationa
 * **Modules `01` & `02`:** Register `ConflictTriageAndDissociationLadderV50`, `EnvyFreeGracefulFissionPartitionV50`, SHACL guard `psi:TriageAndFissionShape`, and closed-world `@vocab: null` JSON-LD intents (`ConflictTriageRoutingIntent`, `EnvyFreeFissionComputationIntent`).
 * **Modules `03` & `04`:** Add the **4-Band Triage, Fission Preview & Dual-Threat Witness Slate** (`/l6/psi/triage-fission`) wireframe plus the exact **64-bit integer Adjusted-Winner Envy-Free Fission Algorithm** and **4-Band Escalation Rules**.
 * **Modules `05` & `06`:** Add executable BPMN 2.0 XML (`PsiFourBandTriageAndEnvyFreeFissionProcess`, `col:zeroFloatVerified="true"`), Stage I Peace Hearth hardware BOM (`< $12` brass kill-switch, `< $35` NFC pedestal, `2,200 K` amber lanterns), Québec `PRD`/`Équijustice` statutory shield, and 6 real-world hard-conflict stress-test runbooks.
+
+---
+
+## 4. `v3.6` Lens Addition: ***Peaceway*** (`Psi + Rho + Omega`) Cross-Border `R3`–`R6` Mediation & Geopolitical Resilience (`/l6/psi/peaceway`)
+
+Preserving *Unmediated Peace Hearth*, *Graceful Fission*, ***Living Shield***, and ***Horizon Path*** intact (`existingWaveGLensesPreserved == true`), all six modules add the **`v3.6` *Peaceway*** (`LENS-PSI-PEACEWAY`) inter-node peacemaking & geopolitical resilience bridge:
+* **Module 01:** `PeacewayInterNodeMediationAndGeopoliticalResilienceLedgerV50` + closed W3C `SHACL` contract [shacl_psi_peaceway_v36.jsonld](../../../../core/6_intent/shacl/shacl_psi_peaceway_v36.jsonld).
+* **Module 02:** Zero-float `@vocab: null` `PeacewayInterNodeMediationAndNonBlockadeIntent` and `PeacewayCrossBorderSiegeContainmentIntent`.
+* **Module 03:** Offline E-Ink/HTML5 ***Peaceway*** Cross-Border Mediation & Resilience Console (`/l6/psi/peaceway`) wireframe.
+* **Module 04:** Non-Blockade, Zero-Contagion Legal Topology & Anti-Militia Geopolitical Resilience Theorems.
+* **Module 05:** Executable BPMN 2.0 XML `PsiRhoOmegaPeacewayInterNodeResilienceProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06:** Inter-Node Mediation, Cross-Border Anti-SLAPP & Geopolitical Siege Runbooks (`PCE-01`..`PCE-04`).

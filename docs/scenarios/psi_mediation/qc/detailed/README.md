@@ -33,3 +33,15 @@ Ce répertoire décompose le Scénario Psi (`SCN-PSI-MEDIATION`) en six modules 
 * **Modules `01` et `02` :** Enregistrent `ConflictTriageAndDissociationLadderV50`, `EnvyFreeGracefulFissionPartitionV50`, la forme SHACL `psi:TriageAndFissionShape` et les intentions JSON-LD `@vocab: null` (`ConflictTriageRoutingIntent`, `EnvyFreeFissionComputationIntent`).
 * **Modules `03` et `04` :** Ajoutent l'**Ardoise de triage, fission et témoignage non ostensif** (`/l6/psi/triage-fission`) et l'**Algorithme entier *Adjusted-Winner* de fission sans envie**.
 * **Modules `05` et `06` :** Ajoutent le BPMN 2.0 XML exécutable (`PsiFourBandTriageAndEnvyFreeFissionProcess`, `col:zeroFloatVerified="true"`), la BOM Stade I du Foyer de Paix, la carapace québécoise `PRD`/`Équijustice` et 6 manuels de conflits extrêmes.
+
+---
+
+## 4. Ajout de la Lentille `v3.6` : ***Voie de Paix*** (*Peaceway*, `Psi + Rho + Omega`) — Médiation Inter-Nœuds `R3`–`R6` et Résilience Géopolitique (`/l6/psi/peaceway`)
+
+En préservant *Foyer de Paix*, *Fission Gracieuse*, ***Bouclier Vivant*** et ***Sentier de l'Horizon*** intacts (`existingWaveGLensesPreserved == true`), les six modules ajoutent le pont **`v3.6` *Voie de Paix*** (`LENS-PSI-PEACEWAY`) :
+* **Module 01 :** `PeacewayInterNodeMediationAndGeopoliticalResilienceLedgerV50` au *Grand Livre Thermodynamique* + contrat W3C `SHACL` fermé [shacl_psi_peaceway_v36.jsonld](../../../../../core/6_intent/shacl/shacl_psi_peaceway_v36.jsonld).
+* **Module 02 :** Intentions entières `@vocab: null` `PeacewayInterNodeMediationAndNonBlockadeIntent` et `PeacewayCrossBorderSiegeContainmentIntent`.
+* **Module 03 :** Console E-Ink/HTML5 hors ligne ***Voie de Paix*** (`/l6/psi/peaceway`).
+* **Module 04 :** Théorèmes de Non-Blocus, Topologie Juridique Zéro-Contagion et Résilience Géopolitique Anti-Milice.
+* **Module 05 :** Flux BPMN 2.0 XML exécutable `PsiRhoOmegaPeacewayInterNodeResilienceProcess` (`col:zeroFloatVerified="true"`).
+* **Module 06 :** Guides de Médiation Inter-Nœuds, Anti-SLAPP Transfrontalier (`art. 51–54 C.p.c.`) et Siège Géopolitique (`PCE-01`..`PCE-04`).

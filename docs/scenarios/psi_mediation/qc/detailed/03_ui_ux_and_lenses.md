@@ -85,3 +85,29 @@ Réunissant ***Lumière du Porche*** et ***Bouclier Vivant*** (`/l6/psi/living-s
 |    [ Alerte témoin silencieuse (0 registre) ] [ Sceller preuve en R0 ]       |
 +------------------------------------------------------------------------------+
 ```
+
+---
+
+## 5. Lentille `v3.6` : ***Voie de Paix*** (*Peaceway*) — Console de Médiation Inter-Nœuds et Résilience Géopolitique (`LENS-PSI-PEACEWAY`, `/l6/psi/peaceway`)
+
+En préservant *Foyer de Paix*, *Fission Gracieuse*, ***Bouclier Vivant*** et ***Sentier de l'Horizon*** intacts (`existingWaveGLensesPreserved == true`), **`/l6/psi/peaceway`** orchestre la médiation entre communautés et la défense zéro-contagion en `R3`–`R6` :
+
+```text
++------------------------------------------------------------------------------+
+| [LENS-PSI-PEACEWAY] VOIE DE PAIX — MEDIATION & BOUCLIER R3-R6 (/psi/peaceway)|
+| Role : R3-R6 UNIQUEMENT (Foyer de Paix / Bouclier / Horizon INTACTS)         |
++------------------------------------------------------------------------------+
+| 1. MEDIATION NEUTRE DE TIERS BASSIN & PACTE DE NON-BLOCUS (Psi) :            |
+|  • Mediateurs Neutres VRF : Tires d'un 3e Bassin Sans Lien (0 B Archives)    |
+|  • Pacte de Non-Blocus    : Embargo Eau/Vivres/Soins = BANNI (Seuil 8 500 bp)|
+|  • Issue Irreconciliable  : Decouplage Inter-Noeuds Gracieux (BCC -> 0)      |
++------------------------------------------------------------------------------+
+| 2. DEFENSE ZERO-CONTAGION & PHARE PLANETAIRE (Rho + Omega + Epsilon) :       |
+|  • Pare-Feu Anti-Contagion: ISOLE | VLAN 40 DIDs de Noeuds Freres = 0        |
+|  • Bouclier Banque/SLAPP  : Banque Max 3 000 bp (<= 3 300) | Bascule <= 45 s |
+|  • Non-Violence & Droit   : 0 Milice Armee | 0 Contournement Sanctions       |
+|  • Phare Planetaire R6    : OUVERT (>= 500 bp Semence) | Siege Tier-2 Signale|
++------------------------------------------------------------------------------+
+| [ CONVOQUER 3e BASSIN ] [ ACTIVER ANTI-SLAPP ] [ DECOUPLER PROPREMENT ]      |
++------------------------------------------------------------------------------+
+```

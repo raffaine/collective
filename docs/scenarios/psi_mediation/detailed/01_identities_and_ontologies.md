@@ -239,3 +239,128 @@ psi:TriageAndFissionShape a sh:NodeShape ;
     sh:property [ sh:path col:zeroSpeculativeLandLiquidation ; sh:datatype xsd:boolean ; sh:hasValue true ; sh:minCount 1 ; sh:maxCount 1 ; ] ;
     sh:property [ sh:path col:indivisibleAssetCoUseLeaseMaxDays ; sh:datatype xsd:long ; sh:maxInclusive 365 ; sh:minCount 1 ; sh:maxCount 1 ; ] .
 ```
+
+---
+
+## 5. `v3.6` ***Peaceway*** (`Psi + Rho + Omega`) Inter-Node Mediation & Geopolitical Resilience Ledger (`LENS-PSI-PEACEWAY`, `/l6/psi/peaceway`)
+
+Anchored to [shacl_psi_peaceway_v36.jsonld](../../../../core/6_intent/shacl/shacl_psi_peaceway_v36.jsonld), `PeacewayInterNodeMediationAndGeopoliticalResilienceLedgerV50` enforces neutral third-watershed `VRF` mediation, zero-transcript privacy, the absolute Non-Blockade Covenant (`>= 8,000 bp` weir), zero-contagion cross-border subpoena/bank firewalls, anti-militia non-violence, lawful sanctions boundaries, and Planetary Lighthouse continuity:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "psi": "https://w3id.org/collective/v1/psi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "nodeId": "psi:nodeId",
+    "lensId": "psi:lensId",
+    "consoleRoute": "psi:consoleRoute",
+    "existingWaveGLensesPreserved": { "@id": "psi:existingWaveGLensesPreserved", "@type": "xsd:boolean" },
+    "unrelatedWatershedMediatorVrfRequired": { "@id": "psi:unrelatedWatershedMediatorVrfRequired", "@type": "xsd:boolean" },
+    "interNodeMediationTranscriptBytes": { "@id": "psi:interNodeMediationTranscriptBytes", "@type": "xsd:integer" },
+    "foodWaterMedicineBlockadeBanned": { "@id": "psi:foodWaterMedicineBlockadeBanned", "@type": "xsd:boolean" },
+    "watershedWeirFloorPreservedMinBp": { "@id": "psi:watershedWeirFloorPreservedMinBp", "@type": "xsd:integer" },
+    "gracefulInterNodeDecouplingPreserved": { "@id": "psi:gracefulInterNodeDecouplingPreserved", "@type": "xsd:boolean" },
+    "crossBorderAntiSlappSolidarityActive": { "@id": "psi:crossBorderAntiSlappSolidarityActive", "@type": "xsd:boolean" },
+    "singleJurisdictionContagionFirewallVerified": { "@id": "psi:singleJurisdictionContagionFirewallVerified", "@type": "xsd:boolean" },
+    "subpoenaSterileZeroCrossNodeDidCount": { "@id": "psi:subpoenaSterileZeroCrossNodeDidCount", "@type": "xsd:integer" },
+    "singleExternalBankMaxShareBp": { "@id": "psi:singleExternalBankMaxShareBp", "@type": "xsd:integer" },
+    "carapaceFailoverMaxSec": { "@id": "psi:carapaceFailoverMaxSec", "@type": "xsd:integer" },
+    "mimeticViolencePremiseRejected": { "@id": "psi:mimeticViolencePremiseRejected", "@type": "xsd:boolean" },
+    "sanctionsComplianceNoIllicitBypassVerified": { "@id": "psi:sanctionsComplianceNoIllicitBypassVerified", "@type": "xsd:boolean" },
+    "planetaryLighthouseSeedbedMinBp": { "@id": "psi:planetaryLighthouseSeedbedMinBp", "@type": "xsd:integer" },
+    "geopoliticalSiegeHonestResidualFlag": { "@id": "psi:geopoliticalSiegeHonestResidualFlag", "@type": "xsd:boolean" }
+  },
+  "@type": "psi:PeacewayInterNodeMediationAndGeopoliticalResilienceLedgerV50",
+  "nodeId": "did:key:z6MkrPsiPeacewayWatershedBridge01",
+  "lensId": "LENS-PSI-PEACEWAY",
+  "consoleRoute": "/l6/psi/peaceway",
+  "existingWaveGLensesPreserved": true,
+  "unrelatedWatershedMediatorVrfRequired": true,
+  "interNodeMediationTranscriptBytes": 0,
+  "foodWaterMedicineBlockadeBanned": true,
+  "watershedWeirFloorPreservedMinBp": 8500,
+  "gracefulInterNodeDecouplingPreserved": true,
+  "crossBorderAntiSlappSolidarityActive": true,
+  "singleJurisdictionContagionFirewallVerified": true,
+  "subpoenaSterileZeroCrossNodeDidCount": 0,
+  "singleExternalBankMaxShareBp": 3000,
+  "carapaceFailoverMaxSec": 45,
+  "mimeticViolencePremiseRejected": true,
+  "sanctionsComplianceNoIllicitBypassVerified": true,
+  "planetaryLighthouseSeedbedMinBp": 500,
+  "geopoliticalSiegeHonestResidualFlag": true
+}
+```
+
+```turtle
+@prefix psi: <https://w3id.org/collective/v1/psi#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+psi:PeacewayInterNodeMediationAndGeopoliticalResilienceShape
+    a sh:NodeShape ;
+    sh:targetClass psi:PeacewayInterNodeMediationAndGeopoliticalResilienceLedgerV50 ;
+    sh:closed true ;
+    sh:ignoredProperties ( <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> ) ;
+    sh:property [
+        sh:path psi:existingWaveGLensesPreserved ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_PEACEWAY_EXISTING_LENSES_PRESERVATION_REQUIRED: Peaceway preserves Peace Hearth, Fission, Living Shield, and Horizon Path intact."
+    ] ;
+    sh:property [
+        sh:path psi:unrelatedWatershedMediatorVrfRequired ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_PEACEWAY_NEUTRAL_VRF_MEDIATION_REQUIRED: Inter-node disputes require VRF-sortitioned neutral mediators from unrelated watersheds."
+    ] ;
+    sh:property [
+        sh:path psi:interNodeMediationTranscriptBytes ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_PEACEWAY_NEUTRAL_VRF_MEDIATION_REQUIRED: Inter-node Peace Hearth mediations retain strictly 0 B of audio/text transcripts."
+    ] ;
+    sh:property [
+        sh:path psi:foodWaterMedicineBlockadeBanned ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION: Blockading food, potable water, or medicine during an inter-node dispute is banned."
+    ] ;
+    sh:property [
+        sh:path psi:watershedWeirFloorPreservedMinBp ;
+        sh:datatype xsd:integer ; sh:minInclusive 8000 ; sh:maxInclusive 10000 ;
+        sh:message "ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION: Downstream watershed weir flow must stay >= 8,000 bp regardless of disputes."
+    ] ;
+    sh:property [
+        sh:path psi:singleJurisdictionContagionFirewallVerified ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_PEACEWAY_CONTAGION_FIREWALL_BREACH: Legal/financial seizure in one jurisdiction must never propagate to sister nodes."
+    ] ;
+    sh:property [
+        sh:path psi:subpoenaSterileZeroCrossNodeDidCount ;
+        sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 0 ;
+        sh:message "ERR_PEACEWAY_CONTAGION_FIREWALL_BREACH: VLAN 40 Layer 7 shells must store strictly 0 cross-node did:peer member records."
+    ] ;
+    sh:property [
+        sh:path psi:singleExternalBankMaxShareBp ;
+        sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 3300 ;
+        sh:message "ERR_PEACEWAY_CARAPACE_FAILOVER_BREACH: Single external bank share must remain <= 3,300 bp to survive coordinated freezes."
+    ] ;
+    sh:property [
+        sh:path psi:carapaceFailoverMaxSec ;
+        sh:datatype xsd:integer ; sh:minInclusive 1 ; sh:maxInclusive 60 ;
+        sh:message "ERR_PEACEWAY_CARAPACE_FAILOVER_BREACH: Cross-border carapace failover must complete within <= 60 s."
+    ] ;
+    sh:property [
+        sh:path psi:mimeticViolencePremiseRejected ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_PEACEWAY_MIMETIC_VIOLENCE_BANNED: Armed cross-border militias and violent retaliation are constitutionally banned."
+    ] ;
+    sh:property [
+        sh:path psi:sanctionsComplianceNoIllicitBypassVerified ;
+        sh:datatype xsd:boolean ; sh:hasValue true ;
+        sh:message "ERR_PEACEWAY_ILLICIT_SANCTIONS_BYPASS_BANNED: Unlawful sanctions evasion and illicit money laundering are banned."
+    ] ;
+    sh:property [
+        sh:path psi:planetaryLighthouseSeedbedMinBp ;
+        sh:datatype xsd:integer ; sh:minInclusive 500 ; sh:maxInclusive 10000 ;
+        sh:message "ERR_PEACEWAY_LIGHTHOUSE_SOLIDARITY_REQUIRED: Omega R6 Planetary Lighthouse solidarity allocation must remain >= 500 bp."
+    ] .
+```

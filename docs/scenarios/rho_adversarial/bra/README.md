@@ -136,3 +136,9 @@ Para encerrar a **Onda G** (`Psi` + `Omega` + `Rho`) com especificações de seg
 * **Provas Inteiras Exatas de Imunidade e Antisequestro (`04`):** Formaliza em pontos-base de 64 bits a imunidade Sybil remota (`0 bp`), a derrota do sequestro de nó dormente ($N_s \cdot 10{,}000 > \Delta R_{\mathrm{bp}} + 20{,}000$), a resiliência multibancária `<= 3.300 bp` (`>= 6.700 bp` intactos sob bloqueio judicial) e o teorema de expiração de hardware em 72 horas.
 * **BPMN Executável de Esterilidade e Cerco (`05`):** Adiciona diagrama Mermaid e XML BPMN 2.0 válido `RhoSubpoenaSterilityAndSiegeFailoverProcess` (`col:zeroFloatVerified="true"`).
 * **Lista de Materiais de Hardware Estágio I, Carapaça Quebequense e 6 Manuais de Ameaça (`06`):** Especifica o kit físico `VLAN 40` / diodo óptico / tokens `FROST` / sensores CT (`<= 12 W`), a paridade estatutária quebequense (*Loi 25* `RLRQ c. P-39.1`, anti-SLAPP `art. 51–54 C.p.c.`, *Charte québécoise*) e seis manuais determinísticos de resposta (`THREAT-01`..`THREAT-06`).
+
+---
+
+## 10. Ponte ***Via de Paz*** (*Peaceway*, `Psi + Rho + Omega`) — Defesa Transfronteiriça Zero-Contágio e Anti-SLAPP (`LENS-PSI-PEACEWAY`, `/l6/psi/peaceway`, `v3.6`)
+
+Pareado à ***Via de Paz* `v3.6` do `Cenário Psi`** ([psi_mediation/bra/README.md](../../psi_mediation/bra/README.md)) e ao **`Cenário Omega`**, o `Cenário Rho` mantém o ***Escudo Vivo*** (`/l6/rho/living-shield`) 100% intacto (`existingWaveGLensesPreserved == true`), garantindo em `R3`–`R6`: `singleJurisdictionContagionFirewallVerified == true`, `subpoenaSterileZeroCrossNodeDidCount == 0` na `VLAN 40`, `singleExternalBankMaxShareBp <= 3300`, `carapaceFailoverMaxSec <= 60`, solidariedade jurídica Anti-SLAPP e rejeição estrita de milícias armadas (`mimeticViolencePremiseRejected == true`). Contrato SHACL fechado: [shacl_psi_peaceway_v36.jsonld](../../../../core/6_intent/shacl/shacl_psi_peaceway_v36.jsonld).

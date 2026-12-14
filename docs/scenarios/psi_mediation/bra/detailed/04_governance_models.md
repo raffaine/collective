@@ -89,3 +89,16 @@ Quando uma comunidade de $N = N_A + N_B$ guardiões aciona a Fissão Graciosa en
 2. **Vetores Secretos de `10.000 bp`:** $A$ e $B$ distribuem `10.000` pontos-base inteiros sobre ferramentas, máquinas e sementes ($\sum_j a_j = \sum_j b_j = 10.000$).
 3. **Transferência por Razão Inteira (Zero Floats):** Calcula metas $p_A = \lfloor 10000 \cdot N_A / N \rfloor$ e $p_B = 10000 - p_A$, ordena itens por multiplicação cruzada exata `int64` ($a_j \cdot b_k \le a_k \cdot b_j$) e equilibra até provar ausência de inveja ($U_A(S_A)/p_A \ge U_A(S_B)/p_B$ e $U_B(S_B)/p_B \ge U_B(S_A)/p_A$).
 4. **Máquina Indivisível de Fronteira:** A única máquina limítrofe entra em **Cessão Compartilhada `<= 365` dias** enquanto `Alfa`/`Épsilon` fabricam ou adquirem uma segunda unidade (`envyFreeIntegerRatioVerified == true`).
+
+---
+
+## 6. Teoremas `v3.6` da ***Via de Paz*** (*Peaceway*) — Não-Bloqueio Inter-Nós e Contenção Geopolítica Zero-Contágio (`R3`–`R6`)
+
+1. **Teorema de Não-Bloqueio e Neutralidade de Terceira Bacia (`Psi`):**
+   Disputas inter-nós convocam mediadores `VRF` de uma terceira bacia sem vínculo, com `0 B` de transcrições e invariância absoluta dos fluxos vitais:
+   $$\text{Bloqueio}(\text{Comida},\,\text{Água},\,\text{Remédio}) = \emptyset \;\wedge\; W_{\text{vertedouro,bp}} \ge 8.000\,\mathrm{bp}$$
+   assegurando sempre **Desacoplamento Inter-Nós Gracioso** (`BCC` zerado, zero sabotagem).
+2. **Teorema de Contenção Multijurisdicional Zero-Contágio (`Rho` + `Epsilon`):**
+   Com `subpoenaSterileZeroCrossNodeDidCount == 0`, `singleExternalBankMaxShareBp <= 3300` e `carapaceFailoverMaxSec <= 60`, capturas jurídicas ou bancárias em um país não se propagam a nós irmãos, ativando solidariedade Anti-SLAPP.
+3. **Continuidade Não Violenta do Farol Planetário e Fronteira Honesta de Cerco (`Omega`):**
+   Milícias armadas (`mimeticViolencePremiseRejected == true`) e evasão ilícita de sanções (`sanctionsComplianceNoIllicitBypassVerified == true`) seguem vedadas; o Farol Planetário $R_6$ permanece aberto (`>= 500 bp`), e guerras ou expropriações estatais ficam marcadas como risco residual Tier-2 (`geopoliticalSiegeHonestResidualFlag == true`).

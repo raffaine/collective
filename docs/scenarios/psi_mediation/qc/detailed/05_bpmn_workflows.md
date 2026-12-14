@@ -116,3 +116,38 @@ flowchart TD
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+---
+
+## 6. Flux `v3.6` de ***Voie de Paix*** (*Peaceway*, `Psi + Rho + Omega`) — Médiation Inter-Nœuds et Contention de Siège (`PsiRhoOmegaPeacewayInterNodeResilienceProcess`)
+
+```mermaid
+flowchart TD
+    A["Litige Inter-Noeuds ou Siege Juridique/Financier Transfrontalier\n(Foyer de Paix, Bouclier Vivant et Sentier de l'Horizon Intacts)"] --> B{"Portail Non-Blocus, Non-Violence et Sanctions\n0 Blocus Vivres/Eau/Soins | Seuil >= 8 000 bp\n0 Milices Armees | 0 Contournement Illicite Sanctions"}
+    B -- "Violation" --> C["Rejeter Escalade Coercitive\n(ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION / MIMETIC_VIOLENCE_BANNED)"]
+    B -- "Litige Inter-Noeuds" --> D["Convoquer Mediateurs Neutres VRF d'un 3e Bassin (0 B Logs)\nReparer ou Executer Decouplage Gracieux (BCC -> 0)"]
+    B -- "Siege Externe" --> E["Isoler Coque Touchee (0 DIDs Freres, Banque <= 3 300 bp, Bascule <= 60 s)\nMobiliser Anti-SLAPP et Garder Phare Omega R6 Ouvert (>= 500 bp)"]
+    D --> F["Paix Federee et Continuite Geopolitique Non Violente Preservees"]
+    E --> F
+```
+
+```xml
+<bpmn:process id="PsiRhoOmegaPeacewayInterNodeResilienceProcess"
+              xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+              xmlns:col="https://w3id.org/collective/v1/bpmn-ext#"
+              isExecutable="true"
+              col:zeroFloatVerified="true">
+  <bpmn:startEvent id="Start_PeacewayEvent" name="Recevoir PeacewayInterNodeMediationAndNonBlockadeIntent ou PeacewayCrossBorderSiegeContainmentIntent"/>
+  <bpmn:serviceTask id="Task_VerifyPeacewayRedLines" name="Verifier existingWaveGLensesPreserved == true, foodWaterMedicineBlockadeBanned == true, watershedWeirFloorPreservedMinBp &gt;= 8000, mimeticViolencePremiseRejected == true et sanctionsComplianceNoIllicitBypassVerified == true"/>
+  <bpmn:exclusiveGateway id="Gw_DisputeOrSiege" name="Aiguiller Litige Inter-Noeuds (VRF 3e Bassin) c. Siege Juridique/Financier Transfrontalier?"/>
+  <bpmn:serviceTask id="Task_ConveneThirdWatershedMediation" name="Convoquer Mediateurs Neutres VRF d'un Tiers Bassin (0 B Logs) ou Executer Decouplage Gracieux Sans Sabotage"/>
+  <bpmn:serviceTask id="Task_ContainCrossBorderSiege" name="Appliquer Pare-Feu Zero-Contagion (0 DIDs Freres, Banque &lt;= 3 300 bp, Bascule &lt;= 60 s), Activer Anti-SLAPP et Maintenir Phare Omega R6 &gt;= 500 bp"/>
+  <bpmn:endEvent id="End_PeacewayResolved" name="Paix Inter-Noeuds ou Resilience Zero-Contagion Verifiees"/>
+  <bpmn:sequenceFlow id="Flow_Pce1" sourceRef="Start_PeacewayEvent" targetRef="Task_VerifyPeacewayRedLines"/>
+  <bpmn:sequenceFlow id="Flow_Pce2" sourceRef="Task_VerifyPeacewayRedLines" targetRef="Gw_DisputeOrSiege"/>
+  <bpmn:sequenceFlow id="Flow_Pce3_Med" sourceRef="Gw_DisputeOrSiege" targetRef="Task_ConveneThirdWatershedMediation"/>
+  <bpmn:sequenceFlow id="Flow_Pce4_Siege" sourceRef="Gw_DisputeOrSiege" targetRef="Task_ContainCrossBorderSiege"/>
+  <bpmn:sequenceFlow id="Flow_Pce5_EndA" sourceRef="Task_ConveneThirdWatershedMediation" targetRef="End_PeacewayResolved"/>
+  <bpmn:sequenceFlow id="Flow_Pce6_EndB" sourceRef="Task_ContainCrossBorderSiege" targetRef="End_PeacewayResolved"/>
+</bpmn:process>
+```

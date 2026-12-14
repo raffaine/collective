@@ -89,3 +89,16 @@ When a community of $N = N_A + N_B$ stewards invokes Graceful Fission into Siste
 2. **Secret `10,000 bp` Valuation Vectors:** Sub-communities $A$ and $B$ independently allocate `10,000` integer basis points across shared movable tools, workshop machines, and seed stocks ($\sum_j a_j = \sum_j b_j = 10{,}000$).
 3. **Proportional Target & Integer Ratio Transfer (Adjusted-Winner):** Compute integer proportional targets $p_A = \lfloor 10000 \cdot N_A / N \rfloor$ and $p_B = 10000 - p_A$. Assign each item $j$ initially to the side with higher scaled value ($a_j \cdot p_B \ge b_j \cdot p_A$). If side $A$ exceeds its share, sort $A$'s items by ascending integer cross-ratio $a_j / b_j$ (compared via exact `int64` cross-multiplication $a_j \cdot b_k \le a_k \cdot b_j$, **zero floats!**) and transfer items to $B$ until proportionality and envy-freeness ($U_A(S_A)/p_A \ge U_A(S_B)/p_B$ and $U_B(S_B)/p_B \ge U_B(S_A)/p_A$) hold.
 4. **Boundary Indivisible Machine Resolution:** The single boundary machine (e.g., 1 CNC mill) is never hacked in half: it enters a **`<= 365`-day Dual-Node Co-Use Lease** while `Scenario Alpha` / `Epsilon` fabricates or procures a duplicate (`envyFreeIntegerRatioVerified == true`).
+
+---
+
+## 6. `v3.6` ***Peaceway*** Inter-Node Non-Blockade & Zero-Contagion Geopolitical Theorems (`R3`–`R6`)
+
+1. **Non-Blockade & Third-Watershed Neutrality Theorem (`Psi`):**
+   Inter-node disputes convene `VRF`-sortitioned mediators from an unrelated third watershed with `0 B` recorded transcripts and strict invariance of survival flows:
+   $$\text{Blockade}(\text{Food},\,\text{Water},\,\text{Medicine}) = \emptyset \;\wedge\; W_{\text{weir,bp}} \ge 8{,}000\,\mathrm{bp}$$
+   ensuring irreconcilable nodes always retain **Graceful Inter-Node Decoupling** (`BCC` settled to `0`, zero sabotage).
+2. **Zero-Contagion Multi-Jurisdiction Containment Theorem (`Rho` + `Epsilon`):**
+   With `subpoenaSterileZeroCrossNodeDidCount == 0`, `singleExternalBankMaxShareBp <= 3300`, and `carapaceFailoverMaxSec <= 60`, hostile legal or banking capture in any single country fails to propagate to sister nodes while triggering pooled Anti-SLAPP solidarity.
+3. **Non-Violent Lighthouse Continuity & Honest Siege Boundary (`Omega`):**
+   Armed cross-border militias (`mimeticViolencePremiseRejected == true`) and illicit sanctions evasion (`sanctionsComplianceNoIllicitBypassVerified == true`) remain banned; `Omega`'s $R_6$ Planetary Lighthouse stays unconditionally open (`>= 500 bp` seedbed), and full-scale war or sovereign expropriation is flagged honestly as Tier-2 residual risk (`geopoliticalSiegeHonestResidualFlag == true`).

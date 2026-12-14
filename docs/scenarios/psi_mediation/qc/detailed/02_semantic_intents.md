@@ -429,3 +429,69 @@
   "alphaReplacementCommissioned": true
 }
 ```
+
+---
+
+## 5. Intentions `v3.6` de ***Voie de Paix*** (*Peaceway*, `Psi + Rho + Omega`, `LENS-PSI-PEACEWAY`, `/l6/psi/peaceway`)
+
+### 5.1 `PeacewayInterNodeMediationAndNonBlockadeIntent` (`@vocab: null`, Zéro Flottant)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "psi": "https://w3id.org/collective/v1/psi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "psi:intentId",
+    "intentType": "psi:intentType",
+    "lensId": "psi:lensId",
+    "existingWaveGLensesPreserved": { "@id": "psi:existingWaveGLensesPreserved", "@type": "xsd:boolean" },
+    "unrelatedWatershedMediatorVrfRequired": { "@id": "psi:unrelatedWatershedMediatorVrfRequired", "@type": "xsd:boolean" },
+    "interNodeMediationTranscriptBytes": { "@id": "psi:interNodeMediationTranscriptBytes", "@type": "xsd:integer" },
+    "foodWaterMedicineBlockadeBanned": { "@id": "psi:foodWaterMedicineBlockadeBanned", "@type": "xsd:boolean" },
+    "watershedWeirFloorPreservedMinBp": { "@id": "psi:watershedWeirFloorPreservedMinBp", "@type": "xsd:integer" },
+    "gracefulInterNodeDecouplingPreserved": { "@id": "psi:gracefulInterNodeDecouplingPreserved", "@type": "xsd:boolean" }
+  },
+  "intentId": "urn:uuid:e9360510-1f56-4a3e-d501-220033445521",
+  "intentType": "PeacewayInterNodeMediationAndNonBlockadeIntent",
+  "lensId": "LENS-PSI-PEACEWAY",
+  "existingWaveGLensesPreserved": true,
+  "unrelatedWatershedMediatorVrfRequired": true,
+  "interNodeMediationTranscriptBytes": 0,
+  "foodWaterMedicineBlockadeBanned": true,
+  "watershedWeirFloorPreservedMinBp": 8500,
+  "gracefulInterNodeDecouplingPreserved": true
+}
+```
+
+### 5.2 `PeacewayCrossBorderSiegeContainmentIntent` (`@vocab: null`, Zéro Flottant)
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "psi": "https://w3id.org/collective/v1/psi#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "intentId": "psi:intentId",
+    "intentType": "psi:intentType",
+    "lensId": "psi:lensId",
+    "crossBorderAntiSlappSolidarityActive": { "@id": "psi:crossBorderAntiSlappSolidarityActive", "@type": "xsd:boolean" },
+    "singleJurisdictionContagionFirewallVerified": { "@id": "psi:singleJurisdictionContagionFirewallVerified", "@type": "xsd:boolean" },
+    "subpoenaSterileZeroCrossNodeDidCount": { "@id": "psi:subpoenaSterileZeroCrossNodeDidCount", "@type": "xsd:integer" },
+    "singleExternalBankMaxShareBp": { "@id": "psi:singleExternalBankMaxShareBp", "@type": "xsd:integer" },
+    "carapaceFailoverMaxSec": { "@id": "psi:carapaceFailoverMaxSec", "@type": "xsd:integer" },
+    "mimeticViolencePremiseRejected": { "@id": "psi:mimeticViolencePremiseRejected", "@type": "xsd:boolean" },
+    "sanctionsComplianceNoIllicitBypassVerified": { "@id": "psi:sanctionsComplianceNoIllicitBypassVerified", "@type": "xsd:boolean" },
+    "planetaryLighthouseSeedbedMinBp": { "@id": "psi:planetaryLighthouseSeedbedMinBp", "@type": "xsd:integer" }
+  },
+  "intentId": "urn:uuid:e9360510-1f56-4a3e-d502-220033445522",
+  "intentType": "PeacewayCrossBorderSiegeContainmentIntent",
+  "lensId": "LENS-PSI-PEACEWAY",
+  "crossBorderAntiSlappSolidarityActive": true,
+  "singleJurisdictionContagionFirewallVerified": true,
+  "subpoenaSterileZeroCrossNodeDidCount": 0,
+  "singleExternalBankMaxShareBp": 3000,
+  "carapaceFailoverMaxSec": 45,
+  "mimeticViolencePremiseRejected": true,
+  "sanctionsComplianceNoIllicitBypassVerified": true,
+  "planetaryLighthouseSeedbedMinBp": 500
+}
+```

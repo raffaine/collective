@@ -32,3 +32,15 @@ Este diretório decompõe o Cenário Psi (`SCN-PSI-MEDIATION`) em seis módulos 
 * **Módulos `01` & `02`:** Registram `ConflictTriageAndDissociationLadderV50`, `EnvyFreeGracefulFissionPartitionV50`, a forma SHACL `psi:TriageAndFissionShape` e intenções JSON-LD `@vocab: null` (`ConflictTriageRoutingIntent`, `EnvyFreeFissionComputationIntent`).
 * **Módulos `03` & `04`:** Adicionam a **Lousa de Triagem, Fissão & Testemunho Silencioso** (`/l6/psi/triage-fission`) e o **Algoritmo Inteiro *Adjusted-Winner* de Fissão Sem Inveja**.
 * **Módulos `05` & `06`:** Adicionam BPMN 2.0 XML executável (`PsiFourBandTriageAndEnvyFreeFissionProcess`, `col:zeroFloatVerified="true"`), BOM Estágio I da Lareira da Paz e 6 manuais de estresse contra conflitos extremos.
+
+---
+
+## 4. Adição da Lente `v3.6`: ***Via de Paz*** (*Peaceway*, `Psi + Rho + Omega`) — Mediação Inter-Nós `R3`–`R6` e Resiliência Geopolítica (`/l6/psi/peaceway`)
+
+Preservando *Lareira da Paz*, *Fissão Graciosa*, ***Escudo Vivo*** e ***Caminho do Horizonte*** intactos (`existingWaveGLensesPreserved == true`), os seis módulos adicionam a ponte **`v3.6` *Via de Paz*** (`LENS-PSI-PEACEWAY`):
+* **Módulo 01:** `PeacewayInterNodeMediationAndGeopoliticalResilienceLedgerV50` no Livro-Contábil + contrato W3C `SHACL` fechado [shacl_psi_peaceway_v36.jsonld](../../../../../core/6_intent/shacl/shacl_psi_peaceway_v36.jsonld).
+* **Módulo 02:** Intenções inteiras `@vocab: null` `PeacewayInterNodeMediationAndNonBlockadeIntent` e `PeacewayCrossBorderSiegeContainmentIntent`.
+* **Módulo 03:** Console E-Ink/HTML5 offline ***Via de Paz*** (`/l6/psi/peaceway`).
+* **Módulo 04:** Teoremas de Não-Bloqueio, Topologia Jurídica Zero-Contágio e Resiliência Geopolítica Antimilícia.
+* **Módulo 05:** Fluxo BPMN 2.0 XML executável `PsiRhoOmegaPeacewayInterNodeResilienceProcess` (`col:zeroFloatVerified="true"`).
+* **Módulo 06:** Manuais de Mediação Inter-Nós, Anti-SLAPP Transfronteiriço e Cerco Geopolítico (`PCE-01`..`PCE-04`).

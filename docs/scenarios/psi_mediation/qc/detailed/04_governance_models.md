@@ -122,3 +122,16 @@ Lorsqu'une communauté de $N = N_A + N_B$ gardiens invoque la Fission gracieuse 
 2. **Bulletins secrets sur `10 000 bp` :** $A$ et $B$ répartissent `10 000` points de base entiers sur les outils, machines et semences ($\sum_j a_j = \sum_j b_j = 10\,000$).
 3. **Transfert par ratio entier (zéro flottant) :** Calcule les parts cibles $p_A = \lfloor 10000 \cdot N_A / N \rfloor$ et $p_B = 10000 - p_A$, trie les biens par multiplication croisée exacte `int64` ($a_j \cdot b_k \le a_k \cdot b_j$) et équilibre jusqu'à vérifier l'absence d'envie ($U_A(S_A)/p_A \ge U_A(S_B)/p_B$ et $U_B(S_B)/p_B \ge U_B(S_A)/p_A$).
 4. **Machine indivisible frontière :** La machine limite entre en **bail de co-usage `<= 365` jours** le temps qu'`Alpha`/`Épsilon` fabriquent ou acquièrent un doublon (`envyFreeIntegerRatioVerified == true`).
+
+---
+
+## 6. Théorèmes `v3.6` de ***Voie de Paix*** (*Peaceway*) — Non-Blocus Inter-Nœuds et Contention Zéro-Contagion (`R3`–`R6`)
+
+1. **Théorème de Non-Blocus et Neutralité de Tiers Bassin (`Psi`) :**
+   Les litiges inter-nœuds convoquent des médiateurs `VRF` d'un troisième bassin neutre avec `0 B` de transcriptions et invariance absolue des flux vitaux :
+   $$\text{Blocus}(\text{Vivres},\,\text{Eau},\,\text{M\acute{e}dicaments}) = \emptyset \;\wedge\; W_{\text{seuil,bp}} \ge 8\,000\,\mathrm{bp}$$
+   préservant toujours le **Découplage Inter-Nœuds Gracieux** (`BCC` soldé à `0`, zéro sabotage).
+2. **Théorème de Contention Multi-Juridictions Zéro-Contagion (`Rho` + `Epsilon`) :**
+   Avec `subpoenaSterileZeroCrossNodeDidCount == 0`, `singleExternalBankMaxShareBp <= 3300` et `carapaceFailoverMaxSec <= 60`, toute saisie juridique ou bancaire dans un pays reste confinée tout en déclenchant une solidarité anti-SLAPP (`art. 51–54 C.p.c.`).
+3. **Continuité Non Violente du Phare Planétaire et Frontière Honnête de Siège (`Omega`) :**
+   Milices armées (`mimeticViolencePremiseRejected == true`) et contournement illicite des sanctions (`sanctionsComplianceNoIllicitBypassVerified == true`) restent bannis ; le Phare Planétaire $R_6$ demeure ouvert (`>= 500 bp`), et guerre ou expropriation souveraine restent signalées en risque résiduel Tier-2 (`geopoliticalSiegeHonestResidualFlag == true`).

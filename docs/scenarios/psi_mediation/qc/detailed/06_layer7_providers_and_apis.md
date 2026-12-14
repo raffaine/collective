@@ -68,3 +68,14 @@ Toutes les transitions matérielles sont éprouvées durant **`10 000` ticks dan
 | **4. Refus persistant des limites de sécurité / vol chronique** | Vérification `Sigma`/`Chi` d'abord $\to$ retrait `T1_Supervised` (plancher `B=1` intact) $\to$ dissociation digne non violente restituant `100 %` des biens `Tau` $R_0$ (`0` prison). | `retributiveVengeanceOrCagesCount == 0`. |
 | **5. Double menace urbaine (`BIOME-02` raid abusif / extorsion armée)** | Active `DualThreatNonOstensiveShieldIntent` en cascade silencieuse sans registre, scelle les preuves sur `R0`, applique le Camouflage `Rho` + défense `Égide` `SHELL-07` sans escalade armée. | `armedVigilantismAndRetaliationBanned == true`. |
 | **6. Ex-membre hostile portant un pacte devant un tribunal commercial** | ***Égide*** invoque l'`art. 622 C.p.c.` et la confidentialité `PRD` tandis que l'interrupteur matériel garantit `0` enregistrement saisissable. | `audioOrVideoTranscriptBytes == 0`. |
+
+---
+
+## 7. Guides `v3.6` de ***Voie de Paix*** (*Peaceway*, `Psi + Rho + Omega`) — Médiation Inter-Nœuds et Résilience Géopolitique (`PCE-01`..`PCE-04`)
+
+| Guide | Déclencheur Transfrontalier (`R3`–`R6`) | Action Déterministe de ***Voie de Paix*** |
+| :--- | :--- | :--- |
+| **`PCE-01`** | **Des Villes Amont et Aval s'Opposent sur les Prélèvements en Sécheresse** | Convoque des médiateurs `VRF` d'un troisième bassin neutre (`0 B` d'archive) ; le seuil mécanique garantit `>= 8 000 bp` en aval (`ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION`). |
+| **`PCE-02`** | **Deux Fédérations Régionales Divergent Irréconciliablement sur une Orientation** | Exécute un **Découplage Inter-Nœuds Gracieux** : solde les canaux `BCC` à `0` et rompt l'appairage sans embargo alimentaire ni médical. |
+| **`PCE-03`** | **Poursuites-Bâillons Coordonnées (`SLAPP`) et Gel Bancaire sur une Coque** | `singleJurisdictionContagionFirewallVerified == true` isole la coque visée (`0` DID de nœuds frères en `VLAN 40`, banque `<= 3 300 bp`, bascule `<= 60 s`) et active la solidarité anti-SLAPP (`art. 51–54 C.p.c.`). |
+| **`PCE-04`** | **Sanctions Géopolitiques ou Fermeture de Frontière Coupant les Corridors** | Rejette milices armées (`mimeticViolencePremiseRejected == true`) et contournement illicite (`sanctionsComplianceNoIllicitBypassVerified == true`) ; garde le Phare `Omega` $R_6$ ouvert (`>= 500 bp`) et signale honnêtement le siège souverain en risque résiduel Tier-2. |

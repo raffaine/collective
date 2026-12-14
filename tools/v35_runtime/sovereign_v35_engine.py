@@ -1733,6 +1733,89 @@ def validate_harborline_cross_border_disaster_clinical_surge(
     }
 
 
+def validate_peaceway_internode_mediation_and_geopolitical_resilience(
+    existing_wave_g_lenses_preserved: bool,
+    unrelated_watershed_mediator_vrf_required: bool,
+    inter_node_mediation_transcript_bytes: int,
+    food_water_medicine_blockade_attempted: bool,
+    watershed_weir_floor_bp: int,
+    graceful_inter_node_decoupling_preserved: bool,
+    cross_border_anti_slapp_solidarity_active: bool,
+    single_jurisdiction_contagion_firewall_verified: bool,
+    subpoena_sterile_cross_node_did_count: int,
+    single_external_bank_share_bp: int,
+    carapace_failover_sec: int,
+    armed_militia_or_retaliation_attempted: bool,
+    illicit_sanctions_bypass_attempted: bool,
+    planetary_lighthouse_seedbed_bp: int,
+    geopolitical_siege_honest_residual_flag: bool = True,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Psi + Rho + Omega Peaceway
+    (`LENS-PSI-PEACEWAY`, `/l6/psi/peaceway`):
+    - Preserves local Wave G lenses (Peace Hearth, Graceful Fission, Living Shield, Horizon Path).
+    - Convenes neutral third-watershed VRF mediators with 0 B transcripts, banning food/water/
+      medicine blockades (>= 8,000 bp weir floor) and preserving Graceful Inter-Node Decoupling.
+    - Enforces zero-contagion cross-border defense (0 cross-node DIDs in VLAN 40, <= 3,300 bp
+      single-bank share, <= 60 s failover, pooled Anti-SLAPP), bans armed militias and illicit
+      sanctions evasion, keeps Omega R6 Planetary Lighthouse >= 500 bp open, and flags sovereign
+      war/expropriation sieges honestly as Tier-2 residual risk.
+    """
+    for name, val in [
+        ("inter_node_mediation_transcript_bytes", inter_node_mediation_transcript_bytes),
+        ("watershed_weir_floor_bp", watershed_weir_floor_bp),
+        ("subpoena_sterile_cross_node_did_count", subpoena_sterile_cross_node_did_count),
+        ("single_external_bank_share_bp", single_external_bank_share_bp),
+        ("carapace_failover_sec", carapace_failover_sec),
+        ("planetary_lighthouse_seedbed_bp", planetary_lighthouse_seedbed_bp),
+    ]:
+        checked_i64(val, name)
+
+    if not existing_wave_g_lenses_preserved:
+        raise SovereignInvariantError("ERR_PEACEWAY_EXISTING_LENSES_PRESERVATION_REQUIRED")
+    if not unrelated_watershed_mediator_vrf_required or inter_node_mediation_transcript_bytes != 0:
+        raise SovereignInvariantError("ERR_PEACEWAY_NEUTRAL_VRF_MEDIATION_REQUIRED")
+    if (
+        food_water_medicine_blockade_attempted
+        or watershed_weir_floor_bp < 8000
+        or watershed_weir_floor_bp > BP_SCALE
+        or not graceful_inter_node_decoupling_preserved
+    ):
+        raise SovereignInvariantError("ERR_PEACEWAY_NON_BLOCKADE_COVENANT_VIOLATION")
+    if (
+        not single_jurisdiction_contagion_firewall_verified
+        or subpoena_sterile_cross_node_did_count != 0
+        or not cross_border_anti_slapp_solidarity_active
+    ):
+        raise SovereignInvariantError("ERR_PEACEWAY_CONTAGION_FIREWALL_BREACH")
+    if (
+        single_external_bank_share_bp < 1
+        or single_external_bank_share_bp > 3300
+        or carapace_failover_sec < 1
+        or carapace_failover_sec > 60
+    ):
+        raise SovereignInvariantError("ERR_PEACEWAY_CARAPACE_FAILOVER_BREACH")
+    if armed_militia_or_retaliation_attempted:
+        raise SovereignInvariantError("ERR_PEACEWAY_MIMETIC_VIOLENCE_BANNED")
+    if illicit_sanctions_bypass_attempted:
+        raise SovereignInvariantError("ERR_PEACEWAY_ILLICIT_SANCTIONS_BYPASS_BANNED")
+    if planetary_lighthouse_seedbed_bp < 500 or planetary_lighthouse_seedbed_bp > BP_SCALE:
+        raise SovereignInvariantError("ERR_PEACEWAY_LIGHTHOUSE_SOLIDARITY_REQUIRED")
+    if not geopolitical_siege_honest_residual_flag:
+        raise SovereignInvariantError("ERR_PEACEWAY_HONEST_SIEGE_RESIDUAL_REQUIRED")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-PSI-PEACEWAY",
+        "consoleRoute": "/l6/psi/peaceway",
+        "interNodeMediationTranscriptBytes": 0,
+        "watershedWeirFloorBp": watershed_weir_floor_bp,
+        "subpoenaSterileZeroCrossNodeDidCount": 0,
+        "planetaryLighthouseSeedbedBp": planetary_lighthouse_seedbed_bp,
+    }
+
+
+
 
 
 
