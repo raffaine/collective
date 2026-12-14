@@ -95,6 +95,59 @@ class TestV35ClosedWorldSHACLCorpus(unittest.TestCase):
                     seen_ft_ids.add(vec["col:falsificationTestId"])
         self.assertEqual(len(seen_ft_ids), 24)
 
+    def test_v36_red_team_tri_locale_parity_and_anti_utopian_guard(self) -> None:
+        """Enforces EN/PT-BR/FR-CA integer lockstep and Two-Axis Realist anti-utopian floors."""
+        dossier_names = [
+            "RT-01_economic_thermodynamic.md",
+            "RT-02_governance_power_sociological.md",
+            "RT-03_legal_state_geopolitical.md",
+            "RT-04_technical_security_systems.md",
+        ]
+        en_vectors: dict[str, tuple[int, int]] = {}
+        total_coverage_bp = 0
+
+        for name in dossier_names:
+            en_doc = extract_json_blocks(REPO_ROOT / "docs/red_team" / name)[0]
+            bra_doc = extract_json_blocks(REPO_ROOT / "docs/red_team/bra" / name)[0]
+            qc_doc = extract_json_blocks(REPO_ROOT / "docs/red_team/qc" / name)[0]
+
+            self.assertEqual(en_doc["@id"], bra_doc["@id"])
+            self.assertEqual(en_doc["@id"], qc_doc["@id"])
+            self.assertTrue(en_doc["@id"].endswith(":v36"))
+
+            en_list = en_doc["col:critiqueVectors"]
+            bra_list = bra_doc["col:critiqueVectors"]
+            qc_list = qc_doc["col:critiqueVectors"]
+            self.assertEqual(len(en_list), 6)
+            self.assertEqual(len(bra_list), 6)
+            self.assertEqual(len(qc_list), 6)
+
+            for v_en, v_bra, v_qc in zip(en_list, bra_list, qc_list):
+                cid = v_en["col:critiqueId"]
+                self.assertEqual(cid, v_bra["col:critiqueId"])
+                self.assertEqual(cid, v_qc["col:critiqueId"])
+                cov = v_en["col:mitigatedCoverageBp"]
+                res = v_en["col:residualRiskBp"]
+                # Tri-locale integer lockstep
+                self.assertEqual(cov, v_bra["col:mitigatedCoverageBp"], f"PT-BR coverage drift on {cid}")
+                self.assertEqual(cov, v_qc["col:mitigatedCoverageBp"], f"FR-CA coverage drift on {cid}")
+                self.assertEqual(res, v_bra["col:residualRiskBp"], f"PT-BR residual drift on {cid}")
+                self.assertEqual(res, v_qc["col:residualRiskBp"], f"FR-CA residual drift on {cid}")
+                # Strict conservation & anti-utopian floor (no 100% utopian claim on any vector)
+                self.assertEqual(cov + res, BP_SCALE)
+                self.assertGreaterEqual(res, 500, f"Anti-utopian floor breached on {cid}")
+                en_vectors[cid] = (cov, res)
+                total_coverage_bp += cov
+
+        self.assertEqual(len(en_vectors), 24)
+        self.assertEqual(total_coverage_bp, 211_950)
+        mean_coverage_bp = total_coverage_bp // 24
+        mean_residual_bp = BP_SCALE - mean_coverage_bp
+        self.assertEqual(mean_coverage_bp, 8831)
+        self.assertEqual(mean_residual_bp, 1169)
+        # Hard realist guard for irreducible kinetic/aerial force (Two-Axis Harm-Reduction)
+        self.assertGreaterEqual(en_vectors["RT-SOC-03"][1], 2000)
+
     def test_waystation_transition_shacl_v35(self) -> None:
         shape = _load_shacl("shacl_tau_waystation_v35.jsonld")
         valid_record = {

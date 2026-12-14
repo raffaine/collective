@@ -1,4 +1,4 @@
-# Red-Team Dossier 1: Economic & Thermodynamic Critiques (`RT-ECON-01`..`06`, `v3.5`)
+# Red-Team Dossier 1: Economic & Thermodynamic Critiques (`RT-ECON-01`..`06`, `v3.6` Re-Audit)
 
 * **Catalog & Verdict Hub:** [docs/red_team/README.md](./README.md) · **Valuenomics Spec:** [02_VALUENOMICS.md](../02_VALUENOMICS.md) · **Scenarios:** [03_SCENARIOS.md](../03_SCENARIOS.md)
 * **Locales:** **EN (Canonical)** · [🇧🇷 PT-BR](./bra/RT-01_economic_thermodynamic.md) · [🇨🇦 FR-CA](./qc/RT-01_economic_thermodynamic.md)
@@ -15,7 +15,7 @@
     "col": "https://w3id.org/collective/v1/",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
-  "@id": "urn:collective:red-team:dossier-01-economic-thermodynamic:v35",
+  "@id": "urn:collective:red-team:dossier-01-economic-thermodynamic:v36",
   "@type": "col:RedTeamDossierV50",
   "col:dossierId": "RT-DOSSIER-01",
   "col:domain": "ECONOMIC_AND_THERMODYNAMIC",
@@ -27,15 +27,15 @@
       "col:severityBp": 9000,
       "col:mitigatedCoverageBp": 8600,
       "col:residualRiskBp": 1400,
-      "col:targetScenarioIds": ["SCN-MU", "SCN-SIGMA", "SCN-PI", "SCN-PSI"],
+      "col:targetScenarioIds": ["SCN-MU", "SCN-SIGMA", "SCN-PI", "SCN-PSI", "SCN-ZETA"],
       "col:targetBiomeIds": ["BIOME-01", "BIOME-03", "BIOME-10"]
     },
     {
       "col:critiqueId": "RT-ECON-02",
       "col:falsificationTestId": "FT-ECON-02",
       "col:severityBp": 9200,
-      "col:mitigatedCoverageBp": 8400,
-      "col:residualRiskBp": 1600,
+      "col:mitigatedCoverageBp": 8600,
+      "col:residualRiskBp": 1400,
       "col:targetScenarioIds": ["SCN-GAMMA", "SCN-ALPHA", "SCN-BETA", "SCN-PI"],
       "col:targetBiomeIds": ["BIOME-04", "BIOME-05", "BIOME-06"]
     },
@@ -43,27 +43,27 @@
       "col:critiqueId": "RT-ECON-03",
       "col:falsificationTestId": "FT-ECON-03",
       "col:severityBp": 9400,
-      "col:mitigatedCoverageBp": 8500,
-      "col:residualRiskBp": 1500,
-      "col:targetScenarioIds": ["SCN-ZERO", "SCN-TAU", "SCN-EPSILON", "SCN-ZETA"],
+      "col:mitigatedCoverageBp": 8650,
+      "col:residualRiskBp": 1350,
+      "col:targetScenarioIds": ["SCN-ZERO", "SCN-TAU", "SCN-EPSILON", "SCN-ZETA", "SCN-XI"],
       "col:targetBiomeIds": ["BIOME-01", "BIOME-02", "BIOME-10"]
     },
     {
       "col:critiqueId": "RT-ECON-04",
       "col:falsificationTestId": "FT-ECON-04",
       "col:severityBp": 9500,
-      "col:mitigatedCoverageBp": 8300,
-      "col:residualRiskBp": 1700,
-      "col:targetScenarioIds": ["SCN-ZERO", "SCN-ALPHA", "SCN-MU", "SCN-CHI", "SCN-THETA", "SCN-OMEGA"],
+      "col:mitigatedCoverageBp": 8850,
+      "col:residualRiskBp": 1150,
+      "col:targetScenarioIds": ["SCN-ZERO", "SCN-ALPHA", "SCN-MU", "SCN-CHI", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-UPSILON", "SCN-OMEGA"],
       "col:targetBiomeIds": ["BIOME-04", "BIOME-08", "BIOME-11"]
     },
     {
       "col:critiqueId": "RT-ECON-05",
       "col:falsificationTestId": "FT-ECON-05",
       "col:severityBp": 8400,
-      "col:mitigatedCoverageBp": 8500,
-      "col:residualRiskBp": 1500,
-      "col:targetScenarioIds": ["SCN-PI", "SCN-BETA", "SCN-OMEGA", "SCN-ETA"],
+      "col:mitigatedCoverageBp": 8900,
+      "col:residualRiskBp": 1100,
+      "col:targetScenarioIds": ["SCN-PI", "SCN-BETA", "SCN-PSI", "SCN-OMEGA", "SCN-ETA"],
       "col:targetBiomeIds": ["BIOME-06", "BIOME-08", "BIOME-11", "BIOME-12"]
     },
     {
@@ -76,7 +76,7 @@
       "col:targetBiomeIds": ["BIOME-01", "BIOME-04", "BIOME-10"]
     }
   ],
-  "col:dossierCid": "urn:cid:bafkreiredteam01economicthermodynamicv35"
+  "col:dossierCid": "urn:cid:bafkreiredteam01economicthermodynamicv36"
 }
 ```
 
@@ -91,7 +91,7 @@
   1. **Automated Care-Load & Burnout Breakers (`Scenario Sigma`):** `/l6/sigma/load-shed` caps individual care/chore load (`<= 2,000 bp` per caregiver pod in `Phi`, automatic 5-tier load-shedding) so no willing martyr *can* silently absorb the block's dirty work.
   2. **Thermodynamic Weighting & Rotational Sortition (`Valuenomics` + `Mu` + `Pi`):** High-entropy mitigation (sanitation, waste-heat recovery, UDDT barrel rotation) carries elevated $\lambda_{ERC}$ stewardship credit and mandatory cross-guild rotation across able-bodied adults via `/l6/pi/r2-capacity-board`, paired with `Mu` mechanical engineering that makes dirty work clean and brief (`-25 Pa` sealed UDDT vaults, zero raw sewage handling).
   3. **Non-Punitive Threshold & *Waystation* Tiers (`Zero` + `Tau`):** Not every resident must be a full steward (`Threshold` passive-participant tier vs. active steward tier); those opting out of maintenance simply do not hold steward voting weight ($N_s$) or guild priority benches while still keeping dignified basic housing and `R0` safety.
-* **Residual Risk & Honest Boundary (`1,400 bp`):** If an entire `20`-person micro-node suffers a prolonged depression wave where *nobody* volunteers for sanitation rotation, integer tokens cannot force a human being to turn a wrench; the node must invoke `Psi` mediation or shrink scope back to Stage 1A household autonomy until stewardship recovers.
+* **Residual Risk & Honest Boundary (`1,400 bp` — unchanged in `v3.6`):** While `Zeta v3.6` clarifies pathogen-only sanitation (welcoming ordinary human messiness so chores stay focused strictly on hygiene), if an entire `20`-person micro-node suffers a prolonged depression wave where *nobody* volunteers for sanitation rotation, integer tokens cannot force a human being to turn a wrench; the node must invoke `Psi` mediation or shrink scope back to Stage 1A household autonomy until stewardship recovers.
 * **Executable Falsification Test (`FT-ECON-01`):** Simulate a `50`-resident node where `35` residents contribute `0` sanitation hours over `90` simulated days. **Pass condition:** `Sigma` caps any single steward's sanitation load strictly below `2,000 bp` of total care hours, triggers automatic `Tier 2` non-essential amenity pause (closing guest workshops/lounges before essential kitchens/clinics fail), and preserves `0` caregiver burnout events while emitting a `Pi`/`Psi` rebalancing alert within `7` days.
 
 ---
@@ -103,7 +103,7 @@
   1. **Exergy Sets the *Physical Floor*, Not Subjective Taste:** `Valuenomics` NEVER attempts to centrally plan art, music, cuisine, or craft (`Lambda`, `Nu`, `Gamma`). Instead, the asymptotic **Ecological Replacement Cost ($\lambda_{ERC}$)** acts strictly as a **decentralized physical boundary sensor**—making over-extraction of aquifers (`>= 8,000 bp` weir), timber (`ERR_MOTHER_TREE_SANCTUARY_VETO`), or topsoil mathematically impossible before collapse.
   2. **Polycentric Local Pull-Queues Instead of Gosplan (`Pi`, `Alpha`, `Beta`, `Gamma`):** Allocation is **not** centrally planned; independent local guilds publish open integer stock/capacity boards (`/l6/alpha/workshop-crib-console`, `/l6/gamma/hearth-pantry-console`, `/l6/pi/r2-capacity-board`) using real-time local shortages, pull-based repair queues, and Clarke-Wright routing (`Beta`), while subjective crafts (`Lambda` luthiery, `Nu` tailoring) operate via voluntary guild reciprocity and peer mentorship (`Kappa`).
   3. **Dual-Rail Transition (`Epsilon` *Aegis*):** During Stages 1–3, nodes do not abolish external market prices for specialized goods outside their local bioregion; `Epsilon` transparently interfaces with legacy markets while progressively replacing inelastic survival monopolies (housing rent, water, basic calories, primary repair) where market prices fail most severely.
-* **Residual Risk & Honest Boundary (`1,600 bp`):** For deeply complex multi-tier industrial supply chains (e.g., deciding between two competing rare-alloy bearing chemistries across 500 factories), pure local pull-queues can suffer bullwhip oscillations unless federated `Pi` Macro-Guilds maintain transparent regional buffer inventories (`90-day` stocks) and rapid cross-node telemetry.
+* **Residual Risk & Honest Boundary (`1,400 bp`, improved from `1,600 bp` in `v3.6`):** `v3.6` ***Techne*** (`/l6/pi/techne`) adds temporally fluid, non-perpetual production guilds that form and dissolve around real bottlenecks without ossifying into a Gosplan bureaucracy, paired with ***Xenia*** (`/l6/beta/xenia`) five-artery cross-border buffer balancing. For deeply complex multi-tier global industrial supply chains, bullwhip oscillations still require transparent `90-day` regional buffer inventories and rapid cross-node telemetry.
 * **Executable Falsification Test (`FT-ECON-02`):** Run a `365`-day multi-biome flow simulation (`BIOME-01`, `04`, `05`, `06`) with a sudden `4,000 bp` (`40%`) grain harvest drop and simultaneous bearing shortage. **Pass condition:** $\lambda_{ERC}$ spikes automatically as inventory approaches the `90`-day floor, halting non-essential exports before buffer hits `0`, rerouting `Beta` freight and `Alpha` *Kintsugi* refurbishment without central committee override, and preserving `100%` baseline caloric floor (`>= 2,200 kcal/person/day`).
 
 ---
@@ -115,7 +115,7 @@
   1. **Zero-Land Stage 1A Entry (*Threshold* + *Seed Kit* + `BIOME-01`/`02`/`10`):** Entry does NOT require owning land or batteries. Five renting friends start inside existing apartments or *vilas* (`BIOME-01`, `02`, `10`) with `< \$500` total shared hardware (one low-wattage `<= 12 W` offline `Zero` server, shared tool crib, weekly bulk `Gamma` pantry buy, and `Beta` shared cargo-bike), immediately cutting monthly fiat rent/food/appliance burn (`\Phi_t`) to accumulate cooperative capital.
   2. **Bridging Services & Statutory Co-op Carapaces (`Epsilon` *Aegis* + `Zeta`):** Using *Aegis* (`SHELL-01..07`), members pool existing housing/food spend and run neighborhood bridging services (bakery, repair shop, tool lending, coworking) inside leased storefronts (`BIOME-10`) or warehouses (`BIOME-04`) to finance gradual Community Land Trust / `FUS` / *Cooperativa Habitacional* acquisition—zero personal equity buy-in lock-out (`internalRentBcc == 0` once held in trust).
   3. **Public-Asset & Anti-Speculation Leverage (`BIOME-02` *Vila*, `BIOME-10` *Plex*, `BIOME-08` *P1MC*):** Playbooks explicitly anchor on real working-class funding/legal rails (*P1MC* cistern grants, *PAA*/*PNAE* school-food contracts, Québec `FUS` & municipal *droit de préemption* housing co-op grants, *Loi 29* repair rights).
-* **Residual Risk & Honest Boundary (`1,500 bp`):** In hyper-financialized urban cores where speculative land prices exceed `25x` local median annual income, even disciplined cooperative savings take `5–10` years to acquire real estate outright without municipal preemption, sympathetic impact-lenders, or regional federation credit-pooling (`Pi`/`Omega`).
+* **Residual Risk & Honest Boundary (`1,350 bp`, improved from `1,500 bp` in `v3.6`):** `v3.6` ***Atrium*** (`/l6/xi/atrium`) (`4–6` modest `1–2`-person R0 suites with private balconies sharing one R1 kitchen/living room and `2` full baths) cuts per-household buildout and lease capital materially without sacrificing personal solitude. In hyper-financialized urban cores where speculative land prices exceed `25x` local median annual income, cooperative savings still take `5–10` years without municipal preemption, sympathetic impact-lenders, or regional federation credit-pooling (`Pi`/`Omega`).
 * **Executable Falsification Test (`FT-ECON-03`):** Simulate `5` median-wage urban renters (`BIOME-01`/`10`) starting with `\$0` land equity and `\$100` each (`\$500` total) under realistic São Paulo / Montréal rents. **Pass condition:** Stage 1A reduces monthly household survival fiat burn by `>= 1,500 bp` (`>= 15%`) within `6` months via bulk `Gamma` pantry + `Alpha` repair sharing, keeping `100%` of households cash-flow positive (`0` debt spiral) without requiring external philanthropy.
 
 ---
@@ -126,8 +126,8 @@
 * **`v3.5` Architectural Counter-Proof:**
   1. **Staged Decoupling (`Omega`), Never Primitivist Isolationism:** `Scenario Omega` explicitly distinguishes **Tier-1 Sovereign Essentials** (housing, water, staple food, primary/trauma care, basic fabrication, repairable open hardware — targeted to `D_t <= 200 bp` locally) from **Tier-2 Planetary Commons** (semiconductor fabs, advanced imaging, complex biologics), which are **never** abandoned: `Epsilon` maintains lawful fiat/statutory trade and universal public-health integration (*SUS*, *RAMQ*) throughout Stages 1–4.
   2. **Longevity, *Circuitbench* Board Fabrication & Modularity Slash High-Tech Demand by `80–90%` (`Zero`, `Alpha` *Circuitbench* & *Kintsugi*, `Mu`, `Chi`):** By pairing `15–30`-year socketed open-spec RISC-V hardware (`Zero`) with `Scenario Alpha` **`v3.6` *Circuitbench*** (`/l6/alpha/circuitbench` — dry zero-effluent CNC PCB isolation milling, `>= 200 um` hand-repairable trace rules, `Mu` $\to$ `Iota` verified component resurrection `>= 7,000 bp`, `Theta` recycled lead-free solder, `>= 20`-year carrier boards, and `Rho` hardware-implant screening) plus `Chi` `HPLC`-verified generic/botanical compounding (`>= 9,950 bp` purity), the bioregion eliminates planned-obsolescence e-waste and fabricates its own carrier, power, sensor, and optical-diode PCBs locally, reserving global high-tech manufacturing capacity exclusively for genuinely complex medical/scientific tools.
-  3. **Federated Regional Specialization (`BIOME-04` + `BIOME-08` + `Pi`):** Just as no single town builds an MRI today, `R5`/`R6` federated `Pi` Macro-Guilds pool continental resources (e.g., `BIOME-04`/`NBIOME-04` `>= 130 nm` open-PDK silicon labs, regional teaching hospitals) rather than pretending a single block makes everything.
-* **Residual Risk & Honest Boundary (`1,700 bp`):** While `v3.6` *Circuitbench* (`LENS-ALPHA-CIRCUITBENCH`) closes `80–90%` of carrier, power, and control-board dependency locally (`2,200 -> 1,700 bp`), an honest anti-utopian boundary remains (`sub28nmSiliconHonestPlanetaryCommonsFlag == true`): if legacy global semiconductor or pharmaceutical supply chains collapse abruptly *before* federated `R5`/`R6` open-biologics and mature-node open-silicon fabs exist, local nodes sustain `90%` of primary health and low-wattage computing (`20`-year socketed cold-spares), while advanced oncology, recombinant insulin synthesis, and sub-`28 nm` EUV lithography remain Tier-2 Planetary Commons exposed to planetary-scale disruption.
+  3. **Stratified Open-Society Emancipation (`Zero` *Lithos* + `Chi` *Materia Medica* + `Upsilon` *Harborline*):** Rather than waving hands at chips, insulin, and MRIs, `v3.6` maps two complete four-tier ladders across `R2` $\to$ `R6`: ***Lithos*** (`/l6/zero/lithos`, `Zero` + `Alpha` + `Theta` + `Iota` + `Kappa`) progresses from `SIL-0` (*Circuitbench*) $\to$ `SIL-1` (`405/365 nm` direct-write + Open `OSAT` ceramic packaging) $\to$ `SIL-2` (`180–130 nm` cooperative hydro-basin fabs covering `95%+` of Sovereign Stack silicon) $\to$ `SIL-3` (`65–28 nm` DUV — deliberately skipping `< 28 nm` EUV bloat because `Zero`'s `<= 256 MiB` OS never needs EUV to survive); and ***Materia Medica*** (`/l6/chi/materia-medica`, `Chi` + `Iota` + `Alpha` + `Theta` + `Kappa` + `Tau` + `Phi`) scales `MED-0` $\to$ `MED-1` (open autoclaves, PSA O2, open `HPLC`, and **helium-free `0.05–0.5 T` Halbach Open MRI**) $\to$ `MED-2` (accredited `cGMP` cooperative WHO Essential Medicines & *Open Insulin* under independent `Iota` QC separation and *Harborline* cold-chain relays) $\to$ `MED-3` planetary commons.
+* **Residual Risk & Honest Boundary (`1,150 bp`, improved from `1,700 bp` in `v3.6`):** Pairing *Circuitbench*, ***Lithos***, ***Materia Medica***, and ***Harborline*** closes the conceptual and architectural gap on mature silicon, open imaging, and WHO essential medicines/insulin. An honest **`1,150 bp`** boundary remains because `SIL-2`/`SIL-3` cooperative fabs and `MED-2`/`MED-3` accredited `cGMP` plants require **`5–25` years** of federated buildout, while high-density DRAM/NAND, mammalian `CHO` monoclonal antibodies, LINAC radiotherapy, and optional `< 28 nm` EUV remain multi-decade planetary commons exposed to near-term legacy supply-chain shocks (mitigated during transition via `20`-year cold spares, `180`-day medicine buffers, and *SUS*/*RAMQ* public health integration).
 * **Executable Falsification Test (`FT-ECON-04`):** Audit a `10`-year `BIOME-01`/`04`/`05` bioregion ledger separating Tier-1 local essentials from Tier-2 imported high-tech medical/compute consumables. **Pass condition:** `>= 8,000 bp` (`>= 80%`) of caloric, shelter, water, and routine primary-care demand resolves locally while `Epsilon` reserves `>= 100%` of required fiat/public-health coverage (plus `180`-day `Chi` essential-medicine buffer) for Tier-2 imports with zero unmet critical prescriptions.
 
 ---
@@ -139,7 +139,7 @@
   1. **Bidirectional Complementarity (`SCENARIO_BIOMES` + `HORIZONS_NATURAL_BIOMES`):** Dense urban/brownfield nodes (`BIOME-01`/`04`/`10`) are NOT mere consumers—they supply urban-mined secondary metals (`Mu`), precision CNC/electronics (`Alpha`/`Zero`), surgical/analytical labs (`Chi`/`Iota`), legal defense (`Epsilon`), and seasonal harvest brigades (`Beta`), creating symmetric mutual dependence rather than one-way extraction.
   2. **`k >= 3` Multi-Source Redundancy & `90–365` Day Buffers (`Alpha`, `Gamma`, `Upsilon`):** Every node maintains `90`-day larder reserves (`Gamma`), `180–365`-day water buffers (`BIOME-08`), and `k >= 3` independent guild peering paths (`MaterialStockLotV50`, `Pi`), stripping any single biome of overnight chokehold leverage.
   3. **Binding Watershed & Moisture-Shed Compacts (`Omega` + `BIOME-12`):** Continental compacts price upstream ecological stewardship (`F_eco > 0`, `>= 8,000 bp` river weir and canopy floors) transparently into the ledger so rural and ancestral stewards receive fair non-colonial reciprocity *without* needing cartel extortion.
-* **Residual Risk & Honest Boundary (`1,500 bp`):** Under extreme multi-year regional famine or geopolitical blockade, desperate bioregions may still default on inter-biome compacts; `Psi` inter-basin mediation and `BIOME-09` mutual-aid caravans reduce conflict probability but cannot mathematically outlaw regional selfishness.
+* **Residual Risk & Honest Boundary (`1,100 bp`, improved from `1,500 bp` in `v3.6`):** `v3.6` ***Xenia*** (five-artery reciprocal corridors), ***Politeia*** (organic watershed `R3` and bioregional `R4` compacts rather than arbitrary political lines), and ***Peaceway*** (binding Non-Blockade Covenant `>= 8,000 bp` weir floor + neutral third-watershed `VRF` mediation + peaceful non-sabotage decoupling) sharply reduce single-biome cartel leverage. Under extreme multi-year continental famine or war blockades, regional desperation remains an honest `1,100 bp` boundary.
 * **Executable Falsification Test (`FT-ECON-05`):** Simulate a `6`-biome federation where one supplier (`BIOME-08` or `BIOME-11`) halts exports for `120` days to demand predatory terms. **Pass condition:** Downstream nodes survive cleanly on `90`-day buffers + `k >= 2` alternate peer routes + `Alpha` *Kintsugi* refurbishment without breaching survival floors (`0` forced capitulation), triggering automatic `Pi` compact arbitration.
 
 ---

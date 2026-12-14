@@ -1,4 +1,4 @@
-# Red-Team Dossier 4: Technical, Security & Systems-Engineering Critiques (`RT-TECH-01`..`06`, `v3.5`)
+# Red-Team Dossier 4: Technical, Security & Systems-Engineering Critiques (`RT-TECH-01`..`06`, `v3.6` Re-Audit)
 
 * **Catalog & Verdict Hub:** [docs/red_team/README.md](./README.md) · **Scenarios:** [03_SCENARIOS.md](../03_SCENARIOS.md) · **Biomes:** [docs/biomes/README.md](../biomes/README.md)
 * **Locales:** **EN (Canonical)** · [🇧🇷 PT-BR](./bra/RT-04_technical_security_systems.md) · [🇨🇦 FR-CA](./qc/RT-04_technical_security_systems.md)
@@ -15,7 +15,7 @@
     "col": "https://w3id.org/collective/v1/",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
-  "@id": "urn:collective:red-team:dossier-04-technical-security-systems:v35",
+  "@id": "urn:collective:red-team:dossier-04-technical-security-systems:v36",
   "@type": "col:RedTeamDossierV50",
   "col:dossierId": "RT-DOSSIER-04",
   "col:domain": "TECHNICAL_SECURITY_AND_SYSTEMS",
@@ -25,8 +25,8 @@
       "col:critiqueId": "RT-TECH-01",
       "col:falsificationTestId": "FT-TECH-01",
       "col:severityBp": 9100,
-      "col:mitigatedCoverageBp": 8700,
-      "col:residualRiskBp": 1300,
+      "col:mitigatedCoverageBp": 8950,
+      "col:residualRiskBp": 1050,
       "col:targetScenarioIds": ["SCN-IOTA", "SCN-RHO", "SCN-BETA", "SCN-PI"],
       "col:targetBiomeIds": ["BIOME-04", "BIOME-05", "BIOME-06", "BIOME-11"]
     },
@@ -45,24 +45,24 @@
       "col:severityBp": 9000,
       "col:mitigatedCoverageBp": 9250,
       "col:residualRiskBp": 750,
-      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO", "SCN-UPSILON"],
+      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO", "SCN-UPSILON", "SCN-ZERO"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-11", "BIOME-12"]
     },
     {
       "col:critiqueId": "RT-TECH-04",
       "col:falsificationTestId": "FT-TECH-04",
       "col:severityBp": 9400,
-      "col:mitigatedCoverageBp": 8800,
-      "col:residualRiskBp": 1200,
-      "col:targetScenarioIds": ["SCN-RHO", "SCN-BETA", "SCN-THETA", "SCN-PI"],
+      "col:mitigatedCoverageBp": 9050,
+      "col:residualRiskBp": 950,
+      "col:targetScenarioIds": ["SCN-RHO", "SCN-BETA", "SCN-THETA", "SCN-PI", "SCN-PSI", "SCN-ZETA"],
       "col:targetBiomeIds": ["BIOME-01", "BIOME-04", "BIOME-10"]
     },
     {
       "col:critiqueId": "RT-TECH-05",
       "col:falsificationTestId": "FT-TECH-05",
       "col:severityBp": 9500,
-      "col:mitigatedCoverageBp": 8200,
-      "col:residualRiskBp": 1800,
+      "col:mitigatedCoverageBp": 8550,
+      "col:residualRiskBp": 1450,
       "col:targetScenarioIds": ["SCN-UPSILON", "SCN-CHI", "SCN-ZETA", "SCN-ETA"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-10", "BIOME-11"]
     },
@@ -70,13 +70,13 @@
       "col:critiqueId": "RT-TECH-06",
       "col:falsificationTestId": "FT-TECH-06",
       "col:severityBp": 8900,
-      "col:mitigatedCoverageBp": 8500,
-      "col:residualRiskBp": 1500,
-      "col:targetScenarioIds": ["SCN-ZERO", "SCN-TAU", "SCN-SIGMA", "SCN-LAMBDA"],
+      "col:mitigatedCoverageBp": 8650,
+      "col:residualRiskBp": 1350,
+      "col:targetScenarioIds": ["SCN-ZERO", "SCN-TAU", "SCN-SIGMA", "SCN-LAMBDA", "SCN-ZETA"],
       "col:targetBiomeIds": ["BIOME-01", "BIOME-02", "BIOME-03", "BIOME-10"]
     }
   ],
-  "col:dossierCid": "urn:cid:bafkreiredteam04technicalsecuritysystemsv35"
+  "col:dossierCid": "urn:cid:bafkreiredteam04technicalsecuritysystemsv36"
 }
 ```
 
@@ -91,7 +91,7 @@
   1. **Cross-Boundary Conservation Closure (`Valuenomics` + `Beta`):** Critical flows never trust a single probe; upstream/downstream boundary meters must satisfy integer mass/energy conservation (`\Phi_{in} - \Phi_{out}` net balance), flagging single-sensor spoofing or pipe bypass immediately.
   2. **`<= 50 bp` Calibration Drift Watch & Hardware Fault Quarantine (`Iota` + `Rho`):** `/l6/iota/epistemic-bench-console` enforces `300`-year SI calibration checks (`<= 50 bp` drift threshold) while `Rho` automatically quarantines sensors showing physically impossible step-changes or impedance drift (`B07-02`).
   3. **Randomized `k >= 3` Human & Guild Spot Audits (`Pi` + `Gamma` + `Eta`):** High-stakes claims (grain moisture `<= 1,200 bp`, `HPLC` `>= 9,950 bp`, weir flow `>= 8,000 bp`) require periodic unannounced physical cross-checks by `k >= 3` rotating guild peers—pairing math with human eyes and mechanical dipsticks.
-* **Residual Risk & Honest Boundary (`1,300 bp`):** If an entire isolated small node colludes unanimously to forge its own internal meters, local telemetry can lie until cross-biome physical transfers (`Beta`/`Gamma` custody handoffs) or downstream watershed gauges expose the deficit.
+* **Residual Risk & Honest Boundary (`1,050 bp`, improved from `1,300 bp` in `v3.6`):** `v3.6` ***Episteme*** (`/l6/iota/episteme`) adds cross-border `N >= 3` independent multi-watershed scientific replication & cross-calibration, exposing even whole-node internal meter collusion at watershed boundaries; short-window localized physical spoofing before cross-boundary audits remains an honest `1,050 bp` boundary.
 * **Executable Falsification Test (`FT-TECH-01`):** Inject (a) a spoofed single flow-sensor spike (`+500%`) violating upstream/downstream mass balance, and (b) a gradual `80 bp` calibration drift exceeding `Iota`'s `50 bp` ceiling. **Pass condition:** Conservation guard rejects (a) with `ERR_SENSOR_CONSERVATION_MISMATCH` (`0` tokens minted) and `Iota`/`Rho` quarantines (b) with `ERR_CALIBRATION_DRIFT_EXCEEDED` pending physical `k >= 3` re-zeroing.
 
 ---
@@ -125,7 +125,7 @@
 * **`v3.5` Architectural Counter-Proof:**
   1. **Physical-World Anti-Sybil & `<= 72 h` Key Rollover (`Tau` + `Kappa` + `Pi`):** Steward credentials (`N_s`) require in-person *Waystation* onboarding and `3-of-3` peer attestation (`Kappa`)—making remote Sybil floods impossible. Compromised or lost keys rotate cleanly inside `<= 72 h` (`Pi`) via social/threshold quorum recovery (`N_s > R_i(t) + 2`).
   2. **Hardware Isolation Over Software Trust (`Rho` + `Beta` + `Theta`):** Software NEVER has direct write authority over lethal physical actuators: **`VLAN 40` unidirectional optical data diodes (`Rho`/`Beta`)** isolate telemetry from control buses, backed by `< 5 ms` physical Red-Lever disconnects (`Beta`) and hard-wired `<= 250 ms` dead-man pour gates (`Theta`).
-* **Residual Risk & Honest Boundary (`1,200 bp`):** An insider standing physically in a workshop with a sledgehammer or wrench can still damage unguarded machinery before peers intervene; physical lockout-tagout and `k >= 2` buddy rules on hazardous equipment remain indispensable.
+* **Residual Risk & Honest Boundary (`950 bp`, improved from `1,200 bp` in `v3.6`):** `v3.6` ***Peaceway*** enforces `singleJurisdictionContagionFirewallVerified` (`0` cross-node DIDs in `VLAN 40`, `<= 60 s` failover) so a physically seized or totally compromised node cannot pivot laterally across `R3`–`R6`, while `Zeta v3.6` cleanly separates mechanical brass digital cut-offs from L2 door locks. On-site physical hardware vandalism before peers intervene remains an honest `950 bp` boundary.
 * **Executable Falsification Test (`FT-TECH-04`):** Execute (a) a `50`-identity remote Sybil ballot injection, (b) a network packet attempting to command a `Theta` furnace pour across the `VLAN 40` diode, and (c) simultaneous compromise of `1` steward key. **Pass condition:** (a) yields `0` valid steward votes (`ERR_SYBIL_ATTESTATION_MISSING`); (b) is physically blocked (`0` packets traverse optical diode); (c) completes key revocation and quorum recovery in `<= 72 h` with `0` asset loss.
 
 ---
@@ -137,7 +137,7 @@
   1. **`< 16 ms` Islanding & Hard `>= 3,000–4,000 bp` Lifeline Battery Floors (`Upsilon` *Refuge*):** `/l6/upsilon/refuge-blackstart-console` sheds non-essential loads automatically before lifeline reserves (`Chi` vaccine cold-chain, water sterilization, `Zero` radios, emergency heat/elevator in `BIOME-01`) can ever be touched, using staged soft-start sequencing to prevent inrush inverter trips.
   2. **Biome-Specific Compound Armor (`BIOME-07`..`11`):** `6,000 mm` guided flood pontoons (`BIOME-07`), `365`-day evaporation-free sand dams (`BIOME-08`), `DWHR` + insulated wood-gas CHP for `90`-day winter solar troughs (`BIOME-10`/`11`), and `90`-day hermetic grain larders (`Gamma`) absorb multi-week isolation natively.
   3. **`6-Hour` Mobile Mutual-Aid Caravans (`BIOME-09`):** Staged every `150 km`, electric `BIOME-09` relief trailers (`140 kWh` LFP black-start, UV water skids, `-30 °C` *Kigumi* pods) reinforce hit nodes rapidly.
-* **Residual Risk & Honest Boundary (`1,800 bp`):** Extreme compound century-scale catastrophes (e.g., magnitude `9.0` quake + simultaneous megafire + multi-week freeze) can still physically destroy any fixed site; survival then hinges on pre-rehearsed evacuation corridors and peered Safe-Harbor towns (`Tau`/`BIOME-09`).
+* **Residual Risk & Honest Boundary (`1,450 bp`, improved from `1,800 bp` in `v3.6` — #3 highest risk):** `v3.6` ***Harborline*** (`/l6/upsilon/harborline`) adds Zero-LLM `< 500 ms` cross-border disaster & clinical cold-chain surge corridors, reciprocal regional evacuation/black-start relays, and statutory civil-protection interoperability across `R3`–`R6`. Under our **Two-Axis Harm-Reduction Doctrine**, extreme century-scale compound catastrophes (e.g., magnitude `9.0` quake + simultaneous megafire/freeze) can still physically destroy any fixed site; survival then hinges on saving lives via pre-rehearsed evacuation corridors and peered Safe-Harbor towns (`Tau`/`BIOME-09`).
 * **Executable Falsification Test (`FT-TECH-05`):** Simulate a `21`-day compound shock (`0` external grid, `0` road delivery, `248,150 mK` / `-25 °C` ambient, `10%` solar yield) against `BIOME-10` and `BIOME-11` profiles. **Pass condition:** `< 16 ms` islanding succeeds with `0` inverter trip, non-essential loads shed automatically at `4,000 bp` SoC, `Chi` cold-chain holds `[275,150, 281,150] mK` for `100%` of `504 h`, and indoor refuge suites remain `>= 291,150 mK` (`18 °C`).
 
 ---
@@ -149,5 +149,5 @@
   1. **Specification Depth Underneath, Radical Simplicity on Top (`Zero` *Threshold* + `Oasis`):** Nobody reads `HTTP/3` or `IEEE 802.11` specs to text a friend; JSON-LD/SHACL contracts exist solely so developers and auditors guarantee safety invariants *under the hood*. Day-to-day neighbors see physical pantry shelves, wooden chore pegs, 2-button depot totems, and plain-language paper *Seed Kit* checklists.
   2. **Asymmetric Effort (`Oasis` 5-Friend Start):** Out of `5` founding friends (`Scenario Zero`), `3–4` can live cleanly as zero-screen passive participants while only `1` curious steward runs the silent `<= 12 W` home node—scaling participation gently as trust grows (`Threshold`).
   3. **Zero Notification Traps (`Sigma` *Steady Light*):** The stack bans infinite feeds, engagement streaks, and mandatory smartphone apps (`smartphonePermanentStorageForbidden == true`), actively *reducing* daily screen burden compared to legacy gig/condo apps.
-* **Residual Risk & Honest Boundary (`1,500 bp`):** If Phase 3 software builders ignore calm UX discipline and ship developer-centric consoles, communities will rightfully ditch the software for clipboards; usability testing with non-technical elders and busy parents is mandatory before any release.
+* **Residual Risk & Honest Boundary (`1,350 bp`, improved from `1,500 bp` in `v3.6`):** `Zeta v3.6` eliminates casual guest Wi-Fi/access friction via RFID guest drives with clean migration rituals, and ***Joy of Creating*** reinforces calm zero-scoring local UX. Still, if Phase 3 builders ship developer-centric consoles instead of calm interfaces tested with non-technical elders and busy parents, communities will rightfully ditch the software for clipboards (`1,350 bp` honest boundary).
 * **Executable Falsification Test (`FT-TECH-06`):** Run a usability & screen-budget audit across all `25` daily resident workflows (`Gamma` dinner, `Beta` bike borrow, `Alpha` tool check-out, `Delta` drop-off, `Phi` elder check-in). **Pass condition:** `100%` of routine resident tasks complete in `<= 2` physical taps/paper marks (`0` required smartphone installation, `0` exposed JSON-LD/URI syntax, `<= 5 min/week` median resident interface time).

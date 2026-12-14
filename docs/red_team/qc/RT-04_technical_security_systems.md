@@ -1,4 +1,4 @@
-# Dossier Red-Team 4 : Critiques techniques, de sécurité et d'ingénierie systèmes (`RT-TECH-01`..`06`, `v3.5`)
+# Dossier Red-Team 4 : Critiques techniques, de sécurité et d'ingénierie systèmes (`RT-TECH-01`..`06`, Réaudit `v3.6`)
 
 * **Catalogue et verdicts :** [docs/red_team/qc/README.md](./README.md) · **Scénarios :** [03_SCENARIOS.md](../../03_SCENARIOS.md) · **Biomes :** [docs/biomes/qc/README.md](../../biomes/qc/README.md)
 * **Langues :** [EN (Canonique)](../RT-04_technical_security_systems.md) · [🇧🇷 PT-BR](../bra/RT-04_technical_security_systems.md) · **🇨🇦 FR-CA**
@@ -15,7 +15,7 @@
     "col": "https://w3id.org/collective/v1/",
     "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
-  "@id": "urn:collective:red-team:dossier-04-technical-security-systems:v35",
+  "@id": "urn:collective:red-team:dossier-04-technical-security-systems:v36",
   "@type": "col:RedTeamDossierV50",
   "col:dossierId": "RT-DOSSIER-04",
   "col:domain": "TECHNICAL_SECURITY_AND_SYSTEMS",
@@ -25,8 +25,8 @@
       "col:critiqueId": "RT-TECH-01",
       "col:falsificationTestId": "FT-TECH-01",
       "col:severityBp": 9100,
-      "col:mitigatedCoverageBp": 8700,
-      "col:residualRiskBp": 1300,
+      "col:mitigatedCoverageBp": 8950,
+      "col:residualRiskBp": 1050,
       "col:targetScenarioIds": ["SCN-IOTA", "SCN-RHO", "SCN-BETA", "SCN-PI"],
       "col:targetBiomeIds": ["BIOME-04", "BIOME-05", "BIOME-06", "BIOME-11"]
     },
@@ -45,24 +45,24 @@
       "col:severityBp": 9000,
       "col:mitigatedCoverageBp": 9250,
       "col:residualRiskBp": 750,
-      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO", "SCN-UPSILON"],
+      "col:targetScenarioIds": ["SCN-ALPHA", "SCN-BETA", "SCN-MU", "SCN-THETA", "SCN-IOTA", "SCN-KAPPA", "SCN-RHO", "SCN-UPSILON", "SCN-ZERO"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-11", "BIOME-12"]
     },
     {
       "col:critiqueId": "RT-TECH-04",
       "col:falsificationTestId": "FT-TECH-04",
       "col:severityBp": 9400,
-      "col:mitigatedCoverageBp": 8800,
-      "col:residualRiskBp": 1200,
-      "col:targetScenarioIds": ["SCN-RHO", "SCN-BETA", "SCN-THETA", "SCN-PI"],
+      "col:mitigatedCoverageBp": 9050,
+      "col:residualRiskBp": 950,
+      "col:targetScenarioIds": ["SCN-RHO", "SCN-BETA", "SCN-THETA", "SCN-PI", "SCN-PSI", "SCN-ZETA"],
       "col:targetBiomeIds": ["BIOME-01", "BIOME-04", "BIOME-10"]
     },
     {
       "col:critiqueId": "RT-TECH-05",
       "col:falsificationTestId": "FT-TECH-05",
       "col:severityBp": 9500,
-      "col:mitigatedCoverageBp": 8200,
-      "col:residualRiskBp": 1800,
+      "col:mitigatedCoverageBp": 8550,
+      "col:residualRiskBp": 1450,
       "col:targetScenarioIds": ["SCN-UPSILON", "SCN-CHI", "SCN-ZETA", "SCN-ETA"],
       "col:targetBiomeIds": ["BIOME-07", "BIOME-08", "BIOME-09", "BIOME-10", "BIOME-11"]
     },
@@ -70,13 +70,13 @@
       "col:critiqueId": "RT-TECH-06",
       "col:falsificationTestId": "FT-TECH-06",
       "col:severityBp": 8900,
-      "col:mitigatedCoverageBp": 8500,
-      "col:residualRiskBp": 1500,
-      "col:targetScenarioIds": ["SCN-ZERO", "SCN-TAU", "SCN-SIGMA", "SCN-LAMBDA"],
+      "col:mitigatedCoverageBp": 8650,
+      "col:residualRiskBp": 1350,
+      "col:targetScenarioIds": ["SCN-ZERO", "SCN-TAU", "SCN-SIGMA", "SCN-LAMBDA", "SCN-ZETA"],
       "col:targetBiomeIds": ["BIOME-01", "BIOME-02", "BIOME-03", "BIOME-10"]
     }
   ],
-  "col:dossierCid": "urn:cid:bafkreiredteam04technicalsecuritysystemsv35"
+  "col:dossierCid": "urn:cid:bafkreiredteam04technicalsecuritysystemsv36"
 }
 ```
 
@@ -91,7 +91,7 @@
   1. **Fermeture par conservation aux frontières (`Valuenomics` + `Beta`) :** Les flux critiques ne se fient jamais à une sonde isolée ; les compteurs amont et aval doivent satisfaire la conservation entière masse/énergie (`\Phi_{in} - \Phi_{out}`), démasquant immédiatement tout détournement.
   2. **Veille de dérive `<= 50 bp` et quarantaine matérielle (`Iota` + `Rho`) :** `/l6/iota/epistemic-bench-console` impose l'étalonnage SI `300` ans (`<= 50 bp` max), tandis que `Rho` place en quarantaine les capteurs présentant des sauts physiquement impossibles ou une dérive saline (`B07-02`).
   3. **Contrôles physiques aléatoires `k >= 3` (`Pi` + `Gamma` + `Eta`) :** Les mesures critiques (humidité céréalière `<= 1 200 bp`, pureté `HPLC` `>= 9 950 bp`, débit `>= 8 000 bp`) subissent des vérifications physiques inopinées par `k >= 3` pairs de guilde — alliant calcul, regard humain et jauges mécaniques.
-* **Risque résiduel et limite honnête (`1 300 bp`) :** Si un micro-nœud isolé entier s'entend à l'unanimité pour truquer ses compteurs internes, la fraude tient jusqu'à ce que les transferts matériels inter-biomes (`Beta`/`Gamma`) ou les jauges en aval révèlent le manque.
+* **Risque résiduel et limite honnête (`1 050 bp`, abaissé de `1 300 bp` en `v3.6`) :** `v3.6` ***Épistémè*** (`/l6/iota/episteme`) ajoute la réplication scientifique `N >= 3` inter-bassins et l'étalonnage croisé, démasquant même la collusion interne aux frontières ; la falsification physique de courte durée reste à `1 050 bp`.
 * **Test de falsification exécutable (`FT-TECH-01`) :** Injecter (a) un pic falsifié `+500 %` sur un débitmètre violant le bilan de masse amont/aval, et (b) une dérive progressive de `80 bp` dépassant le plafond `50 bp` d'`Iota`. **Critère de réussite :** Le garde de conservation rejette (a) avec `ERR_SENSOR_CONSERVATION_MISMATCH` (`0` jeton émis) et `Iota`/`Rho` isole (b) avec `ERR_CALIBRATION_DRIFT_EXCEEDED` en attendant un réétalonnage physique `k >= 3`.
 
 ---
@@ -125,7 +125,7 @@
 * **Contre-preuve architecturale `v3.5` :**
   1. **Anti-Sybil présentiel et rotation de clés `<= 72 h` (`Tau` + `Kappa` + `Pi`) :** Les titres de gardien (`N_s`) exigent un accueil en personne *Passerelle* et une attestation `3-sur-3` (`Kappa`) — rendant les attaques Sybil distantes impossibles. Les clés perdues ou compromises tournent proprement en `<= 72 h` (`Pi`) par récupération sociale de quorum (`N_s > R_i(t) + 2`).
   2. **Isolement matériel supérieur au logiciel (`Rho` + `Beta` + `Theta`) :** Le logiciel n'a JAMAIS d'accès direct en écriture sur un actionneur létal : des **diodes optiques unidirectionnelles `VLAN 40` (`Rho`/`Beta`)** séparent télémétrie et commande, doublées de leviers rouges mécaniques `< 5 ms` (`Beta`) et de verrous physiques homme-mort `<= 250 ms` en fonderie (`Theta`).
-* **Risque résiduel et limite honnête (`1 200 bp`) :** Un saboteur présent physiquement dans un atelier avec une masse peut encore endommager une machine non verrouillée avant intervention ; cadenassage physique et règle du binôme (`k >= 2`) sur machines dangereuses restent indispensables.
+* **Risque résiduel et limite honnête (`950 bp`, abaissé de `1 200 bp` en `v3.6`) :** `v3.6` ***Voie de Paix*** impose le coupe-feu de contagion (`0` DID inter-nœuds sur `VLAN 40`, bascule `<= 60 s`) empêchant tout pivot latéral depuis un nœud saisi, et `Zêta v3.6` dissocie la coupure numérique mécanique de la serrure L2. Le vandalisme physique sur place demeure à `950 bp`.
 * **Test de falsification exécutable (`FT-TECH-04`) :** Exécuter (a) une injection distante de `50` identités Sybil, (b) un paquet réseau tentant de commander une coulée `Theta` à travers la diode `VLAN 40`, et (c) la compromission de `1` clé de gardien. **Critère de réussite :** (a) produit `0` voix valide (`ERR_SYBIL_ATTESTATION_MISSING`) ; (b) est bloqué physiquement (`0` paquet franchit la diode optique) ; (c) complète révocation et rétablissement en `<= 72 h` avec `0` perte d'actif.
 
 ---
@@ -137,7 +137,7 @@
   1. **Îlotage `< 16 ms` et planchers vitaux `>= 3 000–4 000 bp` (`Upsilon` *Refuge*) :** `/l6/upsilon/refuge-blackstart-console` déleste automatiquement les charges non essentielles avant d'entamer la réserve vitale (chaîne du froid `Chi`, eau potable, radios `Zero`, chauffage/ascenseur de secours dans `BIOME-01`), avec séquençage progressif évitant les pics d'appel.
   2. **Blindage composé par biome (`BIOME-07`..`11`) :** Pontons guidés `6 000 mm` (`BIOME-07`), barrages souterrains `365` jours (`BIOME-08`), `DWHR` + cogénération bois pour les creux solaires hivernaux de `90` jours (`BIOME-10`/`11`) et réserves hermétiques `90` jours (`Gamma`) absorbent plusieurs semaines d'isolement.
   3. **Caravanes mobiles en `6 heures` (`BIOME-09`) :** Postées tous les `150 km`, les remorques électriques `BIOME-09` (`140 kWh` LFP, skids UV, capsules *Kigumi* `-30 °C`) renforcent rapidement les nœuds touchés.
-* **Risque résiduel et limite honnête (`1 800 bp`) :** Des catastrophes centennales composées extrêmes (séisme magnitude `9,0` + mégafeu + gel prolongé) peuvent encore détruire un site fixe ; la survie repose alors sur les corridors d'évacuation répétés et les villes refuges pairées (`Tau`/`BIOME-09`).
+* **Risque résiduel et limite honnête (`1 450 bp`, abaissé de `1 800 bp` en `v3.6` — #3 risque le plus élevé) :** `v3.6` ***Ligne de Havre*** (`/l6/upsilon/harborline`) déploie des corridors transfrontaliers Zéro-LLM `< 500 ms` de catastrophe et de chaîne du froid clinique arrimés à la sécurité civile (`RLRQ c. S-2.3`) sur `R3`–`R6`. Sous notre **Doctrine de réduction des méfaits en deux axes**, des catastrophes centennales extrêmes peuvent toujours détruire un site fixe ; la survie repose alors sur l'évacuation des personnes vers les villes refuges pairées (`Tau`/`BIOME-09`).
 * **Test de falsification exécutable (`FT-TECH-05`) :** Simuler un choc composé de `21` jours (`0` réseau externe, `0` livraison routière, `248 150 mK` / `-25 °C`, `10 %` de rendement solaire) sur les profils `BIOME-10` et `BIOME-11`. **Critère de réussite :** Îlotage `< 16 ms` sans déclenchement d'onduleur, délestage automatique à `4 000 bp` SoC, chaîne du froid `Chi` tenue dans `[275 150, 281 150] mK` sur `100 %` des `504 h` et suites refuge `>= 291 150 mK` (`18 °C`).
 
 ---
@@ -149,5 +149,5 @@
   1. **Profondeur sous le capot, simplicité radicale en surface (`Zero` *Seuil* + `Oasis`) :** Personne ne lit les RFC `TCP/IP` pour appeler sa mère ; les contrats JSON-LD/SHACL ne servent qu'aux développeurs et auditeurs pour verrouiller la sûreté *en coulisses*. Au quotidien, les résidents interagissent avec des étagères réelles, des fiches en bois, des bornes à 2 boutons et les cartes papier de la *Trousse Semence*.
   2. **Effort asymétrique (Départ à 5 amis d'`Oasis`) :** Sur `5` amis fondateurs (`Scénario Zero`), `3–4` vivent en participants sans écran pendant qu'un seul gardien curieux maintient le nœud silencieux `<= 12 W` — la participation grandissant doucement (*Seuil*).
   3. **Zéro piège de notification (`Sigma` *Lumière Constante*) :** La pile bannit fils infinis, séries addictives et applications mobiles obligatoires (`smartphonePermanentStorageForbidden == true`), *réduisant* le temps d'écran face aux applis commerciales.
-* **Risque résiduel et limite honnête (`1 500 bp`) :** Si les développeurs de Phase 3 oublient le minimalisme d'interface et livrent des tableaux encombrés, les collectivités auront raison de revenir au presse-papiers ; les tests d'ergonomie auprès d'aînés et de parents occupés sont impératifs avant toute mise en service.
+* **Risque résiduel et limite honnête (`1 350 bp`, abaissé de `1 500 bp` en `v3.6`) :** `Zêta v3.6` supprime la friction d'accès invité par clés RFID à migration propre et ***Joie de Créer*** renforce une ergonomie calme sans score ; les tests d'ergonomie en Phase 3 avec aînés et parents occupés restent néanmoins impératifs (`1 350 bp`).
 * **Test de falsification exécutable (`FT-TECH-06`) :** Auditer l'ergonomie et le budget d'écran sur les `25` flux quotidiens (`Gamma`, `Beta`, `Alpha`, `Delta`, `Phi`). **Critère de réussite :** `100 %` des gestes courants s'accomplissent en `<= 2` pressions physiques ou coches papier (`0` installation smartphone obligatoire, `0` syntaxe JSON-LD/URI exposée, temps médian d'interface `<= 5 min/semaine`).
