@@ -47,6 +47,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_red_team_dossier_v50,
     validate_techne_production_guild_and_l7_labor,
     validate_temenos_conscience_firebreaks,
+    validate_wellcraft_preventive_wellness_and_inner_eye,
     validate_xenia_cross_border_five_arteries,
     verify_chi_hplc_batch,
     verify_delta_holder_pasteurization,
@@ -1671,6 +1672,82 @@ class TestChiIotaAlphaThetaKappaTauPhiV36MateriaMedica(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_materia_medica_open_health_emancipation("MED_2_BIOREGIONAL_CGMP_PHARMA_AND_BIOLOGICS", False, True, 9965, 250, True, True, True, False, False, True, True, 3, 0, True, True)
         self.assertEqual(c4.exception.code, "ERR_MATERIA_MEDICA_CHI_TAU_PHI_PRIVACY_TRIAD_BREACH")
+
+
+class TestChiIotaGammaLambdaTauV36Wellcraft(unittest.TestCase):
+    """Executable tests for Scenario Chi v3.6 Wellcraft (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`)."""
+
+    def test_chi_v36_wellcraft_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_chi_wellcraft_v36.jsonld")
+        for rel in [
+            "docs/scenarios/chi_paramedic/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/chi_paramedic/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/chi_paramedic/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            w_blocks = [
+                b for b in blocks if b.get("@type") == "chi:WellcraftPreventiveWellnessAndInnerEyeFrameworkV50"
+            ]
+            self.assertEqual(len(w_blocks), 1, f"Missing Wellcraft ledger in {rel}")
+            validate_against_shacl_shape(w_blocks[0], shape)
+
+    def test_wellcraft_preventive_wellness_and_inner_eye_bridge_passes(self) -> None:
+        out = validate_wellcraft_preventive_wellness_and_inner_eye(
+            epistemic_evidence_tier="EVIDENCE_TIER_1_REPLICATED_CLINICAL",
+            iota_replicated_nodes_n=4,
+            hazardous_pseudoscience_blocked=True,
+            gamma_blinded_nutrition_k_anonymity=5,
+            gamma_personal_health_profile_leak_bytes=0,
+            punitive_calorie_shaming_or_streak_nagging_attempted=False,
+            lambda_body_mind_convivial_practice_bridged=True,
+            wellness_productivity_or_gladiator_ranking_attempted=False,
+            inner_eye_read_only_framework_source_verified=True,
+            inner_eye_write_back_to_lower_layers_attempted=False,
+            voluntary_self_shaped_commitments_only=True,
+            local_first_r0_pocket_drive_custody_verified=True,
+            cloud_wearable_telemetry_bytes=0,
+            smartphone_permanent_storage_attempted=False,
+            right_to_destroy_personal_data_guaranteed=True,
+            existing_chi_iota_gamma_lambda_tau_lenses_preserved=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["lensId"], "LENS-CHI-WELLCRAFT")
+        self.assertEqual(out["gammaPersonalHealthProfileLeakBytes"], 0)
+        self.assertEqual(out["cloudWearableTelemetryBytes"], 0)
+        self.assertEqual(out["domesticCareTokenMinting"], 0)
+
+    def test_wellcraft_blocks_pseudoscience_unreplicated_tier1_and_diet_shaming(self) -> None:
+        # Unreplicated Tier 1 clinical claim (N < 3) or unblocked pseudoscience is rejected
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_1_REPLICATED_CLINICAL", 2, True, 5, 0, False, True, False, True, False, True, True, 0, False, True, True)
+        self.assertEqual(c1.exception.code, "ERR_WELLCRAFT_EPISTEMIC_EVIDENCE_OR_QUACKERY_BREACH")
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_2_TRADITIONAL_SAFE_COMPLEMENT", 0, False, 5, 0, False, True, False, True, False, True, True, 0, False, True, True)
+        self.assertEqual(c2.exception.code, "ERR_WELLCRAFT_EPISTEMIC_EVIDENCE_OR_QUACKERY_BREACH")
+        # Gamma diet-culture shaming or personal health profile leak (> 0 B) is rejected
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_1_REPLICATED_CLINICAL", 3, True, 5, 0, True, True, False, True, False, True, True, 0, False, True, True)
+        self.assertEqual(c3.exception.code, "ERR_WELLCRAFT_NUTRITION_PRIVACY_OR_SHAMING_BREACH")
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_1_REPLICATED_CLINICAL", 3, True, 5, 64, False, True, False, True, False, True, True, 0, False, True, True)
+        self.assertEqual(c4.exception.code, "ERR_WELLCRAFT_NUTRITION_PRIVACY_OR_SHAMING_BREACH")
+
+    def test_wellcraft_enforces_inner_eye_readonly_zero_cloud_wearables_and_r0_sovereignty(self) -> None:
+        # Inner Eye attempting write-back to L3-L5 is hard-banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_1_REPLICATED_CLINICAL", 3, True, 5, 0, False, True, False, True, True, True, True, 0, False, True, True)
+        self.assertEqual(c1.exception.code, "ERR_WELLCRAFT_INNER_EYE_OR_R0_PRIVACY_BREACH")
+        # Cloud wearable sync (> 0 B) or smartphone flash persistence is hard-banned
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_1_REPLICATED_CLINICAL", 3, True, 5, 0, False, True, False, True, False, True, True, 128, False, True, True)
+        self.assertEqual(c2.exception.code, "ERR_WELLCRAFT_INNER_EYE_OR_R0_PRIVACY_BREACH")
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_1_REPLICATED_CLINICAL", 3, True, 5, 0, False, True, False, True, False, True, True, 0, True, True, True)
+        self.assertEqual(c3.exception.code, "ERR_WELLCRAFT_INNER_EYE_OR_R0_PRIVACY_BREACH")
+        # Wellness productivity/gladiator leaderboard monetization is hard-banned
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_1_REPLICATED_CLINICAL", 3, True, 5, 0, False, True, True, True, False, True, True, 0, False, True, True)
+        self.assertEqual(c4.exception.code, "ERR_WELLCRAFT_BODY_MIND_OR_MONETIZATION_BREACH")
 
 
 if __name__ == "__main__":

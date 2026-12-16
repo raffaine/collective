@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-TAU
 
 ---
 
+## `v3.6` (2026-12-16) — ***Wellcraft*** (*Bem-Viver* / *Mieux-Vivre*, `/l6/chi/wellcraft`) Socially Grounded Framework Bridge for ***Inner Eye*** (`Chi` + `Iota` + `Gamma` + `Lambda` + `Tau`)
+* **What Changed:** Added Section 12 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Tau`'s strictly optional, read-only ***Inner Eye*** (`/l6/tau/inner-eye`) to **`Scenario Chi`'s `v3.6` *Wellcraft*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) as the socially grounded framework for gathering audited lifestyle models and matching chosen practices against privacy-sovereign measured `R0` life (`innerEyeWriteBackToLowerLayersForbidden == true`, `cloudWearableTelemetryBytes == 0`, `smartphonePermanentStorageForbidden == true`, `voluntarySelfShapedCommitmentsOnly == true`).
+
+---
+
 ## `v3.6` (2026-12-13) — ***Materia Medica*** (`/l6/chi/materia-medica`) `Chi` + `Tau` + `Phi` Clinical Privacy Triad Co-Link
 * **What Changed:** Added Section 11 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Tau` (*Inner Eye* and *Waystation* preserved intact) directly into **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) so all `MED-1`–`MED-3` diagnostics, Open-MRI scans, and prescriptions write strictly to the member's `LocalFirstR0PersonalPocketDriveV50`, project into *Inner Eye* strictly on voluntary opt-in, and enforce `smartphonePermanentStorageForbidden == true` and `rightToDestroyPersonalDataGuaranteed == true`.
 

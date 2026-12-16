@@ -169,3 +169,31 @@ Opera estritamente em RAM volátil sem disco nas estações clínicas, de MedTec
 | [ ASSINAR QC IOTA ] [ EJETAR DRIVE R0 + ZERAR RAM ] [ IMPRIMIR HL7/FHIR ]    |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 6. Console de Lente `v3.6`: ***Bem-Viver*** — Vitalidade Preventiva e Arcabouço do *Olho Interior* (`/l6/chi/wellcraft`)
+
+Opera estritamente de forma local sobre o `LocalFirstR0PersonalPocketDriveV50` do membro—fornecendo modelos e práticas socialmente fundamentadas ao *Olho Interior* (`Tau`) com zero vestíveis em nuvem, zero sequências punitivas e zero pressão produtivista:
+
+```text
++------------------------------------------------------------------------------+
+| BEM-VIVER (/l6/chi/wellcraft) — VITALIDADE PREVENTIVA & OLHO INTERIOR [v3.6] |
++------------------------------------------------------------------------------+
+| EPISTEMICO (IOTA) : Nivel 1 Replicado (N = 4 Nos) | Bloqueio Quack: ATIVO    |
+| NUTRICAO (GAMA)   : Despensa Local-R0 | Cozinha: k >= 5 (0 B PII)            |
+| CORPO-MENTE (LAM) : Futebol/Capoeira · Alegria de Criar · Folia · Temenos    |
++------------------------------------------------------------------------------+
+| BASE SOCIAL DO OLHO INTERIOR (TAU — SOMENTE LEITURA, 0 ESCRITA EM L3-L5)     |
+|  * Vida Medida (Drive R0): Exames Chi + Sensores Locais Fora de Nuvem        |
+|  * Vitalidade/Equilibrio : Compara Praticas Escolhidas vs Realidade Medida   |
+|  * Compromissos          : 100% Voluntarios (0 Streaks / 0 Culpa Calorica)   |
++------------------------------------------------------------------------------+
+| TRAVAS DE PRIVACIDADE E SOBERANIA                                            |
+|  * Vesteiveis Nuvem: 0 B [OK] | Flash Celular: 0 B [OK] | Taxa: 0 BCC [OK]   |
+|  * Direito de Destruir: GARANTIDO | Lentes Chi/Iota/Gama/Lambda/Tau: INTACTAS|
++------------------------------------------------------------------------------+
+| [ EXPLORAR GUIA IOTA ] [ ENVIAR SINAL CEGO GAMA ] [ ABRIR OLHO INTERIOR ]    |
++------------------------------------------------------------------------------+
+```

@@ -273,3 +273,10 @@ O Aprofundamento de Engenharia `v3.5` conclui os 25 cenários da Pilha Soberana 
 * **Provas Exatas de Governança em Inteiros de 64 Bits (`04_governance_models.md` §4):** Formaliza provas inteiras exatas para reserva de 90 dias (`100 dias >= 90 dias`), piso de refeições abertas `R0_GUEST` (`1.200 bp >= 1.000 bp`), janelas térmicas/umidade e travas constitucionais `SCHEMA_VIOLATION_MEAL_GATEKEEPING_OR_ALLERGEN` e `SCHEMA_VIOLATION_THERMAL_SAFETY_OR_SOIL_MINING` ($N_s > R_i(t) + 2$).
 * **Fluxos Executáveis BPMN 2.0 (`05_bpmn_workflows.md` §6):** Acrescenta `GammaHearthAgroecologyAndLarderLoopProcess` (`col:zeroFloatVerified="true"`) aos fluxos sem ponto flutuante do Gama.
 * **BOM de Hardware Estágio I, Carapaça `MAPAQ`/`CPTAQ` do Quebec e 6 Manuais (`06_layer7_providers_and_apis.md` §3–§5):** Detalha o BOM do painel E-Ink inox, sondas PT1000, silos solares dessecantes, indução `6,0 kW` + trocador de calor de chaminé e tensiômetro Keyline/BSFL; mapeia a carapaça do Quebec (`FR-CA`) com `MAPAQ` (`P-29`), `CPTAQ` (`P-41.1`), `B-3.1`, `C-67.2` e *Loi 25*; e entrega seis manuais de campo (`FOOD-01`–`FOOD-06`).
+
+
+---
+
+## Ponte `v3.6`: ***Bem-Viver*** (*Wellcraft*, `Chi + Iota + Gama + Lambda + Tau`) — Copilar de Provisão Nutricional com Privacidade (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`)
+
+Preservando ***A Despensa***, ***A Cozinha / Padaria*** e ***O Sítio*** 100% intactos (`existingChiIotaGammaLambdaTauLensesPreserved == true`), o `Cenário Gama` fornece o pilar soberano de nutrição de ***Bem-Viver*** (`Cenário Chi` `v3.6`, [chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)): prioridades nutricionais privadas em `R0` resolvem-se localmente na *Despensa* e emitem apenas máscaras `BBS+` de alérgenos e sinais cegos `k >= 5` para a *Cozinha Comum* (`gammaBlindedNutritionKAnonymityMin >= 5`, `gammaPersonalHealthProfileLeakBytes == 0`), banindo cultura de dieta punitiva, rankings corporais e cobrança de sequências (`punitiveCalorieShamingOrStreakNaggingBanned == true`, `domesticCareTokenMinting == 0` no Livro-Contábil).

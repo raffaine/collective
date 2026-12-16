@@ -511,3 +511,42 @@ Coordena diagnósticos `MED-1` (MedTech/RM Halbach aberta), lotes `MED-2` `cGMP`
 ```
 
 > **Leitura Determinística — ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`):** Lote biorregional `MED-2` `cGMP` (`9.965 bp` `HPLC`/`GC-MS`, `250 mEU/mL` endotoxina, liberação dupla independente `Iota`, pirólise `Mu 99`) pareado a MedTech/RM Halbach aberta `MED-1` e à **Tríade de Privacidade `Chi` + `Tau` + `Fi`** (`0` custódia clínica, `0 B` flash em smartphone, `R0` sem câmeras + `DMA` honrada, farmacovigilância `k >= 5` / `0 B` PII, `0` tokens de cuidado; ponte terciária *SUS*/*RAMQ* `HL7/FHIR` intacta).
+
+
+---
+
+## 6. Intenção `v3.6` ***Bem-Viver*** (*Wellcraft*) — Vitalidade Preventiva, Corpo-Mente e *Olho Interior* (`WellcraftPreventiveWellnessAndInnerEyeIntent`)
+
+Conecta fisiologia preventiva `Chi`, letramento em níveis de evidência `Iota`, provisão nutricional cega `k >= 5` no `Gama`, práticas conviviais corpo-mente `Lambda` e a bússola opcional somente-leitura *Olho Interior* (`Tau`) sobre o drive `R0` do membro:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:intent:wellcraft-vitality-inner-eye-001",
+  "@type": "chi:WellcraftPreventiveWellnessAndInnerEyeIntent",
+  "chi:lensId": "LENS-CHI-WELLCRAFT",
+  "chi:consoleRoute": "/l6/chi/wellcraft",
+  "chi:epistemicEvidenceTier": "EVIDENCE_TIER_1_REPLICATED_CLINICAL",
+  "chi:iotaReplicatedNodesMinN": 4,
+  "chi:hazardousPseudoscienceBlocked": true,
+  "chi:gammaBlindedNutritionKAnonymityMin": 5,
+  "chi:gammaPersonalHealthProfileLeakBytes": 0,
+  "chi:punitiveCalorieShamingOrStreakNaggingBanned": true,
+  "chi:lambdaBodyMindConvivialPracticeBridged": true,
+  "chi:wellnessProductivityOrGladiatorRankingBanned": true,
+  "chi:innerEyeReadOnlyFrameworkSourceVerified": true,
+  "chi:innerEyeWriteBackToLowerLayersForbidden": true,
+  "chi:voluntarySelfShapedCommitmentsOnly": true,
+  "chi:localFirstR0PocketDriveCustodyVerified": true,
+  "chi:cloudWearableTelemetryBytes": 0,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:existingChiIotaGammaLambdaTauLensesPreserved": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```
+
+> **Leitura Determinística — ***Bem-Viver*** (`LENS-CHI-WELLCRAFT`):** Evidência Nível 1 (`Iota` `N = 4` nós replicados, pseudociência perigosa bloqueada), provisão nutricional cega `Gama` (`k >= 5`, `0 B` de perfil pessoal vazado, zero vergonha calórica), práticas conviviais corpo-mente `Lambda` (zero rankings/monetização) e fonte somente-leitura de modelos para o *Olho Interior* (`Tau` — `0` escrita em `L3`–`L5`, compromissos voluntários comparados à realidade medida em drive `R0`, `0 B` de vestíveis em nuvem, `0 B` em flash celular, Direito de Destruir e `0` fichas de cuidado).

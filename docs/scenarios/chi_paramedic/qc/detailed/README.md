@@ -56,3 +56,15 @@ Pour garantir que l'intervention clinique d'urgence et la confidentialité des d
 * **Gouvernance et preuves entières (`04` §6) :** Formalise la séparation `Iota`, la pharmacovigilance `k >= 5` / `0 B` PII et l'effacement RAM `Chi`/`Tau`/`Phi` dans le Grand Livre Thermodynamique.
 * **BPMN 2.0 exécutable (`05` §8) :** Ajoute `ChiMateriaMedicaOpenPharmaAndPrivacyProcess` (`col:zeroFloatVerified="true"`).
 * **Guides (`06` §7) :** Ajoute `MED-08`–`MED-10` couvrant la mise en service MedTech/IRM `MED-1`, la libération `cGMP` `MED-2` + pyrolyse `Mu 99` et l'escalade tertiaire *RAMQ*/*SUS* sous la triade `Chi`/`Tau`/`Phi`.
+
+
+---
+
+## 4. Extension de Lentille `v3.6` : ***Mieux-Vivre*** (*Wellcraft*, `LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`) — Mieux-être préventif global et socle social de *L'Œil Intérieur* (`Chi` + `Iota` + `Gamma` + `Lambda` + `Tau`)
+
+* **Ontologies et SHACL en monde fermé (`01` §8) :** Ajoute `WellcraftPreventiveWellnessAndInnerEyeFrameworkV50` et `chi:shape.wellcraft_preventive_wellness_and_inner_eye.v36` ([`shacl_chi_wellcraft_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) verrouillant les paliers de preuve `Iota` (`N >= 3` pour le palier clinique, pseudoscience dangereuse bloquée), la provision nutritionnelle aveugle `Gamma` (`k >= 5`, `0 B` de fuite, zéro culpabilisation calorique), les pratiques conviviales corps-esprit `Lambda` (zéro classement/monétisation), la source en lecture seule pour *L'Œil Intérieur* (`Tau`, `0` écriture `L3`–`L5`, engagements volontaires), la garde sur clé `R0`, `0 B` d'objets connectés vers le nuage, `0 B` flash mobile, Droit de détruire (*Loi 25*) et `domesticCareTokenMinting == 0` au Grand Livre Thermodynamique.
+* **Intention sémantique (`02` §6) :** Ajoute `WellcraftPreventiveWellnessAndInnerEyeIntent` (`@vocab: null`, zéro flottant).
+* **Console Wireframe (`03` §6) :** Ajoute `/l6/chi/wellcraft` — Console ***Mieux-Vivre*** de vitalité préventive, nutrition, corps-esprit et *L'Œil Intérieur*.
+* **Gouvernance et preuves entières (`04` §7) :** Formalise le filtrage `N >= 3` des preuves cliniques, la confidentialité nutritionnelle `k >= 5` / `0 B` et l'étanchéité lecture seule de *L'Œil Intérieur*.
+* **BPMN 2.0 exécutable (`05` §9) :** Ajoute `ChiWellcraftPreventiveWellnessAndInnerEyeProcess` (`col:zeroFloatVerified="true"`).
+* **Guides opératoires (`06` §7) :** Ajoute `MED-11`–`MED-12` couvrant les cercles préventifs à paliers de preuve et l'alignement souverain de *L'Œil Intérieur* sur clé `R0`.

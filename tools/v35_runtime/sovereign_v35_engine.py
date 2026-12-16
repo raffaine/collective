@@ -2002,6 +2002,98 @@ def validate_materia_medica_open_health_emancipation(
     }
 
 
+def validate_wellcraft_preventive_wellness_and_inner_eye(
+    epistemic_evidence_tier: str,
+    iota_replicated_nodes_n: int,
+    hazardous_pseudoscience_blocked: bool,
+    gamma_blinded_nutrition_k_anonymity: int,
+    gamma_personal_health_profile_leak_bytes: int,
+    punitive_calorie_shaming_or_streak_nagging_attempted: bool,
+    lambda_body_mind_convivial_practice_bridged: bool,
+    wellness_productivity_or_gladiator_ranking_attempted: bool,
+    inner_eye_read_only_framework_source_verified: bool,
+    inner_eye_write_back_to_lower_layers_attempted: bool,
+    voluntary_self_shaped_commitments_only: bool,
+    local_first_r0_pocket_drive_custody_verified: bool,
+    cloud_wearable_telemetry_bytes: int,
+    smartphone_permanent_storage_attempted: bool,
+    right_to_destroy_personal_data_guaranteed: bool,
+    existing_chi_iota_gamma_lambda_tau_lenses_preserved: bool,
+    domestic_care_token_minting: int = 0,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Chi + Iota + Gamma + Lambda + Tau Wellcraft
+    (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`):
+    - Anchors preventive whole-person vitality on Chi, bridging Iota (evidence-tiered health
+      literacy & anti-quackery), Gamma (blinded k>=5 nutritional provision with 0 diet-culture
+      shaming), and Lambda (convivial sports, expressive arts, Revel play, Temenos stillness).
+    - Serves as the socially grounded model & practice framework for Tau's strictly optional,
+      R0-private Inner Eye (`innerEyeReadOnlyFrameworkSourceVerified == true`, 0 write-back
+      to L3-L5, voluntary self-shaped commitments matched against privacy-sovereign measured life).
+    - Enforces hard R0 pocket-drive custody, 0 B cloud wearable telemetry, 0 smartphone flash
+      persistence, unilateral Right-to-Destroy, and 0 BCC billing.
+    """
+    valid_tiers = {
+        "EVIDENCE_TIER_1_REPLICATED_CLINICAL",
+        "EVIDENCE_TIER_2_TRADITIONAL_SAFE_COMPLEMENT",
+        "EVIDENCE_TIER_3_PERSONAL_EXPLORATION_UNPROVEN",
+    }
+    if epistemic_evidence_tier not in valid_tiers:
+        raise SovereignInvariantError(
+            "ERR_WELLCRAFT_EPISTEMIC_EVIDENCE_OR_QUACKERY_BREACH", epistemic_evidence_tier
+        )
+
+    for name, val in [
+        ("iota_replicated_nodes_n", iota_replicated_nodes_n),
+        ("gamma_blinded_nutrition_k_anonymity", gamma_blinded_nutrition_k_anonymity),
+        ("gamma_personal_health_profile_leak_bytes", gamma_personal_health_profile_leak_bytes),
+        ("cloud_wearable_telemetry_bytes", cloud_wearable_telemetry_bytes),
+        ("domestic_care_token_minting", domestic_care_token_minting),
+    ]:
+        checked_i64(val, name)
+
+    if not existing_chi_iota_gamma_lambda_tau_lenses_preserved:
+        raise SovereignInvariantError("ERR_WELLCRAFT_EXISTING_LENSES_PRESERVATION_REQUIRED")
+    if (
+        not hazardous_pseudoscience_blocked
+        or (epistemic_evidence_tier == "EVIDENCE_TIER_1_REPLICATED_CLINICAL" and iota_replicated_nodes_n < 3)
+        or iota_replicated_nodes_n < 0
+    ):
+        raise SovereignInvariantError("ERR_WELLCRAFT_EPISTEMIC_EVIDENCE_OR_QUACKERY_BREACH")
+    if (
+        gamma_blinded_nutrition_k_anonymity < 5
+        or gamma_personal_health_profile_leak_bytes != 0
+        or punitive_calorie_shaming_or_streak_nagging_attempted
+    ):
+        raise SovereignInvariantError("ERR_WELLCRAFT_NUTRITION_PRIVACY_OR_SHAMING_BREACH")
+    if (
+        not lambda_body_mind_convivial_practice_bridged
+        or wellness_productivity_or_gladiator_ranking_attempted
+        or domestic_care_token_minting != 0
+    ):
+        raise SovereignInvariantError("ERR_WELLCRAFT_BODY_MIND_OR_MONETIZATION_BREACH")
+    if (
+        not inner_eye_read_only_framework_source_verified
+        or inner_eye_write_back_to_lower_layers_attempted
+        or not voluntary_self_shaped_commitments_only
+        or not local_first_r0_pocket_drive_custody_verified
+        or cloud_wearable_telemetry_bytes != 0
+        or smartphone_permanent_storage_attempted
+        or not right_to_destroy_personal_data_guaranteed
+    ):
+        raise SovereignInvariantError("ERR_WELLCRAFT_INNER_EYE_OR_R0_PRIVACY_BREACH")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-CHI-WELLCRAFT",
+        "consoleRoute": "/l6/chi/wellcraft",
+        "epistemicEvidenceTier": epistemic_evidence_tier,
+        "gammaPersonalHealthProfileLeakBytes": 0,
+        "cloudWearableTelemetryBytes": 0,
+        "domesticCareTokenMinting": 0,
+    }
+
+
 
 
 

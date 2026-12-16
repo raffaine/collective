@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-LAM
 
 ---
 
+## `v3.6` (2026-12-16) — ***Wellcraft*** (*Bem-Viver* / *Mieux-Vivre*, `/l6/chi/wellcraft`) Body & Mind Convivial Health Co-Pillar (`Chi` + `Iota` + `Gamma` + `Lambda` + `Tau`)
+* **What Changed:** Added Section 12 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Lambda`'s convivial sports, *Joy of Creating*, *Revel*, and *Temenos* stillness directly into **`Scenario Chi`'s `v3.6` *Wellcraft*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) under `wellnessProductivityOrGladiatorRankingBanned == true` and `domesticCareTokenMinting == 0`.
+
+---
+
 ## `v3.6` (2026-12-12) — ***Joy of Creating*** (`/l6/lambda/joy-of-creating`) & ***Temenos*** (`/l6/lambda/temenos`): Cross-Medium Follow-Along Accompaniment & Freedom of Conscience With Secular Firebreaks
 * **What Changed:** Expanded `Scenario Lambda` across all 24 tri-locale `lambda_cultural` documents, updated the Master Reader Indices, and shipped executable closed-world SHACL, zero-float runtime validators, and 8 unit tests:
   1. ***Joy of Creating* (`LENS-LAMBDA-JOY-OF-CREATING`, `/l6/lambda/joy-of-creating`, [`shacl_lambda_joy_of_creating_v36.jsonld`](../../../core/6_intent/shacl/shacl_lambda_joy_of_creating_v36.jsonld)):** Added `JoyOfCreatingFollowAlongLedgerV50`, `JoyOfCreatingFollowAlongIntent`, offline *"Quiet Easel / Open Workbench"* console, integer proofs, `LambdaJoyOfCreatingFollowAlongProcess`, and runbooks `CULT-07`–`CULT-08` — locking `100%` offline data locality, `0 B` watch-history retention, `0` scores/counters/streaks/`R_i`, private unshared `R0` creation + zero-trace discard, and opt-in local USB-MIDI / hardware follow-along in ephemeral `R0` RAM (`0 B` upload) welcoming intentional divergence without penalty.

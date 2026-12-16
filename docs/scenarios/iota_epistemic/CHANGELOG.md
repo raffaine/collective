@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-IOT
 
 ---
 
+## `v3.6` (2026-12-16) — ***Wellcraft*** (*Bem-Viver* / *Mieux-Vivre*, `/l6/chi/wellcraft`) Epistemic Evidence-Tier & Anti-Quackery Co-Pillar (`Chi` + `Iota` + `Gamma` + `Lambda` + `Tau`)
+* **What Changed:** Added Section 12 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Iota` (preserving *Socratic Tutor*, *Almanac*, and *Episteme* intact) as the empirical evidence-tier (`N >= 3` clinical replication + null-result parity) and anti-quackery (`hazardousPseudoscienceBlocked == true`) backbone of **`Scenario Chi`'s `v3.6` *Wellcraft*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)).
+
+---
+
 ## `v3.6` (2026-12-13) — ***Materia Medica*** (`/l6/chi/materia-medica`) Independent `cGMP` QC Release, Bioequivalence & Zero-Patent Trial Parity Co-Pillar (`Chi` + `Iota` + `Alpha` + `Theta` + `Kappa` + `Tau` + `Phi`)
 * **What Changed:** Added Section 11 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Iota` as the independent analytical release authority (`N_fab ∩ N_qc = ∅`, `HPLC`/`GC-MS >= 9,950 bp`, `<= 500 mEU/mL` endotoxin, `N >= 3` bioequivalence, null-result trial parity, Defensive `Prior Art`, and `k >= 5` / `0 B` PII pharmacovigilance) for **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)).
 

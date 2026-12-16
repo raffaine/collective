@@ -512,3 +512,42 @@ Coordonne les diagnostics `MED-1` (MedTech/IRM Halbach ouverte), les lots `MED-2
 ```
 
 > **Lecture déterministe — ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`) :** Lot biorégional `MED-2` `cGMP` (`9 965 bp` `HPLC`/`GC-MS`, `250 mEU/mL` endotoxine, double libération indépendante `Iota`, pyrolyse `Mu 99`) couplé à l'IRM Halbach/MedTech libre `MED-1` et à la **Triade de confidentialité `Chi` + `Tau` + `Phi`** (*Loi 25* : `0` garde clinique, `0 B` flash mobile, `R0` sans caméras + `DMA` honorée, pharmacovigilance `k >= 5` / `0 B` PII, `0` jeton de soin ; passerelle tertiaire *RAMQ*/*SUS* `HL7/FHIR` préservée).
+
+
+---
+
+## 6. Intention `v3.6` ***Mieux-Vivre*** (*Wellcraft*) — Vitalité préventive, corps-esprit et *L'Œil Intérieur* (`WellcraftPreventiveWellnessAndInnerEyeIntent`)
+
+Relie la physiologie préventive `Chi`, la littératie par paliers de preuve `Iota`, la provision nutritionnelle aveugle `k >= 5` de `Gamma`, les pratiques conviviales corps-esprit `Lambda` et la boussole facultative en lecture seule *L'Œil Intérieur* (`Tau`) sur la clé `R0` du membre (*Loi 25*) :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:intent:wellcraft-vitality-inner-eye-001",
+  "@type": "chi:WellcraftPreventiveWellnessAndInnerEyeIntent",
+  "chi:lensId": "LENS-CHI-WELLCRAFT",
+  "chi:consoleRoute": "/l6/chi/wellcraft",
+  "chi:epistemicEvidenceTier": "EVIDENCE_TIER_1_REPLICATED_CLINICAL",
+  "chi:iotaReplicatedNodesMinN": 4,
+  "chi:hazardousPseudoscienceBlocked": true,
+  "chi:gammaBlindedNutritionKAnonymityMin": 5,
+  "chi:gammaPersonalHealthProfileLeakBytes": 0,
+  "chi:punitiveCalorieShamingOrStreakNaggingBanned": true,
+  "chi:lambdaBodyMindConvivialPracticeBridged": true,
+  "chi:wellnessProductivityOrGladiatorRankingBanned": true,
+  "chi:innerEyeReadOnlyFrameworkSourceVerified": true,
+  "chi:innerEyeWriteBackToLowerLayersForbidden": true,
+  "chi:voluntarySelfShapedCommitmentsOnly": true,
+  "chi:localFirstR0PocketDriveCustodyVerified": true,
+  "chi:cloudWearableTelemetryBytes": 0,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:existingChiIotaGammaLambdaTauLensesPreserved": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```
+
+> **Relecture déterministe — ***Mieux-Vivre*** (`LENS-CHI-WELLCRAFT`) :** Palier de preuve 1 (`Iota` `N = 4` nœuds répliqués, pseudoscience dangereuse bloquée), provision nutritionnelle aveugle `Gamma` (`k >= 5`, `0 B` de fuite de profil personnel, zéro culpabilisation calorique), pratiques conviviales corps-esprit `Lambda` (zéro classement/monétisation) et source de modèles en lecture seule pour *L'Œil Intérieur* (`Tau` — `0` écriture `L3`–`L5`, engagements volontaires confrontés à la réalité mesurée sur clé `R0`, `0 B` d'objets connectés nuage, `0 B` flash mobile, Droit de détruire garanti et `0` jeton de soin).

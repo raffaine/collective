@@ -190,3 +190,10 @@ Preserving *Pre-Registered Epistemic Lab Notebook*, ***Socratic Tutor***, ***Alm
 ## 11. ***Materia Medica*** (`Chi + Iota + Alpha + Theta + Kappa + Tau + Phi`) Independent `cGMP` QC Release & Trial-Parity Co-Pillar (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
 
 Serving as the strictly separated quality-control and clinical-epistemology pillar of **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), `Scenario Iota` enforces `independentIotaQcReleaseSeparationVerified == true` (`N_fab ∩ N_qc = ∅`, `HPLC`/`GC-MS >= 9,950 bp`, `<= 500 mEU/mL` endotoxin), `N >= 3` bioequivalence & null-result trial parity (`zeroMedicalPatentEnclosureVerified == true`), and blinded `k >= 5` / `0 B` PII pharmacovigilance honoring the `Chi` + `Tau` + `Phi` privacy triad.
+
+
+---
+
+## 12. ***Wellcraft*** (`Chi + Iota + Gamma + Lambda + Tau`) Epistemic Evidence-Tier & Anti-Quackery Wellness Co-Pillar (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`, `v3.6`)
+
+Preserving ***Socratic Tutor***, ***Almanac***, ***Episteme***, and the pre-registered lab notebooks 100% intact (`existingChiIotaGammaLambdaTauLensesPreserved == true`), `Scenario Iota` anchors the empirical literacy backbone of **`Scenario Chi`'s `v3.6` *Wellcraft*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)): every preventive health, nutrition, herbal, and movement guide carries an explicit **Epistemic Evidence Tier** (`EVIDENCE_TIER_1_REPLICATED_CLINICAL` requiring `iotaReplicatedNodesMinN >= 3` + null-result parity, `EVIDENCE_TIER_2_TRADITIONAL_SAFE_COMPLEMENT`, or `EVIDENCE_TIER_3_PERSONAL_EXPLORATION_UNPROVEN`), blocking hazardous pseudoscience (`hazardousPseudoscienceBlocked == true`) while enabling $R_0$-private `Alexandria` / `Socratic Tutor` inquiry with `0` persisted query logs.

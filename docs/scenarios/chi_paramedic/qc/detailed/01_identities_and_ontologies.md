@@ -672,3 +672,40 @@ chi:ClinicalTriageAndPharmacopoeiaShape
   "chi:domesticCareTokenMinting": 0
 }
 ```
+
+
+---
+
+## 8. Ontologie de Lentille `v3.6` : ***Mieux-Vivre*** (*Wellcraft*) — Mieux-être préventif et socle de *L'Œil Intérieur* (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`)
+
+`WellcraftPreventiveWellnessAndInnerEyeFrameworkV50` (`chi:shape.wellcraft_preventive_wellness_and_inner_eye.v36` — fichier canonique [`shacl_chi_wellcraft_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) impose en monde fermé (`@vocab: null`, `sh:closed: true`, zéro flottant) le contrat `Chi` + `Iota` + `Gamma` + `Lambda` + `Tau` (*L'Œil Intérieur*) au Grand Livre Thermodynamique :
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:wellcraft:preventive-vitality-inner-eye-v36",
+  "@type": "chi:WellcraftPreventiveWellnessAndInnerEyeFrameworkV50",
+  "chi:lensId": "LENS-CHI-WELLCRAFT",
+  "chi:consoleRoute": "/l6/chi/wellcraft",
+  "chi:epistemicEvidenceTier": "EVIDENCE_TIER_1_REPLICATED_CLINICAL",
+  "chi:iotaReplicatedNodesMinN": 4,
+  "chi:hazardousPseudoscienceBlocked": true,
+  "chi:gammaBlindedNutritionKAnonymityMin": 5,
+  "chi:gammaPersonalHealthProfileLeakBytes": 0,
+  "chi:punitiveCalorieShamingOrStreakNaggingBanned": true,
+  "chi:lambdaBodyMindConvivialPracticeBridged": true,
+  "chi:wellnessProductivityOrGladiatorRankingBanned": true,
+  "chi:innerEyeReadOnlyFrameworkSourceVerified": true,
+  "chi:innerEyeWriteBackToLowerLayersForbidden": true,
+  "chi:voluntarySelfShapedCommitmentsOnly": true,
+  "chi:localFirstR0PocketDriveCustodyVerified": true,
+  "chi:cloudWearableTelemetryBytes": 0,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:existingChiIotaGammaLambdaTauLensesPreserved": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```

@@ -110,3 +110,12 @@ Tout schéma ou flux tentant de conserver des dossiers patients sur disque clini
    $$\text{clinicCustody} \equiv \text{false} \;\wedge\; \text{mobileFlashBytes} \equiv 0 \;\wedge\; \text{cameraCount}_{R0} \equiv 0 \;\wedge\; k_{\mathrm{vigilance}} \ge 5 \;\wedge\; \text{PII}_{\mathrm{vigilance}} \equiv 0$$
    Examens (dont IRM Halbach `MED-1`) et ordonnances s'écrivent uniquement sur la `LocalFirstR0PersonalPocketDriveV50`, honorent la `DMA` (`Phi`) lors de l'escalade `HL7/FHIR` et n'émettent que des agrégats aveugles `k >= 5` sans PII.
 3. **Zéro exercice sans permis :** Toute activité clinique et `cGMP` arrime l'apprentissage sans dette (`Kappa`) aux ordres statutaires (`CMQ`/`OIIQ`/`OPQ` + *Santé Canada*/`OMS`) sous $V_i(t) = 1 + R_i(t)$ avec `domesticCareTokenMinting == 0`.
+
+
+---
+
+## 7. Preuves de Gouvernance `v3.6` ***Mieux-Vivre*** (*Wellcraft*, `LENS-CHI-WELLCRAFT`)
+
+1. **Filtrage épistémique (`Chi` $\leftrightarrow$ `Iota`) :** Tout protocole préventif étiqueté `EVIDENCE_TIER_1_REPLICATED_CLINICAL` exige l'entier `iotaReplicatedNodesMinN >= 3` avec parité des résultats nuls ; la pseudoscience dangereuse est bloquée sans exception (`hazardousPseudoscienceBlocked == true` $\implies$ `ERR_WELLCRAFT_EPISTEMIC_EVIDENCE_OR_QUACKERY_BREACH`).
+2. **Invariant nutritionnel zéro fuite et anti-culpabilisation (`Chi` $\leftrightarrow$ `Gamma`) :** Les profils nutritionnels personnels demeurent strictement en `R0` (`gammaPersonalHealthProfileLeakBytes == 0`), n'émettant que des signaux aveugles `k >= 5` vers l'*Âtre Commun* (`gammaBlindedNutritionKAnonymityMin >= 5`) tout en bannissant la culture punitive des régimes (`ERR_WELLCRAFT_NUTRITION_PRIVACY_OR_SHAMING_BREACH`).
+3. **Alignement en lecture seule de *L'Œil Intérieur* (`Chi` $\leftrightarrow$ `Tau` + `Lambda`) :** *Mieux-Vivre* fournit des modèles et pratiques conviviales (`lambdaBodyMindConvivialPracticeBridged == true`, zéro classement/monétisation, `domesticCareTokenMinting == 0` au Grand Livre Thermodynamique) à *L'Œil Intérieur* (`Tau`, strictement facultatif, *Loi 25*) avec `0` écriture `L3`–`L5`, `0 B` de télémétrie d'objets connectés vers le nuage, `0 B` en flash mobile et `rightToDestroyPersonalDataGuaranteed == true` (`ERR_WELLCRAFT_INNER_EYE_OR_R0_PRIVACY_BREACH`).

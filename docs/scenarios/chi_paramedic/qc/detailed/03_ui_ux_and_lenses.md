@@ -170,3 +170,31 @@ Fonctionne strictement en RAM volatile sans disque sur les stations cliniques, M
 | [ SIGNER CQ IOTA ] [ ÉJECTER CLÉ R0 + EFFACER RAM ] [ IMPRIMER HL7/FHIR ]    |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 6. Console de Lentille `v3.6` : ***Mieux-Vivre*** — Vitalité préventive et socle de *L'Œil Intérieur* (`/l6/chi/wellcraft`)
+
+S'exécute strictement en local sur la `LocalFirstR0PersonalPocketDriveV50` du membre — fournissant des modèles et pratiques socialement ancrés à *L'Œil Intérieur* (`Tau`) avec zéro nuage d'objets connectés, zéro harcèlement de séries et zéro pression productiviste :
+
+```text
++------------------------------------------------------------------------------+
+| MIEUX-VIVRE (/l6/chi/wellcraft) — VITALITE & OEIL INTERIEUR [v3.6 0-FLOTT.]  |
++------------------------------------------------------------------------------+
+| EPISTEMIQUE (IOTA): Palier 1 Replique (N = 4 Noeuds) | Anti-Charlatan: ACTIF |
+| NUTRITION (GAMMA) : Garde-Manger Local-R0 | Atre: k >= 5 (0 B PII, Loi 25)   |
+| CORPS-ESPRIT (LAM): Futebol/Capoeira · Joie de Creer · Liesse · Temenos      |
++------------------------------------------------------------------------------+
+| SOCLE SOCIAL DE L'OEIL INTERIEUR (TAU — LECTURE SEULE, 0 ECRITURE L3-L5)     |
+|  * Vie Mesuree (Cle R0)  : Bilans Chi + Capteurs Locaux Hors Nuage           |
+|  * Vitalite / Equilibre  : Compare Pratiques Choisies vs Realite Mesuree     |
+|  * Engagements           : 100 % Volontaires (0 Series / 0 Culpabilisation)  |
++------------------------------------------------------------------------------+
+| VERROUS DE CONFIDENTIALITE ET SOUVERAINETE (LOI 25)                          |
+|  * Objets Nuage: 0 B [OK] | Flash Mobile: 0 B [OK] | Frais: 0 BCC [OK]       |
+|  * Droit de Detruire: GARANTI | Lentilles Chi/Iota/Gamma/Lambda/Tau: INTACTES|
++------------------------------------------------------------------------------+
+| [ EXPLORER GUIDE IOTA ] [ SIGNAL AVEUGLE GAMMA ] [ OUVRIR L'OEIL INTERIEUR ] |
++------------------------------------------------------------------------------+
+```

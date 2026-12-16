@@ -191,3 +191,10 @@ Preservando integralmente *Caderno Epistêmico*, ***Tutor Socrático***, ***Alma
 ## 11. ***Materia Medica*** (`Chi + Iota + Alfa + Teta + Capa + Tau + Fi`) Controle `cGMP` Independente e Paridade de Ensaios (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
 
 Atuando como pilar independente de controle analítico da lente **`v3.6` *Materia Medica* do `Cenário Chi`** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), o `Cenário Iota` impõe `independentIotaQcReleaseSeparationVerified == true` (`N_fab ∩ N_qc = ∅`, `HPLC`/`GC-MS >= 9.950 bp`, endotoxina `<= 500 mEU/mL`), bioequivalência `N >= 3` com paridade de resultados nulos (`zeroMedicalPatentEnclosureVerified == true`) e farmacovigilância `k >= 5` / `0 B` PII sob a tríade `Chi` + `Tau` + `Fi`.
+
+
+---
+
+## 12. ***Bem-Viver*** (*Wellcraft*, `Chi + Iota + Gama + Lambda + Tau`) — Copilar Epistêmico por Níveis de Evidência e Anticharlatanismo (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`, `v3.6`)
+
+Preservando ***Tutor Socrático***, ***Almanaque***, ***Episteme*** e cadernos pré-registrados 100% intactos (`existingChiIotaGammaLambdaTauLensesPreserved == true`), o `Cenário Iota` ancora o letramento empírico de ***Bem-Viver*** (`Cenário Chi` `v3.6`, [chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)): todo guia preventivo, nutricional, fitoterápico ou corporal porta um **Nível de Evidência Epistêmica** explícito (`EVIDENCE_TIER_1_REPLICATED_CLINICAL` exigindo `iotaReplicatedNodesMinN >= 3` e paridade de resultados nulos, `EVIDENCE_TIER_2_TRADITIONAL_SAFE_COMPLEMENT` ou `EVIDENCE_TIER_3_PERSONAL_EXPLORATION_UNPROVEN`), bloqueando pseudociência perigosa (`hazardousPseudoscienceBlocked == true`) e mantendo consultas `R0` sem rastro no Livro-Contábil.

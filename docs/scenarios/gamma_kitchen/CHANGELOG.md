@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-GAM
 
 ---
 
+## `v3.6` (2026-12-16) — ***Wellcraft*** (*Bem-Viver* / *Mieux-Vivre*, `/l6/chi/wellcraft`) Blinded Nutritional Provision & Anti-Diet-Shaming Co-Pillar (`Chi` + `Iota` + `Gamma` + `Lambda` + `Tau`)
+* **What Changed:** Added the `v3.6` *Wellcraft* co-pillar bridge across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), binding *The Pantry* and *The Hearth* to **`Scenario Chi`'s `v3.6` *Wellcraft*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) under strict `gammaBlindedNutritionKAnonymityMin >= 5`, `gammaPersonalHealthProfileLeakBytes == 0`, `punitiveCalorieShamingOrStreakNaggingBanned == true`, and `domesticCareTokenMinting == 0`.
+
+---
+
 ## `v3.5` (2026-12-11) — Engineering Deep Dive: Unconditional Communal Hearth, 90-Day Hermetic Larder, `BBS+` Allergen Masks, Keyline Silvopasture & Living-Soil Hardening (Wave B 100% / All 25 Scenarios 100%)
 * **What Changed:** Completed the full tri-locale (`EN` / `PT-BR` / `FR-CA`) `v3.5` Engineering Deep Dive across all 24 `gamma_kitchen` files plus [docs/03_SCENARIOS.md](../../03_SCENARIOS.md) and [docs/SCENARIO_BIOMES.md](../../SCENARIO_BIOMES.md), completing **Wave B (`3/3` = 100%)** and all **25 Sovereign Scenarios (`25/25` = 100%)**:
   1. **Closed-World Ontologies & SHACL (`01_identities_and_ontologies.md` §4 EN/FR-CA, §3 PT-BR):** Added `CommunalHearthAndLarderLedgerV50`, `KeylineAgroecologyAndBsflLedgerV50`, and `gamma:CommunalHearthAndKeylineAgroecologyShape`, locking `unconditionalMealFeeBcc == 0`, `r0GuestMealReserveMinBp >= 1000`, `larderReserveMinDays >= 90`, `aflatoxinMoistureCeilingBp <= 1200`, `allergenBbs64MaskActive == true`, `hearthMaxAcousticCb <= 680`, `hearthPowerCeilingMw <= 6000000`, `thermalPasteurizeCoreTempMk >= 347150`, `hotHoldMinTempMk >= 333150`, `coldLarderMaxTempMk <= 277150`, `parallelPlantBasedParityActive == true`, `silvopastureMinRestDays >= 35`, `humanEdibleGrainFedMg == 0`, `syntheticPesticideUg == 0`, `coverCropLivingSoilSealed == true`, `humaneNoseToTailZeroWasteActive == true`, and `nodeFitnessMinBp >= 8000`.

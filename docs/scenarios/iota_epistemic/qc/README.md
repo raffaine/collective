@@ -192,3 +192,10 @@ Préservant intégralement le *Cahier épistémique*, ***Tuteur Socratique***, *
 ## 11. ***Materia Medica*** (`Chi + Iota + Alpha + Thêta + Kappa + Tau + Phi`) Contrôle `cGMP` indépendant et parité d'essais (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
 
 Agissant comme pilier de contrôle analytique strictement séparé de la lentille **`v3.6` *Materia Medica* du `Scénario Chi`** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), le `Scénario Iota` verrouille `independentIotaQcReleaseSeparationVerified == true` (`N_fab ∩ N_qc = ∅`, `HPLC`/`GC-MS >= 9 950 bp`, endotoxine `<= 500 mEU/mL`), la bioéquivalence `N >= 3` à parité de résultats nuls (`zeroMedicalPatentEnclosureVerified == true`) et la pharmacovigilance `k >= 5` / `0 B` PII (*Loi 25*).
+
+
+---
+
+## 12. ***Mieux-Vivre*** (*Wellcraft*, `Chi + Iota + Gamma + Lambda + Tau`) — Copilier Épistémique par Paliers de Preuve et Anti-Charlatanisme (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`, `v3.6`)
+
+En préservant ***Tuteur Socratique***, ***Almanach***, ***Épistémè*** et carnets pré-enregistrés à 100 % (`existingChiIotaGammaLambdaTauLensesPreserved == true`), le `Scénario Iota` ancre la littératie empirique de ***Mieux-Vivre*** (`Scénario Chi` `v3.6`, [chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) : chaque guide préventif, nutritionnel, d'herboristerie ou de mouvement porte un **palier de preuve épistémique** explicite (`EVIDENCE_TIER_1_REPLICATED_CLINICAL` exigeant `iotaReplicatedNodesMinN >= 3` et la parité des résultats nuls, `EVIDENCE_TIER_2_TRADITIONAL_SAFE_COMPLEMENT` ou `EVIDENCE_TIER_3_PERSONAL_EXPLORATION_UNPROVEN`), bloquant la pseudoscience dangereuse (`hazardousPseudoscienceBlocked == true`) tout en gardant les requêtes `R0` sans trace (*Loi 25*).

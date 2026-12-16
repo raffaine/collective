@@ -1,0 +1,155 @@
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "chi:shape.wellcraft_preventive_wellness_and_inner_eye.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "chi:WellcraftPreventiveWellnessAndInnerEyeFrameworkV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "chi:lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-CHI-WELLCRAFT"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/chi/wellcraft"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:epistemicEvidenceTier",
+      "sh:datatype": "xsd:string",
+      "sh:in": [
+        "EVIDENCE_TIER_1_REPLICATED_CLINICAL",
+        "EVIDENCE_TIER_2_TRADITIONAL_SAFE_COMPLEMENT",
+        "EVIDENCE_TIER_3_PERSONAL_EXPLORATION_UNPROVEN"
+      ],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:iotaReplicatedNodesMinN",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:hazardousPseudoscienceBlocked",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:gammaBlindedNutritionKAnonymityMin",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 5,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:gammaPersonalHealthProfileLeakBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:punitiveCalorieShamingOrStreakNaggingBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:lambdaBodyMindConvivialPracticeBridged",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:wellnessProductivityOrGladiatorRankingBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:innerEyeReadOnlyFrameworkSourceVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:innerEyeWriteBackToLowerLayersForbidden",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:voluntarySelfShapedCommitmentsOnly",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:localFirstR0PocketDriveCustodyVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:cloudWearableTelemetryBytes",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:smartphonePermanentStorageForbidden",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:rightToDestroyPersonalDataGuaranteed",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:existingChiIotaGammaLambdaTauLensesPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:domesticCareTokenMinting",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    }
+  ]
+}

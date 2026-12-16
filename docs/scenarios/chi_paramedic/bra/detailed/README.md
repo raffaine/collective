@@ -55,3 +55,15 @@ Para evitar que a resposta clínica de emergência e o cuidado privado ao pacien
 * **Governança & Provas Inteiras (`04` §6):** Formaliza separação de liberação `Iota`, farmacovigilância `k >= 5` / `0 B` PII e zeragem de RAM `Chi`/`Tau`/`Fi` no Livro-Contábil.
 * **BPMN 2.0 Executável (`05` §8):** Adiciona `ChiMateriaMedicaOpenPharmaAndPrivacyProcess` (`col:zeroFloatVerified="true"`).
 * **Runbooks (`06` §7):** Acrescenta `MED-08`–`MED-10` cobrindo `MED-1` MedTech/RM aberta, `MED-2` liberação `cGMP` independente + pirólise `Mu 99` e transferência terciária `SUS`/`RAMQ` sob a tríade `Chi`/`Tau`/`Fi`.
+
+
+---
+
+## 4. Expansão de Lente `v3.6`: ***Bem-Viver*** (*Wellcraft*, `LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`) — Bem-Estar Preventivo Integral e Base Social do *Olho Interior* (`Chi` + `Iota` + `Gama` + `Lambda` + `Tau`)
+
+* **Ontologias e SHACL em Mundo Fechado (`01` §8):** Adiciona `WellcraftPreventiveWellnessAndInnerEyeFrameworkV50` e `chi:shape.wellcraft_preventive_wellness_and_inner_eye.v36` ([`shacl_chi_wellcraft_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) travando níveis de evidência `Iota` (`N >= 3` para nível clínico, pseudociência perigosa bloqueada), provisão nutricional cega `Gama` (`k >= 5`, `0 B` de vazamento, zero cultura de dieta punitiva), práticas conviviais corpo-mente `Lambda` (zero rankings/monetização), fonte somente-leitura do *Olho Interior* (`Tau`, `0` escrita em `L3`–`L5`, compromissos voluntários), custódia em drive `R0`, `0 B` de vestíveis em nuvem, `0 B` em flash celular, Direito de Destruir e `domesticCareTokenMinting == 0` no Livro-Contábil.
+* **Intenção Semântica (`02` §6):** Adiciona `WellcraftPreventiveWellnessAndInnerEyeIntent` (`@vocab: null`, zero floats).
+* **Console Wireframe (`03` §6):** Adiciona `/l6/chi/wellcraft` — Console ***Bem-Viver*** de Vitalidade Preventiva, Nutrição, Corpo-Mente e *Olho Interior*.
+* **Governança e Provas Inteiras (`04` §7):** Formaliza os portões `N >= 3` de evidência clínica, privacidade nutricional `k >= 5` / `0 B` e separação somente-leitura do *Olho Interior*.
+* **BPMN 2.0 Executável (`05` §9):** Adiciona `ChiWellcraftPreventiveWellnessAndInnerEyeProcess` (`col:zeroFloatVerified="true"`).
+* **Runbooks (`06` §7):** Acrescenta `MED-11`–`MED-12` cobrindo rodas preventivas com níveis de evidência e alinhamento do *Olho Interior* sob soberania de privacidade em drive `R0`.

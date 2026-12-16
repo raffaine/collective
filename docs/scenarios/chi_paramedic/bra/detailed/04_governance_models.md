@@ -109,3 +109,12 @@ Qualquer esquema ou fluxo que tente reter prontuários pessoais no disco da clí
    $$\text{clinicCustody} \equiv \text{false} \;\wedge\; \text{mobileFlashBytes} \equiv 0 \;\wedge\; \text{cameraCount}_{R0} \equiv 0 \;\wedge\; k_{\mathrm{vigilance}} \ge 5 \;\wedge\; \text{PII}_{\mathrm{vigilance}} \equiv 0$$
    Exames (inclusive RM Halbach `MED-1`) e receitas gravam apenas no `LocalFirstR0PersonalPocketDriveV50`, respeitam a `DMA` do `Fi` na transferência `HL7/FHIR` e emitem somente contagens agregadas `k >= 5` sem PII.
 3. **Zero Prática Sem Licença:** Toda atividade clínica e `cGMP` integra a formação sem dívida (`Capa`) aos conselhos (`CRM`/`COREN`/`CRF`/`CMQ`/`OIIQ`/`OPQ` + `ANVISA`/`Health Canada`/`OMS`) sob $V_i(t) = 1 + R_i(t)$ com `domesticCareTokenMinting == 0`.
+
+
+---
+
+## 7. Provas de Governança `v3.6` ***Bem-Viver*** (*Wellcraft*, `LENS-CHI-WELLCRAFT`)
+
+1. **Portão de Evidência Epistêmica (`Chi` $\leftrightarrow$ `Iota`):** Qualquer protocolo preventivo marcado como `EVIDENCE_TIER_1_REPLICATED_CLINICAL` exige inteiro `iotaReplicatedNodesMinN >= 3` com paridade de resultados nulos; pseudociência perigosa é rejeitada incondicionalmente (`hazardousPseudoscienceBlocked == true` $\implies$ `ERR_WELLCRAFT_EPISTEMIC_EVIDENCE_OR_QUACKERY_BREACH`).
+2. **Invariante Nutricional Zero-Vazamento e Antivergonha (`Chi` $\leftrightarrow$ `Gama`):** Perfis nutricionais pessoais permanecem exclusivamente em `R0` (`gammaPersonalHealthProfileLeakBytes == 0`), emitindo apenas sinais cegos `k >= 5` para a Cozinha Comum (`gammaBlindedNutritionKAnonymityMin >= 5`) e banindo cultura de dieta punitiva (`ERR_WELLCRAFT_NUTRITION_PRIVACY_OR_SHAMING_BREACH`).
+3. **Alinhamento Somente-Leitura do *Olho Interior* (`Chi` $\leftrightarrow$ `Tau` + `Lambda`):** *Bem-Viver* fornece modelos e práticas conviviais (`lambdaBodyMindConvivialPracticeBridged == true`, zero rankings/monetização, `domesticCareTokenMinting == 0` no Livro-Contábil) ao *Olho Interior* estritamente opcional (`Tau`) com `0` escrita em `L3`–`L5`, `0 B` de telemetria de vestíveis em nuvem, `0 B` em flash celular e `rightToDestroyPersonalDataGuaranteed == true` (`ERR_WELLCRAFT_INNER_EYE_OR_R0_PRIVACY_BREACH`).

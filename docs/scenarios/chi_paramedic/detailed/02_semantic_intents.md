@@ -511,3 +511,42 @@ Coordinates `MED-1` Open-MedTech/Halbach-MRI diagnostics, `MED-2` accredited `cG
 ```
 
 > **Deterministic Read-Back — ***Materia Medica*** (`LENS-CHI-MATERIA-MEDICA`):** `MED-2` accredited `cGMP` bioregional lot (`9,965 bp` `HPLC`/`GC-MS`, `250 mEU/mL` endotoxin, independent `Iota` dual-chemist release, `Mu` `material_id = 99` failed-lot pyrolysis) paired with `MED-1` open helium-free `0.05–0.5 T` MRI/MedTech and the **`Chi` + `Tau` + `Phi` Privacy Triad** (`0` clinic chart custody, `0 B` smartphone flash, camera-free `R0` dignity & `DMA` Living Will continuity, `k >= 5` / `0 B` PII pharmacovigilance, `0` care tokens; tertiary oncology/blood/novel trials cleanly bridged via *SUS*/*RAMQ* `HL7/FHIR`).
+
+
+---
+
+## 6. `v3.6` ***Wellcraft*** Preventive Wellness, Body-Mind & *Inner Eye* Grounding Intent (`WellcraftPreventiveWellnessAndInnerEyeIntent`)
+
+Bridges `Chi` preventive physiology with `Iota` evidence-tiered literacy, `Gamma` blinded $k \ge 5$ nutrition provision, `Lambda` convivial movement/expressive arts/stillness, and `Tau`'s strictly optional, read-only *Inner Eye* synthesis compass over the member's `R0` pocket drive:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:intent:wellcraft-vitality-inner-eye-001",
+  "@type": "chi:WellcraftPreventiveWellnessAndInnerEyeIntent",
+  "chi:lensId": "LENS-CHI-WELLCRAFT",
+  "chi:consoleRoute": "/l6/chi/wellcraft",
+  "chi:epistemicEvidenceTier": "EVIDENCE_TIER_1_REPLICATED_CLINICAL",
+  "chi:iotaReplicatedNodesMinN": 4,
+  "chi:hazardousPseudoscienceBlocked": true,
+  "chi:gammaBlindedNutritionKAnonymityMin": 5,
+  "chi:gammaPersonalHealthProfileLeakBytes": 0,
+  "chi:punitiveCalorieShamingOrStreakNaggingBanned": true,
+  "chi:lambdaBodyMindConvivialPracticeBridged": true,
+  "chi:wellnessProductivityOrGladiatorRankingBanned": true,
+  "chi:innerEyeReadOnlyFrameworkSourceVerified": true,
+  "chi:innerEyeWriteBackToLowerLayersForbidden": true,
+  "chi:voluntarySelfShapedCommitmentsOnly": true,
+  "chi:localFirstR0PocketDriveCustodyVerified": true,
+  "chi:cloudWearableTelemetryBytes": 0,
+  "chi:smartphonePermanentStorageForbidden": true,
+  "chi:rightToDestroyPersonalDataGuaranteed": true,
+  "chi:existingChiIotaGammaLambdaTauLensesPreserved": true,
+  "chi:domesticCareTokenMinting": 0
+}
+```
+
+> **Deterministic Read-Back — ***Wellcraft*** (`LENS-CHI-WELLCRAFT`):** Evidence Tier 1 (`Iota` `N = 4` replicated nodes, hazardous pseudoscience blocked), `Gamma` blinded nutritional provision (`k >= 5`, `0 B` personal profile leak, zero diet-culture shaming), `Lambda` convivial body-mind practice (zero leaderboards/monetization), and read-only socially grounded model source for `Tau`'s *Inner Eye* (`0` L3–L5 write-back, voluntary self-shaped commitments matched against `R0` pocket-drive reality, `0 B` cloud wearables, `0 B` smartphone flash, unilateral Right-to-Destroy, `0` care tokens).

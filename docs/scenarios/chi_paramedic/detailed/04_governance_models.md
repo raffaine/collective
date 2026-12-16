@@ -109,3 +109,12 @@ Any schema or workflow attempting to retain personal patient charts on clinic di
    $$\text{clinicCustody} \equiv \text{false} \;\wedge\; \text{mobileFlashBytes} \equiv 0 \;\wedge\; \text{cameraCount}_{R0} \equiv 0 \;\wedge\; k_{\mathrm{vigilance}} \ge 5 \;\wedge\; \text{PII}_{\mathrm{vigilance}} \equiv 0$$
    Diagnostic images (including `MED-1` Halbach Open MRI), lab results, and prescriptions write strictly to the patient's `LocalFirstR0PersonalPocketDriveV50`, honor `Phi` `DMA` Living Wills on `HL7/FHIR` escalation, and export only blinded `k >= 5` zero-PII adverse-event counts.
 3. **Zero Unlicensed Practice:** All clinical and `cGMP` operations bridge `Kappa` debt-free training directly into statutory licensure (`CRM`/`COREN`/`CRF`/`CMQ`/`OIIQ`/`OPQ` + `ANVISA`/`Health Canada`/`WHO`) under $V_i(t) = 1 + R_i(t)$ with `domesticCareTokenMinting == 0`.
+
+
+---
+
+## 7. `v3.6` ***Wellcraft*** Epistemic, Nutritional & *Inner Eye* Governance Proofs (`LENS-CHI-WELLCRAFT`)
+
+1. **Epistemic Evidence Gating (`Chi` $\leftrightarrow$ `Iota`):** Any lifestyle or preventive protocol tagged `EVIDENCE_TIER_1_REPLICATED_CLINICAL` requires integer `iotaReplicatedNodesMinN >= 3` with null-result parity; hazardous pseudoscience is unconditionally rejected (`hazardousPseudoscienceBlocked == true` $\implies$ `ERR_WELLCRAFT_EPISTEMIC_EVIDENCE_OR_QUACKERY_BREACH`).
+2. **Zero-Leak Nutritional & Anti-Shaming Invariant (`Chi` $\leftrightarrow$ `Gamma`):** Personal nutritional profiles remain strictly in `R0` (`gammaPersonalHealthProfileLeakBytes == 0`), emitting only blinded $k \ge 5$ communal Hearth signals (`gammaBlindedNutritionKAnonymityMin >= 5`) while banning diet-culture shaming and punitive streaks (`ERR_WELLCRAFT_NUTRITION_PRIVACY_OR_SHAMING_BREACH`).
+3. **Read-Only *Inner Eye* & Privacy-Sovereign Reality Alignment (`Chi` $\leftrightarrow$ `Tau` + `Lambda`):** *Wellcraft* supplies socially grounded models and convivial practices (`lambdaBodyMindConvivialPracticeBridged == true`, zero rankings/monetization, `domesticCareTokenMinting == 0`) to `Tau`'s strictly optional *Inner Eye* with `0` write-back to `L3`–`L5`, `0 B` cloud wearable telemetry, `0 B` smartphone flash persistence, and unilateral `rightToDestroyPersonalDataGuaranteed == true` (`ERR_WELLCRAFT_INNER_EYE_OR_R0_PRIVACY_BREACH`).

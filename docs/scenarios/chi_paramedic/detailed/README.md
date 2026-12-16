@@ -55,3 +55,15 @@ To prevent clinical emergency response and private patient care from ever being 
 * **Governance & Integer Proofs (`04` §6):** Formalizes independent `Iota` release separation, `k >= 5` zero-PII pharmacovigilance, and `Chi`/`Tau`/`Phi` non-custodial diagnostic RAM-wipe invariants.
 * **Executable BPMN 2.0 (`05` §8):** Adds `ChiMateriaMedicaOpenPharmaAndPrivacyProcess` (`col:zeroFloatVerified="true"`).
 * **BOM, `cGMP` Carapace & Runbooks (`06` §7):** Appends `MED-08`–`MED-10` covering `MED-1` Open-MRI/MedTech bring-up, `MED-2` independent `cGMP` batch release & pyrolysis, and `Chi`/`Tau`/`Phi` non-custodial diagnostic pocket-drive handover.
+
+
+---
+
+## 4. `v3.6` Lens Expansion: ***Wellcraft*** (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`) — Preventive Whole-Person Wellness & *Inner Eye* Grounding (`Chi` + `Iota` + `Gamma` + `Lambda` + `Tau`)
+
+* **Ontologies & Closed-World SHACL (`01` §8):** Adds `WellcraftPreventiveWellnessAndInnerEyeFrameworkV50` and `chi:shape.wellcraft_preventive_wellness_and_inner_eye.v36` ([`shacl_chi_wellcraft_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) locking `Iota` evidence-tier tagging (`N >= 3` for clinical tier, hazardous pseudoscience hard-blocked), `Gamma` blinded `k >= 5` / `0 B` leak nutrition & anti-diet-shaming guard, `Lambda` convivial body-mind practice & zero-productivity-ranking lock, `Tau` *Inner Eye* read-only framework sourcing (`0` write-back, voluntary self-shaped commitments), `R0` pocket-drive custody, `0 B` cloud wearables, `0 B` mobile flash, unilateral Right-to-Destroy, and `domesticCareTokenMinting == 0`.
+* **Semantic Intent (`02` §6):** Adds zero-float `@vocab: null` `WellcraftPreventiveWellnessAndInnerEyeIntent`.
+* **Console Wireframe (`03` §6):** Adds `/l6/chi/wellcraft` ***Wellcraft*** Preventive Vitality, Nutrition, Body-Mind & *Inner Eye* Grounding Console.
+* **Governance & Integer Proofs (`04` §7):** Formalizes `N >= 3` clinical evidence gating, `k >= 5` / `0 B` nutritional privacy, and read-only *Inner Eye* reality-alignment separation.
+* **Executable BPMN 2.0 (`05` §9):** Adds `ChiWellcraftPreventiveWellnessAndInnerEyeProcess` (`col:zeroFloatVerified="true"`).
+* **Runbooks (`06` §7):** Appends `MED-11`–`MED-12` covering *Wellcraft* evidence-tiered preventive circles and privacy-sovereign *Inner Eye* pocket-drive alignment.

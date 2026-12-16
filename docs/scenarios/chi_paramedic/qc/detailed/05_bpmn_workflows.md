@@ -317,3 +317,31 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 9. BPMN 2.0 Exécutable `v3.6` : ***Mieux-Vivre*** — Vitalité préventive et *L'Œil Intérieur* (`ChiWellcraftPreventiveWellnessAndInnerEyeProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  targetNamespace="https://w3id.org/collective/v1/chi/wellcraft"
+                  col:zeroFloatVerified="true">
+  <bpmn:process id="ChiWellcraftPreventiveWellnessAndInnerEyeProcess" isExecutable="true">
+    <bpmn:startEvent id="Start_WellcraftSession" name="Monter Cle R0 et Recevoir WellcraftPreventiveWellnessAndInnerEyeIntent" />
+    <bpmn:serviceTask id="Task_IotaEvidenceCheck" name="Iota/Chi : Verifier Palier de Preuve (Palier 1 N &gt;= 3) et Bloquer Pseudoscience Dangereuse" col:daemon="col-commonsd" />
+    <bpmn:serviceTask id="Task_GammaBlindedNutrition" name="Gamma/Chi : Aligner Garde-Manger Local-R0 et Emettre Demande Aveugle k &gt;= 5 (0 B PII, 0 Culpabilisation)" col:daemon="col-kmsd" />
+    <bpmn:serviceTask id="Task_LambdaBodyMindLink" name="Lambda/Sigma/Zeta : Relier Sport Convivial, Joie de Creer, Liesse et Recueillement Temenos (0 Classement)" col:daemon="col-commonsd" />
+    <bpmn:userTask id="Task_TauInnerEyeSynthesis" name="Oeil Interieur Tau (Facultatif, Lecture Seule) : Comparer Pratiques vs Realite Mesuree R0 et Faconner Engagements Volontaires (0 B Nuage)" />
+    <bpmn:endEvent id="End_WellcraftComplete" name="Plan Preventif Libre Enregistre Uniquement sur Cle R0 (0 BCC, Droit de Detruire Garanti)" />
+
+    <bpmn:sequenceFlow id="wc1" sourceRef="Start_WellcraftSession" targetRef="Task_IotaEvidenceCheck" />
+    <bpmn:sequenceFlow id="wc2" sourceRef="Task_IotaEvidenceCheck" targetRef="Task_GammaBlindedNutrition" />
+    <bpmn:sequenceFlow id="wc3" sourceRef="Task_GammaBlindedNutrition" targetRef="Task_LambdaBodyMindLink" />
+    <bpmn:sequenceFlow id="wc4" sourceRef="Task_LambdaBodyMindLink" targetRef="Task_TauInnerEyeSynthesis" />
+    <bpmn:sequenceFlow id="wc5" sourceRef="Task_TauInnerEyeSynthesis" targetRef="End_WellcraftComplete" />
+  </bpmn:process>
+</bpmn:definitions>
+```

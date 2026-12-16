@@ -169,3 +169,31 @@ Operates strictly in diskless volatile RAM on clinic, `MED-1` Open-MedTech/MRI, 
 | [ IOTA QC SIGN-OFF ] [ EJECT R0 DRIVE + WIPE RAM ] [ PRINT MINIMAL HL7/FHIR ]|
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 6. `v3.6` Lens Console: ***Wellcraft*** Preventive Vitality & *Inner Eye* Framework Console (`/l6/chi/wellcraft`)
+
+Runs strictly locally against the member's `LocalFirstR0PersonalPocketDriveV50`—supplying socially grounded lifestyle models and practices to `Tau`'s optional *Inner Eye* with zero cloud wearables, zero scoring streaks, and zero productivity pressure:
+
+```text
++------------------------------------------------------------------------------+
+| WELLCRAFT (/l6/chi/wellcraft) — PREVENTIVE VITALITY & INNER EYE [v3.6 0-FLT] |
++------------------------------------------------------------------------------+
+| EPISTEMIC (IOTA)  : Tier 1 Replicated (N = 4 Nodes) | Quackery Block: ACTIVE |
+| NUTRITION (GAMMA) : Pantry Match Local-R0 | Hearth Signal: k >= 5 (0 B PII)  |
+| BODY-MIND (LAMBDA): Futebol/Capoeira · Joy of Creating · Revel · Temenos     |
++------------------------------------------------------------------------------+
+| TAU INNER EYE GROUNDING (READ-ONLY FRAMEWORK SOURCE — 0 L3-L5 WRITE-BACK)    |
+|  * Measured Life (R0 Drive): Chi Lab Handover + Local Non-Cloud Sensors      |
+|  * Vitality / Equilibrium  : Compare Chosen Practices vs Measured Reality    |
+|  * Commitments             : 100% Voluntary Self-Shaped (0 Streaks/Shaming)  |
++------------------------------------------------------------------------------+
+| PRIVACY & SOVEREIGNTY LOCKS                                                  |
+|  * Cloud Wearables: 0 B [OK] | Mobile Flash: 0 B [OK] | Billing: 0 BCC [OK]  |
+|  * Right-to-Destroy: GUARANTEED | Existing Chi/Iota/Gamma/Lambda/Tau: INTACT |
++------------------------------------------------------------------------------+
+| [ EXPLORE IOTA GUIDE ] [ SEND BLINDED GAMMA NEED ] [ OPEN TAU INNER EYE ]    |
++------------------------------------------------------------------------------+
+```
