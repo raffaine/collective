@@ -12,11 +12,11 @@ Si l'on permettait à ces centaines de cycles de vie concurrents de muter direct
 \section{Anatomie quantitative de la densité de flux d'un nœud unique}
 \label{sec:workflow-density-anatomy}
 
-Afin de dimensionner \texttt{col-execd} contre une charge physique réaliste plutôt que des micro-bancs d'essai synthétiques, le Conseil architectural a audité chaque processus récurrent et à la demande à travers l'ensemble des vingt-cinq Scénarios Souverains, depuis l'adoption initiale par un foyer jusqu'à la maturité d'un campus biorégional. La concurrence des flux sur un seul nœud gouverné évolue à travers quatre stades institutionnels, répartis en six domaines fonctionnels : (1) Métabolique et écologique, (2) Cuisine et bioprocédés, (3) Énergie, eau et \texttt{HVAC}, (4) Fabrication et logistique, (5) Soins, somatique et apprentissage, et (6) Gouvernance et forge logicielle.
+Afin de dimensionner \texttt{col-execd} contre une charge physique réaliste plutôt que des micro-bancs d'essai synthétiques, le Conseil architectural a audité chaque processus récurrent et à la demande à travers l'ensemble des vingt-cinq Scénarios Souverains couvrant \textbf{sept vagues horizontales (\texttt{Vagues A--G})} et \textbf{\texttt{12/12} Biomes humains $\times$ naturels} (\texttt{BIOME-01} à \texttt{BIOME-12}), depuis l'adoption initiale par un foyer (incluant la Trousse d'amorçage sans terre pour 5 amis) jusqu'à la maturité d'un campus biorégional. La concurrence des flux sur un seul nœud gouverné évolue à travers quatre stades institutionnels, répartis en six domaines fonctionnels : (1) Métabolique et écologique, (2) Cuisine et bioprocédés, (3) Énergie, eau et \texttt{HVAC}, (4) Fabrication et logistique, (5) Soins, somatique et apprentissage, et (6) Gouvernance et forge logicielle.
 
 \subsection{Lois d'échelle du stade~1A au stade~3}
 
-Au \textbf{stade~1A (Graine de foyer, 1~lot)}, une résidence unique ou une grappe domestique personnelle à quatre nœuds (telle que le Lot~402 sur le banc d'essai Oasis \texttt{Couche~1b}) internalise l'alimentation de base, la récupération d'eau de pluie, le détournement domestique des eaux grises, le tamponnage solaire sur batterie et la menuiserie de base au garage. Même à cette échelle minimale, la genèse à table rase au Jour~1 s'élargit rapidement à mesure que la gardienne ou le gardien ratifie les politiques d'actifs en Couche~5 : les rotations culturales décalées exigent des instances de flux distinctes par cohorte de planche ; les jarres de fermentation indépendantes, les mijotages de bouillon d'os, les calendriers d'entretien d'outils et les moniteurs d'hystérésis de repos somatique portent la concurrence en régime permanent à \textbf{38--68 instances de flux simultanées}, dont \textbf{4--14 jetons} s'évaluent activement à tout cycle de $100\,\mathrm{ms}$ sur huit postes physiques.
+Au \textbf{stade~1A (Graine de foyer, 1~lot)}, une résidence unique ou une grappe domestique personnelle à quatre nœuds (telle que le Lot~402 sur le banc d'essai Oasis \texttt{L1 + SimL2}) internalise l'alimentation de base, la récupération d'eau de pluie, le détournement domestique des eaux grises, le tamponnage solaire sur batterie et la menuiserie de base au garage. Même à cette échelle minimale, la genèse à table rase au Jour~1 s'élargit rapidement à mesure que la gardienne ou le gardien ratifie les politiques d'actifs en Couche~5 : les rotations culturales décalées exigent des instances de flux distinctes par cohorte de planche ; les jarres de fermentation indépendantes, les mijotages de bouillon d'os, les calendriers d'entretien d'outils et les moniteurs d'hystérésis de repos somatique portent la concurrence en régime permanent à \textbf{38--68 instances de flux simultanées}, dont \textbf{4--14 jetons} s'évaluent activement à tout cycle de $100\,\mathrm{ms}$ sur huit postes physiques.
 
 Au \textbf{stade~1B (Maillage de quartier, 5--12 lots)}, des foyers adjacents fédèrent leurs communs de confiance d'anneau~1 (\texttt{R1}) tout en conservant une pleine souveraineté mono-nœud. Chaque nœud héberge désormais non seulement ses boucles métaboliques domestiques, mais aussi l'exécution de sous-commandes de canaux bilatéraux de compensation (\texttt{BCC}), des baux de prêt d'outillage partagé de four et de menuiserie, des rotations de halte-garderie ou de visites aux aînés entre plusieurs foyers, ainsi que des transferts de tournées en tricycle électrique cargo par routage de véhicules sous contrainte de capacité (\texttt{CVRP}). La concurrence mono-nœud s'élève à \textbf{95--185 flux simultanés}, activant \textbf{12--35 jetons actifs par cycle}.
 
@@ -379,7 +379,7 @@ Chaque nœud de tâche paramétré du Registre d'orchestration (\texttt{collecti
     \label{eq:mw-ms-uj-identity}
     1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J} \qquad (\text{identité entière exacte, facteur d'échelle nul}),
     \end{equation}
-    \texttt{col-execd} intègre la durée exacte de rampe thermique ou mécanique par sous-lot $\Delta t_{\mathrm{batch,ms}}$ et le budget total d'exergie $E_{\mathrm{total,uJ}}$ (intégrant le surcoût du cintre d'adaptation de Couche~2 de stade~I $P_{\mathrm{shim,mW}}$ et le Coût de remplacement écologique de Couche~3 $\lambda_{\mathrm{ERC}}$ par cycle) :
+    \texttt{col-execd} intègre la durée exacte de rampe thermique ou mécanique par sous-lot $\Delta t_{\mathrm{batch,ms}}$ et le budget total d'exergie $E_{\mathrm{total,uJ}}$ (intégrant la consommation continue de tare des cales externes non invasives de Couche~2 de stade~I $P_{\mathrm{shim,mW}}$ et le Coût de remplacement écologique de Couche~3 $\lambda_{\mathrm{ERC}}$ par cycle) :
     \begin{equation}
     \label{eq:tier1-thermal-ramp}
     \Delta t_{\mathrm{batch,ms}} = \left\lfloor \frac{\Delta H_{\mathrm{uJ}}}{P_{\mathrm{tool,mW}}} \right\rfloor, \qquad
@@ -454,7 +454,7 @@ Chaque nœud de tâche paramétré du Registre d'orchestration (\texttt{collecti
 \label{fig:three-tier-bpmn-cascade}
 \end{figure}
 
-Le listage~\ref{lst:bpmn-hardware-cascade-v50} présente l'implémentation C++20 de production complète de \texttt{EvaluateBpmnHardwareCascadeV50} et de ses structures SI 64~bits à virgule fixe issues de l'environnement d'exécution de la Pile Souveraine v5.0.0-HORIZON.
+Le listage~\ref{lst:bpmn-hardware-cascade-v50} présente l'implémentation C++20 de production complète de \texttt{EvaluateBpmnHardwareCascadeV50} et de ses structures SI 64~bits à virgule fixe issues de l'environnement d'exécution sans flottants à monde fermé de la Pile Souveraine \texttt{v3.6}.
 
 \begin{lstlisting}[language=C++, label={lst:bpmn-hardware-cascade-v50}, caption={Structures C++20 de production et évaluateur déterministe pour la Cascade d'adaptation matérielle BPMN à 3~niveaux (\texttt{CCI-5}, \texttt{D8}).}]
 #pragma once
@@ -464,7 +464,7 @@ Le listage~\ref{lst:bpmn-hardware-cascade-v50} présente l'implémentation C++20
 namespace collective::layer4 {
 
 enum class HardwareFleetTier : uint8_t {
-    kScavengedLayer7Shimmed = 0, // Stade I : Cerveau propriétaire + cintre L2 (ERC élevé & pannes aveugles)
+    kScavengedLayer7Shimmed = 0, // Stade I : Cerveau proprietaire + cale externe L2 (ERC eleve & pannes aveugles)
     kRightToRepairHybrid    = 1, // Stade II : Châssis lourd récupéré + cerveau capteur/actionneur ouvert L2
     kNativeOpenSpec         = 2  // Stade III : Mécanique spec ouverte + jumeau L2 prédictif complet
 };
@@ -482,7 +482,7 @@ struct ToolTwinCapabilityV50 {
     int64_t max_volume_ml{10'000};                 // Millilitres canoniques (mL)
     int64_t max_power_mw{1'800'000};               // Milliwatts canoniques (mW)
     int64_t max_temp_mk{523'150};                  // Millikelvins canoniques (523,15 K = 250,0 C)
-    int64_t parasitic_shim_overhead_mw{45'000};    // Tirage fantôme veille/cintre pour matériel Stade I
+    int64_t shim_tare_overhead_mw{45'000};         // Consommation de tare veille/cale pour materiel Stade I
     int64_t erc_amortized_per_cycle_uj{850'000'000LL}; // Coût de remplacement écologique L3 par cycle (uJ)
     int64_t unscheduled_fault_prob_bp{350};        // Taux de blocage aveugle en bp (Stade I : 3,50 %, Stade III : 5 bp)
     bool has_macro_substitute_available{false};
@@ -534,7 +534,7 @@ struct BpmnCascadeOutcomeV50 {
         (tool.max_power_mw > 0) ? (req.required_thermal_energy_uj / tool.max_power_mw) : 0;
     out.scaled_sub_batch_count = batches;
     out.scaled_duration_ms = batches * single_batch_duration_ms;
-    const int64_t shim_waste_uj = tool.parasitic_shim_overhead_mw * out.scaled_duration_ms;
+    const int64_t shim_waste_uj = tool.shim_tare_overhead_mw * out.scaled_duration_ms;
     out.total_exergy_with_erc_uj =
         (batches * req.required_thermal_energy_uj) + shim_waste_uj + (batches * tool.erc_amortized_per_cycle_uj);
     out.resolution = (batches > 1)
@@ -545,6 +545,27 @@ struct BpmnCascadeOutcomeV50 {
 
 } // namespace collective::layer4
 \end{lstlisting}
+
+\subsection{Intégration de \emph{Lithos}, \emph{Circuitbench}, \emph{Powerbench}, \emph{Cellbench} et des verrous d'interdiction de sécurité}
+\label{subsec:v36-benches-and-safety-vetoes}
+
+Dans la version~3.6, \texttt{EvaluateBpmnHardwareCascadeV50} ne fonctionne pas en vase clos~; il est encadré en amont par une vérification des règles de conception SHACL à monde fermé (\texttt{@vocab: null}, \texttt{sh:closed: true}) et par des verrous stratifiés de sécurité physique à travers quatre flux de fabrication de matériel ouvert et trois domaines de sécurité vitale~:
+
+\begin{enumerate}
+    \item \textbf{Silicium ouvert \emph{Lithos} (\texttt{SIL-0..3}) et la triade électromécanique (\emph{Circuitbench}, \emph{Powerbench}, \emph{Cellbench})~:}
+    \begin{itemize}
+        \item \emph{Lithos} (\texttt{shacl\_zero\_lithos\_v36.jsonld}) orchestre l'échelle d'émancipation du silicium de la société ouverte à 4~paliers, depuis la récupération sur cartes récupérées (\texttt{SIL-0}) et l'encapsulation céramique par écriture directe / OSAT ouvert (\texttt{SIL-1}) jusqu'aux filières ASIC et FPGA biorégionales à PDK ouvert en nœud mature $130\text{--}180\,\mathrm{nm}$ (\texttt{SIL-2}) et aux fonderies coopératives DUV fédérées de $28\text{--}65\,\mathrm{nm}$ (\texttt{SIL-3}). Comme le drapeau \texttt{sub28nmSilicon\-HonestPlanetary\-CommonsFlag == true} rejette explicitement les prétentions utopiques de lithographie EUV à $20$~milliards\,\$ dans une cour arrière, toute exigence de nœud inférieur à $28\,\mathrm{nm}$ sur un poste local \texttt{SIL-0..2} frappe de manière déterministe \texttt{kTier3TrueConstraintHardBlock} et escalade par \textit{Diff} sémantique de Couche~6 vers la découverte fédérée des communs, tandis que les étapes en banc humide imposent $\ge 9\,000\,\mathrm{bp}$ de recyclage en boucle fermée de l'eau ultra-pure (\texttt{UPW}), $0\,\mu\mathrm{g}$ d'effluents non traités de fluorure ou de solvant, des résines photosensibles sans \texttt{PFAS}, des verrous de travail en binôme entre deux gardiens et des audits optiques/\texttt{MEB} (\texttt{SEM}) de porte dérobée du \texttt{GDSII} jusqu'à la puce.
+        \item \emph{Circuitbench} (\texttt{shacl\_alpha\_circuitbench\_v36.jsonld}) s'associe directement à \emph{Lithos} pour produire des cartes porteuses enfichables d'une durée de service de $20$~ans (espacement des pistes réparable à la main $\ge 200\,\mu\mathrm{m}$, zéro carte noyée dans la résine ni verrouillée par DRM, $\ge 7\,000\,\mathrm{bp}$ de réemploi de composants récupérés \texttt{Mu}, $\le 15\,\mu\mathrm{g/m}^3$ de $\mathrm{PM}_{2.5}$ de fumées de soudure et dépistage d'implants \emph{Rho}). Lorsqu'un atelier local ne dispose pas de gravure chimique en boucle fermée, le Niveau~2 épisse le fraisage d'isolation CNC sans chimie (\texttt{tier1ChemicalFree\-CncMillingDefault}).
+        \item \emph{Powerbench} (\texttt{shacl\_alpha\_powerbench\_v36.jsonld}) régit la grosse électrotechnique non électronique ---~rebobinage de moteurs ($\ge 7\,000\,\mathrm{bp}$ de cuivre recyclé), transformateurs, appareillage de commutation et groupes motopropulseurs électriques~--- imposant une résistance d'isolement $\ge 100\,\mathrm{M}\Omega$, zéro huile diélectrique toxique et un déclencheur mécanique à levier rouge $\le 4\,\mathrm{ms}$ avec \emph{zéro logiciel dans la chaîne de déclenchement de sécurité} (CEI~61508 \parencite{iec61508})~; les tâches excédant $1\,\mathrm{kV}$ ou exigeant des aimants frittés de terres rares trappent proprement au Niveau~3.
+        \item \emph{Cellbench} (\texttt{shacl\_alpha\_cellbench\_v36.jsonld}) classe les blocs de stockage $\mathrm{LiFePO_4}$ et $\mathrm{Na}$-ion de seconde vie (état de santé \texttt{SOH} $\ge 8\,000\,\mathrm{bp}$ en traction et $\ge 6\,500\,\mathrm{bp}$ en stationnaire, dispersion de résistance interne en série $\le 500\,\mathrm{bp}$, coupure thermique dure $\le 328\,150\,\mathrm{mK}$), bannissant les blocs collés ou enrobés de résine et proscrivant les chimies \texttt{NMC} à haut risque à l'intérieur des enveloppes résidentielles \texttt{R0/R1}. Le Niveau~1 met à l'échelle le cyclage multicellules sur les canaux d'essai disponibles, tandis que le Niveau~2 substitue un stockage thermique ou cinétique non chimique lorsque c'est applicable.
+    \end{itemize}
+
+    \item \textbf{Listes d'interdiction de synthèse avant vol et verrous de quarantaine des cuves (\emph{Chembench} \texttt{CHEM-0..3} \& \emph{Materia Medica} \texttt{MED-0..3})~:}
+    Avant même que \texttt{EvaluateBpmnHardwareCascadeV50} ne tente une mise à l'échelle de Niveau~1 ou une macro-substitution de Niveau~2, la Couche~4 applique des verrous d'interdiction de sécurité non contournables avant vol. Sous \emph{Chembench} (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}), toute recette référençant des armes chimiques à double usage ou des explosifs, des \texttt{PFAS} et fluorocarbures halogénés, du chrome hexavalent, des colorants aux métaux lourds ou azoïques (\texttt{Nu}, $0\,\mathrm{mg}$) ou du $\mathrm{CS}_2$ déclenche immédiatement un veto dur à la compilation et à l'exécution ---~aucune substitution de macro-activité de Niveau~2 ne peut injecter un précurseur prohibé. De même, le verrou d'exclusion mutuelle de provenance en Couche~3 (\texttt{industrialVsClinical\-VesselCross\-ContaminationBanned}, section~\ref{subsec:ch3-chembench-quarantine}) interdit à \texttt{EvaluateBpmnHardwareCascadeV50} de lier un flux clinique \texttt{Chi} ou culinaire \texttt{Gamma} sur une station industrielle \texttt{Alpha} ou de pyrolyse \texttt{Mu}. Sous \emph{Materia Medica} (\texttt{shacl\_chi\_materia\_medica\_v36.jsonld}), la synthèse d'injectables de quartier en \texttt{R2} est proscrite, les dosages \texttt{HPLC}/\texttt{GC-MS} \texttt{Chi} inférieurs à $9\,950\,\mathrm{bp}$ ($99{,}50\,\%$) détournent de façon déterministe le lot vers \texttt{BIO\_WASTE\_SLUDGE} $\to$ pyrolyse stérile \texttt{Mu}, et les bancs de solvants \texttt{Mu} imposent $\ge 9\,000\,\mathrm{bp}$ de récupération en boucle fermée avec $0\,\mu\mathrm{g}$ d'effluents non traités.
+
+    \item \textbf{Verrous de sécurité à sécurité intégrée ouverte sur gâche de porte \texttt{Zeta} (\texttt{shacl\_zeta\_r0\_r1\_access\_v36})~:}
+    Chaque enveloppe d'actionnement de Couche~2 touchant une quincaillerie de porte dans les espaces \texttt{R0} ou \texttt{R1} vérifie deux invariants de la section~\ref{subsec:ch3-zeta-xi-interlocks} avant d'admettre un flux~: le loquet physique en laiton de repos demeure strictement une coupure d'infrastructure numérique (et non un verrou), et les actionneurs de gâche de porte basculent par défaut en ouverture intégrée (\texttt{FAIL\_OPEN}) lors d'une panne électrique, rejetant tout bail ou transition d'état BPMN demandant \texttt{FAIL\_LOCKED\_WITH\_ALT\_EGRESS} à moins que \texttt{r0IndependentMechanical\-AltEgressVerified == true}.
+\end{enumerate}
 
 \subsection{Chorégraphie de nœud enveloppant colocalisé à travers les cloisons domestiques partagées}
 \label{subsec:colocated-envelope-choreography}

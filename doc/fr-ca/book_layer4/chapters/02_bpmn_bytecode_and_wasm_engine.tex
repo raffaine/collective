@@ -7,7 +7,7 @@ Un mode de défaillance récurrent des projets d'automatisation communautaire r�
 
 Comme l'a relevé l'audit du banc d'essai Oasis mené par le Conseil (Plafond~\#1), même notre prototype initial \texttt{SharedStackRuntime} manifestait cette tension : tandis que \texttt{pea\_garden\_and\_soup\_lifecycles.bpmn.json} déclarait des graphes Business Process Model and Notation (BPMN~2.0) épurés \parencite{omg2011bpmn,chinosi2012bpmn}, le prototype C++ évaluait plusieurs transitions par l'intermédiaire de méthodes propres au domaine telles que \texttt{EnsureSpecificWorkflowSpawned()} et \texttt{StepGardenWorkflowBiologyAndTimers()}, tandis que \texttt{col-execd/main.cpp} opérait comme un harnais de tampon circulaire télémétrique UHAI à $10\,\mathrm{Hz}$ en attente d'une exécution réelle sur bytecode.
 
-La version~3.1 de \texttt{col-execd} élimine tout branchement C++ spécifique à un domaine à l'intérieur de l'orchestrateur. La Couche~4 est strictement une \textbf{machine à états générique déterministe et une machine virtuelle de bytecode}. Qu'un nœud inocule des semences de \textit{Pisum sativum} avec \textit{Rhizobium leguminosarum}, maintienne un bouillon d'os ou une soupe aux pois à la létalité de pasteurisation de Bigelow, achemine des tournées de tricycles électriques cargo ou compile sa propre arborescence source de démon sous le \texttt{Scénario Zéro}, chaque processus entre dans \texttt{col-execd} sous la forme d'un paquet de bytecode BPMN~2.0 adressé par contenu, jumelé à un module de prédicats WebAssembly (\texttt{Wasmtime}) sans virgule flottante \parencite{haas2017wasm}.
+La version~3.6 de \texttt{col-execd} élimine tout branchement C++ spécifique à un domaine à l'intérieur de l'orchestrateur. La Couche~4 est strictement une \textbf{machine à états générique déterministe et une machine virtuelle de bytecode}. Qu'un nœud inocule des semences de \textit{Pisum sativum} avec \textit{Rhizobium leguminosarum}, maintienne un bouillon d'os ou une soupe aux pois à la létalité de pasteurisation de Bigelow, achemine des tournées de tricycles électriques cargo ou compile sa propre arborescence source de démon sous le \texttt{Scénario Zéro}, chaque processus entre dans \texttt{col-execd} sous la forme d'un paquet de bytecode BPMN~2.0 adressé par contenu, jumelé à un module de prédicats WebAssembly (\texttt{Wasmtime}) sans virgule flottante \parencite{haas2017wasm}.
 
 Dans ce chapitre, nous spécifions la chaîne de compilation anticipée, formalisons le franchisage libre («~Le système \textit{Speedee Service} sans la rente~») à travers les Trois Bibliothèques Souveraines JSON-LD adressées par contenu et quatre modes d'instanciation, démontrons pourquoi les instructions IEEE-754 en virgule flottante doivent être éradiquées au chargement des modules, établissons l'invariant métrologique à deux zones opposant le noyau canonique du Système international (SI) à virgule fixe à la localisation des unités humaines de bordure en Couche~6 parallèlement à la division euclidienne à retenue propagée (résolvant le défaut de mise à l'échelle kilojoule contre mégajoule du prototype), et détaillons le cadre \texttt{BpmnTokenFrame} de 64~octets aligné sur ligne de cache ainsi que son cycle d'exécution à 12~états.
 
@@ -134,6 +134,13 @@ Chaque gabarit de flux paramétré du Registre d'orchestration prend en charge \
 \item \textbf{Mode 4 --- Montage en terrain vierge (La réserve expérimentale de $15\,\%$) :} En utilisant l'allocation constitutionnelle du Pilier~I de \textbf{$85\,\%$ de produits de base vérifiés / $15\,\%$ de \textit{montage} compositionnel} (\texttt{D4}, \texttt{D7}), les pionniers animés par une idée culinaire ou de fabrication non sollicitée composent de nouvelles macro-activités BPMN de Couche~4 via les ateliers de Couche~6 (\texttt{Sovereign Forge Studio}). Une fois validées par les cellules de pesée de dégagement d'étagère en Couche~2 et les enregistrements \texttt{collective:thermodynamicProof} en Couche~3, les expériences de \textit{montage} réussies sont republiées vers le Registre d'orchestration comme nouvelles franchises amont pour les communs mondiaux.
 \end{enumerate}
 
+\subsection{Vérification des règles de conception SHACL en monde fermé et plafond WASM de 256~Mio}
+\label{subsec:ch2-shacl-wasm-cap}
+
+Avant qu'une quelconque intention BPMN descendante issue des 17+~lentilles d'application de Couche~6 n'entre dans \texttt{col-bpmnc} ou n'atteigne la ratification de gouvernance en Couche~5, \texttt{col-commonsd} exécute une \textbf{vérification des règles de conception (DRC) SHACL en monde fermé} sur les \textbf{20~schémas SHACL actifs \texttt{@vocab: null} (\texttt{sh:closed: true})} dans \texttt{core/6\_intent/shacl/}, validés en continu par \textbf{98/98 tests exécutables de falsification}. Parce que \texttt{@vocab: null} et \texttt{sh:closed: true} rejettent à l'analyse toute clé de propriété non reconnue, toute annotation d'inférence en monde ouvert ou tout littéral en virgule flottante, les intentions malformées ou ambiguës échouent immédiatement à la frontière de Couche~6 plutôt que de traverser silencieusement la compilation.
+
+À l'exécution, cette discipline d'entrée en monde fermé s'associe à une enveloppe stricte de mémoire et d'exécution à l'intérieur de \texttt{col-execd}. Chaque module compilé et manifeste de capacité impose un \textbf{plafond strict de mémoire linéaire WebAssembly de 256~Mio} (\texttt{max\_wasm\_linear\_memory\_bytes = 268435456ULL}, soit $268\,435\,456$~octets, dans \texttt{execd\_self\_host.hpp}) ainsi que des budgets fixes de carburant d'instructions par cycle. En exécutant les requêtes de graphes locales finies de niveau~5 en Datalog et SPARQL-lite en C5/C6 --- telles que la preuve d'atteignabilité nulle dans le graphe entre les dossiers cliniques privés \texttt{Chi}/\texttt{Tau}/\texttt{Phi} et toute exportation \textit{Xenia} --- strictement à l'intérieur de cette arène linéaire bornée à $256\,\mathrm{Mio}$ et de ce plafond de carburant fixe, \texttt{col-execd} garantit la terminaison déterministe des requêtes et prévient les pannes par épuisement mémoire (OOM) sur les ordinateurs monocartes récupérés.
+
 \section{La loi du zéro-flottant (\texttt{floating\_point\_opcodes == 0})}
 \label{sec:ch2-zero-float-law}
 
@@ -210,28 +217,28 @@ Observons l'élégance algébrique qui relie la puissance (\texttt{\_mw}), le te
 À chaque cycle de $100\,\mathrm{ms}$ de \texttt{col-execd}, l'intégration de la sortie d'un onduleur électrique ou du tirage d'un chauffe-eau à induction exige \textbf{zéro division} : une bouilloire de $2\,400\,\mathrm{W}$ ($2\,400\,000\,\mathrm{mW}$) fonctionnant pendant un cycle de $100\,\mathrm{ms}$ dépense exactement $240\,000\,000\,\mu\mathrm{J}$ ($240\,\mathrm{J}$).
 
 Pourquoi l'uniformité de bout en bout en microjoules (\texttt{\_uj}) est-elle si cruciale ? Lors de l'audit de code de \texttt{src/daemons/col-execd/execd\_self\_host.hpp} mené par le Conseil (Plafond~\#6), nos ingénieurs ont découvert un bogue classique de frontière d'unités à la ligne~324 dans \texttt{ResolveRecursiveBomNode()} :
-\begin{lstlisting}[language=C++,caption={Le défaut de mise à l'échelle $10^9$ kilojoule contre mégajoule découvert dans le prototype \texttt{execd\_self\_host.hpp:324} et sa résolution v3.1.},label={lst:ch2-uj-scaling-fix}]
-// DEFAUT DU PROTOTYPE (execd_self_host.hpp:324) :
+\begin{lstlisting}[language=C++,caption={Le défaut de mise à l'échelle $10^9$ kilojoule contre mégajoule découvert dans le prototype \texttt{execd\_self\_host.hpp} et sa résolution v3.6.},label={lst:ch2-uj-scaling-fix}]
+// DEFAUT DU PROTOTYPE :
 // 1 MJ = 1 000 000 000 000 uJ (10^12 uJ), PAS 10^9 uJ (qui vaut 1 kJ) !
 // Diviser par 10^9 étiquetait à tort des kilojoules comme mégajoules (erreur 1000x),
 // et tronquait à zéro tout déficit d'exergie inférieur à 1 kJ !
 out_yield_packet->required_exergy_mj =
     static_cast<int64_t>(required_exergy_uj / 1000000000ULL); // BOGUE : 10^9 = kJ !
 
-// RESOLUTION FILAIRE RATIFIEE V3.1 :
-// Ne jamais diviser ni changer de préfixe SI à travers les structs IPC !
-// Transporter les microjoules (_uj) signés/non signés de bout en bout L2->L3->L4->L5.
-// Max int64_t = 9 223 372 036 854 775 807 uJ (~9,22 TJ = 2,56 GWh).
-out_yield_packet_v31->required_exergy_uj =
+// RESOLUTION FILAIRE RATIFIEE V3.6 (execd_self_host.hpp) :
+// Imposer 1 MJ = 10^12 uJ là où la conversion en mégajoules est auditée, et transporter
+// les microjoules (_uj) de bout en bout L2 -> L3 -> L4 -> L5 sans division !
+constexpr uint64_t kMicrojoulesPerMegajoule = 1000000000000ULL;
+out_yield_packet->saved_exergy_uj =
     static_cast<int64_t>(required_exergy_uj); // Exact à 1 uJ près ; zéro division !
 \end{lstlisting}
-En bannissant les divisions de changement d'échelle d'unités à travers les paquets filaires et en normalisant chaque canal du Grand Livre (\texttt{PairwiseBccChannel::balance\_u\_to\_v\_uj}), nœud de nomenclature (\texttt{RecursiveBomNode::required\_exergy\_uj}) et paquet de remontée ascendante strictement en \texttt{\_uj}, les discordances de préfixe de facteur $1000\times$ disparaissent définitivement.
+Dans \texttt{src/daemons/col-execd/execd\_self\_host.hpp}, \texttt{ResolveRecursiveBomNode()} ancre désormais explicitement \texttt{kMicrojoulesPerMegajoule = 1000000000000ULL} ($10^{12}$) tout en propageant \texttt{saved\_exergy\_uj} directement en microjoules. En bannissant les divisions de changement d'échelle d'unités à travers les paquets filaires et en normalisant chaque canal du Grand Livre (\texttt{PairwiseBccChannel::balance\_u\_to\_v\_uj}), nœud de nomenclature (\texttt{RecursiveBomNode::required\_exergy\_uj}) et paquet de remontée ascendante strictement en \texttt{\_uj}, les discordances de préfixe de facteur $1000\times$ disparaissent définitivement.
 
 \subsection{Division euclidienne à retenue propagée avec accumulateurs de reste persistants}
 
 Alors que l'intégration puissance-temps évite toute division, les lois cinétiques physiques --- telles que le prélèvement d'humidité par évapotranspiration, les rapports de récupération d'échangeur thermique ou la progression de maturité photothermique sur $43\,200\,\mathrm{s}$ --- divisent inévitablement un produit par un dénominateur d'échelle $D > 0$. Si un flux calcule naïvement $\Delta x_t = \lfloor N_t / D \rfloor$ à chaque cycle de $100\,\mathrm{ms}$ et rejette le reste, tout taux produisant $N_t < D$ par cycle donne $\Delta x_t = 0$ pour toujours, gelant complètement les processus biologiques lents !
 
-Les Couches~1b et~4 éliminent la dérive de troncature entière au moyen d'\textbf{accumulateurs persistants de reste euclidien} (illustrés par \texttt{growth\_sub\_accum} et \texttt{moisture\_et\_sub\_accum} dans \texttt{SharedStackRuntime}) :
+\texttt{SimL2} et la Couche~4 éliminent la dérive de troncature entière au moyen d'\textbf{accumulateurs persistants de reste euclidien} (illustrés par \texttt{growth\_sub\_accum} et \texttt{moisture\_et\_sub\_accum} dans \texttt{SharedStackRuntime}) :
 
 \begin{lstlisting}[language=C++,caption={Division entière euclidienne déterministe à retenue propagée avec dérive cumulative de troncature nulle.},label={lst:ch2-euclidean-accum}]
 struct alignas(8) EuclideanRateAccumulator {
@@ -307,13 +314,13 @@ Exergie électrique de lot & \texttt{1,30 kWh} budget & \texttt{int64\_t} (\text
 
 Dans le prototype Oasis (Plafond~\#2), \texttt{L4WorkflowInstance} souffrait de trois goulots structurels dès que l'on dépassait les six flux semences du Lot~402 : (1) \texttt{HasWorkflow(wf\_id)} imposait un verrou mono-instance par définition de flux, rendant impossible de conduire quatre planches décalées de pois ou douze jarres de lactofermentation en parallèle sous le même graphe BPMN ; (2) des champs propres au domaine (\texttt{crop\_growth\_bp}, \texttt{estimated\_nitrogen\_ppm}) étaient enfouis directement dans la structure de l'orchestrateur aux côtés de \texttt{std::string} allouées sur le tas qui dispersaient l'état à travers les lignes de cache du processeur ; et (3) \texttt{BpmnTokenState} ne suivait que cinq états grossiers via un balayage linéaire de vecteur.
 
-Dans la version~3.1, toutes les variables spécifiques au domaine sont expulsées hors de la Couche~4 vers des registres d'entités adressés par contenu en Couche~3, indexés par \texttt{(scope\_entity\_id, prop\_hash)}. Plusieurs instances simultanées d'un même \texttt{workflow\_def\_cid} sont adressées de façon unique par le triplet \texttt{(workflow\_def\_cid, scope\_entity\_id, instance\_nonce)} --- permettant à \texttt{bed\_01} jusqu'à \texttt{bed\_04} d'exécuter des cycles de vie indépendants et décalés sur un bytecode identique.
+Dans la version~3.6, toutes les variables spécifiques au domaine sont expulsées hors de la Couche~4 vers des registres d'entités adressés par contenu en Couche~3, indexés par \texttt{(scope\_entity\_id, prop\_hash)}. Plusieurs instances simultanées d'un même \texttt{workflow\_def\_cid} sont adressées de façon unique par le triplet \texttt{(workflow\_def\_cid, scope\_entity\_id, instance\_nonce)} --- permettant à \texttt{bed\_01} jusqu'à \texttt{bed\_04} d'exécuter des cycles de vie indépendants et décalés sur un bytecode identique.
 
 \subsection{Agencement exact du \texttt{BpmnTokenFrame} de 64~octets sur ligne de cache L1}
 
 Dans l'arène de \texttt{col-execd}, chaque jeton d'exécution occupe \textbf{précisément une ligne de cache CPU de 64~octets} (\texttt{alignas(64)}), sans aucun pointeur sur le tas ni aucune allocation \texttt{std::string} :
 
-\begin{lstlisting}[language=C++,caption={Cadre \texttt{BpmnTokenFrame} de 64~octets aligné sur ligne de cache et énumération du cycle de vie à 12~états dans \texttt{col-execd} v3.1.},label={lst:ch2-token-frame}]
+\begin{lstlisting}[language=C++,caption={Cadre \texttt{BpmnTokenFrame} de 64~octets aligné sur ligne de cache et énumération du cycle de vie à 12~états dans \texttt{col-execd} v3.6.},label={lst:ch2-token-frame}]
 enum class TokenLifecycleState : uint8_t {
     DORMANT                = 0,  // Emplacement non alloué dans l'arène de jetons
     READY                  = 1,  // Exécutable dans la file de priorité 5 paliers ce cycle

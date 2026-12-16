@@ -12,7 +12,7 @@ Ce chapitre spécifie les cinq mécanismes par lesquels la Couche~4 réalise la 
 \item \textbf{Exécution sans état sur la Couche~3 (\texttt{col-storaged}) :} Traiter l'arène en cache L1 de \texttt{col-execd} strictement comme une projection éphémère et reconstructible au-dessus des trames atomiques \texttt{BatchStepCommit} persistées dans des journaux à écriture anticipée RocksDB, des types de données répliqués sans conflit (CRDT) Automerge/Yrs et des graphes de Merkle-DAG InterPlanetary Linked Data (IPLD) adressés par contenu \parencite{shapiro2011crdt,kleppmann2017designing}.
 \item \textbf{Ordonnancement lexicographique \texttt{L3ResourceLeaseLock} :} Éliminer par construction les interblocages de Coffman à travers quatre classes canoniques de ressources physiques, renforcé par des durées de vie (TTL) sur horloge logique hybride (HLC) et des jetons de barrière monotones \parencite{kulkarni2014logical}.
 \item \textbf{Baux de frontière de l'Hyperviseur de nœud enveloppant et Jurisprudence à deux vitesses (\texttt{CCI-4}, \texttt{D5}, \texttt{D6}) :} Envelopper plusieurs nœuds polycentriques colocalisés de Couche~5 ($N=1$ Studio solo, $N=1$ Établi de fabrication, $N=4$ Foyer domestique) dans un \textbf{Hyperviseur de nœud enveloppant} fractal et aveugle au domaine (\textit{Pièce/Bâtiment $\to$ Rue/Microréseau $\to$ Bassin versant biorégional}) qui remplace $O(K^2)$ traités politiques bilatéraux par $O(K)$ baux de frontière physique aveugles au domaine (\texttt{EnvelopingBoundaryLeaseV50}), régis par une préemption de danger Couche~2 en voie rapide et une compilation de précédents par \textit{Diff} sémantique en voie lente.
-\item \textbf{La file de priorité constitutionnelle à cinq paliers et le délestage selon l'état de charge :} Appliquer une préséance stricte écologique et de survie humaine ($F_{\mathrm{eco}} \succ B_{\mathrm{baseline}} \succ \mathrm{Entraide} \succ \mathrm{Discrétionnaire} \succ \mathrm{Exportation}$) via des courbes d'hystérésis à bascule de Schmitt sur budget de carburant et un délestage en un cycle des exportations de palier~5.
+\item \textbf{La file de priorité constitutionnelle à cinq paliers et le délestage selon l'état de charge :} Appliquer une préséance stricte écologique et de survie humaine ($F_{\mathrm{eco}} \succ B_{\mathrm{baseline}} \succ \text{Entraide} \succ \text{Discrétionnaire} \succ \text{Exportation}$) via des courbes d'hystérésis à bascule de Schmitt sur budget de carburant et un délestage en un cycle des exportations de palier~5.
 \item \textbf{Contrôle d'admission sur horizon prévisionnel :} Vérifier les profils de lots thermiques et biologiques sur plusieurs heures contre des trajectoires conservatrices P90 de production solaire et de stockage \textit{avant} de franchir des frontières irréversibles d'actionnement physique.
 \end{enumerate}
 
@@ -149,6 +149,57 @@ Chaque \texttt{L3ResourceLeaseLock} (listage~\ref{lst:ch3-lease-struct}) impose 
 \item \textbf{\texttt{fencing\_token} strictement monotone :} Chaque fois que la ressource $r$ est louée ou renouvelée à un nouveau détenteur, la Couche~3 incrémente son \texttt{fencing\_token} 64~bits propre à la ressource ($\phi_1 < \phi_2 < \dots$) et enchâsse $\phi_k$ dans chaque \texttt{ActuationEnvelopeV1} et validation de règlement résultante. Les microcontrôleurs de Couche~2 et les registres de Couche~3 mémorisent $\phi_{\max}(r)$ et rejettent sans condition tout paquet retardé portant $\phi < \phi_{\max}(r)$, garantissant zéro écriture zombie périmée après la guérison d'une partition.
 \end{itemize}
 
+\subsection{Verrous mutex de quarantaine des réacteurs étiquetés par provenance et listes de blocage de synthèse (\emph{Chembench})}
+\label{subsec:ch3-chembench-quarantine}
+
+L'ordonnancement lexicographique prévient les interblocages d'attente circulaire entre lots concurrents, mais la sécurité physique dans les laboratoires communautaires polyvalents exige un second invariant orthogonal à l'intérieur de \texttt{ResourceClass::PHYSICAL\_STATION} : la \textbf{quarantaine irréversible de provenance}. En vertu du contrat \emph{Chembench} de la version~3.6 (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld} \parencite{w3c2020jsonld}), un campus coopératif abrite fréquemment à la fois des paillasses cliniques d'apothicairerie (\texttt{Chi}), des cuisines collectives (\texttt{Gamma}), des lignes industrielles de gravure chimique et de biorésines (\texttt{Alpha}), ainsi que des bancs de pyrolyse ou de récupération de solvants (\texttt{Mu}). Partager un condenseur en verre, un collecteur de tubulures ou un réacteur en acier inoxydable entre des flux industriels et consommables engendre un risque toxicologique inacceptable, même lorsque le réacteur est passé à l'autoclave entre deux lots.
+
+Pour imposer un isolement physique strict sans approximation à l'exécution, chaque poste ou réacteur enregistré sous \texttt{ResourceClass::PHYSICAL\_STATION} porte un masque binaire immuable de provenance de Couche~3 (\texttt{StationProvenanceMask}) épinglé lors de la mise en service et propagé par \texttt{col-storaged}. Chaque fois que \texttt{col-execd} évalue une demande de bail pour un flux clinique (\texttt{Chi}) ou culinaire (\texttt{Gamma}), la Couche~3 vérifie l'invariant \textbf{Mutex de quarantaine des réacteurs} (\texttt{industrialVs\-ClinicalVessel\-CrossContaminationBanned}) : tout équipement, verrerie ou tubulure portant des bits de provenance industrielle (\texttt{Alpha}) ou de résidus/récupération (\texttt{Mu}) provoque un refus déterministe du bail avant l'actionnement. Simultanément, en amont de l'acquisition du bail, le vérificateur de règles de conception SHACL en monde fermé et le portail pré-vol BPMN compilé appliquent des listes de blocage strictes de synthèse refusant toute recette touchant aux armes chimiques à double usage ou aux explosifs (\texttt{dualUseChemical\-WeaponsAndExplosivesBanned}), aux \texttt{PFAS} et fluorocarbures halogénés, au disulfure de carbone ($\mathrm{CS}_2$ ; \texttt{pfasHalogenated\-AndCs2ViscoseBanned}), au chrome hexavalent ou aux colorants à métaux lourds et azoïques (\texttt{Nu}, plafonnés strictement à $0\,\mathrm{mg}$), ainsi que les interdictions de colocalisation résidentielle dangereuse (\texttt{residentialHazardous\-ChemistryColocationBanned}), le verrouillage minimal en binôme de deux Gardiens (\texttt{hazardousLabBuddyMinStewards} $\ge 2$), la récupération de solvants en boucle fermée ($\ge 9\,000\,\mathrm{bp}$) et zéro effluent chimique non traité ($0\,\mu\mathrm{g}$).
+
+\begin{lstlisting}[language=C++,caption={Mutex déterministe de quarantaine des réacteurs \texttt{PHYSICAL\_STATION} et garde pré-vol sur liste de blocage de synthèse \emph{Chembench} (zéro flottant).},label={lst:ch3-chembench-quarantine}]
+enum StationProvenanceBits : uint32_t {
+    PROV_NONE             = 0x00U,
+    PROV_CLINICAL_CHI     = 0x01U, // Réacteurs cliniques et d'apothicairerie (Chi)
+    PROV_CULINARY_GAMMA   = 0x02U, // Cuves culinaires et de bouillon alimentaires (Gamma)
+    PROV_INDUSTRIAL_ALPHA = 0x04U, // Décapants, biorésines, réactifs industriels (Alpha)
+    PROV_PYROLYSIS_MU     = 0x08U  // Pyrolyse de résidus et récupération de solvants (Mu)
+};
+
+struct alignas(8) ChembenchPreFlightLeaseCheckV36 {
+    uint32_t station_provenance_mask{0U};
+    uint32_t requested_domain_bit{0U};
+    int32_t  solvent_recovery_bp{0};             // Doit être >= 9000 bp (90,00 %)
+    int32_t  heavy_metal_azo_dye_mg{0};          // Doit être == 0 mg
+    int32_t  untreated_effluent_ug{0};           // Doit être == 0 ug
+    uint16_t active_lab_stewards{0U};            // Doit être >= 2 pour paillasses dangereuses
+    bool     touches_dual_use_or_explosive{false};
+    bool     touches_pfas_cr6_or_cs2{false};
+    bool     residential_colocation{false};
+};
+
+[[nodiscard]] constexpr bool IsChembenchStationLeasePermitted(
+    const ChembenchPreFlightLeaseCheckV36& req) noexcept {
+    // Listes de blocage strictes de synthèse et interdiction résidentielle
+    if (req.touches_dual_use_or_explosive || req.touches_pfas_cr6_or_cs2 ||
+        req.residential_colocation || req.heavy_metal_azo_dye_mg != 0 ||
+        req.untreated_effluent_ug != 0 || req.solvent_recovery_bp < 9000 ||
+        req.active_lab_stewards < 2U) {
+        return false;
+    }
+    // Quarantaine stricte de provenance : Chi/Gamma isolés de Alpha/Mu
+    const bool wants_consumable =
+        (req.requested_domain_bit & (PROV_CLINICAL_CHI | PROV_CULINARY_GAMMA)) != 0U;
+    const bool station_has_industrial =
+        (req.station_provenance_mask & (PROV_INDUSTRIAL_ALPHA | PROV_PYROLYSIS_MU)) != 0U;
+    if (wants_consumable && station_has_industrial) {
+        return false; // industrialVsClinicalVesselCrossContaminationBanned
+    }
+    return true;
+}
+\end{lstlisting}
+
+Le listage~\ref{lst:ch3-chembench-quarantine} garantit que la quarantaine des réacteurs est appliquée exactement à la même frontière transactionnelle RocksDB déterministe que l'acquisition lexicographique de verrous : une bifurcation mal configurée ou un opérateur pressé ne peut jamais ordonnancer une teinture clinique ou un lot de bouillon sur de la verrerie industrielle réemployée.
+
 \section{Baux de frontière de l'Hyperviseur de nœud enveloppant et Jurisprudence à deux vitesses (\texttt{CCI-4}, \texttt{D5}, \texttt{D6})}
 \label{sec:ch3-enveloping-hypervisor}
 
@@ -211,6 +262,68 @@ Sous les Quatre Piliers constitutionnels de la Couche~5 --- (I) \textit{Allocati
 \item \textbf{La Voie lente (\texttt{ConstraintConflictEvent} $\to$ L5 $\to$ scrutin \textit{Diff} sémantique L6 $\to$ précédent compilé en L4) :}
         Chaque fois que deux nœuds enfants entrent en collision sur un conflit non urgent et non cartographié (par exemple, le déchargement du four à céramique et la répétition de marionnettes pour enfants demandant tous deux le bail de la cour le samedi à \texttt{10:00} au même palier de priorité), ou lorsqu'un nœud préempté souhaite raffiner des seuils de capteurs après un événement de Voie rapide, \texttt{col-execd} ne devine jamais politiquement. Il arrête l'étape en conflit et émet un \texttt{ConstraintConflictEvent} structuré (\texttt{YieldReason::UNMAPPED\_POLICY\_CONFLICT}) portant la trace télémétrique SI exacte (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ms}) vers le haut à travers \texttt{l4\_l5.sock} jusqu'à \texttt{col-kmsd}. La Couche~5 escalade le conflit sur \texttt{l5\_l6.sock} vers \texttt{col-commonsd}, qui le décompile en un \textbf{scrutin de \textit{Diff} sémantique de Couche~6} lisible par les humains (proposant par exemple une double corroboration de capteurs $\text{MoistureSensor} > 100\,\mathrm{mL} \land \text{FlowRateDelta} > 50\,\mathrm{mL/s}$ assortie d'un report prioritaire automatique de $+120\,\mathrm{min}$ pour le studio). Une fois que les membres du nœud enveloppant ont ratifié le scrutin selon la loi unifiée de vote $V_i(t) = B + R_i(t) = 1 + R_i(t)$ ($V_{i,\mathrm{bp}}(t) = 10\,000 + R_{i,\mathrm{bp}}(t)$), le Compilateur sociétal descendant de Couche~6 ($\Pi_{\mathrm{down}}$) recompile la résolution ratifiée vers le bas à travers la Couche~5 en prédicats permanents de garde de préemption BPMN en Couche~4 --- garantissant que la communauté \textit{ne vote jamais deux fois sur le même conflit}.
 \end{enumerate}
+
+\subsection{Verrouillages de sécurité vitale des gâches de porte (\texttt{Zeta}) et ordonnancement de frontières multi-suites (\texttt{Xi} \emph{Atrium})}
+\label{subsec:ch3-zeta-xi-interlocks}
+
+Deux contrats SHACL concrets de la version~3.6 précisent la manière dont \texttt{EnvelopingBoundaryLeaseV50} et les machines à états de sécurité de Couche~2 régissent les seuils physiques dans les bâtiments résidentiels et coopératifs sans transformer la gérance numérique en captivité domestique ni en surveillance :
+
+\begin{enumerate}
+\item \textbf{Prédicat de sûreté \texttt{FAIL\_OPEN} des serrures et gâches de porte \texttt{Zeta} (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}) :}
+        Premièrement, le loquet physique en laiton sur le seuil d'un sanctuaire est strictement une \textbf{coupure d'infrastructure numérique --- jamais une serrure physique de porte} (\texttt{r0BrassLatchIs\-DigitalInfraCutOffOnly == true}), coupant les radios et l'automatisation externe tout en préservant une évacuation mécanique sans effort. Deuxièmement, toute machine à états de gâche électromécanique de Couche~2 référencée par un flux bascule par défaut sans condition en mode \textbf{ouverture sur panne} (\texttt{FAIL\_OPEN}) lors d'une coupure électrique (\texttt{r0PowerFailurePolicy == "FAIL\_OPEN"}), et \texttt{r0AutoLockSuppressed\-OnThresholdViolation == true} garantit que le dépassement d'un seuil acoustique, thermique ou d'occupation ne piège jamais les occupants à l'intérieur \parencite{iec61508}. Toute transition BPMN ou mise à jour de bail de frontière demandant \texttt{FAIL\_LOCKED\_WITH\_ALT\_EGRESS} échoue à la fois à la vérification à la compilation (\texttt{col-bpmnc}) et à l'exécution (\texttt{col-execd}) à moins que le jumeau signé de Couche~2 ne porte \texttt{r0IndependentMechanical\-AltEgressVerified == true}. De plus, les flux d'assainissement acheminés dans les espaces partagés \texttt{R1} ciblent strictement les pathogènes et les toxines (\texttt{sanitationScope\-PathogensAndToxinsOnly == true}), bannissant toute police automatisée de rangement (\texttt{tidinessPolicingBanned == true}) et tout capteur ostensif fragmenté sur les portes.
+
+\item \textbf{Ordonnancement de frontières multi-suites \texttt{Xi} \emph{Atrium} (\texttt{shacl\_xi\_atrium\_v36}) :}
+        Dans les habitations coopératives multirésidentes, \texttt{EnvelopingBoundaryLeaseV50} ordonnance des logements regroupés en \emph{Atrium} organisés en $4\text{--}6$ suites privées \texttt{R0} équilibrées pour $1\text{--}2$~personnes (\texttt{r0SuitesPerClusterCount} $\in [4,6]$, \texttt{maxAdultsPerR0Suite} $\in [1,2]$, avec co-sommeil en cocon de nourrisson autorisé) gravitant autour de communs partagés \texttt{R1} comprenant séjour, salle à manger et cuisinette ($\ge 36\,\mathrm{m}^2$) ainsi que \textbf{$\ge 2$ salles de bain complètes} (\texttt{fullBathroomsPerClusterCount} $\ge 2$, plafonnant la charge à $\le 3$ adultes par salle de bain complète pour un ratio domestique sans file d'attente). Chaque suite \texttt{R0} impose un accès direct au corridor ($\ge 12\,\mathrm{m}^2$ d'intérieur privé) et un \textbf{balcon ou galerie privée obligatoire} (\texttt{r0PrivateOutdoor\-ThresholdRequired == true}, \texttt{minR0BalconyOrPorchAreaM2} $\ge 2\,\mathrm{m}^2$), isolée des communs partagés \texttt{R1} par une cloison tampon acoustique de \texttt{r1ToR0AcousticBufferStcCb} $\ge 480\,\mathrm{cB}$ ($48{,}0\,\mathrm{dB}$ STC) \parencite{habraken1972supports}. Point crucial : \texttt{track2InteriorInfill\-TelemetryEnabled} est fixé à \texttt{false} --- l'Hyperviseur de nœud enveloppant ordonnance les services, la ventilation et les plafonds acoustiques sur le périmètre partagé \texttt{R1} tout en demeurant strictement aveugle à la vie intérieure des suites \texttt{R0} (zéro télémétrie intérieure).
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Prédicat de sûreté \texttt{FAIL\_OPEN} des serrures \texttt{Zeta} à la compilation/exécution et validateur d'enveloppe multi-suites \texttt{Xi} \emph{Atrium}.},label={lst:ch3-zeta-xi-guards}]
+enum class DoorPowerFailurePolicy : uint8_t {
+    FAIL_OPEN                   = 0, // Défaut sûr inconditionnel sur perte d'alimentation
+    FAIL_LOCKED_WITH_ALT_EGRESS = 1  // Autorisé UNIQUEMENT avec issue mécanique auditée
+};
+
+struct alignas(8) ZetaDoorStrikeTransitionV36 {
+    DoorPowerFailurePolicy requested_policy{DoorPowerFailurePolicy::FAIL_OPEN};
+    bool brass_latch_is_infra_cutoff_only{true};
+    bool auto_lock_suppressed_on_violation{true};
+    bool independent_mechanical_alt_egress_verified{false};
+};
+
+[[nodiscard]] constexpr bool IsZetaDoorStrikeTransitionSafe(
+    const ZetaDoorStrikeTransitionV36& tx) noexcept {
+    if (!tx.brass_latch_is_infra_cutoff_only || !tx.auto_lock_suppressed_on_violation) {
+        return false;
+    }
+    if (tx.requested_policy == DoorPowerFailurePolicy::FAIL_LOCKED_WITH_ALT_EGRESS &&
+        !tx.independent_mechanical_alt_egress_verified) {
+        return false; // Veto strict sans issue mécanique secondaire vérifiée
+    }
+    return true;
+}
+
+struct alignas(8) AtriumClusterEnvelopeSpecV36 {
+    int32_t r0_suites_count{5};                  // Borné dans [4, 6]
+    int32_t max_adults_per_suite{2};             // Borné dans [1, 2] (+ cocon nourrisson)
+    int32_t min_r0_balcony_or_porch_m2{2};       // Seuil extérieur privé >= 2 m^2 obligatoire
+    int32_t r1_shared_commons_m2{40};            // Séjour/cuisine partagés R1 >= 36 m^2
+    int32_t full_bathrooms_count{2};             // >= 2 salles de bain complètes obligatoires
+    int32_t max_adults_per_full_bath{3};         // Borné <= 3 adultes par salle de bain
+    int32_t r1_to_r0_acoustic_buffer_cb{480};    // >= 480 cB (48,0 dB STC)
+    bool    track2_interior_infill_telemetry{false}; // Doit rester false (zéro télémétrie R0)
+};
+
+[[nodiscard]] constexpr bool IsAtriumClusterEnvelopeValid(
+    const AtriumClusterEnvelopeSpecV36& spec) noexcept {
+    return spec.r0_suites_count >= 4 && spec.r0_suites_count <= 6 &&
+           spec.max_adults_per_suite >= 1 && spec.max_adults_per_suite <= 2 &&
+           spec.min_r0_balcony_or_porch_m2 >= 2 &&
+           spec.r1_shared_commons_m2 >= 36 &&
+           spec.full_bathrooms_count >= 2 &&
+           spec.max_adults_per_full_bath >= 1 && spec.max_adults_per_full_bath <= 3 &&
+           spec.r1_to_r0_acoustic_buffer_cb >= 480 &&
+           !spec.track2_interior_infill_telemetry;
+}
+\end{lstlisting}
 
 \section{La file de priorité constitutionnelle à cinq paliers et le délestage d'exergie}
 \label{sec:ch3-priority-queue}
