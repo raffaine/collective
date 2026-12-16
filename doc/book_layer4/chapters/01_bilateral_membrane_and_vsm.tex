@@ -33,9 +33,10 @@ Viable System Model \parencite{beer1972,beer1979}.
 \section{Strict Seven-Layer Adjacency and the Bilateral Socket Membrane}
 \label{sec:ch1-bilateral-sockets}
 
-The Sovereign Stack enforces a strict linear topology across its seven layers: Layer~1
-(Physical Reality and the Layer~1b Oasis Digital Twin), Layer~2 (Hardware Reflexes,
-\texttt{col-peripheral}), Layer~3 (Thermodynamic Ledger and CRDT Storage,
+The Sovereign Stack enforces a strict linear topology across its seven layers: \texttt{L1 + SimL2}
+(Physical Reality and Simulated Layer~2 in \texttt{engine/l2\_sim/} emitting
+\texttt{QUALITY\_SIMULATED = 0x01} into unmodified \texttt{External L3--L7}), Layer~2 (Hardware
+Reflexes, \texttt{col-peripheral}), Layer~3 (Thermodynamic Ledger and CRDT Storage,
 \texttt{col-storaged}), Layer~4 (Deterministic Orchestrator, \texttt{col-execd}), Layer~5
 (Polycentric Governance and Web of Trust, \texttt{col-kmsd}), Layer~6 (Semantic Intent and
 Calm Agora Interface, \texttt{col-gatewayd} / \texttt{col-intentd}), and Layer~7 (Legal,
@@ -80,7 +81,7 @@ L5 & \texttt{col-kmsd} (Governance/WoT) & \texttt{l4\_l5.sock} (\texttt{SEQPACKE
 \textbf{L4} & \textbf{\texttt{col-execd} (Orchestrator)} & \textbf{Self (10 Hz Wasmtime VM)} & \textbf{\texttt{seccomp-bpf}: \texttt{AF\_INET/6} blocked} \\
 L3 & \texttt{col-storaged} (CRDT/Ledger) & \texttt{l3\_l4.sock} (\texttt{SEQPACKET}) & \texttt{SO\_PEERCRED} UID == \texttt{uid\_col\_storaged} \\
 L2 & \texttt{col-peripheral} (MCU/Zephyr) & \textit{Forbidden} (0 GPIO/I2C FDs) & Efferent Handshake mediated via L3 \\
-L1 / 1b & Biome \& Oasis SITL Twin & \textit{Forbidden} (UHAI ring isolate) & Epistemic provenance flags (\texttt{0x01..0x20}) \\
+L1 + SimL2 & Physical + Simulated L2 (\textit{Oasis}/\textit{Horizons}) & \textit{Forbidden} (UHAI ring isolate) & \texttt{QUALITY\_SIMULATED = 0x01} into unmodified \texttt{External L3--L7} \\
 \bottomrule
 \end{tabular}%
 }
@@ -144,7 +145,7 @@ the canonical discipline declared in \texttt{pea\_garden\_and\_soup\_lifecycles.
 \begin{lstlisting}[language=C++,caption={Bilateral SEQPACKET wire header and kernel peer-credential verification in \texttt{col-execd}.},label={lst:ch1-membrane-header}]
 struct alignas(8) BilateralSeqPacketHeader {
     uint32_t magic{0x434F4C34U};      // "COL4" frame discriminator (4B)
-    uint16_t protocol_version{0x0301};// Ratified v3.1 wire ABI (2B)
+    uint16_t protocol_version{0x0306};// Ratified v3.6 wire ABI (2B)
     uint16_t opcode{0};               // Typed L3<->L4 or L4<->L5 opcode (2B)
     uint64_t sender_hlc{0};           // Monotonic Hybrid Logical Clock (8B)
     uint64_t correlation_id{0};       // Request/yield matching nonce (8B)
@@ -180,11 +181,11 @@ command over the storage socket or vice versa, \texttt{col-execd} partitions the
 \texttt{0x0300..0x03FF} is accepted solely on \texttt{l3\_l4.sock}, while
 \texttt{0x0500..0x05FF} is accepted solely on \texttt{l4\_l5.sock}. Any cross-range opcode
 triggers an immediate protocol fault and audit event. Table~\ref{tab:ch1-wire-opcodes}
-enumerates the primary ratified v3.1 message classes.
+enumerates the primary ratified v3.6 message classes.
 
 \begin{table}[htbp]
 \centering
-\caption{Primary Ratified v3.1 Wire Opcodes Across \texttt{l3\_l4.sock} and \texttt{l4\_l5.sock}}
+\caption{Primary Ratified v3.6 Wire Opcodes Across \texttt{l3\_l4.sock} and \texttt{l4\_l5.sock}}
 \label{tab:ch1-wire-opcodes}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -349,10 +350,15 @@ computational demarcation across the upper waist of the Sovereign Stack:
         ledgers. Humans are \textit{never} expected to hand-wire raw Layer~5 capability matrices
         or edit Layer~4 BPMN bytecode tables directly.
 \item \textbf{Layer 6 Carries $100\%$ of the Burden of Human Semantic Meaning (\texttt{col-commonsd} + \texttt{col-gatewayd}):}
-        Operating like an HTTP-style local semantic protocol daemon serving plural application
-        lenses (\textit{The Pantry}, \textit{The Workshop}, \textit{The Bakery / Hearth},
-        \textit{Scenario Zero Forge Studio}), Layer~6 acts as a \textbf{Downward Societal
-        Compiler} ($\Pi_{\mathrm{down}}$) and an \textbf{Upward Societal Decompiler}
+        Operating like an HTTP-style local semantic protocol daemon serving \textbf{17+
+        plural Application Lenses}---from \textit{The Pantry}, \textit{The Workshop},
+        \textit{The Bakery / Hearth}, and \textit{Scenario Zero Forge Studio} to
+        \textit{Waystation}, \textit{Atrium}, \textit{Lithos}, \textit{Circuitbench},
+        \textit{Powerbench}, \textit{Cellbench}, \textit{Materia Medica},
+        \textit{Chembench}, \textit{Wellcraft}, \textit{Joy of Creating}, \textit{Temenos},
+        \textit{Xenia}, \textit{Politeia}, \textit{Techne}, \textit{Episteme},
+        \textit{Harborline}, and \textit{Peaceway}---Layer~6 acts as a \textbf{Downward
+        Societal Compiler} ($\Pi_{\mathrm{down}}$) and an \textbf{Upward Societal Decompiler}
         ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$).
 \end{itemize}
 
@@ -365,13 +371,54 @@ decompilation functor $\Pi_{\mathrm{up}}^{\mathrm{diff}}$ factor strictly across
 \end{align}
 
 In the downward pass $\Pi_{\mathrm{down}}$, when a Steward instantiates a turnkey franchise
-blueprint from the Sovereign Libraries or forks a local schedule in a Layer~6 lens,
-\texttt{col-commonsd} normalizes human craft units into canonical 64-bit fixed-point SI
-integers prior to Stage~4 Deterministic Read-Back, computes the structural AST delta against
+blueprint from the Sovereign Libraries or forks a local schedule in any of the 17+ Layer~6
+Application Lenses, \texttt{col-commonsd} first validates the payload against \textbf{20
+closed-world \texttt{@vocab: null} (\texttt{sh:closed: true}) SHACL shapes} in
+\texttt{core/6\_intent/shacl/} (verified across 98/98 executable falsification tests). It then
+normalizes human craft units into canonical 64-bit fixed-point SI integers prior to Stage~4
+Deterministic Read-Back, computes the structural AST delta against
 \texttt{parentBlueprintCid}, and compiles \textit{only} the ratified delta downward through
 Layer~5 (\texttt{PolicyBundle\_CID}) into Layer~4 (\texttt{workflow\_def\_cid} parameter
-bindings), preserving verified Bigelow sanitation and lockout-tagout (LOTO) safety gates
-intact.
+bindings and L3/L4/L5 contract invariants), preserving verified Bigelow sanitation,
+\textit{Chembench} vessel quarantine, and lockout-tagout (LOTO) safety gates intact.
+
+To keep this compilation pipeline grounded rather than drifting into fragile Semantic Web
+abstractions, \texttt{v3.6} locks the L3/L4/L5/L6 semantic interface onto a
+\textbf{5-Level Grounded Semantic Ladder}:
+\begin{enumerate}
+\item \textbf{Level~1 --- Canonical SI Primitives and Closed-World Wire Contracts:}
+        Every boundary frame uses \texttt{@vocab: null} and \texttt{sh:closed: true} over pure
+        64-bit integer SI registers (\texttt{\_uj}, \texttt{\_mw}, \texttt{\_mg}, \texttt{\_mk},
+        \texttt{\_cb}, \texttt{\_bp}), keeping localized UI strings strictly at the Layer~6
+        edge.
+\item \textbf{Level~2 --- Federated Provenance and Material Lineage (\texttt{PROV-O} / CIDs):}
+        Multi-owner signed content-addressed DAGs trace \textit{Lithos} silicon,
+        \textit{Cellbench} battery packs, \textit{Materia Medica} HPLC batches, and
+        \textit{Episteme} replication and \texttt{FPIC} attestations across autonomous Layer~3
+        ledgers.
+\item \textbf{Level~3 --- Permissionless Regional Extensions (CSR-Style Overlays):}
+        Universal \texttt{col:*} core shapes remain invariant while regional assemblies attach
+        namespaced Layer~7 overlays (such as \texttt{qc:fusParcelId} or \texttt{br:sisgenHash})
+        without forking core Layer~4 or Layer~5 schemas.
+\item \textbf{Level~4 --- Human-Signed \texttt{SKOS} Graded Crosswalks:}
+        Versioned adapters map cross-community terms explicitly via \texttt{exactMatch}
+        (automated), \texttt{closeMatch} (human-confirmed), and \texttt{unmappable} (hard stop
+        routed to \textit{Epsilon}/\textit{Xenia} Stewards). Local open-weight models may draft
+        crosswalks offline, humans co-sign once, and runtime execution runs deterministically
+        with zero AI inference.
+\item \textbf{Level~5 --- Bounded Local Graph Queries (Datalog / SPARQL-Lite):}
+        Finite, deterministic impact and privacy audits---such as verifying zero graph path
+        from \texttt{Chi}/\texttt{Tau}/\texttt{Phi} private records into any \textit{Xenia}
+        export---execute strictly inside \texttt{col-execd}'s \textbf{256~MiB linear WASM
+        memory cap} and fixed fuel budgets.
+\end{enumerate}
+
+This ladder is guarded by an explicit \textbf{Hard Red Line}: the Sovereign Stack permits
+\textit{zero} open-world OWL~DL inference engines in production daemons or safety paths,
+\textit{zero} \texttt{owl:sameAs} cultural or legal flattening (never collapsing FUS land
+tenure, \textit{Quilombola} stewardship, \textit{Temenos} conscience, or regional labor
+statutes into false equivalences), and \textit{zero} live autonomous ontology negotiation
+between unvetted nodes at runtime.
 
 Conversely, in the upward pass $\Pi_{\mathrm{up}}^{\mathrm{diff}}$, whenever \texttt{col-execd}
 encounters a physical, spatial, or constitutional boundary that cannot be resolved
@@ -403,7 +450,7 @@ classes and their decompiled Layer~6 Semantic Diff projections.
 \addlinespace
 \textbf{4. \texttt{TRUE\_CONSTRAINT\_}} \textbf{\texttt{HARDWARE\_GAP}} (\texttt{D8} Tier 3) & Turnkey blueprint requires cold storage $\le 277{,}150\,\mathrm{mK}$ ($4.0\,^\circ\mathrm{C}$); local L2 Twin reports only ambient larder ($291{,}150\,\mathrm{mK}$). & \textit{``Blueprint Instantiation Halted --- Missing Cold-Chain Constraint: Turnkey Burger Kitchen requires >= 120 L cold storage at <= 4.0 C (277,150 mK). Local L2 Digital Twin reports no refrigeration below 18.0 C (291,150 mK; deficit 14,000 mK). [Bind Neighbor R1 Cold-Room Lease], [Procure/Retrofit Cooler], or [Switch to Dry-Bean Menu Fork].''} \\
 \addlinespace
-\textbf{5. \texttt{SCAVENGED\_L7\_}} \textbf{\texttt{BLIND\_HARDBLOCK}} (\texttt{D8} Stage I) & Stage I shimmed appliance (\texttt{0x04}) drops current to $0\,\mathrm{mW}$ mid-batch with opaque \texttt{FAULT\_ERR\_42} and zero wear pre-warning. & \textit{``Unscheduled Mid-Batch Hard-Block on Scavenged Deck Oven \#1: Parasitic CT shim detected sudden heater open-circuit at 341,150 mK while Pantry dough TTL ticks down. [Reroute Batch to Hearth Vessel \#2 Salvage Saga], [Stage Right-to-Repair Hybrid Retrofit Kit (Mints L3 Proof of Stewardship)], or [Escalate L7 Spare-Part Tribute].''} \\
+\textbf{5. \texttt{SCAVENGED\_L7\_}} \textbf{\texttt{BLIND\_HARDBLOCK}} (\texttt{D8} Stage I) & Stage~I appliance with external non-invasive shim (\texttt{0x04}) drops current to $0\,\mathrm{mW}$ mid-batch with opaque \texttt{FAULT\_ERR\_42} and zero wear pre-warning. & \textit{``Unscheduled Mid-Batch Hard-Block on Scavenged Deck Oven \#1: External non-invasive CT shim detected sudden heater open-circuit at 341,150 mK (continuous shim tare draw logged) while Pantry dough TTL ticks down. [Reroute Batch to Hearth Vessel \#2 Salvage Saga], [Stage Right-to-Repair Hybrid Retrofit Kit (Mints L3 Proof of Stewardship)], or [Escalate L7 Spare-Part Tribute].''} \\
 \bottomrule
 \end{tabular}%
 }
@@ -435,7 +482,7 @@ records reside exclusively inside Layer~5 (\texttt{col-kmsd}).
 
 During the Council's audit of the Oasis prototype headers (Ceiling~\#6 in the Blueprint), the Sovereign Stack \& Human Factors Auditor flagged a critical prototype leak: \texttt{UpwardYieldPacket} in \texttt{uhai\_ring\_buffer.hpp} contained a legacy 64-byte \texttt{char claimant\_did[64]} field, and \texttt{execd\_self\_host.hpp} wrote the placeholder string \texttt{"did:peer:steward:l4-execd-bom-resolver"} into it. Had real citizen DIDs ever crossed \texttt{l4\_l5.sock} into that field, any read-only inspection of Layer~4 execution logs would have exposed a chronological dossier of every citizen's physical movements across the settlement.
 
-In the ratified v3.1 wire specification, plaintext DIDs are unconditionally prohibited
+In the ratified v3.6 wire specification, plaintext DIDs are unconditionally prohibited
 across \texttt{l4\_l5.sock}. Whenever a Steward commits to a voluntary human task in
 Layer~6, \texttt{col-kmsd} verifies that the Steward holds the required safety credentials
 in Layer~5 and mints a one-time, unlinkable 24-byte \textbf{\texttt{ClaimHandle}}
@@ -565,8 +612,10 @@ of Beer's VSM map cleanly onto the seven layers of the Sovereign Stack:
         verification and Meshed Spatial Reasoning (MSR) sensor cross-checks, ensuring
         workflows cannot hallucinate inventory or mask a stuck valve.
 \item \textbf{System 4 (Environmental Intelligence and Outside-and-Then Simulation):}
-        Realized by \textbf{Layer~6 (\texttt{col-intentd})} paired with \textbf{Oasis
-        (\texttt{Layer 1b})}. System~4 looks outward to weather forecasts, watershed
+        Realized by \textbf{Layer~6 (\texttt{col-intentd})} paired with \textbf{\texttt{L1 + SimL2}}
+        (the Three-Game Continuum---\textit{Oasis} $R_0$--$R_2 \to$ \textit{Horizons: Towns}
+        $R_3$--$R_4 \to$ \textit{Horizons: Earth} $R_5$--$R_6$---under Legacy Stochastic Fog).
+        System~4 looks outward to weather forecasts, watershed
         hydrology, and prospective treaties, simulating candidate BPMN revisions across
         $10{,}000+$ accelerated shadow soak ticks before proposing adaptations to the
         community.

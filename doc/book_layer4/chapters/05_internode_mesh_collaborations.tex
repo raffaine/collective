@@ -38,7 +38,7 @@ zero-coin thermodynamic accounting and clean right-of-exit fission \parencite{hi
 \label{sec:micro-scale-four-node}
 
 Inter-node choreography begins before a steward ever federates with external neighbors. On a
-real physical homestead---modeled canonically by Lot 402 in the Oasis \texttt{Layer 1b}
+real physical homestead---modeled canonically by Lot 402 in the Oasis \texttt{L1 + SimL2}
 proving ground and \texttt{SharedStackRuntime}---running long analog thermistor and solenoid
 wires from backyard keyline beds through masonry walls into a living-room desktop invites
 ground loops, lightning surge coupling, and single-point hardware failure. Instead, even a
@@ -619,3 +619,39 @@ static_assert(sizeof(ThermodynamicProofGossipRecordV50) == 192,
 \end{lstlisting}
 
 Crucially, \texttt{col-meshd} enforces two cryptographic invariants before merging any inbound \texttt{ThermodynamicProofGossipRecordV50} bundle into the local Physics Baseline ledger. First, \texttt{quality\_flags} must equal \texttt{QUALITY\_PHYSICAL\_AUTHENTICATED} (\texttt{0x02}, hardware-attested by Layer 2 \texttt{ATECC608A} provenance \parencite{microchip_atecc608a}); simulated Oasis canary frames (\texttt{QUALITY\_SIMULATED = 0x01}) are strictly filtered from empirical lineage rankings so synthetic game runs can never skew real-world physical benchmarks (\texttt{CCI-1}). Second, the proof is signed with a zero-knowledge BBS+ ring attestation \parencite{camenisch2004signature} proving that the emitter is an active federated node without exposing its private household inventory or steward identities. When any crew browses the Orchestration Registry in their Layer 6 lens, forks are ranked strictly by verified thermodynamic performance---lowest specific exergy ($\mu\mathrm{J/g}$), lowest Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$), lowest spoilage rate ($\mathrm{bp}$), and highest \texttt{observed\_mtbf\_sec}---replacing corporate franchise royalties and advertising hype with peer-verified physical truth.
+
+\subsection{Macro Federation Sagas (\texttt{R3--R6}): \emph{Xenia}, \emph{Politeia}, \emph{Techne}, \emph{Harborline}, and \emph{Peaceway}}
+\label{subsec:macro-federation-sagas-v36}
+
+While Ring~$R_1$ and Ring~$R_2$ collaborations handle neighborhood and cooperative exchange, Version~3.6 extends Layer~4/Layer~5 BPMN pool collaborations and \texttt{BPVP} routing across municipal, watershed, bioregional, continental, and planetary scales (\texttt{R3--R6}) through five closed-world SHACL federation contracts:
+
+\begin{enumerate}
+    \item \textbf{\emph{Xenia} Five-Artery Cross-Border Mutual Aid (\texttt{shacl\_beta\_xenia\_v36}):}
+    \emph{Xenia} (\texttt{/l6/beta/xenia}) orchestrates mutual aid across municipalities (\emph{Horizons: Towns}, \texttt{R3--R4}) and sovereign borders (\emph{Horizons: Earth}, \texttt{R5--R6}) without smuggling, sanctions evasion, or colonial extraction (\texttt{antiColonialTradeParityVerified}). Rather than treating trade as generic tokens, \texttt{col-execd} and \texttt{col-kmsd} route five distinct physical and informational arteries under strict survival-floor gates: (1)~\emph{People} (voluntary couriers capped at $\le 900\,\mathrm{min/week}$ with $0\,\mathrm{B}$ of \texttt{R0} PII crossing borders), (2)~\emph{Things} (goods settled over chained \texttt{BCC}/\texttt{HTLC} receipts with zero invasive-pest or ballast transfer), (3)~\emph{Electricity} (power exports blocked whenever local $\mathrm{SoC}_{\mathrm{bp}} < 3{,}000\,\mathrm{bp}$ or the household larder holds $< 90\,\mathrm{d}$ reserve), (4)~\emph{Water} (transboundary watershed weir floor $\ge 8{,}000\,\mathrm{bp}$), and (5)~\emph{Data}---where \emph{Xenia} explicitly routes Layer~7 copyright and intellectual-property law triage through the \emph{Epsilon} Layer~7 carapace, requiring \texttt{crossBorderDtnOpenLicenseOnlyVerified == true} and \texttt{proprietaryCopyrightContrabandCount == 0} so \texttt{col-meshd} DTN bundles carry exclusively open-licensed knowledge.
+
+    \item \textbf{\emph{Politeia} Organic \texttt{R3--R6} Federation (\texttt{shacl\_pi\_politeia\_v36}) and \emph{Techne} Temporal Guilds (\texttt{shacl\_pi\_techne\_v36}):}
+    \emph{Politeia} (\texttt{/l6/pi/politeia}) enforces organic bottom-up \texttt{BPVP} topology aligned with ecological realities rather than arbitrary state lines (\texttt{fixedPoliticalBorderMirroringBanned}, \texttt{stateSovereigntyImpersonationBanned}): \texttt{R3} aligns along shared watersheds, \texttt{R4} along natural bioregions, \texttt{R5} along geological/continental boundaries, and \texttt{R6} is recognized as the sole pre-existing planetary ring (\texttt{r6SolePreExistingPlanetaryRingVerified}) \parencite{ostrom1990,ostrom2010}. Governance pools cap delegate terms at $\le 180\,\mathrm{d}$ with zero consecutive reelection, cap single-cluster influence at $\le 1{,}500\,\mathrm{bp}$ ($15\%$), preserve \texttt{BIOME-12} \texttt{FPIC} vetoes, forbid overriding local \texttt{R0} survival floors, and emit $0\,\mathrm{B}$ of \texttt{R0} PII in cross-border ballots. Paired with it, \emph{Techne} (\texttt{/l6/pi/techne}) organizes production guilds along \emph{time} (\texttt{timeHorizonGradientEnforced}): newly founded guilds carry fluid charters bounded to $\le 730\,\mathrm{d}$ ($2\,\mathrm{years}$) to prevent entrenched guild tyranny \parencite{freeman1972}, coalescing into planetary commons only once patterns stabilize in practice. Simultaneously, \emph{Techne} invokes \emph{Epsilon} Layer~7 labor, union, and statutory licensure triage---selecting \texttt{INTERNAL\_COOP\_SELF\_ORGANIZATION} where lawful, or activating \texttt{MANDATORY\_L7\_FORMAL\_CARAPACE} to verify statutory minimum wages, union jurisdiction compliance, anti-union-evasion bans, and mandatory trade certifications while isolating worker PII inside \emph{Epsilon} ($0\,\mathrm{B}$ leakage) and preventing L7 payroll from inflating internal Layer~5 reputation.
+
+    \item \textbf{\emph{Harborline} Surge Corridors (\texttt{shacl\_upsilon\_harborline\_v36}) and \emph{Peaceway} Mediation \& Non-Blockade Fission (\texttt{shacl\_psi\_peaceway\_v36}):}
+    Under acute climate disasters or medical emergencies, \emph{Harborline} (\texttt{/l6/upsilon/harborline}) activates deterministic, zero-LLM surge dispatch corridors (\texttt{zeroLlmDeterministicSurgeDispatch == true}) across borders \parencite{kropotkin1902}. It coordinates mobile shelter and evacuation handoffs (preserving companion-animal evacuation parity), blood and biologics cold-chain routing ($275{,}150\text{--}277{,}150\,\mathrm{mK}$, i.e., $2.0\text{--}4.0\,^\circ\mathrm{C}$), and \texttt{HPLC} assay gating ($\ge 9{,}950\,\mathrm{bp}$), paired with $< 16\,\mathrm{ms}$ Automatic Transfer Switch (\texttt{ATS}) black-start load-shedding where Tier~1/\texttt{R0} and medical loads are never shed. Corridors auto-sunset within $\le 259{,}200\,\mathrm{s}$ ($72\,\mathrm{h}$), forbid martial law or civic-rights suspension, charge $0\,\mathrm{BCC}$ humanitarian aid fees, expose $0\,\mathrm{B}$ cross-border triage PII, bridge emergency L7 pharma licensure, and trigger shock-verified debt jubilee. Complementing \emph{Harborline}, \emph{Peaceway} (\texttt{/l6/psi/peaceway}) resolves inter-node disputes via Verifiable Random Function (\texttt{VRF}) draw of a neutral mediator from an unrelated watershed (\texttt{interNodeMediationTranscriptBytes == 0}), codifies absolute \textbf{non-blockade and peaceful fission} covenants (\texttt{foodWaterMedicineBlockadeBanned}, watershed weir floor $\ge 8{,}000\,\mathrm{bp}$, \texttt{gracefulInterNodeDecouplingPreserved}, \texttt{mimeticViolencePremiseRejected}) \parencite{hirschman1970,zehr1990}, isolates legal contagion behind \emph{Rho} firewalls ($0$ cross-node DIDs exposed to subpoenas, $\le 3{,}300\,\mathrm{bp}$ single external bank share, $\le 60\,\mathrm{s}$ carapace failover, cross-border anti-SLAPP solidarity), and anchors \emph{Omega} planetary lighthouse continuity ($\ge 500\,\mathrm{bp}$ seedbed floor).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Version~3.6 Macro Federation Sagas (\texttt{R3--R6}), SHACL Contracts, and Layer~4/Layer~5 Constitutional Invariants.}
+\label{tab:macro-federation-sagas-v36}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Saga / Lens} & \textbf{Scope \& SHACL Contract} & \textbf{Core Cross-Node Workflow} & \textbf{Hard Constitutional / L7 Guardrail} \\
+\midrule
+\emph{Xenia} (\texttt{Beta}) & \texttt{R3--R6}; \texttt{shacl\_beta\_xenia\_v36} & 5-artery aid (people, things, kW, water, data) & $\ge 3{,}000\,\mathrm{bp}$ SoC, $\ge 90\,\mathrm{d}$ larder, \emph{Epsilon} L7 IP/open-license triage \\
+\emph{Politeia} (\texttt{Pi}) & \texttt{R3--R6}; \texttt{shacl\_pi\_politeia\_v36} & Watershed/bioregion/geological \texttt{BPVP} rings & Zero border mirroring, $\le 180\,\mathrm{d}$ term, $\le 1{,}500\,\mathrm{bp}$ share, \texttt{FPIC} \\
+\emph{Techne} (\texttt{Pi+Eps}) & \texttt{R3--R6}; \texttt{shacl\_pi\_techne\_v36} & Time-graded guilds ($\le 730\,\mathrm{d}$ founding charter) & \emph{Epsilon} L7 wage/union/licensure carapace, $0\,\mathrm{B}$ PII leak \\
+\emph{Harborline} (\texttt{Ups+Chi}) & \texttt{R3--R6}; \texttt{shacl\_upsilon\_harborline\_v36} & Evacuation, shelter, cold-chain ($275{,}150\text{--}277{,}150\,\mathrm{mK}$) & Zero-LLM dispatch, $\le 72\,\mathrm{h}$ sunset, $\ge 9{,}950\,\mathrm{bp}$ HPLC, $0\,\mathrm{BCC}$ fee \\
+\emph{Peaceway} (\texttt{Psi+Rho+Ome}) & \texttt{R3--R6}; \texttt{shacl\_psi\_peaceway\_v36} & \texttt{VRF} neutral mediator, peaceful fission, lighthouse & Non-blockade (\texttt{weir} $\ge 8{,}000\,\mathrm{bp}$), $0$ subpoena DIDs, $\le 60\,\mathrm{s}$ failover \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

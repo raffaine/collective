@@ -33,7 +33,7 @@ reservation \parencite{coffman1971deadlocks}.
 \begin{tikzpicture}[
     >=Stealth,
     node distance=1.2cm and 1.5cm,
-    dombox/.style={draw=black!80, rounded corners=3pt, thick, fill=gray!5, inner sep=7pt, minimum width=4.2cm, minimum height=4.5cm},
+    dombox/.style={draw=black!80, rounded corners=3pt, thick, fill=gray!5, inner sep=7pt, minimum width=4.2cm, minimum height=4.7cm},
     pill/.style={draw=blue!65!black, rounded corners=2pt, fill=blue!5, font=\scriptsize, align=center, minimum width=3.75cm, inner sep=3.5pt},
     somp/.style={draw=teal!70!black, rounded corners=2pt, fill=teal!6, font=\scriptsize, align=center, minimum width=3.75cm, inner sep=3.5pt},
     edgelbl/.style={font=\scriptsize\ttfamily, fill=white, inner sep=1.5pt}
@@ -43,16 +43,16 @@ reservation \parencite{coffman1971deadlocks}.
     \node[anchor=north, font=\footnotesize\bfseries] at ($(alpha.north)+(0,-0.12)$) {Scenario Alpha (Solar \& Fab)};
     \node[pill] (a1) at ($(alpha.north)+(0,-0.95)$) {48V $\mathrm{LiFePO_4}$ MPPT \&\\5-Tier \texttt{SoC\_bp} Shedding};
     \node[pill] (a2) at ($(alpha.north)+(0,-2.05)$) {4-Stage Thermal Cascade\\($800\,\mathrm{K} \to 340\,\mathrm{K} \to 315\,\mathrm{K}$)};
-    \node[somp] (a3) at ($(alpha.north)+(0,-3.15)$) {Lexicographic CNC/Welder\\LOTO \& Recursive BOM DAG};
-    \node[pill] (a4) at ($(alpha.north)+(0,-4.05)$) {Post-Job Calibration Saga};
+    \node[somp] (a3) at ($(alpha.north)+(0,-3.15)$) {Lexicographic LOTO, BOM DAG\\\& \textit{Circuit/Power/Cellbench}};
+    \node[pill] (a4) at ($(alpha.north)+(0,-4.15)$) {Post-Job Calibration Saga};
 
     % Gamma Box
     \node[dombox, right=1.15cm of alpha] (gamma) {};
     \node[anchor=north, font=\footnotesize\bfseries] at ($(gamma.north)+(0,-0.12)$) {Scenario Gamma (96+ WFs)};
     \node[pill] (g1) at ($(gamma.north)+(0,-0.95)$) {Pillar 1--2: Photo-Thermal GDD,\\Irrigation \texttt{vwc\_bp} \& Coop Doors};
-    \node[pill] (g2) at ($(gamma.north)+(0,-2.05)$) {Pillar 3--4: Bigelow $F_0$ Retort,\\$\mathrm{mpH} \le 4600$ \& 21d Ferments};
-    \node[somp] (g3) at ($(gamma.north)+(0,-3.15)$) {Pillar 5: BBS+ Allergen Gate\\\& $B_{\mathrm{baseline}}$ Tiffin Portioning};
-    \node[pill] (g4) at ($(gamma.north)+(0,-4.05)$) {Pillar 6: BSFL \& \texttt{Mu} Return};
+    \node[pill] (g2) at ($(gamma.north)+(0,-2.05)$) {Pillar 3--4: Bigelow $F_0$ Retort,\\Vessel Quarantine \& Ferments};
+    \node[somp] (g3) at ($(gamma.north)+(0,-3.15)$) {Pillar 5: BBS+, \textit{Wellcraft} ($k \ge 5$)\\\& $B_{\mathrm{baseline}}$ Tiffin Portioning};
+    \node[pill] (g4) at ($(gamma.north)+(0,-4.15)$) {Pillar 6: BSFL \& \texttt{Mu} Return};
 
     % Beta Box
     \node[dombox, right=1.15cm of gamma] (beta) {};
@@ -60,7 +60,7 @@ reservation \parencite{coffman1971deadlocks}.
     \node[pill] (b1) at ($(beta.north)+(0,-0.95)$) {Integer WASM \texttt{CVRP} Solver\\($\eta_{\mathrm{route}} \ge 6000\,\mathrm{bp}$)};
     \node[pill] (b2) at ($(beta.north)+(0,-2.05)$) {Depot 48V Battery-Swap Leases\\\& Cold-Chain Tote Envelopes};
     \node[somp] (b3) at ($(beta.north)+(0,-3.15)$) {Multi-Hop BPVP HTLCs\\($A \to B \to C$ Milk-Runs)};
-    \node[pill] (b4) at ($(beta.north)+(0,-4.05)$) {380V HVDC, RPZ \& DTN Mule};
+    \node[pill] (b4) at ($(beta.north)+(0,-4.15)$) {380V HVDC, RPZ, DTN Mule\\\& \textit{Xenia} $R_3\text{--}R_6$ Arteries};
 
     % Inter-domain couplings
     \draw[->, thick, orange!80!black] (a1.east) -- node[edgelbl, above] {exergy} (g1.west);
@@ -137,7 +137,7 @@ experience only 3--5 calm, spatially coalesced somatic rounds per shift:
 
 Resolving Prototype Ceiling \#3 from Chapter~8, \texttt{col-execd} purges all floating-point
 and wall-clock ``shadow biology'' from Layer 4. Phenological crop maturity in Pillar 1 is
-integrated in Layer 1b/Layer 2 as exact integer photo-thermal \textbf{Growing Degree-Seconds}
+integrated in \texttt{SimL2}/Layer~2 as exact integer photo-thermal \textbf{Growing Degree-Seconds}
 (\texttt{thermal\_time\_mks}, in millikelvin-seconds above cultivar baseline
 $T_{\mathrm{base\_mk}}$) using a 64-bit Euclidean carry-save remainder accumulator
 (\texttt{growth\_sub\_accum}), while irrigation valves run autonomously on Layer 2 under
@@ -232,7 +232,7 @@ or Silvopasture), verifies \texttt{BBS+} anaphylactic proofs, and yields
 \subsection{\emph{The Pantry} vs.\ \emph{The Bakery / Hearth}, the Dual-Loop Bakery, and the 85/15 \emph{Montage} Split (\texttt{D4}, \texttt{D5})}
 \label{sec:gamma-dual-loop-bakery}
 
-A central architectural contribution of the v3.2 Horizon Council (\texttt{D4}, \texttt{D5}) is the
+A central architectural contribution of the \texttt{v3.6} Horizon Council (\texttt{D4}, \texttt{D5}) is the
 thermodynamic and constitutional separation between household perishable consumption---\emph{\textbf{The
 Pantry}}---and communal culinary production---\emph{\textbf{The Bakery / Hearth Craft Lens}}---served over
 the local Layer~6 Semantic Daemon (\texttt{col-commonsd} + \texttt{col-gatewayd}):
@@ -339,6 +339,35 @@ static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
 
 } // namespace collective::l3
 \end{lstlisting}
+
+\subsection{\emph{Wellcraft} Blinded Nutrition, \emph{Chembench} Food-First Guard, and the 5-Friend Seed Entry}
+\label{sec:gamma-wellcraft-chembench}
+
+Under the \texttt{v3.6} Zero-Float Closed-World Baseline, Scenario Gamma strengthens domestic privacy, trophic
+integrity, and zero-land accessibility through three interlocking invariants:
+\begin{itemize}
+    \item \textbf{\emph{Wellcraft} Blinded Nutritional Sufficiency (\texttt{shacl\_chi\_wellcraft\_v36.jsonld}):}
+    Bridging Scenario Gamma's Hearth with Scenario Chi preventive vitality and Scenario Tau's read-only
+    \emph{Inner Eye}, \emph{Wellcraft} (\texttt{/l6/chi/wellcraft}) permits \texttt{col-execd} to aggregate
+    micronutrient and caloric adequacy strictly across anonymous cohorts of size $k \ge 5$
+    (\texttt{gammaBlindedNutritionKAnonymityMin} $\ge 5$) with $0\,\mathrm{B}$ of personal health profile
+    leakage (\texttt{gammaPersonalHealthProfileLeakBytes == 0}). Punitive calorie-shaming, streak-nagging, and
+    gladiator wellness rankings are banned at the schema gate
+    (\texttt{punitiveCalorieShamingOrStreakNaggingBanned == true}).
+    \item \textbf{\emph{Chembench} Food-First Covenant and Vessel Quarantine (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}):}
+    As nodes introduce fermentation vats and continuous-flow green chemistry (\emph{Chembench}, \texttt{/l6/chi/chembench}),
+    \texttt{col-execd} enforces the \textbf{Gamma Food-First Trophic Precedence Guard}
+    (\texttt{gammaFoodFirstTrophicPriorityVerified == true}), blocking industrial solvent or biopolymer feedstock
+    synthesis whenever agricultural or fermentation inputs would compete with edible hearth yields. Simultaneously,
+    \textbf{Hard Vessel Quarantine} (\texttt{industrialVsClinicalVesselCrossContaminationBanned == true}) configures
+    Layer~4 physical station mutexes to reject any culinary (\texttt{Gamma}) or clinical (\texttt{Chi}) batch routed
+    to vessels or glassware bearing industrial (\texttt{Alpha} or \texttt{Mu}) provenance.
+    \item \textbf{5-Friend Zero-Land Seed Kit Entry:} At Stage~1A Day~0, neighbors without farmland or a
+    \$$20{,}000$ reserve enter Scenario Gamma through the \textbf{5-Friend Zero-Land Seed Kit} ($< \$500$ total,
+    $12\,\mathrm{W}$ Home Node, $0$ land equity), coordinating shared \emph{Pantry} anti-spoilage alerts, bulk grain
+    orders, and tiffin exchanges via External Non-Invasive Shims and signed manual observations before maturing into
+    full Stage~2/3 Hearth and market-garden hubs.
+\end{itemize}
 
 % ==========================================================================
 \section{Scenario Alpha: Solar Microgrid, Exergy Cascade, and Distributed Fab Lab (\texttt{SCN-ALPHA-FAB})}
@@ -513,15 +542,16 @@ the transition from scavenged corporate machinery to native open-spec tooling (\
     \end{itemize}
 
     \item \textbf{The 3-Tier Hardware Fleet Progression (Replacing Fake RPG Tech Trees):}
-    Both real Stage~1A Genesis Nodes (bootstrapping from the \$$20{,}000$ / $2{,}000{,}000\text{-cent}$
-    fiat reserve $\Phi_0$) and Oasis (\texttt{Layer 1b}) reject synthetic RPG ``Tech Trees.'' Instead,
+    Both real Stage~1A Genesis Nodes (bootstrapping either from a landless \textbf{5-Friend Zero-Land Seed Kit} at
+    $< \$500$ total and a $12\,\mathrm{W}$ Home Node, or from a \$$20{,}000$ / $2{,}000{,}000\text{-cent}$ lot fiat
+    reserve $\Phi_0$) and \emph{Oasis} (\texttt{L1 + SimL2}) reject synthetic RPG ``Tech Trees.'' Instead,
     machinery across Scenario Alpha, Scenario Gamma, and Scenario Beta progresses through three
     thermodynamic reliability tiers:
     \begin{itemize}
         \item \emph{Stage~I --- Scavenged Layer~7 Fleet (\texttt{kScavengedLayer7Shimmed}, \texttt{0x04}):}
-        Secondhand Craigslist appliances and DRM-locked tools wrapped in \textbf{Parasitic Layer~2
-        Shims} (external CT clamps, taped thermistors, optical 7-segment readers drawing extra
-        \texttt{parasitic\_shim\_overhead\_mw} standby power with $\pm 1{,}500\,\mathrm{bp}$ jitter).
+        Secondhand Craigslist appliances and DRM-locked tools wrapped in \textbf{External Non-Invasive Shims}
+        (external CT clamps, taped thermistors, optical 7-segment readers imposing continuous shim tare draw via
+        \texttt{shim\_tare\_overhead\_mw} with $\pm 1{,}500\,\mathrm{bp}$ jitter).
         Because sealed potted PCBs hide internal wear, Stage~I tools suffer unwarned \textbf{Blind
         Mid-Batch Hard-Blocks} (\texttt{unscheduled\_fault\_prob\_bp = 350}), triggering
         \textbf{Layer~7 Tribute Escalation} (\texttt{ScavengedHardwareTributeEvent} draining scarce fiat
@@ -546,11 +576,47 @@ the transition from scavenged corporate machinery to native open-spec tooling (\
     \end{itemize}
 \end{enumerate}
 
+\subsection{Hardware Fabrication Lenses: \emph{Circuitbench}, \emph{Powerbench}, and \emph{Cellbench}}
+\label{sec:alpha-fab-benches}
+
+Across the Stage~I--III hardware fleet maturation, \texttt{v3.6} resolves Scenario Alpha's electronics, heavy
+electrics, and electrochemical storage gaps through three closed-world SHACL fabrication lenses:
+\begin{enumerate}
+    \item \textbf{\emph{Circuitbench} (\texttt{/l6/alpha/circuitbench}, \texttt{shacl\_alpha\_circuitbench\_v36.jsonld}):}
+    Mandates Tier-1 chemical-free CNC PCB milling by default (\texttt{tier1ChemicalFreeCncMillingDefault == true}) with
+    hand-repairable $\ge 200\,\mu\mathrm{m}$ trace/space geometry (\texttt{minHandRepairableTraceSpaceUm} $\ge 200$)
+    and strictly $0\,\mu\mathrm{g}$ heavy-metal etchant effluent (\texttt{heavyMetalEffluentUg == 0}). Boards must
+    incorporate $\ge 7{,}000\,\mathrm{bp}$ Scenario Mu salvaged metal/component recovery
+    (\texttt{muSalvageYieldMinBp} $\ge 7000$), lead-free solder $\le 1{,}000\,\mathrm{ppm}$ Pb, bench exhaust
+    $\mathrm{PM_{2.5}} \le 15\,\mu\mathrm{g/m^3}$, and socketed replaceable compute carriers rated for
+    $\ge 20\text{-year}$ service life (banning potted/DRM-locked boards), paired with \texttt{Rho} hardware implant
+    screening and \texttt{sub28nmSiliconHonestPlanetaryCommonsFlag} deferring sub-28\,nm fabrication to federated
+    \emph{Lithos} (\texttt{SIL-3}).
+    \item \textbf{\emph{Powerbench} (\texttt{/l6/alpha/powerbench}, \texttt{shacl\_alpha\_powerbench\_v36.jsonld}):}
+    Governs transformers, switchgear, inverters, and Scenario Beta EV traction-motor rewinds with
+    $\ge 7{,}000\,\mathrm{bp}$ recycled Scenario Mu copper winding reuse (\texttt{muRecycledCopperWindingRatioBp}
+    $\ge 7000$), banning toxic PCB dielectric oil and non-repairable potted coils while capping varnish-cure bench
+    exhaust at $\le 15\,\mu\mathrm{g/m^3}$ $\mathrm{PM_{2.5}}$. Safety interlocks require a $\le 4\,\mathrm{ms}$
+    zero-software mechanical red-lever hard trip (\texttt{mechanicalRedLeverTripMaxMs} $\le 4$,
+    \texttt{zeroSoftwareInTripPathVerified == true}), $\ge 100\,\mathrm{M\Omega}$ dielectric insulation resistance
+    testing (\texttt{iotaMinInsulationResistanceMohm} $\ge 100$), conduit-serviceable looms, and a mandatory
+    two-steward high-voltage lockout buddy rule.
+    \item \textbf{\emph{Cellbench} (\texttt{/l6/alpha/cellbench}, \texttt{shacl\_alpha\_cellbench\_v36.jsonld}):}
+    Supervises second-life and modular LFP/Na-ion pack assembly at $\ge 8{,}000\,\mathrm{bp}$ traction and
+    $\ge 6{,}500\,\mathrm{bp}$ stationary State-of-Health thresholds with $\le 500\,\mathrm{bp}$ series cell
+    internal-resistance spread matching (\texttt{maxSeriesCellIrSpreadBp} $\le 500$). Residential \texttt{NMC}
+    chemistry is unconditionally banned inside $R_0/R_1$ (\texttt{nmcInsideResidentialR0R1Banned == true}); packs
+    require $313{,}150\text{--}328{,}150\,\mathrm{mK}$ ($40\text{--}55^\circ\mathrm{C}$) hard thermal cutoffs,
+    $\le 15\,\mu\mathrm{g/m^3}$ teardown vent $\mathrm{PM_{2.5}}$, Modality-6 ceramic thermal barriers, and zero
+    glued or potted assemblies (\texttt{gluedOrPottedBatteryPackBanned == true})---enforcing bolt-together busbars
+    and $0\,\mu\mathrm{g}$ battery landfill mass routed to Scenario Mu salvage.
+\end{enumerate}
+
 % ==========================================================================
 \section{Scenario Beta: Cargo E-Trike CVRP and Five-Artery Bioregional Transit (\texttt{SCN-BETA-TRANS})}
 \label{sec:wave-b-beta}
 
-Scenario Beta is the circulatory system connecting Waves A--F across space. Rather than
+Scenario Beta is the circulatory system connecting all seven horizontal waves (\texttt{Waves A--G}) across space. Rather than
 siloeing mobility, freight, power, water, and telecommunications into brittle corporate
 monopolies, Scenario Beta orchestrates \textbf{five physical and digital distribution arteries}
 under unified thermodynamic routing: \textbf{Artery 1} (\textit{Convivial Passenger Mobility}),
@@ -669,6 +735,31 @@ and Gastronorm GN~1/1 tiffin racks---while Artery~5's Reticulum and vehicular DT
 gossip content-addressed Sovereign Library blueprints and \texttt{collective:thermodynamicProof}
 lineage rankings across the bioregion.
 
+\subsection{\emph{Xenia}: Reciprocal Hospitality and Mutual-Aid Surge Choreography Across $R_3\text{--}R_6$ Arteries}
+\label{sec:beta-xenia}
+
+Extending neighborhood CVRP loops to macro inter-municipality (\emph{Horizons: Towns}, $R_3\text{--}R_4$) and
+cross-border (\emph{Horizons: Earth}, $R_5\text{--}R_6$) federations, \texttt{v3.6} introduces the
+\textbf{\emph{Xenia}} Layer~6 lens (\texttt{/l6/beta/xenia}, governed by \texttt{shacl\_beta\_xenia\_v36.jsonld}).
+Inside \texttt{col-execd}, \emph{Xenia} coordinates reciprocal hospitality hosting capacity leases and clean transport
+corridor routing across all five arteries (people, things, electricity, water, and open-licensed data) with zero
+monetized lodging:
+\begin{itemize}
+    \item \textbf{Local Survival Floor Before Export:} Outbound mutual-aid dispatches cannot cannibalize local
+    homeostasis: nodes must verify $\ge 90\,\mathrm{days}$ of local larder reserves
+    (\texttt{localSurvivalFloorLarderMinDays} $\ge 90$), $\ge 3{,}000\,\mathrm{bp}$ microgrid \texttt{SoC} before
+    lifeline power exports (\texttt{localLifelineExportMinSocBp} $\ge 3000$), $\ge 8{,}000\,\mathrm{bp}$
+    transboundary watershed weir allocation (\texttt{transboundaryWatershedWeirMinBp} $\ge 8000$), and a
+    $\le 900\,\mathrm{min/week}$ ($15\,\mathrm{h/week}$) courier duty cap protecting drivers from Wave~A burnout.
+    \item \textbf{Zero \texttt{R0} PII, Biosecurity, and Open-License DTN Routing:} Cross-border trips enforce
+    biosecurity checks (\texttt{zeroInvasivePestOrBallastTransferVerified == true}), strictly $0\,\mathrm{B}$ of
+    \texttt{R0} personal identity data crossing borders (\texttt{borderCrossingZeroR0PiiBytes == 0}), full
+    statutory customs/tariff compliance with explicit bans on smuggling or sanctions evasion, open-licensed DTN
+    bundles confronting Layer~7 IP restrictions (\texttt{crossBorderDtnOpenLicenseOnlyVerified == true},
+    \texttt{proprietaryCopyrightContrabandCount == 0}), and alignment with Scenario Psi's \emph{Peaceway}
+    non-blockade covenant (\texttt{psiNonBlockadeCovenantActive == true}).
+\end{itemize}
+
 % ==========================================================================
 \section{Wave B Convivial Maturity Progression (\texttt{Stage 1A} to \texttt{Stage 3})}
 \label{sec:wave-b-maturity}
@@ -693,11 +784,11 @@ envelope.
 \midrule
 \textbf{Wave B Active Workflows} & $18\text{--}32$ instances ($2\text{--}6$ tokens/tick; $84\%$ autonomic) & $48\text{--}92$ instances ($6\text{--}16$ tokens/tick; $86\%$ autonomic) & $135\text{--}280$ instances ($16\text{--}48$ tokens/tick; $87\%$ autonomic) & $420\text{--}1{,}150+$ instances ($50\text{--}185$ tokens/tick; $89\%$ autonomic) \\
 \addlinespace[3pt]
-\textbf{\texttt{Gamma} Hearth \& Soil} & $10\text{--}16$ WFs: \emph{Pantry} Arrhenius TTL, pea/root beds, 24h broth, $R_0$ soup, BSFL & $26\text{--}48$ WFs: 64B \texttt{AnonymousAppetiteLeaseV50}, weekend-detour auto-expiry, tiffins & $90\text{--}145$ WFs (96 nominal): Dual-Loop Bakery ($N_s$ vs.\ $N_p$), 85/15 \emph{montage}, HTST & $240\text{--}580$ WFs: rotational silvopasture, solar $\mathrm{H_2}$ SCP, nixtamal/salt refinery \\
+\textbf{\texttt{Gamma} Hearth \& Soil} & $10\text{--}16$ WFs: 5-Friend Seed Kit, \emph{Pantry} TTL, \textit{Wellcraft} ($k \ge 5$), BSFL & $26\text{--}48$ WFs: 64B \texttt{AnonymousAppetiteLeaseV50}, weekend-detour auto-expiry, tiffins & $90\text{--}145$ WFs (96 nominal): Dual-Loop Bakery, 85/15 \emph{montage}, \textit{Chembench} food-first & $240\text{--}580$ WFs: rotational silvopasture, solar $\mathrm{H_2}$ SCP, vessel-quarantined refinery \\
 \addlinespace[3pt]
-\textbf{\texttt{Alpha} Solar \& Fab Lab} & $5\text{--}10$ WFs: Stage~I Scavenged L7 shims (\texttt{0x04}), $48\,\mathrm{V}$ MPPT, $\le 550\,\mathrm{cB}$ envelope & $14\text{--}26$ WFs: 3-Tier BPMN Hardware Cascade, Stage~II Hybrid Retrofits (\texttt{0x08}, $\Delta R_i$) & $30\text{--}85$ WFs: \emph{Workshop} durable-cycle lens, 3-phase CNC/TIG LOTO, Open Franchising & $110\text{--}340$ WFs: Stage~III Native Open-Spec (\texttt{0x02}), 5-min predictive swaps, $D_t \to 0$ \\
+\textbf{\texttt{Alpha} Solar \& Fab Lab} & $5\text{--}10$ WFs: External Non-Invasive Shims (\texttt{0x04}, \texttt{shim\_tare}), $48\,\mathrm{V}$ MPPT, $\le 550\,\mathrm{cB}$ & $14\text{--}26$ WFs: Hardware Cascade, \textit{Circuit/Power/Cellbench}, Stage~II Retrofits (\texttt{0x08}) & $30\text{--}85$ WFs: \emph{Workshop} lens, CNC milling ($\ge 200\,\mu\mathrm{m}$), $\le 4\,\mathrm{ms}$ red lever, LFP packs & $110\text{--}340$ WFs: Stage~III Native Open-Spec (\texttt{0x02}), 5-min predictive swaps, $D_t \to 0$ \\
 \addlinespace[3pt]
-\textbf{\texttt{Beta} 5-Artery Transit} & $3\text{--}6$ WFs: $48\,\mathrm{V}$ cargo e-trike, rainwater cistern + Red Lever, local fiber/Wi-Fi & $8\text{--}18$ WFs: integer WASM \texttt{CVRP} milk-runs, Open-BMS retrofits, LoRa RNS & $15\text{--}50$ WFs: $380\,\mathrm{V}$ HVDC DAB interties, ISO/GN cold-chain EVs, Sovereign Library sync & $70\text{--}230$ WFs: watershed shuttles/canal barges, district PEX-a, multi-hop HTLCs \\
+\textbf{\texttt{Beta} 5-Artery Transit} & $3\text{--}6$ WFs: $48\,\mathrm{V}$ cargo e-trike, rainwater cistern + Red Lever, local fiber/Wi-Fi & $8\text{--}18$ WFs: integer WASM \texttt{CVRP} milk-runs, Open-BMS retrofits, LoRa RNS & $15\text{--}50$ WFs: $380\,\mathrm{V}$ HVDC DAB interties, ISO/GN cold-chain, \textit{Xenia} $R_3\text{--}R_4$ & $70\text{--}230$ WFs: \textit{Xenia} $R_5\text{--}R_6$ corridors ($0\,\mathrm{B}$ PII), district PEX-a, multi-hop HTLCs \\
 \bottomrule
 \end{tabular}%
 }

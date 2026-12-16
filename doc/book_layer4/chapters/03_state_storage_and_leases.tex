@@ -326,6 +326,85 @@ temporal safety fields \parencite{kulkarni2014logical,kleppmann2017designing}:
         zombie writes after partition healing.
 \end{itemize}
 
+\subsection{Provenance-Tagged Vessel-Quarantine Mutexes and Synthesis Blocklists (\emph{Chembench})}
+\label{subsec:ch3-chembench-quarantine}
+
+Lexicographic ordering prevents circular-wait deadlocks among competing batches, yet
+physical safety in multi-purpose community laboratories requires a second, orthogonal
+invariant inside \texttt{ResourceClass::PHYSICAL\_STATION}: \textbf{irreversible provenance
+quarantine}. Under the Version~3.6 \emph{Chembench} contract
+(\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld} \parencite{w3c2020jsonld}), a cooperative
+campus frequently houses both clinical apothecary benches (\texttt{Chi}), culinary kitchens
+(\texttt{Gamma}), industrial etching and bio-resin lines (\texttt{Alpha}), and pyrolysis or
+solvent-recovery benches (\texttt{Mu}). Sharing a glass condenser, tubing manifold, or
+stainless reaction vessel across industrial and consumable workflows creates unacceptable
+toxicological risk even if the vessel is autoclaved between runs.
+
+To enforce hard physical isolation without runtime guesswork, every station or vessel
+registered under \texttt{ResourceClass::PHYSICAL\_STATION} carries an immutable Layer~3
+provenance bitmask (\texttt{StationProvenanceMask}) pinned at commissioning and propagated
+through \texttt{col-storaged}. Whenever \texttt{col-execd} evaluates a lease request for a
+clinical (\texttt{Chi}) or culinary (\texttt{Gamma}) workflow, Layer~3 checks the
+\textbf{Vessel-Quarantine Mutex} invariant (\texttt{industrialVsClinicalVesselCrossContaminationBanned}):
+any equipment, glassware, or tubing bearing industrial (\texttt{Alpha}) or waste/salvage
+(\texttt{Mu}) provenance bits causes deterministic lease refusal prior to actuation.
+Simultaneously, ahead of lease acquisition, the closed-world SHACL Design Rule Checker and
+compiled BPMN pre-flight gate enforce hard synthesis blocklists refusing any recipe touching
+dual-use chemical weapons or explosives (\texttt{dualUseChemicalWeaponsAndExplosivesBanned}),
+\texttt{PFAS} and halogenated fluorocarbons, carbon disulfide ($\mathrm{CS}_2$;
+\texttt{pfasHalogenatedAndCs2ViscoseBanned}), hexavalent chromium, or heavy-metal and azo
+dyes (\texttt{Nu}, capped strictly at $0\,\mathrm{mg}$), alongside residential hazardous
+colocation bans (\texttt{residentialHazardousChemistryColocationBanned}), minimum two-steward
+buddy locks (\texttt{hazardousLabBuddyMinStewards} $\ge 2$), closed-loop solvent recovery
+($\ge 9{,}000\,\mathrm{bp}$), and zero untreated chemical effluent ($0\,\mu\mathrm{g}$).
+
+\begin{lstlisting}[language=C++,caption={Deterministic \texttt{PHYSICAL\_STATION} vessel-quarantine mutex and pre-flight \emph{Chembench} synthesis blocklist guard (zero floats).},label={lst:ch3-chembench-quarantine}]
+enum StationProvenanceBits : uint32_t {
+    PROV_NONE             = 0x00U,
+    PROV_CLINICAL_CHI     = 0x01U, // Clinical & apothecary vessels (Chi)
+    PROV_CULINARY_GAMMA   = 0x02U, // Food-grade kitchen & broth vessels (Gamma)
+    PROV_INDUSTRIAL_ALPHA = 0x04U, // Etchants, bio-resins, industrial reagents (Alpha)
+    PROV_PYROLYSIS_MU     = 0x08U  // Waste pyrolysis & solvent recovery (Mu)
+};
+
+struct alignas(8) ChembenchPreFlightLeaseCheckV36 {
+    uint32_t station_provenance_mask{0U};
+    uint32_t requested_domain_bit{0U};
+    int32_t  solvent_recovery_bp{0};             // Must be >= 9000 bp (90.00%)
+    int32_t  heavy_metal_azo_dye_mg{0};          // Must be == 0 mg
+    int32_t  untreated_effluent_ug{0};           // Must be == 0 ug
+    uint16_t active_lab_stewards{0U};            // Must be >= 2 for hazardous benches
+    bool     touches_dual_use_or_explosive{false};
+    bool     touches_pfas_cr6_or_cs2{false};
+    bool     residential_colocation{false};
+};
+
+[[nodiscard]] constexpr bool IsChembenchStationLeasePermitted(
+    const ChembenchPreFlightLeaseCheckV36& req) noexcept {
+    // Hard synthesis blocklists & residential colocation ban
+    if (req.touches_dual_use_or_explosive || req.touches_pfas_cr6_or_cs2 ||
+        req.residential_colocation || req.heavy_metal_azo_dye_mg != 0 ||
+        req.untreated_effluent_ug != 0 || req.solvent_recovery_bp < 9000 ||
+        req.active_lab_stewards < 2U) {
+        return false;
+    }
+    // Hard provenance quarantine: Chi/Gamma strictly isolated from Alpha/Mu equipment
+    const bool wants_consumable =
+        (req.requested_domain_bit & (PROV_CLINICAL_CHI | PROV_CULINARY_GAMMA)) != 0U;
+    const bool station_has_industrial =
+        (req.station_provenance_mask & (PROV_INDUSTRIAL_ALPHA | PROV_PYROLYSIS_MU)) != 0U;
+    if (wants_consumable && station_has_industrial) {
+        return false; // industrialVsClinicalVesselCrossContaminationBanned
+    }
+    return true;
+}
+\end{lstlisting}
+
+Listing~\ref{lst:ch3-chembench-quarantine} guarantees that vessel quarantine is enforced at
+the same deterministic RocksDB transaction boundary as lexicographic lock acquisition: a
+misconfigured fork or rushed operator can never schedule a clinical tincture or broth batch
+onto reclaimed industrial glassware.
+
 \section{Enveloping Node Hypervisor Boundary Leases and Two-Speed Jurisprudence (\texttt{CCI-4}, \texttt{D5}, \texttt{D6})}
 \label{sec:ch3-enveloping-hypervisor}
 
@@ -482,6 +561,104 @@ collisions through \textbf{Two-Speed Jurisprudence} (\texttt{CCI-4}, \texttt{D6}
         predicates---guaranteeing that the community \textit{never votes on the same conflict
         twice}.
 \end{enumerate}
+
+\subsection{Life-Safety Door-Strike Interlocks (\texttt{Zeta}) and Multi-Suite Boundary Scheduling (\texttt{Xi} \emph{Atrium})}
+\label{subsec:ch3-zeta-xi-interlocks}
+
+Two concrete Version~3.6 SHACL contracts refine how \texttt{EnvelopingBoundaryLeaseV50}
+and Layer~2 safety state machines govern physical thresholds inside residential and
+cooperative buildings without converting digital stewardship into domestic captivity or
+surveillance:
+
+\begin{enumerate}
+\item \textbf{\texttt{Zeta} Fail-Open Door-Strike Safety Predicate (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}):}
+        First, the physical brass rest latch on a sanctuary threshold is strictly a
+        \textbf{digital infrastructure cut-off---never a physical door lock}
+        (\texttt{r0BrassLatchIsDigitalInfraCutOffOnly == true}), severing radios and
+        external automation while preserving effortless mechanical egress. Second, any
+        Layer~2 electromechanical door-strike state machine referenced by a workflow
+        defaults unconditionally to \textbf{fail-open} upon power loss
+        (\texttt{r0PowerFailurePolicy == "FAIL\_OPEN"}), and
+        \texttt{r0AutoLockSuppressedOnThresholdViolation == true} guarantees that exceeding
+        an acoustic, thermal, or occupancy threshold never traps occupants indoors
+        \parencite{iec61508}. Any BPMN transition or boundary lease update requesting
+        \texttt{FAIL\_LOCKED\_WITH\_ALT\_EGRESS} fails both compile-time (\texttt{col-bpmnc})
+        and runtime (\texttt{col-execd}) verification unless the signed Layer~2 twin carries
+        \texttt{r0IndependentMechanicalAltEgressVerified == true}. Furthermore,
+        sanitation workflows routed through shared \texttt{R1} spaces target pathogens and
+        toxins strictly (\texttt{sanitationScopePathogensAndToxinsOnly == true}), banning
+        automated tidiness policing (\texttt{tidinessPolicingBanned == true}) and fragmented
+        ostensive door monitors.
+
+\item \textbf{\texttt{Xi} \emph{Atrium} Multi-Suite Boundary Scheduling (\texttt{shacl\_xi\_atrium\_v36}):}
+        In multi-resident cooperative housing, \texttt{EnvelopingBoundaryLeaseV50} schedules
+        clustered \emph{Atrium} dwellings arranged as $4\text{--}6$ balanced
+        $1\text{--}2$-person \texttt{R0} private suites
+        (\texttt{r0SuitesPerClusterCount} $\in [4,6]$, \texttt{maxAdultsPerR0Suite} $\in [1,2]$,
+        with infant cocoon co-sleeping permitted) orbiting a shared \texttt{R1} living,
+        dining, and small kitchen commons ($\ge 36\,\mathrm{m}^2$) and \textbf{$\ge 2$ full
+        bathrooms} (\texttt{fullBathroomsPerClusterCount} $\ge 2$, capping bathroom load at
+        $\le 3$ adults per full bath for a zero-queue domestic ratio). Every \texttt{R0}
+        suite mandates direct corridor access ($\ge 12\,\mathrm{m}^2$ private interior)
+        and a \textbf{mandatory private balcony or porch}
+        (\texttt{r0PrivateOutdoorThresholdRequired == true},
+        \texttt{minR0BalconyOrPorchAreaM2} $\ge 2\,\mathrm{m}^2$), insulated from the
+        shared \texttt{R1} commons by an acoustic partition buffer of
+        \texttt{r1ToR0AcousticBufferStcCb} $\ge 480\,\mathrm{cB}$ ($48.0\,\mathrm{dB}$ STC)
+        \parencite{habraken1972supports}. Crucially, \texttt{track2InteriorInfillTelemetryEnabled}
+        is fixed to \texttt{false}: the Enveloping Node schedules utilities, ventilation,
+        and acoustic ceilings across the shared \texttt{R1} perimeter while remaining blind
+        to interior \texttt{R0} suite life.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Compile/runtime \texttt{Zeta} fail-open door-strike safety predicate and \texttt{Xi} \emph{Atrium} envelope validator.},label={lst:ch3-zeta-xi-guards}]
+enum class DoorPowerFailurePolicy : uint8_t {
+    FAIL_OPEN                   = 0, // Unconditional safe default on power loss
+    FAIL_LOCKED_WITH_ALT_EGRESS = 1  // Permitted ONLY with audited secondary egress
+};
+
+struct alignas(8) ZetaDoorStrikeTransitionV36 {
+    DoorPowerFailurePolicy requested_policy{DoorPowerFailurePolicy::FAIL_OPEN};
+    bool brass_latch_is_infra_cutoff_only{true};
+    bool auto_lock_suppressed_on_violation{true};
+    bool independent_mechanical_alt_egress_verified{false};
+};
+
+[[nodiscard]] constexpr bool IsZetaDoorStrikeTransitionSafe(
+    const ZetaDoorStrikeTransitionV36& tx) noexcept {
+    if (!tx.brass_latch_is_infra_cutoff_only || !tx.auto_lock_suppressed_on_violation) {
+        return false;
+    }
+    if (tx.requested_policy == DoorPowerFailurePolicy::FAIL_LOCKED_WITH_ALT_EGRESS &&
+        !tx.independent_mechanical_alt_egress_verified) {
+        return false; // Hard compile-time and runtime veto without verified alt egress
+    }
+    return true;
+}
+
+struct alignas(8) AtriumClusterEnvelopeSpecV36 {
+    int32_t r0_suites_count{5};                  // Bounded in [4, 6]
+    int32_t max_adults_per_suite{2};             // Bounded in [1, 2] (+ infant co-sleeping)
+    int32_t min_r0_balcony_or_porch_m2{2};       // Mandatory >= 2 m^2 private outdoor threshold
+    int32_t r1_shared_commons_m2{40};            // Shared living/dining/small kitchen >= 36 m^2
+    int32_t full_bathrooms_count{2};             // Mandatory >= 2 full baths (zero-queue ratio)
+    int32_t max_adults_per_full_bath{3};         // Bounded <= 3 adults per full bath
+    int32_t r1_to_r0_acoustic_buffer_cb{480};    // >= 480 cB (48.0 dB STC)
+    bool    track2_interior_infill_telemetry{false}; // Must remain false (R0 blindness)
+};
+
+[[nodiscard]] constexpr bool IsAtriumClusterEnvelopeValid(
+    const AtriumClusterEnvelopeSpecV36& spec) noexcept {
+    return spec.r0_suites_count >= 4 && spec.r0_suites_count <= 6 &&
+           spec.max_adults_per_suite >= 1 && spec.max_adults_per_suite <= 2 &&
+           spec.min_r0_balcony_or_porch_m2 >= 2 &&
+           spec.r1_shared_commons_m2 >= 36 &&
+           spec.full_bathrooms_count >= 2 &&
+           spec.max_adults_per_full_bath >= 1 && spec.max_adults_per_full_bath <= 3 &&
+           spec.r1_to_r0_acoustic_buffer_cb >= 480 &&
+           !spec.track2_interior_infill_telemetry;
+}
+\end{lstlisting}
 
 \section{The Constitutional Five-Tier Priority Queue and Exergy Shedding}
 \label{sec:ch3-priority-queue}

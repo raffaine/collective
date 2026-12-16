@@ -1,44 +1,44 @@
-\chapter{Oasis (\texttt{Layer 1b}) in Practice: Highlights, Specialist Council Audit, and Evolution}
+\chapter{\texttt{L1 + SimL2} in Practice: \emph{Oasis}, \emph{Horizons}, Council Audit, and Evolution}
 \label{ch:oasis-council}
 
 \epigraph{A simulation model is not a crystal ball for predicting the exact future of an inhabited home; it is an air-gapped laboratory where structural flaws fail safely in silicon before they ever touch soil, timber, or flesh.}{--- Adapted from Jay W.\ Forrester, \emph{Industrial Dynamics} \parencite{forrester1961}, and Michael Grieves \parencite{grieves2014digital}}
 
-Architectural specifications for deterministic workflow engines routinely look airtight on paper while concealing subtle unit mismatches, lock-ordering deadlocks, or thermodynamic split-brain bugs that surface only when coupled to continuous physical dynamics \parencite{meadows2008,astrom2008feedback}. Yet testing unverified orchestration bytecode directly against a living homestead's 48\,V battery bus, irrigation manifolds, or food-pasteurization vessels violates every principle of safety-critical engineering \parencite{iec61508}. To bridge the chasm between static formal verification and physical actuation, the Sovereign Stack pairs the physical hardware plane (\texttt{Layer 1a}) with an in-silico voxel and fixed-point physics laboratory: \textbf{Oasis (\texttt{Layer 1b})}, instantiated on the canonical reference parcel known as \textbf{Lot~402}.
+Architectural specifications for deterministic workflow engines routinely look airtight on paper while concealing subtle unit mismatches, lock-ordering deadlocks, or thermodynamic split-brain bugs that surface only when coupled to continuous physical dynamics \parencite{meadows2008,astrom2008feedback}. Yet testing unverified orchestration bytecode directly against a living homestead's 48\,V battery bus, irrigation manifolds, or food-pasteurization vessels violates every principle of safety-critical engineering \parencite{iec61508}. To bridge the chasm between static formal verification and physical actuation, the Sovereign Stack pairs the physical hardware plane (\texttt{L1 Physical + Hardware L2}) with an in-silico voxel and fixed-point physics laboratory: \textbf{Simulated Layer~2 (\texttt{L1 + SimL2})} in \texttt{engine/l2\_sim/}, instantiated on the canonical reference parcel known as \textbf{Lot~402} in \emph{Oasis} and scaling upward through \emph{Horizons: Towns} and \emph{Horizons: Earth}.
 
-This closing chapter of Part~I examines Layer~4 where theory meets running code. First, we establish the constitutional demarcation between \texttt{Layer 1b} synthetic simulation and \texttt{Layer 1a} physical hardware, detailing the \texttt{HardwareAirgapFilter} in \texttt{col-telemetryd} and the $10{,}000$-tick \emph{Scenario Zero} canary gate in \texttt{col-execd}. Second, we tour six working architectural highlights already executing end-to-end across Lot~402 in C++20 and JSON-LD. Third, we present the complete findings of the \textbf{Five-Specialist Architectural Council Audit} (diagnosing seven concrete runtime ceilings in the prototype alongside their ratified v3.1 fixes) and the \textbf{Horizon Council v5.0 Cross-Stack Audit} (\texttt{D1}--\texttt{D8} and Gaps \texttt{SSR-1} through \texttt{SSR-5} for Ratified v3.2 / Sovereign Stack \texttt{v5.0.0-HORIZON}). Finally, we lay out the prioritized five-milestone engineering roadmap that promotes \texttt{col-execd} from its Lot~402 prototype to full $300+$-workflow Wasmtime and Boundless-Time production sovereignty.
+This closing chapter of Part~I examines Layer~4 where theory meets running code. First, we establish the constitutional demarcation between \texttt{L1 + SimL2} synthetic simulation and \texttt{L1 Physical + Hardware L2}, detailing the \texttt{HardwareAirgapFilter} in \texttt{col-telemetryd}, the $10{,}000$-tick \emph{Scenario Zero} canary gate in \texttt{col-execd}, and the \texttt{v3.6} simulation architecture (\textbf{Legacy Stochastic Fog}, \textbf{12/12 Biomes}, and the \textbf{Three-Game Continuum}). Second, we tour six working architectural highlights already executing end-to-end across Lot~402 in C++20 and JSON-LD. Third, we present the complete findings of the \textbf{Five-Specialist Architectural Council Audit} (diagnosing seven concrete runtime ceilings in the early prototype alongside their ratified \texttt{v3.6} fixes, including the implemented \texttt{kMicrojoulesPerMegajoule}, \texttt{256 MiB} WASM cap, and \texttt{SimL2TelemetryFrame}/\texttt{SHIM\_FAULT\_HALT} primitives in \texttt{execd\_self\_host.hpp}) and the \textbf{Horizon Council Cross-Stack Audit} (\texttt{D1}--\texttt{D8} and Gaps \texttt{SSR-1} through \texttt{SSR-5} for \texttt{Version~3.6 Zero-Float Closed-World Baseline}). Finally, we lay out the prioritized five-milestone engineering roadmap that promotes \texttt{col-execd} across all \texttt{25/25} scenarios (\texttt{Waves A--G}), \texttt{20} closed-world SHACL shapes, and \texttt{98/98} falsification tests.
 
-\section{Constitutional Demarcation of \texttt{Layer 1b} and the SITL Canary Gate}
+\section{Constitutional Demarcation of \texttt{L1 + SimL2} and the SITL Canary Gate}
 \label{sec:oasis-constitutional-demarcation}
 
-In conventional ``smart home'' and industrial Internet-of-Things platforms, a digital twin ingests continuous live telemetry from cameras, motion detectors, smart meters, and wearables inside an occupied dwelling to render a real-time mirror of its residents \parencite{zuboff2019}. The Sovereign Stack categorically forbids that architecture. Under the ratified stack constitution, Oasis (\texttt{Layer 1b}) is \emph{never} a live mirror-world dashboard of a physical household, \emph{never} ingests telemetry from inhabited homes, and is \emph{never} a transitional user interface wrapped around physical surveillance.
+In conventional ``smart home'' and industrial Internet-of-Things platforms, a digital twin ingests continuous live telemetry from cameras, motion detectors, smart meters, and wearables inside an occupied dwelling to render a real-time mirror of its residents \parencite{zuboff2019}. The Sovereign Stack categorically forbids that architecture. Under the ratified stack constitution, \texttt{L1 + SimL2} (\emph{Oasis} and \emph{Horizons}) is \emph{never} a live mirror-world dashboard of a physical household, \emph{never} ingests telemetry from inhabited homes, and is \emph{never} a transitional user interface wrapped around physical surveillance.
 
-Instead, Oasis serves three strictly bounded, non-surveillant roles:
+Instead, \texttt{L1 + SimL2} serves three strictly bounded, non-surveillant roles:
 \begin{enumerate}
-  \item \textbf{Deterministic Software-in-the-Loop (SITL) Canary Harness:} Exercising exact production Layer~3--Layer~6 daemons against synthetic soil, hydrology, thermal, structural, and hauling physics prior to hardware deployment \parencite{grieves2014digital}.
+  \item \textbf{Deterministic Software-in-the-Loop (SITL) Canary Harness:} Exercising exact, unmodified \texttt{External L3--L7} production daemons against synthetic soil, hydrology, thermal, structural, and hauling physics prior to hardware deployment \parencite{grieves2014digital}.
   \item \textbf{Ecological and Stoichiometric Foresight Laboratory:} Allowing stewards and curriculum learners to explore multi-season crop rotations, battery sizing, and watershed keyline earthworks under accelerated time-warp (\texttt{2x}, \texttt{5x}, \texttt{10x}) with Bayesian Knowledge Tracing (\texttt{BKT}) pedagogical scaffolding \parencite{corbett1995bkt,forrester1961}.
-  \item \textbf{Unidirectional Synthetic Telemetry Producer:} Emitting synthetic sensor frames strictly outward across the Unified Hardware Abstraction Interface (\texttt{UHAI}) ring buffer tagged with provenance byte \texttt{QUALITY\_SIMULATED = 0x01}.
+  \item \textbf{Unidirectional Synthetic Telemetry Producer:} Emitting synthetic sensor frames from \texttt{engine/l2\_sim/} strictly outward across the Unified Hardware Abstraction Interface (\texttt{UHAI}) ring buffer tagged with provenance byte \texttt{QUALITY\_SIMULATED = 0x01} into unmodified \texttt{External L3--L7}.
 \end{enumerate}
 
 \subsection{\texttt{QUALITY\_SIMULATED} (\texttt{0x01}) vs.\ \texttt{QUALITY\_HARDWARE\_ROOT} (\texttt{0x02})}
 
-The binary demarcation between simulated silicon and physical reality is enforced at two independent choke points: the \texttt{UHAI} shared-memory ring (\texttt{core/1\_simulation/src/uhai/uhai\_ring\_buffer.hpp}) and the Layer~2 Hardware Airgap Filter (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). Every \texttt{TelemetrySample} frame carries an explicit \texttt{quality\_flags} byte:
+The binary demarcation between simulated silicon and physical reality is enforced at two independent choke points: the \texttt{UHAI} shared-memory ring (\texttt{core/1\_simulation/src/uhai/uhai\_ring\_buffer.hpp} and \texttt{sim\_l2\_l3\_contract.hpp}) and the Layer~2 Hardware Airgap Filter (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). Every \texttt{TelemetrySample} and \texttt{SimL2TelemetryFrame} carries an explicit \texttt{quality\_flags} byte:
 \begin{itemize}
-  \item \texttt{QUALITY\_SIMULATED = 0x01}: Assigned unconditionally to all frames synthesized by Oasis (\texttt{Layer 1b}) or \texttt{col-sim}.
-  \item \texttt{QUALITY\_HARDWARE\_ROOT = 0x02}: Assigned exclusively to physical telemetry frames whose payload MAC or Ed25519/ECDSA signature chains to a hardware-rooted Layer~2 secure element (\texttt{ATECC608A}) on an air-gapped field bus \parencite{microchip_atecc608a,rose2020zero}.
+  \item \texttt{QUALITY\_SIMULATED = 0x01}: Assigned unconditionally to all frames synthesized by \texttt{L1 + SimL2} (\texttt{engine/l2\_sim/}) across \emph{Oasis} and \emph{Horizons}.
+  \item \texttt{QUALITY\_HARDWARE\_ROOT = 0x02}: Assigned exclusively to physical telemetry frames in \texttt{L1 Physical + Hardware L2} whose payload MAC or Ed25519/ECDSA signature chains to a hardware-rooted Layer~2 secure element (\texttt{ATECC608A}) on an air-gapped field bus \parencite{microchip_atecc608a,rose2020zero}.
 \end{itemize}
 
 Inside \texttt{col-telemetryd}, \texttt{oasis::airgap::HardwareAirgapFilter::Evaluate()} inspects every incoming sample before any physical Hardware Abstraction Layer (\texttt{HAL}) relay, MOSFET driver, or motorized ball valve can be addressed. If \texttt{quality\_flags == QUALITY\_SIMULATED}, the filter increments \texttt{stats\_.dropped\_simulated} and returns \texttt{AirgapDecision::DROPPED\_SIMULATED\_SECURITY\_VIOLATION}; any unrecognized flag yields \texttt{DROPPED\_INVALID\_FLAG}. Consequently, a synthetic Lot~402 drought frame can never open a physical garden solenoid, even if a developer accidentally bridges test sockets on the same host.
 
 \begin{invariant}[Unidirectional SITL Demarcation and Hardware Airgap Isolation]
 \label{inv:sitl-airgap}
-Let $\mathcal{F}_{1b}$ denote the stream of frames emitted by Oasis (\texttt{Layer 1b}) and $\mathcal{A}_{1a}$ denote the set of physical GPIO/fieldbus actuation registers in \texttt{Layer 1a}. (i)~Data flow from \texttt{Layer 1a} live domestic sensors into \texttt{Layer 1b} is identically empty ($\mathcal{F}_{1a \to 1b} = \varnothing$); (ii)~every frame $f \in \mathcal{F}_{1b}$ carries \texttt{quality\_flags = 0x01}; and (iii)~\texttt{HardwareAirgapFilter} authorizes physical actuation on $a \in \mathcal{A}_{1a}$ if and only if \texttt{quality\_flags == 0x02} verified against a live \texttt{ATECC608A} hardware root.
+Let $\mathcal{F}_{\mathrm{sim}}$ denote the stream of frames emitted by \texttt{L1 + SimL2} (\texttt{engine/l2\_sim/}) and $\mathcal{A}_{\mathrm{phys}}$ denote the set of physical GPIO/fieldbus actuation registers in \texttt{L1 Physical + Hardware L2}. (i)~Data flow from \texttt{L1 Physical + Hardware L2} live domestic sensors into \texttt{L1 + SimL2} is identically empty ($\mathcal{F}_{\mathrm{phys} \to \mathrm{sim}} = \varnothing$); (ii)~every frame $f \in \mathcal{F}_{\mathrm{sim}}$ carries \texttt{quality\_flags = 0x01}; and (iii)~\texttt{HardwareAirgapFilter} authorizes physical actuation on $a \in \mathcal{A}_{\mathrm{phys}}$ if and only if \texttt{quality\_flags == 0x02} verified against a live \texttt{ATECC608A} hardware root.
 \end{invariant}
 
 \subsection{The \emph{Scenario Zero} $10{,}000$-Tick Canary Gate}
 
-While \texttt{0x01} frames are barred from physical relays, they are indispensable for gating software upgrades to Layer~4 itself. When a commune or developer compiles an upgraded \texttt{col-execd} binary or ratifies a new BPMN workflow bundle under \emph{Scenario Zero} (\texttt{src/daemons/col-execd/execd\_self\_host.hpp}), \texttt{ExecdSelfHostEngine::VerifyCanaryGate()} enforces three non-negotiable promotion predicates before atomic symlink activation:
+While \texttt{0x01} frames are barred from physical relays, they are indispensable for gating software upgrades to Layer~4 itself. When a commune or developer compiles an upgraded \texttt{col-execd} binary or ratifies a new BPMN workflow bundle under \emph{Scenario Zero} (\texttt{src/daemons/col-execd/execd\_self\_host.hpp}), \texttt{ExecdSelfHostEngine::VerifyCanaryGate()} enforces non-negotiable promotion predicates before atomic symlink activation---paired in \texttt{v3.6} with \texttt{AppCapabilityManifestV1} enforcing \texttt{max\_wasm\_linear\_memory\_bytes = 268435456ULL} ($256\,\mathrm{MiB}$ linear WASM cap) and \texttt{max\_ram\_budget\_mib = 512U}:
 \begin{enumerate}
-  \item \texttt{floating\_point\_opcodes\_detected == 0}: Static binary audit confirming zero IEEE-754 \texttt{f32}/\texttt{f64} instructions inside deterministic state-transition code paths.
+  \item \texttt{floating\_point\_opcodes\_detected == 0}: Static binary audit confirming zero IEEE-754 \texttt{f32}/\texttt{f64} instructions inside deterministic state-transition code paths (\texttt{floating\_point\_opcodes\_l2\_l5 == 0}).
   \item \texttt{layer\_skipping\_imports\_detected == 0}: Zero direct socket or library imports bypassing adjacent stack layers \parencite{saltzer1984end}.
   \item \texttt{oasis\_shadow\_soak\_ticks >= 10000U}: At least $10{,}000$ consecutive deterministic Lot~402 shadow-soak ticks executed with \texttt{invariant\_violations == 0}, verifying mass conservation, exergy accounting, and lock freedom prior to touching physical hardware.
 \end{enumerate}
@@ -50,41 +50,55 @@ While \texttt{0x01} frames are barred from physical relays, they are indispensab
     >=Stealth,
     plane/.style={
         rectangle, rounded corners=4pt, draw=black!85, thick,
-        fill=gray!8, minimum width=4.3cm, minimum height=1.35cm,
+        fill=gray!8, minimum width=4.6cm, minimum height=1.35cm,
         align=center, font=\footnotesize\sffamily
     },
     gate/.style={
         rectangle, rounded corners=3pt, draw=black!90, very thick,
-        fill=gray!20, minimum width=4.6cm, minimum height=1.2cm,
+        fill=gray!20, minimum width=4.8cm, minimum height=1.2cm,
         align=center, font=\footnotesize\sffamily\bfseries
     },
     corebox/.style={
         rectangle, rounded corners=4pt, draw=black!80, thick,
-        fill=white, minimum width=4.4cm, minimum height=1.15cm,
+        fill=white, minimum width=4.6cm, minimum height=1.15cm,
         align=center, font=\footnotesize\sffamily
     },
     lbl/.style={font=\scriptsize\ttfamily, align=center}
 ]
-    \node[plane] (l1b) {\textbf{Layer 1b: Oasis SITL (Lot 402)}\\ {\scriptsize Deterministic Voxel + SI Physics}\\ {\scriptsize Tags Outward Frames: \texttt{0x01}}};
-    \node[plane, right=3.8cm of l1b] (l1a) {\textbf{Layer 1a: Physical Homestead}\\ {\scriptsize Zephyr MCU + \texttt{ATECC608A} Root}\\ {\scriptsize Signs Hardware Frames: \texttt{0x02}}};
+    \node[plane] (siml2) {\textbf{L1 + SimL2: Oasis / Horizons SITL}\\ {\scriptsize \texttt{engine/l2\_sim/} Voxel + SI Physics}\\ {\scriptsize Emits \texttt{QUALITY\_SIMULATED = 0x01}}};
+    \node[plane, right=3.8cm of siml2] (phys) {\textbf{L1 Physical + Hardware L2}\\ {\scriptsize Zephyr MCU + \texttt{ATECC608A} Root}\\ {\scriptsize Signs Hardware Frames: \texttt{0x02}}};
 
-    \node[gate, below=1.6cm of l1b] (canary) {\texttt{Scenario Zero} Canary Gate\\ {\normalfont\scriptsize \texttt{oasis\_shadow\_soak >= 10000}}\\ {\normalfont\scriptsize Zero Floats / Zero Invariant Faults}};
-    \node[gate, below=1.6cm of l1a] (airgap) {L2 \texttt{HardwareAirgapFilter}\\ {\normalfont\scriptsize Accepts \texttt{0x02} $\to$ Physical HAL}\\ {\normalfont\scriptsize Drops \texttt{0x01} (\texttt{SECURITY\_VIOLATION})}};
+    \node[gate, below=1.6cm of siml2] (canary) {\texttt{Scenario Zero} Canary Gate\\ {\normalfont\scriptsize \texttt{oasis\_shadow\_soak >= 10000}}\\ {\normalfont\scriptsize Zero Floats / $256\,\mathrm{MiB}$ WASM Cap}};
+    \node[gate, below=1.6cm of phys] (airgap) {L2 \texttt{HardwareAirgapFilter}\\ {\normalfont\scriptsize Accepts \texttt{0x02} $\to$ Physical HAL}\\ {\normalfont\scriptsize Drops \texttt{0x01} (\texttt{SECURITY\_VIOLATION})}};
 
-    \node[corebox, below=1.6cm of canary] (l3l4sitl) {\textbf{Shadow \texttt{col-storaged} + \texttt{col-execd}}\\ {\scriptsize SITL Verification \& Foresight Bus}};
-    \node[corebox, below=1.6cm of airgap] (l3l4hitl) {\textbf{Live \texttt{col-storaged} + \texttt{col-execd}}\\ {\scriptsize Production Homestead Orchestration}};
+    \node[corebox, below=1.6cm of canary] (l3l4sitl) {\textbf{Unmodified External L3--L7 (Shadow)}\\ {\scriptsize \texttt{col-storaged} + \texttt{col-execd} SITL Bus}};
+    \node[corebox, below=1.6cm of airgap] (l3l4hitl) {\textbf{Unmodified External L3--L7 (Live)}\\ {\scriptsize Production Homestead Orchestration}};
 
-    \draw[->, thick] (l1b) -- node[left, lbl] {\texttt{UHAI} Ring (\texttt{0x01})} (canary);
+    \draw[->, thick] (siml2) -- node[left, lbl] {\texttt{UHAI} / \texttt{SimL2} (\texttt{0x01})} (canary);
     \draw[->, thick] (canary) -- node[left, lbl] {Shadow Replay} (l3l4sitl);
-    \draw[->, thick] (l1a) -- node[right, lbl] {Signed Fieldbus (\texttt{0x02})} (airgap);
+    \draw[->, thick] (phys) -- node[right, lbl] {Signed Fieldbus (\texttt{0x02})} (airgap);
     \draw[->, thick] (airgap) -- node[right, lbl] {Verified L2$\to$L3} (l3l4hitl);
     \draw[->, very thick, dashed] (l3l4sitl.east) -- node[above, lbl] {Promote Binary /} node[below, lbl] {\texttt{workflow\_def\_cid}} (l3l4hitl.west);
-    \draw[->, thick, dotted] (l1b.south east) -- node[sloped, above, lbl] {\texttt{0x01} Blocked at HAL} (airgap.north west);
+    \draw[->, thick, dotted] (siml2.south east) -- node[sloped, above, lbl] {\texttt{0x01} Blocked at HAL} (airgap.north west);
 \end{tikzpicture}%
 }
-\caption{Dual-membrane isolation between Oasis (\texttt{Layer 1b}, \texttt{QUALITY\_SIMULATED = 0x01}) and the physical homestead (\texttt{Layer 1a}, \texttt{QUALITY\_HARDWARE\_ROOT = 0x02}). Live home data never enters \texttt{Layer 1b}; synthetic \texttt{0x01} packets never actuate physical relays; promoted \texttt{col-execd} binaries must pass $10{,}000$ SITL soak ticks.}
+\caption{Dual-membrane isolation between \texttt{L1 + SimL2} (\texttt{engine/l2\_sim/}, \texttt{QUALITY\_SIMULATED = 0x01}) and \texttt{L1 Physical + Hardware L2} (\texttt{QUALITY\_HARDWARE\_ROOT = 0x02}). Live home data never enters \texttt{L1 + SimL2}; synthetic \texttt{0x01} packets never actuate physical relays; promoted \texttt{col-execd} binaries must pass $10{,}000$ SITL soak ticks against unmodified \texttt{External L3--L7}.}
 \label{fig:dual-membrane-airgap}
 \end{figure}
+
+\subsection{\texttt{v3.6} Simulation Architecture: Legacy Stochastic Fog, 12 Biomes, and the Three-Game Continuum}
+\label{subsec:v36-sim-architecture}
+
+Adopting the \texttt{L1 + SimL2} architecture aligns Chapter~\ref{ch:oasis-council} with three foundational \texttt{v3.6} simulation upgrades governing how Layer~4 is falsified before deployment:
+
+\begin{enumerate}
+  \item \textbf{Legacy Stochastic Fog (\texttt{legacy\_stochastic\_fog.hpp}):}
+  Deterministic laboratory traces flatter brittle orchestrators. Under \texttt{L1 + SimL2}, domains outside sovereign control (energy grids, water, food, freight, fabrication, compute, thermal hydronics, and care) run under \textbf{Legacy Stochastic Fog} driven by bit-identical \texttt{SplitMix64} priors and virtual Layer~7 DES shock impulses (\texttt{L7DesFogShockImpulse} gated strictly to \texttt{QUALITY\_SIMULATED}). As physical voxels are reclaimed, \texttt{SimL2} instrumentation expands, and stewards advance from \texttt{NOVICE\_APPRENTICE} through \texttt{JOURNEY\_STEWARD} to \texttt{MENTOR\_STEWARD}, domains progress through \texttt{STOCHASTIC\_FOG -> TRANSITIONING\_SHIM -> SOVEREIGN\_VOXEL} (receding the fog boundary from $48\,\mathrm{m}$ toward $240\,\mathrm{m}$ while preserving a non-zero \texttt{irreducible\_floor\_bp} so \texttt{col-execd} cannot overfit clean deterministic traces).
+  \item \textbf{Twelve Human $\times$ Natural Biomes (\texttt{BIOME-01}--\texttt{BIOME-12}):}
+  Canary validation spans all \texttt{12/12} Biome Playbooks---from zero-land vertical urban towers (\texttt{BIOME-01}) and \emph{vilas}/\emph{mutiroes} (\texttt{BIOME-02}) through missing-middle winter \emph{plexes} (\texttt{BIOME-10}) and regenerative ex-logging forest towns (\texttt{BIOME-11}) to ancestral territories (\texttt{BIOME-12}), where \texttt{shacl\_biome\_adaptation\_v50} strictly enforces \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} with $0\,\mathrm{B}$ cloud egress and zero external voting override.
+  \item \textbf{The Three-Game Continuum (\emph{Oasis} $\to$ \emph{Horizons: Towns} $\to$ \emph{Horizons: Earth}):}
+  Rather than writing toy simulators per scale, \texttt{L1 + SimL2} drives the \textbf{exact same unmodified \texttt{col-execd} and \texttt{col-swarmd} WASM sagas} over \texttt{SimL2TelemetryFrame} (\texttt{0x01}) across all three concentric tiers: \emph{Oasis} ($R_0\text{--}R_2$ household and neighborhood lot), \emph{Horizons: Towns} ($R_3\text{--}R_4$ watershed and bioregional mutual aid), and \emph{Horizons: Earth} ($R_5\text{--}R_6$ geological/continental and planetary stewardship).
+\end{enumerate}
 
 \section{Six Working Architectural Highlights Live on Lot~402}
 \label{sec:six-oasis-highlights}
@@ -138,8 +152,8 @@ To prepare Layer~4 for promotion from the Lot~402 prototype to self-hosted $300$
 \paragraph{Audit Diagnosis.}
 In \texttt{src/stack/shared\_stack\_runtime.hpp}, workflow instantiation inside \texttt{EnsureSpecificWorkflowSpawned()} (line~3833) and token advancement inside \texttt{EvaluateBpmnTokensAndDependencies()} (line~3158) are encoded as monolithic C++ \texttt{if/else} string-matching ladders over specific IDs (\texttt{"wf.garden.pea\_lifecycle"}, \texttt{"wf.soup.pea\_hearth"}). Meanwhile, the standalone daemon binary \texttt{src/daemons/col-execd/main.cpp} (line~157) currently executes a $10\,\text{Hz}$ \texttt{UHAI} ring-buffer heartbeat stub rather than hosting the real state machine. Adding $300$ workflows as C++ branches would require recompiling the orchestrator binary for every governance amendment.
 
-\paragraph{Ratified v3.1 Fix.}
-Compile ratified BPMN 2.0 JSON-LD definitions offline into canonical, content-addressed flat bytecode bundles identified by a 32-byte Blake3 \texttt{workflow\_def\_cid}, executed inside \texttt{col-execd} by an embedded, float-free \textbf{Wasmtime} sandbox \parencite{haas2017wasm}. Module validation rejects Wasm floating-point opcodes (\texttt{0x43} \texttt{f32.const}, \texttt{0x44} \texttt{f64.const}, and all IEEE-754 arithmetic instructions \texttt{0x8B..0xA6}) at load time, exposes a minimal 4-import deterministic host ABI, and enforces 5-tier battery-SoC-aware deterministic instruction fuel metering (Listing~\ref{lst:wasm-host-abi}).
+\paragraph{Ratified v3.6 Fix.}
+Compile ratified BPMN 2.0 JSON-LD definitions offline into canonical, content-addressed flat bytecode bundles identified by a 32-byte Blake3 \texttt{workflow\_def\_cid}, executed inside \texttt{col-execd} by an embedded, float-free \textbf{Wasmtime} sandbox \parencite{haas2017wasm}. Module validation rejects Wasm floating-point opcodes (\texttt{0x43} \texttt{f32.const}, \texttt{0x44} \texttt{f64.const}, and all IEEE-754 arithmetic instructions \texttt{0x8B..0xA6}) at load time, enforces the \texttt{256 MiB} linear memory cap (\texttt{AppCapabilityManifestV1::max\_wasm\_linear\_memory\_bytes = 268435456ULL} in \texttt{execd\_self\_host.hpp:732}), exposes a minimal 4-import deterministic host ABI, and enforces 5-tier battery-SoC-aware deterministic instruction fuel metering (Listing~\ref{lst:wasm-host-abi}).
 
 \begin{lstlisting}[language=C++,label={lst:wasm-host-abi},caption={Float-free Wasmtime opcode gate and 4-import deterministic Layer~4 host ABI (Ceiling 1).}]
 #include <cstdint>
@@ -171,7 +185,7 @@ struct ColExecdDeterministicHostAbi {
 \paragraph{Audit Diagnosis.}
 Line~3834 of \texttt{shared\_stack\_runtime.hpp} guards workflow creation with \texttt{if (HasWorkflow(wf\_id)) return;}, restricting the homestead to at most \emph{one} instance per workflow definition---making it impossible to cultivate four staggered pea beds two weeks apart or simmer two soup pots concurrently. Furthermore, \texttt{EvaluateBpmnTokensAndDependencies()} (lines~3170--3205) performs an $O(N)$ linear scan assuming a single active step cursor per workflow (blocking true parallel \texttt{AND}-split and inclusive \texttt{OR}-join Petri-net token semantics \parencite{petri1962kommunikation,vanderaalst1998application}), while \texttt{L4WorkflowInstance} (lines~757--788) embeds pea-specific agronomic fields (\texttt{cultivar\_id}, \texttt{vine\_height\_cm}, \texttt{inoculated\_rhizobia}) directly inside the generic orchestrator struct.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Fix.}
 Key workflow instances by unique \texttt{(workflow\_def\_cid, scope\_entity\_id, instance\_nonce)} tuples so arbitrary concurrent beds and vessels instantiate freely. Replace \texttt{L4WorkflowInstance} domain fields with Layer~3 RocksDB property slots keyed by \texttt{(scope\_entity\_id, prop\_hash)}. Represent execution state using cache-aligned 64-byte \texttt{BpmnTokenFrame} arenas indexed by a 64-bit \texttt{active\_token\_bitset} (\texttt{std::countr\_zero} $O(1)$ runnable dispatch) across a formal 12-state token lifecycle supporting parallel \texttt{AND}/\texttt{OR} join barriers.
 
 \subsection{Ceiling 3: Split-Brain L4 Physics, Non-Resetting Lethality, and Boolean Valves}
@@ -185,7 +199,7 @@ The Physics Specialist uncovered four coupled control anomalies:
   \item \emph{Open-Loop Boolean Actuation:} Layer~4 toggles raw open/closed valve booleans; if \texttt{col-execd} stalls mid-irrigation, an unleased valve stays open indefinitely.
 \end{enumerate}
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Fix.}
 Purge all biological and thermal integration from Layer~4 so \texttt{col-execd} reads state solely via Layer~3 projections. Upgrade \texttt{soil\_physics.hpp} to integrate photo-thermal \texttt{thermal\_time\_mks} (kelvin-seconds above cultivar base temperature) and cumulative \texttt{necrosis\_damage\_bp}. Unify pasteurization targets in JSON-LD cultivar/recipe parameters and strictly zero \texttt{lethality\_equivalent\_ms} whenever unsealed \texttt{core\_temp\_mk < 333150U} (Listing~\ref{lst:bigelow-reset}). Replace boolean pin writes with a 64-byte hardware-leased \texttt{ActuationEnvelopeV1} carrying Schmitt-trigger deadband bounds \parencite{astrom2008feedback} and a hard HLC lease \texttt{expiry\_hlc} enforced autonomously by the Layer~2 MCU to park actuators in \texttt{safe\_park\_state} upon timeout.
 
 \begin{lstlisting}[language=C++,label={lst:bigelow-reset},caption={Safe Bigelow pasteurization accumulator resetting hold lethality on $<60\,^\circ\text{C}$ danger-zone dips (Ceiling 3).}]
@@ -219,7 +233,7 @@ constexpr void StepPasteurizationHoldSafe(
 \paragraph{Audit Diagnosis.}
 The prototype \texttt{BpmnTokenState} enum contains only five coarse states and lacks BPMN 2.0 interrupting/non-interrupting boundary timer, error, and escalation events \parencite{omg2011bpmn,chinosi2012bpmn,harel1987statecharts}. Moreover, classical database compensation sagas \parencite{garciamolina1987sagas} assume every step has an algebraic inverse $T_k^{-1}$---a physical impossibility under the Second Law of Thermodynamics \parencite{georgescu1971} once timber has been crosscut or soup has soured.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Fix.}
 Expand token execution to a 12-state lifecycle with interrupting and non-interrupting Event Subprocesses, paired with a \textbf{Two-Regime Saga Model} pivoted at the physical actuation boundary $t_{\text{actuate}}$:
 \begin{itemize}
   \item \textbf{Pre-Actuation Regime ($t < t_{\text{actuate}}$):} Pure informational rollback---releasing Layer~3 inventory reservations, exergy escrows, and station leases cleanly with zero entropy production.
@@ -236,7 +250,7 @@ For any workflow instance $w$ locking initial dry/wet substrate mass $M_{\text{i
 \paragraph{Audit Diagnosis.}
 Concurrent workflows currently lack mutual-exclusion locks over shared physical fixtures (two culinary workflows can simultaneously energize one induction hob; two fabrication tokens can claim one joinery bench or the single wheelbarrow). Additionally, \texttt{SOLO\_STEWARD\_4\_NODE\_CLUSTER} mutates shared C++ memory in-process rather than framing IPC packets, and \texttt{CLAIMED\_BY\_PEER\_CLUSTER} (\texttt{shared\_stack\_runtime.hpp:1407}) holds tasks indefinitely without an HLC lease TTL if a neighboring Ring-1 mesh router partitions \parencite{fall2003}.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Fix.}
 Eliminate Coffman circular-wait deadlocks \parencite{coffman1971deadlocks} by acquiring atomic RocksDB \texttt{L3ResourceLeaseLock} records in strict global lexicographic order $\prec_{\text{res}}$:
 \[
   \texttt{0:EXERGY\_BUDGET} \;\prec_{\text{res}}\; \texttt{1:PHYSICAL\_STATION} \;\prec_{\text{res}}\; \texttt{2:HAUL\_TOOL} \;\prec_{\text{res}}\; \texttt{3:MATERIAL\_LOT},
@@ -255,13 +269,13 @@ Suppose for contradiction that $G_{\text{wait}}(t)$ contains a directed wait-for
 \subsection{Ceiling 6: The $1000\times$ Microjoule Bug, Residual Floats, and Cleartext DIDs}
 
 \paragraph{Audit Diagnosis.}
-Line-by-line inspection of \texttt{src/daemons/col-execd/execd\_self\_host.hpp:324} exposed a critical $1000\times$ SI scaling bug in the self-hosting exergy accounting path:
-\begin{lstlisting}[language=C++,caption={Exact $1000\times$ unit-conversion bug at \texttt{execd\_self\_host.hpp:324} and its v3.1 fix.}]
-// PROTOTYPE BUG at src/daemons/col-execd/execd_self_host.hpp:324:
+Line-by-line inspection of the early prototype in \texttt{src/daemons/col-execd/execd\_self\_host.hpp:324} exposed a critical $1000\times$ SI scaling bug in the self-hosting exergy accounting path, subsequently resolved in \texttt{execd\_self\_host.hpp:342}:
+\begin{lstlisting}[language=C++,caption={Historical $1000\times$ unit-conversion bug at \texttt{execd\_self\_host.hpp:324} and the \texttt{v3.6} fix implemented at \texttt{execd\_self\_host.hpp:342}.}]
+// PROTOTYPE BUG (historically at execd_self_host.hpp:324):
 // 1 MJ = 10^6 J = 10^12 uJ, NOT 10^9 uJ (10^9 uJ is 1 kilojoule!).
 req.required_exergy_mj = static_cast<uint32_t>(spec.required_exergy_uj / 1000000000ULL);
 
-// RATIFIED v3.1 FIX: End-to-end uint64_t microjoule escrow (zero truncation, 1 mW * 1 ms = 1 uJ)
+// IMPLEMENTED v3.6 FIX (execd_self_host.hpp:342): End-to-end uint64_t microjoule escrow
 constexpr uint64_t kMicrojoulesPerMegajoule = 1000000000000ULL; // 10^12 uJ == 1 MJ
 req.required_exergy_uj = spec.required_exergy_uj;
 const uint64_t display_mj_ceil =
@@ -269,26 +283,26 @@ const uint64_t display_mj_ceil =
 \end{lstlisting}
 Dividing microjoules ($\mu\text{J}$) by $10^9$ computes \emph{kilojoules} while labeling the register \texttt{required\_exergy\_mj}, inflating escrowed megajoule deductions by three orders of magnitude! In the same sweep, the Council flagged residual IEEE-754 \texttt{float}/\texttt{double} fields inside \texttt{uhai\_ring\_buffer.hpp} (\texttt{fps}, \texttt{founder\_stress}, \texttt{rate\_per\_tick}, \texttt{vm\_tick\_rate\_hz}, \texttt{verified\_sweat\_equity\_mj}), \texttt{chill\_loop.hpp}, and \texttt{bpmn\_scheduler.js}, alongside cleartext identity strings (\texttt{claimant\_did} in \texttt{UpwardYieldPacket} at \texttt{shared\_stack\_runtime.hpp:226} and \texttt{requester\_did} in \texttt{L6IntentRequest} at line~648).
 
-\paragraph{Ratified v3.1 Fix.}
-Standardize end-to-end energy accounting on unsigned 64-bit integer microjoules (\texttt{\_uj}, leveraging the exact identity $1\,\text{mW} \times 1\,\text{ms} = 1\,\mu\text{J}$ with $1\,\text{MJ} = 1{,}000{,}000{,}000{,}000\,\mu\text{J}$), convert all remaining ring-buffer floats to millihertz (\texttt{mHz}), millipH (\texttt{mpH}), and basis points (\texttt{bp}), and replace all Layer~4 DID strings with the 24-byte blinded \texttt{ClaimHandle} (Section~\ref{sec:clean-slate-voluntary-pull}).
+\paragraph{Ratified v3.6 Fix.}
+Standardize end-to-end energy accounting on unsigned 64-bit integer microjoules (\texttt{\_uj}, leveraging the exact identity $1\,\text{mW} \times 1\,\text{ms} = 1\,\mu\text{J}$ with \texttt{kMicrojoulesPerMegajoule = 1000000000000ULL} now implemented in \texttt{execd\_self\_host.hpp:342}), convert all remaining ring-buffer floats to millihertz (\texttt{mHz}), millipH (\texttt{mpH}), and basis points (\texttt{bp}), and replace all Layer~4 DID strings with the 24-byte blinded \texttt{ClaimHandle} (Section~\ref{sec:clean-slate-voluntary-pull}).
 
 \subsection{Ceiling 7: Unsigned Observation Strings, Synthetic Safety Spoofing, and UI Paging}
 
 \paragraph{Audit Diagnosis.}
 In \texttt{AnswerUnmodeledMicroDetailPrompt()} (\texttt{shared\_stack\_runtime.hpp:1614}), Layer~4 accepts any non-empty string (\texttt{!answer.empty()}) as valid step completion without cryptographic signature or physical bounds checking. Even more dangerously, \texttt{UnmodeledStepAdapter} (\texttt{unmodeled\_step\_adapter.hpp:134}) populates fallback dry-storage checks with a synthetic default \texttt{pod\_moisture\_bp = 1380} ($13.80\%$), silently auto-passing the $<1400\,\text{bp}$ ($14.00\%$) Aspergillus/aflatoxin mold-safety gate without real measurement! On the frontend, \texttt{hud\_feel.js:116} hardcodes \texttt{availablePageSize: 2}, fracturing $300$ workflows across $150$ pages.
 
-\paragraph{Ratified v3.1 Fix.}
-Enforce a 6-tier \texttt{TelemetryProvenanceFlags} bitmask across Layer~3 and Layer~4: synthetic defaults (\texttt{0x01}) are strictly banned outside \texttt{Layer 1b} SITL mode; routine agronomic observations accept signed single-steward Ed25519 attestations (\texttt{0x04}); and life-critical or food-safety gates (pasteurization lethality, grain storage moisture $<1400\,\text{bp}$, structural load sign-offs) require either two-steward \textbf{Witness Quorum} (\texttt{0x08}) or \texttt{ATECC608A} hardware-rooted telemetry (\texttt{0x20}), paired with the Four Calm-Technology Scaling Laws established in Chapter~\ref{ch:somatic-ux}.
+\paragraph{Ratified v3.6 Fix.}
+Enforce a 6-tier \texttt{TelemetryProvenanceFlags} bitmask across Layer~3 and Layer~4: synthetic defaults (\texttt{0x01}) are strictly banned outside \texttt{L1 + SimL2} SITL mode; routine agronomic observations accept signed single-steward Ed25519 attestations (\texttt{0x04}); and life-critical or food-safety gates (pasteurization lethality, grain storage moisture $<1400\,\text{bp}$, structural load sign-offs) require either two-steward \textbf{Witness Quorum} (\texttt{0x08}) or \texttt{ATECC608A} hardware-rooted telemetry (\texttt{0x20}), paired with the Four Calm-Technology Scaling Laws established in Chapter~\ref{ch:somatic-ux}.
 
 Listing~\ref{lst:v31-ratified-structs} specifies the ratified fixed-point C++20 binary structs that resolve Ceilings~2, 3, 5, 6, and~7 across \texttt{col-execd} and \texttt{col-storaged}.
 
-\begin{lstlisting}[language=C++,label={lst:v31-ratified-structs},caption={Ratified v3.1 C++20 binary structures resolving Ceilings 2, 3, 5, 6, and 7.}]
+\begin{lstlisting}[language=C++,label={lst:v31-ratified-structs},caption={Ratified \texttt{v3.6} C++20 binary structures resolving Ceilings 2, 3, 5, 6, and 7.}]
 #include <array>
 #include <cstdint>
 
 // Ceiling 7: 6-tier provenance bitmask barring synthetic defaults from safety gates
 enum TelemetryProvenanceFlags : uint8_t {
-    PROV_SYNTHETIC_SITL_ONLY = 0x01, // Oasis Layer 1b only; rejected in live Layer 1a
+    PROV_SYNTHETIC_SITL_ONLY = 0x01, // L1 + SimL2 only; rejected in live Hardware L2
     PROV_UNVERIFIED_DRAFT    = 0x02, // Planning scratchpad; cannot advance tokens
     PROV_STEWARD_ATTESTED    = 0x04, // Single-steward Ed25519 signed observation
     PROV_WITNESS_QUORUM_2OF2 = 0x08, // Dual-steward co-signed safety attestation
@@ -359,25 +373,25 @@ static_assert(sizeof(StewardObservationAttestation) == 128, "Two cache lines (12
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of the Seven Runtime Ceilings identified by the Five-Specialist Architectural Council and their ratified v3.1 engineering resolutions.}
+\caption{Summary of the Seven Runtime Ceilings identified by the Five-Specialist Architectural Council and their ratified \texttt{v3.6} engineering resolutions.}
 \label{tab:seven-ceilings-summary}
 \footnotesize
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}cp{3.6cm}p{4.1cm}p{4.6cm}@{}}
 \toprule
-\textbf{\#} & \textbf{Codebase Location} & \textbf{Diagnosed Prototype Ceiling} & \textbf{Ratified v3.1 Resolution} \\
+\textbf{\#} & \textbf{Codebase Location} & \textbf{Diagnosed Prototype Ceiling} & \textbf{Ratified \texttt{v3.6} Resolution} \\
 \midrule
-\textbf{1} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:3158, :3833}); \texttt{col-execd/main.cpp:157} & Hardcoded C++ \texttt{if/else} workflow ladders; standalone daemon runs $10\,\text{Hz}$ stub. & Content-addressed \texttt{workflow\_def\_cid} bytecode + float-free Wasmtime VM ($4$ host imports, SoC fuel metering). \\
+\textbf{1} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:3158, :3833}); \texttt{col-execd/main.cpp:157} & Hardcoded C++ \texttt{if/else} workflow ladders; standalone daemon runs $10\,\text{Hz}$ stub. & Content-addressed \texttt{workflow\_def\_cid} bytecode + float-free Wasmtime VM ($4$ host imports, $256\,\mathrm{MiB}$ linear cap, SoC fuel metering). \\
 \addlinespace[3pt]
 \textbf{2} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:757, :3170, :3834}) & Single-instance \texttt{HasWorkflow} lock; linear 1-token scan; pea fields inside \texttt{L4WorkflowInstance}. & Multi-instance 64B \texttt{BpmnTokenFrame} slab + 64-bit active bitset + domain props moved to L3 RocksDB. \\
 \addlinespace[3pt]
-\textbf{3} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:1679, :2980}); \texttt{thermal\_vessel.hpp:18,154} & Duplicate L4 biology; wall-clock maturity; non-resetting $15\,\text{s}$ vs.\ $120\,\text{s}$ lethality hold; boolean valves. & Purge L4 physics; photo-thermal $\text{GDD}$ + necrosis in L1b; reset hold on $<60\,^\circ\text{C}$ dip; 64B \texttt{ActuationEnvelopeV1}. \\
+\textbf{3} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:1679, :2980}); \texttt{thermal\_vessel.hpp:18,154} & Duplicate L4 biology; wall-clock maturity; non-resetting $15\,\text{s}$ vs.\ $120\,\text{s}$ lethality hold; boolean valves. & Purge L4 physics; photo-thermal $\text{GDD}$ + necrosis in \texttt{L1 + SimL2}; reset hold on $<60\,^\circ\text{C}$ dip; 64B \texttt{ActuationEnvelopeV1}. \\
 \addlinespace[3pt]
 \textbf{4} & \texttt{shared\_stack\_runtime.hpp} (5-state token enum) & Missing BPMN boundary timers/errors; naive rollback violates Second Law after actuation. & 12-state token lifecycle + Event Subprocesses + Two-Regime Sagas (Forward Salvage for $t \ge t_{\text{actuate}}$). \\
 \addlinespace[3pt]
 \textbf{5} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:1407, :3351}) & Station/barrow collisions; in-process 4-node RAM sharing; TTL-free \texttt{CLAIMED\_BY\_PEER\_CLUSTER}. & Lexicographic $\prec_{\text{res}}$ (\texttt{0..3}) \texttt{L3ResourceLeaseLock} + HLC lease TTLs + \texttt{SOCK\_SEQPACKET} IPC. \\
 \addlinespace[3pt]
-\textbf{6} & \texttt{execd\_self\_host.hpp:324}; \texttt{uhai\_ring\_buffer.hpp}; \texttt{:226, :648} & $1000\times$ $\mu\text{J}\to\text{MJ}$ bug ($\div 10^9$ vs.\ $10^{12}$); residual ring floats; cleartext \texttt{claimant\_did}. & End-to-end \texttt{uint64\_t \_uj}; fixed-point integer rings (\texttt{mHz}, \texttt{mpH}, \texttt{bp}); 24B blinded \texttt{ClaimHandle}. \\
+\textbf{6} & \texttt{execd\_self\_host.hpp:342}; \texttt{uhai\_ring\_buffer.hpp}; \texttt{:226, :648} & Historical $1000\times$ $\mu\text{J}\to\text{MJ}$ bug ($\div 10^9$ vs.\ $10^{12}$); residual ring floats; cleartext \texttt{claimant\_did}. & Implemented \texttt{kMicrojoulesPerMegajoule = 1000000000000ULL}; fixed-point integer rings (\texttt{mHz}, \texttt{mpH}, \texttt{bp}); 24B blinded \texttt{ClaimHandle}. \\
 \addlinespace[3pt]
 \textbf{7} & \texttt{shared\_stack\_runtime.hpp} (\texttt{:1614}); \texttt{unmodeled\_step\_adapter.hpp:134}; \texttt{hud\_feel.js:116} & Unsigned \texttt{!answer.empty()} strings; synthetic \texttt{1380 bp} spoofing mold gate; \texttt{pageSize: 2} UI collapse. & 6-tier \texttt{TelemetryProvenanceFlags} (\texttt{0x08}/\texttt{0x20} for safety gates) + Ed25519 attestations + 4 Calm UX Laws. \\
 \bottomrule
@@ -385,21 +399,21 @@ static_assert(sizeof(StewardObservationAttestation) == 128, "Two cache lines (12
 }
 \end{table}
 
-\subsection{Horizon Council v5.0 Cross-Stack Audit (\texttt{D1}--\texttt{D8} \& Gaps \texttt{SSR-1} Through \texttt{SSR-5})}
+\subsection{Horizon Council Cross-Stack Audit (\texttt{D1}--\texttt{D8} \& Gaps \texttt{SSR-1} Through \texttt{SSR-5})}
 \label{sec:horizon-v50-cross-stack-audit}
 
-Following the ratification of the v3.1 deterministic core, the \textbf{Oasis \& Sovereign Stack Horizon Council} convened to audit the entire 9-daemon native C++20 codebase (\texttt{src/stack/shared\_stack\_runtime.hpp} at $6{,}716$ lines and \texttt{src/daemons/col-*}) against the eight architectural dialogues of \emph{The Architecture of Boundless Time} (\texttt{D1}--\texttt{D8}) and the six mandatory cross-cutting invariants (\texttt{CCI-1}--\texttt{CCI-6}). The Council identified five cross-stack gaps (\texttt{Gap SSR-1} through \texttt{Gap SSR-5}) and corresponding daemon-level upgrades required for Ratified v3.2 / Sovereign Stack \texttt{v5.0.0-HORIZON}:
+Following the ratification of the deterministic core, the \textbf{Oasis \& Sovereign Stack Horizon Council} convened to audit the entire 9-daemon native C++20 codebase (\texttt{src/stack/shared\_stack\_runtime.hpp} at $6{,}716$ lines and \texttt{src/daemons/col-*}) against the eight architectural dialogues of \emph{The Architecture of Boundless Time} (\texttt{D1}--\texttt{D8}) and the six mandatory cross-cutting invariants (\texttt{CCI-1}--\texttt{CCI-6}). The Council identified five cross-stack gaps (\texttt{Gap SSR-1} through \texttt{Gap SSR-5}) and corresponding daemon-level upgrades codified into \texttt{Version~3.6} (\emph{Zero-Float Closed-World Baseline}):
 
 \begin{enumerate}
   \item \textbf{\texttt{Gap SSR-1} / \texttt{KMS-1} (Unified Node Membership Voting Formula $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$, Reputational Entropy $\lambda$, and Dormant Equilibrium):}
-  In the v3.1 prototype, \texttt{L3NodeLedger::steward\_reputation\_bp} (\texttt{shared\_stack\_runtime.hpp:1091}) and \texttt{L5GovernedAsset::steward\_reputation\_credit\_bp} (line~850) tracked a single scalar integer, while \texttt{CitizenGovernanceStanding} in \texttt{col-kmsd} (\texttt{kms\_assimilation.hpp:453--482}) applied a static \texttt{2500 bp} threshold. That formulation lacked the per-member Node Membership voting equation
+  In the early prototype, \texttt{L3NodeLedger::steward\_reputation\_bp} (\texttt{shared\_stack\_runtime.hpp:1091}) and \texttt{L5GovernedAsset::steward\_reputation\_credit\_bp} (line~850) tracked a single scalar integer, while \texttt{CitizenGovernanceStanding} in \texttt{col-kmsd} (\texttt{kms\_assimilation.hpp:453--482}) applied a static \texttt{2500 bp} threshold. That formulation lacked the per-member Node Membership voting equation
   \[
     V_i(t) = B + R_i(t) = 1 + R_i(t), \qquad V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t),
   \]
   implemented in \texttt{NodeMemberVoiceStateV50} \parencite{ostrom1990}. As a mature software module or craft node approaches zero defects---\textbf{Dormant Equilibrium (``The \TeX{} Asymptote'')}---reputational entropy $\lambda = \ln(2)/\tau_{1/2}$ decays every member's operational bonus $R_{i,\mathrm{bp}}(t) \to 0$. Under pure reputation weighting ($B=0$), the first opportunist who commits a minor hardware-drift fix would capture $100\%$ of governance weight (\emph{Dormant-Node Single-Maintainer Hijack}). Pairing the non-decaying civic baseline $B_{\mathrm{bp}} = 10{,}000\,\mathrm{bp}$ with decaying $R_{i,\mathrm{bp}}(t)$ guarantees smooth scaling across \textbf{Genesis Solo ($N_s=1$)}, \textbf{Dyadic Collaboration ($N_s=2$)}, and \textbf{Polycentric Community Scale ($N_s \gg 2$)}, enforcing the anti-capture crossover $N_s > R_{\max} + 2$ ($N_s \cdot 10{,}000\,\mathrm{bp} > R_{\max,\mathrm{bp}} + 20{,}000\,\mathrm{bp}$) while scoping $V_i(t)$ strictly to active node members ($N_s$) rather than external consumers ($N_p$).
 
   \item \textbf{\texttt{Gap SSR-2} / \texttt{COM-3} (Separation of \emph{The Pantry}, \emph{The Workshop}, and \emph{The Bakery / Hearth} Under the Shared Local Layer~6 Semantic Daemon):}
-  \texttt{SharedStackRuntime} previously tracked \texttt{timber\_planks\_stock\_}, \texttt{pea\_seed\_packets\_}, and \texttt{pantry\_grocery\_meals\_} as flat monolith counters (lines~1163--1168). Under v3.2 / \texttt{v5.0.0-HORIZON}, the local Layer~6 Semantic Daemon (\texttt{col-commonsd} + \texttt{col-gatewayd}) serves distinct capability-scoped (\texttt{AppCapabilityManifestV1}) application lenses for distinct thermodynamic regimes:
+  \texttt{SharedStackRuntime} previously tracked \texttt{timber\_planks\_stock\_}, \texttt{pea\_seed\_packets\_}, and \texttt{pantry\_grocery\_meals\_} as flat monolith counters (lines~1163--1168). Under \texttt{Version~3.6}, the local Layer~6 Semantic Daemon (\texttt{col-commonsd} + \texttt{col-gatewayd}) serves distinct capability-scoped (\texttt{AppCapabilityManifestV1}, bounded at \texttt{256 MiB} WASM linear memory in \texttt{execd\_self\_host.hpp:732}) application lenses for distinct thermodynamic regimes:
   \begin{itemize}
     \item \emph{\textbf{The Pantry} (Perishable Biological Entropy Lens):} Tracks continuous Arrhenius TTL spoilage curves, shelf drawdown rates, and spontaneous weekend-detour throttling (with zero calendar surveillance), emitting BBS+ ZK-stripped anonymous cohort appetite vectors and short-lived auto-expiring pickup intent leases (\texttt{AnonymousAppetiteLeaseV50}) plus pre-spoilage neighbor offers (\texttt{L3SurplusOffer}).
     \item \emph{\textbf{The Workshop} (Durable Mechanical Cycles Lens):} Tracks calendar-agnostic discrete usage-cycle wear, spindle operating hours, calibration intervals, and tool-crib custody leases.
@@ -407,32 +421,32 @@ Following the ratification of the v3.1 deterministic core, the \textbf{Oasis \& 
   \end{itemize}
 
   \item \textbf{\texttt{Gap SSR-3} / \texttt{KMS-2} (Dynamic Enveloping Node Hypervisor \texttt{EnvelopingBoundaryLeaseV50} and Two-Speed Jurisprudence):}
-  \texttt{HomesteadClusterNode} (\texttt{shared\_stack\_runtime.hpp:862--878}) previously hardcoded four static sub-nodes with a flat governance assumption. Sovereign Stack \texttt{v5.0.0-HORIZON} replaces static 4-node assumptions with the domain-blind \textbf{Enveloping Node Hypervisor} (\texttt{EnvelopingBoundaryLeaseV50}), allowing one physical building to host overlapping polycentric child nodes---such as an $N_s=1$ Solo Studio, an $N_s=1$ Maker Bench (importing external tool-guild safety covenants), and an $N_s=4$ Household Hearth---without $O(K^2)$ bilateral negotiations \parencite{ostrom2010}. Scaling fractally from Room/House to Street and Bioregional Watershed, the Enveloping Node arbitrates partition acoustics (\texttt{max\_acoustic\_cb}), power (\texttt{max\_power\_mw}), exergy (\texttt{max\_exergy\_budget\_uj}), thermal exhaust (\texttt{max\_thermal\_delta\_mk}), and spatial footprint (\texttt{bounding\_box\_mm}) under \textbf{Two-Speed Jurisprudence}: \emph{Fast-Path} finite lease TTLs (\texttt{lease\_ttl\_ms}) and sub-second Layer~2 hazard preemption (e.g., an $8{,}200\,\mathrm{cB}$ emergency wet-vac preempting a $4{,}500\,\mathrm{cB}$ studio quiet lease), paired with \emph{Slow-Path} escalation (\texttt{L4} $\to$ \texttt{L5} $\to$ \texttt{L6} Semantic Diff) that compiles ratified resolutions back down into permanent Layer~4 BPMN guard precedents.
+  \texttt{HomesteadClusterNode} (\texttt{shared\_stack\_runtime.hpp:862--878}) previously hardcoded four static sub-nodes with a flat governance assumption. Sovereign Stack \texttt{v3.6} replaces static 4-node assumptions with the domain-blind \textbf{Enveloping Node Hypervisor} (\texttt{EnvelopingBoundaryLeaseV50}), allowing one physical building to host overlapping polycentric child nodes---such as an $N_s=1$ Solo Studio, an $N_s=1$ Maker Bench (importing external tool-guild safety covenants), and an $N_s=4$ Household Hearth---without $O(K^2)$ bilateral negotiations \parencite{ostrom2010}. Scaling fractally from Room/House to Street and Bioregional Watershed, the Enveloping Node arbitrates partition acoustics (\texttt{max\_acoustic\_cb}), power (\texttt{max\_power\_mw}), exergy (\texttt{max\_exergy\_budget\_uj}), thermal exhaust (\texttt{max\_thermal\_delta\_mk}), and spatial footprint (\texttt{bounding\_box\_mm}) under \textbf{Two-Speed Jurisprudence}: \emph{Fast-Path} finite lease TTLs (\texttt{lease\_ttl\_ms}) and sub-second Layer~2 hazard preemption (e.g., an $8{,}200\,\mathrm{cB}$ emergency wet-vac preempting a $4{,}500\,\mathrm{cB}$ studio quiet lease), paired with \emph{Slow-Path} escalation (\texttt{L4} $\to$ \texttt{L5} $\to$ \texttt{L6} Semantic Diff) that compiles ratified resolutions back down into permanent Layer~4 BPMN guard precedents.
 
   \item \textbf{\texttt{Gap SSR-4} / \texttt{EXEC-2} (3-Tier BPMN Hardware Adaptation Cascade and Structured \texttt{UpwardYieldPacketV31} Semantic Diff Decompilation):}
-  To support \textbf{Open-Source Franchising (``The Speedee Service System Without the Rent'')} across the three Sovereign Libraries (\emph{Ontological Graph}, \emph{Orchestration Registry}, and \emph{Physics Baseline}), \texttt{col-execd} replaces imperative workflow branches with \texttt{EvaluateBpmnHardwareCascadeV50}: (\textbf{Tier~1}) \emph{Automatic SI Parameter Scaling} across volume (\texttt{mL}) and thermal power (\texttt{mW} $\to$ \texttt{ms}) $\to$ (\textbf{Tier~2}) \emph{Macro-Activity Substitution} splicing functionally equivalent sub-workflows via BPMN Call Activities $\to$ (\textbf{Tier~3}) \emph{True-Constraint Hard-Block}. When \texttt{col-execd} encounters a condition that cannot be resolved autonomously, it emits a 64-byte \texttt{UpwardYieldPacketV31} carrying explicit v5.0 yield reasons (\texttt{SUBSTRATE\_DRIFT\_ADAPTER\_REQUIRED}, \texttt{ENVELOPE\_LEASE\_CONTENTION}, \texttt{TRUE\_CONSTRAINT\_HARDWARE\_GAP}, \texttt{SCAVENGED\_L7\_BLIND\_HARDBLOCK}) for upward decompilation by \texttt{col-commonsd} into human-readable Layer~6 Semantic Diff Cards.
+  To support \textbf{Open-Source Franchising (``The Speedee Service System Without the Rent'')} across the three Sovereign Libraries (\emph{Ontological Graph}, \emph{Orchestration Registry}, and \emph{Physics Baseline}), \texttt{col-execd} replaces imperative workflow branches with \texttt{EvaluateBpmnHardwareCascadeV50}: (\textbf{Tier~1}) \emph{Automatic SI Parameter Scaling} across volume (\texttt{mL}) and thermal power (\texttt{mW} $\to$ \texttt{ms}) $\to$ (\textbf{Tier~2}) \emph{Macro-Activity Substitution} splicing functionally equivalent sub-workflows via BPMN Call Activities $\to$ (\textbf{Tier~3}) \emph{True-Constraint Hard-Block}. When \texttt{col-execd} encounters a condition that cannot be resolved autonomously, it emits a 64-byte \texttt{UpwardYieldPacketV31} carrying explicit \texttt{v3.6} yield reasons (\texttt{SUBSTRATE\_DRIFT\_ADAPTER\_REQUIRED}, \texttt{ENVELOPE\_LEASE\_CONTENTION}, \texttt{TRUE\_CONSTRAINT\_HARDWARE\_GAP}, \texttt{SCAVENGED\_L7\_BLIND\_HARDBLOCK}) for upward decompilation by \texttt{col-commonsd} into human-readable Layer~6 Semantic Diff Cards.
 
-  \item \textbf{\texttt{Gap SSR-5} \& \texttt{col-telemetryd} / \texttt{col-storaged} / \texttt{col-adversaryd} Upgrades (3-Tier Hardware Fleet Provenance, Retrofit Stewardship, and \texttt{collective:thermodynamicProof}):}
-  Real settlements bootstrap on scavenged off-the-shelf appliances rather than fake RPG tech trees. To capture the exact thermodynamic mechanics of hardware liberation, \texttt{col-telemetryd} discriminates three hardware fleet provenance flags alongside \texttt{QUALITY\_SIMULATED = 0x01}:
+  \item \textbf{\texttt{Gap SSR-5} \& \texttt{col-telemetryd} / \texttt{col-storaged} / \texttt{col-adversaryd} Upgrades (3-Tier Hardware Fleet Provenance, \texttt{SimL2TelemetryFrame}, and \texttt{collective:thermodynamicProof}):}
+  Real settlements bootstrap on scavenged off-the-shelf appliances rather than fake RPG tech trees. To capture the exact thermodynamic mechanics of hardware liberation across both physical hardware and \texttt{L1 + SimL2}, \texttt{col-telemetryd} and \texttt{oasis::uhai::SimL2TelemetryFrame} (\texttt{sim\_l2\_l3\_contract.hpp:48}, handled in \texttt{execd\_self\_host.hpp:2432, 2619--2668}) discriminate three hardware fleet provenance flags alongside \texttt{QUALITY\_SIMULATED = 0x01}:
   \begin{itemize}
-    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} (\textbf{Stage~I Scavenged Layer~7 Fleet}): Parasitic current-clamp and taped-thermistor shims exhibiting $\pm 1{,}500\,\mathrm{bp}$ diagnostic uncertainty, continuous \texttt{parasitic\_shim\_overhead\_mw} standby drain, and unwarned mid-batch blind hard-blocks.
+    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} (\textbf{Stage~I Scavenged Layer~7 Fleet}): External non-invasive shims (current clamps and taped thermistors) exhibiting $\pm 1{,}500\,\mathrm{bp}$ diagnostic uncertainty, continuous shim tare draw (\texttt{shim\_tare\_overhead\_mw}), and unwarned mid-batch blind hard-blocks triggering \texttt{SimL2ControllerTripKind::SHIM\_FAULT\_HALT} (\texttt{priority\_tier = 990}, \texttt{shim\_fault\_chk} escalation).
     \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} (\textbf{Stage~II Right-to-Repair Hybrid Fleet}): Heavy scavenged chassis retrofitted with open ESP32/RISC-V/STM32 Layer~2 controller boards and printable metric adapters ($\pm 350\,\mathrm{bp}$ uncertainty), recorded in \texttt{col-storaged} via \texttt{ProofOfStewardshipRetrofitRecordV50} as a first-class Layer~3 Proof of Stewardship event ($\Delta V$ and $\Delta R_{i,\mathrm{bp}}$).
     \item \texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02} (\textbf{Stage~III Native Open-Spec Fleet}): Native \texttt{ATECC608A}-signed telemetry ($\pm 50\,\mathrm{bp}$ uncertainty) streaming continuous bearing-harmonic and RPM wear registers so \texttt{col-execd} schedules 5-minute predictive metric swaps on the neighboring Maker Bench.
   \end{itemize}
   Concurrently, \texttt{col-adversaryd} models \texttt{ScavengedHardwareTributeEvent} (quantifying the Layer~7 fiat parts drain in integer \texttt{cents} and multi-day external courier delay ticks when a Stage~I appliance suffers a blind hard-block), while \texttt{col-storaged} commits \texttt{ThermodynamicProofRecord} (\texttt{collective:thermodynamicProof}) summaries to rank open-source franchise lineages by empirical exergy efficiency, spoilage, and \texttt{observed\_mtbf\_sec}.
 \end{enumerate}
 
-\begin{lstlisting}[language=C++,label={lst:v50-horizon-audit-structs},caption={Ratified v3.2 / v5.0.0-HORIZON C++20 hardware provenance flags, structured \texttt{UpwardYieldPacketV31} Semantic Diff frame, and Layer~7 tribute escalation record.}]
+\begin{lstlisting}[language=C++,label={lst:v50-horizon-audit-structs},caption={Ratified \texttt{v3.6} C++20 hardware provenance flags, structured \texttt{UpwardYieldPacketV31} Semantic Diff frame, and Layer~7 tribute escalation record.}]
 #include <array>
 #include <cstdint>
 
 namespace collective::v50 {
 
-// Gap SSR-5: 3-tier hardware fleet provenance flags in col-telemetryd
+// Gap SSR-5: 3-tier hardware fleet provenance flags in col-telemetryd & SimL2TelemetryFrame
 enum HardwareFleetQualityFlags : uint8_t {
-    QUALITY_SIMULATED          = 0x01, // Oasis Layer 1b SITL outward producer only
+    QUALITY_SIMULATED          = 0x01, // L1 + SimL2 SITL outward producer only
     QUALITY_OPEN_SPEC_NATIVE   = 0x02, // Stage III: Native ATECC608A (+/- 50 bp, predictive wear)
-    QUALITY_SCAVENGED_L7_SHIM  = 0x04, // Stage I: Parasitic L2 shim (+/- 1500 bp, standby mW tax)
+    QUALITY_SCAVENGED_L7_SHIM  = 0x04, // Stage I: External non-invasive shim (+/- 1500 bp, tare draw)
     QUALITY_RETROFIT_HYBRID    = 0x08  // Stage II: Open RISC-V/ESP32 retrofit (+/- 350 bp)
 };
 
@@ -480,7 +494,7 @@ Because each ceiling and cross-stack gap interacts with adjacent layers---fixing
 
 \begin{table}[htbp]
 \centering
-\caption{Prioritized five-milestone engineering roadmap from the Lot~402 prototype to $300+$-workflow self-hosted \texttt{v5.0.0-HORIZON} Boundless-Time production.}
+\caption{Prioritized five-milestone engineering roadmap from the Lot~402 prototype to $300+$-workflow self-hosted \texttt{v3.6} Zero-Float Closed-World production.}
 \label{tab:engineering-roadmap}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -488,15 +502,15 @@ Because each ceiling and cross-stack gap interacts with adjacent layers---fixing
 \toprule
 \textbf{Milestone} & \textbf{Target Daemons} & \textbf{Core Engineering Deliverables} & \textbf{Exit \& Canary Verification Gate} \\
 \midrule
-\textbf{M1: Numeric, Privacy \& Safety Hygiene} & \texttt{col-execd}, \texttt{col-telemetryd}, \texttt{uhai} & Fix $10^{12}\,\mu\text{J}/\text{MJ}$ bug (\texttt{execd\_self\_host.hpp:324}); purge ring floats; replace DIDs with 24B \texttt{ClaimHandle}; enforce 6-tier provenance \& reset Bigelow hold below $333{,}150\,\text{mK}$. & Zero IEEE-754 floats in \texttt{uhai}/\texttt{col-execd} headers; synthetic \texttt{0x01} rejected by food-safety gates; danger-zone dip test passes. \\
+\textbf{M1: Numeric, Privacy \& Safety Hygiene} & \texttt{col-execd}, \texttt{col-telemetryd}, \texttt{uhai} & Enforce \texttt{kMicrojoulesPerMegajoule = 1000000000000ULL} (\texttt{execd\_self\_host.hpp:342}); purge ring floats; replace DIDs with 24B \texttt{ClaimHandle}; enforce 6-tier provenance \& reset Bigelow hold below $333{,}150\,\text{mK}$. & Zero IEEE-754 floats in \texttt{uhai}/\texttt{col-execd} headers; synthetic \texttt{0x01} rejected by food-safety gates; danger-zone dip test passes. \\
 \addlinespace[4pt]
 \textbf{M2: Multi-Instance Slab \& L3 Locks} & \texttt{col-storaged}, \texttt{col-execd}, \texttt{col-swarmd} & Evict pea fields from L4 to L3 RocksDB; deploy 64B \texttt{BpmnTokenFrame} slab + 64-bit bitset; remove \texttt{HasWorkflow} singleton; add $\prec_{\text{res}}$ \texttt{L3ResourceLeaseLock} + HLC TTLs. & $4$ staggered pea beds + $2$ soup vessels execute concurrently with zero station collisions and zero deadlock across $50{,}000$ ticks. \\
 \addlinespace[4pt]
-\textbf{M3: Closed-Loop L1b Physics \& Salvage} & \texttt{Oasis (L1b)}, \texttt{col-execd} & Purge L4 biology timers; add photo-thermal $\text{GDD}$ \& frost/drought necrosis to \texttt{soil\_physics.hpp}; wire 64B \texttt{ActuationEnvelopeV1}; implement 12-state tokens \& Forward Salvage Sagas. & $100.00\%$ ($10{,}000\,\text{bp}$) mass conservation verified across simulated power blackouts, frost events, and spoiled-batch BSFL salvage. \\
+\textbf{M3: Closed-Loop \texttt{L1 + SimL2} Physics \& Salvage} & \texttt{Oasis (L1 + SimL2)}, \texttt{col-execd} & Purge L4 biology timers; add photo-thermal $\text{GDD}$ \& frost/drought necrosis to \texttt{soil\_physics.hpp}; wire 64B \texttt{ActuationEnvelopeV1}; implement 12-state tokens \& Forward Salvage Sagas. & $100.00\%$ ($10{,}000\,\text{bp}$) mass conservation verified across simulated power blackouts, frost events, and spoiled-batch BSFL salvage. \\
 \addlinespace[4pt]
-\textbf{M4: Wasmtime VM \& Calm 300-WF Scale} & \texttt{col-execd}, \texttt{col-kmsd}, \texttt{col-commonsd} & Embed float-free Wasmtime bytecode engine in \texttt{col-execd/main.cpp}; cut over to \texttt{SOCK\_SEQPACKET}; ship 4 Calm UX Scaling Laws ($\Pi_{\text{calm}}$, $\rho_{\text{human}} \le 0.70$). & \emph{Scenario Zero} gate green: $N = 320$ concurrent workflows soak $\ge 10{,}000$ Lot~402 ticks at $<5$ visible daily rounds and zero faults. \\
+\textbf{M4: Wasmtime VM \& Calm 300-WF Scale} & \texttt{col-execd}, \texttt{col-kmsd}, \texttt{col-commonsd} & Embed float-free Wasmtime bytecode engine in \texttt{col-execd/main.cpp} with $256\,\mathrm{MiB}$ linear WASM cap (\texttt{execd\_self\_host.hpp:732}); cut over to \texttt{SOCK\_SEQPACKET}; ship 4 Calm UX Scaling Laws ($\Pi_{\text{calm}}$, $\rho_{\text{human}} \le 0.70$). & \emph{Scenario Zero} gate green: $N = 320$ concurrent workflows soak $\ge 10{,}000$ Lot~402 ticks at $<5$ visible daily rounds and zero faults. \\
 \addlinespace[4pt]
-\textbf{M5: \texttt{v5.0.0-HORIZON} Boundless-Time Integration} & All 9 Daemons (\texttt{col-execd}, \texttt{col-kmsd}, \texttt{col-commonsd}, \texttt{col-storaged}, \texttt{col-telemetryd}, \texttt{col-adversaryd}) & Ship $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ \& Dormant Equilibrium (\texttt{SSR-1}); \emph{Pantry}/\emph{Workshop}/\emph{Bakery} lenses \& 64B \texttt{AnonymousAppetiteLeaseV50} (\texttt{SSR-2}); \texttt{EnvelopingBoundaryLeaseV50} \& Two-Speed Jurisprudence (\texttt{SSR-3}); 3-Tier BPMN Hardware Cascade \& \texttt{UpwardYieldPacketV31} Semantic Diffs (\texttt{SSR-4}); 3-tier fleet flags (\texttt{0x04}/\texttt{0x08}/\texttt{0x02}) \& \texttt{ProofOfStewardshipRetrofitRecordV50} (\texttt{SSR-5}). & Dormant-node hijack immunity verified across $N_s=1,2,50$; weekend-detour lease auto-expires with zero waste; Fast-Path wet-vac preempts studio quiet lease in $<100\,\mathrm{ms}$; Stage~I$\to$II$\to$III retrofit eliminates L7 tribute and achieves Zero-Stat Liberation. \\
+\textbf{M5: \texttt{v3.6} Zero-Float Closed-World Integration} & All 9 Daemons (\texttt{col-execd}, \texttt{col-kmsd}, \texttt{col-commonsd}, \texttt{col-storaged}, \texttt{col-telemetryd}, \texttt{col-adversaryd}) & Ship $V_{i,\mathrm{bp}}(t) = 10{,}000 + R_{i,\mathrm{bp}}(t)$ \& Dormant Equilibrium (\texttt{SSR-1}); \emph{Pantry}/\emph{Workshop}/\emph{Bakery} lenses \& 64B \texttt{AnonymousAppetiteLeaseV50} (\texttt{SSR-2}); \texttt{EnvelopingBoundaryLeaseV50} \& Two-Speed Jurisprudence (\texttt{SSR-3}); 3-Tier BPMN Hardware Cascade \& \texttt{UpwardYieldPacketV31} Semantic Diffs (\texttt{SSR-4}); \texttt{SimL2TelemetryFrame}/\texttt{SHIM\_FAULT\_HALT} (\texttt{execd\_self\_host.hpp:2432, 2619}) \& \texttt{ProofOfStewardshipRetrofitRecordV50} (\texttt{SSR-5}). & \texttt{20} closed-world \texttt{@vocab: null} SHACL shapes and \texttt{98/98} falsification tests pass; \texttt{12/12} Biomes verified under Legacy Stochastic Fog across \texttt{Waves A--G} (\texttt{25/25} scenarios); Dormant-node hijack immunity verified across $N_s=1,2,50$; Stage~I$\to$II$\to$III retrofit eliminates L7 tribute. \\
 \bottomrule
 \end{tabular}%
 }

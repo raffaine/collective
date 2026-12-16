@@ -52,20 +52,20 @@ orchestration layer must satisfy three non-negotiable cybernetic preconditions \
     \node[anchor=north west, font=\footnotesize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Layer 5 (\texttt{col-kmsd}): Studio Veto, Tripartite \texttt{Treaty\_CID}, 3-of-5 Shamir Quorum \& \texttt{RestShield} Blinding};
 
     % L4 Orchestrator Plane
-    \node[layerbox, minimum width=13.6cm, minimum height=4.4cm, below=0.95cm of l5] (l4) {};
+    \node[layerbox, minimum width=13.6cm, minimum height=4.75cm, below=0.95cm of l5] (l4) {};
     \node[anchor=north west, font=\footnotesize\bfseries] at ($(l4.north west)+(0.15,-0.12)$) {Layer 4 (\texttt{col-execd} @ 10 Hz): Wave A Autonomic \& Somatic BPMN Choreography};
 
     % Scenario Zero column
-    \node[wfbox, anchor=north west] (zero-auto) at ($(l4.north west)+(0.35,-0.75)$) {\textbf{Zero (Autonomic)}\\2-of-3 / 3-of-3 Multi-Arch Build\\10,000-Tick \texttt{L1b} Canary \& A/B};
-    \node[sombox, below=0.45cm of zero-auto] (zero-som) {\textbf{Zero (Somatic)}\\SBOM Merkle Curation \&\\Dual-Guild Release Co-Sign};
+    \node[wfbox, minimum height=1.35cm, anchor=north west] (zero-auto) at ($(l4.north west)+(0.35,-0.75)$) {\textbf{Zero (Autonomic)}\\2-of-3 / 3-of-3 Build, \texttt{256 MiB} WASM\\10,000-Tick \texttt{SimL2} Canary \& A/B};
+    \node[sombox, minimum height=1.35cm, below=0.45cm of zero-auto] (zero-som) {\textbf{Zero (Somatic)}\\SBOM Merkle, \textit{Lithos} (\texttt{SIL-0..3})\\\& Dual-Guild Release Co-Sign};
 
     % Scenario Tau column
-    \node[wfbox, right=0.55cm of zero-auto] (tau-auto) {\textbf{Tau (Autonomic)}\\\texttt{CleanSlateGenesis} Bring-Up\\Node 0 Cascade \& Shamir Ping};
-    \node[sombox, below=0.45cm of tau-auto] (tau-som) {\textbf{Tau (Somatic)}\\\texttt{ATECC608A} NFC Ceremony \&\\Kappa Equivalence Check-Ride};
+    \node[wfbox, minimum height=1.35cm, right=0.55cm of zero-auto] (tau-auto) {\textbf{Tau (Autonomic)}\\\texttt{CleanSlateGenesis} Bring-Up\\5-Friend Seed \& Shamir Ping};
+    \node[sombox, minimum height=1.35cm, below=0.45cm of tau-auto] (tau-som) {\textbf{Tau (Somatic)}\\\texttt{ATECC608A} NFC, \textit{Waystation}\\(\texttt{CLEAN\_DEPARTURE}) \& \texttt{Kappa}};
 
     % Scenario Sigma column
-    \node[wfbox, right=0.55cm of tau-auto] (sig-auto) {\textbf{Sigma (Autonomic)}\\Asymmetric \texttt{ChillLoop} Guard\\450 cB Cap \& Winter Governor};
-    \node[sombox, below=0.45cm of sig-auto] (sig-som) {\textbf{Sigma (Somatic)}\\Voluntary \texttt{RestShield} \&\\Commons Pool Redistribution};
+    \node[wfbox, minimum height=1.35cm, right=0.55cm of tau-auto] (sig-auto) {\textbf{Sigma (Autonomic)}\\Asymmetric \texttt{ChillLoop} Guard\\450 cB Cap \& Winter Governor};
+    \node[sombox, minimum height=1.35cm, below=0.45cm of sig-auto] (sig-som) {\textbf{Sigma (Somatic)}\\Voluntary \texttt{RestShield}, \textit{Inner Eye}\\RO Boundary \& Commons Pool};
 
     % L3 Ledger Plane
     \node[layerbox, minimum width=13.6cm, minimum height=1.35cm, below=0.95cm of l4] (l3) {};
@@ -141,8 +141,8 @@ Once every transitive dependency is content-addressed in Layer 3, execution ente
     $\ge 8000\,\mathrm{bp}$ ($80\%$) of server waste heat via \texttt{msg:zero.hydronic\_export}
     into Scenario Zeta bathhouses and Scenario Gamma greenhouse root zones \parencite{georgescu1971}.
     \item \textbf{Shadow-Twin Canary Soak (\texttt{wf.zero.oasis\_canary\_gate}):} Boots candidate
-    stack daemons and Layer 2 Zephyr RTOS firmware inside an isolated \textbf{Layer 1b Oasis}
-    sandbox for a mandatory $10{,}000\text{-tick}$ adversarial soak.
+    stack daemons and Layer 2 Zephyr RTOS firmware inside an isolated \textbf{\texttt{L1 + SimL2} \emph{Oasis}}
+    sandbox under Legacy Stochastic Fog for a mandatory $10{,}000\text{-tick}$ adversarial soak.
     \item \textbf{Dual-Guild Sign-Off and Atomic A/B Rollout
     (\texttt{wf.zero.dual\_guild\_signoff} $\to$ \texttt{wf.zero.ab\_atomic\_promotion}):} Requires
     co-signatures from both a Software Steward and an active Domain Guild Steward
@@ -177,13 +177,18 @@ mandatory for constitutional stack daemons, BPMN Wasmtime modules, and Layer 2 R
 
 In Equation~\eqref{eq:zero-canary}, the static binary auditor scans all WASM and ELF code sections to verify zero
 floating-point opcodes (\texttt{0x43}/\texttt{0x44} in WASM; SSE/FP instructions in deterministic state paths) and zero
-layer-skipping socket imports. Passing binaries enter the \textbf{10,000-Tick Oasis Canary Gate}: \texttt{col-execd}
-attaches the candidate daemon to a sandboxed \texttt{uhai\_telemetry.ring} tagged explicitly with
+layer-skipping socket imports. Under the \texttt{v3.6} Zero-Float Closed-World Baseline, every compiled BPMN module
+executing inside \texttt{col-execd}'s Wasmtime sandbox is additionally bounded by a hard \textbf{$256\,\mathrm{MiB}$
+($268{,}435{,}456$-byte) linear memory ceiling}---which also constrains Layer~5/6 finite Datalog and SPARQL-lite
+impact audits---while every downward Layer~6 intent passes Design Rule Checking against \textbf{20 closed-world
+\texttt{@vocab: null}, \texttt{sh:closed: true} SHACL shapes} verified by \textbf{98/98 executable falsification tests}
+before entering the orchestration engine. Passing binaries enter the \textbf{10,000-Tick \emph{Oasis} Canary Gate}:
+\texttt{col-execd} attaches the candidate daemon to a sandboxed \texttt{uhai\_telemetry.ring} tagged explicitly with
 \texttt{QUALITY\_SIMULATED = 0x01} while \texttt{col-adversaryd} injects 480+ synthetic Byzantine network partitions,
-clock skews, and power brownouts \parencite{grieves2014digital}. Any hash mismatch across $\mathcal{B}$, ethics
-violation, or canary deadlock triggers a \textbf{Regime 1 Pre-Actuation Abort} ($t < t_{\mathrm{actuate}}$),
-quarantining the diverging toolchain and releasing compute reservations without touching live daemons
-\parencite{garciamolina1987sagas}.
+clock skews, and power brownouts under \texttt{L1 + SimL2} Legacy Stochastic Fog \parencite{grieves2014digital}. Any hash
+mismatch across $\mathcal{B}$, ethics violation, SHACL/memory bound breach, or canary deadlock triggers a
+\textbf{Regime 1 Pre-Actuation Abort} ($t < t_{\mathrm{actuate}}$), quarantining the diverging toolchain and
+releasing compute reservations without touching live daemons \parencite{garciamolina1987sagas}.
 
 Crossing $t_{\mathrm{actuate}}$ initiates \textbf{Dual-Partition A/B Atomic Promotion} (\textbf{Regime 2}). The
 candidate image is written and fsynced to the dormant partition (\texttt{slot\_b} while \texttt{slot\_a} serves
@@ -244,13 +249,13 @@ SBOM usage lineage so Layer 5 can attribute non-financial Reputational Wealth ($
 \label{sec:zero-khronos-lifecycle}
 
 A foundational insight of the Horizon Council (\texttt{D1}) resolves how software itself fits into a seven-layer
-cyber-physical ontology: \emph{Oasis (\texttt{Layer 1b}) is not self-compiling code and never emulates inner functional
-guest operating systems or application binaries}. Rather, Oasis---and every software package in The Collective---is a
+cyber-physical ontology: \emph{Oasis (\texttt{L1 + SimL2}) is not self-compiling code and never emulates inner functional
+guest operating systems or application binaries}. Rather, \emph{Oasis}---and every software package in The Collective---is a
 canonical \textbf{Layer~6 Software Artifact} whose institutional care is entrusted to a dedicated \textbf{Layer~5
 Working Group}, exactly as the \textbf{OpenGL} specification is stewarded by the \textbf{Khronos Group}
 \parencite{ostrom1990,w3c2020jsonld}.
 
-Inside the Oasis simulation (\texttt{Layer 1b}, tagged \texttt{QUALITY\_SIMULATED = 0x01}), a running program exhibits
+Inside the \emph{Oasis} simulation (\texttt{L1 + SimL2}, tagged \texttt{QUALITY\_SIMULATED = 0x01}), a running program exhibits
 only a \textbf{mild Layer~1 and Layer~2 physical footprint}: server and workstation blades drawing electrical power
 (\texttt{mW} and \texttt{uJ}), rejecting thermal watts (\texttt{mK}) into a room or hydronic recovery loop ($\ge
 8{,}000\,\mathrm{bp}$ heat reuse), accumulating discrete cooling-fan bearing and SSD write-cycle wear, and
@@ -378,6 +383,39 @@ the stack:
     integrity, ratifies the new \texttt{workflow\_def\_cid}, and lets the working group fall peacefully back to sleep.
 \end{enumerate}
 
+\subsection{\emph{Lithos} Sovereign Silicon (\texttt{SIL-0}--\texttt{SIL-3}) and the 5-Friend Zero-Land Seed Kit}
+\label{sec:zero-lithos-seed}
+
+Software sovereignty remains illusory if every bit executes on opaque corporate silicon laced with undocumented
+management engines or supply-chain backdoors. In \texttt{v3.6}, Scenario Zero expands upward into physical
+microelectronics governance via the \textbf{\emph{Lithos}} Layer~6 lens (\texttt{/l6/zero/lithos}, backed by closed-world
+\texttt{@vocab: null} shape \texttt{shacl\_zero\_lithos\_v36.jsonld}), pairing a candid four-tier Open-Society Silicon
+and Photonics Emancipation Ladder (\texttt{SIL-0} through \texttt{SIL-3}) with zero-land Day-0 software entry:
+\begin{itemize}
+    \item \textbf{Stratified Mature-Node Emancipation (\texttt{SIL-0}--\texttt{SIL-3}):} Rather than pretending a
+    neighborhood workshop can operate a \$20B extreme-ultraviolet (EUV) fab, \emph{Lithos} explicitly sets
+    \texttt{sub28nmEuvNotSurvivalDependencyFlag == true} (paired with \texttt{sub28nmSiliconHonestPlanetaryCommonsFlag}
+    in Scenario Alpha) to reject delusional backyard EUV claims. Instead, \texttt{col-execd} schedules fabrication and
+    verification workflows across four honest tiers: \texttt{SIL\_0\_BOARD\_SALVAGE} (harvesting and auditing legacy
+    compute boards), \texttt{SIL\_1\_OSAT\_AND\_DIRECT\_WRITE} (open ceramic packaging and maskless direct-write),
+    \texttt{SIL\_2\_BIOREGIONAL\_130\_180NM\_FAB} (bioregional mature-node CMOS/photonics), and
+    \texttt{SIL\_3\_PLANETARY\_28\_65NM\_DUV\_FAB} (federated planetary deep-ultraviolet cooperatives).
+    \item \textbf{Open-PDK, Zero-Effluent, and Optical/SEM Audit Interlocks:} Every \emph{Lithos} BPMN run enforces an
+    open RTL-to-GDSII toolchain (\texttt{openRtlToGdsiiToolchainVerified == true}), open instruction sets free of
+    proprietary management engines (\texttt{openIsaNo\-Proprietary\-Management\-EngineVerified == true}), NDA-free Open-PDKs
+    replicated across $N \ge 3$ nodes, GDSII-to-die optical and scanning-electron-microscope (SEM) verification
+    (\texttt{gdsiiToDieOpticalSemAuditVerified == true}, \texttt{metrologyDriftMaxBp} $\le 50$), closed-loop
+    ultrapure-water (UPW) recycling at $\ge 9{,}000\,\mathrm{bp}$, strictly $0\,\mu\mathrm{g}$ untreated fluoride or
+    solvent effluent, PFAS-free photoresists (\texttt{pfasFreePhotoresistMandateActive == true}), dry-aquitard and
+    residential wet-fab co-location bans, mandatory two-steward hazardous wet-bench buddy lockouts, and
+    \texttt{internalRentBcc == 0}.
+    \item \textbf{Booting via the 5-Friend Zero-Land Seed Kit:} At Stage~1A Day~0, sovereign orchestration does not
+    require land equity or a \$20{,}000 capital reserve. A household or five-steward apartment cluster boots directly on
+    the \textbf{5-Friend Zero-Land Seed Kit} ($< \$500$ total, $< \$100$ per steward, $12\,\mathrm{W}$ Home Node, $0$
+    land equity), running \texttt{256 MiB} WASM workflows, reproducible binary verification, and \texttt{SimL2}
+    canaries over existing residential wiring before graduating accumulated surplus into Stage~2/3 clusters.
+\end{itemize}
+
 % ==========================================================================
 \section{Scenario Tau: Steward Onboarding and Node Genesis (\texttt{SCN-TAU-GENESIS})}
 \label{sec:wave-a-tau}
@@ -425,8 +463,8 @@ capability activation across three cross-scenario couplings:
     (\texttt{non\_requisitionable = true}).
     \item \textbf{Fast-Track Skill Equivalence (\texttt{Tau} $\to$ \texttt{Kappa}):} Newcomers
     bringing prior Layer 7 trade mastery or native youth presenting Inquiry Circle portfolios trigger
-    \texttt{msg:tau.kappa\_equivalence}, pairing them with a Peer Buddy and Journeyman for an Oasis
-    $L_{1b}$ 100-scenario safety stress-test and physical check-ride to unlock immediate
+    \texttt{msg:tau.kappa\_equivalence}, pairing them with a Peer Buddy and Journeyman for a \texttt{SimL2}
+    \emph{Oasis} 100-scenario safety stress-test and physical check-ride to unlock immediate
     \texttt{L1}/\texttt{L2} workshop credentials.
 \end{enumerate}
 
@@ -514,7 +552,7 @@ Across \texttt{l4\_l5.sock}, \texttt{col-kmsd} binds DID-blinded 24-byte \texttt
 shields Hybrid Pathway 1 members under \textit{NAACP v.\ Alabama} roster blinding, and arms the
 \textbf{Disability Flare-Up Decay Shield} ($d\mathcal{R}/dt = 0$).
 
-Furthermore, under the v3.2 / \texttt{v5.0.0-HORIZON} architecture (\texttt{D3}, \texttt{D5}, \texttt{D6}, \texttt{D7}),
+Furthermore, under the \texttt{v3.6} Zero-Float Closed-World architecture (\texttt{D3}, \texttt{D5}, \texttt{D6}, \texttt{D7}),
 Day-0 onboarding in Scenario Tau connects directly to \textbf{Turnkey JSON-LD Franchise Instantiation} and
 \textbf{$N_s=1$ Enveloping Node Boundary Lease Registration}:
 \begin{itemize}
@@ -535,6 +573,35 @@ Day-0 onboarding in Scenario Tau connects directly to \textbf{Turnkey JSON-LD Fr
     \texttt{EnvelopingBoundaryLeaseV50} with the wrapping Room/House Enveloping Node Hypervisor (governing shared
     partition decibels \texttt{max\_acoustic\_cb}, branch circuit milliwatts \texttt{max\_power\_mw}, thermal exhaust
     \texttt{max\_thermal\_delta\_mk}, and mandatory finite \texttt{lease\_ttl\_ms}).
+\end{itemize}
+
+\subsection{\emph{Waystation}: Four-State Transitions, Clean Departure, and Zero-Retention Validation}
+\label{sec:tau-waystation}
+
+Freedom of association requires an exit ramp as deterministically engineered as Day-0 onboarding, and entry into The
+Collective cannot presume owned land or wealth. In \texttt{v3.6}, Scenario Tau pairs the \textbf{5-Friend Zero-Land
+Seed Kit} ($< \$500$ total, $12\,\mathrm{W}$ Home Node, $0$ land equity) for landless Stage~1A bootstrap with the
+\textbf{\emph{Waystation}} Layer~6 lens (\texttt{/l6/tau/waystation}, governed by closed-world shape
+\texttt{shacl\_tau\_waystation\_v35.jsonld}):
+\begin{itemize}
+    \item \textbf{Four-State Transition Machine (\texttt{col:transitionType}):} \emph{Waystation} binds onboarding,
+    pausing, and departure to four explicit, non-punitive BPMN state transitions: \texttt{JOIN\_PASSIVE} (sanctuary or
+    low-commitment entry), \texttt{JOIN\_STEWARD} (active operational stewardship), \texttt{ENTER\_DORMANCY} (paused
+    contribution while retaining $B_{\mathrm{baseline}}$ civic standing), and \texttt{CLEAN\_DEPARTURE} (full voluntary
+    exit). Crucially, \texttt{CLEAN\_DEPARTURE} executes an independent state graph from \texttt{ENTER\_DORMANCY} so
+    departing stewards are never trapped in indefinite administrative limbo.
+    \item \textbf{Non-Punitive Exit Mechanics and Anti-Landlord Covenant:} Executing \texttt{CLEAN\_DEPARTURE} inside
+    \texttt{col-execd} triggers an unconditional anti-cult exit liquidity release of $\ge 1{,}500\,\mathrm{bp}$
+    (\texttt{antiCultExitLiquidityBp} $\ge 1500$) and enforces a $\le 48\,\mathrm{h}$ operational unilateral key
+    rollover target in \texttt{col-kmsd} (within the $\le 72\,\mathrm{h}$ schema ceiling \texttt{keyRolloverMaxHours}),
+    paired with \texttt{internalRentBcc == 0} across every pluralistic transition so housing and commons participation
+    never degenerate into internal landlordism.
+    \item \textbf{Zero-Retention Immigration and Enclave Validation:} Where statutory Layer~7 contexts require an
+    \emph{Epsilon} immigration or employment risk assessment (\texttt{epsilon\-Immigration\-AssessmentCleared}), verification
+    runs strictly inside an ephemeral zero-retention enclave/proof check: \texttt{col-storaged} and \texttt{col-kmsd}
+    persist strictly \textbf{zero raw bytes} of immigration documents (\texttt{rawImmigrationDocsPersistedBytes == 0}),
+    and permanent credential storage on consumer smartphones is unconditionally prohibited
+    (\texttt{smartphonePermanentStorageForbidden == true}).
 \end{itemize}
 
 % ==========================================================================
@@ -579,8 +646,15 @@ Scenario Sigma executes four continuous autonomic monitors alongside two somatic
 
 Edge-local somatic check-ins on a steward's personal slate (\texttt{BiologicalFeelTiers} 1--5 in
 \texttt{chill\_loop.hpp}) remain strictly local; if a steward chooses to rest, only a single blinded
-\texttt{RestIntent} bit crosses into Layer 5. To prevent chattering oscillation around fatigue
-thresholds, \texttt{col-execd} enforces a Schmitt-trigger \textbf{Asymmetric Burnout Hysteresis}
+\texttt{RestIntent} bit crosses into Layer 5. Extending this boundary under \texttt{v3.6}, the \textbf{\emph{Inner Eye}}
+read-only sensory and personal journaling surface (socially grounded by \emph{Wellcraft},
+\texttt{shacl\_chi\_wellcraft\_v36.jsonld}) enforces an absolute one-way isolation barrier above somatic regulation:
+\texttt{col-execd}, \texttt{col-storaged}, and \texttt{col-kmsd} are structurally barred from reading \emph{Inner Eye}
+reflections or accepting any upward L3--L5 write-back (\texttt{innerEyeReadOnlyFrameworkSourceVerified == true},
+\texttt{innerEyeWriteBackToLowerLayersForbidden == true}, $0\,\mathrm{B}$ cloud wearable telemetry, \texttt{R0}
+pocket-drive custody, and \texttt{domesticCareTokenMinting == 0}). Personal feelings and self-shaped habits can never
+become binding queue directives, biometric scores, or coercive productivity triggers. To prevent chattering oscillation
+around fatigue thresholds, \texttt{col-execd} enforces a Schmitt-trigger \textbf{Asymmetric Burnout Hysteresis}
 deadband \parencite{astrom2008feedback}.
 
 \begin{invariant}[Asymmetric \texttt{ChillLoop} Hysteresis, \texttt{RestShield}, and Quiet Caps]
@@ -671,7 +745,7 @@ clocks across the $31{,}536{,}000$-tick annual half-life), activates $10{,}000\,
 notification blinding in \texttt{col-kmsd}, and routes \texttt{AntiMartyrdomReliefBeacon} and
 \texttt{DrudgeryAutomationQuestIntent} frames upward.
 
-In the v3.2 Boundless-Time architecture (\texttt{D6}, \texttt{D8}), Scenario Sigma's acoustic and metabolic governors
+In the \texttt{v3.6} Boundless-Time architecture (\texttt{D6}, \texttt{D8}), Scenario Sigma's acoustic and metabolic governors
 integrate directly with the \textbf{Enveloping Node Hypervisor} and culminate in \textbf{Zero-Stat Liberation}:
 \begin{itemize}
     \item \textbf{Enveloping Node Two-Speed Jurisprudence for Sanctuary \& Quiet Leases:} The $300\,\mathrm{cB}$
@@ -702,11 +776,13 @@ Across the four maturity tiers of The Collective, Wave A scales from a quiet bed
 kitchen-table NFC ceremony into a district-heated bioregional software conservatory and convalescent
 sanctuary while preserving identical fixed-point socket contracts.
 
-In \textbf{Stage 1A} (\textit{Household Seed}, 1 suburban lot under UUNAA \S~6), a silent mini-PC
-($\le 380\,\mathrm{cB}$) boots \texttt{CleanSlateGenesis}, runs 2-of-3 reproducible Nix/Bazel checks
-with two WireGuard peers, hosts sensory-calm kitchen-table or garden NFC ceremonies
-($\le 350\,\mathrm{cB}$), and enforces household \texttt{ChillLoop} deadbands and \texttt{450 cB}
-night quietude. In \textbf{Stage 1B} (\textit{Neighborhood Mesh}, 5--12 peered households), three
+In \textbf{Stage 1A} (\textit{Household or Zero-Land Seed}, booting either on a single suburban lot under
+UUNAA \S~6 or a landless apartment via the \textbf{5-Friend Zero-Land Seed Kit} at $< \$500$ total and a $12\,\mathrm{W}$
+Home Node), a silent mini-PC ($\le 380\,\mathrm{cB}$) boots \texttt{CleanSlateGenesis}, enforces \texttt{256 MiB} WASM
+memory limits and \texttt{20}-shape closed-world SHACL checks, runs 2-of-3 reproducible Nix/Bazel checks with peers,
+hosts sensory-calm kitchen-table or garden NFC ceremonies ($\le 350\,\mathrm{cB}$), enforces household \texttt{ChillLoop}
+deadbands and \texttt{450 cB} night quietude, and maintains \emph{Inner Eye} read-only \texttt{R0} pocket-drive
+isolation. In \textbf{Stage 1B} (\textit{Neighborhood Mesh}, 5--12 peered households), three
 distinct processor architectures (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) achieve full
 3-of-3 local consensus over Reticulum, 3-of-5 Shamir shards distribute across five neighbor stewards,
 and Tier 1/2 \texttt{RestShield} duties rotate seamlessly across the block Commons Pool. In
@@ -730,11 +806,11 @@ zero-power 1000-year M-DISC optical archive, a step-free Coming-of-Age Pavilion
 \midrule
 \textbf{Wave A Active Workflows} & $8\text{--}14$ instances ($1\text{--}3$ tokens/tick; $88\%$ autonomic) & $22\text{--}38$ instances ($3\text{--}7$ tokens/tick; $89\%$ autonomic) & $64\text{--}115$ instances ($8\text{--}18$ tokens/tick; $90\%$ autonomic) & $190\text{--}420$ instances ($22\text{--}55$ tokens/tick; $91\%$ autonomic) \\
 \addlinespace[3pt]
-\textbf{\texttt{Zero} Forge Topology} & Homelab mini-PC ($\le 380\,\mathrm{cB}$); 2-of-3 peer hash check; local \texttt{L1b} 10k-tick canary & 3-arch block consensus (\texttt{x86}/\texttt{ARM}/\texttt{RISC-V}); DTN/WireGuard Agora sync & Liquid-cooled build/render rack ($\ge 8000\,\mathrm{bp}$ heat to bathhouse); L7 game/app $\Phi_t$ & Solar/hydronic conservatory; full 7-layer HIL bench; 1000-yr M-DISC cold vault \\
+\textbf{\texttt{Zero} Forge Topology} & \texttt{12 W} / mini-PC ($\le 380\,\mathrm{cB}$); \texttt{256 MiB} WASM; 20 SHACL shapes (98/98 tests); \texttt{SimL2} 10k-tick canary; \textit{Lithos} \texttt{SIL-0} & 3-arch block consensus (\texttt{x86}/\texttt{ARM}/\texttt{RISC-V}); DTN/WireGuard Agora sync; \textit{Lithos} \texttt{SIL-1} OSAT/direct-write & Liquid-cooled build/render rack ($\ge 8000\,\mathrm{bp}$ heat to bathhouse); \textit{Lithos} \texttt{SIL-2} 130--180\,nm ($\ge 9000\,\mathrm{bp}$ UPW, $0\,\mu\mathrm{g}$ effluent) & Solar/hydronic conservatory; full 7-layer HIL bench; 1000-yr M-DISC vault; \textit{Lithos} \texttt{SIL-3} 28--65\,nm DUV \\
 \addlinespace[3pt]
-\textbf{\texttt{Tau} Genesis \& Identity} & \texttt{CleanSlateGenesis}; Turnkey JSON-LD seed; $N_s=1$ Envelope lease; $B_{\mathrm{baseline}}$ & 3-of-5 Shamir shards across 5 peer lots; Hybrid L7 blinding; \texttt{Kappa} check-ride & Step-free Welcome Hearth; $R_0$ Assistive-Tech CNC/AAC Atelier; Oasis VR bay & Universal-design gateway ($\le 500\,\mathrm{bp}$ slope); Native Coming-of-Age Pavilion ($\mathcal{R}=0$) \\
+\textbf{\texttt{Tau} Genesis \& Identity} & \texttt{CleanSlateGenesis}; 5-Friend $< \$500$ Seed Kit; Turnkey JSON-LD; $N_s=1$ Envelope; \textit{Waystation} 4-state ($\ge 1500\,\mathrm{bp}$ exit, \texttt{internalRentBcc=0}) & 3-of-5 Shamir shards across 5 peer lots; Hybrid L7 blinding; \texttt{0 B} immigration enclave check; \texttt{Kappa} check-ride & Step-free Welcome Hearth; $\le 48\,\mathrm{h}$ key rollover; $R_0$ Assistive-Tech CNC/AAC Atelier; \texttt{SimL2} VR bay & Universal-design gateway ($\le 500\,\mathrm{bp}$ slope); Native Coming-of-Age Pavilion ($\mathcal{R}=0$) \\
 \addlinespace[3pt]
-\textbf{\texttt{Sigma} Somatic Immune} & Local \texttt{ChillLoop} ($8500/4500\,\mathrm{bp}$); $\le 450\,\mathrm{cB}$ night cap; $\le 300\,\mathrm{cB}$ bedroom latch & Block Commons Pool Tier 1/2 handoff; passive hopper work-bees; Dual-Freeze & Waste-heat cedar sauna decompression; \texttt{Pi} relief beacons; drudgery R\&D quests & Watershed sabbatical cabins; seasonal winter $\rho_{\max}$ governor; Zero-Stat Liberation \\
+\textbf{\texttt{Sigma} Somatic Immune} & Local \texttt{ChillLoop} ($8500/4500\,\mathrm{bp}$); $\le 450\,\mathrm{cB}$ night cap; $\le 300\,\mathrm{cB}$ bedroom latch; \textit{Inner Eye} RO (\texttt{0} L3--L5 write-back) & Block Commons Pool Tier 1/2 handoff; passive hopper work-bees; Dual-Freeze; \texttt{0 B} cloud telemetry & Waste-heat cedar sauna decompression; \texttt{Pi} relief beacons; drudgery R\&D quests & Watershed sabbatical cabins; seasonal winter $\rho_{\max}$ governor; Zero-Stat Liberation \\
 \bottomrule
 \end{tabular}%
 }

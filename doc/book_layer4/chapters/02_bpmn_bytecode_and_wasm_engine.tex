@@ -21,7 +21,7 @@ evaluated several transitions via domain-specific methods such as
 while \texttt{col-execd/main.cpp} operated as a $10\,\mathrm{Hz}$ UHAI telemetry ring-buffer
 harness awaiting live bytecode execution.
 
-Version~3.1 of \texttt{col-execd} eliminates all domain-specific C++ branching inside the
+Version~3.6 of \texttt{col-execd} eliminates all domain-specific C++ branching inside the
 orchestrator. Layer~4 is strictly a \textbf{generic, deterministic state-machine and
 bytecode virtual machine}. Whether a node is inoculating \textit{Pisum sativum} seeds with
 \textit{Rhizobium leguminosarum}, holding bone broth at Bigelow pasteurization lethality,
@@ -258,6 +258,30 @@ Modes of Layer~4 Franchise Instantiation}:
         Registry as new upstream franchises for the global commons.
 \end{enumerate}
 
+\subsection{Closed-World SHACL Design Rule Checking and the 256 MiB WASM Ceiling}
+\label{subsec:ch2-shacl-wasm-cap}
+
+Before any downward BPMN intent from Layer~6's 17+ Application Lenses enters
+\texttt{col-bpmnc} or reaches Layer~5 governance ratification, \texttt{col-commonsd} executes
+closed-world \textbf{SHACL Design Rule Checking} against the \textbf{20 active
+\texttt{@vocab: null} (\texttt{sh:closed: true}) SHACL shapes} in
+\texttt{core/6\_intent/shacl/}, verified continuously by \textbf{98/98 executable
+falsification tests}. Because \texttt{@vocab: null} and \texttt{sh:closed: true} reject any
+unrecognized property key, open-world inference annotation, or floating-point literal at
+parse time, malformed or ambiguous intents fail immediately at the Layer~6 boundary rather
+than silently passing through compilation.
+
+At runtime, this closed-world input discipline is paired with a strict memory and execution
+envelope inside \texttt{col-execd}. Every compiled module and capability manifest enforces a
+hard \textbf{256~MiB linear WebAssembly memory cap}
+(\texttt{max\_wasm\_linear\_memory\_bytes = 268435456ULL} in
+\texttt{execd\_self\_host.hpp}) alongside fixed per-tick instruction fuel budgets. By
+executing Level~5 finite Datalog and SPARQL-lite local graph queries---such as proving zero
+graph reachability from \texttt{Chi}/\texttt{Tau}/\texttt{Phi} private clinical records into
+any \textit{Xenia} export---strictly within that bounded $256\,\mathrm{MiB}$ linear arena
+and fixed fuel ceiling, \texttt{col-execd} guarantees deterministic query termination and
+prevents out-of-memory (OOM) brownouts on salvaged single-board computers.
+
 \section{The Zero-Float Law (\texttt{floating\_point\_opcodes == 0})}
 \label{sec:ch2-zero-float-law}
 
@@ -399,23 +423,26 @@ Why is end-to-end uniformity in microjoules (\texttt{\_uj}) so vital? During the
 code audit of \texttt{src/daemons/col-execd/execd\_self\_host.hpp} (Ceiling~\#6), our
 engineers uncovered a classic unit-boundary bug at line~324 inside
 \texttt{ResolveRecursiveBomNode()}:
-\begin{lstlisting}[language=C++,caption={The $10^9$ kilojoule-vs-megajoule scaling defect discovered in prototype \texttt{execd\_self\_host.hpp:324} and its v3.1 resolution.},label={lst:ch2-uj-scaling-fix}]
-// PROTOTYPE DEFECT (execd_self_host.hpp:324):
+\begin{lstlisting}[language=C++,caption={The $10^9$ kilojoule-vs-megajoule scaling defect discovered in prototype \texttt{execd\_self\_host.hpp} and its v3.6 resolution.},label={lst:ch2-uj-scaling-fix}]
+// PROTOTYPE DEFECT:
 // 1 MJ = 1,000,000,000,000 uJ (10^12 uJ), NOT 10^9 uJ (which is 1 kJ)!
 // Dividing by 10^9 mislabeled kilojoules as megajoules (a 1000x error),
 // and truncated any exergy deficit smaller than 1 kJ to zero!
 out_yield_packet->required_exergy_mj =
     static_cast<int64_t>(required_exergy_uj / 1000000000ULL); // BUG: 10^9 is kJ!
 
-// RATIFIED V3.1 WIRE RESOLUTION:
-// Never divide or change SI prefixes across IPC structs! Carry signed/unsigned
-// microjoules (_uj) end-to-end across L2 -> L3 -> L4 -> L5.
-// Max int64_t = 9,223,372,036,854,775,807 uJ (~9.22 TJ = 2.56 GWh).
-out_yield_packet_v31->required_exergy_uj =
+// RATIFIED V3.6 WIRE RESOLUTION (execd_self_host.hpp):
+// Enforce 1 MJ = 10^12 uJ where megajoule conversion is audited, and carry
+// microjoules (_uj) end-to-end across L2 -> L3 -> L4 -> L5 with zero division!
+constexpr uint64_t kMicrojoulesPerMegajoule = 1000000000000ULL;
+out_yield_packet->saved_exergy_uj =
     static_cast<int64_t>(required_exergy_uj); // Exact to 1 uJ; zero division!
 \end{lstlisting}
-By outlawing unit-rescaling divisions across wire packets and standardizing every ledger
-channel (\texttt{PairwiseBccChannel::balance\_u\_to\_v\_uj}), BOM node
+In \texttt{src/daemons/col-execd/execd\_self\_host.hpp}, \texttt{ResolveRecursiveBomNode()}
+now explicitly anchors \texttt{kMicrojoulesPerMegajoule = 1000000000000ULL} while
+propagating \texttt{saved\_exergy\_uj} directly in microjoules. By outlawing lossy
+unit-rescaling divisions across wire packets and standardizing every ledger channel
+(\texttt{PairwiseBccChannel::balance\_u\_to\_v\_uj}), BOM node
 (\texttt{RecursiveBomNode::required\_exergy\_uj}), and upward yield packet strictly on
 \texttt{\_uj}, $1000\times$ prefix mismatches vanish permanently.
 
@@ -428,7 +455,7 @@ denominator $D > 0$. If a workflow naively computes $\Delta x_t = \lfloor N_t / 
 on each $100\,\mathrm{ms}$ tick and discards the remainder, any rate producing $N_t < D$ per
 tick yields $\Delta x_t = 0$ forever, freezing slow biological processes completely!
 
-Layer~1b and Layer~4 eliminate integer truncation drift via \textbf{persistent Euclidean
+\texttt{SimL2} and Layer~4 eliminate integer truncation drift via \textbf{persistent Euclidean
 remainder accumulators} (exemplified by \texttt{growth\_sub\_accum} and
 \texttt{moisture\_et\_sub\_accum} in \texttt{SharedStackRuntime}):
 
@@ -544,7 +571,7 @@ the same BPMN graph; (2) domain-specific fields (\texttt{crop\_growth\_bp},
 alongside heap-allocated \texttt{std::string}s that scattered state across CPU cache lines;
 and (3) \texttt{BpmnTokenState} tracked only five coarse states via a linear vector scan.
 
-In Version~3.1, all domain-specific variables are evicted out of Layer~4 into
+In Version~3.6, all domain-specific variables are evicted out of Layer~4 into
 content-addressed Layer~3 entity registers keyed by \texttt{(scope\_entity\_id,
 prop\_hash)}. Multiple concurrent instances of the same \texttt{workflow\_def\_cid} are
 uniquely addressed by the tuple \texttt{(workflow\_def\_cid, scope\_entity\_id,
@@ -557,7 +584,7 @@ Inside \texttt{col-execd}'s arena, each execution token occupies \textbf{precise
 64-byte CPU cache line} (\texttt{alignas(64)}), with zero heap pointers and zero
 \texttt{std::string} allocations:
 
-\begin{lstlisting}[language=C++,caption={Cache-line-aligned 64-byte \texttt{BpmnTokenFrame} and 12-state lifecycle enumeration in \texttt{col-execd} v3.1.},label={lst:ch2-token-frame}]
+\begin{lstlisting}[language=C++,caption={Cache-line-aligned 64-byte \texttt{BpmnTokenFrame} and 12-state lifecycle enumeration in \texttt{col-execd} v3.6.},label={lst:ch2-token-frame}]
 enum class TokenLifecycleState : uint8_t {
     DORMANT                = 0,  // Unallocated slot in token arena
     READY                  = 1,  // Runnable in 5-tier priority queue this tick

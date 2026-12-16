@@ -139,8 +139,8 @@ workflow seamlessly transitions to \texttt{AUTOMATED\_L2\_EXECUTION}
 
 During the Specialist Council review (Ceiling \#3), two subtle biological modeling defects were
 uncovered in early prototype code: first, \texttt{L4WorkflowInstance} ran a shadow soil
-estimator inside Layer 4 gated by fixed wall-clock \texttt{maturity\_sim\_seconds}, diverging
-from Layer 1b's physical \texttt{SoilCellRegisters}; second, \texttt{thermal\_vessel.hpp}
+estimator inside Layer~4 gated by fixed wall-clock \texttt{maturity\_sim\_seconds}, diverging
+from Simulated Layer~2 (\texttt{SimL2})'s \texttt{SoilCellRegisters}; second, \texttt{thermal\_vessel.hpp}
 accumulated pasteurization seconds monotonically without resetting when a pot cooled back into
 the bacterial danger zone. Living cells and bacterial spores do not read wall clocks---they
 respond to continuous thermodynamic integrals.
@@ -183,7 +183,7 @@ per $600\,\mathrm{s}$ at optimal warmth when \texttt{is\_legume\_fixing\_n == 1}
 \subsection{Continuous Cellular Stress Integral (\texttt{necrosis\_damage\_bp})}
 
 When soil freezes or parches, growth does not merely pause harmlessly until next month: living
-tissues accumulate irreversible cellular necrosis. Layer 1b/Layer 2 therefore integrates a
+tissues accumulate irreversible cellular necrosis. \texttt{SimL2} and Hardware Layer~2 therefore integrate a
 monotonic stress register $\texttt{necrosis\_damage\_bp} \in [0, 10{,}000]\,\mathrm{bp}$ driven
 by four physiological hazard regimes:
 
@@ -501,12 +501,26 @@ kiln, sterilizing every spore into stable Terra Preta carbon. Thus Layer 4 honor
 time: digital promises roll back cleanly before actuation, while living matter flows forward
 without waste through the metabolic web of the commons.
 
+\subsection{Chemical and Clinical Salvage Diversion (\emph{Chembench} and \emph{Materia Medica})}
+\label{subsec:chembench-materia-medica-salvage}
+
+Version~3.6 extends the Two-Regime Saga Model and pre-actuation safety gates beyond domestic kitchens and raised beds into green fine chemistry (\emph{Chembench}, \texttt{shacl\_chi\_iota\_chembench\_v36}, route \texttt{/l6/chi/chembench}, tiers \texttt{CHEM\_0}--\texttt{CHEM\_3}) and open clinical production (\emph{Materia Medica}, \texttt{shacl\_chi\_materia\_medica\_v36}, route \texttt{/l6/chi/materia-medica}, tiers \texttt{MED\_0}--\texttt{MED\_3}):
+
+\begin{enumerate}
+    \item \textbf{Pre-Flight Synthesis Blocklists and Vessel Quarantine ($t < t_{\mathrm{actuate}}$):}
+    Before \texttt{col-execd} can acquire any \texttt{L3ResourceLeaseLock} or issue an \texttt{ActuationEnvelopeV1}, closed-world \texttt{@vocab: null} SHACL design-rule checks enforce deterministic pre-flight vetoes blocking any synthetic recipe touching chemical dual-use agents or explosives (\texttt{dualUseChemicalWeaponsAndExplosivesBanned}), halogenated \texttt{PFAS} or carbon disulfide (\texttt{CS2}) viscose (\texttt{pfasHalogenatedAndCs2ViscoseBanned}), and heavy-metal or azo dyes (\texttt{heavyMetalAndAzoDyeMg == 0} alongside \texttt{Nu} chrome-free tanning). Simultaneously, BPMN resource locks enforce hard \textbf{industrial (\texttt{Alpha}/\texttt{Mu}) vs.\ clinical/culinary (\texttt{Chi}/\texttt{Gamma}) vessel quarantine} (\texttt{industrialVsClinicalVesselCrossContaminationBanned}), forbidding clinical or food batches from scheduling on glassware or reactors bearing industrial provenance, while banning residential co-location of hazardous chemistry and requiring $\ge 2$ buddy stewards.
+    \item \textbf{Clinical Purity Diversion (\emph{Materia Medica}):}
+    In \emph{Materia Medica} workflows, independent \texttt{Iota} quality-control release separation verifies every batch by \texttt{HPLC/GC-MS} assay and bacterial endotoxin testing. If \texttt{HPLC/GC-MS} purity falls below $9{,}950\,\mathrm{bp}$ (\texttt{hplcGcMsPurityMinBp >= 9950}) or endotoxin exceeds $500\,\mathrm{mEU/mL}$ (\texttt{endotoxinMaxMeuPerMl <= 500}), \texttt{col-execd} deterministically vetoes primary release and diverts $10{,}000\,\mathrm{bp}$ of the lot to \texttt{BIO\_WASTE\_SLUDGE}, routing it forward into \texttt{Mu} sterile high-temperature pyrolysis with zero runoff (\texttt{failedLotMuPyrolysisZeroRunoffVerified == true}).
+    \item \textbf{Closed-Loop Solvent Recovery and Zero Untreated Effluent (\emph{Chembench}):}
+    Under \emph{Chembench} continuous-flow microreactors, \texttt{Mu} chemical benches enforce $\ge 9{,}000\,\mathrm{bp}$ closed-loop solvent recovery (\texttt{solventClosedLoopRecoveryMinBp >= 9000}) and strictly $0\,\mu\mathrm{g}$ untreated chemical effluent (\texttt{untreatedChemicalEffluentUg == 0}) before releasing downstream clearance gates, while routing any failed reaction residue to \texttt{Mu} sterile pyrolysis with zero runoff.
+\end{enumerate}
+
 \section{Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$), Scavenged Layer 7 Hardware Friction, and the 3-Tier Hardware Fleet Progression (\texttt{CCI-6}, \texttt{D5}, \texttt{D8})}
 \label{sec:erc-scavenged-l7-fleet-progression}
 
 The Second Law of Thermodynamics governs not only the biological and culinary transformations inside a vessel, but also the physical tools, containers, fasteners, and electronic controllers that execute those transformations \parencite{georgescu1971,odum1971}. In both early smart-home prototypes and video-game resource managers, physical inventory is routinely flattened into a single homogeneous table where a fresh sourdough loaf and a cast-iron milling machine differ only by an item ID string. Worse, when games or simulations attempt to model technological progress, they almost universally invent fake RPG ``Tech Trees'' (``Spend 500 Science Points to unlock $+20\%$ Oven Efficiency'').
 
-The Sovereign Stack v5.0.0-HORIZON rejects both abstractions (\texttt{CCI-3}, \texttt{CCI-6}, \texttt{D5}, \texttt{D8}). First, it establishes a strict thermodynamic demarcation between \textbf{Continuous Arrhenius Perishable Entropy} (the domain of \emph{The Pantry} lens) and \textbf{Discrete Mechanical Cycle Wear} (the domain of \emph{The Workshop} lens). Second, it prices every material component's cradle-to-cradle \textbf{Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$)} in canonical microjoules ($\mu\mathrm{J}$), driving voluntary convergence onto open modular geometry. Third, it models real-world Stage 1A bootstrap friction on \textbf{Scavenged Layer 7 Hardware} and replaces fictional RPG stat buffs with the physical \textbf{3-Tier Hardware Fleet Progression}.
+The Sovereign Stack \texttt{Version~3.6} (\emph{Zero-Float Closed-World Baseline}) rejects both abstractions (\texttt{CCI-3}, \texttt{CCI-6}, \texttt{D5}, \texttt{D8}). First, it establishes a strict thermodynamic demarcation between \textbf{Continuous Arrhenius Perishable Entropy} (the domain of \emph{The Pantry} lens) and \textbf{Discrete Mechanical Cycle Wear} (the domain of \emph{The Workshop} lens). Second, it prices every material component's cradle-to-cradle \textbf{Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$)} in canonical microjoules ($\mu\mathrm{J}$), driving voluntary convergence onto open modular geometry. Third, it models real-world Stage 1A bootstrap friction on \textbf{Scavenged Layer 7 Hardware} and replaces fictional RPG stat buffs with the physical \textbf{3-Tier Hardware Fleet Progression} alongside the \textbf{5-Friend Zero-Land Seed Kit} entry path.
 
 \subsection{Continuous Arrhenius Perishable Entropy (\emph{The Pantry}) vs.\ Discrete Mechanical Cycle Wear (\emph{The Workshop})}
 \label{subsec:arrhenius-pantry-vs-workshop-wear}
@@ -549,7 +563,7 @@ Compare a bespoke proprietary container or fastener $c_{\mathrm{prop}}$ against 
 \subsection{The Four Structural Penalties of Scavenged Layer 7 Hardware (``The Shim Tax'')}
 \label{subsec:four-penalties-scavenged-l7}
 
-Real-world Stage 1A Genesis Nodes (booting with the \$20,000 / $2{,}000{,}000\text{-cent}$ fiat reserve $\Phi_0$ on Lot 402) do not drop from orbit with a full suite of custom open-hardware machinery. They bootstrap by acquiring \textbf{Scavenged Layer 7 Hardware}: secondhand Craigslist refrigerators, commercial deck ovens with potted controller boards, DRM-locked appliances, and consumer power tools with glued housings. Across the seven-layer stack, hostile black-box Layer 7 hardware imposes \textbf{Four Structural Penalties (``The Shim Tax'')}, codified in Table~\ref{tab:four-scavenged-l7-penalties}.
+Real-world Stage 1A settlements do not drop from orbit with a full suite of custom open-hardware machinery, nor must a household hold owned land or a \$20,000 capital reserve $\Phi_0$ to begin. Whether a crew boots via a landless urban 5-Friend Seed Kit or a multi-household Stage 1A lot reserve, early nodes commonly acquire \textbf{Scavenged Layer 7 Hardware}: secondhand refrigerators, commercial deck ovens with potted controller boards, DRM-locked appliances, and consumer power tools with glued housings. Across the seven-layer stack, hostile black-box Layer 7 hardware imposes \textbf{Four Structural Penalties (``The Shim Tax'')}, codified in Table~\ref{tab:four-scavenged-l7-penalties}.
 
 \begin{table}[htbp]
 \centering
@@ -561,9 +575,9 @@ Real-world Stage 1A Genesis Nodes (booting with the \$20,000 / $2{,}000{,}000\te
 \toprule
 \textbf{Penalty Class} & \textbf{Stack Layer \& Register / Struct} & \textbf{Cyber-Physical Mechanism} & \textbf{Operational Consequence in \texttt{col-execd}} \\
 \midrule
-1. \textbf{Parasitic L2 Shims} & Layer 2 (\texttt{col-telemetryd}) & Locked firmware forces external CT current clamps, & High diagnostic uncertainty ($\pm 1{,}500\,\mathrm{bp}$), \\
-& \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} & taped thermistors, optical 7-segment readers, & laggy state inference, and continuous phantom \\
-& \texttt{parasitic\_shim\_overhead\_mw} & and smart-relay wrappers onto black-box gear. & standby drain ($45{,}000\,\mathrm{mW}$ per shimmed tool). \\
+1. \textbf{External Non-Invasive Shims} & Layer 2 (\texttt{col-telemetryd}) & Locked firmware forces external CT current clamps, & High diagnostic uncertainty ($\pm 1{,}500\,\mathrm{bp}$), \\
+& \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} & taped thermistors, optical 7-segment readers, & laggy state inference, and continuous shim \\
+& \texttt{shim\_tare\_overhead\_mw} & and smart-relay wrappers onto black-box gear. & tare draw ($45{,}000\,\mathrm{mW}$ per shimmed tool). \\
 \addlinespace[3pt]
 2. \textbf{Blind L4 Mid-Batch} & Layer 4 (\texttt{col-execd}) & Sealed PCB hides internal bearing wear, winding & Zero predictive maintenance warnings; tool runs \\
 \textbf{Hard-Blocks} & \texttt{unscheduled\_fault\_prob\_bp} & resistance, and thermal fatigue behind a single & until sudden mid-batch failure ($350\,\mathrm{bp} = 3.50\%$), \\
@@ -588,7 +602,7 @@ Rather than rewarding players or stewards with magical RPG stat multipliers, the
 
 \begin{enumerate}
     \item \textbf{Stage I (\texttt{kScavengedLayer7Shimmed}, \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) --- Scavenged Layer 7 Fleet:}
-    Provides rapid Day-0 physical bootstrap out of the \$20,000 Genesis reserve $\Phi_0$, but suffers all four penalties in Table~\ref{tab:four-scavenged-l7-penalties}: high \texttt{parasitic\_shim\_overhead\_mw}, $\pm 1{,}500\,\mathrm{bp}$ sensor uncertainty, chronic blind mid-batch hard-blocks (\texttt{unscheduled\_fault\_prob\_bp = 350}), recurring Layer 7 fiat spare-part tribute (\texttt{ScavengedHardwareTributeEvent}), and elevated $\lambda_{\mathrm{ERC}}$.
+    Provides rapid Day-0 physical bootstrap via External Non-Invasive Shims, but suffers all four penalties in Table~\ref{tab:four-scavenged-l7-penalties}: continuous shim tare draw (\texttt{shim\_tare\_overhead\_mw}), $\pm 1{,}500\,\mathrm{bp}$ sensor uncertainty, chronic blind mid-batch hard-blocks (\texttt{unscheduled\_fault\_prob\_bp = 350}), recurring Layer 7 fiat spare-part tribute (\texttt{ScavengedHardwareTributeEvent}), and elevated $\lambda_{\mathrm{ERC}}$.
 
     \item \textbf{Stage II (\texttt{kRightToRepairHybrid}, \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}) --- Right-to-Repair Hybrid Fleet:}
     Scrapping a $400\,\mathrm{kg}$ cast-iron commercial deck oven or a $1{,}200\,\mathrm{kg}$ engine lathe merely because its proprietary PCB is locked would waste tens of gigajoules of embodied metallurgical exergy. Instead, maker guilds reverse-engineer ubiquitous Layer 7 appliances and publish open-source Layer 2 replacement controller boards (ESP32 / RISC-V / STM32 wired directly to K-type thermocouples, current transformers, and MEMS accelerometers) alongside 3D-printable metric mechanical adapters as Layer 6 Content-Addressed Retrofit Artifacts. Executing a Stage I $\to$ Stage II Right-to-Repair BPMN workflow rescues the heavy cast-iron frame, drops sensor uncertainty to $\pm 350\,\mathrm{bp}$, severs the Layer 7 spare-part tribute tether, and is recognized by Layer 3 (\texttt{col-storaged}) and Layer 5 (\texttt{col-kmsd}) as a \textbf{first-class Proof of Stewardship activity} (\texttt{ProofOfStewardshipRetrofitRecordV50}, Listing~\ref{lst:proof-of-stewardship-retrofit-v50}) that mints decaying operational reputation $\Delta R_{i,\mathrm{bp}} > 0$ into the steward's $V_i(t) = 1 + R_i(t)$ governance voice.
@@ -616,3 +630,24 @@ struct ProofOfStewardshipRetrofitRecordV50 {
 \end{lstlisting}
 
 By grounding hardware evolution in \texttt{ProofOfStewardshipRetrofitRecordV50} and continuous Layer 2 wear telemetry rather than fictional tech trees, Chapter~\ref{ch:cybernetics-salvage} and Chapter~\ref{ch:somatic-ux} unite physical thermodynamics with human liberation: every Stage II retrofit and Stage III open-spec tool directly reduces Regime 2 mid-batch salvage emergencies, returning quiet, unmonitored hours to the human commons.
+
+\subsection{Hardware Fleet Extensions: \emph{Lithos}, \emph{Circuitbench}, \emph{Powerbench}, and \emph{Cellbench}}
+\label{subsec:hardware-fleet-extensions-v36}
+
+In \texttt{Version~3.6}, the 3-tier BPMN Hardware Adaptation Cascade (\texttt{EvaluateBpmnHardwareCascadeV50} in \texttt{src/daemons/col-execd/execd\_self\_host.hpp}) governs four specialized industrial and silicon fabrication domains alongside domestic appliances. Whenever local equipment scales power or batch volume, \texttt{EvaluateBpmnHardwareCascadeV50} applies Tier~1 \texttt{SI\_PARAMETER\_SCALING} ($k = \lceil P_{\mathrm{req}} / P_{\mathrm{avail}} \rceil$ in pure 64-bit integers) or Tier~2 \texttt{MACRO\_ACTIVITY\_SUBSTITUTION}; whenever a physical safety gate or hardware floor is unmet, it halts at Tier~3 \texttt{TRUE\_CONSTRAINT\_HARD\_BLOCK} and emits an anonymous \texttt{UpwardYieldPacket} and \texttt{SemanticDiffRecord}:
+
+\begin{itemize}
+    \item \textbf{\emph{Lithos} Open-Society Silicon Ladder (\texttt{SIL-0}--\texttt{SIL-3}, \texttt{shacl\_zero\_lithos\_v36}):}
+    Models an honest four-tier silicon progression from board salvage (\texttt{SIL\_0\_BOARD\_SALVAGE}) and open-OSAT direct-write (\texttt{SIL\_1}) to bioregional $130\text{--}180\,\mathrm{nm}$ open-PDK ASICs and FPGAs (\texttt{SIL\_2\_BIOREGIONAL\_130\_180NM\_FAB}) and planetary $28\text{--}65\,\mathrm{nm}$ cooperative DUV foundries (\texttt{SIL\_3}), explicitly rejecting utopian backyard EUV claims (\texttt{sub28nmEuvNotSurvivalDependencyFlag == true}). Workflows enforce open RTL-to-GDSII toolchains, optical/SEM die backdoor auditing (\texttt{gdsiiToDieOpticalSemAuditVerified}), $\ge 9{,}000\,\mathrm{bp}$ ultrapure water closed-loop recycling, $0\,\mu\mathrm{g}$ untreated fluoride/solvent effluent, \texttt{PFAS}-free photoresist, and wet-bench buddy lockouts.
+    \item \textbf{\emph{Circuitbench} Electronics Fabrication (\texttt{shacl\_alpha\_circuitbench\_v36}):}
+    Governs local PCB design and assembly over chemical-free CNC milling defaults, requiring hand-repairable $\ge 200\,\mu\mathrm{m}$ trace and space (\texttt{minHandRepairableTraceSpaceUm >= 200}), $\le 15\,\mu\mathrm{g/m^3}$ solder-fume $\mathrm{PM}_{2.5}$ extraction (\texttt{benchSolderFumeMaxPm25UgM3 <= 15}), $0\,\mu\mathrm{g}$ heavy-metal effluent (\texttt{heavyMetalEffluentUg == 0}), $\ge 20$-year socketed compute carrier boards, and \texttt{Rho} hardware-implant screening.
+    \item \textbf{\emph{Powerbench} Heavy Electrics (\texttt{shacl\_alpha\_powerbench\_v36}):}
+    Orchestrates motor rewinding, transformers, and switchgear enforcing $\ge 7{,}000\,\mathrm{bp}$ \texttt{Mu} recycled copper windings (\texttt{muRecycledCopperWindingRatioBp >= 7000}), $\le 15\,\mu\mathrm{g/m^3}$ varnish-cure $\mathrm{PM}_{2.5}$, $\ge 100\,\mathrm{M}\Omega$ \texttt{Iota} insulation resistance, $\ge 2$-steward high-voltage LOTO buddy lockouts, and a zero-software physical red-lever trip clearing in $\le 4\,\mathrm{ms}$ (\texttt{mechanicalRedLeverTripMaxMs <= 4}, \texttt{zeroSoftwareInTripPathVerified == true}).
+    \item \textbf{\emph{Cellbench} Energy Storage (\texttt{shacl\_alpha\_cellbench\_v36}):}
+    Governs pack assembly and second-life LFP/Na-ion cell grading with $\ge 8{,}000\,\mathrm{bp}$ traction pack SOH (\texttt{tractionPackMinSohBp >= 8000}) and $\ge 6{,}500\,\mathrm{bp}$ stationary bank SOH (\texttt{stationaryBankMinSohBp >= 6500}), $\le 500\,\mathrm{bp}$ series IR spread, zero residential NMC cells inside \texttt{R0}/\texttt{R1} spaces (\texttt{nmcInsideResidentialR0R1Banned == true}), ceramic thermal barriers, $0\,\mu\mathrm{g}$ battery landfill mass, and hard thermal cutoffs bounded in $[313{,}150,\, 328{,}150]\,\mathrm{mK}$.
+\end{itemize}
+
+\subsection{The 5-Friend Zero-Land Seed Kit and Graduation to Stage 2/3 Settlement Anchors}
+\label{subsec:five-friend-seed-kit}
+
+Opening Day-0 deployment with a \$20,000 lot reserve and a $3\times\,\text{RK3588}$ 2U cluster would imply that sovereign orchestration requires land equity and heavy upfront capital. In \texttt{Version~3.6}, Stage 1A cybernetic orchestration boots cleanly on the \textbf{5-Friend Zero-Land Seed Kit} ($< \$500$ total, $< \$100$ per steward, $0$ land equity, and a single $12\,\mathrm{W}$ Home Node) inside leased apartments, winter \emph{plexes}, or shared neighborhood rooms across \texttt{BIOME-01}--\texttt{BIOME-12}. Over \texttt{col-execd} and \texttt{col-swarmd}, the five-steward seed cluster executes deterministic bulk-procurement coordination, \emph{Circuitbench}/\emph{Powerbench} shared-tool repair queues, and \emph{The Pantry} anti-spoilage sharing using External Non-Invasive Shims and signed manual observations---becoming cash-flow positive from bulk and repair savings within the first cycles while accumulating \texttt{ProofOfStewardshipRetrofitRecordV50} standing. Only as the node matures into Stage 2/3 does that accumulated surplus graduate into a \textbf{Stage 2/3 Mature Settlement Anchor} ($3\times\,\text{RK3588}$ 2U passive-cooled cluster with $15\,\mathrm{kWh}$ LFP storage and hydronic compute heat recovery).

@@ -40,7 +40,9 @@ low-power single-board computer (\texttt{SBC}) within a deterministic $10\,\math
 
 To engineer \texttt{col-execd} against realistic physical load rather than synthetic micro-benchmarks, the
 Architectural Council audited every recurring and on-demand process across all twenty-five Sovereign
-Scenarios from initial household adoption through bioregional campus maturity. Workflow concurrency on a
+Scenarios spanning \textbf{seven horizontal waves (\texttt{Waves A--G})} and \textbf{\texttt{12/12} Human
+$\times$ Natural Biomes} (\texttt{BIOME-01} through \texttt{BIOME-12}), from initial household adoption
+(including the 5-Friend Zero-Land Seed Kit) through bioregional campus maturity. Workflow concurrency on a
 single governed node scales across four institutional stages, partitioned into six functional domains: (1)
 Metabolic and Ecological, (2) Kitchen and Bioprocess, (3) Energy, Water, and \texttt{HVAC}, (4)
 Fabrication and Logistics, (5) Care, Somatic, and Apprenticeship, and (6) Governance and Software Forge.
@@ -48,7 +50,7 @@ Fabrication and Logistics, (5) Care, Somatic, and Apprenticeship, and (6) Govern
 \subsection{Scaling Laws from Stage 1A to Stage 3}
 
 In \textbf{Stage 1A (Household Seed, 1 Lot)}, a single residence or four-node personal homestead cluster
-(such as Lot 402 in the Oasis \texttt{Layer 1b} proving ground) internalizes baseline nourishment,
+(such as Lot 402 in the Oasis \texttt{L1 + SimL2} proving ground) internalizes baseline nourishment,
 rainwater harvesting, domestic greywater diversion, solar battery buffering, and basic garage joinery.
 Even at this minimal scale, clean-slate Day-1 genesis rapidly expands as the steward ratifies Layer 5
 asset policies: staggered crop rotations require separate workflow instances per bed cohort; independent
@@ -662,7 +664,7 @@ Every parameterized task node in the Orchestration Registry (\texttt{collective:
     \label{eq:mw-ms-uj-identity}
     1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J} \qquad (\text{exact integer identity, zero scaling factor}),
     \end{equation}
-    \texttt{col-execd} integrates the exact per-batch thermal or mechanical ramp duration $\Delta t_{\mathrm{batch,ms}}$ and total exergy budget $E_{\mathrm{total,uJ}}$ (incorporating Stage I parasitic Layer 2 shim overhead $P_{\mathrm{shim,mW}}$ and Layer 3 Ecological Replacement Cost $\lambda_{\mathrm{ERC}}$ per cycle):
+    \texttt{col-execd} integrates the exact per-batch thermal or mechanical ramp duration $\Delta t_{\mathrm{batch,ms}}$ and total exergy budget $E_{\mathrm{total,uJ}}$ (incorporating Stage I external non-invasive Layer 2 shim tare overhead $P_{\mathrm{shim,mW}}$ and Layer 3 Ecological Replacement Cost $\lambda_{\mathrm{ERC}}$ per cycle):
     \begin{equation}
     \label{eq:tier1-thermal-ramp}
     \Delta t_{\mathrm{batch,ms}} = \left\lfloor \frac{\Delta H_{\mathrm{uJ}}}{P_{\mathrm{tool,mW}}} \right\rfloor, \qquad
@@ -737,7 +739,7 @@ Every parameterized task node in the Orchestration Registry (\texttt{collective:
 \label{fig:three-tier-bpmn-cascade}
 \end{figure}
 
-Listing~\ref{lst:bpmn-hardware-cascade-v50} presents the complete production C++20 implementation of \texttt{EvaluateBpmnHardwareCascadeV50} and its supporting 64-bit fixed-point SI structures from the Sovereign Stack v5.0.0-HORIZON runtime.
+Listing~\ref{lst:bpmn-hardware-cascade-v50} presents the complete production C++20 implementation of \texttt{EvaluateBpmnHardwareCascadeV50} and its supporting 64-bit fixed-point SI structures from the Sovereign Stack \texttt{v3.6} Zero-Float Closed-World runtime.
 
 \begin{lstlisting}[language=C++, label={lst:bpmn-hardware-cascade-v50}, caption={Production C++20 structures and deterministic evaluator for the 3-Tier BPMN Hardware Adaptation Cascade (\texttt{CCI-5}, \texttt{D8}).}]
 #pragma once
@@ -765,7 +767,7 @@ struct ToolTwinCapabilityV50 {
     int64_t max_volume_ml{10'000};                 // Canonical milliliters (mL)
     int64_t max_power_mw{1'800'000};               // Canonical milliwatts (mW)
     int64_t max_temp_mk{523'150};                  // Canonical millikelvins (523.15 K = 250.0 C)
-    int64_t parasitic_shim_overhead_mw{45'000};    // Extra standby/shim power draw for Stage I hardware
+    int64_t shim_tare_overhead_mw{45'000};         // Extra standby/shim tare draw for Stage I hardware
     int64_t erc_amortized_per_cycle_uj{850'000'000LL}; // Layer 3 Ecological Replacement Cost per cycle (uJ)
     int64_t unscheduled_fault_prob_bp{350};        // Blind hard-block rate in basis points (Stage I: 3.50%, Stage III: 5 bp)
     bool has_macro_substitute_available{false};
@@ -817,7 +819,7 @@ struct BpmnCascadeOutcomeV50 {
         (tool.max_power_mw > 0) ? (req.required_thermal_energy_uj / tool.max_power_mw) : 0;
     out.scaled_sub_batch_count = batches;
     out.scaled_duration_ms = batches * single_batch_duration_ms;
-    const int64_t shim_waste_uj = tool.parasitic_shim_overhead_mw * out.scaled_duration_ms;
+    const int64_t shim_waste_uj = tool.shim_tare_overhead_mw * out.scaled_duration_ms;
     out.total_exergy_with_erc_uj =
         (batches * req.required_thermal_energy_uj) + shim_waste_uj + (batches * tool.erc_amortized_per_cycle_uj);
     out.resolution = (batches > 1)
@@ -828,6 +830,27 @@ struct BpmnCascadeOutcomeV50 {
 
 } // namespace collective::layer4
 \end{lstlisting}
+
+\subsection{Integrating \emph{Lithos}, \emph{Circuitbench}, \emph{Powerbench}, \emph{Cellbench}, and Safety-Veto Interlocks}
+\label{subsec:v36-benches-and-safety-vetoes}
+
+In Version~3.6, \texttt{EvaluateBpmnHardwareCascadeV50} does not operate in isolation; it is bracketed by pre-flight closed-world SHACL Design Rule Checking (\texttt{@vocab: null}, \texttt{sh:closed: true}) and stratified physical safety interlocks across four open-hardware fabrication workflows and three life-safety domains:
+
+\begin{enumerate}
+    \item \textbf{\emph{Lithos} Open Silicon (\texttt{SIL-0..3}) and the Electromechanical Triad (\emph{Circuitbench}, \emph{Powerbench}, \emph{Cellbench}):}
+    \begin{itemize}
+        \item \emph{Lithos} (\texttt{shacl\_zero\_lithos\_v36.jsonld}) orchestrates the 4-tier Open-Society Silicon Emancipation Ladder from salvaged-board recovery (\texttt{SIL-0}) and direct-write / open OSAT ceramic packaging (\texttt{SIL-1}) to bioregional open-PDK mature-node $130\text{--}180\,\mathrm{nm}$ ASIC and FPGA flows (\texttt{SIL-2}) and federated $28\text{--}65\,\mathrm{nm}$ DUV cooperative foundries (\texttt{SIL-3}). Because \texttt{sub28nmSiliconHonestPlanetaryCommonsFlag == true} explicitly rejects utopian backyard \$20B EUV lithography claims, any sub-$28\,\mathrm{nm}$ node requirement on a local \texttt{SIL-0..2} station deterministically hits \texttt{kTier3TrueConstraintHardBlock} and escalates via Layer 6 Semantic Diff to federated commons discovery, while local wet-bench steps enforce $\ge 9{,}000\,\mathrm{bp}$ closed-loop ultra-pure water (\texttt{UPW}) recycling, $0\,\mu\mathrm{g}$ untreated fluoride or solvent effluent, \texttt{PFAS}-free photoresists, two-steward buddy locks, and \texttt{GDSII}-to-die optical/SEM backdoor audits.
+        \item \emph{Circuitbench} (\texttt{shacl\_alpha\_circuitbench\_v36.jsonld}) pairs directly with \emph{Lithos} for socketed, $20$-year service-life carrier boards ($\ge 200\,\mu\mathrm{m}$ hand-repairable trace spacing, zero potted or DRM-locked boards, $\ge 7{,}000\,\mathrm{bp}$ \texttt{Mu}-salvaged component reuse, $\le 15\,\mu\mathrm{g/m}^3$ solder-fume $\mathrm{PM}_{2.5}$, and \emph{Rho} implant screening). Where a local workshop lacks closed-loop chemical etching, Tier 2 splices chemical-free CNC isolation milling (\texttt{tier1ChemicalFreeCncMillingDefault}).
+        \item \emph{Powerbench} (\texttt{shacl\_alpha\_powerbench\_v36.jsonld}) governs non-electronic heavy electrics---motor rewinding ($\ge 7{,}000\,\mathrm{bp}$ recycled copper), transformers, switchgear, and electric-propulsion drivetrains---enforcing $\ge 100\,\mathrm{M}\Omega$ insulation resistance, zero toxic dielectric oil, and an electromechanical red-lever trip $\le 4\,\mathrm{ms}$ with \emph{zero software in the safety trip path} (IEC~61508 \parencite{iec61508}); tasks exceeding $1\,\mathrm{kV}$ or requiring sintered rare-earth magnets trap cleanly at Tier 3.
+        \item \emph{Cellbench} (\texttt{shacl\_alpha\_cellbench\_v36.jsonld}) grades second-life $\mathrm{LiFePO_4}$ and $\mathrm{Na}$-ion storage packs ($\ge 8{,}000\,\mathrm{bp}$ traction and $\ge 6{,}500\,\mathrm{bp}$ stationary State-of-Health, $\le 500\,\mathrm{bp}$ series internal-resistance spread, $\le 328{,}150\,\mathrm{mK}$ hard thermal cutoff), banning glued/potted packs and prohibiting high-risk \texttt{NMC} chemistries inside residential \texttt{R0/R1} envelopes. Tier 1 scales multi-cell cycling across available test channels, while Tier 2 substitutes non-chemical thermal or kinetic storage where applicable.
+    \end{itemize}
+
+    \item \textbf{Pre-Flight Synthesis Blocklists and Vessel-Quarantine Vetoes (\emph{Chembench} \texttt{CHEM-0..3} \& \emph{Materia Medica} \texttt{MED-0..3}):}
+    Before \texttt{EvaluateBpmnHardwareCascadeV50} ever attempts Tier 1 scaling or Tier 2 macro-substitution, Layer 4 enforces non-bypassable pre-flight safety vetoes. Under \emph{Chembench} (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}), any recipe referencing dual-use chemical weapons or explosives, \texttt{PFAS} and halogenated fluorocarbons, hexavalent chromium, heavy-metal or azo dyes (\texttt{Nu}, $0\,\mathrm{mg}$), or $\mathrm{CS}_2$ triggers an immediate compile-time and runtime hard veto---no Tier 2 macro-activity substitution can swap in a prohibited precursor. Likewise, the Layer 3 provenance mutex (\texttt{industrialVsClinicalVesselCrossContaminationBanned}, Section~\ref{subsec:ch3-chembench-quarantine}) forbids \texttt{EvaluateBpmnHardwareCascadeV50} from binding any \texttt{Chi} clinical or \texttt{Gamma} culinary workflow onto an \texttt{Alpha} industrial or \texttt{Mu} pyrolysis station. Under \emph{Materia Medica} (\texttt{shacl\_chi\_materia\_medica\_v36.jsonld}), \texttt{R2} neighborhood injectable synthesis is banned, \texttt{Chi} \texttt{HPLC}/\texttt{GC-MS} assays below $9{,}950\,\mathrm{bp}$ ($99.50\%$) deterministically divert the lot to \texttt{BIO\_WASTE\_SLUDGE} $\to$ \texttt{Mu} sterile pyrolysis, and \texttt{Mu} solvent benches enforce $\ge 9{,}000\,\mathrm{bp}$ closed-loop recovery with $0\,\mu\mathrm{g}$ untreated effluent.
+
+    \item \textbf{\texttt{Zeta} Fail-Open Door-Strike Safety Interlocks (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}):}
+    Every Layer 2 actuation envelope touching doorway hardware inside \texttt{R0} or \texttt{R1} spaces verifies two invariants from Section~\ref{subsec:ch3-zeta-xi-interlocks} before admitting a workflow: the physical brass rest latch remains strictly a digital infrastructure cut-off (not a lock), and door-strike actuators default to \texttt{FAIL\_OPEN} upon power loss, rejecting any lease or BPMN state transition requesting \texttt{FAIL\_LOCKED\_WITH\_ALT\_EGRESS} unless \texttt{r0IndependentMechanicalAltEgressVerified == true}.
+\end{enumerate}
 
 \subsection{Co-Located Enveloping Node Choreography Across Shared Domestic Partitions}
 \label{subsec:colocated-envelope-choreography}

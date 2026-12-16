@@ -116,8 +116,8 @@ co-parent recognized under Scenario Omicron). Automatically:
 To protect both children and caregivers in group Early Childhood Pods ($1\text{--}6\text{ years}$)
 without panoptic video feeds, \texttt{wf.delta.pod\_session\_watchdog} enforces the
 cryptographic \textbf{Two-Adult Rule} alongside age- and neurodivergent-weighted support ratios
-and strict non-invasive ambient envelopes. Under the \textbf{Ratified v3.2 Enveloping Node
-Hypervisor} (\texttt{D6}, \texttt{CCI-4}), the nursery's acoustic sleep shield ($\le 4{,}000\,\mathrm{cB}$
+and strict non-invasive ambient envelopes. Under the \textbf{Ratified v3.6 Zero-Float Closed-World
+Enveloping Node Hypervisor} (\texttt{D6}, \texttt{CCI-4}), the nursery's acoustic sleep shield ($\le 4{,}000\,\mathrm{cB}$
 / $40.0\,\mathrm{dBA}$ during quiet nap hours and $< 650\,\mathrm{cB}$ active play ceiling) and
 thermal comfort envelope ($T_{\mathrm{room\_mk}} \in [293{,}150,\, 297{,}150]$) are registered as
 a domain-blind \textbf{\texttt{EnvelopingBoundaryLeaseV50}} enforced by \texttt{col-execd} across
@@ -127,6 +127,28 @@ deliveries and donor human-milk bank requests route from \textit{The Pantry} len
 vectors with automatic HLC TTL expiry---stripping household DIDs via Layer 5 zero-knowledge
 membership proofs so neither nursing schedules nor weekend family detours ever generate persistent
 consumption telemetry.
+
+Furthermore, Wave C care transitions integrate cleanly with \textit{Waystation}
+(\texttt{shacl\_tau\_waystation\_v35.jsonld}) and the read-only \textit{Inner Eye} /
+\textit{Wellcraft} wellness firewall (\texttt{shacl\_chi\_wellcraft\_v36.jsonld}):
+\begin{itemize}
+    \item \textbf{\textit{Waystation} Care-Load Handoff (\texttt{JOIN\_PASSIVE} / \texttt{CLEAN\_DEPARTURE}):}
+    When a caregiver joins a household or pod in \texttt{JOIN\_PASSIVE} mode, \texttt{col-execd}
+    immediately extends \texttt{EnvelopingBoundaryLeaseV50} quiet/thermal protections and
+    $B_{\mathrm{baseline}}$ nutrition/laundry support without imposing Tier 3--5 guild duties. If a
+    steward initiates a voluntary \texttt{CLEAN\_DEPARTURE} (architecturally distinct from
+    dormancy), \texttt{col-execd} orchestrates care-load transfer across the pod alongside
+    uncommitted anti-cult exit liquidity ($\ge 1{,}500\,\mathrm{bp}$), $\le 48\,\mathrm{h}$
+    unilateral \texttt{col-kmsd} key rollover, and \texttt{Epsilon} migration-risk review with
+    \texttt{0} raw bytes persisted.
+    \item \textbf{Read-Only \textit{Inner Eye} Isolation (\texttt{0} Upward Coercion):}
+    Postpartum reflection, somatic journaling, and preventive pacing inside \textit{Inner Eye}
+    and \textit{Wellcraft} remain strictly $R_0$-local (\texttt{0} cloud telemetry bytes,
+    \texttt{innerEyeWriteBackToLowerLayersForbidden == true}). Neither \texttt{col-execd} nor
+    pod watchdogs can read personal reflections or convert wellness self-checks into coercive
+    task directives, while companion nutrition adjustments with Scenario \texttt{Gamma} operate
+    exclusively on $k \ge 5$ anonymous cohort aggregates.
+\end{itemize}
 
 \begin{invariant}[Non-Commensurability, Two-Adult \texttt{180 s} Escalation, and Enveloping Nursery Leases]
 \label{inv:delta-pod}
@@ -284,7 +306,11 @@ round-trip is ever required during an emergency exit. Shared capability handles 
 simultaneously so former household peers cannot infer the departing steward's refuge room,
 schedule, or lock challenges; optional Scenario Psi restorative mediation for personal
 belongings or co-parenting calendars occurs strictly afterward by voluntary consent
-\parencite{zehr1990}.
+\parencite{zehr1990}. If an exiting steward subsequently elects to leave the settlement cluster
+entirely, \texttt{col-execd} chains directly into Scenario \texttt{Tau}'s \textit{Waystation}
+\texttt{CLEAN\_DEPARTURE} workflow---releasing $\ge 1{,}500\,\mathrm{bp}$ exit liquidity,
+completing unilateral $\le 48\,\mathrm{h}$ key rollover, and handing off shared pod care loads
+with \texttt{0} upward coercion from read-only \textit{Inner Eye} journals.
 
 \subsection{Bilateral Socket Contracts (\texttt{l3\_l4.sock} and \texttt{l4\_l5.sock})}
 
@@ -486,33 +512,64 @@ Scenario Zeta orchestrates three concurrent tracks wrapped inside the building's
     Unconditional $R_0$ sanctuary seekers and Scenario Omicron Safe-Harbor exits check in
     with zero fees or identity checks; peered $R_2\dots R_5$ travelers lock BCC stays offset
     by verified \texttt{SkillOfferingBarterIntent} craft/harvest hours, rotating ephemeral
-    Layer 2 \texttt{ATECC608A} BLE/NFC deadbolt keys upon checkout and queuing rotational
+    Layer 2 \texttt{ATECC608A} BLE/NFC access tokens upon checkout and queuing rotational
     Hospitality Guild linen sanitization via anonymous claim handles (\texttt{anon\_handle\_*}).
     External Layer 7 eco-retreat bookings amortize legacy mortgages strictly up to $\Phi_t$
     before auto-freezing.
+    \item \textbf{Hospitality, Communal Kitchen Access, and \texttt{R0--R1} Lock Safety (\texttt{shacl\_zeta\_r0\_r1\_access\_v36.jsonld}):}
+    To prevent smart-lock entrapment, punitive lockouts, or domestic tidiness policing, every
+    Scenario Zeta dwelling and communal kitchen access point obeys the closed-world \texttt{v3.6}
+    \texttt{Zeta} physical access invariants:
+    \begin{itemize}
+        \item \emph{Sovereign Brass Mechanical Cut-Off:} Inside private $R_0$ sanctuaries, the
+        physical brass latch/deadbolt is strictly a \textbf{digital infrastructure cut-off}
+        (\texttt{r0BrassLatch\-IsDigitalInfra\-CutOffOnly == true})---100\% digitally disconnected
+        from Layer 2--5 relays so the human insider retains absolute physical override.
+        \item \emph{Mandatory \texttt{FAIL\_OPEN} Perimeter Default \& Suppression on Fault:}
+        Shared outer $R_1$ perimeter electric door-strikes and L2-coupled locks default strictly
+        to \texttt{FAIL\_OPEN} upon electric power loss; \texttt{FAIL\_LOCKED\_WITH\_ALT\_EGRESS}
+        is forbidden at DRC/runtime unless \texttt{r0IndependentMechanicalAltEgressVerified == true}
+        confirms an independent mechanical fire/emergency exit. Automatic locking is suppressed
+        whenever a sensor or threshold fault occurs
+        (\texttt{r0AutoLockSuppressedOnThresholdViolation == true}), preventing resident lockout
+        or entrapment, with optional ephemeral 2-occupant anti-captivity check-in
+        (\texttt{60..43{,}200 s} TTL) controlled by the occupant.
+        \item \emph{Zero-Surveillance $R_1$ Hospitality \& Pathogen-Only Sanitation:}
+        Occupied units enable peer $R_1$ casual guest access (\texttt{Beta} Wi-Fi and Zero-Drive
+        migration/wipe in $1\text{--}50\,\mathrm{ms}$) while banning fragmented ostensive door
+        monitors (\texttt{r1FragmentedOstensiveDoorMonitorsBanned == true}). Automated
+        sanitation triggers target \textbf{pathogens and toxins only}
+        (\texttt{sanitationScopePathogensAndToxinsOnly == true}), explicitly protecting human
+        messiness and banning behavioral or punitive tidiness lockouts
+        (\texttt{humanMessinessAllowed == true}, \texttt{tidinessPolicingBanned == true}).
+    \end{itemize}
     \item \textbf{Bathhouse DWHR \& Three-Stream Sanitation (\texttt{wf.zeta.three\_stream\_loop}):}
     Autonomously monitors copper Drain-Water Heat Recovery coils, constructed wetland
     residence times, yellowwater urine tanks, and negative-pressure biochar composting vaults.
 \end{enumerate}
 
-\subsection{DWHR, Kadlec Reed-Bed Timers, and Three-Stream Sanitation Sagas}
+\subsection{DWHR, Kadlec Reed-Bed Timers, Three-Stream Sanitation, and \texttt{R0--R1} Access Sagas}
 
-Every domestic bathroom and communal \textit{sento}/sauna bathhouse obeys strict fixed-point
-conservation across heat and all three effluent streams:
+Every domestic bathroom, access manifold, and communal \textit{sento}/sauna bathhouse obeys strict fixed-point
+conservation across heat, physical egress safety, and all three effluent streams:
 
-\begin{invariant}[Copper DWHR, Kadlec Wetland Residence, and Three-Stream Sanitation]
+\begin{invariant}[Copper DWHR, Kadlec Wetland Residence, Three-Stream Sanitation, and \texttt{Zeta} Access Safety]
 \label{inv:zeta-sanitation}
 Let $T_{\mathrm{cold\_mk}}$, $T_{\mathrm{preheat\_mk}}$, and $T_{\mathrm{drain\_mk}}$ denote
 counter-flow copper DWHR manifold temperatures; $V_{\mathrm{bed\_ml}}$ and $\epsilon_{\mathrm{por\_bp}}$
 the subsurface \textit{Typha}/\textit{Phragmites} wetland volume and porosity under greywater inflow
 $\dot{Q}_{\mathrm{in\_ml\_s}}$ \parencite{kadlec1996}; and $\Delta P_{\mathrm{vault\_pa}}$
 the biochar humanure carousel differential pressure:
+{\footnotesize
 \begin{align}
     &\text{(Zero Rent \& Privacy)} && \mathtt{Rent}_{\mathrm{uj}} = 0 \;\land\; N_{\mathrm{interior\_sensors}} = 0 \;\land\; V_{\mathrm{raw\_sewage\_ml}} = 0, \label{eq:zeta-rent}\\
+    &\text{(Access \& Egress Safety)} && \mathtt{BrassCutOffOnly} = 1 \;\land\; \bigl(\mathtt{PowerLoss} \implies \mathtt{FAIL\_OPEN} \lor \mathtt{AltMechEgress}\bigr), \label{eq:zeta-access}\\
+    &\text{(Pathogen-Only Trigger)} && \mathtt{AutoLockOnFault} = 0 \;\land\; \mathtt{SanitationScope} = \mathtt{PATHOGENS\_TOXINS\_ONLY}, \label{eq:zeta-pathogen}\\
     &\text{(Copper DWHR Gate)} && \eta_{\mathrm{DWHR\_bp}} = \left\lfloor \frac{(T_{\mathrm{preheat\_mk}} - T_{\mathrm{cold\_mk}}) \cdot 10{,}000}{T_{\mathrm{drain\_mk}} - T_{\mathrm{cold\_mk}}} \right\rfloor \ge 5500, \label{eq:zeta-dwhr}\\
     &\text{(Kadlec Wetland HRT)} && \tau_{\mathrm{HRT\_ms}} = \left\lfloor \frac{V_{\mathrm{bed\_ml}} \cdot \epsilon_{\mathrm{por\_bp}}}{\dot{Q}_{\mathrm{in\_ml\_s}} \cdot 10} \right\rfloor \ge 259{,}200{,}000\;\;(72\,\mathrm{h}), \label{eq:zeta-kadlec}\\
     &\text{(Struvite \& Pathogen)} && \eta_{\mathrm{NP\_to\_Mu\_bp}} \ge 9000 \;\land\; \Delta P_{\mathrm{vault\_pa}} \le -25 \;\land\; T_{\mathrm{compost\_mk}} \ge 333{,}150\;\text{for } 7\,\mathrm{d}. \label{eq:zeta-mu}
 \end{align}
+}
 \end{invariant}
 
 In Stream 1 (\textit{Greywater}), biocompatible potassium-soap wash water passes through lint
@@ -565,13 +622,13 @@ all four Wave C scenarios.
 \midrule
 \textbf{Wave C Active Workflows} & $12\text{--}22$ instances ($1\text{--}4$ tokens/tick; $85\%$ autonomic) & $25\text{--}55$ instances ($3\text{--}9$ tokens/tick; $86\%$ autonomic) & $65\text{--}165$ instances ($9\text{--}28$ tokens/tick; $88\%$ autonomic) & $240\text{--}680+$ instances ($28\text{--}95$ tokens/tick; $89\%$ autonomic) \\
 \addlinespace[3pt]
-\textbf{\texttt{Delta} Perinatal \& Pods} & Living-room care pod (Two-Adult $180\,\mathrm{s}$ rule, $\le 4000\,\mathrm{cB}$ lease); 90d cocoon & Rotational block pods ($\sum w_i \le 40\mathrm{k}\cdot N$); e-trike diaper loop; gear library & Co-located nursery annex; $\ge 358{,}150\,\mathrm{mK}$ diaper autoclave; midwifery room & Birthing Sanctuary pool; Holder donor-milk bank; \texttt{Phi}/\texttt{Eta} forest school \\
+\textbf{\texttt{Delta} Perinatal \& Pods} & Living-room care pod (Two-Adult $180\,\mathrm{s}$ rule, $\le 4000\,\mathrm{cB}$ lease); 90d cocoon; \textit{Waystation}/\textit{Inner Eye} & Rotational block pods ($\sum w_i \le 40\mathrm{k}\cdot N$); e-trike diaper loop; gear library & Co-located nursery annex; $\ge 358{,}150\,\mathrm{mK}$ diaper autoclave; midwifery room & Birthing Sanctuary pool; Holder donor-milk bank; \texttt{Phi}/\texttt{Eta} forest school \\
 \addlinespace[3pt]
 \textbf{\texttt{Omicron} Kinship \& Exit} & $R_0/R_1$ chosen-family circle; $N=1\text{--}N\ge 2$ house envelope; $<500\,\mathrm{ms}$ refuge & Multi-lot $N$-ary covenants; $100\%$ co-parent parity; zero-stigma shift swaps & Demountable \texttt{STC >= 55} multi-primary courtyard suites; assayed apothecary & Pluralistic longhouses \& cottages; woodland Refusal sanctuaries; full CLT armor \\
 \addlinespace[3pt]
 \textbf{\texttt{Kappa} Guild Mastery} & Garage bench; Pillar II Tier-0/1 Co-Claim ($R_2(0)=0, B=1$); Stage II retrofits & Cross-lot 3-of-3 anti-nepotism capstones; Traveling Master clinics; \texttt{BBS+} VCs & Accredited Guild Hall; 501(c)(3) surplus lathes; state Journeyman license bridge & Bioregional Guild Polytechnic; high-hazard simulation dome; \textit{Wanderjahre} mesh \\
 \addlinespace[3pt]
-\textbf{\texttt{Zeta} Shelter \& Loops} & 6-room co-living house + ADU (\texttt{EnvelopingBoundaryLeaseV50}); copper DWHR ($\ge 5500\,\mathrm{bp}$) & Fence-removed shared yards; Kadlec greywater reed-bed; urine $\to$ \texttt{Mu} struvite & Limited-equity co-housing + eco-hostel ($\Phi_t$ mortgage paydown); \textit{sento} sauna & 100\% rent-free CLT eco-village; 3-stream sanitation ($0\,\mathrm{mL}$ raw sewage) \\
+\textbf{\texttt{Zeta} Shelter \& Loops} & 6-room co-living house + ADU (\texttt{EnvelopingBoundaryLeaseV50}); brass cut-off, \texttt{FAIL\_OPEN}, DWHR ($\ge 5500\,\mathrm{bp}$) & Fence-removed shared yards; Kadlec greywater reed-bed; urine $\to$ \texttt{Mu} struvite & Limited-equity co-housing + eco-hostel ($\Phi_t$ paydown); pathogen-only triggers; \textit{sento} sauna & 100\% rent-free CLT eco-village; 3-stream sanitation ($0\,\mathrm{mL}$ raw sewage) \\
 \bottomrule
 \end{tabular}%
 }
