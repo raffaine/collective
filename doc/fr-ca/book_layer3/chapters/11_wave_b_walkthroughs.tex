@@ -1,0 +1,96 @@
+\chapter{Vague B dans le Grand Livre : Foyer, fabrication et transit à cinq artères (\texttt{Gamma}, \texttt{Alpha}, \texttt{Bêta})}
+\label{ch:wave-b-walkthroughs}
+
+\epigraph{Lorsqu'une boulangerie de ruelle verte cuit au rythme silencieux du garde-manger sans pister l'agenda d'un seul voisin, qu'un atelier adapte des machines récupérées sur Kijiji à travers l'Établi-Circuit, Powerbench et Cellbench, et qu'un maillage de triporteurs cloutés compense personnes, biens, électricité, eau et données par Xénia sans fuiter de charges privées, la Couche~3 transforme l'abondance locale en physique quotidienne.}{---Synthèse du Conseil de l'Horizon \texttt{v3.6}, Vague B (Stade~1B)}
+
+\section{Vue d'ensemble de la Vague B (Stade de maturité 1B : Métabolisme maillé de voisinage)}
+\label{sec:ch11-overview}
+
+La \textbf{Vague~B (Stade~1B : Métabolisme maillé de voisinage)} étend le grand livre souverain d'une maisonnée initiale à une grappe de $5\text{--}12$ lots de ruelle verte ($R_1$), couvrant la cuisine collective (\texttt{SCN-GAMMA-KITCHEN}), l'atelier solaire et la réfection électrochimique (\texttt{SCN-ALPHA-FAB}), ainsi que le fret cinétique à cinq artères et l'entraide transfrontalière (\texttt{SCN-BETA-TRANSIT}).
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de liaison du Grand Livre (\texttt{col-storaged}) \texttt{v3.6} pour la Vague~B (Stade~1B)}
+\label{tab:ch11-wave-b-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Identifiant et slug} & \textbf{Régime $N_s$ et $V_i(t)$} & \textbf{Lentilles de Couche~6 actives} & \textbf{Bail de frontière du N\oe{}ud Enveloppant} & \textbf{Inscriptions de Couche~3 et invariants \texttt{v3.6}} \\
+\midrule
+\textbf{\texttt{SCN-GAMMA-KITCHEN}} (\texttt{gamma\_kitchen}) & $N_s = 5$ boulangers $\neq N_p = 500$ convives (85/15) & \textit{Le Garde-Manger} + \textit{Boulangerie} + \textit{Mieux-Vivre} + \textit{Établi Chimique} & Enveloppe foyer ruelle : \texttt{6800 cB}, \texttt{6,000,000 mW}, \texttt{+4500 mK} & \texttt{AnonymousAppetiteLeaseV50} ($k \ge 5$, TTL escapade) ; \textit{Mieux-Vivre} $0$ réécriture ; garde trophique priorité-alimentation ; \texttt{GN 1/1} ; rétrofit PID. \\
+\textbf{\texttt{SCN-ALPHA-FAB}} (\texttt{alpha\_fabrication}) & $N_s = 1 \to 6$ machinistes ; échelle Pilier~II & \textit{L'Atelier} + \textit{Établi-Circuit} + \textit{Powerbench} + \textit{Cellbench} & Enveloppe baie industrielle : \texttt{8500/5000 cB}, \texttt{4,500,000 mW} & \texttt{WorkshopDurableToolTwinV50} ; \texttt{ProofOfStewardshipRetrofitRecordV50} ; DAG \texttt{PROV-O}/SOH \textit{Cellbench} ; $\lambda_{\mathrm{ERC}}$ \texttt{M6}/\texttt{M8}. \\
+\textbf{\texttt{SCN-BETA-TRANSIT}} (\texttt{beta\_transit}) & $N_s = 6 \to 25$ coursiers/mécanos ($N \gg 2$) & \textit{L'Atelier} + \textit{Appétit transit} + \textit{Xénia} & Enveloppe rue et dépôt : \texttt{8200 cB}, artère \texttt{mW}, bordure \texttt{mm} & \texttt{PairwiseBccChannel} \& HTLC sur les 5 artères \textit{Xénia} (PI $\to$ C7) ; bacs \texttt{ISO 600x400 mm} ; BMS RISC-V ouvert Stade~II. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scénario Gamma (\texttt{SCN-GAMMA-KITCHEN}) : Boulangerie à double boucle, confidentialité \textit{Mieux-Vivre} et garde trophique priorité-alimentation}
+\label{sec:ch11-gamma}
+
+Le \texttt{Scénario Gamma} unit cinq invariants de Couche~3 au sein du foyer communautaire et de la boulangerie de ruelle verte ($N_s = 5$ boulangères et boulangers actifs desservant $N_p = 500$ voisins dans la lignée du \textbf{RCCQ} et de la traçabilité non marchande conforme au \textbf{\texttt{MAPAQ}})~:
+\begin{enumerate}
+    \item \textbf{Demande à double boucle et escapades spontanées de fin de semaine :} Les lentilles \textit{Le Garde-Manger} émettent des baux \texttt{AnonymousAppetiteLeaseV50} de 64~octets dépouillés par preuve ZK. Lorsque vingt voisins filent spontanément le vendredi vers les \textbf{Laurentides} ou les \textbf{Cantons-de-l'Est}, leurs prélèvements L2 se mettent en pause et les baux expirent à \texttt{expiry\_hlc\_ms}. À 02~h~00, \texttt{AggregateActiveBakeryDemandV50()} ne planifie que la masse active ($8\,500\,\mathrm{bp}$ / $85\,\%$ pain croûté au levain et soupe aux pois jaunes québécoise) plus les $1\,500\,\mathrm{bp}$ ($15\,\%$) de \textit{montage} culinaire de Dr\_Sofia --- zéro gaspillage et zéro notification importune.
+    \item \textbf{\textit{Mieux-Vivre} (\texttt{/l6/chi/wellcraft}) Cohorte $k \ge 5$ \& zéro réécriture :} L'agrégation nutritionnelle impose une $k$-anonymisation $k \ge 5$ sur les baux aveuglés ($0\,\mathrm{o}$ de renseignements personnels, $0\,\mathrm{o}$ d'objets connectés infonuagiques), interdisant toute réécriture vers les Couches~3--5.
+    \item \textbf{Garde trophique priorité-alimentation (\textit{Établi Chimique}) :} La Couche~3 impose une hiérarchie trophique stricte garantissant que la biomasse arable, la fermentation et l'exergie thermique servent l'alimentation humaine avant tout intrant chimique industriel.
+    \item \textbf{Pasteurisation Bigelow $F_0$ et chaîne du froid d'Arrhenius :} L'intégrale de létalité de la soupe aux pois ($T \ge 347\,150\,\mathrm{mK}$ sur $\ge 120\,000\,\mathrm{ms}$) et le caveau réfrigéré (\texttt{PantryPerishableBatchV50} à $275\,150\text{--}277\,150\,\mathrm{mK}$) s'exécutent sans virgule flottante.
+    \item \textbf{Convergence \texttt{GN 1/1} et rétrofit PID de four Stade~II :} Les \textbf{bacs GN~1/1 ($530 \times 325\,\mathrm{mm}$)} en inox $316$ réduisent le $\lambda_{\mathrm{ERC}}$ de $76\times$ (Tableau~\ref{tab:ch2-erc-comparison}), et l'installation d'une carte PID ouverte STM32/MAX31856 sur un four de boulangerie récupéré frappe un \texttt{ProofOfStewardshipRetrofitRecordV50}.
+\end{enumerate}
+
+\section{Scénario Alpha (\texttt{SCN-ALPHA-FAB}) : La triade de \textit{L'Atelier} (\textit{Établi-Circuit}, \textit{Powerbench}, \textit{Cellbench})}
+\label{sec:ch11-alpha}
+
+Dans l'atelier alimenté au micro-réseau ($N_s = 1 \to 6$ machinistes sous enveloppe industrielle $8\,500\,\mathrm{cB}$ jour / $5\,000\,\mathrm{cB}$ nuit et $4\,500\,000\,\mathrm{mW}$), \texttt{col-storaged} suit des jumeaux \texttt{WorkshopDurableToolTwinV50} indépendants du calendrier, et la Couche~4 résout les procédés manquants via substitution métrique \textbf{ISO \texttt{M6} (\textit{La Règle d'une seule clé})}. En \texttt{v3.6}, le \texttt{Scénario Alpha} comble le chaînon manquant électrique et électrochimique par trois lentilles dédiées appuyées en Couche~3~:
+\begin{itemize}
+    \item \textbf{\textit{Établi-Circuit} (\texttt{/l6/alpha/circuitbench} / \texttt{/l6/kappa/circuitbench}) :} Conception ouverte de PCB, verrouillage d'extraction des fumées de brasage, récupération de cartes (\texttt{Mu}) et diagnostics sans DRM.
+    \item \textbf{\textit{Powerbench} (\texttt{/l6/alpha/powerbench} / \texttt{/l6/delta/powerbench}) :} Électrotechnique lourde --- rebobinage de moteurs, transformateurs, appareillage électrique, onduleurs et groupes motopropulseurs pour le \texttt{Scénario Bêta}.
+    \item \textbf{\textit{Cellbench} (\texttt{/l6/alpha/cellbench}) :} Classement des cellules de seconde vie $\mathrm{LiFePO}_4$ (avec verrouillage de charge $\le 0\,^\circ\mathrm{C}$ en hiver québécois) et Sodium-ion, validation BMS, confinement d'emballement thermique et lignage \texttt{PROV-O}/CID d'état de santé (\texttt{SOH}) dans \texttt{col-storaged}.
+\end{itemize}
+
+\section{Scénario Bêta (\texttt{SCN-BETA-TRANSIT}) : Compensation \textit{Xénia} à cinq artères et bacs Euro ISO}
+\label{sec:ch11-beta}
+
+Le \texttt{Scénario Bêta} coordonne les triporteurs cargo électriques à \textbf{pneus cloutés} sur la glace noire montréalaise ($N_s = 6 \to 25$, où $N_s > R_{\max} + 2$). Les marchandises voyagent en \textbf{bacs Euro ISO $600 \times 400\,\mathrm{mm}$} (accueillant deux bacs GN~1/1 côte à côte), tandis que le remplacement des batteries CAN verrouillées par des BMS ouverts RISC-V triés sous \textit{Cellbench} (et raccordés entre le secteur \texttt{Hydro-Québec} $120/240\,\mathrm{V}$ et le bus souverain $48\,\mathrm{V}$~CC) frappe de la Preuve de gardiennage de Stade~II.
+
+Sous \texttt{v3.6} \textbf{\textit{Xénia}} (\texttt{/l6/beta/xenia}, \texttt{shacl\_beta\_xenia\_v36.jsonld}), la compensation inter-n\oe{}uds par \texttt{PairwiseBccChannel} et HTLC couvre \textbf{toutes les cinq artères} à travers \textit{Horizons: Towns} ($R_3$--$R_4$) et \textit{Horizons: Earth} ($R_5$--$R_6$)~: \textbf{personnes, biens, électricité, eau et données}. Dès que la cinquième artère (\textit{données}) rencontre un droit d'auteur ou un entiercement de PI de Couche~7, \texttt{col-storaged} met ce déclencheur en quarantaine vers les passerelles juridiques de Couche~7 sans stocker de charge restreinte dans les CRDT internes.
+
+\begin{lstlisting}[language=C++,caption={Vérification Vague B : garde trophique priorité-alimentation \texttt{Gamma} et admission HTLC \textit{Xénia} à cinq artères avec quarantaine PI dans \texttt{col-storaged}.},label={lst:ch11-wave-b-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_b {
+
+enum class XeniaArteryKind : uint8_t {
+    kPeople      = 0,
+    kThings      = 1,
+    kElectricity = 2,
+    kWater       = 3,
+    kData        = 4
+};
+
+[[nodiscard]] constexpr bool ValidateGammaFoodFirstTrophicGuardV36(
+    int64_t food_sovereignty_reserve_mg,
+    int64_t required_human_caloric_floor_mg,
+    int64_t requested_industrial_feedstock_mg) noexcept {
+    if (requested_industrial_feedstock_mg < 0 || required_human_caloric_floor_mg < 0) {
+        return false;
+    }
+    // Garde trophique priorite-alimentation : detournement industriel uniquement au-dessus du plancher alimentaire
+    return (food_sovereignty_reserve_mg - requested_industrial_feedstock_mg) >=
+           required_human_caloric_floor_mg;
+}
+
+[[nodiscard]] constexpr bool AdmitXeniaArteryLedgerEntryV36(
+    XeniaArteryKind artery,
+    bool triggers_l7_copyright_escrow,
+    bool routed_to_l7_bridge) noexcept {
+    if (artery == XeniaArteryKind::kData && triggers_l7_copyright_escrow) {
+        // Ne jamais fuiter de donnees restreintes par PI/droit d'auteur L7 dans les CRDT L3 internes
+        return routed_to_l7_bridge == false ? false : false;
+    }
+    return true;
+}
+
+} // namespace collective::l3::wave_b
+\end{lstlisting}

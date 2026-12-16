@@ -8,7 +8,7 @@
 
 Dans les organisations autonomes décentralisées (DAO) à vote par jetons de Couche~7 et les plateformes de productivité ludifiées, le poids de gouvernance peut soit s'acheter directement sur des marchés secondaires, soit se «~fermer~» artificiellement en inondant le dépôt de micro-validations triviales, en ouvrant des billets synthétiques ou en exécutant des tâches auto-assignées sans utilité réelle. Qui plus est, les premières ébauches d'octobre~2026 de la Couche~3 avaient erronément proposé une «~preuve cryptographique de travail~» qui échantillonnait des capteurs de courant à effet Hall sur les outils et des centrales inertielles (IMU) afin de frapper des jetons de valeur proportionnels à l'effort physique du travailleur --- une architecture de surveillance panoptique du travail à la pièce absolument intolérable, abolie de façon permanente par le Conseil.
 
-Dans la version~v3.2 de La Pile Souveraine, la Couche~3 (\texttt{col-storaged}) ne surveille jamais les corps humains et ne frappe jamais de jetons circulants. À la place, lorsqu'un membre actif $i \in \mathcal{M}_{\mathrm{node}}$ ($N_s$) d'un n\oe{}ud de Couche~5 mène à bien un flux opérationnel, la Couche~3 vérifie le résultat physique et émet une \textbf{incrémentation attestée cryptographiquement de Preuve de gardiennage ($\Delta R_{i,\mathrm{bp}} > 0$)} à travers \texttt{l3\_l4.sock} $\to$ \texttt{l4\_l5.sock} vers \texttt{col-kmsd}.
+Dans la version~\texttt{v3.6} de La Pile Souveraine, la Couche~3 (\texttt{col-storaged}) ne surveille jamais les corps humains, ne frappe jamais de jetons circulants et interdit toute réécriture ou émission de \texttt{PoTW} sur les lentilles de mieux-être, de soins ou de joie créative. À la place, lorsqu'un membre actif $i \in \mathcal{M}_{\mathrm{node}}$ ($N_s$) d'un n\oe{}ud de Couche~5 mène à bien un flux opérationnel, la Couche~3 vérifie le résultat physique et émet une \textbf{incrémentation attestée cryptographiquement de Preuve de gardiennage ($\Delta R_{i,\mathrm{bp}} > 0$)} à travers \texttt{l3\_l4.sock} $\to$ \texttt{l4\_l5.sock} vers \texttt{col-kmsd}.
 
 \begin{invariant}[La conjonction de gardiennage anti-fermage à trois voies (\texttt{D3}, \texttt{CCI-2})]
 \label{inv:ch5-anti-farming}
@@ -39,6 +39,12 @@ L'allocation des ressources dans \texttt{col-storaged} obéit à la hiérarchie 
 F_{\mathrm{eco}}\;(\text{Plancher écologique}) \;\succ\; B_{\mathrm{baseline}}\;(\text{Survie \& soins inconditionnels}) \;\succ\; \text{Entraide fédérée} \;\succ\; \text{Discrétionnaire local} \;\succ\; \text{Exportation } \Phi_t
 \label{eq:ch5-lexicographic-hierarchy}
 \end{equation}
+De même, la Couche~3 garantit zéro émission de \texttt{PoTW} et zéro réécriture sur \textit{Mieux-Vivre}, \textit{L'Œil Intérieur} (\texttt{Tau}), \textit{Joie de Créer} (\texttt{Lambda}/\texttt{Pi}) et l'assainissement domestique exclusivement pathogène de \texttt{Zêta}.
+
+\subsection{Calibrage de viabilité économique au Jour~0 (\texttt{RT-ECON-03}) et Garde de genèse Epsilon}
+\label{subsec:ch5-seed-kit-calibration}
+
+Pour déjouer la barrière d'entrée ploutocratique (\texttt{RT-ECON-03} : «~seuls de riches propriétaires fonciers peuvent amorcer un nœud~»), la référence \texttt{v3.6} calibre la viabilité du grand livre au Jour~0 sur la \textbf{Trousse de démarrage zéro-terre de 5 amis}~: cinq voisins mettant en commun moins de $500~\$$ au total ($< 100~\$$ chacun, $0$ capital foncier, nœud domestique de $12\,\mathrm{W}$) atteignent une utilité nette positive dès le premier mois à travers les \texttt{12/12} biomes grâce aux achats groupés et aux économies de réparation de Stade~II avant d'évoluer vers une ancre d'établissement mature de Stade~2/3 (grappe 2U \texttt{3$\times$ RK3588}). Simultanément, la comptabilité de frontière C3/C5 applique la \textbf{Garde de genèse Epsilon ($\epsilon = 10\,\mathrm{bp}$)} pour protéger les anneaux naissants du Jour~0 contre l'attrition d'arrondi prématurée ou la capture.
 
 \section{Surestarie physique sur l'exergie stockée contre entropie réputationnelle ($\lambda$) en équilibre dormant}
 \label{sec:ch5-demurrage-and-entropy}

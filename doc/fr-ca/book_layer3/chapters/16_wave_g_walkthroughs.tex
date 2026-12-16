@@ -1,0 +1,113 @@
+\chapter{Vague G dans le Grand Livre : Justice transformatrice, défense de carapace et découplage terminal (\texttt{Psi}, \texttt{Rhô}, \texttt{Oméga})}
+\label{ch:wave-g-walkthroughs}
+
+\epigraph{L'ingénierie honnête ne promet jamais un risque résiduel nul : le logiciel et les pactes civiques n'arrêtent ni un raid armé ni un séisme de magnitude neuf. À la place, la Voie de Paix réduit les prétextes d'affrontement, Rhô préserve la compensation sûre sous partition et stress byzantin sans jamais confisquer les planchers de survie, et Oméga garantit une réserve de sortie libre de quinze pour cent afin qu'aucune collectivité ne se referme jamais en piège.}{---Synthèse du Conseil de l'Horizon \texttt{v3.6}, Vague G (Stade~3 : Justice, immunité \& découplage)}
+
+\section{Vue d'ensemble de la Vague G (Stade de maturité 3 : Jurisprudence, réduction des méfaits à deux axes et découplage)}
+\label{sec:ch16-overview}
+
+La \textbf{Vague~G} clôt le cycle en sept vagues avec trois scénarios culminants~: \texttt{SCN-PSI-MEDIATION}, \texttt{SCN-RHO-ADVERSARIAL} et \texttt{SCN-OMEGA-DECOUPLING}. Isoler la Vague~G de la Vague~F met au premier plan la comptabilité de restitution, l'isolation byzantine sûre sous partition, l'étalonnage de la \textbf{Doctrine de réduction des méfaits à deux axes} (\texttt{8\,831 bp} de couverture moyenne conservatrice / \texttt{1\,169 bp} de risque résiduel honnête sur \texttt{24/24} vecteurs Red-Team), la purge complète des symboles fiduciaires en Couche~3 et la réserve de sortie anti-secte $\ge 1\,500\,\mathrm{bp}$.
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de liaison du Grand Livre (\texttt{col-storaged}) \texttt{v3.6} pour la Vague~G (Stade~3)}
+\label{tab:ch16-wave-g-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Identifiant et slug} & \textbf{Régime $N_s$ et $V_i(t)$} & \textbf{Lentilles de Couche~6 actives} & \textbf{Bail de frontière du N\oe{}ud Enveloppant} & \textbf{Inscriptions de Couche~3 et invariants \texttt{v3.6}} \\
+\midrule
+\textbf{\texttt{SCN-PSI-MEDIATION}} (\texttt{psi\_mediation}) & $N_s = 3 \to 25$ gardiens en justice transformatrice & \textit{N\oe{}ud Enveloppant} + \textit{Voie de Paix} & Enveloppe médiation (\texttt{4800 cB} ; \texttt{PRD} / \textit{Équijustice}) & Précédents Voie lente (\texttt{compiled\_precedent\_rule\_id}) ; non-blocus \& scission entière pacifique sous \textit{Voie de Paix}. \\
+\textbf{\texttt{SCN-RHO-ADVERSARIAL}} (\texttt{rho\_adversarial}) & N\oe{}ud complet sous stress byzantin Red-Team & \textit{Studio Forge} + \textit{Enveloppe} + \textit{Voie de Paix} & Enveloppe quarantaine (diode \texttt{VLAN 40} ; \texttt{Loi 25} / \texttt{Loi 101}) & $B=1$ déjoue le détournement dormant ; \texttt{BCC} sûrs sous partition ; Quarantaine passive ; \texttt{24/24} Red-Team \textbf{Réduction des méfaits à deux axes}. \\
+\textbf{\texttt{SCN-OMEGA-DECOUPLING}} (\texttt{omega\_decoupling}) & Fédération multi-échelle ($N=1 \leftrightarrow N=2 \leftrightarrow N \gg 2$) & Les \texttt{17+} Lentilles + Phare \textit{Voie de Paix} & Enveloppe fractale 3 niveaux (\textit{Salle $\to$ Ruelle $\to$ Bassin}) & Stade~III ouvert ; purge totale des devises C3 ; \texttt{FUS} (\texttt{art. 1270 C.c.Q.}) + \texttt{REQ} ; réserve de sortie $\ge 1\,500\,\mathrm{bp}$ ; \textbf{Zéro-Stat}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scénario Psi (\texttt{SCN-PSI-MEDIATION}) : Précédents de Voie lente et scission non-blocus sous \textit{Voie de Paix}}
+\label{sec:ch16-psi}
+
+Lorsqu'un frottement interpersonnel ou de frontière échappe aux règles rapides, des gardiennes facilitent une délibération de Voie lente ancrée au Québec dans les \textbf{PRD (\texttt{art.~605--655 C.p.c.})} et \textbf{\textit{Équijustice}}---avec sortie sécuritaire unilatérale en $< 500\,\mathrm{ms}$ (\texttt{art.~1974.1 C.c.Q.})---et notariée dans \texttt{col-storaged} (\texttt{compiled\_precedent\_rule\_id}) sans enregistrement audio.
+
+Sous \texttt{v3.6} \textbf{\textit{Voie de Paix}} (\texttt{/l6/psi/peaceway}, \texttt{shacl\_psi\_peaceway\_v36.jsonld}), le \texttt{Scénario Psi} ajoute deux invariants inter-n\oe{}uds~:
+\begin{enumerate}
+    \item \textbf{Non-blocus \& fission entière pacifique :} En cas d'impasse structurelle irréconciliable entre deux sous-n\oe{}uds, \texttt{col-storaged} exécute un partage entier au prorata des marges \texttt{PairwiseBccChannel} et des fragments locaux ($\mathcal{S}_{\mathrm{local}}$), proscrivant blocus économique, rétention de $B_{\mathrm{baseline}}$ ou violence mimétique (\texttt{mimeticViolencePremiseRejected == true}).
+    \item \textbf{Grand livre matériel réparateur :} Les calendriers de réparation se soldent en matières (\texttt{mg}, \texttt{uJ}) ou en heures volontaires, jamais en intérêts punitifs.
+\end{enumerate}
+
+\section{Scénario Rhô (\texttt{SCN-RHO-ADVERSARIAL}) : \texttt{BCC} sûrs sous partition et doctrine de réduction des méfaits à deux axes}
+\label{sec:ch16-rho}
+
+Le \texttt{Scénario Rhô} éprouve \texttt{col-storaged} contre les suites de chaos déterministes de \texttt{col-adversaryd} (conformité \textbf{\texttt{Loi 25}} et \textbf{\texttt{Loi 101 / Loi 96}})~:
+\begin{itemize}
+    \item \texttt{InjectDormantNodeCaptureAttempt()} démontre via \texttt{VerifyDormantNodeAntiHijackImmunityV50()} que $B = 10\,000\,\mathrm{bp}$ empêche la capture par mainteneur unique~;
+    \item \texttt{InjectBurstPipeAcousticPreemption()} vérifie la préemption rapide en $< 5\,\mathrm{ms}$ pour aspirateur à eau~;
+    \item \texttt{InjectScavengedL7BlindMidBatchFault()} vérifie la Quarantaine passive et la cascade à 3 niveaux sans confiscation~;
+    \item L'isolation par \texttt{PairwiseBccChannel} sûr sous partition (diode \texttt{VLAN 40}, $0$ DID entre n\oe{}uds, plafond d'exposition banque unique $\le 3\,300\,\mathrm{bp}$, bascule $\le 60\,\mathrm{s}$) bloque toute contagion externe (bouclier \textit{Voie de Paix}).
+\end{itemize}
+
+Surtout, \texttt{v3.6} calibre le \texttt{Scénario Rhô} à travers les \textbf{24/24 vecteurs Red-Team} (\texttt{98/98} tests exécutables) avec une couverture moyenne conservatrice de \textbf{$8\,831\,\mathrm{bp}$ ($88{,}31\,\%$)} et un risque résiduel moyen honnête de \textbf{$1\,169\,\mathrm{bp}$ ($11{,}69\,\%$)}, encadré par un strict \textbf{plancher anti-utopique ($\ge 500\,\mathrm{bp}$ résiduel par vecteur ; $\ge 2\,000\,\mathrm{bp}$ sur \texttt{RT-SOC-03})}. Sous la \textbf{Doctrine réaliste de réduction des méfaits à deux axes}, la Couche~3 reconnaît les limites irréductibles --- interventions armées (\texttt{RT-SOC-03} : $2\,100\,\mathrm{bp}$), détentions étatiques aux frontières (\texttt{RT-LEG-03} : $1\,900\,\mathrm{bp}$) et mégacatastrophes séculaires (\texttt{RT-TECH-05} : $1\,450\,\mathrm{bp}$) --- en agissant sur (a) la baisse de $P(\mathrm{incident})$ par l'inexistence des données et (b) le plafonnement de $\mathrm{Impact} \mid \mathrm{incident}$ par la dispersion locale et l'isolation zéro contagion.
+
+\section{Scénario Oméga (\texttt{SCN-OMEGA-DECOUPLING}) : Purge des devises en C3, réserve de sortie $\ge 1\,500\,\mathrm{bp}$ et phare planétaire}
+\label{sec:ch16-omega}
+
+Le \texttt{Scénario Oméga} achève le basculement vers une \textbf{Flotte native ouverte 100\,\% Stade~III} reliée par l'Hyperviseur fractal à 3 niveaux (\textit{Salle $\to$ Ruelle $\to$ Bassin versant}). En Couche~3, le découplage terminal impose trois invariants~:
+\begin{enumerate}
+    \item \textbf{Purge intégrale des symboles fiduciaires en Couche~3 :} Aucun code monétaire (\texttt{USD}, \texttt{BRL}, \texttt{CAD}, \texttt{EUR}) ni cours de change ne figure dans \texttt{col-storaged}~; toute dotation fiscale résiduelle ($40\times$ les taxes municipales via \textbf{\texttt{FUS} perpétuelle (\texttt{art.~1270 C.c.Q.})} et dissolution volontaire \texttt{art.~181} au \textbf{\texttt{REQ}} démontant \textit{Le Cintre de Bois}) est cantonnée dans la carapace de Couche~7.
+    \item \textbf{Réserve de sortie anti-secte $\ge 1\,500\,\mathrm{bp}$ :} À l'instar de \textit{Passerelle} (\texttt{/l6/tau/waystation}), \texttt{col-storaged} garde au moins $1\,500\,\mathrm{bp}$ ($15{,}00\,\%$) de marge portable non engagée afin que chaque membre puisse partir librement sans pénalité.
+    \item \textbf{Continuité du Phare planétaire \textit{Voie de Paix} :} Les plans ouverts vérifiés, lignées \texttt{PROV-O} et trousses de démarrage restent répliqués sur \texttt{R6}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Vérification Vague G : immunité contre détournement de n\oe{}ud dormant (\texttt{SCN-RHO}) et plancher de sortie $\ge 1\,500\,\mathrm{bp}$ dans \texttt{Oméga} (\texttt{col-storaged}).},label={lst:ch16-wave-g-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_g {
+
+/**
+ * @brief Verifie qu'un acteur opportuniste accumulant Delta R_attacker sur un noeud dormant
+ * (ou les N_s membres ont decroit vers R_j(t) == 0) ne peut capter >= supermajority_bp
+ * grace au Plancher civique universel non decroissant B = 10 000 bp (D2, D3, CCI-2).
+ */
+[[nodiscard]] constexpr bool VerifyDormantNodeAntiHijackImmunityV50(
+    uint32_t active_node_members_ns,
+    int64_t  attacker_delta_r_bp,
+    int64_t  constitutional_supermajority_bp = 6'667) noexcept {
+    if (active_node_members_ns == 0 || attacker_delta_r_bp < 0) {
+        return false;
+    }
+    constexpr int64_t kCivicBaselineBp = 10'000;
+    const int64_t attacker_voice_bp = kCivicBaselineBp + attacker_delta_r_bp;
+    const int64_t total_pool_voice_bp =
+        (static_cast<int64_t>(active_node_members_ns) * kCivicBaselineBp) + attacker_delta_r_bp;
+
+    const int64_t attacker_share_bp = (attacker_voice_bp * 10'000LL) / total_pool_voice_bp;
+    return attacker_share_bp < constitutional_supermajority_bp;
+}
+
+/**
+ * @brief Applique le plancher anti-secte >= 1 500 bp de liquidite de sortie (Passerelle/Omega)
+ * et verifie l'absence totale de symboles fiduciaires en Couche 3 (v3.6).
+ */
+[[nodiscard]] constexpr bool VerifyOmegaExitReserveFloorV36(
+    int64_t total_portable_reserve_uj,
+    int64_t uncommitted_exit_liquidity_uj,
+    bool    internal_l3_fiat_symbol_present) noexcept {
+    if (internal_l3_fiat_symbol_present || total_portable_reserve_uj <= 0 ||
+        uncommitted_exit_liquidity_uj < 0) {
+        return false;
+    }
+    const int64_t exit_ratio_bp =
+        (uncommitted_exit_liquidity_uj * 10'000LL) / total_portable_reserve_uj;
+    return exit_ratio_bp >= 1'500LL;
+}
+
+static_assert(VerifyDormantNodeAntiHijackImmunityV50(10, 5'000) == true,
+              "10-member dormant node must block single-maintainer hijack (14.28% < 66.67%).");
+static_assert(VerifyOmegaExitReserveFloorV36(100'000'000LL, 15'000'000LL, false) == true,
+              "15% uncommitted exit reserve with zero fiat symbols satisfies v3.6 Omega floor.");
+
+} // namespace collective::l3::wave_g
+\end{lstlisting}

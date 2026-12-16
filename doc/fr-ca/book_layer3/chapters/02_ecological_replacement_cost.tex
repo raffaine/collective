@@ -100,6 +100,17 @@ Plutôt que d'autoriser les prélèvements jusqu'à $10\,000\,\mathrm{bp}$, le N
 \end{equation}
 À faible utilisation de récolte ($U_{\mathrm{bp}} = 2\,000\,\mathrm{bp}$), le multiplicateur reste proche de l'unité ($\approx 1{,}07\times$). Lorsque le prélèvement s'approche du plafond de réserve écologique ($U_{\mathrm{bp}} \to 7\,450\,\mathrm{bp}$), $\lambda_{\mathrm{ERC}}^{\mathrm{living}}$ bondit d'un facteur $75\times$, amenant automatiquement le solveur à exergie minimale de la Couche~4 à basculer les flux vers des stocks récupérés (\texttt{Scénario Mu}) ou des intrants abondants de substitution bien avant le déclenchement du verrouillage matériel strict à $U_{\mathrm{bp}} = U_{\mathrm{ceil},\mathrm{bp}}$.
 
+\section{Planchers de conservation chimique de l'\textit{Établi Chimique} et bonis de réemploi \textit{Lithos}/\textit{Cellbench}}
+\label{sec:ch2-chembench-erc}
+
+Sous la référence de monde clos \texttt{v3.6}, le coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) s'étend des bacs et boulons à la chimie fine verte (\textbf{\textit{Établi Chimique}}, \texttt{CHEM-0..3}), aux cartes au silicium ouvert (\textbf{\textit{Lithos}}, \texttt{SIL-0..3}) et au reconditionnement des cellules d'accumulateurs (\textbf{\textit{Cellbench}})~:
+\begin{enumerate}
+    \item \textbf{Récupération de solvants en boucle fermée \& zéro effluent (\texttt{Scénario Mu}) :} Tout flux de synthèse ou d'extraction inscrit sous l'\textit{Établi Chimique} doit attester un taux de récupération en boucle fermée $\ge 9\,000\,\mathrm{bp}$ ($90{,}00\,\%$, \texttt{chi:solventClosedLoopRecoveryMinBp}) et \textbf{$0\,\mu\mathrm{g}$ d'effluent non traité} rejeté dans le bassin versant.
+    \item \textbf{Interdiction des métaux lourds / colorants azoïques \& tannage sans chrome (\texttt{Scénario Nu}) :} Le registre textile et de teinture applique un plafond strict de $0\,\mathrm{mg}$ sur les mordants aux métaux lourds, les colorants azoïques cancérogènes et le tannage au chrome hexavalent, refusant d'emblée les précurseurs à double usage, les \texttt{PFAS} et les filières viscose au $\mathrm{CS}_2$.
+    \item \textbf{Pénalités de quarantaine entre cuves industrielles et alimentaires/cliniques :} Réutiliser une cuve de fabrication industrielle (\texttt{Scénario Alpha} ou \texttt{Mu}) sur des lignes alimentaires (\texttt{Gamma}) ou cliniques (\texttt{Chi}) sans séparation physique certifiée déclenche une pénalité $\lambda_{\mathrm{ERC}}$ maximale de mise au rebut et un verrouillage sec en Couche~4.
+    \item \textbf{Bonis d'exergie incorporée \textit{Lithos} et \textit{Cellbench} :} Récupérer et rébillonner des cartes au silicium mature (\textit{Lithos} \texttt{SIL-0..3}) ou trier des cellules $\mathrm{LiFePO}_4$ / Sodium-ion de seconde vie (\textit{Cellbench}) accroît $E_{\mathrm{recoverable\_stock}}(c)$ et $N_{\mathrm{reuse\_cycles}}(c)$ dans l'équation~\eqref{eq:ch2-erc-lifecycle}, abaissant le $\lambda_{\mathrm{ERC}}$ par cycle à travers le micro-réseau.
+\end{enumerate}
+
 \begin{lstlisting}[language=C++,caption={Calcul entier déterministe du coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) et pare-feu asymptotique de régénération dans \texttt{col-storaged}.},label={lst:ch2-erc-calc}]
 #pragma once
 #include <cstdint>
@@ -150,6 +161,17 @@ static_assert(sizeof(ComponentLifecycleErcSpecV50) == 64,
     const int64_t ceil2  = ecological_ceiling_bp * ecological_ceiling_bp;
     const int64_t denom  = std::max<int64_t>(1, ceil2 - (u_bp * u_bp));
     return (base_erc_uj * ceil2) / denom;
+}
+
+[[nodiscard]] constexpr bool ValidateChembenchConservationErcV36(
+    int64_t solvent_recovery_bp,
+    int64_t untreated_effluent_ug,
+    int64_t heavy_metal_azo_mg,
+    bool    shared_industrial_food_vessel) noexcept {
+    return solvent_recovery_bp >= 9'000 &&
+           untreated_effluent_ug == 0 &&
+           heavy_metal_azo_mg == 0 &&
+           !shared_industrial_food_vessel;
 }
 
 } // namespace collective::l3

@@ -1,0 +1,100 @@
+\chapter{Vague F dans le Grand Livre : Santé aiguë, îlotage de crise et sanctuaire des aînés (\texttt{Chi}, \texttt{Upsilon}, \texttt{Phi})}
+\label{ch:wave-f-walkthroughs}
+
+\epigraph{Lorsqu'une tempête de verglas hivernale sectionne les lignes électriques externes pendant vingt-et-un jours à moins vingt-cinq degrés Celsius, le micro-réseau s'îlote en moins de seize millisecondes, les chaînes du froid cliniques tiennent entre deux et huit degrés Celsius durant toutes les cinq cent quatre heures, les lots contaminés basculent proprement vers la récupération stérile, et les personnes aînées retraitées conservent chaque point de base de leur voix constitutionnelle.}{---Synthèse du Conseil de l'Horizon \texttt{v3.6}, Vague F (Stade~3 : Santé, résilience \& vieillissement)}
+
+\section{Vue d'ensemble de la Vague F (Stade de maturité 3 : Santé, choc composé et soins aux aînés)}
+\label{sec:ch15-overview}
+
+La \textbf{Vague~F} régit les soins cliniques critiques, la résilience aux catastrophes composées et le vieillissement digne à travers trois scénarios~: \texttt{SCN-CHI-PARAMEDIC}, \texttt{SCN-UPSILON-SHOCK} et \texttt{SCN-PHI-ELDER}. En \texttt{v3.6}, la Vague~F se sépare nettement de la Vague~G (\texttt{Psi}, \texttt{Rhô}, \texttt{Oméga}) afin de mettre en relief la chaîne du froid clinique, la provenance pharmaceutique \texttt{HPLC}, l'îlotage en $< 16\,\mathrm{ms}$ et la pérennité du plancher des aînés.
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de liaison du Grand Livre (\texttt{col-storaged}) \texttt{v3.6} pour la Vague~F (Stade~3)}
+\label{tab:ch15-wave-f-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Identifiant et slug} & \textbf{Régime $N_s$ et $V_i(t)$} & \textbf{Lentilles de Couche~6 actives} & \textbf{Bail de frontière du N\oe{}ud Enveloppant} & \textbf{Inscriptions de Couche~3 et invariants \texttt{v3.6}} \\
+\midrule
+\textbf{\texttt{SCN-CHI-PARAMEDIC}} (\texttt{chi\_paramedic}) & $N_s = 8 \to 35$ paramédics, cliniciens, chimistes & \textit{Garde-Manger} + \textit{Atelier} + \textit{Materia Medica} + \textit{Établi Chimique} + \textit{Mieux-Vivre} & Enveloppe clinique : Priorité \texttt{999} \texttt{mW} \& \texttt{mm} ; \texttt{RAMQ / Urgences-santé} & Acceptation \texttt{HPLC >= 9 950 bp} (\texttt{< 9 950 bp} $\to$ \texttt{BIO\_WASTE\_SLUDGE} vers \texttt{Mu}) ; $[275\,150, 281\,150]\,\mathrm{mK}$ ; triade \texttt{Chi}/\texttt{Tau}/\texttt{Phi} ; \textit{Mieux-Vivre} $0$ réécriture. \\
+\textbf{\texttt{SCN-UPSILON-SHOCK}} (\texttt{upsilon\_shock}) & Réponse fédérée d'urgence ($V_i = 1+R_i$) & \textit{N\oe{}ud Enveloppant} + \textit{Garde-Manger} + \textit{Ligne de Havre} + \textit{Cellbench} & Enveloppe de choc (\texttt{CSA C22.2} / \texttt{IEEE 1547}) & Îlotage $< 16\,\mathrm{ms}$ (Grand Verglas) ; délestage 5 niveaux (coupe discrétionnaire $4\,000\,\mathrm{bp}$) ; choc 21 jours \texttt{FT-TECH-05} ; \textit{Ligne de Havre} ; \textbf{Jubilé}. \\
+\textbf{\texttt{SCN-PHI-ELDER}} (\texttt{phi\_elder}) & $N_s = 6 \to 30$ aînés et gardiens ($\dot{r}_i \to 0 \implies V_i = B = 1$) & \textit{Le Garde-Manger} (TTL méd.) + \textit{Enveloppe} & Sanctuaire aînés : niveau \texttt{950}, \texttt{4000 cB}, plancher \texttt{295,150 mK} & Plancher $B=10\,000\,\mathrm{bp}$ (\texttt{art. 2166 C.c.Q.} / \texttt{RLRQ c. S-32.0001}) ; $0$ capteur infonuagique ; triade clinique \texttt{Chi}/\texttt{Tau}/\texttt{Phi}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scénario Chi (\texttt{SCN-CHI-PARAMEDIC}) : Provenance \texttt{HPLC} \textit{Materia Medica} et confidentialité clinique zéro nuage}
+\label{sec:ch15-chi}
+
+Lors d'une urgence aiguë, le \texttt{Scénario Chi} ($N_s = 8 \to 35$ paramédics, cliniciennes et chimistes) active la préemption maximale de La Pile Souveraine (\texttt{preemption\_priority\_tier = 999}), réservant ascenseurs (\texttt{mm}) et puissance chirurgicale (\texttt{mW}) sur des salles blanches ISO Classe~5 et s'arrimant sans friction à la \textbf{\texttt{RAMQ}}, aux \textbf{\texttt{CLSC}} et à \textbf{\texttt{Urgences-santé}}. En vertu de \texttt{AttemptTokenizeBaselineCare(5) == false}, les soins d'urgence sont $100\,\%$ inconditionnels et ne produisent jamais aucune facture au patient.
+
+En \texttt{v3.6}, le \texttt{Scénario Chi} relie la provenance de Couche~3 à trois lentilles phares~:
+\begin{enumerate}
+    \item \textbf{\textit{Materia Medica} (\texttt{/l6/chi/materia-medica}, Échelle d'émancipation \texttt{MED-0..3}) :} Soutient les génériques ouverts, l'IRM Halbach sans hélium, la libération indépendante \texttt{Iota} \texttt{cGMP} ($N_{\mathrm{fab}} \cap N_{\mathrm{qc}} = \emptyset$) et l'interdiction stricte de synthèse injectable en $R_2$, tout en documentant honnêtement les limites actuelles sur les biologiques. Dans \texttt{col-storaged}, chaque lot porte un graphe \texttt{PROV-O}/CID de niveau~2 imposant une \textbf{pureté \texttt{HPLC} $\ge 9\,950\,\mathrm{bp}$ ($99{,}50\,\%$)}~: tout lot sous $9\,950\,\mathrm{bp}$ est automatiquement détourné vers la récupération stérile des résidus dangereux (\texttt{BIO\_WASTE\_SLUDGE} $\to$ \texttt{Scénario Mu}).
+    \item \textbf{Triade de confidentialité clinique zéro nuage \texttt{Chi}/\texttt{Tau}/\texttt{Phi} \& \textit{Mieux-Vivre} :} Des audits bornés en Datalog/SPARQL-Lite (Échelle sémantique niveau~5) prouvent l'absence mathématique d'arête entre dossiers cliniques $R_0$, \textit{L'Œil Intérieur} ou \textit{Mieux-Vivre} et toute exportation \textit{Xénia} ou réécriture vers les Couches~3--5.
+    \item \textbf{Quarantaine des cuves de l'\textit{Établi Chimique} \& TTL en chaîne du froid :} Sépare à jamais les réacteurs pharmaceutiques des cuves industrielles \texttt{Alpha}/\texttt{Mu} par pénalités $\lambda_{\mathrm{ERC}}$, tandis que \texttt{PantryPerishableBatchV50} maintient sang, insuline et vaccins dans $[275\,150, 281\,150]\,\mathrm{mK}$ ($2{,}0\text{--}8{,}0\,^\circ\mathrm{C}$).
+\end{enumerate}
+
+\section{Scénario Upsilon (\texttt{SCN-UPSILON-SHOCK}) : Couloirs \textit{Ligne de Havre} et îlotage composé de 21 jours}
+\label{sec:ch15-upsilon}
+
+Ancré dans la mémoire du \textbf{Grand Verglas de janvier 1998}, le \texttt{Scénario Upsilon} (\texttt{RT-TECH-05} / \texttt{FT-TECH-05}~: 21~jours sans réseau \textbf{Hydro-Québec} à $248\,150\,\mathrm{mK}$ / $-25\,^\circ\mathrm{C}$ et $10\,\%$ d'apport solaire) déclenche un îlotage conforme à \textbf{\texttt{CSA C22.2}} et \textbf{\texttt{IEEE 1547}} en \textbf{$< 16\,\mathrm{ms}$} sans décrochage d'onduleur, appuyé par les accumulateurs \textit{Cellbench} ($\mathrm{LiFePO}_4$ verrouillés $\le 0\,^\circ\mathrm{C}$ + bancs extérieurs Sodium-ion) et l'appareillage \textit{Powerbench}~:
+\begin{itemize}
+    \item À travers cinq seuils d'hystérésis du \texttt{soc\_bp} ($8\,500 \to 6\,000 \to 4\,000 \to 2\,500 \to 1\,500\,\mathrm{bp}$), \texttt{col-storaged} et \texttt{col-execd} délestent le Palier~5 ($\Phi_t$), le Palier~4 (fonderie/usinage discrétionnaires dès $4\,000\,\mathrm{bp}$) et le Palier~3 dans l'ordre inverse de l'équation~\eqref{eq:ch5-lexicographic-hierarchy}, préservant le Palier~2 ($B_{\mathrm{baseline}}$~: chaînes du froid cliniques $[275\,150, 281\,150]\,\mathrm{mK}$, refuges chauffés $\ge 291\,150\,\mathrm{mK}$ / $18\,^\circ\mathrm{C}$, pouponnière et garde-manger) durant les $504\,\mathrm{h}$.
+    \item Parallèlement, \texttt{v3.6} \textbf{\textit{Ligne de Havre}} (\texttt{/l6/upsilon/harborline}, \texttt{shacl\_upsilon\_harborline\_v36.jsonld}) coordonne les couloirs transfrontaliers d'évacuation et d'acheminement de sang avant le \textbf{Jubilé des communs} du Congrès du bassin versant.
+\end{itemize}
+
+\section{Scénario Phi (\texttt{SCN-PHI-ELDER}) : La pierre d'assise humaine du plancher civique $B=1$}
+\label{sec:ch15-phi}
+
+Dans le \texttt{Scénario Phi} ($N_s = 6 \to 30$ aînées et gardiens), lorsque $\dot{r}_i(\tau) \to 0$ et que l'entropie $\lambda$ ramène $R_{i,\mathrm{bp}}(t) \to 0$, toute personne aînée conserve à jamais sa \textbf{voix constitutionnelle pleine $B = 10\,000\,\mathrm{bp}$ ($1{,}0$)}, protégée par les boucliers thermiques ($295\,150\,\mathrm{mK} = 22{,}0\,^\circ\mathrm{C}$) et acoustiques ($4\,000\,\mathrm{cB}$) de Priorité~\texttt{950}, le \textbf{Mandat de protection (\texttt{art.~2166 C.c.Q.})} et les \textbf{Directives médicales anticipées (\texttt{RLRQ, c. S-32.0001})}, avec $0$ capteur infonuagique et la garantie clinique \texttt{Chi}/\texttt{Tau}/\texttt{Phi}.
+
+\begin{lstlisting}[language=C++,caption={Vérification Vague F : porte d'acceptation \textit{Materia Medica} \texttt{HPLC >= 9 950 bp} et dérivation automatique vers \texttt{BIO\_WASTE\_SLUDGE} dans \texttt{col-storaged} (\texttt{SCN-CHI}).},label={lst:ch15-wave-f-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_f {
+
+enum class PharmaBatchDisposition : uint8_t {
+    kQuarantinedPendingQc  = 0,
+    kAcceptedClinicalStock = 1, // HPLC >= 9 950 bp & N_fab != N_qc
+    kDivertBioWasteSludge  = 2  // HPLC < 9 950 bp -> acheminer vers recuperation sterile Scenario Mu
+};
+
+struct alignas(64) MateriaMedicaHplcBatchV36 {
+    uint64_t batch_cid_hash{0};               // [0..7]   CID lignage PROV-O du lot
+    uint64_t fab_steward_handle_hash{0};      // [8..15]  ClaimHandle aveugle gardien de synthese
+    uint64_t qc_steward_handle_hash{0};       // [16..23] ClaimHandle independant Iota cGMP QC
+    int64_t  cold_chain_temp_mk{277'150};     // [24..31] Doit rester dans [275 150, 281 150] mK
+    int64_t  batch_mass_mg{0};                // [32..39] Masse en milligrammes
+    uint16_t hplc_purity_bp{0};               // [40..41] Points de base (doit etre >= 9 950 bp)
+    uint8_t  is_r2_injectable_forbidden{0};   // [42]     1 si synthese injectable interdite en R2
+    PharmaBatchDisposition disposition{PharmaBatchDisposition::kQuarantinedPendingQc}; // [43]
+    uint8_t  reserved_pad[20]{0};             // [44..63] Rembourrage explicite (64 octets)
+};
+static_assert(sizeof(MateriaMedicaHplcBatchV36) == 64,
+              "MateriaMedicaHplcBatchV36 must occupy exactly 1 cache line (64 bytes).");
+
+[[nodiscard]] constexpr PharmaBatchDisposition EvaluateMateriaMedicaHplcBatchV36(
+    MateriaMedicaHplcBatchV36& batch) noexcept {
+    const bool independent_qc =
+        (batch.fab_steward_handle_hash != 0) &&
+        (batch.qc_steward_handle_hash != 0) &&
+        (batch.fab_steward_handle_hash != batch.qc_steward_handle_hash);
+    const bool cold_chain_ok =
+        (batch.cold_chain_temp_mk >= 275'150) && (batch.cold_chain_temp_mk <= 281'150);
+
+    if (batch.is_r2_injectable_forbidden != 0 || !independent_qc || !cold_chain_ok ||
+        batch.hplc_purity_bp < 9'950U) {
+        batch.disposition = PharmaBatchDisposition::kDivertBioWasteSludge;
+        return batch.disposition;
+    }
+    batch.disposition = PharmaBatchDisposition::kAcceptedClinicalStock;
+    return batch.disposition;
+}
+
+} // namespace collective::l3::wave_f
+\end{lstlisting}

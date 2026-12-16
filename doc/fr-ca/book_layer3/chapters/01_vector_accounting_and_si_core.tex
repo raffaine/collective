@@ -72,7 +72,7 @@ Premièrement, l'arithmétique à virgule flottante IEEE-754 n'est pas associati
 
 Deuxièmement, l'histoire abonde en défaillances cyber-physiques catastrophiques provoquées par le mélange d'unités métrologiques au sein des logiciels de contrôle --- la plus célèbre étant la perte de la sonde \textit{Mars Climate Orbiter} lorsque des livres-force secondes ont percuté des newtons-secondes. Dans le Dialogue~8 (\texttt{D8}), le Conseil de l'Horizon a établi l'\textbf{Invariant métrologique à deux zones (\texttt{CCI-6})}~:
 \begin{itemize}
-    \item \textbf{Zone 1 (Le noyau SI cybernétique --- Couches 2, 3 et 4) :} Chaque structure filaire, enregistrement clé-valeur RocksDB, registre CRDT Automerge et machine à états WASM s'exécute exclusivement en entiers SI canoniques à virgule fixe 64 bits (\texttt{int64\_t} et \texttt{uint64\_t}).
+    \item \textbf{Zone 1 (Le noyau SI cybernétique --- Couches 2, 3 et 4) :} Chaque structure filaire, enregistrement clé-valeur RocksDB, registre CRDT Automerge et machine à états WASM s'exécute exclusivement en entiers SI canoniques à virgule fixe 64 bits (\texttt{int64\_t} et \texttt{uint64\_t}), régis en \texttt{v3.6} par \textbf{20 formes SHACL actives de monde clos de niveau~1} (\texttt{@vocab: null}, \texttt{sh:closed: true}) qui rejettent toute clé inconnue ou non typée à la frontière d'entrée.
     \item \textbf{Zone 2 (La bordure d'humanisation locale --- Lentilles d'application de Couche 6) :} Les êtres humains ne sont jamais contraints de calculer mentalement en millikelvins ou en microjoules. Les lentilles d'application de Couche~6 (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer}, \textit{Studio Forge Scénario Zero}) acceptent les idiomes artisanaux et culturels à la bordure humaine --- pourcentages d'hydratation boulangère ($78\,\%$), mesures de chantier québécoises en pouces ou bois blanchi («~$2\times 4$~» de $38 \times 89\,\mathrm{mm}$, «~$3/4$ de pouce~» de $19{,}05\,\mathrm{mm}$), tasses métriques canadiennes ($250\,\mathrm{mL}$), degrés Celsius ($74{,}0\,^\circ\mathrm{C}$) ou Fahrenheit ($165{,}2\,^\circ\mathrm{F}$), ou décibels pondérés A ($42{,}0\,\mathrm{dBA}$) --- et les compilent de façon déterministe en entiers SI canoniques à virgule fixe avant la relecture déterministe d'étape~4 et la signature matérielle.
 \end{itemize}
 
@@ -126,6 +126,16 @@ A_t = N_t + r_{t-1}, \qquad q_t = \left\lfloor \frac{A_t}{D} \right\rfloor, \qqu
 \label{eq:ch1-carry-save}
 \end{equation}
 La sommation sur un nombre quelconque d'itérations $T$ garantit une conservation exacte~: $\sum_{t=1}^{T} N_t = D \sum_{t=1}^{T} q_t + r_T - r_0$, bornant l'erreur cumulative de quantification à strictement moins d'un quantum physique ($< 1\,\mu\mathrm{J}$) sur des décennies d'exploitation.
+
+\section{Le contrat de parité \texttt{L1 + SimL2 (0x01) <-> L3 externe} et la quarantaine cryptographique}
+\label{sec:ch1-siml2-parity}
+
+Dans la version \texttt{v3.6}, La Pile Souveraine retire officiellement l'étiquette initiale ambiguë «~Couche~1b~» et établit une frontière unique et nette entre simulation matérielle et grand livre réel~: \textbf{\texttt{L1 + SimL2 (0x01) <-> L3 externe}}. La physique simulée et les capteurs de bordure simulés résident dans la \textbf{Couche~2 simulée (\texttt{SimL2}, \texttt{engine/l2\_sim/})}, diffusant la télémétrie sous brouillard stochastique hérité à travers le continuum des trois jeux --- \textit{Oasis} ($R_0$--$R_2$), \textit{Horizons: Towns} ($R_3$--$R_4$) et \textit{Horizons: Earth} ($R_5$--$R_6$) --- vers les \textbf{Couches~3--7 externes} sans modification.
+
+\begin{invariant}[Parité binaire et quarantaine \texttt{L1 + SimL2 (0x01) <-> L3 externe}]
+\label{inv:ch1-siml2-quarantine}
+La Couche~3 externe (\texttt{col-storaged}) consomme exactement les mêmes structures filaires SI 64 bits à virgule fixe (\texttt{SiVectorStockRecordV50}) que les trames entrantes proviennent de microcontrôleurs physiques de Couche~2 (\texttt{quality\_provenance\_flags} $\in \{ \texttt{0x02}, \texttt{0x04}, \texttt{0x08} \}$) ou de \texttt{SimL2} (\texttt{0x01} = \texttt{QUALITY\_SIMULATED}). Toutefois, \texttt{col-storaged} impose une quarantaine cryptographique stricte sur tout flux \texttt{0x01}~: les trames simulées ne s'exécutent que dans des partitions CRDT fantômes isolées, ne frappent jamais de vrais crédits d'exergie, ne modifient jamais les soldes productifs de \texttt{PairwiseBccChannel} et sont rejetées sans condition par le filtre \texttt{HardwareAirgapFilter} de Couche~2 avant d'atteindre les relais physiques.
+\end{invariant}
 
 \begin{lstlisting}[language=C++,caption={Constantes métrologiques SI canoniques 64 bits à virgule fixe et intégrateur d'exergie à retenue conservée dans \texttt{col-storaged}.},label={lst:ch1-si-core}]
 #pragma once

@@ -1,0 +1,88 @@
+\chapter{Vague D dans le Grand Livre : Sylviculture, bioraffineries, métallurgie, textiles et édification ouverte (\texttt{Êta}, \texttt{Mu}, \texttt{Thêta}, \texttt{Nu}, \texttt{Xi})}
+\label{ch:wave-d-walkthroughs}
+
+\epigraph{Lorsqu'une fonderie moule ses propres matrices métriques M8 à partir d'acier récupéré, qu'une bioraffinerie récupère plus de quatre-vingt-dix pour cent de son solvant avec zéro effluent non traité, qu'un atelier de teinture bannit les métaux lourds et les colorants azoïques, et qu'un immeuble Atrium équilibre des balcons privés autour d'un commun partagé, le Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$) s'effondre vers zéro et le Saint-Laurent respire enfin.}{---Synthèse du Conseil de l'Horizon \texttt{v3.6}, Vague D (Métabolisme lourd de Stade~2)}
+
+\section{Vue d'ensemble de la Vague D (Stade de maturité 2 : Territoire, chimie verte et architecture structurale)}
+\label{sec:ch13-overview}
+
+La \textbf{Vague~D} étend le grand livre vectoriel de Couche~3 dans le substrat biorégional des Laurentides, de l'Estrie, de la Montérégie et du Saint-Laurent~: érablières et foresterie régénératrice (\texttt{SCN-ETA-COPPICE}), bioraffineries de récupération minérale et chimique (\texttt{SCN-MU-EXTRACTION}), métallurgie par induction haute température (\texttt{SCN-THETA-FOUNDRY}), métiers à tisser à fibres naturelles (\texttt{SCN-NU-FASHION}) et construction à édification ouverte selon Habraken (\texttt{SCN-XI-ARCHITECTURE}) sous \texttt{CSA O86} et le \texttt{CCQ} \parencite{habraken1972supports}. Tout au long de la Vague~D, le \textbf{Coût de remplacement écologique ($\lambda_{\mathrm{ERC}}$)}, les \textbf{règles de chimie verte de l'\textit{Établi Chimique}}, la \textbf{mesure partagée en $R_1$ d'\textit{Atrium}} et la \textbf{Cascade matérielle BPMN à 3~niveaux} régissent les flux de matière lourde.
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de liaison du Grand Livre (\texttt{col-storaged}) \texttt{v3.6} pour la Vague~D (Métabolisme lourd de Stade~2)}
+\label{tab:ch13-wave-d-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Identifiant et slug} & \textbf{Régime $N_s$ et $V_i(t)$} & \textbf{Lentilles de Couche~6 actives} & \textbf{Bail de frontière du N\oe{}ud Enveloppant} & \textbf{Mécanismes du Grand Livre \& conservation \texttt{v3.6}} \\
+\midrule
+\textbf{\texttt{SCN-ETA-COPPICE}} (\texttt{eta\_coppice}) & $N_s = 4 \to 16$ gardiennes agroforestières & \textit{Le Garde-Manger} + \textit{L'Atelier} & Sous-enveloppe forestière du bassin : parcelle \texttt{mm}, biomasse \texttt{uJ} & Pare-feu $\lambda_{\mathrm{ERC}}^{\mathrm{living}}$ ($U_{\mathrm{ceil}} = 7\,500\,\mathrm{bp}$) ; séchoir \texttt{mks} ; \texttt{BIOME-12} \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}. \\
+\textbf{\texttt{SCN-MU-EXTRACTION}} (\texttt{mu\_extraction}) & $N_s = 6 \to 25$ gardiens récupération \& recyclage & \textit{L'Atelier} + \textit{Établi Chimique} + \textit{Établi-Circuit} & Enveloppe extraction : \texttt{9000 cB}, particules \texttt{ug}, ruissellement \texttt{mL/s} & Réinjecte $E_{\mathrm{recoverable\_stock}}$ en $\lambda_{\mathrm{ERC}}$ ; solvants $\ge 9\,000\,\mathrm{bp}$ \& $0\,\mu\mathrm{g}$ effluent ; reçoit \texttt{BIO\_WASTE\_SLUDGE} de \texttt{Chi}. \\
+\textbf{\texttt{SCN-THETA-FOUNDRY}} (\texttt{theta\_foundry}) & $N_s = 8 \to 35$ métallurgistes & \textit{L'Atelier} + \textit{Lithos}/\textit{Powerbench}/\textit{Cellbench} & Enveloppe fonderie lourde : \texttt{9200 cB}, \texttt{mW}, épurateur \texttt{ug} & Arrêt dur Niveau~3 (déficit \texttt{mK}) ; moule bâtis, \texttt{GN 1/1} et matrices \texttt{M6}/\texttt{M8} pour \textbf{Flotte native Stade~III}. \\
+\textbf{\texttt{SCN-NU-FASHION}} (\texttt{nu\_fashion}) & $N_s = 1 \to 12$ tisserandes et couturières & \textit{L'Atelier} + \textit{Établi Chimique} (\texttt{0 mg} colorants) & Enveloppe studio textile : \texttt{6500 cB}, \texttt{1,200,000 mW} & Mise à l'échelle de laize (\texttt{mm}) ; $0\,\mathrm{mg}$ métaux lourds/colorants azoïques \& tannage sans chrome ; rétrofit pas-à-pas Stade~II. \\
+\textbf{\texttt{SCN-XI-ARCHITECTURE}} (\texttt{xi\_architecture}) & $N_s = 10 \to 45$ charpentiers \textit{Kigumi} & \textit{L'Atelier} + \textit{N\oe{}ud Enveloppant} + \textit{Atrium} & Chantier \& \textit{Atrium} (\texttt{CSA O86}/\texttt{CCQ}/\texttt{RBQ}) : \texttt{mm}, \texttt{mW}, \texttt{cB} & Cloisons réversibles \texttt{M8} + \textit{Atrium} ($4\text{--}6$ suites $R_0$ avec balcon, $\ge 2$ salles de bains, mesure $R_1$, $0$ surveillance $R_0$). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scénario Êta (\texttt{SCN-ETA-COPPICE}) et Scénario Mu (\texttt{SCN-MU-EXTRACTION}) : Boucler $\lambda_{\mathrm{ERC}}$ et l'\textit{Établi Chimique}}
+\label{sec:ch13-eta-mu}
+
+Dans les premières versions d'octobre~2026, le \texttt{Scénario Êta} était modélisé comme un «~AMM~» de jetons de coupe. En \texttt{v3.6}, tous les AMM sont retirés au profit de la comptabilité vectorielle sous l'\textbf{Hyperviseur forestier et de bassin versant du Saint-Laurent} (ancré en Couche~7 dans les réserves naturelles \texttt{RLRQ, c. C-61.01}, servitudes \texttt{art.~1177 C.c.Q.} et statut \texttt{MRNF / MAPAQ})~:
+\begin{enumerate}
+    \item \textbf{Pare-feu asymptotique et verrou \texttt{BIOME-12} \texttt{FPIC} dans \texttt{SCN-ETA-COPPICE} :} Les capteurs de sève (\textit{Acer saccharum} au dégel), tensiomètres et relevés LiDAR actualisent $C_{\max}$ dans les peuplements de merisier, cèdre blanc et \texttt{EPS/SPF}. Chaque coupe évalue \texttt{ApplyAsymptoticEcologicalFirewallUj()} (Listage~\ref{lst:ch2-erc-calc}). À travers \texttt{BIOME-12}, les terres et savoirs ancestraux demeurent rigoureusement protégés sous \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} avec zéro financiarisation externe.
+    \item \textbf{Crédit $E_{\mathrm{recoverable\_stock}}$ et planchers de solvants \textit{Établi Chimique} dans \texttt{SCN-MU-EXTRACTION} :} Le \texttt{Scénario Mu} exploite la récupération de cartes (\textit{Établi-Circuit}), le tri XRF des alliages (créditant $E_{\mathrm{recoverable\_stock}}$ dans $\lambda_{\mathrm{ERC}}$) et la biodigestion sous seuils matériels d'effluents. Sous \textbf{\textit{Établi Chimique}} (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}), la récupération chimique impose un \textbf{plancher $\ge 9\,000\,\mathrm{bp}$ de solvants en boucle fermée} avec \textbf{$0\,\mu\mathrm{g}$ d'effluent non traité}, tout en recevant les lots pharmaceutiques \textit{Materia Medica} (\texttt{Scénario Chi}) rejetés sous $9\,950\,\mathrm{bp}$ \texttt{HPLC} (\texttt{BIO\_WASTE\_SLUDGE} $\to$ \texttt{Mu}).
+\end{enumerate}
+
+\section{Scénario Thêta (\texttt{SCN-THETA-FOUNDRY}) : Arrêts durs Niveau~3 et forge de la flotte native Stade~III}
+\label{sec:ch13-theta}
+
+Le \texttt{Scénario Thêta} ($N_s = 8 \to 35$ métallurgistes sous Enveloppe de fonderie lourde à $9\,200\,\mathrm{cB}$) vérifie les \textbf{arrêts durs de contrainte réelle de niveau~3} (déficit $\Delta T_{\mathrm{deficit}} = 450\,000\,\mathrm{mK}$ lorsqu'un four à induction plafonne à $1\,473\,150\,\mathrm{mK}$ face au frittage à $1\,923\,150\,\mathrm{mK}$) tout en moulant des bâtis ouverts, bacs \textbf{GN~1/1}, boulons \textbf{\texttt{M6}/\texttt{M8}} et carters pour \textit{Lithos}, \textit{Powerbench} et \textit{Cellbench} vers la \textbf{Flotte native Stade~III}.
+
+\section{Scénario Nu (\texttt{SCN-NU-FASHION}) et Scénario Xi (\texttt{SCN-XI-ARCHITECTURE}) : Teintures sans métaux lourds et mesure en $R_1$ d'\textit{Atrium}}
+\label{sec:ch13-nu-xi}
+
+Dans le \texttt{Scénario Nu} ($N_s = 1 \to 12$), l'atelier textile dérive des patrons ouverts (laines nordiques, lin, vêtements grand froid) tout en imposant sous \textbf{\textit{Établi Chimique}} \textbf{$0\,\mathrm{mg}$ de mordants aux métaux lourds, $0\,\mathrm{mg}$ de colorants azoïques cancérogènes et un tannage sans chrome}, à l'exclusion des routes viscose au $\mathrm{CS}_2$.
+
+Dans le \texttt{Scénario Xi} ($N_s = 10 \to 45$), les charpentiers appliquent le \textit{Support and Infill} \parencite{habraken1972supports} en bois \texttt{EPS/SPF} sous \textbf{\texttt{CSA O86}}, \textbf{\texttt{CCQ}} et mesures différentes de la \textbf{\texttt{RBQ} (\texttt{art.~127--128})}, conçu pour les hivers à $-25\,^\circ\mathrm{C}$ et couplé à la lentille \texttt{v3.6} \textbf{\textit{Atrium}} (\texttt{/l6/xi/atrium}, \texttt{shacl\_xi\_atrium\_v36.jsonld}). Les cloisons réversibles \textit{Kigumi} à boulons \texttt{M8} ($E_{\mathrm{recoverable\_stock}} \ge 0{,}95\,E_{\mathrm{embodied}}$, affaiblissement acoustique $\ge 4\,500\,\mathrm{cB}$) encadrent des grappes \textit{Atrium} de $4\text{--}6$ suites privées $R_0$ de $1\text{--}2$ personnes (chacune avec balcon ou galerie privée obligatoire) autour d'espaces communs en $R_1$ comptant $\ge 2$ salles de bains complètes, mesurés par \texttt{col-storaged} uniquement à la frontière commune $R_1$ avec $0$ surveillance dans les suites $R_0$.
+
+\begin{lstlisting}[language=C++,caption={Intégration Vague D : certification acoustique de cloison d'édification ouverte / \textit{Atrium} (\texttt{SCN-XI}) dans \texttt{col-storaged}.},label={lst:ch13-wave-d-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_d {
+
+struct alignas(64) PartitionAcousticCertificationRecordV50 {
+    uint64_t partition_assembly_cid{0};       // [0..7]   CID gabarit de mur en franchisage libre
+    uint64_t enveloping_node_id_hash{0};      // [8..15]  Identifiant Hyperviseur d'immeuble / Atrium
+    uint64_t child_room_node_id_hash{0};      // [16..23] Identifiant de suite R0 ou Atelier cloisonne
+    uint64_t l2_sweep_merkle_root{0};         // [24..31] Racine essai acoustique/thermique ATECC608A
+    int64_t  reversible_joinery_embodied_uj{0}; // [32..39] Exergie incorporee bois/acier boulonne M8 (uJ)
+    int64_t  recoverable_demount_exergy_uj{0};// [40..47] >= 95 % recuperable au demontage Kigumi
+    int16_t  measured_attenuation_cb{4'500};  // [48..49] Isolation mesuree (4 500 cB = 45 dB)
+    int16_t  neighbor_sleep_ceiling_cb{3'800};// [50..51] Plancher calme chambre voisine (3 800 cB = 38 dBA)
+    int16_t  authorized_child_max_cb{0};      // [52..53] Plafond calcule max_acoustic_cb piece enfant
+    uint16_t thermal_r_value_mk_per_kw{0};    // [54..55] Indice d'isolation thermique hivernale
+    uint32_t fastener_standard_code{8};       // [56..59] 8 = vis a six pans creux reversible ISO M8
+    uint32_t reserved_pad{0};                 // [60..63] Alignement sur 64 octets
+};
+static_assert(sizeof(PartitionAcousticCertificationRecordV50) == 64,
+              "PartitionAcousticCertificationRecordV50 must be 64 bytes.");
+
+[[nodiscard]] constexpr bool CertifyRoomEnvelopeAcousticCeilingV50(
+    PartitionAcousticCertificationRecordV50& cert) noexcept {
+    if (cert.l2_sweep_merkle_root == 0 || cert.measured_attenuation_cb <= 0 ||
+        cert.neighbor_sleep_ceiling_cb <= 0) {
+        return false;
+    }
+    // Niveau acoustique interne maximal gardant le cote voisin <= neighbor_sleep_ceiling_cb
+    cert.authorized_child_max_cb = static_cast<int16_t>(
+        cert.neighbor_sleep_ceiling_cb + cert.measured_attenuation_cb);
+    return cert.authorized_child_max_cb >= 5'000;
+}
+
+} // namespace collective::l3::wave_d
+\end{lstlisting}

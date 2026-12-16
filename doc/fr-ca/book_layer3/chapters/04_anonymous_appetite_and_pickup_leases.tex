@@ -98,6 +98,17 @@ La Couche~3 et \textit{Le Garde-Manger} résolvent ce problème thermodynamiquem
 Conformément aux exigences de minimisation et de non-traçabilité de la \textit{Loi~25} du Québec (\texttt{RLRQ, c. P-39.1}) et à la liberté d'association protégée par l'art.~3 de la \textit{Charte des droits et libertés de la personne} --- en parallèle comparé avec la doctrine d'inexistence des listes de membres de \textit{NAACP v.\ Alabama} \parencite{naacp1958} --- \texttt{col-storaged} est physiquement incapable de reconstituer quel citoyen a mangé quel pain.
 \end{invariant}
 
+\section{Non-marchandisation et pare-feu zéro réécriture (\texttt{v3.6})}
+\label{sec:ch4-zero-write-back}
+
+Afin de garantir que le mieux-être préventif, l'introspection personnelle, la joie créative et la vie domestique ne dégénèrent jamais en crédit social ludifié ni en travail à la tâche, \texttt{v3.6} impose quatre coupe-feu stricts à zéro réécriture (\textit{zero-write-back}) entre les lentilles de Couche~6 et la Couche~3 (\texttt{col-storaged})~:
+\begin{enumerate}
+    \item \textbf{Coupe-feu zéro réécriture \textit{Mieux-Vivre} (\texttt{/l6/chi/wellcraft}) $\to$ \textit{L'Œil Intérieur} (\texttt{Tau}) :} Sous \textit{Mieux-Vivre}, l'agrégation nutritionnelle de quartier dans le \texttt{Scénario Gamma} repose uniquement sur des baux d'appétit de cohorte anonymisés à $k \ge 5$ ($0\,\mathrm{o}$ de renseignements personnels, $0\,\mathrm{o}$ de synchronisation infonuagique de capteurs portables, souveraineté sur clé locale en $R_0$). Ni les pratiques préventives de \textit{Mieux-Vivre} ni les réflexions en lecture seule de \textit{L'Œil Intérieur} dans \texttt{Tau} ne réécrivent de scores de mieux-être ou d'obligations comportementales vers les Couches~3--5.
+    \item \textbf{Garde trophique priorité-alimentation en \texttt{Gamma} :} La comptabilité agricole et de biomasse dans \texttt{col-storaged} impose un ordre trophique strict garantissant que la souveraineté alimentaire humaine prime toujours sur les détournements vers les intrants chimiques industriels (\textit{Établi Chimique}).
+    \item \textbf{Non-commensurabilité constitutionnelle de \textit{Joie de Créer} (\texttt{/l6/lambda/joy-of-creating}) :} L'apprentissage guidé de la peinture, de l'artisanat et de la musique --- y compris la rétroaction MIDI locale facultative --- s'exécute entièrement en mémoire locale $R_0$ avec $0$ jeton, $0$ compteur de série et $0$ palmarès~; la Couche~3 ne mesure que l'énergie utilitaire partagée des lieux ($R_0$--$R_4$).
+    \item \textbf{Assainissement exclusivement pathogène en \texttt{Zêta} (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}) :} L'entretien des chambres d'accueil et des espaces communs proscrit les marchés de ménage à la pièce ($0$ jeton de nettoyage)~; l'intendance rotative vise uniquement les agents pathogènes et les toxines chimiques tout en accueillant le désordre humain ordinaire.
+\end{enumerate}
+
 \begin{lstlisting}[language=C++,caption={Enregistrement \texttt{AnonymousAppetiteLeaseV50} de 64 octets aligné en cache et agrégateur déterministe de cohorte sensible aux escapades dans \texttt{col-storaged}.},label={lst:ch4-appetite-lease}]
 #pragma once
 #include <cstdint>

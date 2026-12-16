@@ -28,6 +28,15 @@ Chaque être humain exploitant un n\oe{}ud enfant à l'intérieur de cette empri
     \item \textbf{Polygone englobant spatial (\texttt{bounding\_box\_mm[6]}) et TTL de bail fini (\texttt{lease\_ttl\_ms}) :} Mesurés en millimètres (\texttt{mm}) et en millisecondes d'horloge logique hybride (\texttt{ms}).
 \end{enumerate}
 
+\subsection{Accès $R_0$/$R_1$ \texttt{Zêta}, sécurité \textit{fail-open} et mesure partagée en $R_1$ d'\textit{Atrium} en \texttt{Xi} (\texttt{v3.6})}
+\label{subsec:ch8-zeta-xi-envelopes}
+
+Sous les contrats SHACL de monde clos \texttt{v3.6} (\texttt{shacl\_zeta\_r0\_r1\_access\_v36.jsonld} et \texttt{shacl\_xi\_atrium\_v36.jsonld}), le modèle de frontière du Nœud Enveloppant intègre deux garanties résidentielles fondamentales~:
+\begin{itemize}
+    \item \textbf{Sécurité physique \textit{fail-open} \& loquet mécanique de laiton en \texttt{Zêta} :} Les serrures numériques de Couche~2 des chambres d'accueil et logis communs basculent par défaut en mode \textbf{\textit{fail-open}} lors d'une panne électrique, tandis qu'un simple loquet mécanique de laiton du côté $R_0$ tranche instantanément la télémétrie et les actionneurs numériques ($0$ marché de ménage à la pièce).
+    \item \textbf{Mesure utilitaire partagée en $R_1$ dans \textit{Atrium} (\texttt{/l6/xi/atrium}) :} L'architecture ouverte équilibre $4\text{--}6$ suites privées $R_0$ de $1\text{--}2$ personnes (chacune dotée d'un balcon ou d'une galerie privée obligatoire) autour d'espaces de vie et de cuisine partagés en $R_1$ comptant $\ge 2$ salles de bains complètes. \texttt{col-storaged} mesure les flux utilitaires (\texttt{mW}, \texttt{uJ}, \texttt{mL}, \texttt{cB}) uniquement à la frontière commune $R_1$, avec \textbf{$0$ surveillance intérieure des suites $R_0$}.
+\end{itemize}
+
 \section{Verrouillage lexicographique de baux sans interblocage dans \texttt{col-storaged}}
 \label{sec:ch8-lexicographic-locks}
 
