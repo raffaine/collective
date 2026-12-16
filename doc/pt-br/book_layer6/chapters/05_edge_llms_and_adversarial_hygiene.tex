@@ -391,6 +391,15 @@ Como o \texttt{col-commonsd} descompila um pacote binário bruto de retorno---co
   \item \textbf{Elaboração Local Opcional na Borda Restringida por Gramática (Zero Chamadas em Nuvem):} Quando o Estado de Carga da microrrede satisfaz $\mathrm{soc\_bp} \ge 4{.}000\,\mathrm{bp}$ (Estágios~0--1), o sandbox local autenticado \texttt{col-draft-llm} pode opcionalmente sintetizar uma nota comparativa em linguagem simples resumindo as concessões candidatas entre pares federados ou bifurcações locais de cardápio das Três Bibliotecas Soberanas. Criticamente, o mascaramento de logits restringido por gramática ($\tilde{z}_t(v)$ na Equação~\ref{eq:fsm-logit-mask}) trava todo número na elaboração aos exatos registradores inteiros de \texttt{UpwardYieldPacketV31}, impedindo que o modelo de borda alucine limiares físicos e operando $100\%$ offline com zero dependência de APIs externas em nuvem.
 \end{enumerate}
 
+\subsection{Rascunho Offline de Mapeamentos \texttt{SKOS} de Nível~4 e Fronteiras Ancestrais \texttt{FPIC}/\texttt{SISGEN} do \texttt{BIOME-12}}
+\label{subsec:ch5-skos-fpic}
+
+Modelos de linguagem locais na borda também permanecem estritamente confinados nos Níveis~4 e~5 da Escada Semântica Ancorada e ao longo dos doze perfis biorregionais que culminam em \texttt{BIOME-12} (\texttt{shacl\_biome\_adaptation\_v50.jsonld}):
+\begin{itemize}
+    \item \textbf{Propostas de Mapeamento Somente em Rascunho (\texttt{SKOS}):} Um sandbox autenticado \texttt{col-draft-llm} pode auxiliar guardiões a redigir offline anotações em linguagem simples de \texttt{skos:closeMatch} ou \texttt{skos:broadMatch} entre as terminologias de duas guildas regionais, mas jamais pode emitir mapeamentos \texttt{owl:sameAs} nem promover qualquer equivalência para o \texttt{col-commonsd}. Cada mapeamento entra em vigor estritamente após Leitura Estacionária de Retorno (\textit{Stationary Read-Back}) e dupla assinatura em hardware---o humano assina uma única vez, sem custo de inferência de IA em tempo de execução após a ratificação.
+    \item \textbf{Exclusão Ancestral \texttt{FPIC}/\texttt{SISGEN} Atestada por Hardware em \texttt{BIOME-12}:} Quando um círculo de guarda indígena, quilombola ou tradicional de bacia hidrográfica demarca talhões ecológicos, cultivares crioulos ou zonas cerimoniais sob vetos de Consentimento Livre, Prévio e Informado (\texttt{FPIC}) do perfil \texttt{BIOME-12} e salvaguardas equivalentes do \texttt{SISGEN} (Lei~13.123/2015), esses Grafos Nomeados são excluídos dos índices RAG de borda e dos repositórios de embeddings (\texttt{ERR\_FPIC\_VETO\_ACTIVE}), e recintos cerimoniais sob trinco físico permanecem bloqueados (\texttt{ERR\_UNMEDIATED\_SANCTUARY}), garantindo que modelos locais nunca ingiram, resumam ou extrapolem tradições orais restritas.
+\end{itemize}
+
 A Listagem~\ref{lst:jsonld-model-manifest} exibe o manifesto canônico de governança em JSON-LD unindo fixação SHA-256 na cadeia de suprimentos (Invariante~\ref{inv:model-supply-chain}) com medição inteira em \texttt{uJ} por token vinda de \texttt{ontology\_computational\_models.jsonld}. Uma comunidade cujos aceleradores neurais apagam perde um conveniente assistente clerical; ela jamais abre mão de um único voto, alerta de segurança, canal de compensação de ajuda mútua ou direito constitucional.
 
 \begin{lstlisting}[language=jsonld,label={lst:jsonld-model-manifest},caption={Manifesto ratificado \texttt{ModelArtifactManifest} da Camada~6 vinculando hashes SHA-256 da cadeia de suprimentos e limites inteiros em \texttt{uJ} de \texttt{LLMTokenEnergyCost}.}]
@@ -400,7 +409,7 @@ A Listagem~\ref{lst:jsonld-model-manifest} exibe o manifesto canônico de govern
     "https://collective.network/ontology/v1/computational_models/"
   ],
   "@type": ["ModelArtifactManifest", "mesh:LLMTokenEnergyCost"],
-  "manifestId": "urn:collective:model:workstation-draft-4bit-v3.1",
+  "manifestId": "urn:collective:model:workstation-draft-4bit-v3.6",
   "sandboxRole": "AUTHENTICATED_DRAFTING_ONLY",
   "ratifiedByLayer5Decision": "dec:l5_ratify_qwen25_3b_q4_alto_tiete_v2",
   "weightsFormat": "GGUF_Q4_K_M",

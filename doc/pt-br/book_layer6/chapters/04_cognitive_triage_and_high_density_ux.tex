@@ -172,7 +172,7 @@ A Camada~4 não guarda DIDs, nem grafos de Rede de Confiança, nem filas pessoai
 
 \subsection{O Protocolo Incondicional de Recusa, o \texttt{RestShield} e os Quatro Níveis de Notificação}
 
-Como Albert O.\ Hirschman observou em \textit{Exit, Voice, and Loyalty} \parencite{hirschman1970} e Byung-Chul Han diagnosticou em \textit{A Sociedade do Cansaço} \parencite{han2015}, a cooperação voluntária degenera em autoexploração sempre que recuar acarreta vergonha algorítmica sutil ou aprisionamento irreversível. No widget inicial de tarefas (\texttt{hud\_feel.js}, linhas~771--809), uma vez que um Guardião clicava em \texttt{Commit}, ainda não existia nenhum botão \texttt{Recuar / Devolver}---uma lacuna corrigida constitucionalmente na v3.1.
+Como Albert O.\ Hirschman observou em \textit{Exit, Voice, and Loyalty} \parencite{hirschman1970} e Byung-Chul Han diagnosticou em \textit{A Sociedade do Cansaço} \parencite{han2015}, a cooperação voluntária degenera em autoexploração sempre que recuar acarreta vergonha algorítmica sutil ou aprisionamento irreversível. No widget inicial de tarefas (\texttt{hud\_feel.js}, linhas~771--809), uma vez que um Guardião clicava em \texttt{Commit}, ainda não existia nenhum botão \texttt{Recuar / Devolver}---uma lacuna corrigida constitucionalmente na v3.6.
 
 \begin{invariant}[Protocolo Incondicional de Recusa e Liberação sem Penalidade]
 \label{inv:protocol-of-refusal}
@@ -245,7 +245,7 @@ Um torno mecânico, fresadora CNC ou máquina de costura overloque não apodrece
     \item \textbf{Integração de Aprendiz por Chave Dupla do Pilar~II (\texttt{collective:WorkCapabilityMatrix}):} Resolve o paradoxo da partida a frio de aprendizes ($R_i(0) = 0$) separando \textbf{Tarefas de Nível~0 sem Supervisão} (preparo de chapas e caibros, limpeza, montagem de kits de parafusos M6/M8) de \textbf{Tarefas de Nível~1 Coassinadas por Mentor}, em que um aprendiz executa uma etapa em máquina de precisão sob intertravamento de hardware de chave dupla \texttt{ATECC608A} com um mentor certificado (laço BLE $\le 2{.}000\,\mathrm{mm}$) para conquistar os primeiros $\Delta R_{i,\mathrm{bp}} > 0$.
     \item \textbf{As Quatro Penalidades Estruturais do Hardware Reaproveitado Estágio~I da Camada~7:} Assentamentos iniciam no Dia~0 com eletrodomésticos e máquinas comerciais garimpadas na OLX, leilões ou Santa Ifigênia (\texttt{HardwareFleetTier::kScavengedLayer7Shimmed}). A \textit{Lente A Oficina} expõe as quatro penalidades mecânicas de firmwares lacrados da Camada~7 sem inventar árvores fictícias de RPG:
     \begin{itemize}
-        \item \textit{Penalidade 1 --- Adaptadores Parasitas na Camada~2:} Alicates amperímetros externos e leitores ópticos de LED de falha acarretam consumo extra em espera (\texttt{parasitic\_shim\_overhead\_mw}) e incerteza de inferência de $\pm 1{.}500\,\mathrm{bp}$.
+        \item \textit{Penalidade 1 --- Calços Externos Não Invasivos na Camada~2:} Alicates amperímetros externos e leitores ópticos de LED de falha acarretam consumo contínuo de tara em espera (\texttt{external\_shim\_tare\_mw}) e incerteza de inferência de $\pm 1{.}500\,\mathrm{bp}$.
         \item \textit{Penalidade 2 --- Bloqueios Rígidos Cegos na Camada~4 em Meio de Lote:} Como o firmware proprietário esconde o desgaste de rolamento atrás de um LED opaco \texttt{FAULT\_ERR\_42}, a máquina sofre panes inesperadas no meio do lote (\texttt{unscheduled\_fault\_prob\_bp = 350}).
         \item \textit{Penalidade 3 --- Escalonamento de Tributo à Camada~7:} Resistências com chip DRM ou placas resinadas drenam reservas externas em moeda corrente ($\Phi_t$ em centavos) e paralisam fluxos por dias esperando entregadores externos.
         \item \textit{Penalidade 4 --- Penalidades de ERC na Camada~3 ($\lambda_{\mathrm{ERC}}$):} Descartar um conjunto resinado de $15\,\mathrm{kg}$ por causa de uma vedação simples de poucos reais multiplica o $\lambda_{\mathrm{ERC}}$ por ciclo por $5\times\text{--}20\times$.
@@ -272,7 +272,7 @@ Quando $K$ nós policêntricos autônomos (por exemplo, uma Cozinha Doméstica $
     \item \textbf{Painel de Jurisprudência em Duas Velocidades:} Exibe recibos em tempo real de \textbf{Preempção de Perigo em Via Rápida da Camada~2} (por exemplo, um cano rompido acionando sensores de umidade e concedendo imediatamente uma concessão emergencial de $8{.}200\,\mathrm{cB}$ para aspirador de água que sobrepõe uma Concessão de Silêncio do Estúdio de $4{.}500\,\mathrm{cB}$ em tempo de hardware em milissegundos) juntamente com \textbf{Cédulas de Precedente por Diff Semântico em Via Lenta} assíncronas que compilam regras ratificadas de desempate permanentemente para dentro do \texttt{col-execd}.
 \end{itemize}
 
-\begin{lstlisting}[language=jsonld,caption={Carga canônica JSON-LD unindo as projeções das Cinco Lentes da Camada~6 sobre o \texttt{col-commonsd} (v3.2).},label={lst:ch4-five-lens-jsonld}]
+\begin{lstlisting}[language=jsonld,caption={Carga canônica JSON-LD unindo as projeções das Cinco Lentes da Camada~6 sobre o \texttt{col-commonsd} (v3.6).},label={lst:ch4-five-lens-jsonld}]
 {
   "@context": {
     "@version": 1.1,
@@ -284,7 +284,7 @@ Quando $K$ nós policêntricos autônomos (por exemplo, uma Cozinha Doméstica $
     "zero": "https://w3id.org/collective/v1/zero#",
     "env": "https://w3id.org/collective/v1/envelope#"
   },
-  "@id": "urn:collective:l6:five-lens-composite-view-v32",
+  "@id": "urn:collective:l6:five-lens-composite-view-v36",
   "pantry:activeStockLot": {
     "@type": "pantry:StockLot",
     "pantry:itemNeedRef": "need:sourdough_rye",
@@ -387,4 +387,14 @@ Quando $K$ nós policêntricos autônomos (por exemplo, uma Cozinha Doméstica $
 \label{fig:ch4-five-lens-wireframes}
 \end{figure}
 
-A Figura~\ref{fig:ch4-five-lens-wireframes} sintetiza o Catálogo Definitivo de Referência das Cinco Lentes juntamente com o fluxo de atenuação de variedade em três estágios da Figura~\ref{fig:ch4-variety-attenuation}. Ao suprimir ruído autonômico, projetar deltas escopados por domínio em cinco famílias termodinamicamente distintas de lentes, coalescer tarefas colocalizadas ao longo de percursos a pé fisicamente sanitários e garantir saída sem culpa a cada passo, a Camada~6 assegura que a tecnologia recue serenamente para a periferia da vida comunitária. A seguir, o Capítulo~\ref{ch:edge-llms} examina como modelos de linguagem locais opcionais na borda auxiliam a expressão humana e a interpretação de Diffs Semânticos de bloqueio rígido dentro dessa fronteira serena, sem jamais introduzir dependência da nuvem, desperdício exergético ou vulnerabilidades de injeção indireta de prompts.
+\subsection{Padrões Ergonômicos Serenos na Constelação Estendida v3.6: \textit{Alegria de Criar}, \textit{Átrio} e \textit{Bem-Viver} para \textit{Olho Interior}}
+\label{subsec:ch4-extended-lenses}
+
+A exata mesma disciplina de atenuação de variedade escala sem esforço das Cinco Lentes Primárias para toda a Constelação v3.6 de $17+$ lentes (Tabela~\ref{tab:ch1-v36-extended-lenses}):
+\begin{itemize}
+    \item \textbf{\textit{Alegria de Criar} (\texttt{/l6/lambda/joy-of-creating}, \texttt{shacl\_lambda\_joy\_of\_creating\_v36.jsonld}):} Protege o ofício voluntário, a música e o trabalho de estúdio ao banir cotas de vazão, sequências de produtividade e rankings gamificados dentro das projeções de interface, roteando ferramentas comunitárias de estúdio exclusivamente sob a Recusa Incondicional e o \texttt{RestShield}.
+    \item \textbf{\textit{Átrio} (\texttt{/l6/xi/atrium}, \texttt{shacl\_xi\_atrium\_v36.jsonld}):} Coordena a hospitalidade cívica e os espaços públicos de acolhida enquanto impõe isolamento estrito de privacidade em Datalog \texttt{R0--R2}, de modo que receber uma pessoa visitante à soleira jamais exponha o estado da despensa ou da saúde doméstica.
+    \item \textbf{\textit{Bem-Viver} $\to$ \textit{Olho Interior} (\texttt{/l6/chi/wellcraft}, \texttt{shacl\_chi\_wellcraft\_v36.jsonld}):} Unifica a triagem somática (\textit{Bem-Viver}) e o cuidado contemplativo interior entre pares (\textit{Olho Interior}) sob rondas de duplo consentimento com \texttt{BlindedClaimHandle} e um escudo de sofrimento Zero-Log---fazendo emergir pedidos serenos de companhia apenas dentro de círculos explícitos de confiança, sem gerar estigma diagnóstico permanente nem escores biométricos.
+\end{itemize}
+
+A Figura~\ref{fig:ch4-five-lens-wireframes} sintetiza o Catálogo Definitivo de Referência das Cinco Lentes juntamente com o fluxo de atenuação de variedade em três estágios da Figura~\ref{fig:ch4-variety-attenuation}, cujos padrões ergonômicos seguem diretamente para a Constelação estendida de $17+$ lentes da v3.6. Ao suprimir ruído autonômico, projetar deltas escopados por domínio em famílias serenas e focadas de lentes, coalescer tarefas colocalizadas ao longo de percursos a pé fisicamente sanitários e garantir saída sem culpa a cada passo, a Camada~6 assegura que a tecnologia recue serenamente para a periferia da vida comunitária. A seguir, o Capítulo~\ref{ch:edge-llms} examina como modelos de linguagem locais opcionais na borda auxiliam a expressão humana e a interpretação de Diffs Semânticos de bloqueio rígido dentro dessa fronteira serena, sem jamais introduzir dependência da nuvem, desperdício exergético ou vulnerabilidades de injeção indireta de prompts.

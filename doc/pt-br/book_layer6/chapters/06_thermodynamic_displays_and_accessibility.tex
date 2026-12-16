@@ -18,7 +18,7 @@ Mostradores eletroforéticos \textbf{E-Ink biestáveis} invertem essa equação 
 
 \begin{table}[htbp]
 \centering
-\caption{Potência Termodinâmica, Orçamento Exergético e Nível de Sobrevivência em Partida a Frio Across das Superfícies da Constelação na Camada~6}
+\caption{Potência Termodinâmica, Orçamento Exergético e Nível de Sobrevivência em Partida a Frio nas Superfícies da Constelação na Camada~6}
 \label{tab:ch6-display-exergy}
 \small
 \resizebox{\textwidth}{!}{%
@@ -93,7 +93,7 @@ Sempre que o \textbf{Trinco Mecânico de Espaço Não Mediado} de um ambiente f�
 
 Quando Guardiões de fato utilizam aplicativos gráficos da Constelação, essas interfaces devem honrar a ergonomia humana universal em vez de microtexto ``cyberpunk'' denso. Como documenta nosso Conselho de Especialistas no Capítulo~\ref{ch:oasis-council-l6}, a folha de estilos inicial herdava hábitos densos de painel diagnóstico---fixando tamanhos de fonte em $8{,}5\text{--}9{,}5\,\mathrm{px}$, botões $< 24\,\mathrm{px}$, contornos \texttt{:focus} suprimidos e texto cinza-ardósia esmaecido sobre azul-marinho com contraste de $\approx 5{,}6:1$.
 
-A Versão~3.1 impõe conformidade com \textbf{W3C WCAG~2.2 Nível~AAA} \parencite{w3c2023wcag} em toda folha de tokens de design da Constelação em produção:
+A Versão~3.6 impõe conformidade com \textbf{W3C WCAG~2.2 Nível~AAA} \parencite{w3c2023wcag} em toda folha de tokens de design da Constelação em produção:
 \begin{enumerate}
     \item \textbf{Contraste de Luminância Relativa $\ge 7{,}0 : 1$:} Para luminâncias lineares de canal sRGB $L = 0{,}2126 R_{\mathrm{lin}} + 0{,}7152 G_{\mathrm{lin}} + 0{,}0722 B_{\mathrm{lin}}$, a razão de contraste entre primeiro plano e fundo em todo texto corrido e telemetria numérica DEVE satisfazer:
     \begin{equation}
@@ -104,7 +104,7 @@ A Versão~3.1 impõe conformidade com \textbf{W3C WCAG~2.2 Nível~AAA} \parencit
     \item \textbf{Foco por Teclado, ARIA Rotativo e Equivalentes Lineares em Prosa BPMN:} Todo elemento interativo exibe um anel \texttt{:focus-visible} de alto contraste de $3\,\mathrm{px}$; controles de abas implementam \texttt{role="tablist"}, \texttt{aria-selected}, \texttt{aria-controls} e \texttt{tabindex} rotativo por setas de WAI-ARIA; \texttt{prefers-reduced-motion: reduce} desabilita todas as transições; e \textbf{todo grafo visual de estado BPMN gera um roteiro linear em prosa sincronizado e navegável por leitor de telas} para que Guardiões cegos detenham $100\%$ de paridade na auditoria dos fluxos da Camada~4.
 \end{enumerate}
 
-\begin{lstlisting}[caption={Tokens de design adaptativos WCAG 2.2 AAA e E-Ink / Impressão ratificados na v3.1 substituindo estilos HUD menores que 10px.}]
+\begin{lstlisting}[caption={Tokens de design adaptativos WCAG 2.2 AAA e E-Ink / Impressão ratificados na v3.6 substituindo estilos HUD menores que 10px.}]
 :root {
   /* Paleta Calma Escura WCAG 2.2 AAA: #f8fafc sobre #090d16 => Contraste 17,8 : 1 */
   --col-bg-surface: #090d16;
@@ -137,6 +137,16 @@ A Versão~3.1 impõe conformidade com \textbf{W3C WCAG~2.2 Nível~AAA} \parencit
 \subsection{Léxicos Dialetais Comunitários e o Portal Municipal do Vizinho Zero-ID}
 
 A acessibilidade estende-se além do contraste visual para a inclusão linguística e cívica. Todo rótulo SHACL e modelo de Releitura Determinística no \texttt{col-commonsd} resolve-se através de pacotes de recursos multilíngues governados pela comunidade (etiquetas \texttt{@language} em JSON-LD), amparando línguas de comunidades migrantes em São Paulo, redação em linguagem simples para acessibilidade cognitiva, falares populares e registros sonoros em tradições orais indígenas---como o Guarani Mbya nas Terras Indígenas do Jaraguá e Tenondé Porã---e quilombolas do Vale do Ribeira ratificados por falantes locais. Por fim, para vizinhos do entorno que não integram a Rede de Confiança, o \texttt{col-gatewayd} serve um \textbf{Portal Municipal do Vizinho} aberto, sem cookies e sem DIDs em um terminal de passagem E-Ink/web, permitindo que qualquer pessoa no quarteirão consulte telemetria pública de bacia hidrográfica ou ruído, reserve salas comunitárias (Cenário~\texttt{Epsilon}), localize abrigos térmicos em tempestades ou ondas de calor (Cenário~\texttt{Upsilon}) ou protocole demandas de vizinhança sem jamais precisar criar uma conta.
+
+\subsection{Padrões de Mostradores de Oficina, Laboratório e Santuário: Bancadas, Quarentena da \textit{Bancada Química} e Corta-Fogos \textit{Têmenos}}
+\label{subsec:ch6-bench-chembench-temenos}
+
+As regras termodinâmicas de mostradores acima moldam diretamente as superfícies especializadas de hardware da Constelação na v3.6:
+\begin{itemize}
+    \item \textbf{Bancadas de Fundição e Potência (\textit{Bancada de Circuitos}, \textit{Powerbench}, \textit{Cellbench}):} Lousas de chão de oficina impõem paletas monocromáticas E-Ink de alto contraste ou OLED atenuado com alvos para luvas isolantes $\ge 64 \times 64\,\mathrm{CSS\,px}$, exibindo telemetria viva em ponto fixo de \texttt{mV}, \texttt{mW}, \texttt{mK} e harmônicas ao lado do estado tátil do intertravamento de Parada de Emergência / LOTO em hardware.
+    \item \textbf{Sinalização de Quarentena de Vasos da \textit{Bancada Química} (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}):} Terminais de vasos reativos pareiam etiquetas NFC passivas nos frascos e reatores com placas biestáveis E-Ink de lote para que excursões perigosas de \texttt{mpH} ou bloqueios contra disparo térmico permaneçam inequivocamente legíveis no vidro da capela mesmo durante um apagão da rede elétrica.
+    \item \textbf{Corta-Fogos Seculares de Festivais \textit{Têmenos} (\texttt{shacl\_lambda\_temenos\_v36.jsonld}):} Lentes de encontros culturais exibem envelopes públicos de decibéis acústicos (\texttt{cB}) e mapas de acessibilidade de entrada livre enquanto se vinculam diretamente ao Trinco Mecânico de Espaço Não Mediado do recinto, assegurando que santuários festivos ou cerimoniais permaneçam livres de gravação ambiente.
+\end{itemize}
 
 \begin{figure}[htbp]
 \centering

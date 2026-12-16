@@ -21,7 +21,7 @@ Uma auditoria honesta de engenharia dos artefatos semânticos iniciais do reposi
 
 Quando um único cliente web inicial analisa chaves JSON brutas por casamento de strings sem expandir os mapeamentos \texttt{@context} do JSON-LD, essa divergência de IRIs permanece latente. No instante em que duas Lentes de Aplicação independentes expandem e canonicalizam quádruplas RDF antes da assinatura em hardware, porém, \texttt{https://collective.network/ontology/v1/SovereignNeed} e \texttt{https://collective.mesh/ontology/v1\#SovereignNeed} expandem para predicados não idênticos, quebrando a equivalência criptográfica.
 
-A Versão~3.1 ratifica, portanto, um único namespace-raiz governado em todos os esquemas da Camada~6, preservando apelidos retrocompatíveis permanentes dentro de pacotes de contexto offline endereçados por conteúdo:
+A Versão~3.6 ratifica, portanto, um único namespace-raiz governado em todos os esquemas da Camada~6, preservando apelidos retrocompatíveis permanentes dentro de pacotes de contexto offline endereçados por conteúdo:
 \begin{equation}
     \mathcal{N}_{\mathrm{core}} = \texttt{https://w3id.org/collective/v1/}
 \end{equation}
@@ -70,11 +70,11 @@ Em uma Constelação de Lentes de Aplicação heterogêneas---PWAs em JavaScript
 \end{equation*}
 Como o delimitador \texttt{"|"} pode ocorrer legitimamente dentro de prosa jurídica ou expressões BPMN sem enquadramento de comprimento, deslocar bytes através de uma fronteira de barra vertical produz resumos SHA-256 idênticos para tratados distintos!
 
-A Versão~3.1 elimina tanto a deriva de serialização quanto a ambiguidade por delimitadores por meio de um protocolo de canonicalização em duas camadas pareado com enquadramento explícito de comprimento big-endian de 64 bits e rótulos de separação de domínio:
+A Versão~3.6 elimina tanto a deriva de serialização quanto a ambiguidade por delimitadores por meio de um protocolo de canonicalização em duas camadas pareado com enquadramento explícito de comprimento big-endian de 64 bits e rótulos de separação de domínio:
 \begin{enumerate}
     \item \textbf{Canonicalização no Nível de Grafo (\texttt{RDFC-1.0}):} Qualquer intenção ou grafo de esquema JSON-LD $G$ é expandido contra o registro offline fixado de \texttt{@context} (rejeitando quaisquer propriedades não mapeadas via modo estrito \texttt{@vocab: null} para que erros de digitação nunca desapareçam silenciosamente durante a expansão) e normalizado em N-Quads canônicos pelo algoritmo W3C RDF Dataset Canonicalization (\texttt{RDFC-1.0}, sucessor do \texttt{URDNA2015}) \parencite{w3c2024rdfc}. Identificadores de nós em branco são renomeados deterministicamente (\texttt{\_:c14n0}, \texttt{\_:c14n1}, $\dots$) exclusivamente por isomorfismo de grafo.
     \item \textbf{Canonicalização de Envelope de Fio (\texttt{RFC 8785 JCS}):} Envelopes de metadados de transporte que envolvem N-Quads canônicos são serializados estritamente sob o esquema IETF RFC~8785 JSON Canonicalization Scheme \parencite{rfc8785}, impondo ordenação lexicográfica de chaves em UTF-16 e formatação inteira determinística.
-    \item \textbf{Compromissos com Prefixo de Comprimento e Separação de Domínio:} Todo compromisso composto antepõe um separador de domínio ASCII versionado $\tau \in \{\texttt{"COL-INTENT-V3.1\textbackslash0"}, \texttt{"COL-TREATY-V3.1\textbackslash0"}\}$ seguido por comprimentos explícitos em bytes sem sinal de 64 bits em big-endian $\mathrm{BE64}(|x_i|)$ para cada carga constituinte $x_i$:
+    \item \textbf{Compromissos com Prefixo de Comprimento e Separação de Domínio:} Todo compromisso composto antepõe um separador de domínio ASCII versionado $\tau \in \{\texttt{"COL-INTENT-V3.6\textbackslash0"}, \texttt{"COL-TREATY-V3.6\textbackslash0"}\}$ seguido por comprimentos explícitos em bytes sem sinal de 64 bits em big-endian $\mathrm{BE64}(|x_i|)$ para cada carga constituinte $x_i$:
     \begin{equation}
         \mathrm{CID}(\tau, x_1, \dots, x_k) = \mathrm{SHA256}\!\left(\tau \;\middle\|\; \big\|_{i=1}^{k} \bigl(\mathrm{BE64}(|x_i|) \,\|\, x_i\bigr)\right)
         \label{eq:length-prefixed-cid}
@@ -168,6 +168,63 @@ struct IntegerPropertyConstraint {
 } // namespace col::commons::semantic
 \end{lstlisting}
 
+\section{A Escada Semântica Fundamentada (Níveis 1--5), a Linha Vermelha Rígida e os 20 Contratos SHACL DRC em Mundo Fechado}
+\label{sec:grounded-semantic-ladder}
+
+À medida que a Constelação cresceu de cinco lentes iniciais para mais de dezessete Lentes de Aplicação especializadas cobrindo contenção biomédica, metrologia de fundição, federação biorregional e ofício doméstico sereno, uma pilha ontológica irrestrita teria convidado à inflação semântica em mundo aberto. Lógicas de descrição ilimitadas rompem o determinismo offline: um raciocinador em mundo aberto pode adiar erros de propriedade ausente, mesclar silenciosamente predicados comunitários incompatíveis ou travar o fluxo de admissão de um nó de borda por expansão indecidível de tablôs.
+
+A Versão~3.6 formaliza, portanto, uma estrita \textbf{Escada Semântica Fundamentada em Cinco Níveis} regida por uma \textbf{Linha Vermelha Rígida} constitucional:
+
+\begin{enumerate}
+    \item \textbf{Nível~1 --- Fixação Estrita de \texttt{@context} JSON-LD~1.1 com \texttt{@vocab: null}:} Todo documento de intenção, tratado e lente resolve todas as chaves estritamente contra um pacote \texttt{@context} offline endereçado por conteúdo via SHA-256. Termos não mapeados falham em modo fechado com \texttt{ERR\_UNMAPPED\_TERM}.
+    \item \textbf{Nível~2 --- Portões de Ingresso \texttt{SHACL} em Mundo Fechado (\texttt{sh:closed: true}):} Todo esquema de intenção ratificado termina em um \texttt{sh:NodeShape} em mundo fechado impondo tipos exatos de inteiro de 64~bits \texttt{xsd:integer}, escala SI em ponto fixo \texttt{QUDT} e limites físicos determinísticos (\texttt{sh:minInclusive} / \texttt{sh:maxInclusive}) em tempo de passagem linear $O(|G|)$.
+    \item \textbf{Nível~3 --- Projeções de Grafos Nomeados \texttt{RDFC-1.0} + \texttt{SPARQL}:} Consultas entre camadas dentro do \texttt{col-commonsd} são avaliadas estritamente sobre Grafos Nomeados locais canonicalizados, sem federação remota.
+    \item \textbf{Nível~4 --- Pontes Semânticas Offline \texttt{SKOS} Assinadas por Humanos:} Quando duas comunidades autônomas (como uma assembleia indígena de bacia hidrográfica e uma guilda vizinha de fundição) desejam relacionar termos de domínio sem sacrificar o vocabulário primário de nenhuma das duas, Guardiões ratificam pontes offline estáticas em \texttt{SKOS} (\texttt{skos:exactMatch}, \texttt{skos:closeMatch}, \texttt{skos:broadMatch}, \texttt{skos:narrowMatch}) assinadas sob governança da Camada~5 e não repúdio em Domínio~B (Capítulo~\ref{ch:authorship-crdt}).
+    \item \textbf{Nível~5 --- Auditorias Finitas de Segurança \& Privacidade em Datalog de Horizonte Limitado:} Verificações automatizadas de divulgação entre anéis e regras de quarentena de perigo executam estritamente como programas Datalog estratificados de horizonte finito ($k \le 3$ estratos, prova estática de terminação), garantindo recursão infinita zero e inferência não determinística zero dentro de \texttt{l5\_l6.sock} e \texttt{l6\_l7.sock}.
+\end{enumerate}
+
+\begin{invariant}[A Linha Vermelha Rígida: Mecanismos Semânticos Proibidos]
+\label{inv:semantic-hard-red-line}
+Daemons da Camada~6 e Lentes de Aplicação JAMAIS DEVEM implantar raciocinadores de tablô em mundo aberto \textbf{OWL~DL}, equivalências colapsadoras de identidade \textbf{\texttt{owl:sameAs}} entre grafos comunitários, nem \textbf{negociação HTTP/de rede de \texttt{@context} em tempo de execução ou casamento automatizado de ontologias} nos caminhos operacionais de execução das Camadas~4, 5 ou~6. Equivalência entre comunidades jamais é inferida pelas costas dos Guardiões; ela existe exclusivamente onde Guardiões assinam explicitamente uma ponte semântica estática \texttt{SKOS} de Nível~4.
+\end{invariant}
+
+Todas as vinte formas \texttt{SHACL} Design-Ready-Code (\texttt{DRC}) ativas em \texttt{core/6\_intent/shacl/} (ao lado das três formas fundadoras de partida do Estágio~1A \texttt{shacl\_oasis\_beacon.jsonld}, \texttt{shacl\_tau\_genesis.jsonld} e \texttt{shacl\_zero\_lifecycle.jsonld}) satisfazem \texttt{@vocab: null} e \texttt{sh:closed: true} com zero floats IEEE-754, conforme catalogado na Tabela~\ref{tab:ch2-shacl-drc-catalog}.
+
+\begin{table}[htbp]
+\centering
+\caption{Todos os 20 Contratos \texttt{SHACL} DRC Ativos em Mundo Fechado (\texttt{@vocab: null}, \texttt{sh:closed: true}) em \texttt{core/6\_intent/shacl/}}
+\label{tab:ch2-shacl-drc-catalog}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Arquivo do Contrato SHACL} & \textbf{Escopo na Constelação} & \textbf{Portão Chave em Ponto Fixo / Segurança} \\
+\midrule
+\texttt{shacl\_zero\_lithos\_v36.jsonld} & \textit{Lithos} (Onda~A / Zero) & Limites térmicos do kit-semente, potência ($\le 12\,\mathrm{W}$), Neblina Legada \\
+\texttt{shacl\_zeta\_r0\_r1\_access\_v36.jsonld} & \textit{Acesso Zeta R0/R1} (Onda~A) & Modalidade acessível \texttt{R0}/\texttt{R1}, contraste, temporização áudio/Braille \\
+\texttt{shacl\_alpha\_cellbench\_v36.jsonld} & \textit{Cellbench} (Onda~B / Alpha) & Tensão de célula (\texttt{mV}), resistência interna, ciclagem SOP/SOH \\
+\texttt{shacl\_alpha\_circuitbench\_v36.jsonld} & \textit{Bancada de Circuitos} (Onda~B / Alpha) & Refluxo PCB \texttt{mK}, limites de trilho, metrologia ESR/fuga \\
+\texttt{shacl\_alpha\_powerbench\_v36.jsonld} & \textit{Powerbench} (Onda~B / Alpha) & Eficiência de conversor (\texttt{bp}), harmônicas \& patamar térmico \\
+\texttt{shacl\_beta\_xenia\_v36.jsonld} & \textit{Xênia} (Onda~B / Beta) & Ajuda mútua em cinco artérias \& corta-fogo L7 de PI/dados \\
+\texttt{shacl\_tau\_waystation\_v35.jsonld} & \textit{Passarela} (Onda~C / Tau) & \texttt{CID} de pacote offline, cota de sincronização, isolamento \texttt{R0--R2} \\
+\texttt{shacl\_iota\_episteme\_v36.jsonld} & \textit{Episteme} (Onda~D / Iota) & Falseabilidade empírica de protocolo, quórum de replicação \\
+\texttt{shacl\_lambda\_joy\_of\_creating\_v36.jsonld} & \textit{Alegria de Criar} (Onda~D / Lambda) & Comum voluntário de oficina, orçamento de ofício, zero cotas métricas \\
+\texttt{shacl\_lambda\_temenos\_v36.jsonld} & \textit{Têmenos} (Onda~D / Lambda) & Festival secular / acústica \texttt{cB}, portão de vigilância zero \\
+\texttt{shacl\_pi\_politeia\_v36.jsonld} & \textit{Politeia} (Onda~E / Pi) & Cédula de delegado biorregional \texttt{R3--R6} \& sincronia Ágora \\
+\texttt{shacl\_pi\_techne\_v36.jsonld} & \textit{Tékhne} (Onda~E / Pi) & Guildas de aprendizes, ponte trabalhista/sindical/licenciamento \texttt{L7} \\
+\texttt{shacl\_xi\_atrium\_v36.jsonld} & \textit{Átrio} (Onda~E / Xi) & Hospitalidade de santuário cívico, escudo de privacidade \texttt{R0--R2} \\
+\texttt{shacl\_chi\_wellcraft\_v36.jsonld} & \textit{Bem-Viver / Olho Interior} (Onda~F) & Triagem de duplo consentimento \texttt{R0/R1}, escudo Zero-Log de sofrimento \\
+\texttt{shacl\_chi\_materia\_medica\_v36.jsonld} & \textit{Materia Medica} (Onda~F / Chi) & Cadeia fria \texttt{mK}, validade, rastreio de lote manipulado \\
+\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld} & \textit{Bancada Química} (Onda~F / Chi+Iota) & Estequiometria de vaso, \texttt{mpH}, intertravamento de fuga térmica \\
+\texttt{shacl\_upsilon\_harborline\_v36.jsonld} & \textit{Linha de Abrigo} (Onda~F / Upsilon) & Liberação de frete marítimo/portuário, lastro \& inspeção de casco \\
+\texttt{shacl\_psi\_peaceway\_v36.jsonld} & \textit{Via de Paz} (Onda~G / Psi) & Tratado não bloqueante, arbitragem de fissão, cordão \texttt{Rho} \\
+\texttt{shacl\_biome\_adaptation\_v50.jsonld} & \textit{Adaptação de Bioma} (12 Biomas) & Parâmetros de bioma de bacia, veto \texttt{FPIC} \texttt{BIOME-12} \\
+\texttt{shacl\_red\_team\_dossier\_v50.jsonld} & \textit{Auditoria Red-Team} (24/24 Vetores) & Dossiê adversarial (linha de base \texttt{8.831 bp} / \texttt{1.169 bp}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \section{DAGs Estequiométricos de Necessidades, Ontologias de Cultivares e Plantas Multicamada de Instalação}
 \label{sec:needs-cultivars-blueprints}
 
@@ -198,7 +255,7 @@ Por fim, \texttt{core/6\_intent/blueprints/*.jsonld} demonstra como a superfíci
     \item \textbf{Projeções Espaciais e de Fidelidade:} Geometria de caixa envolvente, orçamentos calóricos ergonômicos e perfis de fidelidade multirresolução (\texttt{MACRO\_ABSTRACTED} para planejamento arquitetônico, \texttt{MULTI\_STAGE\_SUBSET} para coreografia doméstica diária e \texttt{FULL\_STOICHIOMETRIC\_HIL} para verificação com hardware no laço).
 \end{enumerate}
 
-\begin{lstlisting}[language=jsonld,caption={Fragmento canônico JSON-LD v3.1 harmonizando estequiometria de \texttt{SovereignNeed} com unidades puras em ponto fixo de 64 bits (\texttt{uJ}, \texttt{mg}, \texttt{mL} e \texttt{mK}).}]
+\begin{lstlisting}[language=jsonld,caption={Fragmento canônico JSON-LD v3.6 harmonizando estequiometria de \texttt{SovereignNeed} com unidades puras em ponto fixo de 64 bits (\texttt{uJ}, \texttt{mg}, \texttt{mL} e \texttt{mK}).}]
 {
   "@context": {
     "@version": 1.1,
