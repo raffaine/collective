@@ -93,7 +93,7 @@ Chaque fois que le \textbf{Loquet mécanique d'espace non médiatisé} d'une pi�
 
 Lorsque les gardiens et gardiennes utilisent bel et bien des applications graphiques de la Constellation, ces interfaces doivent honorer l'ergonomie humaine universelle plutôt qu'un microtexte «~cyberpunk~» compact. Comme le documente notre Conseil de spécialistes au chapitre~\ref{ch:oasis-council-l6}, la feuille de styles initiale d'amorçage avait hérité d'habitudes de tableau de bord diagnostique dense --- codant en dur des tailles de police de $8{,}5\text{--}9{,}5\,\mathrm{px}$, des boutons $< 24\,\mathrm{px}$, des contours \texttt{:focus} supprimés et un texte gris ardoise atténué sur fond bleu marine offrant un contraste de $\approx 5{,}6{:}1$.
 
-La version~3.1 impose la conformité \textbf{W3C WCAG~2.2 niveau~AAA} \parencite{w3c2023wcag} sur chaque feuille de jetons de design de la Constellation en production :
+La version~3.6 impose la conformité \textbf{W3C WCAG~2.2 niveau~AAA} \parencite{w3c2023wcag} sur chaque feuille de jetons de design de la Constellation en production :
 \begin{enumerate}
     \item \textbf{Contraste de luminance relative $\ge 7{,}0 : 1$ :} Pour des luminances linéarisées de canaux sRGB $L = 0{,}2126 R_{\mathrm{lin}} + 0{,}7152 G_{\mathrm{lin}} + 0{,}0722 B_{\mathrm{lin}}$, le rapport de contraste avant-plan sur arrière-plan pour tout texte courant et toute télémétrie numérique DOIT satisfaire :
     \begin{equation}
@@ -104,7 +104,7 @@ La version~3.1 impose la conformité \textbf{W3C WCAG~2.2 niveau~AAA} \parencite
     \item \textbf{Focus clavier, ARIA itinérant et équivalents BPMN en prose linéaire :} Chaque élément interactif affiche un anneau \texttt{:focus-visible} à haut contraste de $3\,\mathrm{px}$ ; les contrôles d'onglets implémentent WAI-ARIA \texttt{role="tablist"}, \texttt{aria-selected}, \texttt{aria-controls} et un \texttt{tabindex} itinérant aux touches fléchées ; \texttt{prefers-reduced-motion: reduce} désactive toutes les transitions ; et \textbf{chaque graphe visuel d'état BPMN génère un parcours linéaire synchronisé en prose navigable par lecteur d'écran} afin que les gardiens aveugles disposent d'une parité de $100\,\%$ dans l'audit des flux de Couche~4.
 \end{enumerate}
 
-\begin{lstlisting}[caption={Jetons de design adaptatifs WCAG 2.2 AAA et E-Ink / Impression ratifiés en v3.1 remplaçant les styles HUD inférieurs à 10px.}]
+\begin{lstlisting}[caption={Jetons de design adaptatifs WCAG 2.2 AAA et E-Ink / Impression ratifiés en v3.6 remplaçant les styles HUD inférieurs à 10px.}]
 :root {
   /* Palette calme sombre WCAG 2.2 AAA : #f8fafc sur #090d16 => Contraste 17,8 : 1 */
   --col-bg-surface: #090d16;
@@ -137,6 +137,16 @@ La version~3.1 impose la conformité \textbf{W3C WCAG~2.2 niveau~AAA} \parencite
 \subsection{Lexiques dialectaux communautaires et portail municipal du voisinage sans identifiant}
 
 L'accessibilité s'étend au-delà du contraste visuel à l'inclusion linguistique et civique. Chaque libellé SHACL et chaque gabarit de Relecture déterministe au sein de \texttt{col-commonsd} se résout à travers des jeux de ressources multilingues gouvernés par la communauté (balises \texttt{@language} en JSON-LD) : ils assurent la primauté du français québécois naturel pour les interfaces, la synthèse vocale et la documentation conformément à la \texttt{Loi~101 / Loi~96}, tout en prenant en charge les langues autochtones du territoire ratifiées par leurs locuteurs (\emph{kanien'kéha} à Tiohtià:ke, \emph{anishinaabemowin} à Mooniyang, \emph{innu-aimun} au Nitassinan), les langues des voisinages montréalais issus de l'immigration et des formulations en langage clair pour l'accessibilité cognitive. Enfin, pour les voisins des alentours qui ne font pas partie de la Toile de confiance, \texttt{col-gatewayd} dessert un \textbf{Portail municipal du voisinage} ouvert, sans témoin de connexion (\emph{cookie}) et sans DID (respectant strictement la minimisation de la \texttt{Loi~25}), sur une borne E-Ink/web de passage : toute personne du pâté de maisons peut ainsi consulter la télémétrie publique du bassin versant du Saint-Laurent ou du bruit de ruelle, réserver une salle communautaire (scénario~\texttt{Epsilon}), repérer les haltes-chaleur lors d'une tempête ou panne hivernale (scénario~\texttt{Upsilon}) ou déposer une pétition de voisinage sans jamais créer de compte.
+
+\subsection{Modèles d'affichage d'atelier, de laboratoire et de sanctuaire : établis techniques, quarantaine \textit{Établi Chimique} et pare-feu laïques \textit{Téménos}}
+\label{subsec:ch6-bench-chembench-temenos}
+
+Les règles thermodynamiques d'affichage ci-dessus façonnent directement les surfaces matérielles spécialisées de la Constellation en version~3.6 :
+\begin{itemize}
+    \item \textbf{Établis de fonderie et d'énergie (\textit{Établi-Circuit}, \textit{Powerbench}, \textit{Cellbench}) :} Les ardoises de plancher d'atelier imposent des palettes E-Ink monochromes à haut contraste ou OLED atténuées dotées de cibles pour gants isolants $\ge 64 \times 64\,\mathrm{CSS\,px}$, affichant en direct la télémétrie en virgule fixe (\texttt{mV}, \texttt{mW}, \texttt{mK}) et harmonique aux côtés de l'état tactile matériel d'arrêt d'urgence et de cadenassage \texttt{LOTO}.
+    \item \textbf{Signalisation de quarantaine de réacteurs \textit{Établi Chimique} (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}) :} Les terminaux de réacteurs chimiques associent des étiquettes NFC passives sur cuve à des afficheurs de lot E-Ink bistables afin que toute dérive dangereuse en \texttt{mpH} ou tout verrouillage contre l'emballement thermique demeure incontestablement lisible sur la vitre de la hotte, même lors d'une panne générale du réseau.
+    \item \textbf{Pare-feu laïques de rassemblement \textit{Téménos} (\texttt{shacl\_lambda\_temenos\_v36.jsonld}) :} Les lentilles de rassemblements culturels affichent les enveloppes publiques de décibels acoustiques (\texttt{cB}) et des cartes d'accessibilité sans rendez-vous, tout en se liant directement au loquet physique d'espace non médiatisé de la salle afin que les sanctuaires festifs ou cérémoniels demeurent exempts de toute captation ambiante.
+\end{itemize}
 
 \begin{figure}[htbp]
 \centering

@@ -32,13 +32,13 @@ $R_1$ & N\oe{}ud souverain local / Assemblée du foyer & LAN filaire / Wi-Fi loc
 \addlinespace[3pt]
 $R_2$ & Maillage de ruelle, quartier et vallée & RF point à point courte portée / fibre ($<250\,\mathrm{ms}$) & Groupes de travail inter-grappes ; bibliothèque d'outils partagée et planification des triporteurs. & Crédit mutuel bilatéral à somme nulle \texttt{BCC} ($[-C_{u\to v}, +C_{v\to u}]$). \\
 \addlinespace[3pt]
-$R_3$ & Congrès de bassin versant (sous-bassin) & LoRa directionnel / DTN Reticulum ($1\,\mathrm{s}$--$6\,\mathrm{h}$) & Assemblées citoyennes par tirage au sort \parencite{fishkin1991} ; comités écologiques des Générations futures. & \texttt{BCC} encadrés par traité + multiplicateurs hydrologiques $\lambda_{\mathrm{ERC}}$. \\
+$R_3$ & Congrès de bassins versants partagés & LoRa directionnel / DTN Reticulum ($1\,\mathrm{s}$--$6\,\mathrm{h}$) & Assemblées citoyennes par tirage au sort \parencite{fishkin1991} ; comités écologiques des Générations futures. & \texttt{BCC} encadrés par traité + multiplicateurs hydrologiques $\lambda_{\mathrm{ERC}}$. \\
 \addlinespace[3pt]
-$R_4$ & Guildes et assemblées biorégionales ($\le 150\,\mathrm{km}$) & Reticulum multi-sauts / courrier physique ($1\,\mathrm{h}$--$7\,\mathrm{j}$) & Cartes argumentatives asynchrones ; normes techniques inter-guildes et pactes de fonderie lourde. & Agora d'exergie en entiers purs \texttt{CDA} descendant $\mathrm{L6}\to\mathrm{L3}$ ; Jubilés des communs. \\
+$R_4$ & Guildes et assemblées biorégionales (biorégion naturelle) & Reticulum multi-sauts / courrier physique ($1\,\mathrm{h}$--$7\,\mathrm{j}$) & Cartes argumentatives asynchrones (\textit{Politeia}) ; normes techniques inter-guildes et pactes de fonderie lourde. & Agora d'exergie en entiers purs \texttt{CDA} descendant $\mathrm{L6}\to\mathrm{L3}$ ; Jubilés des communs. \\
 \addlinespace[3pt]
-$R_5$ & Fédération continentale & Rail en stockage-retransmission / passerelles dorsales ($1\,\mathrm{j}$--$30\,\mathrm{j}$) & Congrès de délégués fédérés ; traités ricardiens de minéraux et de corridors ferroviaires. & Troc sous séquestre multi-jalons \texttt{Treaty\_CID} et communs de savoir. \\
+$R_5$ & Corridors continentaux et géologiques & Rail en stockage-retransmission / passerelles dorsales ($1\,\mathrm{j}$--$30\,\mathrm{j}$) & Congrès de délégués fédérés ; traités ricardiens de minéraux et de corridors ferroviaires. & Troc sous séquestre multi-jalons \texttt{Treaty\_CID} et communs de savoir. \\
 \addlinespace[3pt]
-$R_6$ & Communs planétaires et sanctuaire d'accueil & Archives tolérantes aux délais / portail municipal ouvert & Pactes de normes scientifiques ; pétitions ouvertes du voisinage ; accueil des invités migrants. & Plancher humanitaire universel d'hébergement ($B_{\mathrm{baseline}}$) ; zéro profilage. \\
+$R_6$ & Communs planétaires (seul anneau préexistant) et sanctuaire d'accueil & Archives tolérantes aux délais / portail municipal ouvert & Pactes de normes scientifiques ; pétitions ouvertes du voisinage ; accueil des invités migrants. & Plancher humanitaire universel d'hébergement ($B_{\mathrm{baseline}}$) ; zéro profilage. \\
 \bottomrule
 \end{tabular}%
 }
@@ -86,7 +86,7 @@ Alors que la subsistance quotidienne à l'intérieur de $R_0$ et $R_1$ se coordo
 
 La frontière la plus décisive de l'économie de la Couche~6 réside dans ce que l'Agora \emph{refuse} de tarifer. Lorsque des expériences coopératives tentent d'enregistrer, de tarifer ou d'enchérir la cuisine domestique, les soins aux nourrissons, l'accompagnement des aînés, le soutien au deuil, le mentorat ou le triage clinique d'urgence sur le même grand livre que la tôle d'acier et les kilowattheures, la solidarité familiale et relationnelle se corrode rapidement en comptabilité transactionnelle \parencite{illich1973,han2015}, tout en risquant une requalification en salariat commercial assujetti aux charges et impôts sous les lois du travail héritées \parencite{alamo1985} --- telles que la \emph{Loi sur les normes du travail} au Québec.
 
-En vertu de la charte ratifiée v3.1 de la Communauté sémantique, le soin humain et les socles vitaux (alimentation $B_{\mathrm{baseline}}$, eau potable, abri thermique, soin domestique $R_0$, garde des enfants et accompagnement des aînés, enseignement d'apprentissage et triage médical aigu) sont \textbf{strictement non commensurables} avec les crédits d'exergie échangeables :
+En vertu de la charte ratifiée v3.6 de la Communauté sémantique, le soin humain et les socles vitaux (alimentation $B_{\mathrm{baseline}}$, eau potable, abri thermique, soin domestique $R_0$, garde des enfants et accompagnement des aînés, enseignement d'apprentissage et triage médical aigu) sont \textbf{strictement non commensurables} avec les crédits d'exergie échangeables :
 \begin{equation}
   \texttt{domestic\_care\_token\_minting} \;\equiv\; 0.
   \label{eq:care-non-commensurability}
@@ -102,7 +102,7 @@ Soit $\mathcal{T}_{\mathrm{care}}$ l'ensemble des classes ontologiques couvrant 
 
 Dans le prototype initial de la Phase~1 (\texttt{src/daemons/col-commonsd/main.cpp:226--298}), \texttt{AgoraOrder} et \texttt{AgoraExecution} représentaient les prix et les quantités par des variables \texttt{double} IEEE-754 (\texttt{double price\_exergy\_mj}, \texttt{double quantity\_kwh}) et compensaient les points médians par division en virgule flottante \texttt{(P\_bid + P\_ask) / 2.0} avec un test d'effacement arbitraire \texttt{<= 0.0001}. À travers des n\oe{}uds hétérogènes \texttt{x86\_64} et \texttt{aarch64} rejouant des flux d'ordres Reticulum différés, les modes d'arrondi IEEE-754 et les résidus sous-normaux menacent le consensus bit-à-bit des racines d'état.
 
-La spécification ratifiée v3.1 remplace tous les champs flottants de l'Agora par des entiers SI à virgule fixe de 64~bits purs (\texttt{AgoraOrderV3}). Chaque \textbf{Crédit d'exergie} canonique vaut exactement $1{,}0\,\mathrm{kWh} = 3{,}6\,\mathrm{MJ}$ exprimés en microjoules ($\mu\mathrm{J}$) :
+La spécification ratifiée v3.6 remplace tous les champs flottants de l'Agora par des entiers SI à virgule fixe de 64~bits purs (\texttt{AgoraOrderV3}). Chaque \textbf{Crédit d'exergie} canonique vaut exactement $1{,}0\,\mathrm{kWh} = 3{,}6\,\mathrm{MJ}$ exprimés en microjoules ($\mu\mathrm{J}$) :
 \begin{equation}
   1\text{ Crédit d'exergie} \;=\; 3{,}6\,\mathrm{MJ} \;=\; 3\,600\,000\,000\,000\,\mu\mathrm{J} \;=\; 3{,}6 \times 10^{12}\,\mu\mathrm{J}.
   \label{eq:exergy-credit-uj}
@@ -267,7 +267,7 @@ Un traité ricardien comporte trois volets synchronisés :
   \item \textbf{Invariants de processus déterministes ($\mathrm{Invariants}_{\mathrm{BPMN}}$) :} Chorégraphie BPMN~2.0 \parencite{omg2011bpmn} compilée en un binaire WebAssembly sans virgule flottante \parencite{haas2017wasm} qui impose les échéances de livraison HLC, les verrous d'attestation matérielle en deux phases et les arrêts autonomes de délestage dans \texttt{col-execd}.
 \end{enumerate}
 
-Pour garantir la résistance aux collisions et l'identité bit-à-bit entre implémentations, la v3.1 remplace la concaténation par délimiteur non échappé par un condensat canonique séparé par domaine et préfixé par longueur en grand-boutien de 64~bits :
+Pour garantir la résistance aux collisions et l'identité bit-à-bit entre implémentations, la v3.6 remplace la concaténation par délimiteur non échappé par un condensat canonique séparé par domaine et préfixé par longueur en grand-boutien de 64~bits :
 \begin{equation}
   \mathrm{Treaty\_CID} = \mathrm{SHA256}\Big(
     \texttt{"COL-TREATY-V3\textbackslash0"}
@@ -516,4 +516,15 @@ Le franchisage libre éclaire également la manière dont un \textbf{N\oe{}ud G�
     \item \textbf{Le bail de frontière spatiale, acoustique et électrique du N\oe{}ud Enveloppant d'habitat :} Plafonnant l'activité du local~104 après 21~h à $L_{\max} = 5\,500\,\mathrm{cB}$ ($55{,}0\,\mathrm{dBA}$) et $P_{\max} = 1\,500\,000\,\mathrm{mW}$ ($1{,}5\,\mathrm{kW}$).
 \end{enumerate}
 
-L'architecture constitutionnelle de la Communauté sémantique étant désormais posée --- depuis les membranes bilatérales de sockets, le démon sémantique de style HTTP, la localisation SI en bordure humaine, la paternité signée par matériel en local d'abord, la saisie des besoins sans surveillance, le catalogue de référence à cinq Lentilles, les modèles de langage en périphérie à double bac à sable et les afficheurs thermodynamiques WCAG~2.2~AAA jusqu'à l'Agora biorégionale et au franchisage libre ---, le Chapitre~\ref{ch:oasis-council-l6} examine directement l'implémentation de référence dans le dépôt afin d'auditer ce qui s'exécute déjà de bout en bout aujourd'hui, de spécifier l'ergonomie de scrutin en Couche~6 pour $V_i(t) = 1 + R_i(t)$ et la jurisprudence à voie lente, et de tracer la feuille de route d'ingénierie v3.2.
+\subsection{Lentilles de la Constellation v3.6 pour les anneaux externes : \textit{Politeia}, \textit{Technè}, \textit{Xénia} et \textit{Voie de Paix}}
+\label{subsec:ch7-outer-ring-lenses}
+
+À travers les Anneaux~$R_3$ à~$R_6$, quatre Lentilles d'application dédiées de la version~3.6 rendent opérationnels les mécanismes de l'Agora et des traités ci-dessus :
+\begin{itemize}
+    \item \textbf{\textit{Politeia} (\texttt{/l6/pi/politeia}, \texttt{shacl\_pi\_politeia\_v36.jsonld}) :} Coordonne la délibération asynchrone de l'Agora et les scrutins à quorum de délégués de $R_3$ à $R_6$ strictement selon les bassins versants partagés, les biorégions naturelles, les corridors continentaux et les Communs planétaires, en rejetant tout plafond arbitraire de distance à vol d'oiseau.
+    \item \textbf{\textit{Technè} (\texttt{/l6/pi/techne}, \texttt{shacl\_pi\_techne\_v36.jsonld}) et triage Couche~7 \textit{Epsilon} :} Relie l'attestation d'apprentissage des guildes à la confrontation externe sur \texttt{l6\_l7.sock} touchant le travail, les accréditations syndicales et les permis statutaires ou professionnels, afin que les coopératives défendent leur autonomie collective à la carapace juridique.
+    \item \textbf{\textit{Xénia} (\texttt{/l6/beta/xenia}, \texttt{shacl\_beta\_xenia\_v36.jsonld}) :} Régit l'hospitalité réciproque et l'entraide à cinq artères entre milieux de vie --- habitation, alimentation, mobilité, outillage partagé ainsi que politiques dédiées de passerelle PI et données de la Couche~7.
+    \item \textbf{\textit{Voie de Paix} (\texttt{/l6/psi/peaceway}, \texttt{shacl\_psi\_peaceway\_v36.jsonld}) :} Compile les traités de corridors sans blocus, les protocoles de scission pacifique de milieux de vie et les isolements sans contagion du scénario~\texttt{Rho} afin qu'une sécession structurelle ou une quarantaine épidémiologique ne dégénère jamais en famine logistique collective.
+\end{itemize}
+
+L'architecture constitutionnelle de la Communauté sémantique étant désormais posée --- depuis les membranes bilatérales de sockets, le démon sémantique de style HTTP, la localisation SI en bordure humaine, la paternité signée par matériel en local d'abord, la saisie des besoins sans surveillance, la Constellation v3.6 à 17+~lentilles, les modèles de langage en périphérie à double bac à sable et les afficheurs thermodynamiques WCAG~2.2~AAA jusqu'à l'Agora biorégionale et au franchisage libre ---, le Chapitre~\ref{ch:oasis-council-l6} examine directement l'implémentation de référence dans le dépôt afin d'auditer ce qui s'exécute déjà de bout en bout aujourd'hui, de spécifier l'ergonomie de scrutin en Couche~6 pour $V_i(t) = 1 + R_i(t)$ et la jurisprudence à voie lente, et de tracer la feuille de route d'ingénierie v3.6.

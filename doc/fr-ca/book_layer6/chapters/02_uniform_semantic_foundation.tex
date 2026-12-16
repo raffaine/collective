@@ -21,7 +21,7 @@ Un audit honnête d'ingénierie des artefacts sémantiques d'amorçage du dépô
 
 Lorsqu'un unique client Web d'amorçage analyse des clés JSON brutes par simple correspondance de chaînes sans développer les mappages \texttt{@context} JSON-LD, une telle divergence d'IRI demeure latente. Dès l'instant où deux Lentilles d'application indépendantes développent et canonisent des quadruplets RDF avant signature matérielle, cependant, \texttt{https://collective.network/ontology/v1/SovereignNeed} et \texttt{https://collective.mesh/ontology/v1\#SovereignNeed} se développent en prédicats non identiques, brisant l'équivalence cryptographique.
 
-La Version~3.1 ratifie donc un espace de noms racine gouverné unique à travers tous les schémas de Couche~6 tout en préservant des alias rétrocompatibles permanents dans des trousses de contexte hors ligne adressées par le contenu :
+La Version~3.6 ratifie donc un espace de noms racine gouverné unique à travers tous les schémas de Couche~6 tout en préservant des alias rétrocompatibles permanents dans des trousses de contexte hors ligne adressées par le contenu :
 \begin{equation}
     \mathcal{N}_{\mathrm{core}} = \texttt{https://w3id.org/collective/v1/}
 \end{equation}
@@ -76,11 +76,11 @@ Dans une Constellation de Lentilles d'application hétérogènes --- application
 \end{equation*}
 Parce que le délimiteur \texttt{"|"} peut légitimement apparaître à l'intérieur de la prose juridique ou des expressions BPMN sans encadrement de longueur, déplacer des octets de part et d'autre d'une frontière de barre verticale produit des empreintes SHA-256 identiques pour des traités distincts.
 
-La Version~3.1 élimine à la fois la dérive de sérialisation et l'ambiguïté de délimiteur grâce à un protocole de canonisation à deux niveaux jumelé à un encadrement explicite de longueur gros-boutiste (\textit{big-endian}) 64~bits et à des étiquettes de séparation de domaine :
+La Version~3.6 élimine à la fois la dérive de sérialisation et l'ambiguïté de délimiteur grâce à un protocole de canonisation à deux niveaux jumelé à un encadrement explicite de longueur gros-boutiste (\textit{big-endian}) 64~bits et à des étiquettes de séparation de domaine :
 \begin{enumerate}
     \item \textbf{Canonisation au niveau du graphe (\texttt{RDFC-1.0}) :} Tout graphe d'intention ou de schéma JSON-LD $G$ est développé contre le registre \texttt{@context} épinglé hors ligne (rejetant toute propriété non mappée via le mode strict \texttt{@vocab: null} afin qu'aucune faute de frappe ne disparaisse silencieusement au développement) et normalisé en N-Quads canoniques par l'algorithme de canonisation de jeux de données RDF W3C (\texttt{RDFC-1.0}, successeur de \texttt{URDNA2015}) \parencite{w3c2024rdfc}. Les identifiants de nœuds anonymes sont réétiquetés de manière déterministe (\texttt{\_:c14n0}, \texttt{\_:c14n1}, $\dots$) uniquement à partir de l'isomorphisme de graphe.
     \item \textbf{Canonisation d'enveloppe filaire (\texttt{RFC 8785 JCS}) :} Les enveloppes de métadonnées de transport entourant les N-Quads canoniques sont sérialisées strictement selon le schéma de canonisation JSON IETF RFC~8785 \parencite{rfc8785}, imposant l'ordonnancement lexicographique UTF-16 des clés et le formatage déterministe des entiers.
-    \item \textbf{Engagements séparés par domaine et préfixés par la longueur :} Chaque engagement composite préfixe un séparateur de domaine versionné ASCII $\tau \in \{\texttt{"COL-INTENT-V3.1\textbackslash0"}, \texttt{"COL-TREATY-V3.1\textbackslash0"}\}$ suivi des longueurs explicites en octets non signées 64~bits gros-boutistes $\mathrm{BE64}(|x_i|)$ pour chaque charge utile constitutive $x_i$ :
+    \item \textbf{Engagements séparés par domaine et préfixés par la longueur :} Chaque engagement composite préfixe un séparateur de domaine versionné ASCII $\tau \in \{\texttt{"COL-INTENT-V3.6\textbackslash0"}, \texttt{"COL-TREATY-V3.6\textbackslash0"}\}$ suivi des longueurs explicites en octets non signées 64~bits gros-boutistes $\mathrm{BE64}(|x_i|)$ pour chaque charge utile constitutive $x_i$ :
     \begin{equation}
         \mathrm{CID}(\tau, x_1, \dots, x_k) = \mathrm{SHA256}\!\left(\tau \;\middle\|\; \big\|_{i=1}^{k} \bigl(\mathrm{BE64}(|x_i|) \,\|\, x_i\bigr)\right)
         \label{eq:length-prefixed-cid}
@@ -174,6 +174,63 @@ struct IntegerPropertyConstraint {
 } // namespace col::commons::semantic
 \end{lstlisting}
 
+\section{L'Échelle sémantique ancrée (Niveaux 1--5), la Ligne rouge stricte et les 20 contrats SHACL DRC en monde fermé}
+\label{sec:grounded-semantic-ladder}
+
+À mesure que la Constellation s'est étendue des cinq lentilles initiales à plus de dix-sept lentilles d'application spécialisées couvrant le confinement biomédical, la métrologie de fonderie, la fédération biorégionale et le métier domestique serein, une pile ontologique sans contrainte aurait attiré l'enflure sémantique en monde ouvert. Les logiques de description non bornées brisent le déterminisme hors ligne : un raisonneur en monde ouvert peut différer les erreurs de propriétés manquantes, fusionner silencieusement des prédicats communautaires incompatibles ou bloquer le pipeline d'admission d'un nœud de bordure par une expansion de tableaux indécidable.
+
+La Version~3.6 formalise donc une \textbf{Échelle sémantique ancrée à cinq niveaux} stricte, encadrée par une \textbf{Ligne rouge stricte} constitutionnelle :
+
+\begin{enumerate}
+    \item \textbf{Niveau~1 --- Épinglage strict \texttt{@context} JSON-LD~1.1 sous \texttt{@vocab: null} :} Chaque document d'intention, de traité et de lentille résout toutes ses clés strictement contre une trousse \texttt{@context} hors ligne adressée par le contenu SHA-256. Les termes non mappés échouent à la fermeture avec \texttt{ERR\_UNMAPPED\_TERM}.
+    \item \textbf{Niveau~2 --- Portes d'entrée \texttt{SHACL} en monde fermé (\texttt{sh:closed: true}) :} Chaque schéma d'intention ratifié se termine par un \texttt{sh:NodeShape} en monde fermé imposant des types entiers exacts 64~bits \texttt{xsd:integer}, une mise à l'échelle SI à virgule fixe \texttt{QUDT} et des bornes physiques déterministes (\texttt{sh:minInclusive} / \texttt{sh:maxInclusive}) en temps de parcours linéaire $O(|G|)$.
+    \item \textbf{Niveau~3 --- Projections sur graphes nommés \texttt{RDFC-1.0} + \texttt{SPARQL} :} Les requêtes inter-couches à l'intérieur de \texttt{col-commonsd} s'évaluent strictement sur des graphes nommés locaux canonisés, sans fédération distante.
+    \item \textbf{Niveau~4 --- Passerelles \texttt{SKOS} hors ligne signées par des humains :} Lorsque deux communautés autonomes (telles qu'une assemblée de bassin versant autochtone et une guilde de fonderie voisine) souhaitent relier des termes de domaine sans sacrifier le vocabulaire premier d'aucune des deux, les gardiennes et gardiens ratifient des ponts statiques hors ligne \texttt{SKOS} (\texttt{skos:exactMatch}, \texttt{skos:closeMatch}, \texttt{skos:broadMatch}, \texttt{skos:narrowMatch}) signés sous la gouvernance de Couche~5 et la non-répudiation du Domaine~B (Chapitre~\ref{ch:authorship-crdt}).
+    \item \textbf{Niveau~5 --- Audits finis et bornés de sûreté et de confidentialité Datalog :} Les vérifications automatisées de divulgation inter-anneaux et les règles de quarantaine de danger s'exécutent strictement sous forme de programmes Datalog stratifiés à horizon fini ($k \le 3$ strates, preuve statique de terminaison), garantissant zéro récursion infinie et zéro inférence non déterministe à l'intérieur de \texttt{l5\_l6.sock} et \texttt{l6\_l7.sock}.
+\end{enumerate}
+
+\begin{invariant}[La Ligne rouge stricte : mécanismes sémantiques prohibés]
+\label{inv:semantic-hard-red-line}
+Les démons de Couche~6 et les Lentilles d'application NE DOIVENT JAMAIS déployer de raisonneurs par tableaux \textbf{OWL~DL} en monde ouvert, d'équivalences \textbf{\texttt{owl:sameAs}} écrasant les identités entre graphes communautaires, ni de \textbf{négociation HTTP/réseau de \texttt{@context} à l'exécution ou de mise en correspondance automatique d'ontologies} dans les chemins d'exécution opérationnels des Couches~4, 5 ou~6. L'équivalence intercommunautaire n'est jamais inférée dans le dos des gardiennes et gardiens ; elle n'existe que là où des humains signent explicitement une passerelle statique \texttt{SKOS} de Niveau~4.
+\end{invariant}
+
+L'ensemble des vingt formes \texttt{SHACL} actives prêtes pour la conception (\texttt{DRC}) dans \texttt{core/6\_intent/shacl/} (aux côtés des trois formes fondatrices d'amorçage du Stade~1A \texttt{shacl\_oasis\_beacon.jsonld}, \texttt{shacl\_tau\_genesis.jsonld} et \texttt{shacl\_zero\_lifecycle.jsonld}) satisfont \texttt{@vocab: null} et \texttt{sh:closed: true} avec zéro flottant IEEE-754, tel que répertorié au Tableau~\ref{tab:ch2-shacl-drc-catalog}.
+
+\begin{table}[htbp]
+\centering
+\caption{Les 20 contrats \texttt{SHACL} DRC actifs en monde fermé (\texttt{@vocab: null}, \texttt{sh:closed: true}) dans \texttt{core/6\_intent/shacl/}}
+\label{tab:ch2-shacl-drc-catalog}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Nom de fichier du contrat SHACL} & \textbf{Portée dans la Constellation} & \textbf{Porte clé à virgule fixe / sûreté} \\
+\midrule
+\texttt{shacl\_zero\_lithos\_v36.jsonld} & \textit{Lithos} (Vague~A / Zero) & Thermique trousse semence, puissance ($\le 12\,\mathrm{W}$), bornes Brouillard \\
+\texttt{shacl\_zeta\_r0\_r1\_access\_v36.jsonld} & \textit{Accès Zeta R0/R1} (Vague~A) & Modalité accessible \texttt{R0}/\texttt{R1}, contraste, minutage audio/Braille \\
+\texttt{shacl\_alpha\_cellbench\_v36.jsonld} & \textit{Cellbench} (Vague~B / Alpha) & Tension cellule (\texttt{mV}), résistance interne, cyclage SOP/SOH \\
+\texttt{shacl\_alpha\_circuitbench\_v36.jsonld} & \textit{Établi-Circuit} (Vague~B / Alpha) & Refusion BPC \texttt{mK}, limites de rail, métrologie ESR/fuite \\
+\texttt{shacl\_alpha\_powerbench\_v36.jsonld} & \textit{Powerbench} (Vague~B / Alpha) & Rendement convertisseur (\texttt{bp}), harmoniques \& maintien thermique \\
+\texttt{shacl\_beta\_xenia\_v36.jsonld} & \textit{Xénia} (Vague~B / Beta) & Entraide en 5~artères \& bornes pare-feu PI/données \texttt{L7} \\
+\texttt{shacl\_tau\_waystation\_v35.jsonld} & \textit{Passerelle} (Vague~C / Tau) & \texttt{CID} lot hors ligne, quota synchro, isolement \texttt{R0--R2} \\
+\texttt{shacl\_iota\_episteme\_v36.jsonld} & \textit{Épistémè} (Vague~D / Iota) & Réfutabilité protocolaire empirique, quorum de réplication \\
+\texttt{shacl\_lambda\_joy\_of\_creating\_v36.jsonld} & \textit{Joie de Créer} (Vague~D / Lambda) & Atelier commun volontaire, budget métier, zéro quota métrique \\
+\texttt{shacl\_lambda\_temenos\_v36.jsonld} & \textit{Téménos} (Vague~D / Lambda) & Fête laïque / acoustique \texttt{cB}, porte zéro-surveillance \\
+\texttt{shacl\_pi\_politeia\_v36.jsonld} & \textit{Politeia} (Vague~E / Pi) & Scrutin délégué biorégional \texttt{R3--R6} \& synchro Agora \\
+\texttt{shacl\_pi\_techne\_v36.jsonld} & \textit{Technè} (Vague~E / Pi) & Guildes d'apprentissage, pont travail/syndicats/ordres \texttt{L7} \\
+\texttt{shacl\_xi\_atrium\_v36.jsonld} & \textit{Atrium} (Vague~E / Xi) & Hospitalité de sanctuaire civique, bouclier vie privée \texttt{R0--R2} \\
+\texttt{shacl\_chi\_wellcraft\_v36.jsonld} & \textit{Mieux-Vivre / L'Œil Intérieur} (Vague~F) & Triage double consentement \texttt{R0/R1}, bouclier détresse Zero-Log \\
+\texttt{shacl\_chi\_materia\_medica\_v36.jsonld} & \textit{Materia Medica} (Vague~F / Chi) & Chaîne du froid \texttt{mK}, péremption, traçabilité de lots composés \\
+\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld} & \textit{Établi Chimique} (Vague~F / Chi+Iota) & St\oe{}chiométrie des vaisseaux, \texttt{mpH}, verrou emballement thermique \\
+\texttt{shacl\_upsilon\_harborline\_v36.jsonld} & \textit{Ligne de Havre} (Vague~F / Upsilon) & Dédouanement fret maritime/portuaire, lest \& inspection coque \\
+\texttt{shacl\_psi\_peaceway\_v36.jsonld} & \textit{Voie de Paix} (Vague~G / Psi) & Traité sans blocus, arbitrage de scission, cordon \texttt{Rho} \\
+\texttt{shacl\_biome\_adaptation\_v50.jsonld} & \textit{Adaptation aux biomes} (12 Biomes) & Paramètres biome bassin versant, veto \texttt{FPIC} \texttt{BIOME-12} \\
+\texttt{shacl\_red\_team\_dossier\_v50.jsonld} & \textit{Audit Red-Team} (24/24 vecteurs) & Dossier adversarial (socle \texttt{8\,831 bp} / \texttt{1\,169 bp}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \section{Graphes orientés acycliques de besoins st\oe{}chiométriques, ontologies de cultivars et plans d'installation multicouches}
 \label{sec:needs-cultivars-blueprints}
 
@@ -204,7 +261,7 @@ Enfin, \texttt{core/6\_intent/blueprints/*.jsonld} démontre comment la surface 
     \item \textbf{Projections spatiales et de fidélité :} Géométrie de boîte englobante, budgets caloriques ergonomiques et profils de fidélité multirésolution (\texttt{MACRO\_ABSTRACTED} pour la planification architecturale, \texttt{MULTI\_STAGE\_SUBSET} pour la chorégraphie domestique quotidienne et \texttt{FULL\_STOICHIOMETRIC\_HIL} pour la vérification matériel dans la boucle).
 \end{enumerate}
 
-\begin{lstlisting}[language=jsonld,caption={Fragment JSON-LD canonique v3.1 harmonisant la st\oe{}chiométrie \texttt{SovereignNeed} avec les unités pures à virgule fixe 64~bits \texttt{uJ}, \texttt{mg}, \texttt{mL} et \texttt{mK}.}]
+\begin{lstlisting}[language=jsonld,caption={Fragment JSON-LD canonique v3.6 harmonisant la st\oe{}chiométrie \texttt{SovereignNeed} avec les unités pures à virgule fixe 64~bits \texttt{uJ}, \texttt{mg}, \texttt{mL} et \texttt{mK}.}]
 {
   "@context": {
     "@version": 1.1,

@@ -172,7 +172,7 @@ La Couche~4 ne conserve ni DID, ni graphes de toile de confiance, ni files d'att
 
 \subsection{Le Protocole de refus inconditionnel, \texttt{RestShield} et les quatre niveaux de notification}
 
-Comme l'a observé Albert O.~Hirschman dans \textit{Exit, Voice, and Loyalty} \parencite{hirschman1970} et comme l'a diagnostiqué Byung-Chul Han dans \textit{La Société de la fatigue} \parencite{han2015}, la coopération volontaire dégénère en auto-exploitation dès que le fait de prendre du recul entraîne une honte algorithmique subtile ou un verrouillage irréversible. Dans le premier widget de tâches d'amorçage (\texttt{hud\_feel.js}, lignes~771--809), une fois qu'un gardien cliquait sur \texttt{Commit}, aucun bouton \texttt{Step Back / Unclaim} n'existait encore --- une lacune corrigée constitutionnellement dès la version~3.1.
+Comme l'a observé Albert O.~Hirschman dans \textit{Exit, Voice, and Loyalty} \parencite{hirschman1970} et comme l'a diagnostiqué Byung-Chul Han dans \textit{La Société de la fatigue} \parencite{han2015}, la coopération volontaire dégénère en auto-exploitation dès que le fait de prendre du recul entraîne une honte algorithmique subtile ou un verrouillage irréversible. Dans le premier widget de tâches d'amorçage (\texttt{hud\_feel.js}, lignes~771--809), une fois qu'un gardien cliquait sur \texttt{Commit}, aucun bouton \texttt{Step Back / Unclaim} n'existait encore --- une lacune corrigée constitutionnellement en v3.6.
 
 \begin{invariant}[Protocole de refus inconditionnel et libération sans pénalité]
 \label{inv:protocol-of-refusal}
@@ -245,7 +245,7 @@ Un tour, une défonceuse CNC ou une surjeteuse ne pourrit pas sur une tablette c
     \item \textbf{Intégration d'apprenti à double clé du Pilier~II (\texttt{collective:WorkCapabilityMatrix}) :} Résout le paradoxe de démarrage à froid de l'apprenti ($R_i(0) = 0$) en séparant les \textbf{tâches non supervisées de palier~0} (préparation de pièces de bois d'épinette-pin-sapin «~2$\times$4~» de $38\,000 \times 89\,000\,\mu\mathrm{m}$ sous norme \texttt{CSA~O86}, nettoyage, assortiment de boulonnerie \texttt{M6/M8}) des \textbf{tâches cosignées par mentor de palier~1}, où une personne en apprentissage exécute une étape sur machine de précision sous le verrouillage matériel à double clé \texttt{ATECC608A} d'un mentor certifié (laisse BLE $\le 2\,000\,\mathrm{mm}$) pour mériter son premier $\Delta R_{i,\mathrm{bp}} > 0$.
     \item \textbf{Les quatre pénalités structurelles du matériel récupéré de Couche~7 au Stade~I :} Les milieux de vie démarrent au Jour~0 avec des appareils commerciaux récupérés sur \textit{Kijiji} ou \textit{Marketplace Montréal} (\texttt{HardwareFleetTier::kScavengedLayer7Shimmed}). \textit{L'Atelier} rend visibles les quatre pénalités mécaniques des micrologiciels verrouillés de Couche~7 sans inventer d'arbres technologiques factices de jeu vidéo :
     \begin{itemize}
-        \item \textit{Pénalité~1 --- Cales d'instrumentation externes de Couche~2 :} Les pinces ampèremétriques externes et lecteurs optiques de DEL d'erreur entraînent une consommation de veille additionnelle (\texttt{parasitic\_shim\_overhead\_mw}) et une incertitude d'inférence de $\pm 1\,500\,\mathrm{bp}$.
+        \item \textit{Pénalité~1 --- Cales d'instrumentation externes non invasives de Couche~2 :} Les pinces ampèremétriques externes et lecteurs optiques de DEL d'erreur entraînent une consommation continue de tare de la cale (\texttt{external\_shim\_tare\_mw}) et une incertitude d'inférence de $\pm 1\,500\,\mathrm{bp}$.
         \item \textit{Pénalité~2 --- Blocages durs aveugles en milieu de lot en Couche~4 :} Parce que le micrologiciel propriétaire dissimule l'usure des roulements derrière une DEL opaque \texttt{FAULT\_ERR\_42}, la machine subit des bris imprévus en pleine coupe (\texttt{unscheduled\_fault\_prob\_bp = 350}).
         \item \textit{Pénalité~3 --- Escalade du tribut en Couche~7 :} Des éléments chauffants à puce DRM ou des cartes électroniques noyées dans la résine drainent les réserves fiduciaires externes ($\Phi_t$ en \texttt{cents} CAD) et paralysent les flux pendant des jours en attente de livraison externe.
         \item \textit{Pénalité~4 --- Pénalités de coût de remplacement écologique $\lambda_{\mathrm{ERC}}$ en Couche~3 :} Envoyer au rebut un châssis moulé de $15\,\mathrm{kg}$ à cause d'un joint d'étanchéité de 2\,\$~CAD multiplie le $\lambda_{\mathrm{ERC}}$ par cycle d'un facteur $5\times$ à $20\times$.
@@ -272,7 +272,7 @@ Lorsque $K$ nœuds polycentriques autonomes (p.\ ex.\ un Foyer domestique $N_s=4
     \item \textbf{Tableau de bord de jurisprudence à deux vitesses :} Affiche en temps réel les reçus de \textbf{préemption de danger sur voie rapide en Couche~2} (par exemple, une conduite d'eau éclatée par le gel hivernal déclenchant les sondes d'humidité et octroyant aussitôt un bail d'aspirateur à eau d'urgence à $8\,200\,\mathrm{cB}$ qui supplante en temps matériel milliseconde un bail calme de studio actif à $4\,500\,\mathrm{cB}$) parallèlement aux \textbf{scrutins asynchrones de précédent par diff sémantique sur voie lente} qui compilent de façon permanente les règles d'arbitrage ratifiées dans \texttt{col-execd}.
 \end{itemize}
 
-\begin{lstlisting}[language=jsonld,caption={Charge utile JSON-LD canonique unifiant les projections des cinq Lentilles de Couche~6 sur \texttt{col-commonsd} (v3.2).},label={lst:ch4-five-lens-jsonld}]
+\begin{lstlisting}[language=jsonld,caption={Charge utile JSON-LD canonique unifiant les projections des cinq Lentilles de Couche~6 sur \texttt{col-commonsd} (v3.6).},label={lst:ch4-five-lens-jsonld}]
 {
   "@context": {
     "@version": 1.1,
@@ -284,7 +284,7 @@ Lorsque $K$ nœuds polycentriques autonomes (p.\ ex.\ un Foyer domestique $N_s=4
     "zero": "https://w3id.org/collective/v1/zero#",
     "env": "https://w3id.org/collective/v1/envelope#"
   },
-  "@id": "urn:collective:l6:five-lens-composite-view-v32",
+  "@id": "urn:collective:l6:five-lens-composite-view-v36",
   "pantry:activeStockLot": {
     "@type": "pantry:StockLot",
     "pantry:itemNeedRef": "need:sourdough_rye",
@@ -387,4 +387,14 @@ Lorsque $K$ nœuds polycentriques autonomes (p.\ ex.\ un Foyer domestique $N_s=4
 \label{fig:ch4-five-lens-wireframes}
 \end{figure}
 
-La figure~\ref{fig:ch4-five-lens-wireframes} synthétise le catalogue définitif de référence des cinq lentilles conjointement avec le pipeline d'atténuation de la variété en trois étapes de la figure~\ref{fig:ch4-variety-attenuation}. En supprimant le bruit autonome, en projetant les deltas cloisonnés par domaine sur cinq familles de lentilles thermodynamiquement distinctes, en regroupant les tâches colocalisées le long de boucles pédestres sanitairement propres et en garantissant une sortie sans culpabilité à chaque étape, la Couche~6 assure que la technologie s'efface calmement à la périphérie de la vie communautaire. Ensuite, le chapitre~\ref{ch:edge-llms} examine comment des modèles de langage locaux optionnels assistent l'expression humaine et l'analyse à arrêt dur de diffs sémantiques au sein de cette frontière calme, sans jamais introduire de dépendance infonuagique, de gaspillage exergétique ni de vulnérabilité aux injections indirectes d'invites.
+\subsection{Motifs ergonomiques calmes dans la Constellation étendue v3.6 : \textit{Joie de Créer}, \textit{Atrium} et \textit{Mieux-Vivre} $\to$ \textit{L'Œil Intérieur}}
+\label{subsec:ch4-extended-lenses}
+
+La même discipline d'atténuation de la variété se déploie sans effort des cinq lentilles principales à l'ensemble de la Constellation v3.6 de $17+$ lentilles (tableau~\ref{tab:ch1-v36-extended-lenses}) :
+\begin{itemize}
+    \item \textbf{\textit{Joie de Créer} (\texttt{/l6/lambda/joy-of-creating}, \texttt{shacl\_lambda\_joy\_of\_creating\_v36.jsonld}) :} Protège le métier, la musique et le travail d'atelier volontaires en proscrivant les quotas de débit, les séries de productivité et les palmarès ludifiés dans les projections d'interface, en acheminant les outils partagés d'atelier uniquement sous le Protocole de refus inconditionnel et \texttt{RestShield}.
+    \item \textbf{\textit{Atrium} (\texttt{/l6/xi/atrium}, \texttt{shacl\_xi\_atrium\_v36.jsonld}) :} Coordonne l'hospitalité civique et les espaces d'accueil communs tout en imposant un isolement strict de confidentialité Datalog \texttt{R0--R2}, afin que l'accueil d'un visiteur au seuil n'expose jamais les réserves alimentaires ni l'état de santé du ménage.
+    \item \textbf{\textit{Mieux-Vivre} $\to$ \textit{L'Œil Intérieur} (\texttt{/l6/chi/wellcraft}, \texttt{shacl\_chi\_wellcraft\_v36.jsonld}) :} Unifie le triage somatique (\textit{Mieux-Vivre}) et le soutien contemplatif intérieur entre pairs (\textit{L'Œil Intérieur}) sous des rondes à double consentement \texttt{BlindedClaimHandle} et un bouclier de détresse à journalisation nulle (\textit{Zero-Log}) --- ne faisant émerger de douces demandes d'entraide qu'au sein de cercles de confiance explicites, sans jamais générer de stigmate diagnostique permanent ni de score biométrique.
+\end{itemize}
+
+La figure~\ref{fig:ch4-five-lens-wireframes} synthétise le catalogue définitif de référence des cinq lentilles conjointement avec le pipeline d'atténuation de la variété en trois étapes de la figure~\ref{fig:ch4-variety-attenuation}, dont les motifs ergonomiques se prolongent directement dans la Constellation étendue de $17+$ lentilles en v3.6. En supprimant le bruit autonome, en projetant les deltas cloisonnés par domaine sur des familles de lentilles calmes et ciblées, en regroupant les tâches colocalisées le long de boucles pédestres sanitairement propres et en garantissant une sortie sans culpabilité à chaque étape, la Couche~6 assure que la technologie s'efface calmement à la périphérie de la vie communautaire. Ensuite, le chapitre~\ref{ch:edge-llms} examine comment des modèles de langage locaux optionnels assistent l'expression humaine et l'analyse à arrêt dur de diffs sémantiques au sein de cette frontière calme, sans jamais introduire de dépendance infonuagique, de gaspillage exergétique ni de vulnérabilité aux injections indirectes d'invites.
