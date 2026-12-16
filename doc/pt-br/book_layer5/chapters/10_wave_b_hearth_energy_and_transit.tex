@@ -96,13 +96,13 @@ Atestações de retenção térmica de lotes e avisos de falta de estoque atrave
 
 \subsection{O Anonimizador da Padaria em Duplo Laço, Absorção de Desvios em \textit{A Despensa} e a Divisão 85/15 de \textit{Montage}}
 
-Conforme estabelecido na síntese Horizon v3.2 (\texttt{D4}, \texttt{D5} / \S2.2--\S2.3), o Cenário~Gamma separa de modo limpo o consumo domiciliar de perecíveis (\textbf{Lente \textit{A Despensa}}, que acompanha curvas biológicas TTL de Arrhenius e retiradas de estoque) da produção culinária comunitária (\textbf{Lente \textit{A Padaria / Cozinha Solidária}}) por meio da \textbf{Arquitetura de Padaria em Duplo Laço}:
+Conforme estabelecido na síntese v3.6 de Mundo Fechado Sem Floats (\texttt{D4}, \texttt{D5} / \S2.2--\S2.3), o Cenário~Gamma separa de modo limpo o consumo domiciliar de perecíveis (\textbf{Lente \textit{A Despensa}}, que acompanha curvas biológicas TTL de Arrhenius e retiradas de estoque) da produção culinária comunitária (\textbf{Lente \textit{A Padaria / Cozinha Solidária}}) por meio da \textbf{Arquitetura de Padaria em Duplo Laço}:
 \begin{enumerate}
 \item \textbf{Laço 1 --- Governança de Associação ao Nó ($N_s$ Padeiros e Cozinheiros Ativos):} O peso de voto $V_i(t) = 1 + R_i(t)$ dentro da Guilda da Padaria pertence exclusivamente aos $N_s$ membros ativos da cozinha (jamais aos $N_p = 500$ consumidores externos do pão). Sob o Pilar~I (\texttt{collective:SurfaceAllocationPolicy}), padeiros dedicam \textbf{$8{.}500\,\mathrm{bp}$ ($85\%$)} da capacidade de fornos e caldeirões da Camada~4 a itens essenciais verificados do bairro (pão francês crocante de fermentação natural, arroz com feijão carioca e marmitas basais de caldo) e reservam \textbf{$1{.}500\,\mathrm{bp}$ ($15\%$)} para a \textit{montage} composicional de \texttt{Dr\_Sofia} (experimentos culinários não solicitados validados pelas células de carga das prateleiras na Camada~2 e notas anônimas opcionais de degustação).
 \item \textbf{Laço 2 --- Descaracterização de Demanda Sem Vigilância e Absorção de Desvios Espontâneos de Fim de Semana ($N_p$):} Quando a lente local \textit{A Despensa} de um morador cruza uma curva de reposição, o \texttt{col-kmsd} local remove todos os identificadores pessoais \texttt{did:peer} por meio de uma prova em conhecimento zero de pertencimento ao anel \texttt{BBS+} antes de emitir uma \textbf{\texttt{AnonymousAppetiteLeaseV50}} de 64~bytes (Listagem~\ref{lst:waveb-appetite-lease}) com \texttt{expiry\_hlc\_ms} de curta duração e expiração automática ($12\,\mathrm{horas}$). Se metade da vizinhança resolver sair espontaneamente rumo à Serra do Mar, à Cantareira ou ao litoral em um sábado ensolarado, as retiradas locais da despensa na Camada~2 pausam automaticamente e as reservas de retirada não renovadas expiram em silêncio---reduzindo a contagem de fornadas para evitar desperdício com \textbf{zero rastreamento GPS, zero vigilância de agenda e zero notificações insistentes de confirmação}.
 \end{enumerate}
 
-\begin{lstlisting}[language=C++, caption={\texttt{AnonymousAppetiteLeaseV50} de 64 Bytes Sem Vigilância Despojada de DIDs pelo \texttt{col-kmsd} Local (v3.2)}, label={lst:waveb-appetite-lease}]
+\begin{lstlisting}[language=C++, caption={\texttt{AnonymousAppetiteLeaseV50} de 64 Bytes Sem Vigilância Despojada de DIDs pelo \texttt{col-kmsd} Local (v3.6)}, label={lst:waveb-appetite-lease}]
 #include <cstdint>
 
 namespace collective::l5::wave_b {
@@ -199,6 +199,9 @@ Ao longo de todas as cinco artérias, o \texttt{col-kmsd} impõe a Hierarquia Ca
 Fluxos de captação hídrica param sempre que a vazão ecológica fluvial cai abaixo de $8{.}000\,\mathrm{bp}$, e nenhum fluxo de frete autônomo pode atravessar um polígono \texttt{No-Transit} ratificado ($\mathtt{no\_transit\_polygon\_hit} = 1 \implies \mathtt{manual\_chi\_upsilon\_override} = 1$).
 \end{invariant}
 
+\paragraph{Salvaguarda de Federação em Cinco Artérias \textit{Xenia} (\texttt{shacl\_beta\_xenia\_v36}).}
+Estendida ao longo de todas as cinco artérias com \textit{Epsilon}, a diretiva \textit{Xenia} impede que a solidariedade interbacias esvazie a resiliência doméstica: as reservas alimentares locais mantêm ao menos $90\,\mathrm{dias}$ de autonomia (\texttt{localSurvivalFloorLarderMinDays} $\ge 90$), as exportações vitais de energia exigem estado de carga de microgrid $\ge 3{.}000\,\mathrm{bp}$ (\texttt{localLifelineExportMinSocBp} $\ge 3{.}000$), os vertedouros transfronteiriços preservam $\ge 8{.}000\,\mathrm{bp}$ de vazão na bacia (\texttt{transboundaryWatershedWeirMinBp} $\ge 8{.}000$), o serviço de entregas de mensageiros é limitado a $\le 900\,\mathrm{min/sem}$ (\texttt{courierDutyCapMaxMinPerWeek} $\le 900$) e qualquer contrabando protegido por direito autoral proprietário é bloqueado no despacho (\texttt{proprietaryCopyrightContrabandCount == 0}).
+
 \begin{lstlisting}[language=C++, caption={Portão de Piso Ecológico das Cinco Artérias e \texttt{No-Transit} do Cenário Beta (\texttt{col-kmsd})}, label={lst:waveb-beta-gate}]
 #include <cstdint>
 
@@ -234,7 +237,7 @@ Corredores FIB de trânsito compilados e limites de tratados HTLC descem por \te
 \section{Síntese da Onda B: Maturidade Convivial, $V_i(t)=1+R_i(t)$, Concessões Envolventes e Jurisprudência de Duas Velocidades}
 \label{sec:waveb-synthesis}
 
-No Cenário~Alpha (\texttt{SCN-ALPHA-FAB}), a versão v3.2 pareia a \textbf{Lente Durável \textit{A Oficina}} (rastreando horas discretas de fuso, desgaste mecânico, intervalos de calibração e concessões de custódia através das três Bibliotecas Soberanas: \textit{Grafo Ontológico}, \textit{Registro de Orquestração} e \textit{Linha de Base Física}) com a progressão de frota de hardware em três estágios (\texttt{D7}, \texttt{D8}): transitando de \textbf{Aparelhos Legados da Camada~7 Reaproveitados de Estágio~I} (sujeitos a \textit{shims} parasitários de L2 e bloqueios cegos no meio do lote) para \textbf{Retrofits Híbridos de Direito ao Reparo de Estágio~II} (creditando Prova de Guarda de primeira classe nas Camadas~3/5 $\Delta R_{i,\mathrm{bp}} > 0$ via \texttt{ProofOfStewardshipRetrofitRecordV50}) e \textbf{Hardware Nativo de Especificação Aberta de Estágio~III} (trocas métricas preditivas em 5~minutos e \textbf{Libertação Zero-Stat}). As Tabelas~\ref{tab:waveb-maturity} e~\ref{tab:waveb-v32-jurisprudence} resumem a Onda~B nos estágios de maturidade e nos parâmetros de kernel v3.2.
+No Cenário~Alpha (\texttt{SCN-ALPHA-FAB}), a versão v3.6 pareia a \textbf{Lente Durável \textit{A Oficina}} (rastreando horas discretas de fuso, desgaste mecânico, intervalos de calibração e concessões de custódia através das três Bibliotecas Soberanas: \textit{Grafo Ontológico}, \textit{Registro de Orquestração} e \textit{Linha de Base Física}) com a progressão de frota de hardware em três estágios (\texttt{D7}, \texttt{D8}): transitando de \textbf{Aparelhos Legados da Camada~7 Reaproveitados de Estágio~I} (incorrendo em consumo de tara contínuo por shims externos não invasivos de L2 e bloqueios cegos no meio do lote) para \textbf{Retrofits Híbridos de Direito ao Reparo de Estágio~II} (creditando Prova de Guarda de primeira classe nas Camadas~3/5 $\Delta R_{i,\mathrm{bp}} > 0$ via \texttt{ProofOfStewardshipRetrofitRecordV50}) e \textbf{Hardware Nativo de Especificação Aberta de Estágio~III} (trocas métricas preditivas em 5~minutos e \textbf{Libertação Zero-Stat}). As Tabelas~\ref{tab:waveb-maturity} e~\ref{tab:waveb-v32-jurisprudence} resumem a Onda~B nos estágios de maturidade e nos parâmetros de kernel v3.6.
 
 \begin{table}[htbp]
 \centering
@@ -256,7 +259,7 @@ No Cenário~Alpha (\texttt{SCN-ALPHA-FAB}), a versão v3.2 pareia a \textbf{Lent
 
 \begin{table}[htbp]
 \centering
-\caption{Parâmetros Constitucionais de Kernel v3.2 da Onda B: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
+\caption{Parâmetros Constitucionais de Kernel v3.6 da Onda B: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
 \label{tab:waveb-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%

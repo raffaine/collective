@@ -22,7 +22,7 @@ A governança horizontal começa com a \textbf{Onda~A}, a metatríade constituci
     \node[plane, minimum width=13.8cm, minimum height=2.4cm, below=0.75cm of l6] (l5) {};
     \node[anchor=north west, font=\scriptsize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Camada 5 (\texttt{col-kmsd}): Portões Constitucionais da Onda A e Envelopes Permanentes Transversais};
 
-    \node[gate, anchor=north west] (gzero) at ($(l5.north west)+(0.3,-0.65)$) {\textbf{Portão \texttt{SCN-ZERO}}\\Resumo 3-Arqs $\cdot$ $0$ Floats\\$\ge 10{.}000$ Ticks \texttt{L1b} $\cdot$ Bicameral};
+    \node[gate, anchor=north west] (gzero) at ($(l5.north west)+(0.3,-0.65)$) {\textbf{Portão \texttt{SCN-ZERO}}\\Resumo 3-Arqs $\cdot$ $0$ Floats\\$\ge 10{.}000$ Ticks \texttt{SimL2} $\cdot$ Bicameral};
     \node[gate, right=0.5cm of gzero] (gtau) {\textbf{Portão \texttt{SCN-TAU}}\\Boot Limpo $\cdot$ FROST 3-de-5\\$R_6 \to R_3 \to R_1$ $\cdot$ Paridade PcD};
     \node[gate, right=0.5cm of gtau] (gsigma) {\textbf{Homeostase \texttt{SCN-SIGMA}}\\Escudo $>144{.}000\,\mathrm{s}$ Duplo\\$3\times$ Penoso $\to$ Prêmio \texttt{Alfa}};
 
@@ -57,7 +57,7 @@ Simultaneamente, o Cenário~Zero codifica o \textbf{Veto de Consciência de Est�
 
 \begin{invariant}[Determinismo Triarquitetura, Imersão Canário no Oasis e Quebra-Vidro em Hardware]
 \label{inv:wavea-zero-release}
-O \texttt{col-kmsd} recusa emitir \texttt{0x0501 L5\_DEPLOY\_WORKFLOW\_CID} ou autorizar promoção A/B de daemons a menos que: (1)~compilações reprodutíveis independentes em \texttt{x86\_64}, \texttt{aarch64} e \texttt{riscv64} gerem resumos BLAKE3 bit a bit idênticos ($\mathtt{arch\_consensus\_mask} = \mathtt{0x07}$); (2)~a auditoria estática de binários ELF/Wasm confirme $\mathtt{float\_opcodes\_l2\_l5} = 0$ e $\mathtt{layer\_skip\_imports} = 0$; e (3)~a versão candidata complete $\ge 10{.}000$ ticks determinísticos em execução paralela dentro do Oasis (\texttt{Layer 1b}) com zero regressões de invariante. Mesmo após a promoção, uma chave física basculante ligada ao chassi do nó executa uma \textbf{Reversão Quebra-Vidro} em hardware ($< 500\,\mathrm{ms}$) para \texttt{prev\_verified\_cid} sem depender de consenso de rede.
+O \texttt{col-kmsd} recusa emitir \texttt{0x0501 L5\_DEPLOY\_WORKFLOW\_CID} ou autorizar promoção A/B de daemons a menos que: (1)~compilações reprodutíveis independentes em \texttt{x86\_64}, \texttt{aarch64} e \texttt{riscv64} gerem resumos BLAKE3 bit a bit idênticos ($\mathtt{arch\_consensus\_mask} = \mathtt{0x07}$); (2)~a auditoria estática de binários ELF/Wasm confirme $\mathtt{float\_opcodes\_l2\_l5} = 0$ e $\mathtt{layer\_skip\_imports} = 0$; e (3)~a versão candidata complete $\ge 10{.}000$ ticks determinísticos em execução paralela dentro do Oasis (\texttt{L1 + SimL2}) com zero regressões de invariante. Mesmo após a promoção, uma chave física basculante ligada ao chassi do nó executa uma \textbf{Reversão Quebra-Vidro} em hardware ($< 500\,\mathrm{ms}$) para \texttt{prev\_verified\_cid} sem depender de consenso de rede.
 \end{invariant}
 
 \begin{lstlisting}[language=C++, caption={Portão Bicameral de Liberação e Canário do Cenário Zero (\texttt{col-kmsd})}, label={lst:wavea-zero-gate}]
@@ -69,7 +69,7 @@ namespace collective::l5::wave_a {
 struct alignas(8) ZeroReleaseRatificationV31 {
     std::array<uint8_t, 32> release_cid;       // Resumo BLAKE3 reprodutivel em 3 arquiteturas
     std::array<uint8_t, 32> prev_verified_cid; // Ancora de reversao Quebra-Vidro < 500 ms
-    uint64_t oasis_shadow_soak_ticks;          // Deve satisfazer >= 10.000 ticks na L1b
+    uint64_t oasis_shadow_soak_ticks;          // Deve satisfazer >= 10.000 ticks na SimL2
     uint16_t commons_yes_bp;                   // Exigido se touches_l3_or_l5_law == 1
     uint8_t  arch_consensus_mask;              // Bit 0: x86_64, Bit 1: arm64, Bit 2: rv64
     uint8_t  maintainer_cosigs;                // >= 2 de 3 Mantenedores de Dominio
@@ -99,7 +99,7 @@ Votos de Mantenedores e da Câmara do Comum chegam por \texttt{l5\_l6.sock} (\te
 
 \subsection{Ciclo de Vida em Grupo de Trabalho Khronos/OpenGL, Equilíbrio Dormente e Deriva de Substrato}
 
-Conforme codificado na síntese Horizon v3.2 (\texttt{D1}, \texttt{D2}, \texttt{D3}), o Oasis (\texttt{Layer 1b}) não é código autocompilável e jamais emula sistemas operacionais convidados internos na Camada~1. Em vez disso, o Oasis---e todo pacote de software na Coletividade---é um \textbf{Artefato de Software Governado da Camada~6} cujo cuidado institucional é confiado a um \textbf{Grupo de Trabalho dedicado na Camada~5} ($V_i(t) = 1 + R_i(t)$ restrito aos $N_s$ membros ativos do grupo de trabalho), exatamente como a especificação OpenGL é zelada pelo Khronos Group. Dentro do mundo físico simulado do Oasis, o software exibe apenas uma \textbf{pegada leve na Camada~1 e na Camada~2} (consumo elétrico de estações e racks de servidor em \texttt{mW}/\texttt{uJ}, rejeição de calor residual em \texttt{mK} com $\ge 8{.}000\,\mathrm{bp}$ de reaproveitamento hidrônico e desgaste de ventoinhas/SSDs), enquanto executa todo o seu ciclo de vida organizacional em cinco fases ao longo das Camadas~4 a~6:
+Conforme codificado na síntese v3.6 de Mundo Fechado Sem Floats (\texttt{D1}, \texttt{D2}, \texttt{D3}), o Oasis (\texttt{L1 + SimL2}) não é código autocompilável e jamais emula sistemas operacionais convidados internos na Camada~1. Em vez disso, o Oasis---e todo pacote de software na Coletividade---é um \textbf{Artefato de Software Governado da Camada~6} cujo cuidado institucional é confiado a um \textbf{Grupo de Trabalho dedicado na Camada~5} ($V_i(t) = 1 + R_i(t)$ restrito aos $N_s$ membros ativos do grupo de trabalho), exatamente como a especificação OpenGL é zelada pelo Khronos Group. Dentro do mundo físico simulado do Oasis, o software exibe apenas uma \textbf{pegada leve na Camada~1 e na Camada~2} (consumo elétrico de estações e racks de servidor em \texttt{mW}/\texttt{uJ}, rejeição de calor residual em \texttt{mK} com $\ge 8{.}000\,\mathrm{bp}$ de reaproveitamento hidrônico e desgaste de ventoinhas/SSDs), enquanto executa todo o seu ciclo de vida organizacional em cinco fases ao longo das Camadas~4 a~6:
 \begin{enumerate}
 \item \textbf{Fase 1 --- Atrito até a RFC ($\mathrm{L2/L3} \to \mathrm{L6}$):} Atrito de coordenação ou picos de $\lambda_{\mathrm{ERC}}$ levam os nós afetados a publicar na Camada~6 uma intenção \texttt{SoftwareRequirementRfcIntent} (pegada-alvo $\le 512\,\mathrm{MiB}$).
 \item \textbf{Fase 2 --- Carta do Grupo de Trabalho ($\mathrm{L5} \to \mathrm{L4}$):} Partes interessadas instituem um Nó de Guarda do Cenário~Zero ($N_s$ membros, $V_i(t) = 1 + R_i(t)$, $\tau_{1/2} = 180\,\mathrm{d}$).
@@ -123,6 +123,9 @@ Recém-chegados vindos do mundo externo ($R_6$) recebem acesso incondicional a $
 \label{inv:wavea-tau-parity}
 A nutrição, o aquecimento, a moradia ou o cuidado clínico de $B_{\mathrm{baseline}}$ de pessoa alguma jamais podem ser condicionados ao estágio de assimilação, à produção física de trabalho ou à condição de deficiência; e portadores de \texttt{disability\_flare\_shield} alcançam $10{.}000\,\mathrm{bp}$ de paridade cívica através de $R_6 \to R_3 \to R_1$ sem interrogatório médico invasivo.
 \end{invariant}
+
+\paragraph{\textit{Waystation}, Saída Voluntária e Privacidade Interna (\texttt{shacl\_tau\_waystation\_v35}).}
+Operacionalizada por meio de \texttt{/l6/tau/waystation}, a v3.6 estabelece uma fronteira rígida entre a partida definitiva (\texttt{CLEAN\_DEPARTURE}) e a dormência passiva (\texttt{ENTER\_DORMANCY}): qualquer morador pode executar rotação unilateral de chaves em $\le 48\,\mathrm{h}$ (teto técnico SHACL de \texttt{keyRolloverMaxHours} $\le 72\,\mathrm{h}$) com garantia de $\ge 1{.}500\,\mathrm{bp}$ de liquidez anti-seita na saída (\texttt{antiCultExitLiquidityBp} $\ge 1{.}500$) e zero coerção reputacional. O acolhimento descarta imediatamente quaisquer arquivos brutos de imigração (\texttt{rawImmigrationDocsPersistedBytes == 0}), enquanto a telemetria de bem-estar apenas de leitura do \textit{Inner Eye} e do \textit{Wellcraft} impõe zero gravação de retorno (\textit{zero write-back}) sobre o prestígio de governança na Camada~5 em toda a tríade de privacidade \texttt{Chi}/\texttt{Tau}/\texttt{Phi}.
 
 \begin{lstlisting}[language=C++, caption={Portão de Acolhida Multicaminho e Paridade para Pessoas com Deficiência do Cenário Tau (\texttt{col-kmsd})}, label={lst:wavea-tau-gate}]
 #include <cstdint>
@@ -153,7 +156,7 @@ static_assert(sizeof(TauAssimilationGateV31) == 24, "TauAssimilationGateV31 ABI 
         return 1U; // Promovido a Guardiao de Assentamento R1
     }
     if (g.shelter_tenure_days >= 7U && potw_or_parity) return 3U; // Probatorio R3
-    return 6U; // Chegada em Santuario Ecumeno R6
+    return 6U; // Chegada em Comuns Planetarios R6
 }
 
 } // namespace collective::l5::wave_a
@@ -246,7 +249,7 @@ As Tabelas~\ref{tab:wavea-maturity} e~\ref{tab:wavea-v32-jurisprudence} sintetiz
 
 \begin{table}[htbp]
 \centering
-\caption{Parâmetros Constitucionais de Kernel v3.2 da Onda A: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
+\caption{Parâmetros Constitucionais de Kernel v3.6 da Onda A: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
 \label{tab:wavea-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%

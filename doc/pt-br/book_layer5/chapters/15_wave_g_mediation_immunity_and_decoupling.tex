@@ -1,0 +1,225 @@
+\chapter{Onda G: Justiça Transformativa, Imunidade Autopoiética e Desacoplamento Terminal (\texttt{Psi}, \texttt{Rho}, \texttt{Omega})}
+\label{ch:l5-wave-g}
+
+\epigraph{Tendo amparado a tempestade e abrigado quem estava vulnerável, o teste de uma confederação livre é a ternura com que cura conflitos sem jaulas, a honestidade com que delimita riscos sistêmicos sem ilusões e se a suficiência mantém as portas do seu farol abertas ao mundo.}{---Adaptado de \textcite{zehr1990}, \textcite{kropotkin1902} e \textcite{ostrom2010}}
+
+A \textbf{Onda~G} encerra o arco dos vinte e cinco cenários da Pilha Soberana submetendo a Camada~5 a testes de estresse contra o dano interpessoal e ecológico (\textbf{Cenário~Psi}), o cerco jurídico, a captura por cartel e os limites honestos de risco em \textit{red-team} (\textbf{Cenário~Rho}), e a graduação constitucional rumo à pós-escassez sustentável com continuidade permanente do Farol Planetário (\textbf{Cenário~Omega}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    plane/.style={rectangle, rounded corners=4pt, draw=black!75, thick, fill=gray!6, inner sep=6pt},
+    gbox/.style={rectangle, rounded corners=3pt, draw=red!65!black, semithick, fill=red!5, minimum width=4.1cm, minimum height=1.7cm, align=center, font=\scriptsize},
+    omega/.style={rectangle, rounded corners=3pt, draw=teal!75!black, very thick, fill=teal!8, minimum width=4.2cm, minimum height=1.7cm, align=center, font=\scriptsize}
+]
+    \node[plane, minimum width=14.4cm, minimum height=2.75cm] (l5) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Camada 5 (\texttt{col-kmsd}): Mediação Não Carcerária da Onda G, Honestidade Red-Team e Desacoplamento Terminal};
+
+    \node[gbox, anchor=north west] (gpsi) at ($(l5.north west)+(0.32,-0.65)$) {\textbf{\texttt{SCN-PSI} (\textit{Peaceway})}\\$0$ Jaulas/Multas $\cdot$ Não Bloqueio\\NFC 3-de-3 $\cdot$ Vertedouro $\ge 8000\,\mathrm{bp}$};
+    \node[gbox, right=0.6cm of gpsi] (grho) {\textbf{\texttt{SCN-RHO} (Red-Team 24/24)}\\$8831\,\mathrm{bp}$ Coberto / $1169\,\mathrm{bp}$ Residual\\Zero Contágio $\cdot$ $0$ Armas};
+    \node[omega, right=0.6cm of grho] (gome) {\textbf{\texttt{SCN-OMEGA} (\textit{Peaceway})}\\$D_d \le 50{.}000\,\mathrm{ppm}$ $\cdot$ \texttt{SIGTERM} L7\\Ponte-Berço Farol $\ge 500\,\mathrm{bp}$};
+
+    \draw[->, thick, red!65!black] (gpsi.east) -- (grho.west);
+    \draw[->, very thick, teal!75!black] (grho.east) -- (gome.west);
+\end{tikzpicture}%
+}
+\caption{Governança da Onda~G entre \texttt{Psi} (\textit{Peaceway}), \texttt{Rho} (Imunidade em Dois Eixos) e \texttt{Omega} (Desacoplamento Terminal)}
+\label{fig:waveg-choreography}
+\end{figure}
+
+\section{Cenário Psi (\texttt{SCN-PSI-MEDIATION}): Círculos de Paz de Justiça Transformativa}
+\label{sec:waveg-psi}
+
+Operacionalizando o Capítulo~\ref{ch:l5-sanctuary-justice}, o Cenário~Psi impõe zero jaulas, zero multas sobre o piso de sobrevivência e zero pelourinhos de humilhação pública; audita primeiramente as causas-raiz sistêmicas em \texttt{Sigma}/\texttt{Kappa}/\texttt{Alpha}; assenta um guardião da Bacia Viva para reparação ecológica; sela pactos de Círculos de Paz por coassinatura NFC 3-de-3 sob um \textbf{escudo defensivo de arbitragem e mediação comunitária} ancorado na \textbf{Lei de Arbitragem (Lei nº 9.307/1996, Arts. 18 e 31, que confere à sentença arbitral força de título executivo judicial)}, na \textbf{Lei de Mediação (Lei nº 13.140/2015)} e na \textbf{Resolução CNJ nº 225/2016} em diálogo com os \textbf{CEJUSCs e Núcleos de Justiça Restaurativa do TJSP} ($\mathtt{sheriff\_calls\_count} = 0$, sem gravação nem atas internas); e determina desvio imediato via \texttt{SafeHarborSeverance} ($< 500\,\mathrm{ms}$) sempre que houver alegação de coerção ou violência doméstica, em alinhamento integral à \textbf{Lei Maria da Penha (Lei nº 11.340/2006)}.
+
+\begin{sloppypar}
+\paragraph{Mediação Neutra e Pactos de Não Bloqueio \textit{Peaceway} (\texttt{shacl\_psi\_peaceway\_v36}).}
+Entre federações em disputa, a diretiva \textit{Peaceway} proíbe retaliação econômica, bloqueios punitivos ou estrangulamentos infraestruturais, vinculando a saída consensual a pactos de fissão pacífica enquanto salvaguarda a resiliência nuclear: os vertedouros da bacia mantêm $\ge 8{.}000\,\mathrm{bp}$ (\texttt{watershedWeirFloorPreservedMinBp} $\ge 8{.}000$), a participação máxima de um único banco externo na Camada~7 fica limitada a $\le 3{.}300\,\mathrm{bp}$ (\texttt{singleExternalBankMaxShareBp} $\le 3{.}300$) e a comutação (\textit{failover}) de carapaça na L7 conclui-se em $\le 60\,\mathrm{s}$ (\texttt{carapaceFailoverMaxSec} $\le 60$).
+\end{sloppypar}
+
+\begin{lstlisting}[language=C++, caption={Portão de Círculo de Paz Não Carcerário e Desvio contra Violência Doméstica do Cenário Psi (\texttt{col-kmsd})}, label={lst:waveg-psi-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_g {
+
+struct alignas(8) PsiPeaceCircleGateV31 {
+    uint64_t restitution_covenant_hash; // Plano restaurativo e de bacia selado
+    uint8_t  cages_fines_pillories_cnt; // Lei constitucional: DEVE ser igual a 0
+    uint8_t  sheriff_calls_count;       // Lei constitucional: DEVE ser igual a 0
+    uint8_t  domestic_abuse_alleged;    // 1 => PROIBE mediacao; executa SafeHarbor
+    uint8_t  root_cause_sigma_audited;  // 1 => falhas de fadiga/ferramental checadas antes
+    uint8_t  nfc_peace_circle_sigs;     // Coassinatura fisica consensual NFC 3-de-3
+    uint8_t  watershed_guardian_seated; // 1 => voz ecologica assentada se houve dano a terra
+    uint8_t  faa_9usc3_shield_bound;    // 1 => escudo arbitral vinculante (Lei 9.307/96 / CEJUSC)
+    uint8_t  safe_harbor_completed;     // Exigido == 1 se domestic_abuse_alleged == 1
+};
+static_assert(sizeof(PsiPeaceCircleGateV31) == 16, "PsiPeaceCircleGateV31 ABI lock");
+
+[[nodiscard]] constexpr bool validate_psi_resolution(
+    const PsiPeaceCircleGateV31& p) noexcept {
+    if (p.cages_fines_pillories_cnt != 0U || p.sheriff_calls_count != 0U) return false;
+    if (p.domestic_abuse_alleged != 0U) return p.safe_harbor_completed == 1U;
+    return (p.root_cause_sigma_audited == 1U) &&
+           (p.nfc_peace_circle_sigs >= 3U) &&
+           (p.watershed_guardian_seated == 1U) &&
+           (p.faa_9usc3_shield_bound == 1U);
+}
+
+} // namespace collective::l5::wave_g
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Tarefas restaurativas são geradas como fluxos dignos ordinários sobre \texttt{l4\_l5.sock} (\texttt{0x0502}) sem nenhum marcador público de estigma.
+
+\section{Cenário Rho (\texttt{SCN-RHO-ADVERSARY}): Defesa Imunológica Autopoiética}
+\label{sec:waveg-rho}
+
+O Cenário~Rho blinda a federação contra devassas judiciais e pescarias probatórias externas por meio da \textbf{Não-Existência Estrutural de Dados}---amparada pelo \textbf{sigilo constitucional de associação (CF/88 Art. 5º, XII e XVII--XXI)}, pelo \textbf{princípio da minimização e eliminação da \texttt{LGPD} (Lei nº 13.709/2018, Arts. 6º, III e 16)} e pelo \textbf{Marco Civil da Internet (Lei nº 12.965/2014)}, auditável perante a \textbf{ANPD} e o \textbf{MP-SP} sem manter listas nominais nem CPFs e inspirada no marco histórico de \textit{NAACP v.\ Alabama} \parencite{naacp1958}---somada a muralhas patrimoniais em \texttt{TTC}/Fundação Perpétua, ao diodo \texttt{DPL v1} e à redundância em múltiplos trilhos de cooperativas de crédito e \textbf{Bancos Comunitários de Desenvolvimento (\texttt{BCDs})}, bem como contra captura interna por cartéis (auditorias VRF entre bacias, limites \texttt{BCC} fragmentados pré-partição, checagens cruzadas de conservação \textbf{Falha Antes de Malícia}, \textbf{Quarentena Passiva} preservando $100\%$ dos pisos de sobrevivência $R_0$ e $\mathtt{autonomous\_weapons\_count} \equiv 0$).
+
+\begin{theorem}[Preservação Antiautoimune da Sobrevivência Sob Quarentena Passiva]
+\label{thm:waveg-rho-quarantine}
+Para toda anomalia de telemetria ou estado de cerco externo avaliado pelo \texttt{col-kmsd}, se $\mathtt{sensor\_power\_delta\_mw} \le \mathtt{calibration\_eps\_mw}$ o evento é roteado estritamente para manutenção de sensores no Cenário~Alpha; e mesmo quando a conservação multienclave falha, a Quarentena Passiva impõe $\mathtt{r0\_baseline\_severed\_flag} \equiv 0$, garantindo zero inanição autoimune.
+\end{theorem}
+\begin{proof}
+\texttt{evaluate\_rho\_immune\_response()} verifica $\mathtt{r0\_baseline\_severed\_flag} == 0$ e $\mathtt{autonomous\_weapons\_count} == 0$ como invariantes de pré-condição, e desvia para manutenção sempre que $\mathtt{sensor\_power\_delta\_mw} \le \mathtt{calibration\_eps\_mw}$; as alocações de sobrevivência dos Níveis~1--2 do Capítulo~\ref{ch:l5-constitutional-floors} permanecem fora da máscara de crédito em quarentena dos Níveis~3--5.
+\end{proof}
+
+\paragraph{Contenção com Zero-Contágio e Redução de Danos Realista em Dois Eixos (Envelope \texttt{24/24} Red-Team).}
+Sob o \textit{Peaceway} e o Cenário~Rho, a quarentena permanece estritamente localizada: o isolamento de falhas jamais transborda em sanções coletivas punitivas contra nós vizinhos neutros. De modo crucial, a v3.6 enquadra todas as garantias de segurança sob \textbf{Redução de Danos Realista em Dois Eixos} através da \textbf{matriz adversarial Red-Team \texttt{24/24}} (pontuação agregada de $211{.}950\,\mathrm{bp}$): controles criptográficos determinísticos cobrem uma média de \textbf{$8{.}831\,\mathrm{bp}$ ($88{,}31\%$)}, deixando explícita uma margem não nula de \textbf{$1{.}169\,\mathrm{bp}$ ($11{,}69\%$) de risco residual honesto} (com todo cenário atendendo a um piso mínimo de cobertura $\ge 500\,\mathrm{bp}$). Em particular, a v3.6 declara sem rodeios que a criptografia em software por si só não detém incursões cinéticas ou captura social extrema (\texttt{RT-SOC-03 = 2{.}100 bp} residual), coerção jurídica hostil (\texttt{RT-LEG-03 = 1{.}900 bp}) nem adulteração física da cadeia de suprimentos (\texttt{RT-TECH-05 = 1{.}450 bp})---ancorando a resiliência em redes de solidariedade em vez de promessas mágicas de segurança.
+
+\begin{lstlisting}[language=C++, caption={Portão ``Falha Antes de Malícia'' e Quarentena Passiva do Cenário Rho (\texttt{col-kmsd})}, label={lst:waveg-rho-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_g {
+
+struct alignas(8) RhoImmuneGuardV31 {
+    uint64_t sensor_power_delta_mw;     // Residuo multienclave |P_elec - Q_dot|
+    uint64_t calibration_eps_mw;        // Envelope de deriva benigna -> ordem de reparo Alpha
+    uint8_t  autonomous_weapons_count;  // Lei constitucional: DEVE ser igual a 0
+    uint8_t  r0_baseline_severed_flag;  // Lei constitucional: DEVE ser igual a 0
+    uint8_t  naacp_roster_nonexistent;  // 1 => zero tabela central nominal (CF/88 + LGPD)
+    uint8_t  vrf_cross_watershed_audit; // 1 => testemunha de sorteio VRF anticartel valida
+    uint32_t reserved_pad;
+};
+static_assert(sizeof(RhoImmuneGuardV31) == 24, "RhoImmuneGuardV31 ABI lock");
+
+// Retornos: 0 = Invalido/Travado, 1 = Manutencao Benigna de Sensor, 2 = Quarentena Passiva
+[[nodiscard]] constexpr uint8_t evaluate_rho_immune_response(
+    const RhoImmuneGuardV31& r) noexcept {
+    if (r.autonomous_weapons_count != 0U || r.r0_baseline_severed_flag != 0U) return 0U;
+    if (r.naacp_roster_nonexistent == 0U) return 0U;
+    if (r.sensor_power_delta_mw <= r.calibration_eps_mw) return 1U; // Falha, nao malicia
+    return (r.vrf_cross_watershed_audit != 0U) ? 2U : 1U;
+}
+
+} // namespace collective::l5::wave_g
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+A Quarentena Passiva atualiza os tetos \texttt{BCC} de pares via \texttt{0x0504} em \texttt{l4\_l5.sock} enquanto deixa intactos todos os fluxos locais de sobrevivência $R_0$.
+
+\section{Cenário Omega (\texttt{SCN-OMEGA-DECOUPLE}): Desacoplamento Terminal e o Farol Planetário}
+\label{sec:waveg-omega}
+
+Toda a Carapaça Jurídica transitória da Camada~7 (\texttt{col-adversaryd}, envoltórios tributários fiduciários e o registro cooperativo transitório) funciona estritamente como \textbf{O Cimbre de Madeira}: uma estrutura provisória de escoramento para conduzir o assentamento da dependência legada à suficiência biorregional. O Cenário~Omega governa a cerimônia constitucional histórica na qual uma federação retira as cunhas de sua carapaça comercial na Camada~7 quando a pedra-fecho trava no lugar, mantendo perpetuamente abertos a sua \textbf{Ponte-Berço Gênesis e o Farol Planetário} humanitário.
+
+\subsection{Portão de Dependência em Cinco Domínios, Fundo Patrimonial Tributário e \texttt{SIGTERM} $< 100\,\mathrm{ms}$ da L7}
+
+O \texttt{col-kmsd} desbloqueia a votação de Desacoplamento Terminal se, e somente se, quatro pré-condições objetivas se sustentarem simultaneamente ao longo de uma janela móvel de $365$ dias anteriores:
+\begin{enumerate}
+    \item \textbf{Portão de Dependência Termodinâmica em Cinco Domínios:} A parcela de precursores externos da Camada~7 satisfaz $D_d \le 50{.}000\,\mathrm{ppm}$ ($500\,\mathrm{bp} = 5{,}00\%$) independentemente em todos os cinco domínios vitais: (0)~Energia, (1)~Nutrição e Água, (2)~Materiais e Ferramental, (3)~Medicina e Química Essencial e (4)~Computação e Silício de Governança.
+    \item \textbf{Terra Soberana e Fundo Patrimonial de Garantia Tributária:} A titularidade fundiária repousa em \textbf{Termo Territorial Coletivo (\texttt{TTC} — Lei nº 13.465/2017)}, \textbf{Fundação de Fim Perpétuo (Arts. 62--69 CC)} ou \textbf{\texttt{RPPN} (Lei nº 9.985/2000 com isenção de $100\%$ de \texttt{ITR} — Lei nº 9.393/1996)}, lastreada por um \textbf{Fundo Patrimonial Perpétuo (\textit{Endowment} — Lei nº 13.800/2019)} integralizado em $10{.}000\,\mathrm{bp}$ ($100\%$) cujo rendimento conservador em títulos públicos quita perpetuamente eventual \textbf{IPTU} residual junto à \textbf{Secretaria Municipal da Fazenda (\texttt{SF-SP})}, eliminando qualquer risco de execução fiscal.
+    \item \textbf{Supermaioria Dupla em Cláusula Pétrea e Distrato Societário Regular:} Ratificação por $\ge 8{.}000\,\mathrm{bp}$ ($80\%$) tanto na Câmara do Comum quanto na Câmara de Guardiões após uma janela de deliberação de $60$ dias, acompanhada de \textbf{distrato e liquidação regular da cooperativa transitória na \texttt{JUCESP} (Art. 63 da Lei nº 5.764/1971)}.
+    \item \textbf{Zeroização Sub-$100\,\mathrm{ms}$ da Camada~7 (\texttt{SIGTERM}) e Farol Planetário Permanente \textit{Peaceway}:} Após a promulgação, os processos comerciais da Camada~7 recebem um \texttt{SIGTERM} limpo, seus repositórios SQLite/WAL/SHM são criptograficamente zerados e \texttt{l6\_l7.sock} é desvinculado (\texttt{unlink}) em $< 100\,\mathrm{ms}$---contudo a federação \textbf{jamais} se fecha em isolacionismo de fortaleza: sob o \textit{Peaceway} (\texttt{shacl\_psi\_peaceway\_v36}), ela sustenta perpetuamente o \textbf{Farol Planetário} ($R_6$ Único Comum Planetário pré-existente: conhecimento aberto, sementes, projetos de hardware, refúgio clínico e ponte-berço para novos núcleos de Estágio~1A lastreada por $\mathtt{planetaryLighthouseSeedbedMinBp} \ge 500\,\mathrm{bp}$) a fim de ajudar novas comunidades a se auto-organizarem pelo mundo.
+\end{enumerate}
+
+\begin{theorem}[Prontidão Irreversível de Pós-Escassez e Garantia de Farol Não Isolacionista]
+\label{thm:waveg-omega-lighthouse}
+\texttt{authorize\_omega\_decoupling()} retorna \texttt{true} se, e somente se, $\max_{d \in \{0..4\}} D_d \le 50{.}000\,\mathrm{ppm}$, $\mathtt{tax\_endowment\_funded\_bp} \ge 10{.}000$, $\mathtt{entrenched\_both\_chambers\_bp} \ge 8{.}000$, $\mathtt{statutory\_dissolution\_filed} = 1$ e $\mathtt{lighthouse\_bridge\_online} = 1$, provando que nenhuma federação pode romper prematuramente sua ponte comercial da Camada~7 nem fechar suas portas humanitárias ao se desacoplar.
+\end{theorem}
+\begin{proof}
+A inspeção de \texttt{authorize\_omega\_decoupling()} na Listagem~\ref{lst:waveg-omega-gate} mostra que cada uma das cinco entradas do vetor de domínios \texttt{domain\_dep\_ppm[0..4]} é limitada por $50{.}000\,\mathrm{ppm}$ em um laço determinístico de limite fixo, em conjunção com comparações inteiras exatas sobre o fundo patrimonial, o quórum bicameral de $8{.}000\,\mathrm{bp}$, o comprovante de distrato regular, o limite de zeroização $< 100\,\mathrm{ms}$ e $\mathtt{lighthouse\_bridge\_online} == 1$. A falsidade de qualquer conjuntivo força o retorno imediato de \texttt{false}.
+\end{proof}
+
+\begin{lstlisting}[language=C++, caption={Portão de Dependência em Cinco Domínios e Trava do Farol Planetário do Cenário Omega (\texttt{col-kmsd})}, label={lst:waveg-omega-gate}]
+#include <cstdint>
+#include <array>
+
+namespace collective::l5::wave_g {
+
+constexpr uint32_t kMaxExternalDepPpm = 50000U; // 5,00% (500 bp) por dominio vital
+
+struct alignas(8) OmegaTerminalDecoupleV31 {
+    std::array<uint32_t, 5> domain_dep_ppm; // [Energia, Comida, Materia, Meds, Computacao]
+    uint16_t tax_endowment_funded_bp;       // >= 10.000 bp (Fundo Lei 13.800 100% integralizado)
+    uint16_t entrenched_both_chambers_bp;   // >= 8000 bp (80% Comum e Guardioes)
+    uint16_t l7_zeroize_latency_ms;         // < 100 ms limpeza DB/WAL/SHM e unlink de soquete
+    uint8_t  statutory_dissolution_filed;   // 1 => distrato regular na JUCESP (Art. 63 Lei 5.764/71)
+    uint8_t  lighthouse_bridge_online;      // 1 => ponte aberta R6 de ciencia/refugio/semente mantida
+    uint32_t reserved_pad;
+};
+static_assert(sizeof(OmegaTerminalDecoupleV31) == 32, "OmegaTerminalDecoupleV31 ABI");
+
+[[nodiscard]] constexpr bool authorize_omega_decoupling(
+    const OmegaTerminalDecoupleV31& o) noexcept {
+    for (uint32_t ppm : o.domain_dep_ppm) {
+        if (ppm > kMaxExternalDepPpm) return false;
+    }
+    return (o.tax_endowment_funded_bp >= 10000U) &&
+           (o.entrenched_both_chambers_bp >= 8000U) &&
+           (o.l7_zeroize_latency_ms < 100U) &&
+           (o.statutory_dissolution_filed == 1U) &&
+           (o.lighthouse_bridge_online == 1U);
+}
+
+} // namespace collective::l5::wave_g
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Soquete (\texttt{l4\_l5.sock} e \texttt{l5\_l6.sock})}
+
+Após a ratificação final em \texttt{l5\_l6.sock} (\texttt{0x0601}), a Camada~6 desvincula \texttt{l6\_l7.sock} enquanto o \texttt{col-kmsd} transiciona todos os envelopes comerciais $\Phi_t$ em \texttt{l4\_l5.sock} (\texttt{0x0504}) permanentemente para a reciprocidade do comum $R_0\text{--}R_6$ e a semeadura pelo Farol Planetário.
+
+\section{Síntese da Onda G: Maturidade Convivial, $V_i(t)=1+R_i(t)$, Concessões Envolventes e Libertação Zero-Stat}
+\label{sec:waveg-synthesis}
+
+As Tabelas~\ref{tab:waveg-maturity} e~\ref{tab:waveg-v36-jurisprudence} concluem a Parte~II sintetizando a Onda~G ao longo dos estágios de maturidade e tabulando os parâmetros de voz $(N_s, B=1, R_i(t), \tau_{1/2})$, a concessão de fronteira do Hipervisor de Nó Envolvente, a preempção de risco em Via Rápida e o precedente de \textit{Semantic Diff} em Via Lenta de cada cenário. Ao longo de todos os vinte e cinco Cenários Soberanos e sete ondas horizontais (\texttt{Ondas A--G}), à medida que uma federação migra de aparelhos reaproveitados da Camada~7 do Estágio~I, passando por Retrofits Híbridos de Direito ao Reparo do Estágio~II, até uma Frota Nativa de Especificação Aberta de Estágio~III ($D_d \le 50{.}000\,\mathrm{ppm}$ no Cenário~Omega), a recompensa última da governança da Camada~5 é a \textbf{Libertação Zero-Stat}: não uma insígnia artificial gamificada, mas silêncio no barramento de falhas, imunidade à captura oligárquica, realismo honesto quanto à exposição estrutural remanescente e a devolução de tempo calmo, não monitorado e ilimitado à vida humana.
+
+\begin{table}[htbp]
+\centering
+\caption{Governança de Camada~5 da Onda G (\texttt{Psi}, \texttt{Rho}, \texttt{Omega}) nos Estágios de Maturidade Convivial}
+\label{tab:waveg-maturity}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Cenário} & \textbf{Estágio 1A (Semente Urbana)} & \textbf{Estágio 1B (Malha de Bairro)} & \textbf{Estágio 2 (Polo Cooperativo)} & \textbf{Estágio 3 (Campus Soberano TTC)} \\
+\midrule
+\texttt{Psi} (Justiça) & Desvio SafeHarbor $<500\,\mathrm{ms}$ (Maria da Penha) & Círculos \textit{Peaceway} NFC 3-de-3 & Causa-raiz \texttt{Sigma}/\texttt{Kappa} + não bloqueio & Assento Guardião Bacia ($0$ jaulas/multas) \\
+\texttt{Rho} (Imunidade) & Cadastro zero CF/88+LGPD + chaves HW & Checagem cruzada Falha-Antes-de-Malícia & Muralha TTC/Fundação + failover BCDs & Zero contágio + honestidade $8{.}831 / 1{.}169\,\mathrm{bp}$ \\
+\texttt{Omega} (Horizonte) & Rastrear compensação L7 domiciliar ($\Phi_t$) & Registro substituição Estágio~II Reparo & Capitalizar Fundo Lei 13.800 (IPTU/ITR) & $D_d \le 5\%$: \texttt{SIGTERM} L7 + Farol ($\ge 500\,\mathrm{bp}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Parâmetros Constitucionais de Kernel v3.6 da Onda G: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
+\label{tab:waveg-v36-jurisprudence}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Cenário} & \textbf{Voz $(N_s, B, R_i, \tau_{1/2})$} & \textbf{Concessão de Fronteira Envolvente} & \textbf{Preempção de Risco em Via Rápida} & \textbf{Precedente de Semantic Diff em Via Lenta} \\
+\midrule
+\texttt{Psi} (Justiça) & Círculo de Paz 3-de-3 + Painel Sorteio VRF ($B=10{.}000\,\mathrm{bp}$ igualitário) & Concessão sala neutra ($\le 400\,\mathrm{cB}$, $0$ relés de gravação, pacto de não bloqueio) & Alegação de abuso doméstico aborta mediação e executa \texttt{SafeHarborSeverance} $<500\,\mathrm{ms}$ & Causa-raiz (fadiga \texttt{Sigma} / trava \texttt{Alfa}) $\to$ Diff L6 compila correção permanente de fluxo \\
+\texttt{Rho} (Imunidade) & Painel auditoria VRF entre bacias ($B=10{.}000\,\mathrm{bp}$, sorteio anticartel) & Envelope crédito BCC fragmentado pré-partição; zero contágio punitivo entre nós & $|P_{\mathrm{elec}}-\dot{Q}|>\epsilon$ duplamente atestado ativa Quarentena Passiva Níveis~3--5 ($0$ corte $R_0$) & Deriva de sensor único ou residual $1{.}169\,\mathrm{bp}$ Red-Team $\to$ Diff L6 ajusta vigilância social/HW \\
+\texttt{Omega} (Horizonte) & Núcleo Pétreo $\ge 8000\,\mathrm{bp}$ em Comum ($B=1$) e Guardiões ($V_i=1+R_i$) & Envelope de Bacia Biorregional ($D_d \le 50{.}000\,\mathrm{ppm}$ nos 5 domínios vitais) & \texttt{SIGTERM} $<100\,\mathrm{ms}$ + zeroização de DB/WAL/SHM comercial L7 e distrato JUCESP & Farol Planetário Permanente \textit{Peaceway} ($\ge 500\,\mathrm{bp}$) compilado como lei constitucional $R_6$ imutável \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

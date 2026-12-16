@@ -46,20 +46,59 @@ concêntricos centrados em cada lareira viva (Tabela~\ref{tab:ch3-seven-rings}).
 $R_0$ & Santuário Íntimo da Lareira & Suíte Privada / Lote & $0$ & $B_{\mathrm{baseline}}$ Incondicional & Santuário sem chaves; zero sensores internos \\
 $R_1$ & Comum Primário do Assentamento & $\le 500\,\mathrm{m}$ & $1$ & $360\,\mathrm{GJ/MJ}$ ($100\,\mathrm{EC}$) & NFC físico ($>-55\,\mathrm{dBm}$) + \texttt{FROST} 2-de-3 \\
 $R_2$ & Malha de Quarteirão / Núcleos Vizinhos & $\le 5\,\mathrm{km}$ & $2$ & $216\,\mathrm{MJ}$ ($60\,\mathrm{EC}$) & \texttt{did:peer} entre núcleos + VCs \texttt{BBS+} de ofício \\
-$R_3$ & Sub-bacia Hidrográfica / Probatório & $\le 30\,\mathrm{km}$ & $2\text{--}3$ & $90\,\mathrm{MJ}$ ($25\,\mathrm{EC}$) & $7\mathrm{d}$ abrigo + $36\,\mathrm{MJ}$ PoTW (ou tratado de bacia) \\
-$R_4$ & Congresso Biorregional (Alto Tietê) & $\le 150\,\mathrm{km}$ & $4$ & Limitado por tratado $[-C_1, +C_2]$ & \texttt{FROST} agregado / \texttt{Treaty\_CID} ricardiano \\
-$R_5$ & Federação DTN Continental & $\le 1{.}000\,\mathrm{km}$ & $6$ & Custódia HTLC / socorro a desastres & Replicação multinó \texttt{Iota} \& \texttt{BPVP} \\
-$R_6$ & Ecúmena \& Horizonte Humanitário & Borda L7 / Planetária & $\infty$ & $0\,\mathrm{uJ}$ crédito ($100\%$ piso $B_t$) & Refúgio Lareira Aberta + Carapaça L7 (Cimbre) \\
+$R_3$ & Bacia Hidrográfica & Bacia hidrográfica orgânica & $2\text{--}3$ & $90\,\mathrm{MJ}$ ($25\,\mathrm{EC}$) & $7\mathrm{d}$ abrigo + $36\,\mathrm{MJ}$ PoTW (ou tratado de bacia) \\
+$R_4$ & Federação Biorregional & Biorregião orgânica (\textit{Politeia}) & $4$ & Limitado por tratado $[-C_1, +C_2]$ & \texttt{FROST} agregado / \texttt{Treaty\_CID} ricardiano \\
+$R_5$ & Comuns Geológicos / Continentais & Planalto continental / cordilheira & $6$ & Custódia HTLC / socorro a desastres & Replicação multinó \texttt{Iota} \& \texttt{BPVP} \\
+$R_6$ & Comuns Planetários & \textbf{Único Anel Pré-Existente (Comuns Planetários)} & $\infty$ & $0\,\mathrm{uJ}$ crédito ($100\%$ piso $B_t$) & Refúgio Lareira Aberta (interfaces legadas confinadas à Camada~7) \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-Observe o duplo papel dos anéis externos: mesmo em $R_6$ (uma pessoa recém-chegada sem verificação
-que bate ao portão durante uma crise climática ou enchente na capital), a dignidade de
-sobrevivência humana ($B_{\mathrm{baseline}}$) está $10{.}000\,\mathrm{bp}$ ($100\%$) ativa no
-minuto um, enquanto a exposição discricionária a crédito mútuo e a autoridade sobre atuadores de
-risco escalam estritamente para dentro à medida que se estabelece confiança física recíproca.
+Na \textbf{Versão~3.6} (\textit{Politeia}, \texttt{shacl\_pi\_politeia\_v36}), os anéis $R_3$ a $R_6$
+abandonam caixas arbitrárias em quilômetros em favor de fronteiras ecológicas vivas: $R_3$ segue a
+hidrologia da bacia hidrográfica orgânica, $R_4$ traça a biorregião orgânica das assembleias, $R_5$
+abrange corredores continentais ou geológicos e \textbf{$R_6$ constitui o Único Anel Pré-Existente
+(Comuns Planetários)}, confinando estritamente toda interface estatal, comercial e civil legada por
+trás da carapaça externa da \textbf{Camada~7}. Mesmo em $R_6$, a dignidade incondicional de
+sobrevivência humana ($B_{\mathrm{baseline}}$) permanece $10{.}000\,\mathrm{bp}$ ($100\%$) ativa no
+minuto um, enquanto delegados de federação entre anéis enfrentam limites rígidos de mandato
+(\texttt{delegateTermMaxDays} $\in [1, 180]$), tetos anticaptura por agrupamento
+(\texttt{singleClusterMaxShareBp} $\in [1, 1500]\,\mathrm{bp}$) e zero vazamento de bytes
+pessoalmente identificáveis íntimos de $R_0$ em cédulas federadas
+(\texttt{crossBorderBallotR0PiiBytes == 0}).
+
+\begin{lstlisting}[language=C++, caption={Portao de federacao entre aneis \textit{Politeia} em mundo fechado imposto sob \texttt{shacl\_pi\_politeia\_v36} (inteiros puros v3.6).}, label={lst:ch3-politeia-gate}]
+namespace collective::l5 {
+
+struct alignas(8) PoliteiaRingGovernanceGateV36 {
+    uint32_t delegate_term_max_days{180U};               // Deve permanecer em [1, 180]
+    uint16_t single_cluster_max_share_bp{1500U};         // Deve permanecer em [1, 1500] bp
+    uint16_t cross_border_ballot_r0_pii_bytes{0U};       // Invariante rigido: == 0
+    uint8_t  r6_sole_preexisting_planetary_verified{1U}; // Apenas R6; legado isolado na L7
+    uint8_t  reserved_pad[3]{0};
+};
+static_assert(sizeof(PoliteiaRingGovernanceGateV36) == 12,
+              "PoliteiaRingGovernanceGateV36 must maintain 12-byte packed layout.");
+
+[[nodiscard]] inline bool validate_politeia_federation(
+    const PoliteiaRingGovernanceGateV36& g) noexcept
+{
+    return (g.delegate_term_max_days >= 1U) && (g.delegate_term_max_days <= 180U) &&
+           (g.single_cluster_max_share_bp >= 1U) && (g.single_cluster_max_share_bp <= 1500U) &&
+           (g.cross_border_ballot_r0_pii_bytes == 0U) &&
+           (g.r6_sole_preexisting_planetary_verified == 1U);
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+Observe como os invariantes matemáticos de \textit{Politeia} impedem que federações nos anéis
+externos derivem de volta para uma oligarquia representativa distante: nenhum delegado detém mandato
+além de uma estação semestral, nenhum agrupamento isolado pode capturar mais de $15\%$
+($1{.}500\,\mathrm{bp}$) do peso de quórum transbacia e qualquer cédula que toque a governança
+federada é criptograficamente expurgada de bytes identificadores $R_0$ antes de alcançar o
+\texttt{BPVP}.
 
 \section{Atenuação em Grafo de Ponto Fixo e Imunidade Empírica a Sybil}
 \label{sec:ch3-eigentrust-sybil}
@@ -80,7 +119,7 @@ de alta confiança.
 
 Ao escalar a avaliação de confiança por malhas federadas ($1{.}024+$ nós), o teste adversarial
 (\textit{red-teaming}) em \texttt{verification/test\_eigentrust\_sybil.py} revelou três armadilhas
-matemáticas críticas que moldaram o motor ratificado v3.1:
+matemáticas críticas que moldaram o motor ratificado v3.6:
 \begin{enumerate}
 \item \textbf{Bypass do Agrupamento por Triângulos pelo Grafo Bipartido $K_{25,25}$:} Sistemas
         ingênuos de Teia de Confiança tentam detectar botnets Sybil sinalizando agrupamentos com
@@ -319,6 +358,23 @@ do enclave travada em hardware $K_{\mathrm{L5}}$; além disso, qualquer \texttt{
 expirado ou encerrado via \texttt{UNCLAIM\_GUILT\_FREE} dispara zero dedução de estatuto no
 \texttt{col-kmsd}.
 \end{invariant}
+
+\subsection{Tríade Clínica de Privacidade Zero-Nuvem (\texttt{Chi}, \texttt{Tau}, \texttt{Phi})}
+\label{sec:ch3-clinical-triad}
+
+Na v3.6, a disciplina de isolamento por \texttt{ClaimHandle} cego estende-se diretamente ao cuidado
+clínico, à triagem de chegada e à logística de reabilitação por meio da Tríade Clínica de Privacidade
+Zero-Nuvem \texttt{Chi}/\texttt{Tau}/\texttt{Phi}: (i)~\textit{Wellcraft} (\texttt{Chi},
+\texttt{shacl\_chi\_wellcraft\_v36}) impõe agregação por coortes $k$-anonimizadas
+(\texttt{gammaBlindedNutrition\allowbreak KAnonymityMin} $\ge 5$), \texttt{0~B} de vazamento de perfil
+pessoal de saúde (\texttt{gammaPersonalHealth\allowbreak ProfileLeakBytes == 0}), \texttt{0~B} de
+telemetria vestível enviada a nuvens externas (\texttt{cloudWearable\allowbreak TelemetryBytes == 0})
+e proibição rígida de escrita retroativa (\textit{zero write-back}) impedindo que sinais internos de
+cuidado mutem pesos de governança nas camadas inferiores
+(\texttt{innerEyeWriteBackToLower\allowbreak LayersForbidden == true}); (ii)~\textit{Waystation}
+(\texttt{Tau}) descarta na portaria da lareira bytes brutos de imigração e triagem de trauma; e
+(iii)~\textit{Harborline} (\texttt{Phi}) assina a custódia da cadeia de frio medicinal sem expor a
+identidade de pacientes entre saltos DTN internós.
 
 \section{Peso Unificado de Voto $V_i(t) = 1 + R_i(t)$, Regimes de Escala e Escopo por Membresia do Nó ($N_s$) vs.\ Consumidores Externos ($N_p$)}
 \label{sec:ch3-ns-vs-np}

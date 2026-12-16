@@ -16,7 +16,7 @@ física corporal transforma-se em vetor de autenticação \parencite{zuboff2019}
 
 A Camada~5 (\texttt{col-kmsd}) ancora a identidade em \textbf{silício físico não exportável},
 \textbf{não vinculabilidade relacional pareada} e \textbf{cerimônias distribuídas por limiar}. Este
-capítulo especifica os quatro fundamentos criptográficos da identidade soberana na v3.1: (1)~custódia
+capítulo especifica os quatro fundamentos criptográficos da identidade soberana na v3.6: (1)~custódia
 em elemento seguro de hardware (\texttt{ATECC608A}, TPM~2.0 discreto e cartões inteligentes NFC)
 pareada com a proibição constitucional incondicional da biometria; (2)~a taxonomia de Identificadores
 Descentralizados (DID) em três camadas e a derivação pareada \texttt{did:peer} que derrota a
@@ -57,7 +57,7 @@ pareado com cartões inteligentes NFC pessoais portados pelas pessoas guardiãs:
         demonstrado em \texttt{verification/test\_remediation\_resolution.py}, confiar apenas em
         uma flag de byte em \texttt{/dev/shm} no espaço de usuário (\texttt{quality\_flags == 0x02})
         permite que um processo local com acesso de escrita à memória compartilhada falsifique
-        proveniência de hardware. Na v3.1, o \texttt{col-kmsd} verifica assinaturas criptográficas
+        proveniência de hardware. Na v3.6, o \texttt{col-kmsd} verifica assinaturas criptográficas
         diretamente contra a lista fixada de chaves públicas gravada em seu slot local do
         \texttt{ATECC608A} antes de honrar qualquer atestação de hardware ou resolução de governança.
 \item \textbf{Zeração Física por Violação de Chassi:} O Nó~0 e gabinetes de ancoragem clínica ou de
@@ -329,7 +329,7 @@ Merkle Esparsa.
 \section{Vinculando a Custódia em Silício aos Intertravamentos de Aprendiz do Pilar II (\texttt{collective:WorkCapabilityMatrix})}
 \label{sec:ch2-pillar-two-interlocks}
 
-Um enigma institucional central resolvido pela Orientação do Conselho v3.2 (\texttt{D6} / \S3.5) é o
+Um enigma institucional central resolvido pela Orientação do Conselho v3.6 (\texttt{D6} / \S3.5) é o
 \textbf{Paradoxo da Partida Fria do Aprendiz}: se a Prova de Zeladoria operacional $R_i(t)$ é
 conquistada ao concluir fluxos físicos ou epistêmicos de Camada~4, mas ferramentas de alta exergia
 (fornos de indução, fresadoras CNC de 5~eixos, barramentos HVDC de $380\,\mathrm{V}$, autoclaves
@@ -394,6 +394,33 @@ static_assert(sizeof(PillarTwoDualKeyInterlockV50) == 32,
 
 } // namespace collective::l5
 \end{lstlisting}
+
+\section{Custódia do Kit Semente Zero-Terra, Rotação \textit{Waystation} e Guardas Anticativeiro}
+\label{sec:ch2-seed-kit-and-rollover}
+
+A custódia em hardware sob a v3.6 desacopla a agência cívica de barreiras de capital enquanto
+elimina a coerção na saída:
+
+\begin{itemize}
+    \item \textbf{Perfil Kit Semente 5 Amigos $<$ US\$\,500 Zero-Terra.} Ao lado da Âncora Física
+    Madura (agrupamento redundante \texttt{3x RK3588}), a v3.6 codifica um perfil de entrada
+    \textbf{Kit Semente 5 Amigos $<$ US\$\,500 Zero-Terra} centrado em um Nó Doméstico de
+    $12\,\mathrm{W}$ executando limiares idênticos de SQLCipher e \texttt{FROST}, permitindo que
+    grupos nascentes inicializem a custódia sem pré-requisitos imobiliários ou de datacenter.
+    \item \textbf{Rotação Unilateral de Chaves \textit{Waystation} ($\le 48\,\mathrm{h}$) e
+    Admissão Zero-PII (\texttt{shacl\_tau\_waystation\_v35}).} Hóspedes transitórios rotacionam ou
+    desligam chaves locais unilateralmente em $\le 48\,\mathrm{h}$ (teto técnico rígido SHACL
+    \texttt{keyRolloverMaxHours} $\le 72\,\mathrm{h}$), escolhendo livremente entre
+    \texttt{CLEAN\_DEPARTURE} e \texttt{ENTER\_DORMANCY}. O nó persiste zero bytes de documentos
+    brutos de imigração ou estado civil (\texttt{rawImmigrationDocs\allowbreak PersistedBytes == 0}).
+    \item \textbf{Guarda Anticativeiro Opcional de 2 Ocupantes \textit{Zeta}
+    (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}).} Santuários privados $R_0$ admitem coocupação
+    opcional com arrendamentos efêmeros estritamente limitados
+    (\texttt{r0DualOccupantEphemeralTtlS} em $[60, 43{.}200]\,\mathrm{s}$), trinco físico de latão
+    servindo estritamente como corte de infraestrutura digital e não como tranca, proibição de
+    checkpoints de trânsito em $R_1$ (zero checkpoints $R_1$) e limpeza do estado de hóspede na saída
+    em $\le 50\,\mathrm{ms}$ (\texttt{r1GuestDepartureData\allowbreak MigrationAndWipeMs} $\le 50\,\mathrm{ms}$).
+\end{itemize}
 
 Tendo estabelecido como identidades soberanas são ancoradas em silício resistente a adulteração,
 mantidas pareadamente não vinculáveis entre conselhos, recuperadas por solidariedade humana e

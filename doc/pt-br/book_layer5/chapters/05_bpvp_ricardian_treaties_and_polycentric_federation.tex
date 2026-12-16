@@ -407,7 +407,7 @@ incomensurável.
 \section{Nós Policêntricos Sobrepostos em Um Único Espaço Físico e o Hipervisor Espacial de Nó Envolvente Cego ao Domínio}
 \label{sec:ch5-enveloping-hypervisor}
 
-Uma das percepções arquiteturais mais férteis da síntese Horizonte v3.2 (\texttt{D5}, \texttt{D6} /
+Uma das percepções arquiteturais mais férteis da síntese de Mundo Fechado Sem Ponto Flutuante v3.6 (\texttt{D5}, \texttt{D6} /
 \S3.4) é o modo como a Pilha Soberana rejeita o zoneamento monocultural modernista (``um prédio é
 \textit{ou} uma residência \textit{ou} um escritório \textit{ou} uma oficina'') ao desacoplar a
 topologia institucional de Camada~5 das coordenadas espaciais de Camada~2. Uma única casa de bairro
@@ -478,7 +478,7 @@ ao longo do traço vertical de cinco camadas:
         detém um arrendamento ativo de gravação''}).
 \end{enumerate}
 
-\begin{lstlisting}[language=C++, caption={\texttt{EnvelopingBoundaryLeaseV50} cego ao domínio imposto pelo \texttt{col-kmsd} e pelo \texttt{col-execd} (v3.2)}, label={lst:ch5-enveloping-lease}]
+\begin{lstlisting}[language=C++, caption={\texttt{EnvelopingBoundaryLeaseV50} cego ao domínio imposto pelo \texttt{col-kmsd} e pelo \texttt{col-execd} (v3.6)}, label={lst:ch5-enveloping-lease}]
 #include <cstdint>
 #include <array>
 
@@ -519,3 +519,42 @@ static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 200, "EnvelopingBoundaryLeas
 
 } // namespace collective::l5::envelope
 \end{lstlisting}
+
+\section{Pactos Transfronteiriços \texttt{v3.6}: \textit{Xenia}, \textit{Episteme}, \textit{Harborline} e \textit{Peaceway}}
+\label{sec:ch5-v36-covenants}
+
+Acima dos Nós Envolventes locais, a \textbf{Versão~3.6} vincula solidariedade externa, replicação
+científica, socorro médico e mediação de conflitos através das fronteiras orgânicas \textit{Politeia}
+($R_3$--$R_6$) por meio de quatro pactos ricardianos SHACL de mundo fechado:
+
+\begin{itemize}
+    \item \textbf{Barreira de Solidariedade \textit{Xenia} (\texttt{shacl\_beta\_xenia\_v36}).} A ajuda
+    transbacia jamais drena a subsistência doméstica abaixo de pisos rígidos de sobrevivência: reservas
+    locais de despensa mantêm ao menos $90\,\mathrm{d}$
+    (\texttt{localSurvivalFloor\allowbreak LarderMinDays} $\ge 90$), exportação de linhas vitais exige
+    carga mínima de microrrede (\texttt{localLifelineExport\allowbreak MinSocBp} $\ge 3{.}000\,\mathrm{bp}$),
+    aquíferos compartilhados preservam vazões mínimas em açudes de bacia
+    (\texttt{transboundaryWatershed\allowbreak WeirMinBp} $\ge 8{.}000\,\mathrm{bp}$), o serviço de
+    mensageria internós respeita ritmo humano (\texttt{courierDutyCapMaxMinPerWeek} $\le
+    900\,\mathrm{min/sem.}$) e o contrabando de cercamento proprietário é estritamente proibido
+    (\texttt{proprietaryCopyright\allowbreak ContrabandCount == 0}).
+    \item \textbf{Federação de Investigação Aberta \textit{Episteme} (\texttt{shacl\_iota\_episteme\_v36}).}
+    Estudos conjuntos de validação exigem reprodutibilidade multinó
+    (\texttt{independentReplication\allowbreak NodeCount} $\ge 3$), alinhamento rigoroso de calibração
+    metrológica (\texttt{metrologyCalibration\allowbreak DriftMaxBp} $\le 50\,\mathrm{bp}$), publicação
+    aberta de achados negativos, arte prévia defensiva datada contra cercamento por patentes
+    (\texttt{patentEnclosureOfCommonsBanned == true}), escudos contra biopirataria FPIC/SisGen e
+    divulgação seletiva em conhecimento zero \texttt{BBS+}.
+    \item \textbf{Corredores Humanitários \textit{Harborline} (\texttt{shacl\_upsilon\_harborline\_v36}).}
+    Rotas emergenciais de logística expiram deterministicamente em até $72\,\mathrm{h}$
+    (\texttt{emergencyCorridor\allowbreak SunsetMaxSec} $\le 259{.}200\,\mathrm{s}$), mantêm integridade
+    biológica de cadeia de frio entre $275{.}150$ e $277{.}150\,\mathrm{mK}$ ($2{,}0$--$4{,}0^\circ\mathrm{C}$)
+    e verificam pureza medicinal (\texttt{pharmaAssayPurityMinBp} $\ge 9{.}950\,\mathrm{bp}$).
+    \item \textbf{Mediação Estabilizadora \textit{Peaceway} (\texttt{shacl\_psi\_peaceway\_v36}).} A
+    resolução transfronteiriça de disputas preserva vazões ecológicas a montante
+    (\texttt{watershedWeirFloor\allowbreak PreservedMinBp} $\ge 8{.}000\,\mathrm{bp}$), limita a
+    concentração bancária externa na Camada~7 (\texttt{singleExternalBank\allowbreak MaxShareBp} $\le
+    3{.}300\,\mathrm{bp}$), conclui o \textit{failover} da carapaça L7 em até $60\,\mathrm{s}$
+    (\texttt{carapaceFailoverMaxSec} $\le 60$) e garante resiliência planetária de sementeiros-farol
+    (\texttt{planetaryLighthouse\allowbreak SeedbedMinBp} $\ge 500\,\mathrm{bp}$).
+\end{itemize}

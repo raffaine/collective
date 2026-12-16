@@ -153,7 +153,7 @@ três disciplinas determinísticas de transição via \texttt{0x0501}:
 \label{sec:ch4-bicameralism}
 
 Para substituir referências vagas a ``regras de governança'' por um esquema exato e verificável, a
-síntese Horizonte v3.2 (\texttt{D6} / \S3.5) estrutura toda constituição de nó de Camada~5 em torno
+síntese Horizonte v3.6 (\texttt{D6} / \S3.5) estrutura toda constituição de nó de Camada~5 em torno
 dos \textbf{Quatro Pilares Constitucionais} (Tabela~\ref{tab:ch4-four-pillars}):
 \begin{enumerate}
 \item \textbf{Pilar I --- Alocação de Superfície (\texttt{collective:SurfaceAllocationPolicy}):}
@@ -188,7 +188,7 @@ dos \textbf{Quatro Pilares Constitucionais} (Tabela~\ref{tab:ch4-four-pillars}):
 
 \begin{table}[htbp]
 \centering
-\caption{Os Quatro Pilares Constitucionais de um Nó de Camada~5 no \texttt{col-kmsd} (v3.2)}
+\caption{Os Quatro Pilares Constitucionais de um Nó de Camada~5 no \texttt{col-kmsd} (v3.6)}
 \label{tab:ch4-four-pillars}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -296,7 +296,7 @@ Constitucionais} e \textbf{Três Instituições de Sorteio VRF}
         cidadãos escalonados de 3~a~7 pessoas: (1)~\textbf{Conselhos de Revisão por Sorteio}
         (emitindo liminares suspensivas se uma política ordinária violar o Nível~I);
         (2)~\textbf{Painéis de Gerações Futuras} (convocados em propostas florestais ou
-        arquitetônicas $>25\text{ anos}$ usando projeções do Oasis \texttt{L1b}, detendo veto
+        arquitetônicas $>25\text{ anos}$ usando projeções do Oasis \texttt{L1 + SimL2}, detendo veto
         suspensivo de 1~ano); e (3)~\textbf{Painéis Biorregionais por Sorteio} (mediando disputas de
         tratados entre nós).
 \end{itemize}
@@ -399,6 +399,38 @@ cota efetiva pós-delegação $\le 800\,\mathrm{bp}$; e (iii)~nenhuma Metarregra
 um \texttt{PolicyBundle\_CID} ativo sem um \texttt{rationale\_record\_cid} não nulo e carimbo
 finito de revisão.
 \end{invariant}
+
+\section{Aprendizagens \textit{Tékhne}, Geometria \textit{Atrium} e Veto \texttt{BIOME-12}}
+\label{sec:ch4-techne-atrium-fpic}
+
+Os envelopes intranó de política na v3.6 impõem três escudos estruturais adicionais diretamente
+dentro da compilação bicameral:
+
+\begin{itemize}
+    \item \textbf{Cartas de Guildas de Ofício \textit{Tékhne} e Isolamento \textit{Epsilon} na L7
+    (\texttt{shacl\_pi\_techne\_v36}).} Guildas fundadoras de ofício portam horizontes de carta
+    limitados no tempo (\texttt{foundationGuildMax\allowbreak CharterHorizonDays} $\le 730$) para
+    que fundadores não possam prender aprendizes em incumbência perpétua. Simultaneamente, a folha
+    salarial externa da Camada~7 e verificações estatutárias de licenciamento permanecem confinadas
+    dentro da carapaça de fronteira \textit{Epsilon}
+    (\texttt{l7WorkerPiiIsolatedIn\allowbreak EpsilonShellBytes == 0} na custódia da Camada~5,
+    pareado com \texttt{l7PayrollNeverInflates\allowbreak InternalReputation} para que contratos
+    remunerados na L7 jamais comprem posição interna $R_i(t)$).
+    \item \textbf{Envelopes de Agrupamento \textit{Atrium} (\texttt{shacl\_xi\_atrium\_v36}).}
+    Moradias compartilhadas são constitucionalmente protegidas contra superlotação ou intrusão
+    acústica: de 4 a 6 suítes $R_0$ por agrupamento (\texttt{r0SuitesPerClusterCount} $\in [4, 6]$),
+    pelo menos $12\,\mathrm{m}^2$ de área privativa por suíte (\texttt{minR0PrivateAreaM2} $\ge 12$),
+    varanda ou sacada privativa (\texttt{minR0BalconyOrPorchAreaM2} $\ge 2\,\mathrm{m}^2$), pelo
+    menos $36\,\mathrm{m}^2$ de cozinha e área de convivência comuns
+    (\texttt{r1SharedLivingDining\allowbreak KitchenAreaM2} $\ge 36$), pelo menos 2 banheiros
+    completos (\texttt{fullBathroomsPerClusterCount} $\ge 2$) e isolamento acústico interior de
+    pelo menos $480\,\mathrm{cB}$ (\texttt{r1ToR0AcousticBufferStcCb} $\ge 480$).
+    \item \textbf{Veto Consuetudinário \texttt{BIOME-12} (\texttt{shacl\_biome\_adaptation\_v50}).}
+    Em todos os \textbf{12/12 biomas verificados}, o código \texttt{BIOME-12} impõe soberania de
+    governança \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}, assegurando que nenhuma cota externa de
+    $V_i(t)$ ou política regional de bacia sobreponha a zeladoria indígena, quilombola ou tradicional
+    sem consentimento prévio explícito (\textit{opt-in}).
+\end{itemize}
 
 Tendo mostrado como um único nó governa centenas de fluxos internos simultâneos com serenidade,
 escalamos para fora no Capítulo~\ref{ch:l5-bpvp-federation} rumo à federação internós: como nós

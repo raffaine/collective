@@ -39,7 +39,7 @@ mecanismos estruturais impõem essa fronteira (Tabela~\ref{tab:ch7-sanctuary-fir
     mais janela de resguardo de $30$~dias para ser suspenso, o \textbf{Protocolo de Recusa}
     (\texttt{Protocol of Refusal}) desenergiza fisicamente microfones/câmeras via relés de hardware
     e extirpa os domínios protegidos dos livros-razão da Camada~3, dos gêmeos digitais do Oasis
-    \texttt{L1b} e dos anúncios BPVP. Entre os domínios protegidos incluem-se dormitórios e
+    \texttt{L1 + SimL2} e dos anúncios BPVP. Entre os domínios protegidos incluem-se dormitórios e
     lares $R_0$ ($\mathtt{interior\_surveillance\_sensors} = 0$, $\mathtt{r0\_lidar\_scans} = 0$ nos
     Cenários~Zeta e~Xi), vigílias e cerimônias sagradas de luto (Cenário~Lambda), saberes
     ecológicos tradicionais e sementes medicinais do \textit{Tekoha}/\textit{Nhandereko} Guarani
@@ -82,7 +82,8 @@ mecanismos estruturais impõem essa fronteira (Tabela~\ref{tab:ch7-sanctuary-fir
 \toprule
 \textbf{Mecanismo de Santuário} & \textbf{Assimetria Abertura / Retirada} & \textbf{Imposição Física \& Criptográfica} & \textbf{Cenários Principais} \\
 \midrule
-\texttt{Protocol of Refusal} & $> 5000\,\mathrm{bp}$ abre; $6600\,\mathrm{bp} + 30\mathrm{d}$ suspende & Relé físico mic/câm aberto; expurgado de L3, \texttt{L1b} \& BPVP & \texttt{Zeta}, \texttt{Xi}, \texttt{Lambda}, \texttt{Iota}, \texttt{Eta} \\
+\texttt{Protocol of Refusal} & $> 5000\,\mathrm{bp}$ abre; $6600\,\mathrm{bp} + 30\mathrm{d}$ suspende & Relé físico mic/câm aberto; expurgado de L3, \texttt{L1 + SimL2} \& BPVP & \texttt{Zeta}, \texttt{Xi}, \texttt{Lambda}, \texttt{Iota}, \texttt{Eta} \\
+Corta-Fogos \textit{Têmenos} & $0\,\mathrm{B}$ rol de credo; $\le 2000\,\mathrm{bp}$ espaço & Peso confessional zero em $V_i(t)$; separação cívica secular & \texttt{Lambda}, \texttt{Zeta}, \texttt{Tau} \\
 ``Regra da Camisa Sob Medida'' & Automática na entrega em $R_0$ (irrevogável) & $\mathtt{non\_requisitionable = true}$; expurgo público em L3 & \texttt{Nu}, \texttt{Alpha}, \texttt{Tau} \\
 Polígonos \texttt{No-Transit} & Consentimento da Entidade Espacial $R_1$ & Bloqueia FIB autônoma de carga; apenas \texttt{Chi}/\texttt{Upsilon} manual & \texttt{Beta}, \texttt{Delta}, \texttt{Eta} \\
 Barreira Antimoralismo & Núcleo Entrincheirado ($8000\,\mathrm{bp}$ imutável) & Rejeita \texttt{MORALISTIC\_OVERREACH}; impõe apenas 3 Regras & \texttt{Omicron}, \texttt{Lambda} \\
@@ -190,7 +191,7 @@ Transformativa} de \textcite{zehr1990}:
 \begin{enumerate}
     \item \textbf{Investigação Sistêmica de Causa Raiz Antes da Culpa Individual:} Antes de redigir
     qualquer pacto de restituição, o Círculo de Paz consulta o contexto operacional do Oasis
-    \texttt{L1b} para perguntar \textit{como o sistema preparou o humano para falhar}: a Guardiã
+    \texttt{L1 + SimL2} para perguntar \textit{como o sistema preparou o humano para falhar}: a Guardiã
     havia ultrapassado o teto de fadiga de $144{.}000\,\mathrm{s}$ ($40\,\mathrm{h}$) do
     Cenário~Sigma? O Cenário~Kappa deixou de fornecer uma lista de verificação clara? Uma trava do
     Cenário~Alpha estava mal projetada ergonomicamente? Corrigir o defeito subjacente do fluxo
@@ -292,7 +293,7 @@ protetiva central da Camada~5. Concluímos este capítulo formalizando o \textbf
 (\texttt{collective:JurisprudenceEngine})} em ação: o \textbf{Motor de Jurisprudência de Duas
 Velocidades} que pareia a \textbf{Preempção por Risco na Via Rápida} em milissegundos com a
 \textbf{Compilação Assíncrona de Precedentes de \textit{Semantic Diff} na Via Lenta}, antes de
-passar no Capítulo~\ref{ch:l5-oasis-council} ao código C++20 em execução do Oasis (\texttt{Layer 1b})
+passar no Capítulo~\ref{ch:l5-oasis-council} ao código C++20 em execução do Oasis (\texttt{L1 + SimL2})
 e à auditoria do Conselho de Especialistas.
 
 \section{Jurisprudência de Duas Velocidades: Preempção na Via Rápida vs.\ Precedentes de \textit{Semantic Diff} na Via Lenta}
@@ -406,3 +407,45 @@ static_assert(sizeof(TwoSpeedJurisprudenceEventV50) == 64,
 
 } // namespace collective::l5::sanctuary
 \end{lstlisting}
+
+\section{Pluralismo \textit{Têmenos}, Cortes \textit{Zeta}, Neutralidade \textit{Peaceway} e Calibração Red-Team \texttt{24/24}}
+\label{sec:ch7-temenos-redteam}
+
+A Versão~3.6 sela quatro fronteiras protetivas adicionais entre santuários íntimos, mediação
+intercomunal e realismo adversarial:
+
+\begin{itemize}
+    \item \textbf{\textit{Têmenos}: Três Corta-Fogos Seculares Rígidos (\texttt{shacl\_lambda\_temenos\_v36}).}
+    Tradições sagradas, capelas silenciosas e assembleias contemplativas gozam de plena dignidade
+    espacial protegida em $R_0/R_1$, mas a custódia cívica proíbe estritamente três vetores de
+    captura teológica: (1)~zero registro de credo retido (\texttt{creedRegistryRetainedBytes == 0});
+    (2)~zero peso cívico confessional na governança das Câmaras
+    (\texttt{creedCivicGovernanceWeightBp == 0}); e (3)~teto estrito de espaço compartilhado garantindo
+    que nenhuma tradição monopolize santuários comuns
+    (\texttt{singleCreedSharedSpaceMaxBp} $\le 2{.}000\,\mathrm{bp}$).
+    \item \textbf{\textit{Zeta}: Corte Físico e Saneamento Apenas para Patógenos
+    (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}).} O trinco de latão da suíte $R_0$ opera estritamente
+    como corte mecânico de infraestrutura digital, e não como prisão algorítmica
+    (\texttt{r0BrassLatchIsDigital\allowbreak InfraCutOffOnly == true}), a queda de energia adota
+    falha segura (\texttt{FAIL\_OPEN} ou \texttt{FAIL\_LOCKED\_WITH\_ALT\_EGRESS}), arrendamentos
+    opcionais de 2 ocupantes portam TTLs finitos em $[60, 43{.}200]\,\mathrm{s}$, a limpeza na saída
+    conclui em $\le 50\,\mathrm{ms}$ e a inspeção interior restringe intervenções estritamente a riscos
+    objetivos de patógenos biológicos, tolerando a desordem humana cotidiana.
+    \item \textbf{\textit{Peaceway}: Mediação Neutra e Blindagem Sem Contágio
+    (\texttt{shacl\_psi\_peaceway\_v36}).} Disputas jamais derramam sanções punitivas sobre
+    agrupamentos vizinhos neutros nem ameaçam a subsistência nuclear: a mediação transfronteiriça
+    preserva açudes de bacia ($\ge 8{.}000\,\mathrm{bp}$), limita a exposição bancária única na
+    Camada~7 ($\le 3{.}300\,\mathrm{bp}$), conclui o \textit{failover} da carapaça L7 em
+    $\le 60\,\mathrm{s}$ e protege sementeiros-farol planetários ($\ge 500\,\mathrm{bp}$).
+    \item \textbf{Redução de Danos em Dois Eixos (Envelope Red-Team \texttt{24/24}).} Rejeitando
+    alegações utópicas de risco residual nulo, a v3.6 audita todos os \textbf{24/24 cenários de
+    ameaça Red-Team} ao longo de dois eixos inteiros determinísticos ($211{.}950\,\mathrm{bp}$ de
+    alocação ponderada total): \textbf{$8{.}831\,\mathrm{bp}$ ($88{,}31\%$) de cobertura
+    criptográfica e determinística}, ao lado de uma \textbf{margem residual honesta explícita de
+    $1{.}169\,\mathrm{bp}$ ($11{,}69\%$)}. Todo cenário atende a um piso rígido de cobertura
+    $\ge 500\,\mathrm{bp}$, enquanto os maiores resíduos não criptográficos---dinâmicas agudas de
+    captura social (\texttt{RT-SOC-03 = 2.100 bp}), coerção jurídica legada
+    (\texttt{RT-LEG-03 = 1.900 bp}) e comprometimento a montante da cadeia de silício
+    (\texttt{RT-TECH-05 = 1.450 bp})---permanecem sinalizados com transparência para vigilância
+    cívica física.
+\end{itemize}

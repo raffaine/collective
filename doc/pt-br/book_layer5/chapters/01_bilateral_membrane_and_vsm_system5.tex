@@ -82,7 +82,7 @@ L6 & \texttt{col-commonsd} / \texttt{gatewayd} & \texttt{l5\_l6.sock} (\texttt{S
 L4 & \texttt{col-execd} (Orquestrador) & \texttt{l4\_l5.sock} (\texttt{SEQPACKET}) & UID \texttt{SO\_PEERCRED} == \texttt{uid\_col\_execd}; cego a DID \\
 L3 & \texttt{col-storaged} (Livro-Contábil CRDT) & \textit{Proibido} (0 descritores de BD) & Zero chaves estrangeiras compartilhadas RocksDB/SQLCipher \\
 L2 & \texttt{col-telemetryd} / \texttt{meshd} & \textit{Proibido} (0 sockets de rádio) & Pacotes da malha atravessam $\mathrm{L5}\leftrightarrow\mathrm{L4}\leftrightarrow\mathrm{L3}\leftrightarrow\mathrm{L2}$ \\
-L1 / 1b & Bioma Físico \& Gêmeo Oasis & \textit{Proibido} (SHM somente leitura) & Isolamento por airgap \texttt{QUALITY\_SIMULATED = 0x01} \\
+L1 + SimL2 & Bioma Físico \& Gêmeo Oasis & \textit{Proibido} (SHM somente leitura) & Isolamento por airgap \texttt{QUALITY\_SIMULATED = 0x01} \\
 \bottomrule
 \end{tabular}%
 }
@@ -100,7 +100,7 @@ uma instância faltosa da Camada~4 consiga injetar uma cédula humana. Os opcode
 
 \begin{table}[htbp]
 \centering
-\caption{Opcodes Canônicos de Barramento Ratificados v3.1 em \texttt{l4\_l5.sock} e \texttt{l5\_l6.sock}}
+\caption{Opcodes Canônicos de Barramento Ratificados v3.6 em \texttt{l4\_l5.sock} e \texttt{l5\_l6.sock}}
 \label{tab:ch1-l5-opcodes}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -161,10 +161,10 @@ enum class KmsSocketPort : uint8_t {
 
 struct alignas(8) L5SeqPacketHeader {
     uint32_t magic{0x434F4C35U};       // Magia de barramento "COL5" (4B)
-    uint16_t protocol_version{0x0301U};// ABI ratificada v3.1 (2B)
+    uint16_t protocol_version{0x0301U};// ABI de barramento 0x0301 sob linha de base v3.6 (2B)
     uint16_t opcode{0};                // 0x0500..0x05FF ou 0x0600..0x06FF (2B)
-    uint64_t sender_hlc{0};            // Relógio Lógico Híbrido monotônico (8B)
-    uint64_t correlation_id{0};        // Nonce de devolução / pauta / intenção (8B)
+    uint64_t sender_hlc{0};            // Relogio Logico Hibrido monotonico (8B)
+    uint64_t correlation_id{0};        // Nonce de devolucao / pauta / intencao (8B)
     uint32_t payload_bytes{0};         // Limitado a <= 65536 bytes (4B)
     uint32_t crc32c_digest{0};         // CRC-32C Castagnoli sobre a carga (4B)
 };
@@ -379,7 +379,7 @@ Metarrecursão Cibernética} acoplados ao \textbf{Modelo de Sistema Viável (VSM
     arr/.style={-{Stealth[length=2.3mm]}, thick}
 ]
     \node[vsmbox, fill=cyan!10] (s5) {\textbf{Sistema 5 do VSM: \texttt{col-kmsd} (Camada 5)}\\ Identidade Constitucional, Pisos ($F_{\mathrm{eco}}, B_{\mathrm{baseline}}$) \& Tratados};
-    \node[vsmbox, fill=blue!7, below left=1.0cm and -1.8cm of s5] (s4) {\textbf{Sistema 4 do VSM: Camada 6 + Oasis \texttt{L1b}}\\ Previsão Ecológica ``Fora-e-Depois''\\ \& Simulação Canário de 10.000 Ticks};
+    \node[vsmbox, fill=blue!7, below left=1.0cm and -1.8cm of s5] (s4) {\textbf{Sistema 4 do VSM: Camada 6 + Oasis \texttt{L1 + SimL2}}\\ Previsão Ecológica ``Fora-e-Depois''\\ \& Simulação Canário de 10.000 Ticks};
     \node[vsmbox, fill=green!8, below right=1.0cm and -1.8cm of s5] (s3) {\textbf{Sistema 3 \& 2 do VSM: \texttt{col-execd} (Camada 4)}\\ Estabilidade BPMN 10 Hz ``Dentro-e-Agora''\\ \& Amortecimento Ordenado de Arrendamentos};
     \node[vsmbox, fill=gray!12, below=2.35cm of s5] (s1) {\textbf{Sistema 1 do VSM: Estações Camadas 1--3}\\ Canteiros, Cozinhas, Solar, Oficinas \& Cuidado};
     \node[side, fill=amber!10, fill=orange!8, right=0.9cm of s5] (s3star) {\textbf{Auditoria Sistema $3^*$ VSM}\\ \texttt{BBS+} Conhecimento Zero,\\ PoTW \texttt{ATECC608A} \& SMT};
@@ -400,7 +400,7 @@ Metarrecursão Cibernética} acoplados ao \textbf{Modelo de Sistema Viável (VSM
 No VSM de Beer no \textbf{Nível de Recursão~$N$} (um único Nó Soberano), todo organismo viável
 vivencia uma tensão criativa permanente entre o \textbf{Sistema~3} (o \texttt{col-execd} otimizando
 a homeostase presente ``dentro-e-agora'' entre fluxos ativos) e o \textbf{Sistema~4} (a Camada~6 e
-o Oasis \texttt{Layer 1b} explorando adaptações futuras ``fora-e-depois'', viradas climáticas e
+o Oasis \texttt{L1 + SimL2} explorando adaptações futuras ``fora-e-depois'', viradas climáticas e
 novos projetos). Deixado sem freio, o Sistema~3 congela em conservadorismo quebradiço, enquanto o
 Sistema~4 persegue experimentos desestabilizadores. O \textbf{Sistema~5 (\texttt{col-kmsd})} fecha
 esse homeostato ao fornecer a identidade constitucional: impondo pisos ecológicos e de dignidade
@@ -447,7 +447,7 @@ ocorre exclusivamente por meio de tratados ricardianos voluntariamente contra-as
 \section{Por Que a Meritocracia Pura ($B=0$) Falha em Comuns Maduros: O Sequestro de Nó Dormente por Mantenedor Único}
 \label{sec:ch1-dormant-hijack}
 
-Uma percepção fundante da síntese Horizonte v3.2 (\textit{Arquitetura do Tempo Sem Limites},
+Uma percepção fundante da síntese de Mundo Fechado Sem Ponto Flutuante v3.6 (\textit{Arquitetura do Tempo Sem Limites},
 Diálogos~\texttt{D2}, \texttt{D3} e \texttt{D8}) diz respeito ao que acontece com um nó de governança
 cibernética \textit{depois} que sua engenharia dá certo. Sob o capitalismo de risco de Camada~7,
 protocolos de software e de oficina jamais têm permissão para ficar prontos, pois a extração
@@ -547,6 +547,33 @@ N_s > \Delta R_{\mathrm{attacker}} + 2$. Para $N_s = 50$ e $\Delta R_{\mathrm{at
 durante o desenvolvimento intenso para a custódia cívica de um-membro-um-voto durante o Equilíbrio
 Dormente, sem nenhuma chave manual de troca de modo.
 \end{proof}
+
+\section{Compilação de Políticas em Mundo Fechado \texttt{@vocab: null} e Separação Estrita L5/L6/L7}
+\label{sec:ch1-closed-world-shacl}
+
+Para eliminar chaves de extensão JSON-LD não validadas, deriva de ponto flutuante e negociação
+semântica implícita entre daemons autônomos, a \textbf{Versão~3.6} congela todos os grafos
+constitucionais normativos das Camadas~5--6 sob formas SHACL de mundo fechado \texttt{@vocab: null}
+(abrangendo \textbf{20 grafos de política ratificados} verificados em \textbf{98/98 testes
+determinísticos}). Essa disciplina de compilação apoia-se em dois corta-fogos estruturais:
+
+\begin{enumerate}
+    \item \textbf{Escada Semântica Fundamentada de 5 Níveis e a Linha Vermelha Rígida.} A semântica
+    flui estritamente para cima sem inferência ontológica autônoma em tempo de execução
+    (\textit{runtime}): (Nível~1)~quadros ABI binários de largura fixa em \texttt{l4\_l5.sock} e
+    \texttt{l5\_l6.sock}; (Nível~2)~formas SHACL de mundo fechado \texttt{@vocab: null} que rejeitam
+    qualquer termo não declarado; (Nível~3)~avaliadores inteiros em pontos-base (\texttt{bp}) e
+    unidades do SI; (Nível~4)~resumos bilaterais explícitos \texttt{Treaty\_CID} prefixados por
+    comprimento; e (Nível~5)~ratificação bicameral humana. Três \textbf{Linhas Vermelhas Rígidas}
+    são constitucionalmente proibidas em tempo de execução: \textbf{zero raciocinadores OWL~DL},
+    \textbf{zero ontologia universal ou fusões \texttt{owl:sameAs}} e \textbf{zero negociação
+    autônoma de ontologia em runtime}.
+    \item \textbf{Separação Estrita L5/L6/L7.} A Camada~5 (\texttt{col-kmsd}) detém a custódia
+    soberana, os anéis de confiança e os direitos de saída; a Camada~6 realiza prospecção e síntese
+    ecológica sem mutar chaves de custódia; e toda interface legada municipal, bancária, tributária
+    e de trabalho externo permanece isolada atrás de uma carapaça de tradução unidirecional dentro da
+    \textbf{Camada~7}.
+\end{enumerate}
 
 Com a membrana bilateral de sockets selada, o cofre SQLCipher isolado, o Sistema~5 do VSM limitado no
 Nível de Recursão~$N$ e o Sequestro de Nó Dormente fechado matematicamente via $V_i(t) = 1 + R_i(t)$,

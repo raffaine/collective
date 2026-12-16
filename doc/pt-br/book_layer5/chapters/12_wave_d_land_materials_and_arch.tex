@@ -45,6 +45,9 @@ O Cenário~Eta governa florestas alimentares multiestrato (como juçara, cambuci
 O \texttt{col-kmsd} nega a colheita em talhadia sempre que $\mathtt{mother\_tree\_refusal\_hit} \ne 0$, $\mathtt{soil\_temp\_mk} \ge 278{.}150$ ou $\mathtt{coarse\_woody\_debris\_bp} < 3{.}000$.
 \end{invariant}
 
+\paragraph{Doze Biomas Verificados e Veto Consuetudinário Ancestral \texttt{BIOME-12} (\texttt{shacl\_biome\_adaptation\_v50}).}
+Em todas as \textbf{12/12 adaptações de bioma verificadas}, o módulo \texttt{BIOME-12} codifica a trava inderrogável \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}: quóruns federados externos de $V_i(t) = 1 + R_i(t)$ jamais sobrepõem a lei consuetudinária indígena ou ancestral da bacia, e nós externos operam estritamente por convite e consentimento livre, prévio e informado (CLPI/\textit{FPIC}).
+
 \begin{lstlisting}[language=C++, caption={Portão de Dormência de Talhadia, Biodiversidade e Coleta do Cenário Eta (\texttt{col-kmsd})}, label={lst:waved-eta-gate}]
 #include <cstdint>
 
@@ -235,6 +238,9 @@ Por meio da política policêntrica \texttt{NodeArchitecturalPolicy}, a Camada~5
 Pórticos coletivos de Suporte impõem $\mathrm{SF} \ge 25{.}000\,\mathrm{bp}$ e $\mathrm{STC} \ge 650\,\mathrm{cB}$, enquanto o Preenchimento de Lareira em $R_0$ impõe $\mathtt{r0\_lidar\_scans\_count} \equiv 0$.
 \end{invariant}
 
+\paragraph{Envelopes Geométricos de Aglomerado \textit{Atrium} (\texttt{shacl\_xi\_atrium\_v36}).}
+A arquitetura residencial compartilhada impõe proporções espaciais que protegem a privacidade dentro de aglomerados cooperativos: $4$ a $6$ suítes privativas $R_0$ por aglomerado, área mínima de piso privativo de $12\,\mathrm{m}^2$ e varanda privativa de pelo menos $2\,\mathrm{m}^2$ por ocupante, ao menos $36\,\mathrm{m}^2$ de espaço comum compartilhado (sala, copa e cozinha), no mínimo $2$ banheiros completos e isolamento acústico mínimo de $R_1$ para $R_0$ de $480\,\mathrm{cB}$ (\texttt{r1ToR0AcousticBufferStcCb} $\ge 480$).
+
 \begin{lstlisting}[language=C++, caption={Portão de Segurança de Suporte Habraken e Santuário de Preenchimento $R_0$ do Cenário Xi (\texttt{col-kmsd})}, label={lst:waved-xi-gate}]
 #include <cstdint>
 
@@ -298,7 +304,7 @@ As Tabelas~\ref{tab:waved-maturity} e~\ref{tab:waved-v32-jurisprudence} sintetiz
 
 \begin{table}[htbp]
 \centering
-\caption{Parâmetros Constitucionais de Kernel v3.2 da Onda D: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
+\caption{Parâmetros Constitucionais de Kernel v3.6 da Onda D: $(N_s, B=1, R_i(t), \tau_{1/2})$, Concessões de Nó Envolvente e Jurisprudência de Duas Velocidades}
 \label{tab:waved-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%
