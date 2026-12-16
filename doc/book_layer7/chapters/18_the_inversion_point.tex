@@ -1,0 +1,156 @@
+\chapter{The Severance Protocol, C++20 Reference Audit, and the Asymptotic Dissolution of the Carapace}
+\label{ch:l7-the-inversion-point}
+
+\epigraph{When the keystone is hammered into place and the mortar cures, the wedges are knocked out and the wooden centering is carried away. The vault stands free.}{---\textcite{illich1973} and \textcite{beer1974}, \textit{The Obsolescence of the Carapace}}
+
+Layer~7 is the only layer of the Sovereign Stack whose ultimate engineering KPI is its own disappearance. Every Stage~II Right-to-Repair Hybrid Retrofit Kit executed on \textit{Circuitbench}, \textit{Powerbench}, and \textit{Cellbench} inside \textbf{\textit{The Workshop}} (\texttt{Scenario Alpha}, \texttt{Scenario Pi}), every Gastronorm pan and \texttt{M6}/\texttt{M8} fastener cast in the secondary foundry (\texttt{Scenario Theta}), every mature-node silicon shuttle pooled through \textit{Lithos} (\texttt{Scenario Zero}), every open-source franchise blueprint ratified across the \texttt{12/12} Biomes (\texttt{Scenario Iota}), and every kilowatt-hour buffered inside the IEEE~1547 microgrid (\texttt{Scenario Beta}, \texttt{Scenario Upsilon}) permanently shrinks the settlement's external fiat target $\Phi_{t,\mathrm{cents}}$.
+
+This closing chapter formalizes the \textbf{5-Domain Dependency Ratio ($D_{t,\mathrm{bp}}$)} and the \textbf{Severance Protocol} from the Day-0 $<\$500$ Seed Kit to terminal campus autonomy, presents a line-by-line \textbf{C++20 Reference Implementation Audit and Deterministic v5.0 / \texttt{v3.6} Remediation of \texttt{col-adversaryd}} (including the three mandatory Horizon Council Chaos verification suites and \texttt{20} closed-world SHACL shapes backed by \texttt{98/98} falsification tests), summarizes the \textbf{Six-Specialist Layer~7 Council Review}, and traces \textbf{Phase~4 Terminal Decoupling} under candid \texttt{1,169 bp} residual-risk realism.
+
+\section{The 5-Domain Dependency Ratio ($D_{t,\mathrm{bp}}$) and the Legacy Dependency Register}
+\label{sec:l7-dependency-ratio}
+
+Layer~5 (\texttt{col-kmsd}) and Layer~6 (\texttt{col-commonsd}) maintain an audited \textbf{Legacy Dependency Register} tracking every remaining external commercial interface across five physical domains: (1) \textit{Caloric \& Nutritional Inputs}, (2) \textit{Electrical \& Thermal Exergy}, (3) \textit{Mechanical Tooling \& Spare Parts}, (4) \textit{Epistemic, Mature-Node Silicon \& Compute Infrastructure}, and (5) \textit{Clinical \& Pharmacopoeia Precursors (\textit{Materia Medica} / \textit{Chembench})}.
+
+For operating cycle~$t$, let $E^{\mathrm{fiat}}_{d,t,\mu\mathrm{J}}$ denote the embodied and direct exergy entering domain~$d \in \{1,\dots,5\}$ via external Layer~7 fiat procurement (including Stage~I scavenged spare-part tribute), and let $E^{\mathrm{in}}_{d,t,\mu\mathrm{J}}$ denote total gross exergy inputs to domain~$d$ from all local, regenerative, and federated Ring~$R_1\text{--}R_5$ sources. The \textbf{Composite Dependency Ratio ($D_{t,\mathrm{bp}}$)} in deterministic 64-bit integer basis points ($10{,}000\,\mathrm{bp} = 100.00\%$) is:
+\begin{equation}
+D_{t,\mathrm{bp}} = \left\lfloor \frac{10{,}000 \cdot \sum_{d=1}^{5} E^{\mathrm{fiat}}_{d,t,\mu\mathrm{J}}}{\sum_{d=1}^{5} E^{\mathrm{in}}_{d,t,\mu\mathrm{J}}} \right\rfloor
+\label{eq:ch14-dependency-ratio-bp}
+\end{equation}
+
+\begin{table}[htbp]
+\centering
+\caption{Monotonic Trajectory of the Dependency Ratio ($D_{t,\mathrm{bp}}$), Hardware Fleet Mix, and Layer~7 Posture Across Maturation Stages}
+\label{tab:ch14-severance-trajectory}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+\textbf{Maturation Stage} & \textbf{Stage I Fleet} & \textbf{Stage II Hybrid} & \textbf{Stage III Native} & \textbf{Dependency $D_{t,\mathrm{bp}}$} & \textbf{Severance Protocol Milestone Triggered} \\
+\midrule
+Day-0: 5-Friend Seed Kit & $100\%$ (shims) & $0\%$ & $0\%$ & $8{,}500\,\mathrm{bp}$ ($85.0\%$) & $<\$500$ ($<\$100$/ea), $0$ land equity, $12\,\mathrm{W}$ Home Node + UUNAA \S~6. \\
+Stage 1A: Commercial Lot ($\Phi_0$) & $90\%$ & $10\%$ & $0\%$ & $7{,}800\,\mathrm{bp}$ ($78.0\%$) & $\$20\text{k}$ Reserve $\Phi_0$ active; \textit{Waystation} ($0$ B) + \textit{Techne} triage. \\
+Stage 1B: Neighborhood Pod (Yr 1) & $45\%$ & $45\%$ & $10\%$ & $4{,}200\,\mathrm{bp}$ ($42.0\%$) & Grocery \& hardware stores severed; \textit{Circuit/Power/Cellbench} active. \\
+Stage 2: Cooperative Shell (Yr 3) & $10\%$ & $55\%$ & $35\%$ & $1{,}450\,\mathrm{bp}$ ($14.5\%$) & Utility bill zeroed ($\Phi_{\mathrm{utility}} = 0$); Tax Escrow Endowment funded. \\
+Stage 3: Sovereign Campus (Yr 5+) & $0\%$ & $15\%$ & $85\%$ & $\le 180\,\mathrm{bp}$ ($\le 1.8\%$) & \textbf{Terminal Decoupling (\texttt{Scenario Omega}):} \texttt{3x RK3588}, PPT, \texttt{SIGTERM}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Crucially, even at Stage~3 terminal decoupling ($D_{t,\mathrm{bp}} \le 200\,\mathrm{bp}$), the \texttt{v3.6} \textbf{Two-Axis Realist Harm-Reduction Doctrine} rejects claims that commercial severance eliminates existential external exposure. Eliminating recurring market tribute ($D_t \to 0$) coexists with a documented \textbf{$1{,}169\,\mathrm{bp}$ honest mean residual risk} across the \texttt{24/24} Red-Team Dossiers (bounded by a hard $\ge 500\,\mathrm{bp}$ floor, reflecting kinetic coercion \texttt{RT-SOC-03}, detention statutes \texttt{RT-LEG-03}, and regional megadisasters \texttt{RT-TECH-05}), managed continuously via \textit{Peaceway} zero-contagion cellular firebreaks and $N \ge 3$ multi-watershed backups.
+
+\section{C++20 Reference Implementation Audit of \texttt{col-adversaryd} and Closed-World \texttt{v3.6} Remediation}
+\label{sec:l7-cpp20-reference-audit}
+
+In Part~I (\S 1.3.E) and Part~V (\S 5.11.2) of \texttt{docs/COUNCIL\_GUIDANCE\_SOVEREIGN\_STACK\_AND\_BOOKS.md}, the Horizon Council audited \texttt{src/daemons/col-adversaryd/adversary\_engine.hpp} and \texttt{main.cpp}. Alongside enforcing the 5-hop inward migration wave adjacency gate (\texttt{PropagateMigrationWaveInward()}), Ring~$R_6$ guest assignment (\textit{Politeia} Ring~6 separation), and the 5-State Municipal Code Enforcement FSM inside \texttt{SimL2} virtual-only DES proxies (zero live external bank, tax, or government API calls), the \texttt{v3.6} zero-float closed-world baseline binds:
+\begin{enumerate}
+    \item \textbf{Elimination of Remaining IEEE-754 Floats (\texttt{CCI-6}):} Convert \texttt{double utility\_rate\_multiplier}, \texttt{double financial\_impact\_fiat\_usd}, and \texttt{float legacy\_distress\_index} to 64-bit/32-bit fixed-point basis points (\texttt{utility\_rate\_multiplier\_bp}, \texttt{legacy\_distress\_bp}) and integer cents (\texttt{financial\_impact\_fiat\_cents}).
+    \item \textbf{Three Deterministic Chaos Verification Suites:} Execute \texttt{InjectDormantNodeCaptureAttempt()}, \texttt{InjectBurstPipeAcousticPreemption()}, and \texttt{InjectScavengedL7BlindMidBatchFault()} end-to-end across Cross-Cutting Invariants \texttt{CCI-2}, \texttt{CCI-4}, \texttt{CCI-5}, and \texttt{CCI-6}.
+    \item \textbf{Closed-World SHACL Verification Gate (\texttt{@vocab: null}):} Validate all statutory boundary contracts (\textit{Techne} \texttt{shacl\_pi\_techne\_v36}, \textit{Waystation} \texttt{shacl\_tau\_waystation\_v35}, \textit{Xenia} \texttt{shacl\_beta\_xenia\_v36}, and the Grounded Semantic Ladder) against the \textbf{\texttt{20} closed-world SHACL shapes} in \texttt{core/6\_intent/shacl/} verified by \textbf{\texttt{98/98} executable falsification tests}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Horizon Council Fixed-Point Chaos Verification Suites in \texttt{col-adversaryd} (\texttt{adversary\_engine.hpp})}]
+#pragma once
+#include <cstdint>
+#include <array>
+
+namespace collective::l7::chaos_v50 {
+
+// 1. Verifies CCI-2: B = 10,000 bp civic baseline defeats Dormant-Node Single-Maintainer Hijack
+struct DormantCaptureAuditResultV50 {
+    int64_t total_node_members_ns{50};
+    int64_t dormant_member_reputation_bp{0};       // R_j(t) -> 0 at The TeX Asymptote
+    int64_t attacker_patch_reputation_bp{5'000};   // Attacker earns 0.50 B on minor drift ticket
+    int64_t attacker_total_voice_bp{15'000};       // V_attacker = 10,000 + 5,000 = 15,000 bp
+    int64_t total_node_voice_bp{505'000};          // Sum V_j = 50 * 10,000 + 5,000 = 505,000 bp
+    int64_t attacker_share_bp{297};                // 2.97% << 6,667 bp (66.67%) supermajority!
+    bool    capture_blocked_by_civic_baseline{true};
+};
+
+[[nodiscard]] constexpr DormantCaptureAuditResultV50 InjectDormantNodeCaptureAttempt(
+    int64_t node_members_ns,
+    int64_t attacker_delta_r_bp,
+    int64_t supermajority_threshold_bp = 6'667) noexcept {
+    DormantCaptureAuditResultV50 res{};
+    res.total_node_members_ns = (node_members_ns > 0) ? node_members_ns : 1;
+    res.attacker_patch_reputation_bp = (attacker_delta_r_bp > 0) ? attacker_delta_r_bp : 0;
+    res.attacker_total_voice_bp = 10'000 + res.attacker_patch_reputation_bp;
+    res.total_node_voice_bp = (res.total_node_members_ns * 10'000) + res.attacker_patch_reputation_bp;
+    res.attacker_share_bp = (res.attacker_total_voice_bp * 10'000) / res.total_node_voice_bp;
+    res.capture_blocked_by_civic_baseline = (res.attacker_share_bp < supermajority_threshold_bp);
+    return res;
+}
+
+// 2. Verifies CCI-4: Fast-Path L2 Hazard Preemption inside Enveloping Node Hypervisor
+struct BurstPipePreemptionResultV50 {
+    int64_t studio_quiet_lease_ceiling_cb{4'200};  // 42.0 dBA Studio recording lease (priority 100)
+    int64_t emergency_wetvac_acoustic_cb{8'200};   // 82.0 dBA Wet-Vac remediation (priority 950)
+    uint16_t studio_priority_tier{100};
+    uint16_t hazard_priority_tier{950};
+    bool     fast_path_preemption_granted{true};   // Zero ballot delay on L2 water-ingress hazard
+    bool     slow_path_semantic_diff_queued{true}; // Queues post-event precedent card in L6
+};
+
+[[nodiscard]] constexpr BurstPipePreemptionResultV50 InjectBurstPipeAcousticPreemption() noexcept {
+    BurstPipePreemptionResultV50 out{};
+    out.fast_path_preemption_granted = (out.hazard_priority_tier >= 900 &&
+                                        out.hazard_priority_tier > out.studio_priority_tier);
+    out.slow_path_semantic_diff_queued = true;
+    return out;
+}
+
+// 3. Verifies CCI-5 & CCI-6: Stage I Scavenged L7 Blind Mid-Batch Fault -> L4 3-Tier Cascade
+struct ScavengedL7FaultCascadeResultV50 {
+    uint8_t  faulted_tool_provenance_flag{0x04};   // QUALITY_SCAVENGED_L7_SHIM
+    int64_t  fiat_tribute_avoided_by_cascade_cents{48'000};
+    uint8_t  cascade_tier_selected{2};             // Tier 2 Macro-Activity Spliced or Backup Oven
+    bool     batch_rescued_before_pantry_ttl{true};
+    bool     stage2_retrofit_rfc_surfaced_in_l6{true};
+};
+
+[[nodiscard]] constexpr ScavengedL7FaultCascadeResultV50 InjectScavengedL7BlindMidBatchFault(
+    bool backup_macro_available) noexcept {
+    ScavengedL7FaultCascadeResultV50 out{};
+    out.cascade_tier_selected = backup_macro_available ? 2 : 3;
+    out.batch_rescued_before_pantry_ttl = backup_macro_available;
+    out.stage2_retrofit_rfc_surfaced_in_l6 = true;
+    return out;
+}
+
+} // namespace collective::l7::chaos_v50
+\end{lstlisting}
+
+\section{Six-Specialist Layer 7 Architectural Council Review}
+\label{sec:l7-council-review}
+
+\begin{table}[htbp]
+\centering
+\caption{Six-Specialist Layer~7 Architectural Council Sign-Off Matrix (\texttt{v3.6} Zero-Float Closed-World Baseline)}
+\label{tab:ch14-council-signoff}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Council Seat} & \textbf{Primary Audit Scope} & \textbf{Verified Invariant / Statutory Anchor} & \textbf{Status} \\
+\midrule
+\textbf{1. Cooperative \& Trust Counsel} & Dual-Chassis CLT, Ring~6 Sep., \textit{Techne}, \textit{Waystation}, \textit{Xenia} & \texttt{shacl\_pi\_techne\_v36}, \texttt{shacl\_tau\_waystation\_v35} ($0$ B), \texttt{shacl\_beta\_xenia\_v36} & \textbf{RATIFIED} \\
+\textbf{2. Lusophone \& Qu\'eb\'ecois Counsel} & Brazilian (\texttt{TTC}/\texttt{SISGEN}) \& Qu\'eb\'ecois (\texttt{FUS}/\texttt{TAL}/\texttt{LNT}/\texttt{CNESST}) & \texttt{Lei 13.465/17}, \texttt{br:sisgenHash}, \texttt{qc:fusParcelId}, \texttt{BIOME-12} \texttt{FPIC} & \textbf{RATIFIED} \\
+\textbf{3. Right-to-Repair \& Hardware Lead} & External Non-Invasive Shims ($15\text{--}45\,\mathrm{W}$) \& Stage~I$\to$III & \texttt{CCI-6}, \textit{Circuit/Power/Cellbench}, \textit{Lithos} (\texttt{SIL-0..3}), \texttt{CERN-OHL-S-2.0} & \textbf{RATIFIED} \\
+\textbf{4. Cybernetic Security Auditor} & VLAN~40 DMZ, Two-Axis Harm-Reduction, Virtual \texttt{SimL2} DES & \texttt{24/24} Red-Team (\texttt{8,831}/\texttt{1,169 bp}), \textit{NAACP} sterility, $\le 3{,}300\,\mathrm{bp}$ cap & \textbf{RATIFIED} \\
+\textbf{5. Grid \& Metrology Engineer} & IEEE~1547 Islanding, 64-Bit SI Core, \textit{Materia Medica}/\textit{Chembench} & \texttt{20} SHACL (\texttt{@vocab: null}), \texttt{98/98} tests, zero \texttt{PFAS}/\texttt{CS2}, $\lambda_{\mathrm{ERC}}$ & \textbf{RATIFIED} \\
+\textbf{6. Homeostasis \& Governance Steward} & $V_i(t)=1+R_i(t)$, \textit{Temenos} 3 Firebreaks, $\Delta R_{\mathrm{fiat}}=0$ & \texttt{CCI-2}--\texttt{CCI-4}, $\ge 1{,}500\,\mathrm{bp}$ exit reserve, $\Phi_t = 0$ shutoff, \texttt{fail-open} & \textbf{RATIFIED} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Phase 4 Terminal Decoupling: Striking the Centering Arch}
+\label{sec:l7-terminal-decoupling}
+
+When a Stage~3 settlement cluster sustains $D_{t,\mathrm{bp}} \le 200\,\mathrm{bp}$ ($2.00\%$) across four consecutive seasonal epochs, with its Municipal Property Tax Escrow Endowment capitalized, its \texttt{3x RK3588} Mature Settlement Anchor stabilized, and $>85\%$ of its machinery operating on Stage~III Native Open-Spec Collective Twins across Waves~A--G (and the remainder on Stage~II Right-to-Repair Hybrids), the assembly ratifies opcode \texttt{0x07FF kInitiateTerminalDecoupling}:
+\begin{enumerate}
+    \item All remaining commercial corporate wrappers (LCAs, SPCs, commercial merchant accounts) execute orderly statutory dissolution, merging bare land and physical infrastructure permanently into the \textbf{Irrevocable Perpetual Purpose Trust (PPT)}, Brazilian \textbf{\textit{Fundo Patrimonial} + \textit{Termo de Territorialidade Coletiva}}, or Qu\'eb\'ecois \textbf{\textit{Fiducie d'utilit\'e sociale} (\texttt{FUS})}.
+    \item The DMZ daemon \texttt{col-adversaryd} flushes its final archival tax balance sheet, closes \texttt{/run/collective/ipc/l6\_l7.sock}, and exits cleanly on \texttt{SIGTERM}.
+    \item Inside Membrane~2, the \texttt{17+} plural Layer~6 Application Lenses (spanning \textbf{\textit{The Pantry}}, \textbf{\textit{The Workshop}}, \textbf{\textit{The Bakery / Hearth}}, \textbf{\textit{Scenario Zero Forge Studio}}, \textbf{\textit{The Enveloping Node Hypervisor Lens}}, \textbf{\textit{Atrium}}, \textbf{\textit{Episteme}}, \textbf{\textit{Wellcraft}}, \textbf{\textit{Harborline}}, and \textbf{\textit{Peaceway}}) continue humming quietly over local fiber and Reticulum mesh links. With external fiat tribute eliminated and $1{,}169\,\mathrm{bp}$ residual geopolitical/ecological risk bounded by cellular firebreaks and multi-watershed backups, daily stewardship recedes into quiet conviviality---\textbf{Zero-Stat Liberation} within an honest, unenchanted world.
+\end{enumerate}

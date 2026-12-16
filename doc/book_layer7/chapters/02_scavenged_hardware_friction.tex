@@ -3,7 +3,7 @@
 
 \epigraph{In a consumer society there are inevitably two kinds of slaves: the prisoners of addiction and the prisoners of envy. Tools for conviviality are those which give each person who uses them the greatest opportunity to enrich the environment with the fruits of his or her vision.}{---\textcite{illich1973}, \textit{Tools for Conviviality}}
 
-When a real-world Stage~1A Genesis Node boots on a suburban lot with its initial $\$20{,}000$ (\texttt{2,000,000 cents}) fiat reserve $\Phi_0$---or when a founding player cohort launches a settlement inside the Oasis (\texttt{Layer~1b}) proving ground---the community does not unpack a shipping container of custom-manufactured open-source machinery. It bootstraps with \textbf{Scavenged Layer~7 Hardware}: secondhand Craigslist commercial refrigerators, restaurant-liquidation convection ovens, used CNC routers with proprietary potted motion controllers, consumer washing machines with epoxy-encapsulated control boards, and e-bike battery packs locked behind encrypted CAN-bus handshakes \parencite{perzanowski2022right}.
+When a real-world Stage~1A Genesis Node scales onto a suburban lot with a $\$20{,}000$ (\texttt{2,000,000 cents}) commercial equipment and lease reserve $\Phi_0$---or after a landless cohort has proved its coordination on a \textbf{Day-0 5-Friend Zero-Land Seed Kit} ($<\$500$ total, $<\$100$ per person, zero land equity, and a $12\,\mathrm{W}$ Home Node) inside the \texttt{SimL2} proving ground (\textit{Oasis} and \textit{Horizons})---the community does not unpack a shipping container of custom-manufactured open-source machinery. It bootstraps with \textbf{Scavenged Layer~7 Hardware}: secondhand Craigslist commercial refrigerators, restaurant-liquidation convection ovens, used CNC routers with proprietary potted motion controllers, consumer washing machines with epoxy-encapsulated control boards, and e-bike battery packs locked behind encrypted CAN-bus handshakes \parencite{perzanowski2022right}.
 
 In Dialogue~8 (\texttt{D8}) of \textit{The Architecture of Boundless Time} and Cross-Cutting Invariant~\textbf{CCI-6}, the Horizon Council established a foundational engineering law: \textbf{neither Oasis nor the Sovereign Stack monographs may ever model technological progress through artificial RPG ``tech trees''} (such as paying ``500 Science Points'' to unlock a magical ``$+25\%$ Cooking Speed'' modifier). A $2{,}200{,}000\,\mathrm{mW}$ ($2.2\,\mathrm{kW}$) heating element obeys the exact same First Law of Thermodynamics whether it is mounted inside a scavenged corporate appliance or a native open-spec collective kettle.
 
@@ -32,9 +32,9 @@ When a Stage~1A Collective node integrates these scavenged machines into its cyb
 ]
     \node[core] (hw) {\textbf{Stage I: Scavenged Layer 7 Appliance}\\Potted PCB $\cdot$ Encrypted Firmware $\cdot$ Glued Housing};
 
-    \node[box, above left=0.8cm and 0.6cm of hw] (p1) {\textbf{Penalty 1: Parasitic Layer 2 Shims (\texttt{0x04})}\\External CT clamps, taped thermistors \& optical\\LED scrapers $\to$ $+45{,}000\,\mathrm{mW}$ standby drain\\and $\pm 1{,}500\,\mathrm{bp}$ state inference uncertainty.};
+    \node[box, above left=0.8cm and 0.6cm of hw] (p1) {\textbf{Penalty 1: External Non-Invasive Layer 2 Shims (\texttt{0x04})}\\External CT clamps, taped thermistors \& optical\\LED scrapers $\to$ $15\text{--}45\,\mathrm{W}$ continuous shim tare\\draw and $\pm 1{,}500\,\mathrm{bp}$ state inference uncertainty.};
 
-    \node[box, above right=0.8cm and 0.6cm of hw] (p2) {\textbf{Penalty 2: Blind Layer 4 Mid-Batch Hard-Blocks}\\Zero internal bearing/coil telemetry $\to$ sudden\\mid-batch failure ($p_{\mathrm{fault}} = 350\,\mathrm{bp}$) while\\*The Pantry*'s Arrhenius TTL clocks tick down.};
+    \node[box, above right=0.8cm and 0.6cm of hw] (p2) {\textbf{Penalty 2: Blind Layer 4 Mid-Batch Hard-Blocks}\\Zero internal bearing/coil telemetry $\to$ sudden\\mid-batch failure ($p_{\mathrm{fault}} = 350\,\mathrm{bp}$) while\\\textit{The Pantry}'s Arrhenius TTL clocks tick down.};
 
     \node[box, below left=0.8cm and 0.6cm of hw] (p3) {\textbf{Penalty 3: Layer 7 Fiat Tribute Escalation}\\Missing CAD/PCB specs escalate fault to VLAN 40\\(\texttt{col-adversaryd}) $\to$ drains $\Phi_t$ (\texttt{cents}) and\\stalls workflow $72\text{--}168\,\mathrm{h}$ awaiting external courier.};
 
@@ -50,20 +50,20 @@ When a Stage~1A Collective node integrates these scavenged machines into its cyb
 \label{fig:ch2-four-penalties}
 \end{figure}
 
-\section{Penalty 1: Parasitic Layer 2 Shims (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
+\section{Penalty 1: External Non-Invasive Layer 2 Shims (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
 \label{sec:l7-penalty-shims}
 
-Because a scavenged Layer~7 appliance refuses to expose a deterministic RS-485 Modbus or CANopen fieldbus register table to \texttt{col-telemetryd}, stewards cannot read its internal state directly. Instead, to bring the machine online on Day~1, the node must wrap it in an external \textbf{Parasitic Layer~2 Shim}:
+Because a scavenged Layer~7 appliance refuses to expose a deterministic RS-485 Modbus or CANopen fieldbus register table to \texttt{col-telemetryd}, stewards cannot read its internal state directly. Instead, to bring the machine online on Day~1 without voiding leases or cutting sealed housings prematurely, the node wraps it in an \textbf{External Non-Invasive Layer~2 Shim}:
 \begin{itemize}
     \item A split-core current transformer (CT) clamped around the AC power cord to infer whether the compressor or heating element is energized;
     \item An external K-type thermocouple or NTC thermistor taped to the outer chassis or slipped through a door gasket to estimate internal cavity temperature;
     \item An optical photodiode array taped over a 7-segment display to scrape opaque error codes (\texttt{ERR\_42}); and
-    \item An inline solid-state contactor or cloud-spoofing proxy translator that toggles power coarsely from the outside.
+    \item An inline solid-state contactor or local proxy translator that toggles power coarsely from the outside without transmitting telemetry to vendor clouds.
 \end{itemize}
 
-In \texttt{col-telemetryd}, every telemetry frame originating from such an externally wrapped machine is tagged with hardware provenance flag \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}. This parasitic shim imposes two immediate thermodynamic and informational taxes:
+In \texttt{col-telemetryd}, every telemetry frame originating from such an externally wrapped machine is tagged with hardware provenance flag \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}. While electrically safe and legally non-invasive, this external shim imposes two immediate thermodynamic and informational taxes:
 \begin{enumerate}
-    \item \textbf{Phantom Standby and Shim Exergy Overhead ($P_{\mathrm{shim}}$):} Keeping the legacy appliance's internal transformer, Wi-Fi spyware module, and external Layer~2 translation bridge energized consumes continuous parasitic power $P_{\mathrm{shim}} \in [15{,}000,\, 85{,}000]\,\mathrm{mW}$ ($15\text{--}85\,\mathrm{W}$). Over a task of duration $\Delta t_{\mathrm{ms}}$, the wasted shim exergy in microjoules (\texttt{uJ}, using the exact SI identity $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$) is:
+    \item \textbf{Continuous Shim Tare Draw ($P_{\mathrm{shim}}$):} Keeping the legacy appliance's internal standby transformer, idle controller board, and external Layer~2 translation bridge energized incurs a continuous shim tare draw $P_{\mathrm{shim}} \in [15{,}000,\, 45{,}000]\,\mathrm{mW}$ ($15\text{--}45\,\mathrm{W}$). Over a task of duration $\Delta t_{\mathrm{ms}}$, the wasted shim exergy in microjoules (\texttt{uJ}, using the exact SI identity $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$) is:
     \begin{equation}
     E_{\mathrm{shim\_waste},\mu\mathrm{J}} = P_{\mathrm{shim},\mathrm{mW}} \times \Delta t_{\mathrm{ms}} + P_{\mathrm{standby},\mathrm{mW}} \times \Delta t_{\mathrm{idle,ms}}
     \label{eq:ch2-shim-waste}
@@ -120,7 +120,7 @@ When a scavenged Layer~7 appliance forces the premature disposal of a $15\,\math
 \textbf{Cyber-Physical Metric (64-Bit Fixed-Point SI)} & \textbf{Stage I: Scavenged L7 Shimmed} & \textbf{Stage II: Right-to-Repair Hybrid} & \textbf{Stage III: Native Open-Spec} \\
 \midrule
 L2 Hardware Provenance Flag & \texttt{0x04} (\texttt{SCAVENGED\_L7\_SHIM}) & \texttt{0x08} (\texttt{RETROFIT\_HYBRID}) & \texttt{0x02} (\texttt{OPEN\_SPEC\_NATIVE}) \\
-Parasitic Shim Power Overhead (\texttt{parasitic\_shim\_overhead\_mw}) & $45{,}000\,\mathrm{mW}$ ($45\,\mathrm{W}$) & $3{,}500\,\mathrm{mW}$ ($3.5\,\mathrm{W}$) & $0\,\mathrm{mW}$ (Integrated Bus) \\
+Continuous Shim Tare Draw (\texttt{shim\_tare\_draw\_mw}) & $45{,}000\,\mathrm{mW}$ ($45\,\mathrm{W}$) & $3{,}500\,\mathrm{mW}$ ($3.5\,\mathrm{W}$) & $0\,\mathrm{mW}$ (Integrated Bus) \\
 L2 Diagnostic Uncertainty Band ($\sigma_{\mathrm{telemetry}}$) & $\pm 1{,}500\,\mathrm{bp}$ ($\pm 15.0\%$) & $\pm 350\,\mathrm{bp}$ ($\pm 3.5\%$) & $\pm 50\,\mathrm{bp}$ ($\pm 0.5\%$) \\
 Unscheduled Mid-Batch Hard-Block Rate (\texttt{unscheduled\_fault\_prob\_bp}) & $350\,\mathrm{bp}$ ($3.50\%\text{ / cycle}$) & $40\,\mathrm{bp}$ ($0.40\%\text{ / cycle}$) & $5\,\mathrm{bp}$ ($0.05\%\text{ / cycle}$) \\
 Mean Repair Downtime per Fault ($\Delta t_{\mathrm{downtime}}$) & $345{,}600{,}000\,\mathrm{ms}$ ($96\,\mathrm{h}$ courier) & $2{,}700{,}000\,\mathrm{ms}$ ($45\,\mathrm{min}$ local swap) & $300{,}000\,\mathrm{ms}$ ($5\,\mathrm{min}$ predictive swap) \\
