@@ -75,13 +75,13 @@ Como a potência recebida por retroespalhamento decai com a quarta potência da 
 
 \subsection{3. Remediando o \texttt{col-meshd}: \texttt{FlowContractV50} Inteiro e Gossip DTN das Bibliotecas Soberanas}
 
-Conforme identificado na Parte~I (\S1.3.E.3) e na Parte~V (\S5.11.2) da Diretriz do Conselho do Horizonte, \path{src/daemons/col-meshd/main.cpp} requer duas atualizações específicas da v3.2 (Listagem~\ref{lst:l2-col-meshd-v50}):
+Conforme identificado na Parte~I (\S1.3.E.3) e na Parte~V (\S5.11.2) da Diretriz do Conselho do Horizonte, \path{src/daemons/col-meshd/main.cpp} consolida os endurecimentos canônicos da \texttt{v3.6} (Listagem~\ref{lst:l2-col-meshd-v50}):
 \begin{enumerate}
     \item \textbf{Expurgar \texttt{double rate\_per\_tick} de \texttt{FlowContract}:} Substituir a taxa de fluxo legada em ponto flutuante IEEE-754 por microjoules inteiros canônicos de 64 bits por \textit{tick} (\texttt{int64\_t rate\_uj\_per\_tick}) e miligramas/mililitros por \textit{tick}.
     \item \textbf{Propagação por Gossip DTN das Três Bibliotecas Soberanas e \texttt{thermodynamicProof}:} Através de fibra óptica OS2, Wi-Fi HaLow $802.11\mathrm{ah}$, LoRa ($915\,\mathrm{MHz}$) e tijolos de \textit{sneakernet} de Redes Tolerantes a Atrasos (\texttt{DTN}) carregados nos triciclos elétricos de carga do Cenário~Beta \parencite{fall2003,shapiro2011crdt}, o \texttt{col-meshd} replica deltas endereçados por conteúdo para as três \textbf{Bibliotecas Soberanas} (\textit{Grafo Ontológico}, \textit{Registro de Orquestração} e registros \texttt{collective:thermodynamicProof} da \textit{Linha de Base Física}) ao lado de consultas federadas de capacidade em Bloqueio Rígido de Nível~3 para o \texttt{col-swarmd}.
 \end{enumerate}
 
-\begin{lstlisting}[language=C++,caption={Contrato \texttt{FlowContractV50} Zero-Float e Envelope de Gossip DTN das Bibliotecas Soberanas no \texttt{col-meshd} (remediação v3.2 de \texttt{src/daemons/col-meshd/main.cpp}).},label={lst:l2-col-meshd-v50}]
+\begin{lstlisting}[language=C++,caption={Contrato \texttt{FlowContractV50} Zero-Float e Envelope de Gossip DTN das Bibliotecas Soberanas no \texttt{col-meshd} (endurecimento \texttt{v3.6} de \texttt{src/daemons/col-meshd/main.cpp}).},label={lst:l2-col-meshd-v50}]
 #pragma once
 #include <cstdint>
 #include <array>
@@ -130,3 +130,13 @@ static_assert(sizeof(SovereignLibraryGossipFrameV50) == 64,
 
 } // namespace collective::layer2::mesh
 \end{lstlisting}
+
+\section{Zeroização de NVRAM no \texttt{Scenario Rho}, Rotação de Chaves no \textit{Waystation} e Não Egresso de \texttt{BIOME-12} (\texttt{v3.6})}
+\label{sec:l2-rho-tau-biome12-crypto}
+
+Entre apreensão física, migração voluntária e zonas de soberania ancestral, a \texttt{v3.6} vincula a custódia de chaves em hardware a três regras inegociáveis:
+\begin{enumerate}
+    \item \textbf{\texttt{Scenario Rho}: Zeroização de NVRAM em $5\,\mathrm{ms}$ e Verificação Termodinâmica Cruzada:} Além da limpeza de chaves de sessão em SRAM em $< 10\,\mu\mathrm{s}$, os slots ativos de NVRAM alimentada por bateria (\texttt{ATECC608A} / estado volátil TPM) apagam-se completamente em $\le 5\,\mathrm{ms}$ sob gatilho contínuo de violação ou coação. Em paralelo, o \texttt{col-telemetryd} executa verificações cruzadas de conservação termodinâmica (potência elétrica vs.\ deltas térmicos e de vazão), isolando fraudes de sensor único antes que contaminem a Camada~3.
+    \item \textbf{Rotação de Chaves em Chegada e Partida no \textit{Waystation} (\texttt{shacl\_tau\_waystation\_v35}):} Quer uma pessoa ingresse (\texttt{JOIN\_PASSIVE}, \texttt{JOIN\_STEWARD}), entre em dormência ou execute \texttt{CLEAN\_DEPARTURE} (com liquidez de saída antisseita $1.500\text{--}10.000\,\mathrm{bp}$), chaves transitórias rotacionam em $1\text{--}72\,\mathrm{h}$ (meta operacional $\le 48\,\mathrm{h}$), com $\mathtt{rawImmigrationDocsPersistedBytes} == 0$ e $\mathtt{smartphonePermanentStorageForbidden} = \mathrm{true}$.
+    \item \textbf{Não Egresso Soberano Ancestral em \texttt{BIOME-12} (\texttt{shacl\_biome\_adaptation\_v50}):} Quando uma interface Reticulum ou LoRa opera dentro de um nó \texttt{BIOME-12}, o \texttt{col-meshd} aplica $\mathtt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}$ no socket de transporte: pontes DTN bloqueiam todo egresso externo ecológico ou cultural sem consentimento criptográfico livre, prévio e informado assinado localmente.
+\end{enumerate}

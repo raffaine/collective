@@ -6,11 +6,11 @@
 \section{Visão Geral da Onda C (Fase 2: Reprodução Social e Habitat)}
 \label{sec:l2-wave-c-overview}
 
-À medida que uma malha de bairro se consolida em uma Carapaça Cooperativa de Fase~2, a \textbf{Onda~C} ancora a reprodução social, o parentesco multigeracional, a aprendizagem técnica e a arquitetura residencial compartilhada. A Tabela~\ref{tab:l2-wave-c-matrix} resume as vinculações da Camada~2 do Conselho do Horizonte v3.2 através dos quatro cenários da Onda~C: \textbf{Cenário Delta} (\texttt{delta\_childcare}), \textbf{Cenário Omicron} (\texttt{omicron\_kinship}), \textbf{Cenário Kappa} (\texttt{kappa\_apprenticeship}) e \textbf{Cenário Zeta} (\texttt{zeta\_lodging}).
+À medida que uma malha de bairro se consolida em uma Carapaça Cooperativa de Fase~2, a \textbf{Onda~C} ancora a reprodução social, o parentesco multigeracional, a aprendizagem técnica e a arquitetura residencial compartilhada. A Tabela~\ref{tab:l2-wave-c-matrix} resume as vinculações da Camada~2 do Conselho do Horizonte \texttt{v3.6} através dos quatro cenários da Onda~C: \textbf{Cenário Delta} (\texttt{delta\_childcare}), \textbf{Cenário Omicron} (\texttt{omicron\_kinship}), \textbf{Cenário Kappa} (\texttt{kappa\_apprenticeship}) e \textbf{Cenário Zeta} (\texttt{zeta\_lodging}).
 
 \begin{table}[htbp]
 \centering
-\caption{Matriz Arquitetônica de Vinculação da Camada~2 do Conselho do Horizonte v3.2 para a Onda~C (Fase~2).}
+\caption{Matriz Arquitetônica de Vinculação da Camada~2 do Conselho do Horizonte \texttt{v3.6} para a Onda~C (Fase~2).}
 \label{tab:l2-wave-c-matrix}
 \footnotesize
 \begin{tabular}{@{}p{2.5cm}p{2.1cm}p{2.9cm}p{3.0cm}p{3.2cm}@{}}
@@ -23,7 +23,7 @@
 \addlinespace[3pt]
 \textbf{\texttt{SCN-KAPPA-APPRENTICESHIP}} (\texttt{kappa\_apprenticeship}) & $N_s = 2 \to 20$ ($R_{\mathrm{mentor}} > 0$, $R_{\mathrm{apprentice}}(0) = 0$) & \textit{A Oficina} (tarefas dupla chave Nível-0 \& Nível-1 Pilar~II) & Envelope Baia de Treino: $\le 7.500\,\mathrm{cB}$, potência intertravada dupla chave \texttt{mW} & Intertravamento em Hardware de Dupla Chave Mentor-Aprendiz resolvendo partida a frio $R_i=0$ via retrofits Estágio~II. \\
 \addlinespace[3pt]
-\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ moradores (piso cívico $B=1$ cada) & \textit{Lente Hipervisor de Nó Envolvente} & \textbf{Hipervisor Envolvente Primário Predial e de Quadra} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) & Executa Jurisprudência de Duas Velocidades (override alagamento/fogo Via Rápida + compilação \texttt{cB} Via Lenta). \\
+\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ moradores (piso cívico $B=1$ cada) & \textit{Lente Hipervisor de Nó Envolvente} & \textbf{Hipervisor Envolvente Primário Predial e de Quadra} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) & Executa Jurisprudência de Duas Velocidades, fechaduras padrão \textit{fail-open}, trava de latão e saneamento de patógenos. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -84,7 +84,7 @@ Quando um hóspede federado ou morador destranca a porta de uma suíte, seu disp
     F_{\mathrm{mag}} = \frac{\mu_0\, N_{\mathrm{turns}}^2\, I^2\, A_{\mathrm{core}}}{2 g^2},
     \label{eq:l2-solenoid-force}
 \end{equation}
-escalada em milinewtons (\texttt{mN}) a partir da corrente de bobina $I_{\mathrm{ma}}$ e da folga $g_{\mathrm{um}}$. Em estrita conformidade com a \textbf{Regra da Alavanca Vermelha} e os códigos de segurança contra incêndio do Código de Obras de São Paulo (\texttt{COE-SP}), a maçaneta interna da porta é acoplada mecanicamente de forma direta ao came de retração do trinco: qualquer ocupante sempre consegue sair com uma única mão mesmo que a energia do prédio e o silício falhem por completo, e o controlador da porta jamais registra carimbos de entrada e saída vinculados a identidades na Camada~3.
+escalada em milinewtons (\texttt{mN}) a partir da corrente de bobina $I_{\mathrm{ma}}$ e da folga $g_{\mathrm{um}}$. Sob \texttt{shacl\_zeta\_r0\_r1\_access\_v36}, o hardware de acesso impõe proteções não carcerárias: fechaduras elétricas operam estritamente em modo \textbf{aberto em falha} (\texttt{r0PowerFailurePolicy = FAIL\_OPEN}, permitindo \textit{fail-locked} apenas com rota alternativa de fuga verificada), \texttt{r0AutoLockSuppressedOnThresholdViolation = true} proíbe travamentos automáticos por excesso de arrendamento e a trava mecânica interna de latão cumpre \texttt{r0BrassLatchIsDigitalInfraCutOffOnly = true} (corte físico de infraestrutura digital apenas). Rituais não panópticos proíbem monitores ostensivos fragmentados de porta (\texttt{r1FragmentedOstensiveDoorMonitorsBanned = true}), expiram tokens efêmeros opcionais de dois ocupantes em $60\text{--}43.200\,\mathrm{s}$, concluem migração/limpeza de partida em $R_1$ em $1\text{--}50\,\mathrm{ms}$ e jamais gravam logs permanentes de identidade na Camada~3.
 
 \subsection{2. Execução em Escala Predial da Jurisprudência de Duas Velocidades}
 
@@ -93,3 +93,7 @@ A rede de partição de Camada~2 do Cenário~Zeta (módulos \texttt{EnvelopingPa
     \item \textbf{Via Rápida:} CTs de estado sólido no quadro secundário aplicam a envoltória diurna de potência do prédio; microfones MEMS de divisória (\texttt{cB}) impõem o horário noturno de silêncio (\texttt{22:00--07:00}: $\le 4.000\,\mathrm{cB}$, compatível com a \texttt{ABNT NBR 10151}); e sensores de entrada de água/fumaça nas prumadas hidráulicas disparam preempção instantânea de risco com prioridade~\texttt{950} (fechando solenoides principais de água sob limites de taxa de variação de Joukowsky e sobrepondo-se a arrendamentos silenciosos de estúdio para extração emergencial com aspirador de água).
     \item \textbf{Via Lenta:} Sempre que dois nós filhos colidem em um arrendamento não mapeado de pátio ou elevador, o \texttt{col-telemetryd} fornece o rastro físico objetivo assinado (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ms}) para decompilação ascendente em uma votação por \textit{Semantic Diff} na Camada~6 cujo precedente ratificado compila diretamente de volta para as tabelas de guarda das Camadas~4 e~2 do edifício.
 \end{itemize}
+
+\subsection{3. Sensoriamento de Saneamento Exclusivamente de Patógenos (\texttt{v3.6})}
+
+Verificações sanitárias compartilhadas no Cenário~Zeta ($R_0$/$R_1$) impõem $\mathtt{humanMessinessAllowed} = \mathrm{true}$, $\mathtt{tidinessPolicingBanned} = \mathrm{true}$ e $\mathtt{sanitationScopePathogensAndToxinsOnly} = \mathrm{true}$: pureza da água, patógenos/toxinas e esterilidade de bancadas são monitorados estritamente por saúde pública, com total cegueira à desorganização ou aos hábitos domésticos.

@@ -27,7 +27,7 @@ Diferentemente do maquinário corporativo projetado para obsolescência programa
 \textbf{Tag Enum C++20} & \texttt{kScavengedLayer7Shimmed} & \texttt{kRightToRepairHybrid} & \texttt{kNativeOpenSpec} \\
 \textbf{Byte Proveniência UHAI} & \texttt{0x04} & \texttt{0x08} & \texttt{0x02} (raiz \texttt{ATECC608A}) \\
 \textbf{Incerteza Diagnóstica} & $\pm 1.500\,\mathrm{bp}$ ($\pm 15,00\%$) & $\pm 350\,\mathrm{bp}$ ($\pm 3,50\%$) & $\pm 50\,\mathrm{bp}$ ($\pm 0,50\%$) \\
-\textbf{Sobrecarga de Shim} & $15.000\text{--}65.000\,\mathrm{mW}$ & $0\,\mathrm{mW}$ (\textit{shim} removido) & $0\,\mathrm{mW}$ (sono profundo nativo) \\
+\textbf{Consumo Contínuo de Tara dos Shims} & $15.000\text{--}65.000\,\mathrm{mW}$ & $0\,\mathrm{mW}$ (\textit{shim} removido) & $0\,\mathrm{mW}$ (sono profundo nativo) \\
 \textbf{Prob. Falha Cega} & $350\,\mathrm{bp}$ ($3,50\%$ / ciclo) & $45\,\mathrm{bp}$ ($0,45\%$ / ciclo) & $5\,\mathrm{bp}$ ($0,05\%$ / ciclo) \\
 \textbf{$\lambda_{\mathrm{ERC}}$ Amortizado / Ciclo} & $850.000.000\,\mu\mathrm{J}$ ($850\,\mathrm{J}$) & $190.000.000\,\mu\mathrm{J}$ ($190\,\mathrm{J}$) & $35.000.000\,\mu\mathrm{J}$ ($35\,\mathrm{J}$) \\
 \textbf{Tributo L7 / Falha} & $8.000\text{--}45.000\,\text{\texttt{cents}} + 72\,\mathrm{h}$ & $0\,\text{\texttt{cents}}$ (placa aberta/3D) & $0\,\text{\texttt{cents}}$ (troca M6/M8 local) \\
@@ -64,7 +64,7 @@ Se uma fresa encontra um nó duro em madeira de eucalipto ou acúmulo de cavacos
 
 Quando uma guardiã puxa um projeto de franquia \textit{open-source} pronto para uso das Bibliotecas Soberanas na Camada~6 (\textit{``O Sistema Speedee Sem o Aluguel''} do Diálogo~7) e o compila para a Camada~4 (\texttt{col-execd}), os requisitos abstratos de tarefa em SI do projeto (\texttt{BpmnTaskRequirementV50}) devem ser confrontados com o inventário real do Gêmeo Digital de Camada~2 da sala local (\texttt{ToolTwinCapabilityV50}).
 
-Conforme ratificado na Parte~IV (\S4.2 e \S4.4) da Diretriz do Conselho (\texttt{CCI-5}), a Camada~2 expõe os registradores exatos de capacidade (\texttt{max\_volume\_ml}, \texttt{max\_power\_mw}, \texttt{max\_temp\_mk}, \texttt{parasitic\_shim\_overhead\_mw}, \texttt{erc\_amortized\_per\_cycle\_uj}) que acionam a \textbf{Cascata Determinística de Adaptação de Hardware BPMN em 3 Níveis} da Camada~4 (Listagem~\ref{lst:l2-bpmn-cascade-v50}):
+Conforme ratificado na Parte~IV (\S4.2 e \S4.4) da Diretriz do Conselho (\texttt{CCI-5}), a Camada~2 expõe os registradores exatos de capacidade (\texttt{max\_volume\_ml}, \texttt{max\_power\_mw}, \texttt{max\_temp\_mk}, \texttt{shim\_tare\_overhead\_mw}, \texttt{erc\_amortized\_per\_cycle\_uj}) que acionam a \textbf{Cascata Determinística de Adaptação de Hardware BPMN em 3 Níveis} da Camada~4 (Listagem~\ref{lst:l2-bpmn-cascade-v50}):
 \begin{enumerate}
     \item \textbf{Nível 1 --- Escalonamento Automático de Parâmetros SI (\texttt{kTier1SiParameterScaled}):} Quando o aparelho local de Camada~2 corresponde ao arquétipo funcional e ao limite intensivo de temperatura do projeto ($\mathtt{required\_temp\_mk} \le \mathtt{max\_temp\_mk}$), mas possui câmara volumétrica menor ($\mathtt{max\_volume\_ml} = 10.000\,\mathrm{mL}$ contra $20.000\,\mathrm{mL}$) ou potência nominal distinta ($\mathtt{max\_power\_mw}$), a Camada~4 mantém o subfluxo intacto, divide o lote em $k = \lceil V_{\mathrm{req}} / V_{\mathrm{tool}} \rceil$ sublotes e recalcula a duração de rampa térmica $\Delta t_{\mathrm{ms}} = E_{\mathrm{req\_uj}} / P_{\mathrm{tool\_mw}}$ diretamente a partir da telemetria da Camada~2.
     \item \textbf{Nível 2 --- Substituição de Macroatividade (\texttt{kTier2MacroActivitySpliced}):} Quando o escalonamento escalar não consegue transpor uma diferença de modalidade de processo (por exemplo, um projeto de Cozinha Solidária especifica um sub-processo de chapa de indução enquanto o gêmeo local da Camada~2 reporta apenas um forno de convecção, ou um projeto de chassi pede solda a laser enquanto o gêmeo da oficina reporta apenas furadeira de bancada CNC e estoque de fixadores \texttt{M6}), a Camada~4 enxerta a Atividade de Chamada BPMN funcionalmente equivalente (\texttt{macro\_substitute\_cid}) sob contratos materiais estritos sem alterar o preparo a montante.
@@ -97,7 +97,7 @@ struct ToolTwinCapabilityV50 {
     int64_t max_volume_ml{10'000};                 // Mililitros canônicos (mL)
     int64_t max_power_mw{1'800'000};               // Miliwatts canônicos (mW)
     int64_t max_temp_mk{523'150};                  // Milikelvins canônicos (523,15 K = 250,0 C)
-    int64_t parasitic_shim_overhead_mw{45'000};    // Consumo extra em espera/shim p/ Estágio I
+    int64_t shim_tare_overhead_mw{45'000};         // Consumo contínuo de tara do shim Estágio I
     int64_t erc_amortized_per_cycle_uj{850'000'000LL}; // ERC por ciclo Camada 3 (uJ)
     int64_t unscheduled_fault_prob_bp{350};        // Estágio I: 350 bp; II: 45 bp; III: 5 bp
     bool has_macro_substitute_available{false};
@@ -147,7 +147,7 @@ struct BpmnCascadeOutcomeV50 {
         (tool.max_power_mw > 0) ? (req.required_thermal_energy_uj / tool.max_power_mw) : 0;
     out.scaled_sub_batch_count = batches;
     out.scaled_duration_ms = batches * single_batch_duration_ms;
-    const int64_t shim_waste_uj = tool.parasitic_shim_overhead_mw * out.scaled_duration_ms;
+    const int64_t shim_waste_uj = tool.shim_tare_overhead_mw * out.scaled_duration_ms;
     out.total_exergy_with_erc_uj =
         (batches * req.required_thermal_energy_uj) + shim_waste_uj + (batches * tool.erc_amortized_per_cycle_uj);
     out.resolution = (batches > 1)
@@ -158,6 +158,16 @@ struct BpmnCascadeOutcomeV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{\textit{Lithos}: Emancipação de Silício Aberto nos Níveis \texttt{SIL-0}--\texttt{SIL-3} (\texttt{v3.6})}
+\label{sec:l2-lithos-silicon-emancipation}
+
+Mesmo um chassi mecânico aberto em Estágio~III permanece vulnerável se cada transistor em sua placa controladora for uma caixa-preta corporativa importada ocultando motores de gerenciamento ou chaves remotas de desativação. A Versão~3.6 codifica a escada de quatro degraus de soberania em semicondutores \textit{Lithos} por meio de \texttt{shacl\_zero\_lithos\_v36} (\texttt{SIL\_0\_BOARD\_SALVAGE} até \texttt{SIL\_3\_PLANETARY\_28\_65NM\_DUV\_FAB}):
+\begin{itemize}
+    \item \textbf{Ferramental Aberto Auditável RTL-para-GDSII:} Todo ASIC controlador exige síntese aberta verificada (\texttt{openRtlToGdsiiToolchainVerified = true}), arquitetura aberta livre de motores proprietários de gerência (\texttt{openIsaNoProprietaryManagementEngineVerified = true}), PDKs abertos livres de NDA replicados em $\ge 3$ nós soberanos e auditoria óptica/SEM pós-tapeout confrontando a matriz física às máscaras GDSII publicadas (\texttt{gdsiiToDieOpticalSemAuditVerified = true}).
+    \item \textbf{Fronteira de Sobrevivência em Nó Maduro:} O \textit{Lithos} sinaliza explicitamente que a litografia EUV abaixo de $28\,\mathrm{nm}$ não constitui dependência de sobrevivência comunitária (\texttt{sub28nmEuvNotSurvivalDependencyFlag = true}), ancorando microcontroladores e ASICs de potência em processos DUV duráveis de $28\text{--}65\,\mathrm{nm}$ sobre cartões modulares do \textit{Circuitbench}.
+    \item \textbf{Contenção de Sala Limpa e Telemetria Zero-Efluente:} Sensores de bancada úmida impõem reciclagem fechada de água ultrapura ($\mathtt{upwClosedLoopRecycleMinBp} \ge 9.000$), proibição de fotorresistes com PFAS, descarte zero de fluoreto ou solventes ($\mathtt{untreatedFluorideOrSolventEffluentUg} == 0$), deriva metrológica $\le 50\,\mathrm{bp}$, dupla custódia ($\ge 2$ guardiões) e interdição de fábricas químicas em zonas residenciais.
+\end{itemize}
 
 \section{Equilíbrio Dormente (``A Assíntota do \TeX'') e Despertares por Deriva de Substrato (\texttt{D2})}
 \label{sec:l2-substrate-drift-wakeup}

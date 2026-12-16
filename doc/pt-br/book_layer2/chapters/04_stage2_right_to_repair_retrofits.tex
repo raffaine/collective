@@ -29,7 +29,7 @@ Publicado como pacotes JSON-LD e KiCad/STEP endereçados por conteúdo dentro do
 
 \begin{table}[htbp]
 \centering
-\caption{Arquétipos Canônicos de Kits de Retrofit Híbrido \textit{Right-to-Repair} Estágio~II através das Ondas~A--F.}
+\caption{Arquétipos Canônicos de Kits de Retrofit Híbrido \textit{Right-to-Repair} Estágio~II através das Ondas~A--G.}
 \label{tab:l2-retrofit-kit-archetypes}
 \footnotesize
 \begin{tabular}{@{}p{2.6cm}p{2.7cm}p{4.3cm}p{4.1cm}@{}}
@@ -52,7 +52,7 @@ Publicado como pacotes JSON-LD e KiCad/STEP endereçados por conteúdo dentro do
 No instante em que um aparelho Estágio~I recebe um Kit de Retrofit Híbrido Estágio~II e passa em sua varredura de verificação \textit{hardware-in-the-loop}, seu perfil de registradores na Camada~2 passa por quatro melhorias físicas mensuráveis:
 \begin{enumerate}
     \item \textbf{Promoção de Proveniência (\texttt{0x04} $\to$ \texttt{0x08}):} O \texttt{col-telemetryd} atualiza o byte de qualidade do dispositivo de \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} para \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} (\texttt{HardwareFleetTier::kRightToRepairHybrid}).
-    \item \textbf{Eliminação da Potência Parasitária de Shim ($\mathtt{parasitic\_shim\_overhead\_mw} \to 0$):} Como o transformador sempre ligado do display proprietário, o rádio Wi-Fi do fabricante e o proxy externo simulador de nuvem são removidos fisicamente, o consumo ocioso em espera despenca de $45.000\,\mathrm{mW}$ para $< 1.200\,\mathrm{mW}$ (ou $10\,\mu\mathrm{A}$ em sono profundo no Zephyr).
+    \item \textbf{Eliminação do Consumo Contínuo de Tara dos Shims ($\mathtt{shim\_tare\_overhead\_mw} \to 0$):} Como o transformador sempre ligado do display proprietário, o rádio Wi-Fi do fabricante e o proxy externo simulador de nuvem são removidos fisicamente, o consumo ocioso em espera despenca de $45.000\,\mathrm{mW}$ para $< 1.200\,\mathrm{mW}$ (ou $10\,\mu\mathrm{A}$ em sono profundo no Zephyr).
     \item \textbf{Transdução Interna Direta ($\pm 1.500\,\mathrm{bp} \to \pm 350\,\mathrm{bp}$):} Como o RTD PT100 de 4 fios ou termopar passa a residir no centro geométrico da câmara do forno ou do plenum da câmara fria, e não mais colado na chapa externa de aço, o atraso de difusão térmica de $4\,\text{minutos}$ ($\tau_{\mathrm{lag}}$ na Equação~\eqref{eq:l2-shim-thermal-lag}) desaparece. A incerteza diagnóstica encolhe de $\pm 1.500\,\mathrm{bp}$ ($\pm 15,0\%$) para $\pm 350\,\mathrm{bp}$ ($\pm 3,5\%$).
     \item \textbf{Redução de 7 Vezes em Bloqueios Bruscos Não Programados no Meio do Lote:} Como o controlador aberto monitora diretamente a resistência da resistência de aquecimento $R_{\mathrm{coil}}(t) = V_{\mathrm{bus}}(t)/I_{\mathrm{shunt}}(t)$ e a corrente de fase do motor, os resíduos de inovação de Kalman detectam relés em degradação antes da falha no meio da fornada, derrubando $\mathtt{unscheduled\_fault\_prob\_bp}$ de $350\,\mathrm{bp}$ ($3,50\%$) para $45\,\mathrm{bp}$ ($0,45\%$).
 \end{enumerate}
@@ -73,7 +73,7 @@ Conforme estabelecido na Parte~III (\S3.3) da Diretriz do Conselho (\texttt{CCI-
 Especificamente, durante o passo final do fluxo de retrofit na Camada~4 (\texttt{wf.alpha.right\_to\_repair\_retrofit}), o \texttt{col-telemetryd} executa um \textbf{Handshake Automatizado de Burn-In \textit{Hardware-in-the-Loop} (HIL)} de 300 segundos:
 \begin{enumerate}
     \item O novo controlador aberto de Nível~2 assina um desafio criptográfico de identidade usando seu elemento seguro embarcado \texttt{ATECC608A} ($sk_{\mathrm{hw}}$).
-    \item O \texttt{col-actuated} varre o atuador retrofitado por três \textit{setpoints} de calibração enquanto o \texttt{col-sensord} verifica se a resposta do transdutor interno acompanha o modelo físico da planta dentro do limite de incerteza do Estágio~II ($\le 350\,\mathrm{bp}$) e se o dreno parasitário em espera caiu abaixo do limiar do Estágio~II.
+    \item O \texttt{col-actuated} varre o atuador retrofitado por três \textit{setpoints} de calibração enquanto o \texttt{col-sensord} verifica se a resposta do transdutor interno acompanha o modelo físico da planta dentro do limite de incerteza do Estágio~II ($\le 350\,\mathrm{bp}$) e se o consumo contínuo de tara caiu abaixo do limiar do Estágio~II.
     \item Ao ser aprovado no \textit{burn-in}, o \texttt{col-telemetryd} emite um quadro assinado \texttt{RetrofitBurnInAttestationV50} por \path{/run/collective/ipc/l2_l3.sock} ao \texttt{col-storaged}, que registra o \texttt{ProofOfStewardshipRetrofitRecordV50} (Listagem~\ref{lst:l2-stage2-retrofit-record}).
 \end{enumerate}
 
@@ -89,7 +89,7 @@ onde $E_{\mathrm{ref\_uj}} = 3.600.000.000.000\,\mu\mathrm{J}$ ($3,6\,\mathrm{MJ
 
 \subsection{Resolvendo o Paradoxo da Partida a Frio do Aprendiz via Retrofits de Dupla Chave Estágio II (\texttt{D6})}
 
-Os retrofits \textit{Right-to-Repair} Estágio~II também fornecem a escada física canônica de integração para o \textbf{Pilar~II (\texttt{collective:WorkCapabilityMatrix})} da governança de Camada~5 (\texttt{Scenario Kappa: Apprenticeship}). Como uma pessoa recém-chegada a um nó com zero reputação operacional ($R_2(0) = 0$, detendo apenas sua base cívica não decrescente $B = 1 \equiv 10.000\,\mathrm{bp}$) conquista guarda técnica inicial se ferramentas industriais de tensão de rede exigem certificação de segurança (`NR-10` / `NR-12`)?
+Os retrofits \textit{Right-to-Repair} Estágio~II também fornecem a escada física canônica de integração para o \textbf{Pilar~II (\texttt{collective:WorkCapabilityMatrix})} da governança de Camada~5 (\texttt{Scenario Kappa: Apprenticeship}). Como uma pessoa recém-chegada a um nó com zero reputação operacional ($R_2(0) = 0$, detendo apenas sua base cívica não decrescente $B = 1 \equiv 10.000\,\mathrm{bp}$) conquista guarda técnica inicial se ferramentas industriais de tensão de rede exigem certificação de segurança (\texttt{NR-10} / \texttt{NR-12})?
 
 Conforme cabeado na Camada~2, toda bancada de retrofit Estágio~II incorpora um \textbf{Intertravamento de Hardware de Dupla Chave Mentor-Aprendiz} (\texttt{require\_dual\_key\_kappa = 1} em \texttt{ActuationEnvelopeV1}):
 \begin{itemize}
@@ -109,7 +109,7 @@ struct RetrofitBurnInAttestationV50 {
     std::array<uint8_t, 32> kit_blueprint_cid;     // CID do kit KiCad/Zephyr endereçado por conteúdo
     std::array<uint8_t, 32> tool_did_hash;         // Identidade física do aparelho atualizado
     uint64_t burn_in_duration_ms{300'000};         // Verificação HIL em malha fechada de 300 s
-    int64_t  pre_shim_overhead_mw{45'000};         // Dreno parasitário do shim Estágio I (45,0 W)
+    int64_t  pre_shim_overhead_mw{45'000};         // Consumo contínuo de tara do shim Estágio I (45,0 W)
     int64_t  post_idle_power_mw{850};              // Consumo ocioso Zephyr Estágio II (0,85 W)
     uint16_t pre_uncertainty_bp{1'500};            // Estágio I +/- 15,00%
     uint16_t post_uncertainty_bp{350};             // Estágio II +/- 3,50%
@@ -144,3 +144,13 @@ struct ProofOfStewardshipRetrofitRecordV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{Bancadas Circulares de Eletrônica, Potência e Baterias (\texttt{v3.6})}
+\label{sec:l2-circuit-power-cell-benches}
+
+A Versão~3.6 estende o padrão de instrumentação circular do Estágio~II por três bancadas de reconstrução sob \texttt{Scenario Alpha} validadas por SHACL:
+\begin{itemize}
+    \item \textbf{\textit{Circuitbench} (\texttt{shacl\_alpha\_circuitbench\_v36}):} A fabricação e o resgate de PCBs adotam usinagem CNC sem químicos ($\mathtt{tier1ChemicalFreeCncMillingDefault} = \mathrm{true}$, $\mathtt{heavyMetalEffluentUg} == 0$), impõem trilhas reparáveis à mão ($\ge 200\,\mu\mathrm{m}$), proíbem placas resinadas ou trancadas por DRM, exigem $\ge 7.000\,\mathrm{bp}$ de reaproveitamento e solda sem chumbo ($\le 1.000\,\mathrm{ppm}$ Pb), monitoram exaustão ($\mathrm{PM}_{2,5} \le 15\,\mu\mathrm{g/m^3}$), padronizam módulos de cômputo soquetados ($\ge 20\,\text{anos}$, revestimento IP65 para climas severos) e realizam triagem \texttt{Rho} de implantes em hardware.
+    \item \textbf{\textit{Powerbench} (\texttt{shacl\_alpha\_powerbench\_v36}):} Bancadas de rebobinagem exigem cobre reciclado ($\ge 7.000\,\mathrm{bp}$), banem óleos dielétricos tóxicos e bobinas resinadas não reparáveis, verificam resistência de isolamento $\ge 100\,\mathrm{M}\Omega$ (\texttt{Iota}) e fumos $\le 15\,\mu\mathrm{g/m^3}$, exigem bloqueio em dupla custódia HV ($\ge 2$ guardiões) e acoplam o desligamento de barramento à \textbf{Alavanca Vermelha} mecânica ($1\text{--}4\,\mathrm{ms}$, $\mathtt{zeroSoftwareInTripPathVerified} = \mathrm{true}$).
+    \item \textbf{\textit{Cellbench} (\texttt{shacl\_alpha\_cellbench\_v36}):} A triagem de baterias $\mathrm{LiFePO_4}$/$\mathrm{Na}$-íon de segunda vida ($\mathrm{SoH} \ge 8.000\,\mathrm{bp}$ trativo / $\ge 6.500\,\mathrm{bp}$ estacionário) limita a dispersão de resistência interna em série a $\le 500\,\mathrm{bp}$, proíbe packs colados e células NMC dentro de $R_0$/$R_1$ residencial, exige barreiras cerâmicas Modalidade~6, corte térmico rígido entre $313.150$ e $328.150\,\mathrm{mK}$ ($40\text{--}55\,^\circ\mathrm{C}$), $\le 15\,\mu\mathrm{g/m^3}$ $\mathrm{PM}_{2,5}$ na desmontagem e $0\,\mu\mathrm{g}$ em aterro.
+\end{itemize}

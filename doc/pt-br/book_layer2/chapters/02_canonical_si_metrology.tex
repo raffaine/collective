@@ -84,6 +84,25 @@ Em caldeirões comunitários de feijão e caldos (\texttt{culinary\_vessel\_v1} 
     \item \textbf{Infravermelho Não Dispersivo (NDIR) para Biogás e Qualidade do Ar Interno (\texttt{ppm}):} Em biodigestores anaeróbios (\texttt{Scenario Mu}) e salões compartilhados de trabalho (\texttt{Scenario Epsilon}), a concentração gasosa $c_{\mathrm{ppm}}$ ($\mathrm{CO_2}$ em $\lambda = 4,26\,\mu\mathrm{m}$, $\mathrm{CH_4}$ em $\lambda = 3,31\,\mu\mathrm{m}$) deriva da lei de absorção óptica de Beer-Lambert $I = I_0 e^{-\varepsilon c l}$ \parencite{hodgkinson2013non}, isolando completamente as janelas ópticas do $\mathrm{H_2S}$ corrosivo.
 \end{itemize}
 
+\subsection{Registradores de Ensaio em Ponto Fixo do \textit{Chembench} e \textit{Materia Medica} (\texttt{mEU/mL}, \texttt{bp}, \texttt{ug})}
+\label{sec:l2-chembench-materia-assays}
+
+A Versão~3.6 submete a botica clínica e a verificação de reagentes industriais à mesma disciplina SI Zero-Float via \texttt{shacl\_chi\_iota\_chembench\_v36} (\texttt{CHEM-0} a \texttt{CHEM-3}) e \texttt{shacl\_chi\_materia\_medica\_v36} (\texttt{MED-0} a \texttt{MED-3}):
+\begin{itemize}
+    \item \textbf{Pureza de Ensaio Clínico e Teto de Pirogênios:} Espectrofotômetros HPLC/GC-MS ópticos e leitores cinéticos LAL reportam pureza do lote em pontos-base ($\mathtt{hplcGcMsPurityMinBp} \ge 9.950$, ou seja, $99,50\%$) e concentração de endotoxina bacteriana em \textbf{miliunidades de endotoxina por mililitro} ($\mathtt{endotoxinMaxMeuPerMl} \le 500\,\mathrm{mEU/mL}$).
+    \item \textbf{Recuperação de Solventes em Malha Fechada e Deriva de Calibração:} As bancadas analíticas conferem $\ge 3$ referências replicadas de calibração (\texttt{Iota}, $\mathtt{metrologyDriftMaxBp} \le 50$), medem $\mathtt{solventClosedLoopRecoveryMinBp} \ge 9.000$ e impõem descarte zero ($\mathtt{untreatedChemicalEffluentUg} == 0$, $\mathtt{heavyMetalAndAzoDyeMg} == 0$).
+\end{itemize}
+
+\subsection{Envelopes Adaptativos de Sensoriamento nos Doze Biomas (\texttt{BIOME-01}--\texttt{BIOME-12})}
+\label{sec:l2-twelve-biome-envelopes}
+
+Sob \texttt{shacl\_biome\_adaptation\_v50}, cada nó físico calibra seus limites de alarme e intertravamento em inteiros SI puros através do perfil assinado dos 12 biomas (\texttt{BIOME-01} a \texttt{BIOME-12}):
+\begin{itemize}
+    \item \textbf{Faixas Térmicas e Umidade:} Os limites operacionais ambientais variam de $\mathtt{ambientDesignTempMinMk} \in [213.150, 305.150]\,\mathrm{mK}$ a $\mathtt{ambientDesignTempMaxMk} \in [280.150, 333.150]\,\mathrm{mK}$, incluindo curvas subzero a $248.150\,\mathrm{mK}$ ($-25\,^\circ\mathrm{C}$) para baterias $\mathrm{Na}$-íon em regiões frias e proteção IP65 contra poeira/estresse térmico WBGT em zonas áridas e tropicais.
+    \item \textbf{Elevação Estrutural, Acústica e Piso Hídrico:} Os perfis parametrizam elevação de estacas/plintos para enchentes ou permafrost ($\mathtt{permafrostOrFloodPulseElevationMm} \in [0, 20.000]\,\mathrm{mm}$), carga mínima de laje ($\ge 150.000.000\,\mathrm{mg/m^2}$), tetos acústicos diurnos/noturnos ($300\text{--}920\,\mathrm{cB}$ / $250\text{--}500\,\mathrm{cB}$) e autonomia hídrica ($20.000\text{--}150.000\,\mathrm{mL/pessoa/dia}$).
+    \item \textbf{Modo Constitucional de Zona Soberana (\texttt{BIOME-12}):} Enquanto \texttt{BIOME-01} a \texttt{BIOME-11} adotam \texttt{STANDARD\_NODE\_VI\_1\_PLUS\_R}, \texttt{BIOME-12} (Zonas Ancestrais e Indígenas Soberanas) impõe \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} com zero egresso externo por padrão.
+\end{itemize}
+
 \section{Lei de Ashby e o Pipeline de Atenuação de Variedade Aferente em Cinco Estágios}
 \label{sec:l2-variety-attenuation}
 

@@ -1,0 +1,61 @@
+\chapter{Percursos da Onda F: Triagem Clínica, Choque Ecológico e Santuário de Idosos (\texttt{Chi}, \texttt{Upsilon}, \texttt{Phi})}
+\label{ch:wave-f-walkthroughs}
+
+\epigraph{Quando uma anciã aposentada repousa em sua suíte santuário e sua taxa de tarefas físicas cai a zero, sua voz constitucional no assentamento jamais decai abaixo de $B = 1$, e suas paredes guardam seu calor e seu sossego sem jamais apontar uma câmera, microfone ou feixe de sinais vitais para o seu peito.}{--- Comentário Arquitetônico sobre o Diálogo~3 (\texttt{D3}) e o \texttt{Scenario Phi}, Síntese do Conselho do Horizonte}
+
+\section{Visão Geral da Onda F (Fase 3: Continuidade Clínica, Ilhamento em Choque e Dignidade na Velhice)}
+\label{sec:l2-wave-f-overview}
+
+A \textbf{Onda~F} testa sob estresse o compromisso da Camada~2 com a autonomia corporal e a continuidade de suporte à vida durante traumas médicos agudos, colapsos de rede elétrica ou bacia hidrográfica e envelhecimento digno em santuário (\texttt{chi\_paramedic}, \texttt{upsilon\_shock}, \texttt{phi\_elder}), resumidos na Tabela~\ref{tab:l2-wave-f-matrix}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz Arquitetônica de Vinculação da Camada~2 do Conselho do Horizonte \texttt{v3.6} para a Onda~F (Fase~3).}
+\label{tab:l2-wave-f-matrix}
+\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{1.9cm}p{2.8cm}p{3.1cm}p{3.5cm}@{}}
+\toprule
+\textbf{ID \& Slug do Cenário} & \textbf{Regime de Nó ($N_s$)} & \textbf{Lente Primária Camada 6} & \textbf{Lease de Fronteira Envolvente (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ug})} & \textbf{Arquétipo Reflexo L2, Jurisprudência \& Frota} \\
+\midrule
+\textbf{\texttt{SCN-CHI-PARAMEDIC}} (\texttt{chi\_paramedic}) & $N_s = 8 \to 35$ clínicos & \textit{Materia Medica} + \textit{Wellcraft}/\textit{Inner Eye} & Envelope Resposta Clínica: energia/corredor Via Rápida prioridade \texttt{999} & $\ge 9.950\,\mathrm{bp}$ HPLC, $\le 500\,\mathrm{mEU/mL}$, tríade clínica zero-nuvem \texttt{Chi}/\texttt{Tau}/\texttt{Phi}, $0\,\mathrm{B}$ nuvem vestível. \\
+\addlinespace[2pt]
+\textbf{\texttt{SCN-UPSILON-SHOCK}} (\texttt{upsilon\_shock}) & Continuidade emergencial federada & \textit{Lente Hipervisor} + \textit{Harborline} & Envelope Choque Microrrede \& Bacia (ilhamento NBR~16149/IEEE~1547) & Ilhamento ATS subciclo $< 16\,\mathrm{ms}$ (\texttt{RT-TECH-05}), alívio SSR cruzamento por zero, pisos \texttt{BIOME-01..12}. \\
+\addlinespace[2pt]
+\textbf{\texttt{SCN-PHI-ELDER}} (\texttt{phi\_elder}) & $N_s = 6 \to 30$ (voz não decrescente $B=1$) & \textit{Despensa} + \textit{Envelope} + Tríade Clínica & Envelope Santuário Idosos: $\le 4.000\,\mathrm{cB}$, piso $\ge 295.150\,\mathrm{mK}$, \texttt{mW} reserva & Segurança ambiental não biométrica + mmWave $60\,\mathrm{GHz}$ \textit{opt-in} sem câmera/mic/vestível para quedas ($< 1.000\,\mathrm{ms}$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Cenário Chi: Paramédicos de Urgência, \textit{Materia Medica} e a Tríade Clínica Zero-Nuvem (\texttt{SCN-CHI-PARAMEDIC} / \texttt{chi\_paramedic})}
+\label{sec:l2-wave-f-chi}
+
+O Cenário~Chi ($N_s = 8 \to 35$ paramédicos, parteiras de Casas de Parto Humanizado, guardiões de Farmácias Vivas \texttt{RENISUS} e clínicos de trauma articulados ao \texttt{SUS} / \texttt{SAMU 192}) detém a maior autoridade de preempção da Pilha Soberana (\textbf{Nível de Prioridade \texttt{999}}):
+\begin{itemize}
+    \item \textbf{Preempção Instantânea de Corredor e Microrrede em Via Rápida:} Quando uma sala de trauma ou uma ambulância elétrica médica de emergência é ativada, a Camada~2 dispara \texttt{PhysicalHazardClass::kClinicalTraumaSurgeOverride}, preemptando imediatamente arrendamentos de oficina, forno e elevador de menor prioridade para garantir energia cirúrgica ininterrupta ($\mathrm{mW}$), custódia de elevador e desobstrução de corredor (\texttt{mm}).
+    \item \textbf{Cadeia Fria Clínica de \textit{A Despensa} e Bloqueios Rígidos Estéreis Nível~3:} Refrigeradores de banco de sangue, reagentes, insulina e vacinas executam integração contínua Arrhenius TTL por PT100 de 4 fios ($275.150\text{--}277.150\,\mathrm{mK}$); autoclaves cirúrgicas a vapor verificam letalidade de esporos de Bigelow em 12-log a $\ge 394.150\,\mathrm{mK}$ ($121,0\,^\circ\mathrm{C}$) e pressão absoluta de $205.000\,\mathrm{Pa}$; e registradores de autoteste automatizado monitoram carga de capacitor de desfibrilador e transdutores de fluxo de ventilador (lente \textit{A Oficina}). Se um fluxo de manipulação farmacêutica exigir esterilidade de fluxo laminar ISO Classe~5 ($< 3.520$ partículas/$\mathrm{m^3}$ com $\ge 0,5\,\mu\mathrm{m}$) e o contador óptico de partículas da sala reportar ISO Classe~7, a Camada~2 força um \textbf{Bloqueio Rígido de Restrição Verdadeira Nível~3}, recusando execução insegura e roteando a requisição para um nó de sala limpa clínica certificado.
+    \item \textbf{\textit{Materia Medica}, \textit{Chembench} e Privacidade Clínica \textit{Wellcraft}/\textit{Inner Eye} (\texttt{v3.6}):} Sob \texttt{shacl\_chi\_materia\_medica\_v36} (\texttt{MED-0..3}) e \texttt{shacl\_chi\_iota\_chembench\_v36}, lotes clínicos impõem pureza HPLC/GC-MS $\ge 9.950\,\mathrm{bp}$, teto de endotoxinas $\le 500\,\mathrm{mEU/mL}$ e quarentena codificada entre vasos industriais e clínicos. Na \textbf{tríade clínica zero-nuvem \texttt{Chi}/\texttt{Tau}/\texttt{Phi}}, clínicas têm guarda permanente de dados médicos estritamente proibida ($\mathtt{clinicCustodyOfPersonalMedicalDataForbidden} = \mathrm{true}$, $\mathtt{smartphonePermanentStorageForbidden} = \mathrm{true}$, $\mathtt{rightToDestroyPersonalDataGuaranteed} = \mathrm{true}$), sinais de farmacovigilância saem apenas com $k \ge 5$ e $0\,\mathrm{B}$ de PII, e entradas de bem-estar do \textit{Wellcraft} vão apenas a drives de bolso $R_0$ e instâncias somente leitura do \textit{Inner Eye} com $0\,\mathrm{B}$ na nuvem vestível ($\mathtt{innerEyeWriteBackToLowerLayersForbidden} = \mathrm{true}$).
+\end{itemize}
+
+% ==========================================================================
+\section{Cenário Upsilon: Choque Ecológico/de Rede, Ilhamento $< 16\,\mathrm{ms}$ e \textit{Harborline} (\texttt{SCN-UPSILON-SHOCK} / \texttt{upsilon\_shock})}
+\label{sec:l2-wave-f-upsilon}
+
+O Cenário~Upsilon testa a sobrevivência federada quando cadeias de suprimentos externas da Camada~7 ou redes elétricas municipais (como linhas de distribuição da Enel SP durante tempestades convectivas extremas ou colapsos sistêmicos) falham:
+\begin{itemize}
+    \item \textbf{Ilhamento Subciclo $< 16\,\mathrm{ms}$ (\texttt{RT-TECH-05}) Conformidade \texttt{ABNT NBR 16149} / \texttt{PRODIST} / \texttt{IEEE 1547} e Alívio de Carga por SSR de Cruzamento por Zero:} Monitores de conexão à rede \texttt{STM32H743} de Nível~1 amostram tensão CA da rede ($127\,\mathrm{V}/220\,\mathrm{V}$), ângulo de fase e frequência em milihertz ($\mathtt{grid\_freq\_mhz}$). No instante em que $|f - 60.000\,\mathrm{mHz}| > 500\,\mathrm{mHz}$ ou a tensão afunda fora dos limites da \texttt{ABNT NBR 16149} / \texttt{PRODIST} (ANEEL) / \texttt{IEEE 1547}, a Chave de Transferência Automática conclui o ilhamento \textit{break-before-make} da microrrede em $< 16\,\mathrm{ms}$ ($2\text{--}4\,\mathrm{ms}$ de tempo morto em estado sólido dentro de um único ciclo de $60\,\mathrm{Hz}$).
+    \item \textbf{Alívio Constitucional de Carga em 5 Níveis:} Relés de Estado Sólido (\texttt{SSRs}) de cruzamento por zero chaveando exatamente em $V_{\mathrm{AC}} = 0\,\mathrm{mV}$ desligam alimentadores de Nível~5 (Fundição), Nível~4 (CNC Maker) e Nível~3 (Discricionário) sem picos indutivos de EMI, preservando $100\%$ de continuidade elétrica para as linhas de base de Nível~1--2 de suporte à vida, cadeia fria clínica (\texttt{Chi}), berçário (\texttt{Delta}), santuário de idosos (\texttt{Phi}) e refrigeração comunitária de \textit{A Despensa}.
+    \item \textbf{\textit{Harborline} e Envelopes de Choque nos Doze Biomas (\texttt{BIOME-01}--\texttt{BIOME-12}):} Assentamentos costeiros e de várzea inundável acoplam sensores de cota e maré do \textit{Harborline} ($0\text{--}20.000\,\mathrm{mm}$ de elevação) e pisos de autonomia hídrica ($20.000\text{--}150.000\,\mathrm{mL/pessoa/dia}$) ao modo de choque na Camada~2, enquanto nós em clima frio validam descarga $\mathrm{Na}$-íon a $248.150\,\mathrm{mK}$ ($-25\,^\circ\mathrm{C}$).
+\end{itemize}
+
+% ==========================================================================
+\section{Cenário Phi: Santuário de Idosos, Voz Não Decrescente $B=1$ e Segurança Cinemática Sem Câmera (\texttt{SCN-PHI-ELDER} / \texttt{phi\_elder})}
+\label{sec:l2-wave-f-phi}
+
+O Cenário~Phi ($N_s = 6 \to 30$ guardiões de cuidado a pessoas idosas e moradores seniores) é a pedra angular humana da \textbf{Base Cívica Universal Não Decrescente ($B = 1 \equiv 10.000\,\mathrm{bp}$)} (\texttt{CCI-2}, \texttt{D3}): quando uma pessoa idosa se aposenta das tarefas físicas da oficina ou da horta ($\dot{r}_i(\tau) \to 0 \implies R_i(t) \to 0$), seu peso constitucional de voto em seu lar, edifício (\texttt{Zeta}) e nó de santuário jamais decai abaixo de $V_i(t) = B = 1$.
+
+Na Camada~2, o Cenário~Phi impõe o expurgo rigoroso da \texttt{v3.6} contra vigilância biométrica com proteção digna no santuário:
+\begin{itemize}
+    \item \textbf{Proibição de Vigilância Biométrica Contínua e Respiratória (\texttt{CCI-2}):} Rascunhos iniciais propuseram apontar radar FMCW para idosos adormecidos visando monitorar sua frequência respiratória da caixa torácica a $f_s \ge 1\,\mathrm{Hz}$. Sob o Conselho do Horizonte \texttt{v3.6} (\texttt{INV\_ANTI\_PANOPTICON}), rastreamento contínuo de sinais vitais ou respiração, câmeras ópticas, microfones de escuta e rastreadores corporais obrigatórios dentro de santuários privados $R_0$ são permanentemente \textbf{proibidos} ($\mathtt{cameraFreeR0DignityAndLivingWillHonored} = \mathrm{true}$).
+    \item \textbf{Segurança Ambiental Não Biométrica e Detecção Opt-In de Queda por mmWave $60\,\mathrm{GHz}$:} O Envelope do Santuário de Idosos garante escudo silencioso de prioridade~\texttt{950} ($\le 4.000\,\mathrm{cB}$), piso radiante aquecido ($\ge 295.150\,\mathrm{mK}$ [$22,0\,^\circ\mathrm{C}$] nos invernos secos paulistanos), rastreamento Arrhenius de medicamentos em \textit{A Despensa}, sensores de lâmina d'água no banheiro, desligamento automático de fervura a seco no fogão de indução e cordões táteis físicos. Onde solicitado explicitamente pela pessoa residente, um sensor \textbf{estritamente \textit{opt-in}, apenas local, sem câmera, sem microfone e sem vestíveis por onda milimétrica $60\,\mathrm{GHz}$} detecta transições cinemáticas bruscas em escala de cômodo unicamente para disparar alertas de impacto de queda ($< 1.000\,\mathrm{ms}$)---integrado à tríade clínica zero-nuvem \texttt{Chi}/\texttt{Tau}/\texttt{Phi} e à custódia local em $R_0$ do testamento vital.
+\end{itemize}

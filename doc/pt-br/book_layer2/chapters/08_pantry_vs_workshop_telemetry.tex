@@ -6,7 +6,7 @@
 \section{Base Termodinâmica da Separação de Lentes na Camada 6 (\texttt{CCI-3}, \texttt{D1}, \texttt{D5})}
 \label{sec:l2-thermodynamic-lens-separation}
 
-Na Parte~II (\S2.2) da Diretriz do Conselho do Horizonte (\texttt{CCI-3}), o Conselho estabeleceu por que a Camada~6 não é um único ``superaplicativo monolítico de inventário'', mas um Daemon Semântico local em estilo HTTP (\texttt{col-commonsd} + \texttt{col-gatewayd}) que serve Lentes de Aplicação distintas: \textbf{\textit{A Despensa}}, \textbf{\textit{A Oficina}}, \textbf{\textit{A Padaria / Cozinha Solidária}} e o \textbf{\textit{Estúdio de Forja do Cenário Zero}}.
+Na Parte~II (\S2.2) da Diretriz do Conselho do Horizonte (\texttt{CCI-3}) e na expansão de mundo fechado \texttt{v3.6}, o Conselho estabeleceu por que a Camada~6 não é um único ``superaplicativo monolítico de inventário'', mas um Daemon Semântico local em estilo HTTP (\texttt{col-commonsd} + \texttt{col-gatewayd}) que serve uma constelação de \textbf{$17+$ Lentes de Aplicação restritas ao domínio} regidas por \textbf{$20$ formas SHACL \texttt{@vocab: null}}---ancoradas fisicamente por \textbf{\textit{A Despensa}}, \textbf{\textit{A Oficina}}, \textbf{\textit{A Padaria / Cozinha Solidária}} e o \textbf{\textit{Estúdio de Forja do Cenário Zero}}, ao lado das bancadas \texttt{v3.6} \textit{Chembench}, \textit{Circuitbench}, \textit{Powerbench}, \textit{Cellbench}, \textit{Wellcraft}/\textit{Inner Eye}, \textit{Materia Medica}, \textit{Lithos}, \textit{Waystation}, \textit{Atrium} e \textit{Joy of Creating}.
 
 Essa separação na Camada~6 não é uma preferência superficial de interface; ela espelha três regimes físicos e metrológicos fundamentalmente incompatíveis lá embaixo nas Camadas~1 e~2:
 \begin{enumerate}
@@ -142,3 +142,13 @@ struct BakeryShelfClearanceRegistersV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{Saneamento Exclusivamente de Patógenos, Prioridade Alimentar no \textit{Chembench} e Limites de Custódia do \textit{Wellcraft} (\texttt{v3.6})}
+\label{sec:l2-pathogen-chembench-wellcraft-v36}
+
+Expandir a fronteira despensa-versus-oficina nas lentes domésticas, de botica e de bem-estar da \texttt{v3.6} impede que sensores de cuidado ou química degenerem em policiamento de estilo de vida:
+\begin{itemize}
+    \item \textbf{Escopo de Saneamento Apenas de Patógenos e Toxinas (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}):} Cozinhas compartilhadas (\texttt{Gamma}), salas clínicas (\texttt{Chi}) e santuários (\texttt{Zeta}) impõem $\mathtt{humanMessinessAllowed} = \mathrm{true}$, $\mathtt{tidinessPolicingBanned} = \mathrm{true}$ e $\mathtt{sanitationScopePathogensAndToxinsOnly} = \mathrm{true}$: sensores monitoram riscos biológicos, jamais bagunça doméstica ou hábitos pessoais.
+    \item \textbf{Prioridade Trófica Alimentar no \textit{Chembench} (\texttt{shacl\_chi\_iota\_chembench\_v36}):} Fermentadores e extratores de duplo uso impõem $\mathtt{gammaFoodFirstTrophicPriorityVerified} = \mathrm{true}$ (priorizando calorias para \textit{A Despensa} antes de síntese industrial) ao lado de $\mathtt{industrialVsClinicalVesselCrossContaminationBanned} = \mathrm{true}$ e $\mathtt{heavyMetalAndAzoDyeMg} == 0$.
+    \item \textbf{Custódia $R_0$ de \textit{Wellcraft} $\to$ \textit{Inner Eye} Somente Leitura (\texttt{shacl\_chi\_wellcraft\_v36}):} Dados pessoais de hidratação/nutrição obedecem $\mathtt{cloudWearableTelemetryBytes} == 0$, $\mathtt{localFirstR0PocketDriveCustodyVerified} = \mathrm{true}$ e $\mathtt{innerEyeWriteBackToLowerLayersForbidden} = \mathrm{true}$; o retorno nutricional agregado à Despensa garante $k$-anonimato $\ge 5$ com $\mathtt{gammaPersonalHealthProfileLeakBytes} == 0$.
+\end{itemize}

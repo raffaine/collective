@@ -1,0 +1,62 @@
+\chapter{Percursos da Onda A: Fundações Epistêmicas, Gênese e Homeostase Somática (\texttt{Zero}, \texttt{Tau}, \texttt{Sigma})}
+\label{ch:wave-a-walkthroughs}
+
+\epigraph{Uma especificação de software na Coletividade não flutua em uma nuvem imaterial; ela consome miliwatts de um barramento de baterias, aquece um circuito doméstico de água quente em dois mil milikelvins e repousa silenciosamente em Equilíbrio Dormente até que um sensor físico derive sob ela.}{--- Comentário Arquitetônico sobre os Diálogos~1 e~2 (\texttt{D1}, \texttt{D2}), Síntese do Conselho do Horizonte}
+
+\section{Visão Geral da Onda A (Fase 1A: A Tríade Fundacional)}
+\label{sec:l2-wave-a-overview}
+
+A Parte~II desta monografia traduz as primitivas teóricas de hardware, metrologia e cibernética da Parte~I em especificações operacionais concretas através de todos os \textbf{25 Cenários Soberanos Reorganizados} (\texttt{docs/03\_SCENARIOS.md}), dedicando um capítulo a cada onda horizontal (\texttt{Ondas~A a~G} nos Capítulos~10--16). Neste capítulo, examinamos a \textbf{Onda~A (Fase~1A: A Tríade Fundacional --- \texttt{zero\_software}, \texttt{tau\_genesis}, \texttt{sigma\_burnout})}, resumida na Tabela~\ref{tab:l2-wave-a-matrix}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz Arquitetônica de Vinculação da Camada~2 do Conselho do Horizonte \texttt{v3.6} para a Onda~A (Fase~1A).}
+\label{tab:l2-wave-a-matrix}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{2.0cm}p{3.0cm}p{3.0cm}p{3.4cm}@{}}
+\toprule
+\textbf{ID \& Slug do Cenário} & \textbf{Regime de Nó ($N_s$)} & \textbf{Lente Primária Camada 6} & \textbf{Lease de Fronteira Envolvente (\texttt{cB}, \texttt{mW}, \texttt{mK})} & \textbf{Arquétipo de Frota I $\to$ II $\to$ III \& Cascata L4} \\
+\midrule
+\textbf{\texttt{SCN-ZERO-SOFTWARE}} (\texttt{zero\_software}) & $N_s = 1 \to 12$ (antissequestro $B=1$ com $R_i \to 0$) & \textit{Lente Estúdio de Forja Cenário Zero} & Lease Armário de Servidor: $\le 4.200\,\mathrm{cB}$, $\le 450.000\,\mathrm{mW}$, $+2.000\,\mathrm{mK}$ & Pegada amena L1/L2 de rack ($\ge 8.000\,\mathrm{bp}$ reúso de calor); despertar por Deriva de Substrato; \textit{Lithos} (\texttt{SIL-0..3}). \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-TAU-GENESIS}} (\texttt{tau\_genesis}) & $N_s = 1 \to 4$ família/lar fundador & Lentes \textit{Despensa} + \textit{Oficina} + \textit{Envelope} & Envelope Gênese Lote/Casa: $5.500\,\mathrm{cB}$ dia / $3.800\,\mathrm{cB}$ noite, $9.600.000\,\mathrm{mW}$ & Gênese \texttt{ATECC608A}; Kit Semente $< \$500$ / $12\,\mathrm{W}$; Shims Externos Não Invasivos (\texttt{0x04}) \& rotação \textit{Waystation}. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-SIGMA-BURNOUT}} (\texttt{sigma\_burnout}) & $N_s = 1 \to 6$ guardiões ($B=1$ preservado em repouso) & \textit{Oficina} + \textit{Despensa} (UX de Triagem Calma) & Escudo Silencioso Santuário Pessoal: $\le 3.800\,\mathrm{cB}$, zero alertas não críticos & Vibração modal FFT piezoelétrica; transição Estágio~I$\to$III alcança \textbf{Libertação Zero-Stat}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Cenário Zero: Software Autopoiético como Objeto de Camada 6 Estilo Khronos (\texttt{SCN-ZERO-SOFTWARE} / \texttt{zero\_software})}
+\label{sec:l2-wave-a-zero}
+
+Nos Diálogos~1 e~2 (\texttt{D1}, \texttt{D2}), o Conselho do Horizonte esclareceu que a \texttt{SimL2} (\textit{Oasis} em \texttt{engine/l2\_sim/}, sob a fronteira \texttt{L1 + SimL2 <-> L3 Externa}) nunca emula sistemas operacionais convidados internos nem binários de aplicativo na Camada~1. Em vez disso, o software na Coletividade é um \textbf{Artefato de Software Governado na Camada~6} cuidado por um \textbf{Grupo de Trabalho dedicado na Camada~5} ($N_s = 1 \to 12$, análogo ao Khronos Group que cuida do OpenGL) através de um ciclo de vida BPMN organizacional de cinco fases (\textit{Atrito para RFC $\to$ Carta do Grupo de Trabalho $\to$ Incepção e Build $\to$ Ratificação da Espec $\to$ Manutenção e Equilíbrio Dormente}).
+
+Na Camada~2, o Cenário~Zero exibe três comportamentos físicos exatos:
+\begin{enumerate}
+    \item \textbf{Pegada Térmica-Elétrica Amena e de Desgaste de Componentes:} Tanto dentro do armário de servidores de um assentamento físico quanto na simulação Oasis, as três arquiteturas reprodutíveis de compilação (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) operam sob um Lease de Armário de Servidor do Nó Envolvente do Habitat ($\mathtt{max\_acoustic\_cb} = 4.200\,\mathrm{cB}$ [$42,0\,\mathrm{dBA}$], $\mathtt{max\_power\_mw} = 450.000\,\mathrm{mW}$, $\mathtt{max\_thermal\_delta\_mk} = +2.000\,\mathrm{mK}$). Shunts no barramento CC no lado alto \texttt{INA226} medem a exergia exata de compilação ($\Delta E_{\mathrm{uj}} = P_{\mathrm{mw}}\cdot\Delta t_{\mathrm{ms}}$), enquanto RTDs PT100 pareados no coletor ($T_{\mathrm{inlet\_mk}}$, $T_{\mathrm{outlet\_mk}}$) e um medidor de vazão de turbina em linha ($Q_{\mathrm{coolant\_ml\_s}}$) verificam que $\ge 8.000\,\mathrm{bp}$ ($80,0\%$) do calor residual computacional seja capturado no circuito de água quente doméstica ou da estufa (\texttt{ComputeHydronicHeatRecoveryAndBcc} em \path{src/daemons/col-execd/execd_self_host.hpp}). Simultaneamente, o \texttt{col-sensord} acompanha a rotação por tacômetro da ventoinha e os pontos-base de desgaste de escrita SMART em SSD NVMe para a lente \textit{A Oficina}.
+    \item \textbf{Despertar por Deriva de Substrato a Partir do Equilíbrio Dormente (``A Assíntota do \TeX''):} Quando um pacote de software do Cenário~Zero atinge maturidade sólida como rocha, os chamados de manutenção caem a zero e a reputação operacional do grupo de trabalho tende a $R_i(t) \to 0$, enquanto a base cívica não decrescente $B = 1$ ($10.000\,\mathrm{bp}$) protege o repositório contra sequestro por mantenedor único. Quando uma revisão física de sensor da Camada~2 deriva por baixo da especificação estacionária (por exemplo, uma nova revisão de firmware de sonda de solo emitindo quadros dielétricos de 24 bits), o \texttt{col-telemetryd} sinaliza \texttt{STATUS\_SUBSTRATE\_DRIFT\_SCHEMA\_MISMATCH}, disparando um bloqueio rígido na Camada~4 que se decompila em um Cartão de \textit{Semantic Diff} no \textit{Estúdio de Forja do Cenário Zero} na Camada~6 para despertar o grupo de trabalho.
+    \item \textbf{Emancipação de Silício Aberto \textit{Lithos} (\texttt{shacl\_zero\_lithos\_v36}, \texttt{SIL-0}--\texttt{SIL-3}):} Abrangendo placas resgatadas (\texttt{SIL\_0\_BOARD\_SALVAGE}) até fundições regionais DUV de $28\text{--}65\,\mathrm{nm}$ (\texttt{SIL\_3\_PLANETARY\_28\_65NM\_DUV\_FAB}), o \textit{Lithos} exige síntese aberta RTL-para-GDSII, ISAs abertos livres de motores proprietários de gerência, PDKs abertos livres de NDA replicados em $\ge 3$ nós soberanos, auditoria óptica/SEM de matriz contra GDSII pós-tapeout, independência explícita da litografia EUV sub-$28\,\mathrm{nm}$ ($\mathtt{sub28nmEuvNotSurvivalDependencyFlag} = \mathrm{true}$), reciclagem fechada de água ultrapura $\ge 9.000\,\mathrm{bp}$, fotorresistes sem PFAS e $0\,\mu\mathrm{g}$ de efluente sem tratamento de fluoreto ou solvente.
+\end{enumerate}
+
+% ==========================================================================
+\section{Cenário Tau: Gênese em Estaca Zero e Inicialização por Shim Estágio I (\texttt{SCN-TAU-GENESIS} / \texttt{tau\_genesis})}
+\label{sec:l2-wave-a-tau}
+
+O Cenário~Tau modela o arranque no Dia~0 no Lote~402 (em um quintal ou sobrado na Lapa, Butantã, Penha ou Parelheiros, com $N_s = 1 \to 4$ guardiões fundadores partindo da reserva inicial de $\mathrm{R\$}\,100.000$ / $\mathrm{US\$}\,20.000$ / \texttt{2.000.000 cents} $\Phi_0$):
+\begin{enumerate}
+    \item \textbf{Nascimento no Silício e Travamento por Fusível JTAG:} Os guardiões gravam a imagem determinística do Zephyr RTOS no cluster residencial de quatro nós (\texttt{node-01:office}, \texttt{node-02:garage}, \texttt{node-03:garden}, \texttt{node-04:hearth}) via Serial Wire Debug (\texttt{SWD}), disparam a geração interna de chave por avalanche térmica dentro do Slot~0 de cada \texttt{ATECC608A} e queimam o fusível externo de leitura JTAG.
+    \item \textbf{Portão de Hardware em Estaca Zero (\texttt{DENIED\_NO\_L2\_SENSOR}):} No Dia~1, o \texttt{SharedStackRuntime} inicializa com zero sensores fantasmas. Qualquer consulta a um registrador não comissionado retorna \texttt{DENIED\_NO\_L2\_SENSOR}, mantendo as tarefas da Camada~4 em \texttt{MANUAL\_HUMAN\_OBSERVATION} até que os transdutores físicos (\texttt{enclosure\_env\_v1}, \texttt{soil\_probe\_v1}, \texttt{irrigation\_valve\_v1}, \texttt{culinary\_vessel\_v1}) sejam fisicamente cabeados e atestados criptograficamente.
+    \item \textbf{Inicialização no Kit Semente de 5 Amigos e Aparelhos Sucateados Estágio~I:} Antes de esgotar $\Phi_0$ ou adquirir terra, o coletivo de cinco amigos parte do \textbf{Kit Semente Sem Terra de 5 Amigos} ($< \$500$ / $< \mathrm{R\$}\,2.500$, $\le 12\,\mathrm{W}$ em controlador \texttt{N100}/\texttt{ESP32-S3}/\texttt{RP2040}, que escala depois para a âncora madura \texttt{3x RK3588}), envolvendo uma geladeira da OLX, um caldeirão de indução e uma lavadora da Rua Santa Ifigênia em \textit{Shims Externos Não Invasivos de Camada~2} com \texttt{RP2040} (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) sob o Envelope Gênese Lote/Casa ($\le 5.500\,\mathrm{cB}$ diurno / $\le 3.800\,\mathrm{cB}$ noturno, $\le 9.600.000\,\mathrm{mW}$ no disjuntor geral de $220\,\mathrm{V}$ \texttt{ABNT NBR 5410}).
+    \item \textbf{Rotação de Chaves no \textit{Waystation} (\texttt{shacl\_tau\_waystation\_v35}) e Custódia $R_0$ no \textit{Inner Eye}:} Chegadas, dormência e partidas limpas (\texttt{JOIN\_PASSIVE}, \texttt{JOIN\_STEWARD}, \texttt{ENTER\_DORMANCY}, \texttt{CLEAN\_DEPARTURE}) impõem rotação de chaves em $\le 48\,\mathrm{h}$ (faixa $1\text{--}72\,\mathrm{h}$), $\mathtt{rawImmigrationDocsPersistedBytes} == 0$, liquidez de saída antisseita ($1.500\text{--}10.000\,\mathrm{bp}$), zero persistência permanente em smartphone e custódia local em drive de bolso $R_0$ para registros somente leitura do \textit{Inner Eye}.
+\end{enumerate}
+
+% ==========================================================================
+\section{Cenário Sigma: Homeostase Somática, Vibração Modal e Libertação Zero-Stat (\texttt{SCN-SIGMA-BURNOUT} / \texttt{sigma\_burnout})}
+\label{sec:l2-wave-a-sigma}
+
+O Cenário~Sigma protege guardiões humanos ($N_s = 1 \to 6$) contra a exaustão nervosa sem jamais acoplar sensores biométricos a corpos humanos (\texttt{INV\_ANTI\_PANOPTICON}):
+\begin{itemize}
+    \item \textbf{Escudo Silencioso de Santuário Pessoal (\texttt{3.800 cB}):} Quando um guardião relata fadiga somática em sua lente de Camada~6 (ou entra em repouso programado enquanto retém $100\%$ de sua base cívica não decrescente $B=1$), o Hipervisor de Nó Envolvente ativa um Escudo Silencioso de Santuário Pessoal ao redor dos dormitórios, limitando a acústica de partição a $\le 3.800\,\mathrm{cB}$ ($38,0\,\mathrm{dBA}$) e silenciando todos os alertas que não sejam de segurança à vida em favor de luminescência periférica calma âmbar/azul em madeira \parencite{weiser1996calm}.
+    \item \textbf{Libertação Zero-Stat via Diagnósticos Preditivos FFT Piezoelétricos:} O principal causador de esgotamento de fundadores na Fase~1A são interrupções emergenciais crônicas provocadas por máquinas sucateadas da Camada~7 Estágio~I que sofrem bloqueios bruscos cegos no meio do lote ($350\,\mathrm{bp}$ de taxa de falha). À medida que os guardiões executam retrofits \textit{Right-to-Repair} Estágio~II e comissionam ferramentas nativas \textit{Open-Spec} Estágio~III equipadas com acelerômetros piezoelétricos aderidos (FFT modal $X(k)$ na Equação~\eqref{eq:l2-stage3-fft}), quebras imprevistas transformam-se em trocas agendadas tranquilas de cinco minutos na Camada~4---comprovando como hardware aberto confiável liberta diretamente o descanso humano.
+\end{itemize}
