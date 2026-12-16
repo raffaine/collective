@@ -1,0 +1,92 @@
+\chapter{Wave D Ledger Walkthroughs: Silviculture, Biorefineries, Metallurgy, Textiles, and Open-Building (\texttt{Eta}, \texttt{Mu}, \texttt{Theta}, \texttt{Nu}, \texttt{Xi})}
+\label{ch:wave-d-walkthroughs}
+
+\epigraph{When a foundry casts its own M8 metric dies from reclaimed scrap steel, a biorefinery recovers over ninety percent of its solvent with zero untreated effluent, a dye-house bans heavy metals and azo compounds, and an Atrium apartment balances private balconies around a shared commons, Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$) collapses toward zero and the watershed breathes easy.}{---Horizon Council \texttt{v3.6} Synthesis, Wave D (Stage 2 Heavy Metabolism)}
+
+\section{Overview of Wave D (Maturity Stage 2: Land, Primary Materials, Green Chemistry, and Architecture)}
+\label{sec:ch13-overview}
+
+\textbf{Wave~D} extends the Layer~3 vector ledger outward from indoor workshops into the bioregional substrate: regenerative coppice forestry (\texttt{SCN-ETA-COPPICE}), mineral and chemical reclamation biorefineries (\texttt{SCN-MU-EXTRACTION}), high-temperature induction metallurgy (\texttt{SCN-THETA-FOUNDRY}), natural-fiber textile looms (\texttt{SCN-NU-FASHION}), and Habraken Open-Building construction (\texttt{SCN-XI-ARCHITECTURE}) \parencite{habraken1972supports}. Across Wave~D, Layer~3's \textbf{Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$)}, \textbf{\textit{Chembench} green-chemistry conservation rules}, \textbf{\textit{Atrium} shared-$R_1$ utility metering}, and the \textbf{3-Tier Layer~4 BPMN Hardware Adaptation Cascade} govern heavy material flows.
+
+\begin{table}[htbp]
+\centering
+\caption{Layer 3 (\texttt{col-storaged}) \texttt{v3.6} Closed-World Binding Matrix for Wave D (Stage 2 Heavy Metabolism)}
+\label{tab:ch13-wave-d-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Scenario ID \& Slug} & \textbf{$N_s$ Regime \& $V_i(t)$} & \textbf{Active Layer 6 Lenses} & \textbf{Enveloping Node Boundary Lease} & \textbf{Core Layer 3 Ledger \& \texttt{v3.6} Conservation Mechanics} \\
+\midrule
+\textbf{\texttt{SCN-ETA-COPPICE}} (\texttt{eta\_coppice}) & $N_s = 4 \to 16$ agro-forestry stewards & \textit{The Pantry} + \textit{The Workshop Lens} & Bioregional Forestry Sub-Envelope: parcel \texttt{mm}, biomass \texttt{uJ} & Asymptotic $\lambda_{\mathrm{ERC}}^{\mathrm{living}}$ firewall ($U_{\mathrm{ceil}} = 7500\,\mathrm{bp}$); solar kiln \texttt{mks} ledger; \texttt{BIOME-12} \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}. \\
+\textbf{\texttt{SCN-MU-EXTRACTION}} (\texttt{mu\_extraction}) & $N_s = 6 \to 25$ quarry, clay \& recycling stewards & \textit{The Workshop} + \textit{Chembench} + \textit{Circuitbench} & Extraction Envelope: \texttt{9000 cB}, particulate \texttt{ug}, runoff \texttt{mL/s} & Feeds $E_{\mathrm{recoverable\_stock}}$ into $\lambda_{\mathrm{ERC}}$; \textit{Chembench} $\ge 9000\,\mathrm{bp}$ solvent recovery \& $0\,\mu\mathrm{g}$ effluent; receives \texttt{BIO\_WASTE\_SLUDGE} from \texttt{Chi}. \\
+\textbf{\texttt{SCN-THETA-FOUNDRY}} (\texttt{theta\_foundry}) & $N_s = 8 \to 35$ metallurgy \& casting engineers & \textit{The Workshop} + \textit{Lithos}/\textit{Powerbench}/\textit{Cellbench} & Heavy Foundry Envelope: \texttt{9200 cB}, megawatt \texttt{mW}, scrubber \texttt{ug} & Tier~3 hard-block temp deficit (\texttt{mK}); casts frames, \texttt{GN 1/1} \& \texttt{M6}/\texttt{M8} dies for \textbf{Stage~III Open-Spec Fleet} + magnetic/pack interfaces. \\
+\textbf{\texttt{SCN-NU-FASHION}} (\texttt{nu\_fashion}) & $N_s = 1 \to 12$ weavers \& textile stewards & \textit{The Workshop} + \textit{Chembench} (\texttt{0 mg} dyes) & Shared Textile Studio Envelope: \texttt{6500 cB}, \texttt{1,200,000 mW} & Tier~1 bolt-width scaling (\texttt{mm}); \textit{Chembench} $0\,\mathrm{mg}$ heavy-metal/azo dyes \& chrome-free tanning; Stage~II open stepper loom retrofit. \\
+\textbf{\texttt{SCN-XI-ARCHITECTURE}} (\texttt{xi\_architecture}) & $N_s = 10 \to 45$ builders \& habitat fabricators & \textit{The Workshop} + \textit{Enveloping Node} + \textit{Atrium} & Construction Site \& \textit{Atrium} Envelope: \texttt{mm}, \texttt{mW}, \texttt{cB} & Reversible \texttt{M8} partitions + \textit{Atrium} ($4\text{--}6$ $R_0$ suites w/ balconies, $\ge 2$ baths, shared-$R_1$ utility metering, $0$ $R_0$ surveillance). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scenario Eta (\texttt{SCN-ETA-COPPICE}) and Scenario Mu (\texttt{SCN-MU-EXTRACTION}): Closing the Bioregional $\lambda_{\mathrm{ERC}}$ and \textit{Chembench} Loop}
+\label{sec:ch13-eta-mu}
+
+In early October~2026 drafts, \texttt{Scenario Eta} was modeled as an ``Automated Market Maker (AMM)'' pricing timber harvest tokens. In \texttt{v3.6}, all internal AMMs and price tokens are retired in favor of physical vector accounting under the \textbf{Bioregional Forestry \& Watershed Enveloping Hypervisor}:
+\begin{enumerate}
+    \item \textbf{Asymptotic Harvest Firewall \& \texttt{BIOME-12} \texttt{FPIC} Guard in \texttt{SCN-ETA-COPPICE}:} Layer~2 sap-flow transducers, soil tensiometers, and seasonal LiDAR biomass scans update the coppice parcel's annual regenerative increment $C_{\max}$ (\texttt{mg} of dry lignocellulosic mass and \texttt{uJ} of embodied photosynthate). Every timber cut request evaluates \texttt{ApplyAsymptoticEcologicalFirewallUj()} (Listing~\ref{lst:ch2-erc-calc}). Across \texttt{BIOME-12}, ancestral forest and watershed parcels remain strictly locked behind \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} with zero external asset financialization.
+    \item \textbf{Reclamation Credit $E_{\mathrm{recoverable\_stock}}$ \& \textit{Chembench} Solvent Floors in \texttt{SCN-MU-EXTRACTION}:} \texttt{Scenario Mu} operates urban-mining, glass cullet, salvaged circuit-board harvesting (\textit{Circuitbench}), scrap-metal sorting, and biogas digestion loops under strict Enveloping Node particulate (\texttt{ug}) and watershed runoff (\texttt{mL/s}) hardware interlocks. Whenever \texttt{Scenario Mu} recovers $1{,}000{,}000\,\mathrm{mg}$ ($1.0\,\mathrm{kg}$) of $316$ stainless steel or aluminum alloy verified via Layer~2 XRF spectrometry, \texttt{col-storaged} credits $E_{\mathrm{recoverable\_stock}}$ into the regional $\lambda_{\mathrm{ERC}}$ table. Under \textbf{\textit{Chembench}} (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}), \texttt{Mu} chemical recovery further enforces a hard \textbf{$\ge 9{,}000\,\mathrm{bp}$ closed-loop solvent recovery floor} with \textbf{$0\,\mu\mathrm{g}$ untreated effluent}, while serving as the sterile reclamation sink for any \texttt{Scenario Chi} \textit{Materia Medica} pharmaceutical batch rejected below $9{,}950\,\mathrm{bp}$ \texttt{HPLC} purity (\texttt{BIO\_WASTE\_SLUDGE} $\to$ \texttt{Mu}).
+\end{enumerate}
+
+\section{Scenario Theta (\texttt{SCN-THETA-FOUNDRY}): Tier 3 Temperature Hard-Blocks and Forging the Stage III Native Fleet}
+\label{sec:ch13-theta}
+
+\texttt{Scenario Theta} ($N_s = 8 \to 35$ metallurgists operating under a Heavy Foundry Envelope lease of $9{,}200\,\mathrm{cB}$ and megawatt-class solar/battery curtailment leases) plays two pivotal roles in Layer~3:
+\begin{itemize}
+    \item \textbf{Tier 3 True-Constraint Hard-Block Verification (\texttt{D8}, \texttt{CCI-5}):} Suppose a guild imports a BPMN workflow requiring titanium sintering or high-alumina ceramic firing at $T_{\mathrm{req}} = 1{,}923{,}150\,\mathrm{mK}$ ($1{,}650.0\,^\circ\mathrm{C}$), while the local induction kiln's Layer~2 twin reports $\texttt{max\_temp\_mk} = 1{,}473{,}150\,\mathrm{mK}$ ($1{,}200.0\,^\circ\mathrm{C}$). Neither Tier~1 batch splitting nor Tier~2 macro-substitution can violate the intensive thermodynamic melting point of the alloy. \texttt{col-execd} triggers a \textbf{Tier~3 True-Constraint Hard-Block}, and \texttt{col-storaged} logs the exact capability deficit ($\Delta T_{\mathrm{deficit}} = 450{,}000\,\mathrm{mK}$) for upward Semantic Diff decompilation and federated \texttt{col-meshd} routing to a regional arc furnace.
+    \item \textbf{Manufacturing the Stage III Native Open-Spec Fleet:} By casting open-spec machine frames, stamping \textbf{Gastronorm GN~1/1 pans}, machining \textbf{ISO metric \texttt{M6}/\texttt{M8} fasteners} from \texttt{Scenario Mu} scrap, and supplying housings and stator laminations for \textit{Lithos}, \textit{Powerbench}, and \textit{Cellbench}, \texttt{Scenario Theta} transitions the federation to \textbf{Stage~III Native Open-Spec Hardware}.
+\end{itemize}
+
+\section{Scenario Nu (\texttt{SCN-NU-FASHION}) and Scenario Xi (\texttt{SCN-XI-ARCHITECTURE}): Zero-Heavy-Metal Textiles and \textit{Atrium} Shared-$R_1$ Metering}
+\label{sec:ch13-nu-xi}
+
+In \texttt{Scenario Nu} ($N_s = 1 \to 12$), weavers and garment makers fork open-source JSON-LD garment patterns (\texttt{prov:wasDerivedFrom}) in Layer~6, reserving $15\%$ of loom hours for experimental textile \textit{montage} while retrofitting DRM-locked embroidery machines with open stepper controllers (\texttt{ProofOfStewardshipRetrofitRecordV50}). Under \texttt{v3.6} \textbf{\textit{Chembench}}, textile dyeing and tanning ledgers strictly enforce \textbf{$0\,\mathrm{mg}$ heavy-metal mordants, $0\,\mathrm{mg}$ carcinogenic azo dyes, and chrome-free tanning}, rejecting any dual-use or $\mathrm{CS}_2$ viscose batch.
+
+In \texttt{Scenario Xi} ($N_s = 10 \to 45$), structural builders erect and modify buildings using N.~John Habraken's \textbf{Support and Infill} open-building methodology \parencite{habraken1972supports} combined with \textbf{Open-Source Franchising (\texttt{D7})} and the \texttt{v3.6} \textbf{\textit{Atrium}} lens (\texttt{/l6/xi/atrium}, \texttt{shacl\_xi\_atrium\_v36.jsonld}). Every modular wall assembly and acoustic floor plenum template carries an empirically verified acoustic attenuation rating ($\Delta L_{\mathrm{isolation}} \ge 4{,}500\,\mathrm{cB} = 45.0\,\mathrm{dB}$) and reversible \texttt{M8} joinery ($E_{\mathrm{recoverable\_stock}} \ge 0.95\,E_{\mathrm{embodied}}$). \textit{Atrium} clusters balance $4\text{--}6$ private $1\text{--}2$-person $R_0$ suites (each with a mandatory private balcony or porch) around a shared $R_1$ living, dining, and small kitchen commons with $\ge 2$ full baths, while \texttt{col-storaged} meters utility flows strictly at the shared $R_1$ boundary with $0$ private $R_0$ interior surveillance.
+
+\begin{lstlisting}[language=C++,caption={Wave D integration: Circular reclamation $\lambda_{\mathrm{ERC}}$ credit (\texttt{SCN-MU}) and Open-Building / \textit{Atrium} partition acoustic certification (\texttt{SCN-XI}) in \texttt{col-storaged}.},label={lst:ch13-wave-d-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_d {
+
+struct alignas(64) PartitionAcousticCertificationRecordV50 {
+    uint64_t partition_assembly_cid{0};       // [0..7]   Open-Source Franchise wall template CID
+    uint64_t enveloping_node_id_hash{0};      // [8..15]  Building / Atrium Envelope Hypervisor ID
+    uint64_t child_room_node_id_hash{0};      // [16..23] Newly partitioned R0 Suite or Workshop ID
+    uint64_t l2_sweep_merkle_root{0};         // [24..31] ATECC608A signed acoustic/thermal test root
+    int64_t  reversible_joinery_embodied_uj{0}; // [32..39] M8 bolted timber/steel embodied exergy (uJ)
+    int64_t  recoverable_demount_exergy_uj{0};// [40..47] >= 95% recoverable upon future reconfiguration
+    int16_t  measured_attenuation_cb{4'500};  // [48..49] Measured partition isolation (4,500 cB = 45 dB)
+    int16_t  neighbor_sleep_ceiling_cb{3'800};// [50..51] Adjacent bedroom quiet floor (3,800 cB = 38 dBA)
+    int16_t  authorized_child_max_cb{0};      // [52..53] Computed max_acoustic_cb for child room lease
+    uint16_t thermal_r_value_mk_per_kw{0};    // [54..55] Thermal isolation rating
+    uint32_t fastener_standard_code{8};       // [56..59] 8 = ISO M8 reversible socket cap
+    uint32_t reserved_pad{0};                 // [60..63] 64-byte alignment
+};
+static_assert(sizeof(PartitionAcousticCertificationRecordV50) == 64,
+              "PartitionAcousticCertificationRecordV50 must be 64 bytes.");
+
+[[nodiscard]] constexpr bool CertifyRoomEnvelopeAcousticCeilingV50(
+    PartitionAcousticCertificationRecordV50& cert) noexcept {
+    if (cert.l2_sweep_merkle_root == 0 || cert.measured_attenuation_cb <= 0 ||
+        cert.neighbor_sleep_ceiling_cb <= 0) {
+        return false;
+    }
+    // Maximum internal child-node acoustic level that keeps neighbor side <= neighbor_sleep_ceiling_cb
+    cert.authorized_child_max_cb = static_cast<int16_t>(
+        cert.neighbor_sleep_ceiling_cb + cert.measured_attenuation_cb);
+    return cert.authorized_child_max_cb >= 5'000;
+}
+
+} // namespace collective::l3::wave_d
+\end{lstlisting}

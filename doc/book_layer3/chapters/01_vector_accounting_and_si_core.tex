@@ -72,8 +72,8 @@ First, IEEE-754 floating-point arithmetic is non-associative ($(a + b) + c \neq 
 
 Second, history is littered with catastrophic cyber-physical failures caused by mixed metrological units inside control software---most famously the loss of the Mars Climate Orbiter when pound-force seconds collided with newton-seconds. In Dialogue~8 (\texttt{D8}), the Horizon Council established the \textbf{Two-Zone Metrological Invariant (\texttt{CCI-6})}:
 \begin{itemize}
-    \item \textbf{Zone 1 (The Cybernetic SI Core — Layers 2, 3, and 4):} Every wire struct, RocksDB key-value record, Automerge CRDT register, and WASM state machine executes exclusively in canonical 64-bit fixed-point SI integers (\texttt{int64\_t} and \texttt{uint64\_t}).
-    \item \textbf{Zone 2 (The Human Localization Edge — Layer 6 Application Lenses):} Humans are never forced to perform mental millikelvin or microjoule arithmetic. Layer~6 application lenses (\textit{The Pantry}, \textit{The Workshop}, \textit{The Bakery / Hearth}, \textit{Scenario Zero Forge Studio}) accept craft and cultural idioms at the human edge---baker's hydration percentages ($78\%$), imperial inches ($1.5\,\mathrm{in}$), degrees Fahrenheit ($165.2\,^\circ\mathrm{F}$) or Celsius ($74.0\,^\circ\mathrm{C}$), or A-weighted decibels ($42.0\,\mathrm{dBA}$)---and deterministically compile them into canonical fixed-point SI integers prior to Stage~4 Deterministic Read-Back and hardware signature.
+    \item \textbf{Zone 1 (The Cybernetic SI Core — Layers 2, 3, and 4):} Every wire struct, RocksDB key-value record, Automerge CRDT register, and WASM state machine executes exclusively in canonical 64-bit fixed-point SI integers (\texttt{int64\_t} and \texttt{uint64\_t}), governed at \textbf{Semantic Ladder Level~1} by \texttt{20} closed-world \texttt{@vocab: null}, \texttt{sh:closed: true} SHACL Data-Record Contracts (DRCs) in \texttt{core/6\_intent/shacl/} and verified by \texttt{98/98} executable falsification tests.
+    \item \textbf{Zone 2 (The Human Localization Edge — Layer 6 Application Lenses):} Humans are never forced to perform mental millikelvin or microjoule arithmetic. Layer~6 application lenses (\textit{The Pantry}, \textit{The Workshop}, \textit{The Bakery / Hearth}, \textit{Scenario Zero Forge Studio}, and the \texttt{v3.6} \texttt{17+} constellation) accept craft and cultural idioms at the human edge---baker's hydration percentages ($78\%$), imperial inches ($1.5\,\mathrm{in}$), degrees Fahrenheit ($165.2\,^\circ\mathrm{F}$) or Celsius ($74.0\,^\circ\mathrm{C}$), or A-weighted decibels ($42.0\,\mathrm{dBA}$)---and deterministically compile them into canonical fixed-point SI integers prior to Stage~4 Deterministic Read-Back and hardware signature.
 \end{itemize}
 
 \begin{table}[htbp]
@@ -126,6 +126,16 @@ A_t = N_t + r_{t-1}, \qquad q_t = \left\lfloor \frac{A_t}{D} \right\rfloor, \qqu
 \label{eq:ch1-carry-save}
 \end{equation}
 Summing over any number of ticks $T$ guarantees exact conservation: $\sum_{t=1}^{T} N_t = D \sum_{t=1}^{T} q_t + r_T - r_0$, bounding cumulative quantization error to strictly less than one physical quantum ($< 1\,\mu\mathrm{J}$) across decades of operation.
+
+\section{The \texttt{L1 + SimL2 (0x01) <-> External L3} Parity Contract and Cryptographic Quarantine}
+\label{sec:ch1-siml2-parity}
+
+In \texttt{v3.6}, the Sovereign Stack formally retires the ambiguous early label ``Layer~1b'' and establishes a single clean hardware-simulation boundary: \textbf{\texttt{L1 + SimL2 (0x01) <-> External L3}}. Simulated physical reality and simulated edge transducers live inside \textbf{Simulated Layer~2 (\texttt{SimL2}, \texttt{engine/l2\_sim/})}, emitting telemetry under Legacy Stochastic Fog across the three-game continuum---\textit{Oasis} ($R_0$--$R_2$), \textit{Horizons: Towns} ($R_3$--$R_4$), and \textit{Horizons: Earth} ($R_5$--$R_6$)---into unmodified \textbf{External Layers~3--7}.
+
+\begin{invariant}[\texttt{L1 + SimL2 (0x01) <-> External L3} Binary Parity and Quarantine]
+\label{inv:ch1-siml2-quarantine}
+External Layer~3 (\texttt{col-storaged}) processes the exact same 64-bit fixed-point SI wire structs (\texttt{SiVectorStockRecordV50}) whether inbound frames originate from attested physical Layer~2 microcontrollers (\texttt{quality\_provenance\_flags} $\in \{ \texttt{0x02}, \texttt{0x04}, \texttt{0x08} \}$) or from \texttt{SimL2} (\texttt{0x01} = \texttt{QUALITY\_SIMULATED}). However, \texttt{col-storaged} enforces strict cryptographic quarantine on every \texttt{0x01} stream: simulated frames execute only inside sandboxed shadow CRDT partitions, never mint real Exergy Credits, never mutate production \texttt{PairwiseBccChannel} balances, and are unconditionally dropped by Layer~2's \texttt{HardwareAirgapFilter} before reaching physical relays.
+\end{invariant}
 
 \begin{lstlisting}[language=C++,caption={Canonical 64-bit fixed-point SI metrological constants and carry-save exergy integrator in \texttt{col-storaged}.},label={lst:ch1-si-core}]
 #pragma once

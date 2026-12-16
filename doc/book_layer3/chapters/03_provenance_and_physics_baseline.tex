@@ -92,6 +92,17 @@ where $\bar{e}_{\mathrm{specific}}(w) = \left\lfloor \frac{\sum_{k=1}^{K} (E_{\m
 \label{fig:ch3-proof-synthesis}
 \end{figure}
 
+\section{Semantic Ladder Level 2: Federated \texttt{PROV-O}/CID Material Lineage DAGs}
+\label{sec:ch3-provo-lineage}
+
+Under the \texttt{v3.6} Grounded Semantic Layer Doctrine, Layer~3 operationalizes \textbf{Semantic Ladder Level~2} by indexing multi-custodian, cryptographically signed \texttt{PROV-O}/CID lineage Directed Acyclic Graphs (DAGs) inside CRDT metadata across four emancipation domains:
+\begin{enumerate}
+    \item \textbf{\textit{Lithos} (\texttt{/l6/zero/lithos}, \texttt{SIL-0..3} Silicon Lineage):} Traces board salvage, open-PDK $130\text{--}180\,\mathrm{nm}$ ASIC/FPGA synthesis, federated $28\text{--}65\,\mathrm{nm}$ foundry lots, and hardware-backdoor audit signatures without utopian backyard EUV claims.
+    \item \textbf{\textit{Cellbench} (\texttt{/l6/alpha/cellbench} Battery Cell Provenance):} Records individual second-life $\mathrm{LiFePO}_4$ and Na-ion cell grading, internal impedance curves, BMS state-of-health (SOH) provenance, and thermal-runaway containment certifications across \texttt{Alpha}, \texttt{Upsilon}, and \texttt{Theta}.
+    \item \textbf{\textit{Materia Medica} (\texttt{/l6/chi/materia-medica}, \texttt{MED-0..3} Clinical Quality):} Enforces deterministic \texttt{HPLC} purity batch acceptance at $\ge 9{,}950\,\mathrm{bp}$ ($99.50\%$). Any synthesis batch scoring $< 9{,}950\,\mathrm{bp}$ is rejected by Layer~3 provenance and automatically diverted into sterile hazardous waste reclamation (\texttt{BIO\_WASTE\_SLUDGE} $\to$ \texttt{Scenario Mu}).
+    \item \textbf{\textit{Episteme} (\texttt{/l6/iota/episteme}, Cross-Border Scientific Lineage):} Binds experimental logs to $N \ge 3$ independent node replication attestations, cryptographic \texttt{Prior Art} timestamps, and \texttt{BIOME-12} \texttt{FPIC}/\texttt{SISGEN} anti-biopiracy provenance locks.
+\end{enumerate}
+
 \section{Three-Builder Reproducible Consensus for Scenario Zero Artifacts}
 \label{sec:ch3-merkle-artifact}
 
@@ -116,7 +127,7 @@ struct alignas(8) MerkleArtifactRecord {
     uint64_t agreed_sha256_prefix{0};    // [16..23] Bit-for-bit reproducible binary hash prefix
     uint32_t builder_consensus_count{0}; // [24..27] >= 3 independent builders (x86_64/aarch64/riscv64)
     uint16_t asset_category{0};          // [28..29] 1=Daemon, 2=WasmWorkflow, 3=L6Lens, 4=RetrofitCad
-    uint8_t  is_verified_active{0};      // [30]     1 iff 3-builder consensus + 10k Oasis canary pass
+    uint8_t  is_verified_active{0};      // [30]     1 iff 3-builder consensus + 10k SimL2 canary pass
     uint8_t  pad_{0};                    // [31]     Explicit padding (32B total)
 };
 static_assert(sizeof(MerkleArtifactRecord) == 32, "MerkleArtifactRecord must be 32 bytes.");
@@ -131,7 +142,7 @@ struct alignas(64) ThermodynamicProofRecordV50 {
     uint64_t blueprint_template_cid{0};   // [8..15]  Orchestration Registry workflow_def_cid
     uint64_t parent_lineage_cid{0};       // [16..23] prov:wasDerivedFrom upstream blueprint CID
     uint64_t l2_epoch_merkle_root{0};     // [24..31] ATECC608A hardware-signed L2 telemetry root
-    int64_t  total_exergy_consumed_uj{0}; // [32..39] Direct + parasitic shim exergy in uJ
+    int64_t  total_exergy_consumed_uj{0}; // [32..39] Direct + external shim tare exergy in uJ
     int64_t  realized_erc_amortized_uj{0};// [40..47] Layer 3 lambda_ERC incurred during batch (uJ)
     int64_t  verified_output_mass_mg{0};  // [48..55] L2 load-cell verified good output mass (mg)
     uint32_t observed_mtbf_sec{0};        // [56..59] Observed mean time between hard-blocks (s)

@@ -100,6 +100,17 @@ Rather than permitting extraction up to $10{,}000\,\mathrm{bp}$, the Bioregional
 \end{equation}
 At low harvest utilization ($U_{\mathrm{bp}} = 2{,}000\,\mathrm{bp}$), the multiplier is near unity ($\approx 1.07\times$). As extraction approaches the ecological reserve ceiling ($U_{\mathrm{bp}} \to 7{,}450\,\mathrm{bp}$), $\lambda_{\mathrm{ERC}}^{\mathrm{living}}$ spikes by $75\times$, causing Layer~4's minimum-exergy solver to automatically pivot workflows toward recycled stocks (\texttt{Scenario Mu}) or alternative abundant feedstocks long before the hard hardware-interlock cutoff at $U_{\mathrm{bp}} = U_{\mathrm{ceil},\mathrm{bp}}$.
 
+\section{\textit{Chembench} Chemical Conservation Floors and \textit{Lithos}/\textit{Cellbench} Reuse Bonuses}
+\label{sec:ch2-chembench-erc}
+
+Under the \texttt{v3.6} Closed-World Baseline, Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$) extends from mechanical fasteners and pans into green fine chemistry (\textbf{\textit{Chembench}}, \texttt{CHEM-0..3}), open-silicon boards (\textbf{\textit{Lithos}}, \texttt{SIL-0..3}), and battery cell reclamation (\textbf{\textit{Cellbench}}):
+\begin{enumerate}
+    \item \textbf{Closed-Loop Solvent Recovery \& Zero Effluent (\texttt{Scenario Mu}):} Any chemical synthesis or extraction workflow recorded under \textit{Chembench} must prove a closed-loop solvent recovery ratio $\ge 9{,}000\,\mathrm{bp}$ ($90.00\%$, \texttt{chi:solventClosedLoopRecoveryMinBp}) alongside \textbf{$0\,\mu\mathrm{g}$ untreated effluent} discharged into watershed boundaries.
+    \item \textbf{Heavy-Metal / Azo-Dye Prohibition \& Chrome-Free Tanning (\texttt{Scenario Nu}):} The textile and dye ledger enforces a hard $0\,\mathrm{mg}$ ceiling on heavy-metal mordants, carcinogenic azo dyes, and hexavalent chrome tanning, refusing dual-use precursors, \texttt{PFAS}, and $\mathrm{CS}_2$ viscose routes outright.
+    \item \textbf{Industrial vs.\ Clinical/Food Vessel Quarantine Penalties:} Reusing an industrial fabrication vessel (\texttt{Scenario Alpha} or \texttt{Mu}) in food (\texttt{Gamma}) or clinical (\texttt{Chi}) lines without full certified separation incurs a maximum $\lambda_{\mathrm{ERC}}$ contamination-write-off penalty and hard Layer~4 interlock block.
+    \item \textbf{\textit{Lithos} and \textit{Cellbench} Embodied-Exergy Reuse Bonuses:} Salvaging and re-balling mature-node silicon boards (\textit{Lithos} \texttt{SIL-0..3}) or grading second-life $\mathrm{LiFePO}_4$ / Na-ion cells (\textit{Cellbench}) increases $E_{\mathrm{recoverable\_stock}}(c)$ and $N_{\mathrm{reuse\_cycles}}(c)$ in Equation~\eqref{eq:ch2-erc-lifecycle}, cutting per-cycle $\lambda_{\mathrm{ERC}}$ across the microgrid.
+\end{enumerate}
+
 \begin{lstlisting}[language=C++,caption={Deterministic integer Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$) and Asymptotic Regeneration Firewall in \texttt{col-storaged}.},label={lst:ch2-erc-calc}]
 #pragma once
 #include <cstdint>
@@ -150,6 +161,17 @@ static_assert(sizeof(ComponentLifecycleErcSpecV50) == 64,
     const int64_t ceil2  = ecological_ceiling_bp * ecological_ceiling_bp;
     const int64_t denom  = std::max<int64_t>(1, ceil2 - (u_bp * u_bp));
     return (base_erc_uj * ceil2) / denom;
+}
+
+[[nodiscard]] constexpr bool ValidateChembenchConservationErcV36(
+    int64_t solvent_recovery_bp,
+    int64_t untreated_effluent_ug,
+    int64_t heavy_metal_azo_mg,
+    bool    shared_industrial_food_vessel) noexcept {
+    return solvent_recovery_bp >= 9'000 &&
+           untreated_effluent_ug == 0 &&
+           heavy_metal_azo_mg == 0 &&
+           !shared_industrial_food_vessel;
 }
 
 } // namespace collective::l3

@@ -1,0 +1,98 @@
+\chapter{Wave B Ledger Walkthroughs: Hearth, Fabrication, and Five-Artery Transit (\texttt{Gamma}, \texttt{Alpha}, \texttt{Beta})}
+\label{ch:wave-b-walkthroughs}
+
+\epigraph{When a neighborhood bakery bakes to silent pantry drawdowns without tracking a single eater's calendar, a workshop retrofits scavenged machines across Circuitbench, Powerbench, and Cellbench, and a cargo-trike mesh clears people, goods, power, water, and data across Xenia without leaking private payloads, Layer~3 turns neighborhood abundance into daily physics.}{---Horizon Council \texttt{v3.6} Synthesis, Wave B (Stage 1B)}
+
+\section{Overview of Wave B (Maturity Stage 1B: Neighborhood Mesh Metabolism)}
+\label{sec:ch11-overview}
+
+\textbf{Wave~B (Stage~1B: Neighborhood Mesh Metabolism)} scales the sovereign ledger from an individual household seed to an interdependent $5\text{--}12$ lot neighborhood ring ($R_1$), encompassing communal culinary production (\texttt{SCN-GAMMA-KITCHEN}), solar fabrication and electronics/battery rebuilding (\texttt{SCN-ALPHA-FAB}), and five-artery kinetic transit and cross-border mutual aid (\texttt{SCN-BETA-TRANSIT}).
+
+\begin{table}[htbp]
+\centering
+\caption{Layer 3 (\texttt{col-storaged}) \texttt{v3.6} Closed-World Binding Matrix for Wave B (Stage 1B)}
+\label{tab:ch11-wave-b-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Scenario ID \& Slug} & \textbf{$N_s$ Regime \& $V_i(t)$} & \textbf{Active Layer 6 Lenses} & \textbf{Enveloping Node Boundary Lease} & \textbf{Core Layer 3 Ledger Records \& \texttt{v3.6} Invariants} \\
+\midrule
+\textbf{\texttt{SCN-GAMMA-KITCHEN}} (\texttt{gamma\_kitchen}) & $N_s = 5$ bakers $\neq N_p = 500$ eaters (85/15 split) & \textit{The Pantry} + \textit{The Bakery} + \textit{Wellcraft} + \textit{Chembench} & Ground Hearth Envelope: \texttt{6800 cB}, \texttt{6,000,000 mW}, \texttt{+4500 mK} & \texttt{AnonymousAppetiteLeaseV50} ($k \ge 5$, detour TTL expiry); \textit{Wellcraft} $0$ write-back; food-first trophic guard; \texttt{GN 1/1} $\lambda_{\mathrm{ERC}}$; Stage~II PID oven retrofit. \\
+\textbf{\texttt{SCN-ALPHA-FAB}} (\texttt{alpha\_fabrication}) & $N_s = 1 \to 6$ machinists; Pillar II ladder & \textit{The Workshop} + \textit{Circuitbench} + \textit{Powerbench} + \textit{Cellbench} & Industrial Bay Envelope: \texttt{8500/5000 cB}, \texttt{4,500,000 mW} & \texttt{WorkshopDurableToolTwinV50}; \texttt{ProofOfStewardshipRetrofitRecordV50}; \textit{Cellbench} second-life cell \texttt{PROV-O}/SOH DAGs; \texttt{M6}/\texttt{M8} $\lambda_{\mathrm{ERC}}$. \\
+\textbf{\texttt{SCN-BETA-TRANSIT}} (\texttt{beta\_transit}) & $N_s = 6 \to 25$ couriers/mechanics ($N \gg 2$) & \textit{The Workshop} + \textit{Transit Appetite} + \textit{Xenia} & Street \& Depot Envelope: \texttt{8200 cB}, feeder \texttt{mW}, curb \texttt{mm} & Multi-hop \texttt{PairwiseBccChannel} \& HTLC clearing across all 5 \textit{Xenia} arteries (IP triggers $\to$ L7); \texttt{ISO 600x400 mm} tote leases; open BMS retrofits. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scenario Gamma (\texttt{SCN-GAMMA-KITCHEN}): Dual-Loop Bakery, \textit{Wellcraft} Nutrition Privacy, and Food-First Trophic Guard}
+\label{sec:ch11-gamma}
+
+\texttt{Scenario Gamma} unites five Layer~3 invariants inside the communal hearth and neighborhood bakery ($N_s = 5$ active bakers serving $N_p = 500$ neighborhood residents):
+\begin{enumerate}
+    \item \textbf{Dual-Loop Demand \& Spontaneous Weekend Detours:} Household \textit{Pantry} lenses emit ZK-stripped 64-byte \texttt{AnonymousAppetiteLeaseV50} records into \texttt{col-storaged}. When twenty neighbors spontaneously head to the mountains on Friday afternoon, their local Layer~2 fridge/shelf drawdowns pause and unrenewed pickup leases expire silently at \texttt{expiry\_hlc\_ms}. At the 02:00 dough-make cutoff, \texttt{AggregateActiveBakeryDemandV50()} schedules only active non-expired staple mass ($8{,}500\,\mathrm{bp}$ / $85\%$ capacity) plus the $1{,}500\,\mathrm{bp}$ ($15\%$) Dr\_Sofia \textit{montage} experiment batch---eliminating wasted loaves and nagging notifications.
+    \item \textbf{\textit{Wellcraft} (\texttt{/l6/chi/wellcraft}) $k \ge 5$ Cohort Privacy \& $0$ Write-Back:} Under \texttt{v3.6} \textit{Wellcraft}, neighborhood nutrition aggregation enforces $k \ge 5$ k-anonymity across blinded appetite leases ($0\,\mathrm{B}$ PII, $0\,\mathrm{B}$ cloud wearables), ensuring personal dietary choices never write wellness scores, diet-shaming metrics, or \texttt{PoTW} obligations back into Layers~3--5.
+    \item \textbf{\texttt{Gamma} Food-First Trophic Conservation Guard (\textit{Chembench}):} Layer~3 resource allocation enforces strict trophic ordering so arable biomass, fermentation capacity, and clean thermal exergy prioritize human food sovereignty over industrial chemical feedstocks.
+    \item \textbf{Bigelow $F_0$ Pasteurization \& Arrhenius Cold-Chain Ledgers:} Soup and broth pasteurization tracks piecewise-quadratic Bigelow lethality ($T \ge 347{,}150\,\mathrm{mK}$ / $74.0\,^\circ\mathrm{C}$ for $\ge 120{,}000\,\mathrm{ms}$), while cold-rooms integrate \texttt{PantryPerishableBatchV50} Arrhenius decay at $275{,}150\text{--}277{,}150\,\mathrm{mK}$.
+    \item \textbf{Gastronorm GN 1/1 $\lambda_{\mathrm{ERC}}$ Convergence \& Stage~II Oven Retrofit:} Standardizing on $316$ stainless \textbf{Gastronorm GN~1/1 pans ($530 \times 325\,\mathrm{mm}$)} slashes container $\lambda_{\mathrm{ERC}}$ by $76\times$ (Table~\ref{tab:ch2-erc-comparison}), while retrofitting a scavenged commercial deck oven with an open STM32 thermocouple PID board mints a \texttt{ProofOfStewardshipRetrofitRecordV50}.
+\end{enumerate}
+
+\section{Scenario Alpha (\texttt{SCN-ALPHA-FAB}): \textit{The Workshop} Triad (\textit{Circuitbench}, \textit{Powerbench}, \textit{Cellbench})}
+\label{sec:ch11-alpha}
+
+In the solar-powered fabrication bay ($N_s = 1 \to 6$ machinists under an Industrial Bay Envelope lease of $8{,}500\,\mathrm{cB}$ daytime / $5{,}000\,\mathrm{cB}$ nighttime and $4{,}500{,}000\,\mathrm{mW}$), \texttt{col-storaged} maintains \texttt{WorkshopDurableToolTwinV50} records for every lathe, 3D printer, and 5-axis CNC mill. Tool depreciation is strictly calendar-agnostic, accruing $\lambda_{\mathrm{ERC}}$ microjoules only during active spindle milliseconds. When an imported Turnkey blueprint calls for laser seam welding that the local bay lacks, Layer~4 executes a \textbf{Tier~2 Macro-Activity Substitution} (\texttt{D8}), splicing an open \textbf{ISO metric \texttt{M6} bolted flange} sub-workflow from the Ontological Graph.
+
+In \texttt{v3.6}, \texttt{Scenario Alpha} closes the electrical and energy-storage repair gap through three dedicated Layer~6 lenses backed by Layer~3 provenance and stewardship records:
+\begin{itemize}
+    \item \textbf{\textit{Circuitbench} (\texttt{/l6/alpha/circuitbench}):} Open PCB design, soldering/reflow fume-extraction interlocks, salvaged board harvesting (\texttt{Mu}), and zero-DRM diagnostics.
+    \item \textbf{\textit{Powerbench} (\texttt{/l6/alpha/powerbench}):} Non-electronic heavy electrics---motor rewinding, transformers, switchgear, inverters, and electric-propulsion drivetrains for \texttt{Scenario Beta}.
+    \item \textbf{\textit{Cellbench} (\texttt{/l6/alpha/cellbench}):} Second-life $\mathrm{LiFePO}_4$ and Na-ion cell grading, pack assembly, BMS validation, thermal-runaway containment, and \texttt{PROV-O}/CID cell state-of-health lineage in \texttt{col-storaged}.
+\end{itemize}
+
+\section{Scenario Beta (\texttt{SCN-BETA-TRANSIT}): \textit{Xenia} Five-Artery Clearing and ISO Euro-Totes}
+\label{sec:ch11-beta}
+
+\texttt{Scenario Beta} coordinates cargo e-trikes, utility trailers, and neighborhood milk-runs ($N_s = 6 \to 25$, where $N_s > R_{\max} + 2$ guarantees anti-capture community governance). Physical payloads travel in modular \textbf{ISO $600 \times 400\,\mathrm{mm}$ Euro-totes} (which nest two Gastronorm GN~1/1 pans side-by-side with zero dead volume), while replacing CAN-locked e-bike battery packs with open RISC-V BMS packs graded under \textit{Cellbench} mints Stage~II Right-to-Repair Proof of Stewardship.
+
+Under \texttt{v3.6} \textbf{\textit{Xenia}} (\texttt{/l6/beta/xenia}, \texttt{shacl\_beta\_xenia\_v36.jsonld}), inter-node \texttt{PairwiseBccChannel} and HTLC clearing spans \textbf{all five arteries} across \textit{Horizons: Towns} ($R_3$--$R_4$) and \textit{Horizons: Earth} ($R_5$--$R_6$): \textbf{people, things, electricity, water, and data}. Whenever the fifth artery (\textit{data}) encounters Layer~7 copyright or IP escrow conditions, \texttt{col-storaged} quarantines those triggers upward to Layer~7 legal bridges rather than storing restricted payloads inside internal CRDTs.
+
+\begin{lstlisting}[language=C++,caption={Wave B verification: \texttt{Gamma} food-first trophic guard and \textit{Xenia} five-artery IP-quarantined HTLC admission check in \texttt{col-storaged}.},label={lst:ch11-wave-b-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_b {
+
+enum class XeniaArteryKind : uint8_t {
+    kPeople      = 0,
+    kThings      = 1,
+    kElectricity = 2,
+    kWater       = 3,
+    kData        = 4
+};
+
+[[nodiscard]] constexpr bool ValidateGammaFoodFirstTrophicGuardV36(
+    int64_t food_sovereignty_reserve_mg,
+    int64_t required_human_caloric_floor_mg,
+    int64_t requested_industrial_feedstock_mg) noexcept {
+    if (requested_industrial_feedstock_mg < 0 || required_human_caloric_floor_mg < 0) {
+        return false;
+    }
+    // Food-first trophic guard: industrial diversion allowed only above human food floor
+    return (food_sovereignty_reserve_mg - requested_industrial_feedstock_mg) >=
+           required_human_caloric_floor_mg;
+}
+
+[[nodiscard]] constexpr bool AdmitXeniaArteryLedgerEntryV36(
+    XeniaArteryKind artery,
+    bool triggers_l7_copyright_escrow,
+    bool routed_to_l7_bridge) noexcept {
+    if (artery == XeniaArteryKind::kData && triggers_l7_copyright_escrow) {
+        // Never leak raw L7 IP/copyright restricted payloads into internal L3 CRDTs
+        return routed_to_l7_bridge == false ? false : false;
+    }
+    return true;
+}
+
+} // namespace collective::l3::wave_b
+\end{lstlisting}

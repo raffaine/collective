@@ -89,7 +89,7 @@ Layer~3 and \textit{The Pantry} solve this thermodynamically through \textbf{Two
     \item \textbf{Pre-Spoilage Neighbor Surplus Offers (\texttt{L3SurplusOffer}):} If perishable milk or greens inside a household larder approach their Arrhenius biological TTL threshold while the steward is away, \textit{The Pantry}'s standing Layer~5 rule posts an anonymous Ring~$R_1$ surplus offer into \texttt{col-storaged} so an adjacent neighbor's Pantry claims the stock before spoilage occurs.
 \end{enumerate}
 
-\begin{invariant}[Zero Persistent Consumer Histories in Layer 3]
+\begin{invariant}[Zero Persistent Consumer Histories and Zero-Write-Back Boundary in Layer 3]
 \label{inv:ch4-zero-consumer-history}
 At every HLC instant $\tau$, every record $r \in \mathcal{T}_{\mathrm{appetite}}(\tau)$ stored in \texttt{col-storaged}'s demand table satisfies:
 \begin{equation}
@@ -97,6 +97,17 @@ At every HLC instant $\tau$, every record $r \in \mathcal{T}_{\mathrm{appetite}}
 \end{equation}
 In accordance with \textit{NAACP v.\ Alabama} data non-existence \parencite{naacp1958}, \texttt{col-storaged} physically cannot reconstruct which citizen ate which loaf.
 \end{invariant}
+
+\section{Non-Commodification and Zero-Write-Back Firewalls (\texttt{v3.6})}
+\label{sec:ch4-zero-write-back}
+
+To guarantee that preventive wellness, personal reflection, creative joy, and domestic life never degenerate into gamified social credit or gig-economy piecework, \texttt{v3.6} enforces four hard write-back firebreaks between Layer~6 lenses and Layer~3 (\texttt{col-storaged}):
+\begin{enumerate}
+    \item \textbf{\textit{Wellcraft} (\texttt{/l6/chi/wellcraft}) $\to$ \textit{Inner Eye} (\texttt{Tau}) Zero-Write-Back Firebreak:} Under \textit{Wellcraft}, neighborhood nutrition aggregation in \texttt{Scenario Gamma} relies strictly on $k \ge 5$ anonymized cohort appetite leases ($0\,\mathrm{B}$ PII, $0\,\mathrm{B}$ cloud wearable sync, $R_0$ pocket-drive sovereignty). Neither \textit{Wellcraft} preventive practices nor \texttt{Tau}'s read-only \textit{Inner Eye} reflections ever write wellness scores, diet-shaming metrics, or behavioral obligations back into Layers~3--5.
+    \item \textbf{\texttt{Gamma} Food-First Trophic Conservation Guard:} Agricultural and biomass exergy accounting in \texttt{col-storaged} enforces a strict trophic priority ordering ensuring human food sovereignty outranks industrial chemical or bio-feedstock diversions (\textit{Chembench}).
+    \item \textbf{\textit{Joy of Creating} (\texttt{/l6/lambda/joy-of-creating}) Constitutional Incommensurability:} Bob-Ross-inspired follow-along craft and music practice---including opt-in local MIDI feedback---runs entirely in local $R_0$ memory with $0$ tokens, $0$ streak counters, and $0$ leaderboards; Layer~3 meters only tangible shared venue utility energy ($R_0$--$R_4$).
+    \item \textbf{\texttt{Zeta} Pathogen-Only Sanitation Accounting (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}):} Guest-quarters and shared-commons maintenance rejects gig-cleaning piece-rate markets ($0$ cleaning tokens); rotating guild stewardship targets biological pathogens and chemical toxins exclusively while welcoming ordinary human messiness.
+\end{enumerate}
 
 \begin{lstlisting}[language=C++,caption={Cache-aligned 64-byte \texttt{AnonymousAppetiteLeaseV50} and deterministic weekend-detour cohort aggregator in \texttt{col-storaged}.},label={lst:ch4-appetite-lease}]
 #pragma once
