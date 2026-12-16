@@ -115,7 +115,7 @@ conferir tolerâncias de encaixe na bancada da oficina. No \textit{runtime} de r
 \texttt{COMMITTED\_BY\_PLAYER} (a lista pessoal \emph{Comprometida} do guardião),
 \texttt{RELEASED\_TO\_R1\_PEERS}, \texttt{CLAIMED\_BY\_PEER\_CLUSTER} e \texttt{COMPLETED}.
 
-Na arquitetura ratificada v3.1 do daemon \texttt{col-execd}, essa separação é blindada
+Na arquitetura ratificada \texttt{v3.6} do daemon \texttt{col-execd}, essa separação é blindada
 criptograficamente através da fronteira \texttt{l4\_l5.sock} (\texttt{SOCK\_SEQPACKET} autenticado via
 \texttt{SO\_PEERCRED} do kernel) de modo que a Camada~4 não possa rastrear históricos individuais de
 trabalho mesmo que seu armazenamento RocksDB fosse extraído forensemente:
@@ -283,7 +283,7 @@ telemetria.
 
 \subsection{Atrito Qualitativo de Domínio Sobre a Física Exata em Ponto Fixo}
 
-A mesma disciplina epistêmica governa fluxos ecológicos e culinários. Sob o capô, a Camada~1b e a Camada~3
+A mesma disciplina epistêmica governa fluxos ecológicos e culinários. Sob o capô, \texttt{SimL2} e a Camada~3
 mantêm registradores SI determinísticos exatos em ponto fixo: \texttt{SoilCellRegisters::moisture\_vwc\_bp}
 rastreia o teor volumétrico de água em pontos-base ($0\text{--}10.000\,\text{bp}$), e
 \texttt{ThermalVesselRegisters::core\_temp\_mk} rastreia a temperatura do caldo em milikelvin
@@ -359,7 +359,7 @@ guardião.
 
 \subsection{O Freio Somático de Aceleração Temporal (\texttt{10x} $\to$ \texttt{1x}) e Tetos Acústicos de Borda}
 
-Durante o planejamento por gêmeo digital no Oasis (\texttt{Camada 1b}) e no \texttt{col-sim}, guardiões
+Durante o planejamento por gêmeo digital no Oasis (\texttt{L1 + SimL2}) e no \texttt{col-sim}, guardiões
 frequentemente acionam multiplicadores de aceleração temporal (\texttt{2x}, \texttt{5x}, \texttt{10x})
 para observar fechamento de dossel ao longo de semanas, cura termofílica do composto ou autonomia de
 baterias no inverno seco. O tempo acelerado abriga um perigo somático sutil: sob um multiplicador
@@ -875,14 +875,64 @@ static_assert(sizeof(L3SurplusOffer) == 32, "L3SurplusOffer deve ter 32 bytes.")
 } // namespace collective::l3
 \end{lstlisting}
 
+\subsection{Barreiras Contra Coerção para \emph{Wellcraft}/\emph{Olho Interior} (\emph{Inner Eye}), \emph{Alegria de Criar} (\emph{Joy of Creating}) e Partida \emph{Passarela} (\emph{Waystation})}
+\label{subsec:non-coercion-firewalls-v36}
+
+A Versão~3.6 codifica três barreiras adicionais de agência humana na fronteira entre as Camadas~4, 5 e~6
+por meio de contratos SHACL de mundo fechado \texttt{@vocab: null} em \texttt{core/6\_intent/shacl/},
+garantindo que saúde preventiva, prática artística e saída da comunidade jamais possam ser convertidas em
+armas de coerção comportamental:
+
+\begin{enumerate}
+  \item \textbf{Firewall Rígido Somente-Leitura Acima de \emph{Wellcraft} $\to$ \emph{Olho Interior} (\emph{Inner Eye}) (\texttt{shacl\_chi\_wellcraft\_v36}):}
+  \emph{Wellcraft} (\texttt{/l6/chi/wellcraft}) articula literacia baseada em níveis de evidência
+  \texttt{Iota} ($N \ge 3$ ensaios replicados, \texttt{hazardousPseudoscienceBlocked == true}),
+  coordenação nutricional \texttt{Gamma} e prática corpo-mente \texttt{Lambda} como o arcabouço
+  socialmente enraizado acima do módulo somente-leitura \emph{Olho Interior} (\emph{Inner Eye}) de
+  \texttt{Tau}. Por invariante arquitetural estrito, \texttt{col-execd} JAMAIS DEVE ler diários pessoais
+  de \emph{Inner Eye} nem converter reflexões de bem-estar de \emph{Wellcraft} em diretivas vinculantes
+  de fila de tarefas (\texttt{innerEyeReadOnlyFramework\-SourceVerified == true},
+  \texttt{innerEyeWriteBackToLower\-LayersForbidden == true}, zero escrita de retorno para as
+  Camadas~3--5, \texttt{domesticCareTokenMinting == 0} e
+  \texttt{voluntarySelfShaped\-CommitmentsOnly == true}). Registros pessoais permanecem exclusivamente
+  em uma unidade de bolso \texttt{R0} (\texttt{localFirstR0PocketDrive\-CustodyVerified == true},
+  \texttt{smartphonePermanentStorageForbidden == true}, \texttt{cloudWearableTelemetryBytes == 0}),
+  enquanto a coordenação nutricional em \texttt{Gamma} opera estritamente sobre agregados anônimos de
+  coorte $k \ge 5$ (\texttt{gammaBlindedNutritionKAnonymityMin >= 5},
+  \texttt{gammaPersonalHealthProfile\-LeakBytes == 0}, banindo constrangimento calórico e cobrança por
+  sequências diárias).
+  \item \textbf{\emph{Alegria de Criar} (\emph{Joy of Creating}) --- Não Coerção com Zero Pontuação (\texttt{shacl\_lambda\_joy\_of\_creating\_v36}):}
+  A prática criativa acompanhada em música, ofícios e artes de ateliê (\texttt{/l6/lambda/joy-of-creating})
+  executa estritamente offline em modo local (\texttt{offlineLocalPlaybackRequired == true}) com zero
+  vigilância, zero pontuação e zero placares (\texttt{cloudTelemetryAndTrackingBanned == true},
+  \texttt{viewerWatchHistoryZeroRetention == true}, \texttt{engagementAndScoringMetricsBanned == true},
+  \texttt{followerAndViewCountersBanned == true}, \texttt{streaksAndCompletionBadgesBanned == true},
+  \texttt{reputationFarmingFrom\-CreationBanned == true}, \texttt{companionTelemetryUploadBytes == 0}).
+  Um modo optativo local MIDI/companheiro (\texttt{optInLocalMidiAndCompanionEnabled == true}) acolhe
+  explicitamente a divergência criativa intencional sem atribuição de nota
+  (\texttt{intentionalDivergenceWelcomeNoScore == true}), protege rascunhos privados não compartilhados
+  \texttt{R0} com exclusão sem rastros e preserva separação em relação às credenciais \texttt{Kappa}.
+  \item \textbf{Saga de Partida Voluntária Limpa \emph{Passarela} (\emph{Waystation}) (\texttt{shacl\_tau\_waystation\_v35}):}
+  A liberdade de associação exige uma rampa de saída tão limpamente engenheirada quanto o ingresso.
+  \emph{Passarela} (\emph{Waystation}, \texttt{/l6/tau/waystation}) separa explicitamente a
+  \textbf{Partida} voluntária (\texttt{CLEAN\_DEPARTURE}) do \textbf{Equilíbrio Dormente}
+  (\texttt{ENTER\_DORMANCY}) em \texttt{col:transitionType}: uma saga de partida limpa aciona liberação
+  não comprometida de liquidez de saída antisseita de $\ge 1.500\,\mathrm{bp}$
+  (\texttt{antiCultExitLiquidityBp >= 1500}, \texttt{internalRentBcc == 0}), impõe rotação unilateral
+  de chaves em $\le 48\,\mathrm{h}$ via \texttt{col-kmsd} (\texttt{keyRolloverMaxHours}) e executa
+  revisão de risco migratório/trabalhista em \emph{Epsilon} (\texttt{epsilonImmigrationAssessmentCleared})
+  persistindo estritamente \textbf{zero bytes brutos} de documentos migratórios
+  (\texttt{rawImmigrationDocsPersistedBytes == 0}).
+\end{enumerate}
+
 Ao unir tração voluntária ofuscada por DID, bloqueio qualitativo de 1 a 5 de sensação, escudos
 somáticos de descanso, tetos acústicos escalares de borda, transbordamento policêntrico de cuidado no
-Anel~1, as quatro leis de escalonamento de tecnologia calma, a Libertação Zero-Stat e a absorção
-assíncrona de desvios de fim de semana, a Camada~4 prova que orquestração determinística de grau
-industrial e convivialidade humana tranquila não são opostas. Ao contrário, é precisamente porque a
-máquina rastreia cada miligrama, microjoule e precondição deterministicamente em segundo plano que o
-guardião humano fica livre para habitar o primeiro plano em paz. Estabelecidos os invariantes voltados ao
-ser humano na Camada~4, o Capítulo~\ref{ch:oasis-council} volta-se para o canário vivo Oasis
-(\texttt{Camada 1b}) \textit{software-in-the-loop} no Lote~402---auditando tanto seus seis avanços de
-engenharia em funcionamento quanto os sete tetos de tempo de execução almejados para a evolução da próxima
-etapa.
+Anel~1, as quatro leis de escalonamento de tecnologia calma, a Libertação Zero-Stat, a absorção
+assíncrona de desvios de fim de semana e as barreiras contra coerção de \emph{Wellcraft}/\emph{Inner Eye},
+\emph{Joy of Creating} e \emph{Passarela} (\emph{Waystation}), a Camada~4 prova que orquestração
+determinística de grau industrial e convivialidade humana tranquila não são opostas. Ao contrário, é
+precisamente porque a máquina rastreia cada miligrama, microjoule e precondição deterministicamente em
+segundo plano que o guardião humano fica livre para habitar o primeiro plano em paz. Estabelecidos os
+invariantes voltados ao ser humano na Camada~4, o Capítulo~\ref{ch:oasis-council} volta-se para o canário
+vivo Oasis (\texttt{L1 + SimL2}) \textit{software-in-the-loop} no Lote~402---auditando seus avanços de
+engenharia em funcionamento, os Sete Tetos de Tempo de Execução e a estabilização transversal \texttt{v3.6}.

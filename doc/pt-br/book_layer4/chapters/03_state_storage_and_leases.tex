@@ -51,7 +51,7 @@ priorização termodinâmica da sobrevivência:
         Via Rápida na Camada~2 e compilação de precedentes por Diff Semântico em Via Lenta.
 \item \textbf{A Fila Constitucional de Prioridades em Cinco Níveis e Descarte por SoC:}
         Impor precedência estrita de sobrevivência ecológica e humana
-        ($F_{\mathrm{eco}} \succ B_{\mathrm{baseline}} \succ \mathrm{AjudaMútua} \succ \mathrm{Discricionário} \succ \mathrm{Exportação}$)
+        ($F_{\mathrm{eco}} \succ B_{\mathrm{baseline}} \succ \text{Ajuda Mútua} \succ \text{Discricionário} \succ \text{Exportação}$)
         por meio de curvas de histerese com gatilho de Schmitt para o orçamento de
         combustível e corte em um único tique das exportações de Nível~5.
 \item \textbf{Controle de Admissão com Horizonte Antecipado:} Verificar perfis térmicos e
@@ -351,6 +351,89 @@ temporais de segurança \parencite{kulkarni2014logical,kleppmann2017designing}:
         restabelecimento de partições.
 \end{itemize}
 
+\subsection{Mutexes de Quarentena de Vasos por Proveniência e Listas de Bloqueio de Síntese (\emph{Chembench})}
+\label{subsec:ch3-chembench-quarantine}
+
+A ordenação lexicográfica previne interbloqueios por espera circular entre lotes concorrentes,
+porém a segurança física em laboratórios comunitários multiúso exige um segundo invariante
+ortogonal dentro de \texttt{ResourceClass::PHYSICAL\_STATION}: a \textbf{quarentena
+irreversível por proveniência}. Sob o contrato \emph{Chembench} da Versão~3.6
+(\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld} \parencite{w3c2020jsonld}), um campus
+cooperativo frequentemente abriga bancadas clínicas e de botica (\texttt{Chi}), cozinhas
+culinárias (\texttt{Gamma}), linhas industriais de corrosão química e biorresinas
+(\texttt{Alpha}) e bancadas de pirólise ou recuperação de solventes (\texttt{Mu}). Compartilhar
+um condensador de vidro, um coletor de tubulação ou um vaso de reação em aço inoxidável entre
+fluxos industriais e consumíveis cria risco toxicológico inaceitável mesmo que o vaso passe por
+autoclave entre bateladas.
+
+Para impor isolamento físico rígido sem adivinhações em tempo de execução, toda estação ou
+vaso registrado em \texttt{ResourceClass::PHYSICAL\_STATION} carrega uma máscara de bits
+imutável de proveniência na Camada~3 (\texttt{StationProvenanceMask}) fixada no
+comissionamento e propagada através do \texttt{col-storaged}. Sempre que o \texttt{col-execd}
+avalia uma requisição de concessão para um fluxo clínico (\texttt{Chi}) ou culinário
+(\texttt{Gamma}), a Camada~3 verifica o invariante de \textbf{Mutex de Quarentena de Vaso}
+(\texttt{industrialVsClinical\-VesselCrossContaminationBanned}): qualquer equipamento,
+vidraria ou tubulação que porte bits de proveniência industrial (\texttt{Alpha}) ou de
+resíduo/salvamento (\texttt{Mu}) provoca recusa determinística da concessão antes da atuação.
+Simultaneamente, antes da aquisição de concessão, o Verificador de Regras de Projeto SHACL em
+mundo fechado e o portão pré-voo compilado em BPMN impõem listas rígidas de bloqueio de
+síntese, recusando qualquer receita que toque armas químicas de uso duplo ou explosivos
+(\texttt{dualUseChemical\-WeaponsAndExplosivesBanned}), \texttt{PFAS} e fluorocarbonetos
+halogenados, dissulfeto de carbono ($\mathrm{CS}_2$;
+\texttt{pfasHalogenatedAnd\-Cs2ViscoseBanned}), cromo hexavalente ou corantes azo e de metais
+pesados (\texttt{Nu}, limitados estritamente a $0\,\mathrm{mg}$), ao lado da proibição de
+colocalização química perigosa em área residencial
+(\texttt{residentialHazardous\-ChemistryColocationBanned}), travas mínimas de dupla de
+guardiões (\texttt{hazardousLabBuddyMinStewards} $\ge 2$), recuperação de solventes em circuito
+fechado ($\ge 9{.}000\,\mathrm{bp}$) e zero efluente químico não tratado ($0\,\mu\mathrm{g}$).
+
+\begin{lstlisting}[language=C++,caption={Mutex determinístico de quarentena de vaso em \texttt{PHYSICAL\_STATION} e guarda pré-voo de lista de bloqueio de síntese do \emph{Chembench} (zero ponto flutuante).},label={lst:ch3-chembench-quarantine}]
+enum StationProvenanceBits : uint32_t {
+    PROV_NONE             = 0x00U,
+    PROV_CLINICAL_CHI     = 0x01U, // Vasos clinicos e de botica (Chi)
+    PROV_CULINARY_GAMMA   = 0x02U, // Vasos alimenticios de cozinha e caldo (Gamma)
+    PROV_INDUSTRIAL_ALPHA = 0x04U, // Corrosivos, biorresinas e reagentes industriais (Alpha)
+    PROV_PYROLYSIS_MU     = 0x08U  // Pirolise de residuos e recuperacao de solventes (Mu)
+};
+
+struct alignas(8) ChembenchPreFlightLeaseCheckV36 {
+    uint32_t station_provenance_mask{0U};
+    uint32_t requested_domain_bit{0U};
+    int32_t  solvent_recovery_bp{0};             // Deve ser >= 9000 bp (90,00%)
+    int32_t  heavy_metal_azo_dye_mg{0};          // Deve ser == 0 mg
+    int32_t  untreated_effluent_ug{0};           // Deve ser == 0 ug
+    uint16_t active_lab_stewards{0U};            // Deve ser >= 2 para bancadas perigosas
+    bool     touches_dual_use_or_explosive{false};
+    bool     touches_pfas_cr6_or_cs2{false};
+    bool     residential_colocation{false};
+};
+
+[[nodiscard]] constexpr bool IsChembenchStationLeasePermitted(
+    const ChembenchPreFlightLeaseCheckV36& req) noexcept {
+    // Listas rigidas de bloqueio de sintese e proibicao de colocalizacao residencial
+    if (req.touches_dual_use_or_explosive || req.touches_pfas_cr6_or_cs2 ||
+        req.residential_colocation || req.heavy_metal_azo_dye_mg != 0 ||
+        req.untreated_effluent_ug != 0 || req.solvent_recovery_bp < 9000 ||
+        req.active_lab_stewards < 2U) {
+        return false;
+    }
+    // Quarentena rigida por proveniencia: Chi/Gamma estritamente isolados de Alpha/Mu
+    const bool wants_consumable =
+        (req.requested_domain_bit & (PROV_CLINICAL_CHI | PROV_CULINARY_GAMMA)) != 0U;
+    const bool station_has_industrial =
+        (req.station_provenance_mask & (PROV_INDUSTRIAL_ALPHA | PROV_PYROLYSIS_MU)) != 0U;
+    if (wants_consumable && station_has_industrial) {
+        return false; // industrialVsClinicalVesselCrossContaminationBanned
+    }
+    return true;
+}
+\end{lstlisting}
+
+A Listagem~\ref{lst:ch3-chembench-quarantine} garante que a quarentena de vasos seja imposta na
+mesma fronteira determinística de transação RocksDB que a aquisição lexicográfica de travas:
+uma bifurcação mal configurada ou um operador apressado jamais consegue agendar uma tintura
+clínica ou lote de caldo em vidraria industrial reaproveitada.
+
 \section{Concessões de Fronteira do Hipervisor de Nó Envolvente e Jurisprudência de Duas Velocidades (\texttt{CCI-4}, \texttt{D5}, \texttt{D6})}
 \label{sec:ch3-enveloping-hypervisor}
 
@@ -525,6 +608,107 @@ fronteira física por meio da \textbf{Jurisprudência de Duas Velocidades} (\tex
         preempção BPMN na Camada~4---garantindo que a comunidade \textit{nunca vote no mesmo
         conflito duas vezes}.
 \end{enumerate}
+
+\subsection{Travas de Segurança de Fechaduras (\texttt{Zeta}) e Agendamento Multi-Suítes (\texttt{Xi} \emph{Atrium})}
+\label{subsec:ch3-zeta-xi-interlocks}
+
+Dois contratos SHACL concretos da Versão~3.6 refinam como \texttt{EnvelopingBoundaryLeaseV50}
+e as máquinas de estados de segurança da Camada~2 governam limiares físicos dentro de
+edificações residenciais e cooperativas sem converter o zelo digital em cativeiro doméstico ou
+vigilância:
+
+\begin{enumerate}
+\item \textbf{Predicado de Segurança \texttt{FAIL\_OPEN} das Fechaduras de \texttt{Zeta} (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}):}
+        Primeiro, a trava física de latão de repouso em um umbral de santuário é estritamente um
+        \textbf{corte de infraestrutura digital---nunca uma fechadura física de porta}
+        (\texttt{r0BrassLatchIs\-DigitalInfraCutOffOnly == true}), seccionando rádios e
+        automação externa enquanto preserva saída mecânica sem esforço. Segundo, toda máquina
+        de estados eletromecânica de fechadura na Camada~2 referenciada por um fluxo adota
+        incondicionalmente o padrão \textbf{abrir na falha} (\emph{fail-open}) em caso de
+        queda de energia (\texttt{r0PowerFailurePolicy == "FAIL\_OPEN"}), e
+        \texttt{r0AutoLockSuppressed\-OnThresholdViolation == true} garante que exceder um
+        limiar acústico, térmico ou de ocupação jamais aprisione ocupantes em ambiente
+        interno \parencite{iec61508}. Qualquer transição BPMN ou atualização de concessão de
+        fronteira que solicite \texttt{FAIL\_LOCKED\_WITH\_ALT\_EGRESS} falha tanto na
+        verificação em tempo de compilação (\texttt{col-bpmnc}) quanto em tempo de execução
+        (\texttt{col-execd}), a menos que o gêmeo assinado da Camada~2 porte
+        \texttt{r0IndependentMechanical\-AltEgressVerified == true}. Além disso, fluxos de
+        higienização roteados através de espaços compartilhados \texttt{R1} visam
+        estritamente patógenos e toxinas (\texttt{sanitationScopePathogens\-AndToxinsOnly ==
+        true}), banindo policiamento automatizado de arrumação
+        (\texttt{tidinessPolicingBanned == true}) e monitores ostensivos fragmentados de
+        porta.
+
+\item \textbf{Agendamento de Fronteira Multi-Suítes \emph{Atrium} em \texttt{Xi} (\texttt{shacl\_xi\_atrium\_v36}):}
+        Em habitação cooperativa multirresidente, \texttt{EnvelopingBoundaryLeaseV50} agenda
+        moradias agrupadas \emph{Atrium} dispostas como $4\text{--}6$ suítes privadas
+        equilibradas \texttt{R0} para $1\text{--}2$ pessoas (\texttt{r0SuitesPerClusterCount}
+        $\in [4,6]$, \texttt{maxAdultsPerR0Suite} $\in [1,2]$, com co-leito infantil
+        permitido) orbitando um espaço comum compartilhado \texttt{R1} de estar, jantar e
+        pequena cozinha ($\ge 36\,\mathrm{m}^2$) e \textbf{$\ge 2$ banheiros completos}
+        (\texttt{fullBathroomsPerClusterCount} $\ge 2$, limitando a carga sanitária a
+        $\le 3$ adultos por banheiro completo para uma razão doméstica sem fila). Toda suíte
+        \texttt{R0} exige acesso direto ao corredor ($\ge 12\,\mathrm{m}^2$ de interior
+        privado) e uma \textbf{sacada ou varanda privada obrigatória}
+        (\texttt{r0PrivateOutdoor\-ThresholdRequired == true},
+        \texttt{minR0BalconyOrPorchAreaM2} $\ge 2\,\mathrm{m}^2$), isolada do espaço comum
+        \texttt{R1} por um amortecedor acústico de divisória de
+        \texttt{r1ToR0AcousticBufferStcCb} $\ge 480\,\mathrm{cB}$ ($48{,}0\,\mathrm{dB}$ STC)
+        \parencite{habraken1972supports}. Crucialmente,
+        \texttt{track2InteriorInfill\-TelemetryEnabled} é fixado em \texttt{false}: o Nó
+        Envolvente agenda utilidades, ventilação e tetos acústicos pelo perímetro
+        compartilhado \texttt{R1}, permanecendo cego à vida interior das suítes \texttt{R0}
+        (zero telemetria interior).
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Predicado de segurança \texttt{FAIL\_OPEN} em compilação/execução para fechaduras de \texttt{Zeta} e validador de envelope \emph{Atrium} em \texttt{Xi}.},label={lst:ch3-zeta-xi-guards}]
+enum class DoorPowerFailurePolicy : uint8_t {
+    FAIL_OPEN                   = 0, // Padrao seguro incondicional na falta de energia
+    FAIL_LOCKED_WITH_ALT_EGRESS = 1  // Permitido SOMENTE com saida secundaria auditada
+};
+
+struct alignas(8) ZetaDoorStrikeTransitionV36 {
+    DoorPowerFailurePolicy requested_policy{DoorPowerFailurePolicy::FAIL_OPEN};
+    bool brass_latch_is_infra_cutoff_only{true};
+    bool auto_lock_suppressed_on_violation{true};
+    bool independent_mechanical_alt_egress_verified{false};
+};
+
+[[nodiscard]] constexpr bool IsZetaDoorStrikeTransitionSafe(
+    const ZetaDoorStrikeTransitionV36& tx) noexcept {
+    if (!tx.brass_latch_is_infra_cutoff_only || !tx.auto_lock_suppressed_on_violation) {
+        return false;
+    }
+    if (tx.requested_policy == DoorPowerFailurePolicy::FAIL_LOCKED_WITH_ALT_EGRESS &&
+        !tx.independent_mechanical_alt_egress_verified) {
+        return false; // Veto rigido em compilacao e execucao sem saida alt. verificada
+    }
+    return true;
+}
+
+struct alignas(8) AtriumClusterEnvelopeSpecV36 {
+    int32_t r0_suites_count{5};                  // Limitado a [4, 6]
+    int32_t max_adults_per_suite{2};             // Limitado a [1, 2] (+ co-leito infantil)
+    int32_t min_r0_balcony_or_porch_m2{2};       // Limiar externo privado obrigatorio >= 2 m^2
+    int32_t r1_shared_commons_m2{40};            // Estar/jantar/cozinha compartilhada >= 36 m^2
+    int32_t full_bathrooms_count{2};             // Obrigatorio >= 2 banheiros completos (sem fila)
+    int32_t max_adults_per_full_bath{3};         // Limitado a <= 3 adultos por banheiro completo
+    int32_t r1_to_r0_acoustic_buffer_cb{480};    // >= 480 cB (48,0 dB STC)
+    bool    track2_interior_infill_telemetry{false}; // Deve permanecer false (cegueira R0)
+};
+
+[[nodiscard]] constexpr bool IsAtriumClusterEnvelopeValid(
+    const AtriumClusterEnvelopeSpecV36& spec) noexcept {
+    return spec.r0_suites_count >= 4 && spec.r0_suites_count <= 6 &&
+           spec.max_adults_per_suite >= 1 && spec.max_adults_per_suite <= 2 &&
+           spec.min_r0_balcony_or_porch_m2 >= 2 &&
+           spec.r1_shared_commons_m2 >= 36 &&
+           spec.full_bathrooms_count >= 2 &&
+           spec.max_adults_per_full_bath >= 1 && spec.max_adults_per_full_bath <= 3 &&
+           spec.r1_to_r0_acoustic_buffer_cb >= 480 &&
+           !spec.track2_interior_infill_telemetry;
+}
+\end{lstlisting}
 
 \section{A Fila Constitucional de Prioridades em Cinco Níveis e Descarte de Exergia}
 \label{sec:ch3-priority-queue}

@@ -1,0 +1,284 @@
+\chapter{Onda G: Justiça Restaurativa, Imunidade Adversarial e Desacoplamento do Legado}
+\label{ch:wave-g}
+
+\epigraph{Uma comunidade preserva a voz não coercitiva apenas quando a saída permanece sem perdas e sem punição; e uma arquitetura conquista confiança somente quando limita seu próprio raio de impacto e declara com honestidade o que o software não pode curar.}{--- Carta Arquitetural da Coletividade, Síntese Cascadia (segundo \textcite{hirschman1970,zehr1990})}
+
+Os Capítulos~9 a~14 percorreram a fabricação material, a exergia do lar, o cuidado e a aprendizagem, o manejo regenerativo da terra, a epistemologia cívica e a defesa clínica e ecológica aguda ao longo das primeiras seis das sete ondas horizontais metabólicas (\textbf{Ondas~A--G}). Ainda assim, uma federação capaz de cultivar grãos, operar microgrids e manipular insulina estéril pode ruir por dentro se conflitos interpessoais apodrecerem em policiamento punitivo, se nós comprometidos propagarem intimações judiciais ou telemetria adulterada entre biorregiões, ou se a dependência transitória de mercados extrativos jamais alcançar uma rampa de saída engenheirada \parencite{hirschman1970,zehr1990,scott1998}.
+
+Com a \textbf{Onda~G}---composta pelo \textbf{Cenário \texttt{Psi}} (Lareira da Paz em \textit{Air-Gap}, Fissão Determinística Sem Culpa e Corredores Sem Bloqueio \emph{Via de Paz} [\emph{Peaceway}]), pelo \textbf{Cenário \texttt{Rho}} (Imunidade Contínua \textit{Red-Team}, Contenção de Falhas Zero-Contágio e Redução Realista de Danos em Dois Eixos \texttt{v3.6}) e pelo \textbf{Cenário \texttt{Omega}} (Índice de Dependência Externa $D(t)$, Continuidade de Saída \emph{Passarela} [\emph{Waystation}] / \emph{Via de Paz} [\emph{Peaceway}] e Desacoplamento Terminal de \texttt{l6\_l7.sock})---a \textbf{Versão Ratificada~3.6 (Linha de Base Zero-Float de Mundo Fechado)} completa todos os \textbf{25/25 Cenários Soberanos} ao longo das \textbf{Ondas~A--G} (sete ondas horizontais) e todos os \textbf{12/12 Biomas Humanos $\times$ Naturais} (\texttt{BIOME-01}..\texttt{BIOME-12}, com \texttt{BIOME-12} estritamente protegido sob \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=1.5cm and 2.1cm,
+    box/.style={rectangle, rounded corners=3pt, draw=black!75, thick, fill=gray!8, text width=4.0cm, align=center, font=\footnotesize, minimum height=1.35cm},
+    shield/.style={rectangle, rounded corners=3pt, draw=red!75!black, very thick, fill=red!6, text width=4.1cm, align=center, font=\footnotesize\bfseries, minimum height=1.35cm},
+    horz/.style={rectangle, rounded corners=3pt, draw=blue!75!black, very thick, fill=blue!6, text width=4.1cm, align=center, font=\footnotesize\bfseries, minimum height=1.35cm},
+    flow/.style={-{Stealth[length=2.4mm]}, thick, draw=black!75},
+    guard/.style={-{Stealth[length=2.4mm]}, thick, dashed, draw=blue!70!black}
+]
+    \node[box] (psi) {\textbf{Cenário \texttt{Psi}}\\Lareira da Paz ($0\,\mathrm{B}$), Fissão Sem Culpa\\ \& Não-Bloqueio \emph{Via de Paz}};
+    \node[shield, right=2.1cm of psi] (rho) {\textbf{Cenário \texttt{Rho}}\\Álgebra Zero-Contágio, 7+2 Vetores\\ \& Dois Eixos ($8831 / 1169\,\mathrm{bp}$)};
+    \node[horz, right=2.1cm of rho] (omega) {\textbf{Cenário \texttt{Omega}}\\ $D(t) \le 200\,\mathrm{bp}$, Saída \emph{Passarela}\\ \& Desvínculo \texttt{l6\_l7.sock}};
+
+    \draw[flow] (rho) -- node[above, font=\scriptsize, align=center] {Limites Anti-Autoimunes\\ \& \texttt{VLAN 40}} (psi);
+    \draw[flow] (psi) to[bend right=18] node[below, font=\scriptsize, align=center] {Divisão Limpa \texttt{BCC}/Lote \& Corredores Sem Bloqueio \emph{Via de Paz} \texttt{R3--R6}} (omega);
+    \draw[guard] (rho) -- node[above, font=\scriptsize, text=blue!70!black, align=center] {Failover $\le 60\,\mathrm{s}$\\ \& Canário $256\,\mathrm{MiB}$} (omega);
+    \draw[guard] (omega.south) to[bend left=22] node[below, font=\scriptsize, text=blue!70!black, align=center] {Faróis Planetários $\ge 500\,\mathrm{bp}$ (\texttt{R5--R6} BPVP) \& \texttt{Kits Semente}} (psi.south);
+\end{tikzpicture}%
+}
+\caption{Topologia da Onda G de justiça restaurativa, imunidade adversarial e desacoplamento do legado (\texttt{v3.6}). Setas contínuas mostram fissão restaurativa, corredores sem bloqueio e limites anti-autoimunes; setas tracejadas azuis denotam failover Zero-Contágio, portão canário \texttt{L1 + SimL2} e faróis BPVP em \texttt{R5--R6}.}
+\label{fig:wave-g-topology}
+\end{figure}
+
+% ==========================================================================
+\section{Cenário \texttt{Psi}: Lareira da Paz em \textit{Air-Gap}, Fissão Sem Culpa e Corredores \emph{Via de Paz}}
+\label{sec:scn-psi}
+
+Toda comunidade humana atravessa feridas interpessoais, atritos de fronteira e divergências irreconciliáveis de visão. Sistemas jurídicos estatais escalam disputas de vizinhança para litígios adversariais ou policiamento armado, ao passo que seitas comunitárias transformam ``sessões de autocrítica'', listas negras permanentes de crédito social, bloqueios de recursos e destituição na saída em armas punitivas \parencite{zehr1990,hirschman1970,scott1998}. O Cenário \texttt{Psi} (\texttt{SCN-PSI-MEDIATION}) orquestra a logística da justiça restaurativa em torno de uma \textbf{Lareira da Paz em \textit{Air-Gap}} constitucionalmente não monitorada---em alinhamento com os \textbf{\texttt{CEJUSC}s e Núcleos de Justiça Restaurativa de São Paulo (\texttt{TJSP} / \texttt{Resolução CNJ nº 225/2016})}, a \textbf{\texttt{Lei de Mediação (Lei 13.140/2015)}} e a \textbf{\texttt{Lei de Arbitragem (Lei 9.307/1996)}}---, garante \textbf{Fissão Determinística Sem Culpa} sem perdas e estende a mediação não coercitiva entre nós pelos Anéis \texttt{R3--R6} por meio da \textbf{\emph{Via de Paz} (\emph{Peaceway})}.
+
+\subsection{A Lareira da Paz em \textit{Air-Gap}, Investigação de Causa Raiz e Desvio Safe-Harbor}
+\label{subsec:psi-peace-hearth}
+
+Quando guardiões iniciam uma mediação transformativa \parencite{zehr1990}, o \texttt{col-execd} prepara fisicamente a Lareira da Paz (aquecendo pisos hidrônicos via \texttt{Beta}, preparando chá de ervas via \texttt{Gamma}/\texttt{Eta} e reservando cuidado infantil via \texttt{Delta}) e então impõe \textbf{Inexistência Estrutural de Dados} absoluta: a sala contém zero microfones, zero câmeras e zero pontos de rede, e as Camadas~3 e~4 armazenam \textbf{\texttt{0 bytes}} de depoimentos, relatos de queixa, áudio ou transcrições comportamentais (\texttt{recorded\_testimony\_bytes == 0}).
+
+A abertura da sessão e o selamento voluntário de restituição ocorrem exclusivamente na fronteira física por meio de um \textbf{Toque Multiassinatura NFC 3-de-3 \texttt{ATECC608A}} concluído dentro de uma janela de $60000\,\mathrm{ms}$ por ambos os participantes e por uma facilitadora rotativa aceita mutuamente \parencite{microchip_atecc608a}. A Camada~4 jamais descobre \emph{por que} dois vizinhos discordaram; ela recebe através de \texttt{l4\_l5.sock} apenas resultados estruturais de execução codificados em um \texttt{Treaty\_CID} assinado:
+\begin{itemize}
+    \item \textbf{Chamados Transformativos de Causa Raiz \& Compilação de Precedentes por Diferença Semântica no Caminho Lento:} Reconhecendo que conflitos interpessoais frequentemente mascaram atritos materiais ou de fronteira (uma bomba de calor barulhenta, vapores de solda sem exaustão ou fadiga de turno não reconhecida), os facilitadores emitem intenções anônimas de remediação sistêmica diretamente ao Cenário \texttt{Alpha} (fabricação de atenuador acústico), Cenário \texttt{Sigma} (reequilíbrio de escala) ou Cenário \texttt{Kappa} (esclarecimento de política). Além disso, sob a \textbf{Jurisprudência em Duas Velocidades} (\texttt{D6}, \texttt{CCI-4}), qualquer resolução estrutural de fronteira alcançada na Lareira da Paz é elevada pelo \texttt{col-commonsd} a um \textbf{Cartão de Diferença Semântica no Caminho Lento na Camada~6} e ratificada pela assembleia $V_i(t) = 1 + R_i(t)$ do Nó Envolvente, compilando diretamente de volta para baixo ($\mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) em predicados permanentes de guarda BPMN na Camada~4 e limites \texttt{EnvelopingBoundaryLeaseV50} para que ninguém jamais precise mediar ou votar sobre o mesmo conflito duas vezes.
+    \item \textbf{Legitimidade Ecológica:} Guardiões da bacia designados podem invocar o Cenário \texttt{Psi} em nome de comuns não humanos de $F_{\mathrm{eco}}$ (matas ciliares, nascentes, Árvores-Mãe) quando derivas operacionais ameaçam linhas de base ecológicas.
+    \item \textbf{Desvio Safe-Harbor com Prioridade à Sobrevivente (\texttt{Lei Maria da Penha < 500 ms}):} Em casos de violência doméstica aguda, risco à integridade ou intimidação, a mediação jamais é imposta; um \texttt{SafeHarborBypass} unilateral e imediato (ancorado no espírito protetivo de urgência da \textbf{Lei Maria da Penha (\texttt{Lei Federal 11.340/2006})}) refaz em $< 500\,\mathrm{ms}$ as chaves das fechaduras da suíte (preservando as garantias \texttt{Zeta} de saída \texttt{FAIL\_OPEN}), aloca moradia de santuário confidencial do Cenário \texttt{Zeta} e instala separação topológica não estigmatizante de agendas e zonas \texttt{No-Transit} nos Cenários \texttt{Beta} e \texttt{Epsilon} sem acionamentos policiais carcerários automatizados (\texttt{outbound\_carceral\_police\_calls == 0}, preservando integralmente o direito autônomo da pessoa protegida de buscar a rede pública de proteção quando desejar), respaldado externamente por convenções de arbitragem e mediação pré-assinadas sob a \textbf{\texttt{Lei 9.307/1996}} e a \textbf{\texttt{Lei 13.140/2015}}.
+\end{itemize}
+
+\subsection{Fissão Determinística Sem Culpa e Protocolos de Não-Bloqueio \emph{Via de Paz} (\texttt{R3--R6})}
+\label{subsec:psi-peaceway}
+
+Seguindo a percepção de Albert O.~Hirschman de que a \emph{Voz} legítima exige um direito credível e não ruinoso de \emph{Saída} \parencite{hirschman1970}, o Cenário \texttt{Psi} implementa a \textbf{Fissão Determinística Sem Culpa} sempre que um indivíduo, lar ou subagrupamento decide partir ou bifurcar em um nó independente:
+\begin{enumerate}
+    \item \textbf{Imunidade Pessoal $R_0$ de $10.000\,\mathrm{bp}$:} Todos os pertences pessoais, ferramentas, relíquias familiares e arquivos epistêmicos privados em $R_0$ permanecem $100\%$ intactos com imposto de saída ou ônus igual a zero.
+    \item \textbf{Partilha Exata \textit{Pro-Rata} de Estoque L3 \& \texttt{BCC}:} O \texttt{col-execd} computa uma partição inteira \textit{pro-rata} dos estoques divisíveis da despensa em $R_1/R_2$, lotes de sementes e saldos de crédito mútuo em canais \texttt{BCC} (\texttt{exit\_haircut\_penalty\_bp == 0}), enquanto estruturas indivisíveis de \emph{Suporte} sob \texttt{TTC} (\texttt{Xi}) permanecem no fundo fundiário perpétuo à medida que quotas-partes de capital cooperativo integralizado liquidam-se limpidamente segundo o estatuto sob a \texttt{Lei 5.764/1971}.
+    \item \textbf{Desmobilização de Compromissos Sazonais de Colheita:} Fluxos sazonais ativos (por exemplo, uma safra de outono de grãos ou manejo de madeira em \texttt{Gamma}/\texttt{Eta}) emitem comprovantes determinísticos de entrega \textit{pro-rata} com vencimento na conclusão da colheita para que nem quem fica nem quem parte sofra abismos metabólicos súbitos.
+\end{enumerate}
+
+Em escalas biorregionais e transfronteiriças (\texttt{R3--R6}), a Versão~3.6 estende a mediação intranó através da \textbf{\emph{Via de Paz} (\emph{Peaceway})} (\texttt{/l6/psi/peaceway}, \texttt{shacl\_psi\_peaceway\_v36.jsonld} \parencite{w3c2020jsonld}), vinculando três invariantes constitucionais à orquestração interaglomerados:
+\begin{itemize}
+    \item \textbf{Seleção de Mediador VRF de Bacia Independente e Pontuação Zero:} Disputas entre nós sorteiam um facilitador neutro por Função Aleatória Verificável (\texttt{VRF}) estritamente oriundo de uma bacia hidrográfica não relacionada (\texttt{unrelatedWatershed\-MediatorVrfRequired == true}), persistindo estritamente $0\,\mathrm{B}$ de transcrição textual (\texttt{interNodeMediation\-TranscriptBytes == 0}) e impondo zero pontuações digitais punitivas de reputação.
+    \item \textbf{Invariantes de Corredor Humanitário Não-Bloqueante:} O \texttt{col-execd} é constitucionalmente impedido de transformar travas de arrendamento de recursos em coerção entre facções ao longo de \texttt{R3--R6}: \texttt{foodWaterMedicine\-BlockadeBanned == true} proíbe negar transporte essencial de alimentos, água potável ou cadeia fria clínica através de fronteiras em disputa, enquanto comunidades a montante devem preservar \texttt{watershedWeirFloor\-PreservedMinBp >= 8000} ($80\%$ da vazão ecológica natural) independentemente de atritos políticos.
+    \item \textbf{Desacoplamento Pacífico, Solidariedade Anti-SLAPP e Não-Violência:} A \emph{Via de Paz} (\emph{Peaceway}) exige \texttt{gracefulInterNode\-DecouplingPreserved == true}, ativa solidariedade jurídica anti-SLAPP transfronteiriça (\texttt{crossBorderAntiSlapp\-SolidarityActive == true}), recusa lógica de milícia mimética (\texttt{mimeticViolence\-PremiseRejected == true}), proíbe evasão ilícita de sanções (\texttt{sanctionsCompliance\-NoIllicitBypass\-Verified == true}) e marca honestamente \texttt{geopoliticalSiege\-HonestResidualFlag == true} sempre que força militar externa excede a mediação cívica.
+\end{itemize}
+
+\begin{theorem}[Fechamento Restaurativo com Transcrição Zero, Não-Bloqueio e Fissão Sem Culpa Sem Perdas]
+\label{thm:psi-fission}
+Para qualquer sessão de mediação $m$ e qualquer evento de fissão de domicílio ou subnó $f$ particionando o estado do nó $\mathcal{S} \to (\mathcal{S}_{\mathrm{stay}}, \mathcal{S}_{\mathrm{exit}})$:
+{\footnotesize
+\begin{equation}
+|\mathtt{Transcript}(m)|_{\mathrm{L3,L4}} = 0\,\mathrm{bytes}, \quad
+R_0^{\mathrm{post}}(\text{exit}) = R_0^{\mathrm{pre}}(\text{exit}), \quad
+M(\mathcal{S}_{\mathrm{stay}}) + M(\mathcal{S}_{\mathrm{exit}}) = M(\mathcal{S}), \quad
+\mathtt{weir\_floor} \ge 8000\,\mathrm{bp},
+\end{equation}%
+}
+conservando $10.000\,\mathrm{bp}$ do inventário físico em miligramas e a contabilidade \texttt{BCC} de soma zero com \texttt{exit\_penalty\_bp == 0} e \texttt{essential\_blockade\_denied == 1}.
+\end{theorem}
+
+\begin{lstlisting}[caption={Estruturas do Cenário \texttt{Psi} para selamento NFC 3-de-3 da Lareira da Paz, não-bloqueio \emph{Via de Paz} e Fissão Sem Culpa},label={lst:psi-structs}]
+struct alignas(8) PsiPeaceHearthAndPeacewayState {
+    uint32_t nfc_3of3_tap_skew_ms;          // 3 assinaturas ATECC608A em <= 60000 ms
+    uint64_t recorded_testimony_bytes;      // Lareira air-gap & Via de Paz == 0
+    uint32_t outbound_carceral_calls;       // Santuario nao carcerario == 0
+    uint16_t r0_personal_retained_bp;       // Piso inviolavel de saida == 10000 bp
+    uint16_t fission_exit_penalty_bp;       // Invariante saida sem culpa == 0 bp
+    uint16_t watershed_weir_floor_bp;       // Nao-coercao Via de Paz >= 8000 bp
+    uint8_t  food_water_med_blockade_banned;// Trava de corredor essencial == 1
+    uint8_t  vrf_unrelated_mediator_ok;     // Sorteio bacia neutra == 1
+};
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Socket e Progressão de Maturidade}
+\label{subsec:psi-sockets-maturity}
+
+Sobre \texttt{l3\_l4.sock}, o \texttt{col-execd} executa divisões atômicas de estado CRDT para \texttt{NoFaultFission}, emite intenções de manutenção de causa raiz, impõe separação de agendamento \texttt{No-Transit} e protege corredores essenciais da \emph{Via de Paz} (\emph{Peaceway}) contra negação de arrendamentos. Sobre \texttt{l4\_l5.sock}, o \texttt{col-kmsd} valida assinaturas de restituição 3-de-3 \texttt{ATECC608A}, executa sorteios VRF em bacias independentes e mantém convenções arbitrais e restaurativas sob a \texttt{Lei 9.307/1996} e a \texttt{Lei 13.140/2015} (com bypass imediato da \texttt{Lei 11.340/2006}). O Cenário \texttt{Psi} escala de acordos de comunicação não violenta à mesa da cozinha e listas claras de saída entre colegas de casa no Estágio~1A, a facilitadores rotativos de quadra e bancos tranquilos de jardim no Estágio~1B, a Lareiras da Paz dedicadas em \textit{air-gap} alinhadas aos \texttt{CEJUSC}s do \texttt{TJSP} e fórmulas de ressarcimento sob a \texttt{Lei 5.764/1971} no Estágio~2, até conselhos restaurativos de bacia e protocolos federados de não-bloqueio \emph{Via de Paz} em \texttt{R3--R6} no Estágio~3.
+
+% ==========================================================================
+\section{Cenário \texttt{Rho}: Imunidade Adversarial, Álgebra Zero-Contágio e Calibração \textit{Red-Team} \texttt{v3.6}}
+\label{sec:scn-rho}
+
+Qualquer sistema que presuma hardware benevolente e bytecode livre de falhas acaba sucumbindo a inversões de bits, adulteração de sensores, tempestades de impasses ou captura sutil por agentes internos; contudo, arquiteturas de segurança erguidas sobre vigilância ubíqua dos usuários destroem a liberdade mais rápido do que atacantes externos \parencite{saltzer1984end,rose2020zero}. O Cenário \texttt{Rho} (\texttt{SCN-RHO-ADVERSARY}) executa verificação contínua de caos autonômico e \textit{red-team} via \texttt{col-adversaryd} dentro do túnel de vento de simulação \textbf{\texttt{L1 + SimL2}} (\emph{Contínuo de Três Jogos}: \emph{Oasis}, \emph{Horizons: Towns} e \emph{Horizons: Earth} sob \textbf{Névoa Estocástica Legada}), blindando o \texttt{col-execd} contra todos os \textbf{Sete Vetores Canônicos de Ameaça} enquanto impõe a \textbf{Contenção de Falhas Zero-Contágio}, a \textbf{Doutrina Realista de Redução de Danos em Dois Eixos \texttt{v3.6}} e esterilidade matemática perante a \texttt{LGPD} (\texttt{Lei 13.709/2018 Art.~6º, III}), o \texttt{Marco Civil da Internet} (\texttt{Lei 12.965/2014}) e o sigilo associativo da \texttt{CF/88 Art.~5º, XII e XVII--XXI} (auditável pela \texttt{ANPD} ou pelo \texttt{MP-SP} sem jamais armazenar CPFs, RGs, biometria ou expor grafos de \texttt{did:peer}).
+
+\subsection{Os Sete Vetores Canônicos de Ameaça, Ataques Estruturais e Quarentena Física Passiva}
+\label{subsec:rho-threat-vectors}
+
+O \texttt{col-adversaryd} injeta continuamente campanhas determinísticas de falhas em \textit{sandboxes} sombra \texttt{L1 + SimL2} e laços canário controlados ao vivo (limitados pelo \textbf{teto rígido de memória linear WASM de $256\,\mathrm{MiB}$ [$268.435.456\,\mathrm{bytes}$]} do \texttt{col-execd} e validados contra \textbf{20 esquemas SHACL \texttt{@vocab: null} de mundo fechado} e \textbf{98/98 testes executáveis de falsificação}) para comprovar que o \texttt{col-execd} neutraliza cada vetor de execução em tempo limitado:
+\begin{enumerate}
+    \item \textbf{Vetor 1 --- Bombas de Laço Infinito \& Exaustão de Combustível WASM:} Tarefas de serviço BPMN malformadas tentando laços não terminantes são abortadas deterministicamente pela medição de combustível de instruções e épocas do Wasmtime \parencite{haas2017wasm} dentro do orçamento de tique de $100\,\mathrm{ms}$, transicionando com segurança para compensação sem privar instâncias irmãs.
+    \item \textbf{Vetor 2 --- Injeção de Ponto Flutuante IEEE-754 \& Não Determinismo:} Blocos de bytecode contendo códigos de operação WASM em ponto flutuante (\texttt{0x43} \texttt{f32.const}, \texttt{0x44} \texttt{f64.const} ou aritmética sensível a NaN) ou chamadas de sistema de relógio do hospedeiro são rejeitados na validação estática do carregador antes que uma única instrução execute.
+    \item \textbf{Vetor 3 --- Adulteração de Relé \texttt{QUALITY\_SIMULATED} (\texttt{0x01}) \& Conferência Cruzada pela Primeira Lei:} Tentativas de acionar contatores físicos reais da Camada~2 usando telemetria sintética \texttt{0x01} do \texttt{SimL2} são bloqueadas no portão IPC. Contra sondas físicas comprometidas, o \texttt{col-execd} executa uma \textbf{Conferência Cruzada Multissensor de Conservação Termodinâmica pela Primeira Lei}: se os microjoules elétricos medidos $E_{\mathrm{elec}}$ entrando em uma caldeira ou forno divergirem do ganho de entalpia $m c_p \Delta T$ de RTD/vazão independente além da tolerância ($|E_{\mathrm{elec}} - \Delta H_{\mathrm{meas}}| > \epsilon_{\mathrm{thermo}}$), a estação ingressa em \textbf{Quarentena Passiva} (estacionando relés com segurança) em vez de confiar em um único sensor adulterado.
+    \item \textbf{Vetor 4 --- Ataques de Repetição (\textit{Replay}) \& Tokens de Cercamento HLC Obsoletos em \texttt{ActuationEnvelopeV1}:} Quadros históricos de atuação capturados e retransmitidos em barramentos CAN-FD/RS-485 são rejeitados pelos contadores monotônicos de cercamento do \texttt{ATECC608A} na Camada~2 e por arrendamentos HLC expirados \parencite{kulkarni2014logical,lamport1978time}.
+    \item \textbf{Vetor 5 --- Tempestades de Impasse de Coffman em Arrendamento de Recursos:} Fluxos concorrentes adversariais solicitando combinações cíclicas de estação/ferramenta/lote não conseguem travar o \texttt{col-storaged} porque o \texttt{col-execd} ordena e adquire todo \texttt{L3ResourceLeaseLock} estritamente ao longo da ordem total global $\prec_{\mathrm{res}}$ (\texttt{0:EXERGY} $\prec$ \texttt{1:STATION} $\prec$ \texttt{2:HAUL\_TOOL} $\prec$ \texttt{3:MATERIAL\_LOT}) \parencite{coffman1971deadlocks}.
+    \item \textbf{Vetor 6 --- Aflição de Liquidez Sybil em BPVP/HTLC:} Pares Sybil simulados tentando travar capacidade regional de roteamento \texttt{BCC} por meio de HTLCs estagnados esbarram em tetos de velocidade por anel, prazos assimétricos anti-aflição e fragmentos locais de custódia pré-partição $\mathcal{S}_{\mathrm{local}}(u)$ que mantêm a liquidação intrabairro $100\%$ operacional mesmo sob eclipse total da WAN \parencite{rekhter2006}.
+    \item \textbf{Vetor 7 --- Correlação Panóptica de Temporização \& Metadados:} Sondas de análise de tráfego tentando desanonimizar \texttt{ClaimHandle}s cegos de 24~bytes através de \texttt{l4\_l5.sock} são derrotadas pelo loteamento de quadros em cadência fixa de $10\,\mathrm{Hz}$, preenchimento de tamanho constante e persistência zero de DID.
+\end{enumerate}
+
+Além dos sete vetores centrais de execução, o \texttt{col-adversaryd} na versão \texttt{v3.6} testa continuamente duas superfícies estruturais socioeconômicas e de arranque em hardware (\texttt{D2}, \texttt{D3}, \texttt{D8}):
+\begin{itemize}
+    \item \textbf{Verificação contra Sequestro de Nó Dormente por Único Mantenedor:} O \texttt{col-adversaryd} simula um nó maduro de software ou oficina repousando em \textbf{Equilíbrio Dormente (``A Assíntota do \TeX'')} onde a entropia reputacional exponencial ($\lambda > 0$, meia-vida $\tau_{1/2}$) fez decair a reputação operacional de cada membro fundador $R_j(t) \to 0$. Um adversário oportunista então reivindica um único chamado de adaptação de Deriva de Substrato obtendo $\Delta R_{\mathrm{attacker}} > 0$ e tenta reescrever unilateralmente os pactos ricardianos do nó. A verificação de caos prova que sob $V_i(t) = B + R_i(t) = 1 + R_i(t)$ com linha de base cívica não decrescente $B = 10.000\,\mathrm{bp}$ e quadro ativo de membros $N_s > R_{\max} + 2$, a fatia do atacante $\frac{1 + \Delta R_{\mathrm{attacker}}}{N_s + \Delta R_{\mathrm{attacker}}}$ permanece estritamente abaixo dos portões de maioria simples de $50\%$ e supermaioria constitucional de $66{,}7\%$, bloqueando a captura matematicamente.
+    \item \textbf{Bloqueios Duros Cegos em Hardware Garimpado L7 de Estágio~I \& Escalada do Tributo Fiduciário (\texttt{ScavengedHardwareTributeEvent}):} O \texttt{col-adversaryd} injeta falhas não programadas no meio do lote (\texttt{unscheduled\_fault\_prob\_bp = 350}, \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) em eletrodomésticos usados garimpados da OLX/feira do rolo em Estágio~I, verificando que o \texttt{col-execd} captura com segurança \texttt{SCAVENGED\_L7\_BLIND\_HARDBLOCK}, evacua lotes perecíveis antes que os relógios de Arrhenius de \textit{A Despensa} expirem, contabiliza a sangria externa fiduciária em peças e tiques de espera de entrega via \texttt{ScavengedHardwareTributeEvent} e eleva automaticamente um chamado de Retrofit Híbrido Direito ao Reparo de Estágio~II dos Cenários \texttt{Kappa}/\texttt{Pi} para a fila da guilda.
+\end{itemize}
+
+\subsection{Álgebra de Contenção de Falhas Zero-Contágio e Salvaguardas Anti-Autoimunes}
+\label{subsec:rho-zero-contagion-two-axis}
+
+Incursões físicas, intimações judiciais hostis, bloqueios bancários ou comprometimentos pontuais de hardware jamais devem propagar-se lateralmente entre nós irmãos. Acoplando o Cenário \texttt{Rho} à \emph{Via de Paz} (\emph{Peaceway}, \texttt{shacl\_psi\_peaceway\_v36.jsonld}), o \texttt{col-execd} e o \texttt{col-kmsd} impõem uma \textbf{Álgebra formal de Contenção de Falhas Zero-Contágio}:
+\begin{enumerate}
+    \item \textbf{Particionamento Entre Nós Estéril a Intimações:} A telemetria da \texttt{VLAN 40} e o roteamento entre nós em \texttt{l4\_l5.sock} mantêm estritamente $0$ DIDs cruzados entre nós (\texttt{subpoenaSterileZero\-CrossNodeDidCount == 0}, \texttt{singleJurisdiction\-ContagionFirewallVerified == true}), garantindo que mesmo a apreensão física integral do disco ou da RAM de um nó revele zero caminhos acionáveis de grafo em direção a cidades irmãs.
+    \item \textbf{Raio de Impacto Financeiro Limitado \& Failover Rápido de Carapaça:} Contas bancárias transitórias da Camada~7 são limitadas a $\le 3.300\,\mathrm{bp}$ ($33\%$) por instituição externa (\texttt{singleExternalBank\-MaxShareBp <= 3300}), pareadas a failover determinístico de carapaça em $\le 60\,\mathrm{s}$ (\texttt{carapaceFailoverMaxSec <= 60}) para que o congelamento de um único banco ou pessoa jurídica não consiga paralisar operações de $B_{\mathrm{baseline}}$.
+    \item \textbf{Salvaguardas Constitucionais Anti-Autoimunes (``Falha Antes de Malícia''):} Sistemas de segurança tornam-se cancerosos quando a deriva de um sensor ou a distração humana dispara acusações punitivas. O Cenário \texttt{Rho} impõe quatro salvaguardas: (a)~\emph{Falha Antes de Malícia}: quando o Vetor~3 aciona Quarentena Passiva, o \texttt{col-execd} despacha um chamado neutro de calibração entre pares do Cenário \texttt{Pi} assumindo primeiro um cabo PT100 solto, jamais nomeando um suspeito; (b)~\emph{Pôr-do-Sol Obrigatório de Alerta}: registros diagnósticos elevados expiram automaticamente após TTLs limitados; (c)~\emph{Inexistência Estrutural de Dados}: o \texttt{col-adversaryd} detém zero manipuladores de leitura sobre cofres $R_0$, \emph{Inner Eye} ou Lareiras da Paz; e (d)~\emph{Piso Inviolável $B_{\mathrm{baseline}}$}: nenhuma quarentena pode cortar água, calor, alimento ou acesso clínico.
+\end{enumerate}
+
+\subsection{A Redução Realista de Danos em Dois Eixos e a Calibração Empírica \textit{Red-Team} \texttt{v3.6}}
+\label{subsec:rho-two-axis-calibration}
+
+Um projeto que afirma $100\%$ de eliminação de todo risco socioeconômico, jurídico e físico é ficção utópica, não engenharia. Na \textbf{Reauditoria \textit{Red-Team} \texttt{v3.6}}, todos os \textbf{24/24 vetores adversariais} (seis críticas \textit{steelman} em cada um dos quatro domínios: Econômico/Termodinâmico \texttt{RT-ECON-01..06}, Governança/Sociológico \texttt{RT-SOC-01..06}, Jurídico/Geopolítico \texttt{RT-LEG-01..06} e Técnico/Sistêmico \texttt{RT-TECH-01..06}) foram reavaliados em paridade trilíngue (\texttt{EN}, \texttt{PT-BR}, \texttt{FR-CA}) contra a pilha completa---respaldados por \textbf{20 esquemas SHACL \texttt{@vocab: null} de mundo fechado}, \textbf{98/98 testes executáveis de falsificação}, pelo \textbf{teto de memória linear WASM de $256\,\mathrm{MiB}$} do \texttt{col-execd} e pela \textbf{validação canário em \texttt{L1 + SimL2}}:
+\begin{itemize}
+    \item \textbf{Calibração Empírica Agregada:} A soma da mitigação inteira conservadora nos 24 vetores perfaz $211.950\,\mathrm{bp}$ no total, fornecendo uma cobertura média conservadora de \textbf{$8.831\,\mathrm{bp}$ ($88{,}31\%$)} e um risco residual médio honesto e irredutível de \textbf{$1.169\,\mathrm{bp}$ ($11{,}69\%$)}, verificado por uma trava executável anti-utópica em CI exigindo \textbf{$\ge 500\,\mathrm{bp}$ de risco residual} em cada vetor (proibindo declarações fabricadas de $100\%$ de segurança).
+    \item \textbf{Doutrina de Redução de Danos em Dois Eixos:} Para ameaças que software comunitário e pactos não podem abolir unilateralmente, a arquitetura otimiza ambos os eixos simultaneamente: \textbf{(Eixo~1) reduzir $P(\mathrm{incidente})$} via conformidade estatutária radical, zero cofres em espécie, utilidade visível de defesa civil e disciplina zero-milícia; e \textbf{(Eixo~2) mitigar $\mathrm{Impacto} \mid \mathrm{incidente}$} via firewalls Zero-Contágio, corredores de evacuação pré-ensaiados e preservação de memória em $N \ge 3$ bacias independentes.
+    \item \textbf{Divulgações Explícitas de Engenharia dos Maiores Riscos Residuais:} As três fronteiras irredutíveis mais altas permanecem abertamente codificadas:
+    (1)~\textbf{\texttt{RT-SOC-03} ($2.100\,\mathrm{bp}$ residual)}: captura social, ações armadas de tomada e coerção aérea ou cinética, onde a \emph{Via de Paz} (\emph{Peaceway}) e a \emph{Linha de Abrigo} (\emph{Harborline}) minimizam provocação e contágio em dominó enquanto reconhecem que software não detém bombas;
+    (2)~\textbf{\texttt{RT-LEG-03} ($1.900\,\mathrm{bp}$ residual)}: retaliação jurídica/patrimonial legada e fiscalização migratória hostil abrupta, onde a \emph{Passarela} (\emph{Waystation}) e o Cenário \texttt{Epsilon} persistem $0\,\mathrm{B}$ de registros brutos migratórios e o \emph{Techne} formaliza a conformidade estatutária enquanto assessoria jurídica habilitada permanece indispensável; e
+    (3)~\textbf{\texttt{RT-TECH-05} ($1.450\,\mathrm{bp}$ residual)}: desastres climáticos compostos extremos em escala secular e sabotagem/interrupção a montante nas cadeias de suprimento de hardware, onde os corredores de contingência \emph{Linha de Abrigo}, o ilhamento $< 16\,\mathrm{ms}$ e a fabricação local nas bancadas \emph{Circuitbench}/\emph{Powerbench}/\emph{Cellbench}/\emph{Lithos} absorvem semanas de isolamento sem fingir que concreto fixo sobrevive a qualquer choque de magnitude~9.
+\end{itemize}
+
+\begin{invariant}[Determinismo em Sete Vetores, Limites Zero-Contágio e Piso Anti-Utópico]
+\label{inv:rho-immunity}
+Sob injeção contínua de caos pelo \texttt{col-adversaryd} em \texttt{L1 + SimL2}, o \texttt{col-execd} garante:
+{\footnotesize
+\begin{align}
+\mathtt{wasm\_float\_opcodes} &= 0, \quad \mathtt{wasm\_mem\_bytes} \le 268435456, \quad \mathtt{deadlock\_cycles} = 0, \quad \mathtt{vlan40\_cross\_node\_dids} = 0, \\
+|E_{\mathrm{elec}} - \Delta H_{\mathrm{thermal}}| &> \epsilon_{\mathrm{thermo}} \implies \mathtt{PASSIVE\_QUARANTINE}, \quad \mathtt{bank\_share} \le 3300\,\mathrm{bp}, \quad \mathtt{residual\_risk} \ge 500\,\mathrm{bp}.
+\end{align}%
+}
+\end{invariant}
+
+\begin{lstlisting}[caption={Verificador de caos, Álgebra Zero-Contágio e quadro de calibração \textit{red-team} do Cenário \texttt{Rho}},label={lst:rho-structs}]
+struct alignas(8) RhoImmunologyAndZeroContagionState {
+    uint32_t wasm_tick_fuel_remaining;      // Vetor 1: aborta lacos infinitos
+    uint32_t wasm_linear_mem_bytes_cap;     // Teto rigido v3.6 == 268435456 (256 MiB)
+    uint64_t metered_input_energy_uj;       // Vetor 3: integral eletrica (uJ)
+    uint64_t measured_fluid_enthalpy_uj;    // Vetor 3: RTD*vazao independente (uJ)
+    uint16_t single_ext_bank_share_bp;      // Teto Zero-Contagio <= 3300 bp
+    uint16_t carapace_failover_max_s;       // Failover deterministico <= 60 s
+    uint16_t red_team_mean_coverage_bp;     // 24/24 vetores == 8831 bp (1169 bp resid)
+    uint8_t  vlan40_cross_node_dids;        // Invariante esteril a intimacoes == 0
+    uint8_t  fault_before_malice_cal_ticket;// Anti-autoimune: manutencao primeiro
+};
+\end{lstlisting}
+
+\subsection{Contratos Bilaterais de Socket e Progressão de Maturidade}
+\label{subsec:rho-sockets-maturity}
+
+Sobre \texttt{l3\_l4.sock}, o \texttt{col-execd} isola estações em \texttt{PASSIVE\_QUARANTINE}, impõe o orçamento de memória linear WASM de $256\,\mathrm{MiB}$ e gera chamados de calibração sem tocar no estado $R_0$. Sobre \texttt{l4\_l5.sock}, o \texttt{col-kmsd} audita o cegamento de manipuladores em tempo constante, impõe $0$ DIDs cruzados na \texttt{VLAN 40} e failover de carapaça em $\le 60\,\mathrm{s}$ e bloqueia qualquer escalonamento diagnóstico sem limites de pôr-do-sol. O Cenário \texttt{Rho} amadurece de simulados automatizados de restauração de cópias de segurança e testes de disjuntor DR/GFCI no Estágio~1A, a simulados agendados de partição em LoRa e conferências cruzadas com duplo RTD no Estágio~1B, a testes de caos (\textit{fuzzing}) no gêmeo sombra \texttt{L1 + SimL2} contra todos os sete vetores, sequestro dormente e bloqueios cegos de Estágio~I no Estágio~2, até dias de exercício \textit{red-team} federado entre bacias nos 24 vetores no Estágio~3.
+
+% ==========================================================================
+\section{Cenário \texttt{Omega}: Dependência Externa $D(t)$, Continuidade \emph{Passarela} e Desacoplamento Soberano}
+\label{sec:scn-omega}
+
+A Carapaça Cooperativa da Onda~E (\texttt{Epsilon}) é um \textbf{Cimbre de Madeira} provisório (\emph{Arco de Escoramento} transitório e colaborativo), não uma morada permanente: uma estrutura de andaime que se retira com serenidade no exato instante em que a pedra-fecho trava no arco. Enquanto um assentamento depender de corporações externas para estoques de sementes, eletricidade da rede concessionária, insulina, cadeias de compiladores ou contratos imobiliários atrelados a dívida, a inflação externa ou a hostilidade estatutária ainda podem coagir a vida interna. O Cenário \texttt{Omega} (\texttt{SCN-OMEGA-DECOUPLE}) rege a medição matemática e a execução pacífica e irreversível do \textbf{Desacoplamento Soberano}---aposentando o invólucro corporativo transitório da Camada~7 uma vez empiricamente comprovada a autonomia material, energética, clínica, epistêmica e fundiária perpétua, preservando ao mesmo tempo a saída individual não punitiva e a solidariedade de farol planetário.
+
+\subsection{Formalizando o Índice de Dependência Externa $D(t)$ e a Substituição de Importações}
+\label{subsec:omega-dependency-index}
+
+A cada $24\,\mathrm{horas}$, o \texttt{col-execd} agrega livros-razão móveis de $365\,\mathrm{dias}$ em inteiros de massa, exergia e proveniência epistêmica em cinco domínios fundacionais de sobrevivência $\mathcal{D} = \{\mathrm{cal}, \mathrm{water}, \mathrm{exergy}, \mathrm{repair\_med}, \mathrm{epistemic}\}$ para computar o \textbf{Índice de Dependência Externa} adimensional $D(t)$ em pontos-base:
+\begin{equation}
+D_d(t) = \left\lfloor \frac{I_d^{\mathrm{L7}}(t) \times 10000}{C_d^{\mathrm{total}}(t)} \right\rfloor\,\mathrm{bp},
+\qquad
+D(t) = \max_{d \in \mathcal{D}} D_d(t),
+\label{eq:omega-dependency-index}
+\end{equation}
+em que $I_d^{\mathrm{L7}}(t)$ denota os fluxos de entrada externos da Camada~7 necessários para sustentar $F_{\mathrm{eco}} + B_{\mathrm{baseline}}$ no domínio $d$, e $C_d^{\mathrm{total}}(t)$ denota o consumo total de linha de base nos Anéis de Confiança $R_0 \dots R_5$. Sob a \textbf{Arquitetura Ratificada v3.6} (\texttt{D2}, \texttt{D7}, \texttt{D8}, \texttt{CCI-5}, \texttt{CCI-6}), a descida assintótica de $D(t) \to 0$ ($\le 200\,\mathrm{bp}$) é impulsionada mecanicamente---sem bônus artificiais de árvores tecnológicas de RPG---por quatro motores convergentes:
+\begin{enumerate}
+    \item \textbf{A Progressão da Frota de Hardware em 3 Estágios:} Substituir \textbf{eletrodomésticos garimpados da Camada~7 de Estágio~I} (e seu tributo fiduciário recorrente de peças \texttt{ScavengedHardwareTributeEvent} além das baixas elevadas de $\lambda_{\mathrm{ERC}}$) por \textbf{Retrofits Híbridos Direito ao Reparo de Estágio~II} (\texttt{ProofOfStewardship\-RetrofitRecordV50}) e \textbf{gêmeos coletivos nativos Open-Spec de Estágio~III} fabricados localmente nas bancadas \emph{Circuitbench}, \emph{Powerbench}, \emph{Cellbench} e \emph{Lithos} (\texttt{SIL-0..3}) colapsa $D_{\mathrm{repair\_med}}(t)$ rumo a zero.
+    \item \textbf{Franquia em Código Aberto nas Três Bibliotecas Soberanas:} Replicar plantas JSON-LD comprovadas através do \textit{Grafo Ontológico}, \textit{Registro de Orquestração} e \textit{Linha de Base Física} (ranqueadas empiricamente via \texttt{collective:thermodynamicProof} e adaptadas via \texttt{EvaluateBpmnHardwareCascadeV50}) elimina aluguéis de licenciamento e acelera a substituição local de importações sempre que o Cenário \texttt{Pi} emite um \texttt{MeshGrowthBeacon}.
+    \item \textbf{Equilíbrio Dormente (``A Assíntota do \TeX''):} À medida que modelos de software e processos no Cenário \texttt{Zero} atingem maturidade sólida em pedra dentro de \textit{sandboxes} determinísticos Wasmtime, incidentes de manutenção caem a zero e grupos de trabalho repousam em Equilíbrio Dormente ($R_i(t) \to 0$, protegidos contra captura pela linha de base cívica não decrescente $B = 1$ em $V_i(t) = 1 + R_i(t)$), despertando apenas quando uma \textbf{Deriva de Substrato} física levanta uma Diferença Semântica ascendente.
+    \item \textbf{Libertação Zero-Status (\textit{A Arquitetura do Tempo Ilimitado}):} Trocas preventivas preditivas de 5~minutos em Estágio~III e a coreografia sem atrito do Nó Envolvente eliminam quebras surpresa no meio do lote, comprimindo a guarda somática de linha de base para $\le 15\,\mathrm{horas/semana}$ e devolvendo horas calmas, não vigiadas e ilimitadas à vida humana.
+\end{enumerate}
+
+A elegibilidade estatutária para a Dissolução da Carapaça no Estágio~3 exige cruzar o portão primário $D(t) \le 500\,\mathrm{bp}$ ($5{,}00\%$, ou $\le 50.000\,\mathrm{ppm}$ em todos os domínios simultaneamente por $365\,\mathrm{dias}$ consecutivos), enquanto a guarda contínua pós-desacoplamento converge assintoticamente para o \textbf{Horizonte Soberano} $D(t) \le 200\,\mathrm{bp}$ ($2{,}00\%$).
+
+\subsection{Fundo Patrimonial, Ensaio Ilhado de $60\,\mathrm{Dias}$, Continuidade \emph{Passarela}/\emph{Via de Paz} e Desconexão de \texttt{l6\_l7.sock}}
+\label{subsec:omega-peaceway-waystation}
+
+O desacoplamento jamais é um salto temerário rumo à precariedade, à execução fiscal ou ao aprisionamento de membros. Antes que o token final de pôr-do-sol possa avançar no \texttt{col-execd}, cinco precondições estruturais irreversíveis precisam verificar-se simultaneamente:
+\begin{enumerate}
+    \item \textbf{Portão Empírico de Dependência:} A dependência externa móvel de $365\,\mathrm{dias}$ no pior domínio satisfaz $D(t) \le 500\,\mathrm{bp}$ rumo ao Horizonte Soberano $\le 200\,\mathrm{bp}$.
+    \item \textbf{Bloqueio Fundiário \& Fundo Patrimonial Tributário de $10.000\,\mathrm{bp}$ (\texttt{Lei 13.800/2019}):} A área subjacente repousa livre e desembaraçada sob \textbf{Termo Territorial Coletivo (\texttt{TTC} --- \texttt{Lei 13.465/2017})} ou \textbf{Fundação de Direito Privado de Fim Perpétuo (\texttt{Arts.~62--69 do CC})} pareada a um \textbf{Fundo Patrimonial Perpétuo e Irrevogável de Garantia Tributária (\texttt{Lei 13.800/2019})} plenamente capitalizado em títulos públicos ($10.000\,\mathrm{bp}$ de cobertura de rendimento sobre o \texttt{IPTU} municipal residual na \textbf{Secretaria Municipal da Fazenda de São Paulo --- \texttt{SF-SP}}, ou \texttt{ITR} zerado pela \texttt{RPPN} na zona rural de Parelheiros/Marsilac, neutralizando qualquer leilão ou penhora fiscal).
+    \item \textbf{Ensaio Contínuo de Verificação Ilhada por $60\,\mathrm{Dias}$:} O assentamento conclui um ensaio ao vivo e ininterrupto de $5.184.000.000\,\mathrm{ms}$ ($60\,\mathrm{dias}$) ilhado com sockets comerciais externos silenciados e degradação zero de $F_{\mathrm{eco}}$ ou $B_{\mathrm{baseline}}$.
+    \item \textbf{Dupla Supermaioria Consolidada de $8.000\,\mathrm{bp}$ e Distrato Cooperativo Regular:} Após o distrato e a liquidação regular das obrigações externas da cooperativa transitória na \textbf{\texttt{JUCESP} conforme o \texttt{Art.~63 da Lei 5.764/1971}} (zero credores lesados), uma dupla ratificação $\ge 8.000\,\mathrm{bp}$ ($80\%$) do Cenário \texttt{Kappa} autoriza o pôr-do-sol final da carapaça (retirando o \emph{Cimbre de Madeira} após travar a pedra-fecho).
+    \item \textbf{Zeroização Criptográfica Sub-$100\,\mathrm{ms}$ \& Desvínculo Seguro contra \texttt{EPIPE}:} Mediante ratificação final, o \texttt{col-kmsd} e o \texttt{col-execd} executam uma zeroização ChaCha20 em múltiplas passagens em $< 100\,\mathrm{ms}$ das chaves de API comerciais transitórias e harnesses adversariais da carapaça, seguida de \texttt{unlink("/run/collective/ipc/l6\_l7.sock")} atômico. Qualquer adaptador residual de exportação de Nível~5 recebe terminação determinística limpa por \texttt{EPIPE} enquanto as Camadas~1 a~5 continuam batendo a $10\,\mathrm{Hz}$ sem perder um único batimento cardíaco.
+\end{enumerate}
+
+Crucialmente, o desacoplamento terminal da Camada~7 jamais tranca indivíduos em um enclave fechado nem corta a solidariedade planetária:
+\begin{itemize}
+    \item \textbf{Continuidade de Saída Não Punitiva \emph{Passarela} (\emph{Waystation}) do Cenário \texttt{Tau} (\texttt{shacl\_tau\_waystation\_v35.jsonld}):} Mesmo quando um nó desliga seus invólucros comerciais fiduciários, qualquer guardião permanece constitucionalmente livre para escolher voluntariamente \texttt{CLEAN\_DEPARTURE} (distinto de \texttt{ENTER\_DORMANCY}), acionando liberação de liquidez de saída não comprometida ($\ge 1.500\,\mathrm{bp}$), rotação unilateral de chaves em $\le 48\,\mathrm{h}$ no \texttt{col-kmsd}, aluguel interno zero (\texttt{internalRentBcc == 0}) e revisão de transição no Cenário \texttt{Epsilon} com $0\,\mathrm{B}$ de registros brutos migratórios persistidos.
+    \item \textbf{Faróis BPVP \texttt{R5--R6} \emph{Via de Paz} (\emph{Peaceway}) e Farol Planetário (\texttt{shacl\_psi\_peaceway\_v36.jsonld}):} Campi de Estágio~3 desacoplados mantêm \texttt{gracefulInterNode\-DecouplingPreserved == true} sem aprisionamento na nuvem, transmitindo faróis assinados BPVP em \texttt{R5--R6} e dedicando $\ge 500\,\mathrm{bp}$ ($5{,}0\%$, \texttt{planetaryLighthouse\-SeedbedMinBp >= 500}) dos estoques de sementes crioulas, hardware aberto RISC-V e espelhos de \texttt{AlexandriaKnowledgeDAG} em \textbf{Kits Semente Gênesis} (para dar arranque a novos lares de Estágio~1A de 5 amigos a $< \mathrm{US\$}\,500$ / $12\,\mathrm{W}$ ainda dentro da Camada~7 \parencite{kropotkin1902,ostrom2010}).
+\end{itemize}
+
+\begin{theorem}[Continuidade do Desacoplamento Soberano, Saída \emph{Passarela} e Abertura do Farol Planetário]
+\label{thm:omega-decoupling}
+Quando $D(t) \le 500\,\mathrm{bp}$ (convergindo para $\le 200\,\mathrm{bp}$), $E_{\mathrm{tax\_endowment}} \ge 10.000\,\mathrm{bp}$, $\Delta t_{\mathrm{drill}} \ge 5.184.000.000\,\mathrm{ms}$ e $V_{\mathrm{Kappa}} \ge 8000\,\mathrm{bp}$, desvincular \texttt{/run/collective/ipc/l6\_l7.sock} em $< 100\,\mathrm{ms}$ induz perturbação zero em qualquer fluxo de Prioridade Níveis 1--4 no \texttt{col-execd}, mantendo carga de trabalho somático $L_{\mathrm{somatic}} \le 54.000\,\mathrm{s/semana}$ ($15\,\mathrm{h/semana}$), liquidez de saída \emph{Passarela} (\emph{Waystation}) $\ge 1.500\,\mathrm{bp}$ e alocação de saída do Canteiro-Semente Gênesis do Farol Planetário $S_{\mathrm{genesis}} \ge 500\,\mathrm{bp}$.
+\end{theorem}
+
+\begin{lstlisting}[caption={Estruturas do Cenário \texttt{Omega} para $D(t)$, continuidade \emph{Passarela}/\emph{Via de Paz} e pôr-do-sol de \texttt{l6\_l7.sock}},label={lst:omega-structs}]
+struct alignas(8) OmegaDecouplingAndContinuityState {
+    uint16_t dep_calories_bp;               // Parcela movel 365d importacao L7 (bp)
+    uint16_t dep_water_bp;                  // Parcela movel 365d agua L7 (bp)
+    uint16_t dep_exergy_bp;                 // Parcela movel 365d exergia L7 (bp)
+    uint16_t dep_repair_medicine_bp;        // Parcela movel 365d pecas/meds L7 (bp)
+    uint16_t dep_epistemic_toolchain_bp;    // Parcela movel 365d software/specs L7 (bp)
+    uint16_t composite_max_d_t_bp;          // Estatutario <= 500 bp; Horizonte <= 200 bp
+    uint16_t tax_endowment_coverage_bp;     // Fundo tributario TTC/Lei 13.800 == 10000 bp
+    uint64_t island_drill_continuous_ms;    // Portao >= 5184000000 ms (60 dias)
+    uint16_t entrenched_supermajority_bp;   // Dupla ratificacao >= 8000 bp
+    uint16_t zeroize_and_unlink_ms;         // ChaCha20 + unlink(l6_l7.sock) < 100 ms
+    uint16_t waystation_exit_liquidity_bp;  // Piso partida limpa Passarela >= 1500 bp
+    uint16_t genesis_seedbed_surplus_bp;    // Farol Via de Paz >= 500 bp
+};
+\end{lstlisting}
+
+% ==========================================================================
+\section{Síntese da Onda G: Maturidade de Justiça, Imunidade e Desacoplamento (\texttt{Estágio 1A} ao \texttt{Estágio 3})}
+\label{sec:wave-g-maturity}
+
+A Onda~G comprova que a responsabilização restaurativa, a imunidade criptográfica e a emancipação macroeconômica escalam juntas desde o primeiro dia. No \textbf{Estágio~1A (Semente Doméstica)}, cinco amigos estabelecem acordos de comunicação não violenta entre moradores e checklists limpos de saída (\emph{Passarela}), verificação noturna de backup CRDT com teste manual de disjuntor DR/GFCI e contabilidade de linha de base $D_d(t)$ na despensa através de seu Kit Semente de $< \mathrm{US\$}\,500$ e $12\,\mathrm{W}$ (38--68 fluxos). No \textbf{Estágio~1B (Malha de Vizinhança)}, facilitadores rotativos de quadra, re-chaveamento de fechaduras Safe-Harbor, simulados de partição em LoRa, conferências por duplo RTD testemunha e substituição coletiva de importações no atacado cortam a sangria fiduciária (95--185 fluxos). No \textbf{Estágio~2 (Carapaça Cooperativa)}, Lareiras da Paz dedicadas em \textit{air-gap} alinhadas aos \texttt{CEJUSC}s do \texttt{TJSP} e à \texttt{Lei 9.307/1996} (com bypass da \texttt{Lei 11.340/2006}), harnesses canário \texttt{L1 + SimL2} nos 7~vetores mais sequestro dormente e formação ativa de fundos patrimoniais \texttt{TTC}/\texttt{Lei 13.800/2019} operam dentro do envelope WASM de $256\,\mathrm{MiB}$ (260--620 fluxos). No \textbf{Estágio~3 (Campus Soberano)}, conselhos restaurativos de não-bloqueio \emph{Via de Paz} em \texttt{R3--R6}, dias de exercício \textit{red-team} federado calibrados em $8.831\,\mathrm{bp}$ de cobertura / $1.169\,\mathrm{bp}$ de risco residual honesto e o desacoplamento irreversível de \texttt{l6\_l7.sock} ($D(t) \le 200\,\mathrm{bp}$) transmitem faróis do Farol Planetário através de \texttt{R5--R6} sem aprisionamento na nuvem (850--2.600+ fluxos).
+
+\begin{table}[htbp]
+\centering
+\caption{Densidade de orquestração da Onda G, portões de imunidade e desacoplamento e maturidade convivial nos Estágios 1A--3}
+\label{tab:wave-g-maturity}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{1.5cm}p{3.0cm}p{2.5cm}p{2.5cm}p{2.65cm}p{2.7cm}@{}}
+\toprule
+\textbf{Cenário} & \textbf{Portões SI \& SHACL v3.6 Centrais} & \textbf{Estágio 1A: Semente Doméstica ($R_0\text{--}R_1$)} & \textbf{Estágio 1B: Malha Vizinha ($R_1\text{--}R_2$)} & \textbf{Estágio 2: Carapaça Co-op ($R_2\text{--}R_3$)} & \textbf{Estágio 3: Campus Soberano ($R_3\text{--}R_6$)} \\
+\midrule
+\textbf{\texttt{Psi}} \newline Lareira da Paz \& \emph{Via de Paz} & $0\,\mathrm{B}$ transcrição; NFC 3-de-3 $\le 60\,\mathrm{s}$; mediador neutro VRF; vertedouro $\ge 8000\,\mathrm{bp}$; corredor não-bloqueante; saída $R_0$ $10.000\,\mathrm{bp}$. & Pacto CNV entre moradores, checklist limpo de saída \textit{pro-rata} despensa/ferramentas. & Facilitadores rotativos de quadra, re-chaveamento Safe-Harbor, chamados causa raiz. & Lareira Paz \textit{air-gap}, \texttt{CEJUSC}/\texttt{Lei 9.307/96} + bypass \texttt{Lei 11.340/06}, partilha \texttt{Lei 5.764/71}. & Conselho restaurativo \emph{Via de Paz} \texttt{R3--R6}, solidariedade anti-SLAPP, Fissão Sem Culpa sem perdas. \\
+\addlinespace[4pt]
+\textbf{\texttt{Rho}} \newline Imunidade \& \textit{Red-Team} Dois Eixos & $0$ floats; $256\,\mathrm{MiB}$ WASM; $20$ SHACL / $98$ testes; \texttt{VLAN 40} $0$ DIDs; banco $\le 3300\,\mathrm{bp}$; failover $\le 60\,\mathrm{s}$; $8831/1169\,\mathrm{bp}$ (piso $\ge 500\,\mathrm{bp}$). & Verificação noturna backup CRDT, teste manual DR/GFCI \& chave térmica. & Simulado partição LoRa, conferência duplo RTD, chamado Falha Antes de Malícia. & Fuzzing Contínuo Três Jogos \texttt{L1 + SimL2} (7 vetores, $V_i=1+R_i$, bloqueios cegos L7). & Exercícios \textit{red-team} federados nos 24/24 vetores; limites honestos \texttt{RT-SOC-03}/\texttt{LEG-03}/\texttt{TECH-05}. \\
+\addlinespace[4pt]
+\textbf{\texttt{Omega}} \newline Desacoplar \& Farol & $D(t) \le 500 \to 200\,\mathrm{bp}$; frota I$\to$III; Assíntota \TeX; \emph{Passarela} $\ge 1500\,\mathrm{bp}$ / $\le 48\,\mathrm{h}$; farol \emph{Via de Paz} $\ge 500\,\mathrm{bp}$. & Auditoria linha de base $D_d(t)$, substituição retrofit I$\to$II eletrodomésticos. & Pool ferramentas/sementes cortando gasto L7, aportes fundo fundiário \texttt{TTC}. & Quitação passivos \texttt{TTC}, formação Fundo \texttt{Lei 13.800/19} (\texttt{IPTU}/\texttt{RPPN}), alvo farol. & Distrato \texttt{JUCESP} (\texttt{Art. 63 Lei 5.764/71}), voto $8000\,\mathrm{bp}$, unlink \texttt{l6\_l7.sock}, faróis BPVP \texttt{R5--R6}. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==========================================================================
+\section{Coda Arquitetural: O Regente Silencioso da Convivialidade}
+\label{sec:layer4-coda}
+
+Ao longo de quinze capítulos, dos oito diálogos arquiteturais de \textit{A Arquitetura do Tempo Ilimitado} (\texttt{D1}--\texttt{D8}), de todas as sete ondas horizontais (\textbf{Ondas~A--G}), de todos os vinte e cinco cenários de \texttt{Zero} a \texttt{Omega} e de todos os doze Biomas Humanos $\times$ Naturais (\texttt{BIOME-01}--\texttt{BIOME-12}, com \texttt{BIOME-12} protegido estritamente por \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}), uma única tese unificadora governou o \texttt{col-execd}: \emph{a emancipação humana exige maquinário determinístico, limitado e auditável precisamente para que a própria vida humana jamais precise tornar-se mecânica} \parencite{wiener1954,weiser1996calm,illich1973}.
+
+Quando orquestradores de software borram política com mecanismo, cedem à deriva não determinística de ponto flutuante, alcançam diretamente o hardware bruto sem envelopes limitados de segurança ou acumulam identidade pessoal em registros de fluxo, eles oscilam inevitavelmente entre a falha física frágil e o controle burocrático panóptico \parencite{beer1974,saltzer1984end}. Em contraste, a Camada~4 da Pilha Soberana (\textbf{Linha de Base Zero-Float de Mundo Fechado Ratificada \texttt{v3.6}}) aceita ascetismo radical em seu próprio desenho. Operando puramente como o alvo cibernético determinístico de execução do Compilador Societal descendente da Camada~6 ($\Pi_{\mathrm{down}}: \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$, guardado por 20 formas SHACL \texttt{@vocab: null} de mundo fechado e 98/98 testes executáveis de falsificação) e como a fonte da Descompilação ascendente de Diferenças Semânticas ($\Pi_{\mathrm{up}}^{\mathrm{diff}}: \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$), seu interpretador WebAssembly a $10\,\mathrm{Hz}$ executa aritmética inteira SI em ponto fixo de 64~bits pura ($\mathrm{uJ}$ [$1\,\mathrm{MJ} = 10^{12}\,\mu\mathrm{J}$], $\mathrm{mW}$, $\mathrm{mK}$, $\mathrm{mg}$, $\mathrm{mm}$, $\mathrm{mL}$, $\mathrm{mpH}$, $\mathrm{ppm}$, $\mathrm{cB}$, $\mathrm{bp}$, $\mathrm{ms}$) dentro de um teto rígido de memória linear de $256\,\mathrm{MiB}$ sobre conjuntos de bits \texttt{BpmnTokenFrame} de 64~bytes alinhados à cache, comprovado em canário dentro de \texttt{L1 + SimL2} sob Névoa Estocástica Legada ao longo do Contínuo de Três Jogos (\emph{Oasis} $\to$ \emph{Horizons: Towns} $\to$ \emph{Horizons: Earth}). Ele delega a continuidade física subsegundo para baixo em bandas de histerese \texttt{ActuationEnvelopeV1} arrendadas em hardware sobre microcontroladores Zephyr, submete a legitimidade social e a identidade de conhecimento zero BBS+ para cima através de \texttt{l4\_l5.sock} em \texttt{ClaimHandle}s cegos de 24~bytes, ordena todo arrendamento de recurso compartilhado ao longo de $\prec_{\mathrm{res}}$ para banir impasses por construção e honra a Segunda Lei da Termodinâmica em $t_{\mathrm{actuate}}$ por meio de Sagas de Resgate Físico conservadoras de miligramas \parencite{georgescu1971,garciamolina1987sagas}.
+
+Na escala societal, o \texttt{col-execd} torna sem atritos a \textbf{Franquia em Código Aberto (``O Sistema Speedee Sem o Aluguel'')} e a coexistência física policêntrica. Através das \textbf{Três Bibliotecas JSON-LD Soberanas} (\textit{Grafo Ontológico}, \textit{Registro de Orquestração}, \textit{Linha de Base Física}) e da \textbf{Cascata de Adaptação de Hardware BPMN em 3 Camadas (\texttt{EvaluateBpmnHardwareCascadeV50})}, um nó doméstico semente nascente de 5 amigos ($< \mathrm{US\$}\,500$, $12\,\mathrm{W}$) na Bacia do Alto Tietê pode instanciar receitas comprovadas no Dia~1, escalonar volumes de lote ou enxertar macro-atividades automaticamente, impor a quarentena de reatores \emph{Chembench} e os portões de segurança HPLC/pirólise de \emph{Materia Medica} e ranquear linhagens empiricamente via \texttt{collective:thermodynamicProof} enquanto minimiza o Custo Ecológico de Reposição ($\lambda_{\mathrm{ERC}}$) da Camada~3 sobre padrões modulares abertos. Através do \textbf{Hipervisor Fractal do Nó Envolvente Cego ao Domínio} e da \textbf{Jurisprudência em Duas Velocidades}, estúdios solo ($N_s = 1$), bancadas diádicas mentor-aprendiz ($N_s = 2$) e lareiras comunitárias ($N_s \gg 2$) compartilham edificações físicas em harmonia linear $O(K)$ sob a Lei Unificada do Peso de Voto Constitucional $V_i(t) = B + R_i(t) = 1 + R_i(t)$ ($B = 10.000\,\mathrm{bp}$), enquanto o apetite de consumidores externos ($N_p$) flui sem vigilância a partir de \textit{A Despensa} como vetores \texttt{AnonymousAppetiteLeaseV50} de curta duração.
+
+Acima de tudo, o \texttt{col-execd} combina a \textbf{Libertação Zero-Status} e o \textbf{Equilíbrio Dormente (``A Assíntota do \TeX'')} com a \textbf{Honestidade Realista em Dois Eixos} ($8.831\,\mathrm{bp}$ de cobertura de mitigação \textit{red-team} e $1.169\,\mathrm{bp}$ de risco residual honesto limitados por um piso anti-utópico obrigatório $\ge 500\,\mathrm{bp}$). Conforme as guildas avançam de \textbf{eletrodomésticos garimpados da Camada~7 de Estágio~I} por \textbf{Retrofits Híbridos Direito ao Reparo de Estágio~II} (\texttt{ProofOfStewardship\-RetrofitRecordV50}) até \textbf{gêmeos coletivos nativos Open-Spec de Estágio~III}, quebras imprevistas no meio do lote e tributos fiduciários recorrentes dissolvem-se em trocas preventivas previsíveis de 5~minutos, enquanto o software maduro do Cenário \texttt{Zero} repousa em silêncio até que uma \textbf{Deriva de Substrato} física chame um grupo de trabalho a despertar. Sabendo onde jamais pisar---detendo-se fora do limiar do quarto em $R_0$ \texttt{FAIL\_OPEN} de \texttt{Zeta} no Cenário \texttt{Xi}, mantendo um firewall rígido somente-leitura acima de \emph{Wellcraft} e \emph{Inner Eye}, purgando a linhagem da vestimenta na borda da bancada do Cenário \texttt{Nu}, recusando toda câmera e microfone no santuário dos idosos do Cenário \texttt{Phi}, registrando zero bytes dentro da Lareira da Paz e dos corredores \emph{Via de Paz} (\emph{Peaceway}) do Cenário \texttt{Psi}, preservando a partida limpa \emph{Passarela} (\emph{Waystation}) ao lado do refúgio \emph{Linha de Abrigo} (\emph{Harborline}), jamais cunhando um token de livro-razão por um abraço infantil no Cenário \texttt{Delta} e desvinculando limpidamente \texttt{l6\_l7.sock} quando o Cenário \texttt{Omega} alcança o Horizonte Soberano $D(t) \le 200\,\mathrm{bp}$---o Orquestrador Determinístico pulsa silenciosamente sob o assoalho como uma fiel roda-d'água de cedro: carregando a contabilidade termodinâmica dos comuns e devolvendo horas calmas, não vigiadas e ilimitadas à vida humana.

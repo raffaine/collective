@@ -147,7 +147,7 @@ coorte de cultivo.
 Durante a revisão do Conselho de Especialistas (Teto \#3), dois defeitos sutis de modelagem biológica foram
 descobertos no código protótipo inicial: primeiro, \texttt{L4WorkflowInstance} executava um estimador de
 solo sombra dentro da Camada 4 disparado por \texttt{maturity\_sim\_seconds} em tempo fixo de relógio,
-divergindo dos registradores físicos \texttt{SoilCellRegisters} da Camada 1b; segundo,
+divergindo dos registradores \texttt{SoilCellRegisters} da Camada 2 Simulada (\texttt{SimL2}); segundo,
 \texttt{thermal\_vessel.hpp} acumulava segundos de pasteurização monotonicamente sem zerar quando uma
 panela esfriava de volta para a zona de perigo bacteriana. Células vivas e esporos bacterianos não leem
 relógios de parede---eles respondem a integrais termodinâmicas contínuas.
@@ -192,7 +192,7 @@ frentes frias súbitas e sustentando a fixação simbiótica de nitrogênio por 
 
 Quando o solo congela em uma geada de inverno na Zona Rural Sul (Parelheiros/Marsilac) ou resseca em uma
 ilha de calor urbana, o crescimento não apenas pausa de forma inofensiva até o mês seguinte: tecidos vivos
-acumulam necrose celular irreversível. A Camada 1b/Camada 2 integra, portanto, um registrador monotônico
+acumulam necrose celular irreversível. A \texttt{SimL2} e a Camada 2 de Hardware integram, portanto, um registrador monotônico
 de estresse $\texttt{necrosis\_damage\_bp} \in [0, 10.000]\,\mathrm{bp}$ regido por quatro regimes de risco
 fisiológico:
 
@@ -370,7 +370,7 @@ irreversível $t_{\mathrm{actuate}}$:
 
     % Caixa Regime 2
     \node[reg2, minimum width=7.5cm, minimum height=3.8cm] (r2) at (3.05, 0) {};
-    \node[anchor=north, font=\scriptsize\bfseries, text=red!75!black] at ($(r2.north)+(0,-0.1)$) {Regime 2 ($t \ge t_{\mathrm{actuate}}$): Irreversível pela 2ª Lei};
+    \node[anchor=north, font=\scriptsize\bfseries, text=red!75!black] at ($(r2.north)+(0,-0.1)$) {Regime 2 ($t \ge t_{\mathrm{actuate}}$): Irreversível pela Segunda Lei};
     \node[box, text width=6.6cm] (act) at (3.05, 0.72) {Passo Ativo Térmico / Biológico / de Fundição\\(Violação de Fronteira: Zona de Perigo, Necrose, Junta Fria)};
     \node[salv, text width=6.6cm] (fwd) at (3.05, -0.95) {\textbf{Saga Física Progressiva de Aproveitamento} (\texttt{SALVAGE\_COMPENSATING})\\Estacionar L2 Seguro $\to$ Rotear $10.000\,\mathrm{bp}$ Massa (\texttt{BSFL} / Forno / Refusão)};
 
@@ -515,6 +515,48 @@ $> 773.150\,\mathrm{mK}$ ($500^\circ\mathrm{C}$), esterilizando cada esporo em c
 Preta. Assim a Camada 4 honra a flecha do tempo: promessas digitais revertem com limpeza antes da
 atuação, enquanto a matéria viva flui para diante sem desperdício pela teia metabólica do comum.
 
+\subsection{Desvios Químicos e Clínicos de Aproveitamento (\emph{Chembench} e \emph{Materia Medica})}
+\label{subsec:chembench-materia-medica-salvage}
+
+A Versão~3.6 estende o Modelo de Saga em Dois Regimes e os portões pré-atuação de segurança para além de
+cozinhas domésticas e canteiros elevados rumo à química fina verde (\emph{Chembench},
+\texttt{shacl\_chi\_iota\_chembench\_v36}, rota \texttt{/l6/chi/chembench}, níveis
+\texttt{CHEM\_0}--\texttt{CHEM\_3}) e à produção clínica aberta (\emph{Materia Medica},
+\texttt{shacl\_chi\_materia\_medica\_v36}, rota \texttt{/l6/chi/materia-medica}, níveis
+\texttt{MED\_0}--\texttt{MED\_3}):
+
+\begin{enumerate}
+    \item \textbf{Listas de Bloqueio Pré-Voo de Síntese e Quarentena de Recipientes ($t < t_{\mathrm{actuate}}$):}
+    Antes de \texttt{col-execd} poder adquirir qualquer \texttt{L3ResourceLeaseLock} ou emitir um
+    \texttt{ActuationEnvelopeV1}, verificações SHACL de mundo fechado \texttt{@vocab: null} sobre regras
+    de projeto impõem vetos determinísticos pré-voo bloqueando qualquer receita sintética que toque
+    agentes químicos de uso dual ou explosivos (\texttt{dualUseChemicalWeapons\-AndExplosivesBanned}),
+    compostos halogenados \texttt{PFAS} ou viscose com dissulfeto de carbono (\texttt{CS2})
+    (\texttt{pfasHalogenatedAnd\-Cs2ViscoseBanned}) e corantes de metais pesados ou azo
+    (\texttt{heavyMetalAndAzoDyeMg == 0}, ao lado do curtimento sem cromo \texttt{Nu}). Simultaneamente,
+    travas de recurso BPMN impõem rígida \textbf{quarentena entre recipientes industriais
+    (\texttt{Alpha}/\texttt{Mu}) e clínicos/culinários (\texttt{Chi}/\texttt{Gamma})}
+    (\texttt{industrialVsClinicalVessel\-CrossContaminationBanned}), proibindo que lotes clínicos ou
+    alimentares sejam escalonados em vidrarias ou reatores com proveniência industrial, enquanto banem a
+    colocalização residencial de química perigosa e exigem $\ge 2$ guardiões em dupla custódia.
+    \item \textbf{Desvio por Pureza Clínica (\emph{Materia Medica}):}
+    Nos fluxos de \emph{Materia Medica}, a separação independente de liberação de controle de qualidade
+    \texttt{Iota} verifica cada lote por ensaio \texttt{HPLC/GC-MS} e teste de endotoxinas bacterianas.
+    Se a pureza em \texttt{HPLC/GC-MS} cair abaixo de $9.950\,\mathrm{bp}$
+    (\texttt{hplcGcMsPurityMinBp >= 9950}) ou a endotoxina ultrapassar $500\,\mathrm{mEU/mL}$
+    (\texttt{endotoxinMaxMeuPerMl <= 500}), \texttt{col-execd} veta deterministicamente a liberação
+    primária e desvia $10.000\,\mathrm{bp}$ do lote para \texttt{BIO\_WASTE\_SLUDGE}, encaminhando-o para
+    a pirólise estéril \texttt{Mu} em alta temperatura com escoamento zero
+    (\texttt{failedLotMuPyrolysis\-ZeroRunoffVerified == true}).
+    \item \textbf{Recuperação de Solventes em Circuito Fechado e Zero Efluente Não Tratado (\emph{Chembench}):}
+    Sob microrreatores de fluxo contínuo do \emph{Chembench}, bancadas químicas \texttt{Mu} impõem
+    $\ge 9.000\,\mathrm{bp}$ de recuperação de solventes em circuito fechado
+    (\texttt{solventClosedLoop\-RecoveryMinBp >= 9000}) e estritamente $0\,\mu\mathrm{g}$ de efluente
+    químico não tratado (\texttt{untreatedChemicalEffluentUg == 0}) antes de liberar portões de
+    compensação a jusante, enquanto encaminham qualquer resíduo de reação falha para a pirólise estéril
+    \texttt{Mu} com escoamento zero.
+\end{enumerate}
+
 \section{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$), Atrito de Hardware Sucateado da Camada 7 e a Progressão de Frota em 3 Camadas (\texttt{CCI-6}, \texttt{D5}, \texttt{D8})}
 \label{sec:erc-scavenged-l7-fleet-progression}
 
@@ -527,15 +569,16 @@ apenas por uma \textit{string} de ID de item. Pior: quando jogos ou simulações
 progresso tecnológico, quase universalmente inventam ``Árvores Tecnológicas'' artificiais de RPG (``Gaste
 500 Pontos de Ciência para desbloquear $+20\%$ de Eficiência do Forno'').
 
-A Pilha Soberana v5.0.0-HORIZON rejeita ambas as abstrações (\texttt{CCI-3}, \texttt{CCI-6}, \texttt{D5},
-\texttt{D8}). Primeiro, estabelece uma demarcação termodinâmica estrita entre a \textbf{Entropia Contínua
-de Perecíveis por Arrhenius} (domínio da lente \emph{A Despensa}) e o \textbf{Desgaste Mecânico Discreto
-por Ciclo} (domínio da lente \emph{A Oficina}). Segundo, precifica o \textbf{Custo de Reposição Ecológica
-($\lambda_{\mathrm{ERC}}$)} do berço ao berço de cada componente material em microjoules canônicos
-($\mu\mathrm{J}$), induzindo convergência voluntária para geometria modular aberta. Terceiro, modela o
-atrito real de arranque do Estágio 1A sobre \textbf{Hardware Resgatado da Camada 7} (aparelhos usados da
-OLX ou feira do rolo paulistana) e substitui bônus fictícios de RPG pela \textbf{Progressão Física da Frota
-de Hardware em 3 Camadas}.
+A \texttt{Versão~3.6} (\emph{Linha de Base Zero-Float de Mundo Fechado}) da Pilha Soberana rejeita ambas
+as abstrações (\texttt{CCI-3}, \texttt{CCI-6}, \texttt{D5}, \texttt{D8}). Primeiro, estabelece uma
+demarcação termodinâmica estrita entre a \textbf{Entropia Contínua de Perecíveis por Arrhenius} (domínio
+da lente \emph{A Despensa}) e o \textbf{Desgaste Mecânico Discreto por Ciclo} (domínio da lente \emph{A
+Oficina}). Segundo, precifica o \textbf{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$)} do berço ao
+berço de cada componente material em microjoules canônicos ($\mu\mathrm{J}$), induzindo convergência
+voluntária para geometria modular aberta. Terceiro, modela o atrito real de arranque do Estágio 1A sobre
+\textbf{Hardware Resgatado da Camada 7} (aparelhos usados da OLX ou feira do rolo paulistana) e substitui
+bônus fictícios de RPG pela \textbf{Progressão Física da Frota de Hardware em 3 Camadas} ao lado da
+rota de entrada pelo \textbf{Kit Semente Sem Terra de 5 Amigos}.
 
 \subsection{Entropia Contínua de Perecíveis por Arrhenius (\emph{A Despensa}) vs.\ Desgaste Mecânico Discreto por Ciclo (\emph{A Oficina})}
 \label{subsec:arrhenius-pantry-vs-workshop-wear}
@@ -632,23 +675,23 @@ $E_{\mathrm{recoverable\_stock}}(c_{\mathrm{open}})$. Portanto $\lambda_{\mathrm
 Equação~\ref{eq:erc-solver-objective} seleciona estritamente $c_{\mathrm{open}}$.
 \end{proof}
 
-\subsection{As Quatro Penalidades Estruturais do Hardware Resgatado da Camada 7 (``O Imposto da Gambiarra'')}
+\subsection{As Quatro Penalidades Estruturais do Hardware Resgatado da Camada 7 (``A Taxa dos Calços'')}
 \label{subsec:four-penalties-scavenged-l7}
 
-Nós Gênese reais do Estágio 1A (inicializando com a reserva fiduciária semente $\Phi_0$ de
-$2.000.000\,\text{centavos}$, equivalente operacional aos US\$ $20.000$ de referência---aprox.\ R\$ $100.000$
-na praça paulistana---sobre o Lote 402) não caem de órbita com um conjunto completo de máquinas em hardware
-aberto sob medida. Eles dão a partida adquirindo \textbf{Hardware Resgatado da Camada 7}: geladeiras
-usadas compradas na OLX ou em feiras do rolo, fornos de lastro comerciais com placas controladoras
-resinadas, eletrodomésticos travados por DRM e ferramentas elétricas de consumo com carcaças coladas
-(e não raro plugues fora do padrão \texttt{ABNT NBR 14136} ou circuitos mal dimensionados para a entrada
-\texttt{NBR 5410}). Ao longo da pilha de sete camadas, esse hardware hostil em caixa-preta da Camada 7
-impõe \textbf{Quatro Penalidades Estruturais (``O Imposto da Gambiarra'' / Taxa de Adaptação)},
-codificadas na Tabela~\ref{tab:four-scavenged-l7-penalties}.
+Assentamentos reais do Estágio 1A não caem de órbita com um conjunto completo de máquinas em hardware aberto
+sob medida, nem um domicílio precisa deter patrimônio fundiário ou uma reserva de capital $\Phi_0$ de
+US\$~20.000 para começar. Quer uma equipe dê a partida por meio de um Kit Semente Sem Terra de 5 Amigos em
+contexto urbano ou de uma reserva multifamiliar de lote do Estágio 1A, os nós iniciais comumente adquirem
+\textbf{Hardware Resgatado da Camada 7}: geladeiras usadas compradas na OLX ou em feiras do rolo, fornos
+de lastro comerciais com placas controladoras resinadas, eletrodomésticos travados por DRM e ferramentas
+elétricas de consumo com carcaças coladas (e não raro plugues fora do padrão \texttt{ABNT NBR 14136} ou
+circuitos mal dimensionados para a entrada \texttt{NBR 5410}). Ao longo da pilha de sete camadas, esse
+hardware hostil em caixa-preta da Camada 7 impõe \textbf{Quatro Penalidades Estruturais (``A Taxa dos
+Calços'')}, codificadas na Tabela~\ref{tab:four-scavenged-l7-penalties}.
 
 \begin{table}[htbp]
 \centering
-\caption{As Quatro Penalidades Estruturais do Hardware Resgatado da Camada 7 (``O Imposto da Gambiarra'') na Pilha Soberana (\texttt{CCI-6}, \texttt{D8}).}
+\caption{As Quatro Penalidades Estruturais do Hardware Resgatado da Camada 7 (``A Taxa dos Calços'') na Pilha Soberana (\texttt{CCI-6}, \texttt{D8}).}
 \label{tab:four-scavenged-l7-penalties}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -656,10 +699,10 @@ codificadas na Tabela~\ref{tab:four-scavenged-l7-penalties}.
 \toprule
 \textbf{Classe de Penalidade} & \textbf{Camada \& Registrador / Struct} & \textbf{Mecanismo Ciberfísico} & \textbf{Consequência Operacional em \texttt{col-execd}} \\
 \midrule
-1. \textbf{Adaptações L2 Parasitas} & Camada 2 (\texttt{col-telemetryd}) & \textit{Firmware} travado obriga alicates de corrente & Alta incerteza diagnóstica ($\pm 1.500\,\mathrm{bp}$), \\
-& \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} & externos, termistores colados com fita, leitores & inferência de estado atrasada e consumo fantasma \\
-& \texttt{parasitic\_shim\_overhead\_mw} & ópticos de 7 segmentos e tomadas inteligentes em & contínuo em espera ($45.000\,\mathrm{mW}$ por ferramenta \\
-& & torno de equipamentos caixa-preta. & adaptada). \\
+1. \textbf{Calços Externos Não Invasivos} & Camada 2 (\texttt{col-telemetryd}) & \textit{Firmware} travado obriga alicates de corrente & Alta incerteza diagnóstica ($\pm 1.500\,\mathrm{bp}$), \\
+& \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} & externos, termistores colados com fita, leitores & inferência de estado atrasada e consumo contínuo de \\
+& \texttt{shim\_tare\_overhead\_mw} & ópticos de 7 segmentos e tomadas inteligentes em & tara dos calços ($45.000\,\mathrm{mW}$ por ferramenta \\
+& & torno de equipamentos caixa-preta. & com calço). \\
 \addlinespace[3pt]
 2. \textbf{Bloqueios Cegos L4} & Camada 4 (\texttt{col-execd}) & Placa PCB selada oculta desgaste de rolamento, & Zero avisos de manutenção preditiva; ferramenta \\
 \textbf{no Meio do Lote} & \texttt{unscheduled\_fault\_prob\_bp} & resistência de enrolamento e fadiga térmica sob & opera até quebra súbita no meio do lote \\
@@ -686,12 +729,12 @@ longo de três camadas físicas de proveniência (\texttt{HardwareFleetTier}):
 
 \begin{enumerate}
     \item \textbf{Estágio I (\texttt{kScavengedLayer7Shimmed}, \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) --- Frota Resgatada da Camada 7:}
-    Oferece arranque físico rápido no Dia 0 a partir da reserva Gênese $\Phi_0$ de $2.000.000\,\text{centavos}$
-    (referência de US\$ $20.000$ no Lote 402), mas sofre todas as quatro penalidades da
-    Tabela~\ref{tab:four-scavenged-l7-penalties}: alto \texttt{parasitic\_shim\_overhead\_mw}, incerteza de
-    sensor de $\pm 1.500\,\mathrm{bp}$, bloqueios rígidos cegos crônicos no meio do lote
-    (\texttt{unscheduled\_fault\_prob\_bp = 350}), tributo recorrente de peças de reposição em moeda da
-    Camada 7 (\texttt{ScavengedHardwareTributeEvent}) e $\lambda_{\mathrm{ERC}}$ elevado.
+    Oferece arranque físico rápido no Dia~0 por meio de calços externos não invasivos, mas sofre todas as
+    quatro penalidades da Tabela~\ref{tab:four-scavenged-l7-penalties}: consumo contínuo de tara dos calços
+    (\texttt{shim\_tare\_overhead\_mw}), incerteza de sensor de $\pm 1.500\,\mathrm{bp}$, bloqueios rígidos
+    cegos crônicos no meio do lote (\texttt{unscheduled\_fault\_prob\_bp = 350}), tributo recorrente de
+    peças de reposição em moeda da Camada 7 (\texttt{ScavengedHardwareTributeEvent}) e
+    $\lambda_{\mathrm{ERC}}$ elevado.
 
     \item \textbf{Estágio II (\texttt{kRightToRepairHybrid}, \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}) --- Frota Híbrida de Direito ao Reparo:}
     Descartar um forno comercial de lastro em ferro fundido de $400\,\mathrm{kg}$ ou um torno mecânico de
@@ -712,8 +755,7 @@ longo de três camadas físicas de proveniência (\texttt{HardwareFleetTier}):
     Projetada nativamente em torno de geometria modular aberta (fixadores $\mathrm{M6}$/$\mathrm{M8}$,
     rolamentos ISO padrão, baias Gastronorm/Euro-tote) e Gêmeos Digitais da Camada 2 autenticados por
     \texttt{ATECC608A} (precisão de $\pm 50\,\mathrm{bp}$). Análise contínua de harmônicos acústicos de
-    rolamentos e telemetria de resistência de enrolamento do motor detectam desgaste $40\,\mathrm{horas\ de\
-    operação}$ antes da falha física ($\texttt{unscheduled\_fault\_prob\_bp} \le 5\,\mathrm{bp}$). Em vez de
+    rolamentos e telemetria de resistência de enrolamento do motor detectam desgaste $40\,\text{horas de operação}$ antes da falha física ($\texttt{unscheduled\_fault\_prob\_bp} \le 5\,\mathrm{bp}$). Em vez de
     sofrer abortos catastróficos de caldo ou fundição no meio do lote, \texttt{col-execd} encaixa
     automaticamente uma \textbf{troca métrica preventiva de 5 minutos} entre lotes de produção usando uma
     bucha ou vedação de reposição fabricada localmente em uma Bancada de Fazedores vizinha---fechando o
@@ -744,3 +786,70 @@ Capítulo~\ref{ch:cybernetics-salvage} e o Capítulo~\ref{ch:somatic-ux} unem a 
 libertação humana: todo retrofit de Estágio II e toda ferramenta de especificação aberta de Estágio III
 reduz diretamente emergências de aproveitamento do Regime 2 no meio do lote, devolvendo horas calmas e
 não monitoradas ao comum humano.
+
+\subsection{Extensões da Frota de Hardware: \emph{Lithos}, \emph{Circuitbench}, \emph{Powerbench} e \emph{Cellbench}}
+\label{subsec:hardware-fleet-extensions-v36}
+
+Na \texttt{Versão~3.6}, a Cascata de Adaptação de Hardware BPMN em 3 Níveis
+(\texttt{EvaluateBpmnHardwareCascadeV50} em \texttt{src/daemons/col-execd/execd\_self\_host.hpp}) governa
+quatro domínios especializados de fabricação industrial e de silício ao lado dos eletrodomésticos. Sempre
+que o equipamento local escala potência ou volume de lote, \texttt{EvaluateBpmnHardwareCascadeV50} aplica
+o Nível~1 \texttt{SI\_PARAMETER\_SCALING} ($k = \lceil P_{\mathrm{req}} / P_{\mathrm{avail}} \rceil$ em
+inteiros puros de 64 bits) ou o Nível~2 \texttt{MACRO\_ACTIVITY\_SUBSTITUTION}; sempre que um portão físico
+de segurança ou piso de hardware não é atendido, ele interrompe no Nível~3
+\texttt{TRUE\_CONSTRAINT\_HARD\_BLOCK} e emite um \texttt{UpwardYieldPacket} e um
+\texttt{SemanticDiffRecord} anônimos:
+
+\begin{itemize}
+    \item \textbf{Escada de Silício em Sociedade Aberta \emph{Lithos} (\texttt{SIL-0}--\texttt{SIL-3}, \texttt{shacl\_zero\_lithos\_v36}):}
+    Modela uma progressão honesta de silício em quatro patamares, desde o garimpo de placas
+    (\texttt{SIL\_0\_BOARD\_SALVAGE}) e escrita direta OSAT aberta (\texttt{SIL\_1}) até ASICs e FPGAs
+    biorregionais com PDK aberto de $130\text{--}180\,\mathrm{nm}$ (\texttt{SIL\_2\_BIOREGIONAL\_130\_180NM\_FAB})
+    e fundições cooperativas planetárias DUV de $28\text{--}65\,\mathrm{nm}$ (\texttt{SIL\_3}), rejeitando
+    explicitamente alegações utópicas de EUV de quintal
+    (\texttt{sub28nmEuvNotSurvival\-DependencyFlag == true}). Os fluxos impõem cadeias de ferramentas
+    RTL-para-GDSII abertas, auditoria óptica/SEM de porta traseira em pastilha
+    (\texttt{gdsiiToDieOpticalSem\-AuditVerified}), $\ge 9.000\,\mathrm{bp}$ de reciclagem em circuito
+    fechado de água ultrapura, $0\,\mu\mathrm{g}$ de efluente não tratado de fluoreto/solvente,
+    fotorresiste livre de \texttt{PFAS} e bloqueios de dupla custódia em bancada úmida.
+    \item \textbf{Fabricação Eletrônica \emph{Circuitbench} (\texttt{shacl\_alpha\_circuitbench\_v36}):}
+    Governa o projeto e a montagem local de PCBs sobre padrões de fresagem CNC livre de químicos, exigindo
+    trilhas e espaçamento reparáveis à mão $\ge 200\,\mu\mathrm{m}$
+    (\texttt{minHandRepairableTraceSpaceUm >= 200}), exaustão de fumos de solda com $\mathrm{PM}_{2{,}5} \le
+    15\,\mu\mathrm{g/m^3}$ (\texttt{benchSolderFumeMaxPm25UgM3 <= 15}), $0\,\mu\mathrm{g}$ de efluente de
+    metais pesados (\texttt{heavyMetalEffluentUg == 0}), placas-portadoras de cômputo soquetadas para
+    $\ge 20$ anos e triagem \texttt{Rho} de implantes de hardware.
+    \item \textbf{Elétrica Pesada \emph{Powerbench} (\texttt{shacl\_alpha\_powerbench\_v36}):}
+    Orquestra rebobinagem de motores, transformadores e quadros de manobra impondo $\ge 7.000\,\mathrm{bp}$ de
+    enrolamentos de cobre reciclado \texttt{Mu} (\texttt{muRecycledCopperWinding\-RatioBp >= 7000}),
+    $\le 15\,\mu\mathrm{g/m^3}$ de $\mathrm{PM}_{2{,}5}$ na cura de verniz, $\ge 100\,\mathrm{M}\Omega$ de
+    resistência de isolamento \texttt{Iota}, bloqueios LOTO de alta tensão por $\ge 2$ guardiões e um
+    desarme físico por alavanca vermelha com zero software que abre em $\le 4\,\mathrm{ms}$
+    (\texttt{mechanicalRedLeverTripMaxMs <= 4}, \texttt{zeroSoftwareInTripPathVerified == true}).
+    \item \textbf{Armazenamento de Energia \emph{Cellbench} (\texttt{shacl\_alpha\_cellbench\_v36}):}
+    Governa montagem de baterias e triagem de células LFP/íon-Na de segunda vida com SOH mínimo de pacote
+    de tração $\ge 8.000\,\mathrm{bp}$ (\texttt{tractionPackMinSohBp >= 8000}) e de banco estacionário
+    $\ge 6.500\,\mathrm{bp}$ (\texttt{stationaryBankMinSohBp >= 6500}), dispersão de resistência interna em
+    série $\le 500\,\mathrm{bp}$, zero células NMC residenciais dentro de espaços \texttt{R0}/\texttt{R1}
+    (\texttt{nmcInsideResidentialR0R1Banned == true}), barreiras térmicas cerâmicas, $0\,\mu\mathrm{g}$ de
+    massa de bateria em aterro e cortes térmicos rígidos limitados em $[313.150,\, 328.150]\,\mathrm{mK}$.
+\end{itemize}
+
+\subsection{O Kit Semente Sem Terra de 5 Amigos e a Graduação para Âncoras Maduras do Estágio 2/3}
+\label{subsec:five-friend-seed-kit}
+
+Abrir a implantação do Dia~0 com uma reserva de lote de US\$~20.000 e um \textit{cluster} 2U
+$3\times\,\text{RK3588}$ sugeriria que a orquestração soberana exige patrimônio fundiário e capital inicial
+pesado. Na \texttt{Versão~3.6}, a orquestração cibernética do Estágio~1A inicializa com limpeza no
+\textbf{Kit Semente Sem Terra de 5 Amigos} ($<$~US\$~500 no total, $<$~US\$~100 por
+guardião, $0$ patrimônio fundiário e um único Nó Doméstico de $12\,\mathrm{W}$) dentro de apartamentos
+alugados, \emph{plexes} de inverno ou cômodos compartilhados de bairro ao longo de
+\texttt{BIOME-01}--\texttt{BIOME-12}. Sobre \texttt{col-execd} e \texttt{col-swarmd}, o núcleo semente de
+cinco guardiões executa coordenação determinística de compras coletivas em volume, filas de reparo de
+ferramentas compartilhadas no \emph{Circuitbench}/\emph{Powerbench} e partilha antidesperdício em \emph{A
+Despensa} usando calços externos não invasivos e observações manuais assinadas---tornando-se superavitário
+em fluxo de caixa pelas economias de compra coletiva e reparo logo nos primeiros ciclos enquanto acumula
+lastro em \texttt{ProofOfStewardshipRetrofitRecordV50}. Somente à medida que o nó amadurece para os
+Estágios~2/3 é que esse excedente acumulado se gradua em uma \textbf{Âncora de Assentamento Maduro do
+Estágio~2/3} (\textit{cluster} 2U $3\times\,\text{RK3588}$ com resfriamento passivo, armazenamento LFP de
+$15\,\mathrm{kWh}$ e recuperação hidrônica do calor computacional).

@@ -36,8 +36,9 @@ Beer \parencite{beer1972,beer1979}.
 \section{Adjacência Estrita em Sete Camadas e a Membrana Bilateral de Soquetes}
 \label{sec:ch1-bilateral-sockets}
 
-A Pilha Soberana impõe uma topologia linear estrita ao longo de suas sete camadas: Camada~1
-(Realidade Física e o Gêmeo Digital Oasis na Camada~1b), Camada~2 (Reflexos de Hardware,
+A Pilha Soberana impõe uma topologia linear estrita ao longo de suas sete camadas: \texttt{L1 + SimL2}
+(Realidade Física e Camada~2 Simulada em \texttt{engine/l2\_sim/} emitindo
+\texttt{QUALITY\_SIMULATED = 0x01} para \texttt{External L3--L7} não modificado), Camada~2 (Reflexos de Hardware,
 \texttt{col-peripheral}), Camada~3 (Livro-Contábil Termodinâmico e Armazenamento CRDT,
 \texttt{col-storaged}), Camada~4 (Orquestrador Determinístico, \texttt{col-execd}), Camada~5
 (Governança Policêntrica e Teia de Confiança, \texttt{col-kmsd}), Camada~6 (Intenção
@@ -86,7 +87,7 @@ L5 & \texttt{col-kmsd} (Governança/WoT) & \texttt{l4\_l5.sock} (\texttt{SEQPACK
 \textbf{L4} & \textbf{\texttt{col-execd} (Orquestrador)} & \textbf{Próprio (VM Wasmtime 10 Hz)} & \textbf{\texttt{seccomp-bpf}: \texttt{AF\_INET/6} bloqueado} \\
 L3 & \texttt{col-storaged} (CRDT/Livro-Contábil) & \texttt{l3\_l4.sock} (\texttt{SEQPACKET}) & \texttt{SO\_PEERCRED} UID == \texttt{uid\_col\_storaged} \\
 L2 & \texttt{col-peripheral} (MCU/Zephyr) & \textit{Proibido} (0 FDs GPIO/I2C) & Aperto de Mão Eferente mediado via L3 \\
-L1 / 1b & Bioma \& Gêmeo SITL Oasis & \textit{Proibido} (anel UHAI isolado) & Sinalizadores de proveniência epistêmica (\texttt{0x01..0x20}) \\
+L1 + SimL2 & Física + L2 Simulada (\textit{Oasis}/\textit{Horizons}) & \textit{Proibido} (isolado do anel UHAI) & \texttt{QUALITY\_SIMULATED = 0x01} para \texttt{External L3--L7} não modificado \\
 \bottomrule
 \end{tabular}%
 }
@@ -155,7 +156,7 @@ zero membros em ponto flutuante), ecoando a disciplina canônica declarada em
 \begin{lstlisting}[language=C++,caption={Cabeçalho de fio SEQPACKET bilateral e verificação de credenciais de par no kernel em \texttt{col-execd}.},label={lst:ch1-membrane-header}]
 struct alignas(8) BilateralSeqPacketHeader {
     uint32_t magic{0x434F4C34U};      // Discriminador de quadro "COL4" (4B)
-    uint16_t protocol_version{0x0301};// ABI de fio v3.1 ratificada (2B)
+    uint16_t protocol_version{0x0306};// ABI de fio v3.6 ratificada (2B)
     uint16_t opcode{0};               // Opcode tipado L3<->L4 ou L4<->L5 (2B)
     uint64_t sender_hlc{0};           // Relogio Logico Hibrido monotonico (8B)
     uint64_t correlation_id{0};       // Nonce de correspondencia requisicao/yield (8B)
@@ -192,11 +193,11 @@ disjuntas e fixadas por soquete: \texttt{0x0300..0x03FF} é aceito unicamente em
 \texttt{l3\_l4.sock}, enquanto \texttt{0x0500..0x05FF} é aceito unicamente em
 \texttt{l4\_l5.sock}. Qualquer opcode fora de sua faixa dispara falha imediata de
 protocolo e evento de auditoria. A Tabela~\ref{tab:ch1-wire-opcodes} enumera as principais
-classes de mensagens ratificadas na v3.1.
+classes de mensagens ratificadas na v3.6.
 
 \begin{table}[htbp]
 \centering
-\caption{Principais Opcodes de Fio Ratificados na v3.1 entre \texttt{l3\_l4.sock} e \texttt{l4\_l5.sock}}
+\caption{Principais Opcodes de Fio Ratificados na v3.6 entre \texttt{l3\_l4.sock} e \texttt{l4\_l5.sock}}
 \label{tab:ch1-wire-opcodes}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -369,10 +370,16 @@ demarcação computacional rígida através da cintura superior da Pilha Soberan
         nem editar diretamente tabelas de bytecode BPMN da Camada~4.
 \item \textbf{A Camada 6 Carrega $100\%$ do Ônus do Significado Semântico Humano (\texttt{col-commonsd} + \texttt{col-gatewayd}):}
         Operando como um daemon de protocolo semântico local no estilo HTTP que serve
-        Lentes de Aplicação plurais (\textit{A Despensa}, \textit{A Oficina}, \textit{A
-        Padaria / Cozinha}, \textit{Estúdio Forja do Cenário Zero}), a Camada~6 atua como um
-        \textbf{Compilador Societal Descendente} ($\Pi_{\mathrm{down}}$) e um
-        \textbf{Descompilador Societal Ascendente} ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$).
+        \textbf{17+ Lentes de Aplicação plurais}---desde \textit{A Despensa}, \textit{A
+        Oficina}, \textit{A Padaria / Cozinha} e \textit{Estúdio Forja do Cenário Zero} até
+        \textit{Passarela} (\textit{Waystation}), \textit{Atrium}, \textit{Lithos},
+        \textit{Circuitbench}, \textit{Powerbench}, \textit{Cellbench}, \textit{Materia
+        Medica}, \textit{Chembench}, \textit{Wellcraft}, \textit{Joy of Creating},
+        \textit{Temenos}, \textit{Xenia}, \textit{Politeia}, \textit{Techne},
+        \textit{Episteme}, \textit{Linha de Abrigo} (\textit{Harborline}) e \textit{Via de
+        Paz} (\textit{Peaceway})---a Camada~6 atua como um \textbf{Compilador Societal
+        Descendente} ($\Pi_{\mathrm{down}}$) e um \textbf{Descompilador Societal Ascendente}
+        ($\Pi_{\mathrm{up}}^{\mathrm{diff}}$).
 \end{itemize}
 
 Formalmente, o funtor de compilação descendente $\Pi_{\mathrm{down}}$ e o funtor de
@@ -384,13 +391,58 @@ estritamente através das membranas adjacentes \texttt{SOCK\_SEQPACKET}:
 \end{align}
 
 Na passagem descendente $\Pi_{\mathrm{down}}$, quando um Guardião instancia uma planta
-franqueada chave na mão das Bibliotecas Soberanas ou bifurca uma agenda local em uma lente
-da Camada~6, o \texttt{col-commonsd} normaliza unidades artesanais humanas em inteiros SI
-canônicos de ponto fixo de 64 bits antes da Leitura Determinística do Estágio~4, computa o
-delta estrutural da AST em relação a \texttt{parentBlueprintCid} e compila \textit{apenas}
-o delta ratificado para baixo através da Camada~5 (\texttt{PolicyBundle\_CID}) na Camada~4
-(vínculos de parâmetros de \texttt{workflow\_def\_cid}), preservando intactos os portões
-verificados de sanitização de Bigelow e bloqueio/etiquetagem (LOTO).
+franqueada chave na mão das Bibliotecas Soberanas ou bifurca uma agenda local em qualquer uma das
+17+ Lentes de Aplicação da Camada~6, o \texttt{col-commonsd} valida primeiro a carga útil contra
+\textbf{20 formas SHACL \texttt{@vocab: null} (\texttt{sh:closed: true}) de mundo fechado} em
+\texttt{core/6\_intent/shacl/} (verificadas ao longo de 98/98 testes executáveis de
+falsificação). Em seguida, ele normaliza unidades artesanais humanas em inteiros SI canônicos de
+ponto fixo de 64 bits antes da Leitura Determinística do Estágio~4, computa o delta estrutural da
+AST em relação a \texttt{parentBlueprintCid} e compila \textit{apenas} o delta ratificado para
+baixo através da Camada~5 (\texttt{PolicyBundle\_CID}) na Camada~4 (vínculos de parâmetros de
+\texttt{workflow\_def\_cid} e invariantes de contrato L3/L4/L5), preservando intactos os portões
+verificados de sanitização de Bigelow, quarentena de vasos do \textit{Chembench} e
+bloqueio/etiquetagem (LOTO).
+
+Para manter esse duto de compilação aterrado em vez de derivar para abstrações frágeis da Web
+Semântica, a \texttt{v3.6} trava a interface semântica L3/L4/L5/L6 sobre uma \textbf{Escada
+Semântica Aterrada em 5 Níveis}:
+\begin{enumerate}
+\item \textbf{Nível~1 --- Primitivas SI Canônicas e Contratos de Fio de Mundo Fechado:}
+        Todo quadro de fronteira utiliza \texttt{@vocab: null} e \texttt{sh:closed: true} sobre
+        registradores SI inteiros puros de 64 bits (\texttt{\_uj}, \texttt{\_mw}, \texttt{\_mg},
+        \texttt{\_mk}, \texttt{\_cb}, \texttt{\_bp}), mantendo cadeias de texto localizadas da
+        interface estritamente na borda da Camada~6.
+\item \textbf{Nível~2 --- Proveniência Federada e Linhagem Material (\texttt{PROV-O} / CIDs):}
+        DAGs endereçados por conteúdo e assinados por múltiplos proprietários rastreiam silício
+        do \textit{Lithos}, pacotes de bateria do \textit{Cellbench}, lotes HPLC de
+        \textit{Materia Medica} e atestações de replicação e \texttt{FPIC} de \textit{Episteme}
+        entre livros-contábeis autônomos da Camada~3.
+\item \textbf{Nível~3 --- Extensões Regionais Sem Permissão (Sobreposições no Estilo CSR):}
+        Formas nucleares universais \texttt{col:*} permanecem invariantes enquanto assembleias
+        regionais anexam sobreposições com espaço de nomes da Camada~7 (como
+        \texttt{qc:fusParcelId} ou \texttt{br:sisgenHash}) sem bifurcar os esquemas nucleares
+        das Camadas~4 ou~5.
+\item \textbf{Nível~4 --- Equivalências Graduadas \texttt{SKOS} Assinadas por Humanos:}
+        Adaptadores versionados mapeiam termos entre comunidades explicitamente via
+        \texttt{exactMatch} (automatizado), \texttt{closeMatch} (confirmado por humanos) e
+        \texttt{unmappable} (parada rígida roteada aos Guardiões de
+        \textit{Epsilon}/\textit{Xenia}). Modelos locais de pesos abertos podem rascunhar
+        equivalências offline, humanos coassinam uma vez e a execução em tempo real roda
+        deterministicamente com zero inferência de IA.
+\item \textbf{Nível~5 --- Consultas de Grafo Locais Limitadas (Datalog / SPARQL-Lite):}
+        Auditorias finitas e determinísticas de impacto e privacidade---como verificar zero
+        caminhos de grafo a partir de registros privados de \texttt{Chi}/\texttt{Tau}/\texttt{Phi}
+        para dentro de qualquer exportação \textit{Xenia}---executam estritamente dentro do
+        \textbf{teto de memória linear WASM de 256~MiB} do \texttt{col-execd} e de orçamentos
+        fixos de combustível.
+\end{enumerate}
+
+Essa escada é protegida por uma \textbf{Linha Vermelha Dura} explícita: a Pilha Soberana
+permite \textit{zero} motores de inferência OWL~DL de mundo aberto em daemons de produção ou
+caminhos de segurança, \textit{zero} achatamento cultural ou jurídico via \texttt{owl:sameAs}
+(nunca colapsando posse fundiária FUS, zelo \textit{Quilombola}, consciência do \textit{Temenos}
+ou estatutos trabalhistas regionais em equivalências falsas) e \textit{zero} negociação autônoma
+ao vivo de ontologias entre nós não validados em tempo de execução.
 
 Inversamente, na passagem ascendente $\Pi_{\mathrm{up}}^{\mathrm{diff}}$, sempre que o
 \texttt{col-execd} encontra uma fronteira física, espacial ou constitucional que não pode
@@ -422,9 +474,9 @@ Diff Semântico na Camada~6.
 \addlinespace
 \textbf{3. \texttt{UNMAPPED\_POLICY\_}} \textbf{\texttt{CONFLICT}} (\texttt{D6} Via Lenta) & Dois fluxos coiguais de Nível~4 solicitam concessão conflitante do pátio no sábado sem precedente compilado de desempate. & \textit{``Contenção Não Mapeada do Pátio (Voto de Precedente em Via Lenta): Descarga do Forno de Cerâmica e Ensaio de Teatro de Bonecos das Crianças solicitam ambos a concessão do Pátio no sábado às 10:00. Ratificar uma resolução sob $V_i(t) = 1 + R_i(t)$ compilará um precedente permanente de desempate na Camada~4 para que vocês nunca votem nisso novamente.''} \\
 \addlinespace
-\textbf{4. \texttt{TRUE\_CONSTRAINT\_}} \textbf{\texttt{HARDWARE\_GAP}} (\texttt{D8} Nível 3) & Planta chave na mão exige armazenamento frio $\le 277\,150\,\mathrm{mK}$ ($4{,}0\,^\circ\mathrm{C}$); Gêmeo L2 local relata apenas despensa ambiente ($291\,150\,\mathrm{mK}$). & \textit{``Instanciação de Planta Interrompida --- Restrição de Cadeia Fria Ausente: Cozinha Cooperativa Modelo exige >= 120 L de câmara fria a <= 4,0 °C (277.150 mK). Gêmeo Digital L2 local não relata refrigeração abaixo de 18,0 °C (291.150 mK; déficit de 14.000 mK). [Vincular Concessão de Câmara Fria do Vizinho R1], [Obter/Retrofittar Refrigerador] ou [Alternar para Bifurcação de Cardápio de Feijão Seco].''} \\
+\textbf{4. \texttt{TRUE\_CONSTRAINT\_}} \textbf{\texttt{HARDWARE\_GAP}} (\texttt{D8} Nível 3) & Planta chave na mão exige armazenamento frio $\le 277\,150\,\mathrm{mK}$ ($4{,}0\,^\circ\mathrm{C}$); Gêmeo L2 local relata apenas despensa ambiente ($291\,150\,\mathrm{mK}$). & \textit{``Instanciação de Planta Interrompida --- Restrição de Cadeia Fria Ausente: Cozinha Cooperativa Modelo exige >= 120 L de câmara fria a <= 4,0 C (277.150 mK). Gêmeo Digital L2 local não relata refrigeração abaixo de 18,0 C (291.150 mK; déficit de 14.000 mK). [Vincular Concessão de Câmara Fria do Vizinho R1], [Obter/Retrofittar Refrigerador] ou [Alternar para Bifurcação de Cardápio de Feijão Seco].''} \\
 \addlinespace
-\textbf{5. \texttt{SCAVENGED\_L7\_}} \textbf{\texttt{BLIND\_HARDBLOCK}} (\texttt{D8} Estágio I) & Aparelho reaproveitado Estágio~I (\texttt{0x04}) derruba corrente para $0\,\mathrm{mW}$ a meio lote com \texttt{FAULT\_ERR\_42} opaco e zero pré-aviso de desgaste. & \textit{``Bloqueio Rígido Não Agendado a Meio Lote no Forno de Lastro Garimpado \#1: Adaptador TC parasitário detectou circuito aberto súbito do aquecedor a 341.150 mK enquanto o TTL da massa na Despensa corre. [Redirecionar Lote para Saga de Salvamento na Cuba \#2 da Cozinha], [Preparar Kit Híbrido de Retrofit Direito-ao-Reparo (Cunha Prova de Zelo L3)] ou [Escalonar Tributo L7 de Peça de Reposição].''} \\
+\textbf{5. \texttt{SCAVENGED\_L7\_}} \textbf{\texttt{BLIND\_HARDBLOCK}} (\texttt{D8} Estágio I) & Aparelho reaproveitado Estágio~I com calço externo não invasivo (\texttt{0x04}) derruba corrente para $0\,\mathrm{mW}$ a meio lote com \texttt{FAULT\_ERR\_42} opaco e zero pré-aviso de desgaste. & \textit{``Bloqueio Rígido Não Agendado a Meio Lote no Forno de Lastro Garimpado \#1: Calço externo não invasivo de TC detectou circuito aberto súbito do aquecedor a 341.150 mK (consumo contínuo de tara do calço registrado) enquanto o TTL da massa na Despensa corre. [Redirecionar Lote para Saga de Salvamento na Cuba \#2 da Cozinha], [Preparar Kit Híbrido de Retrofit Direito-ao-Reparo (Cunha Prova de Zelo L3)] ou [Escalonar Tributo L7 de Peça de Reposição].''} \\
 \bottomrule
 \end{tabular}%
 }
@@ -465,7 +517,7 @@ DIDs reais de cidadãos tivessem algum dia cruzado \texttt{l4\_l5.sock} para den
 campo, qualquer inspeção somente-leitura dos logs de execução da Camada~4 teria exposto um
 dossiê cronológico dos movimentos físicos de cada cidadão através do assentamento.
 
-Na especificação de fio v3.1 ratificada, DIDs em texto claro são incondicionalmente
+Na especificação de fio v3.6 ratificada, DIDs em texto claro são incondicionalmente
 proibidos através de \texttt{l4\_l5.sock}. Sempre que um Guardião se compromete com uma
 tarefa humana voluntária na Camada~6, o \texttt{col-kmsd} verifica que o Guardião detém as
 credenciais de segurança exigidas na Camada~5 e cunha um \textbf{\texttt{ClaimHandle}} de
@@ -609,8 +661,10 @@ Soberana:
         sensores do Raciocínio Espacial em Malha (MSR), garantindo que fluxos não possam
         alucinar inventário nem mascarar uma válvula travada.
 \item \textbf{Sistema 4 (Inteligência Ambiental e Simulação de Exterior-e-Futuro):}
-        Realizado pela \textbf{Camada~6 (\texttt{col-intentd})} pareada ao \textbf{Oasis
-        (\texttt{Camada 1b})}. O Sistema~4 olha para fora---previsões meteorológicas,
+        Realizado pela \textbf{Camada~6 (\texttt{col-intentd})} pareada ao \textbf{\texttt{L1 + SimL2}}
+        (o Contínuo de Três Jogos---\textit{Oasis} $R_0$--$R_2 \to$ \textit{Horizons: Towns}
+        $R_3$--$R_4 \to$ \textit{Horizons: Earth} $R_5$--$R_6$---sob Névoa Estocástica Legada).
+        O Sistema~4 olha para fora---previsões meteorológicas,
         hidrologia da bacia e tratados prospectivos---simulando revisões candidatas de BPMN
         ao longo de mais de $10\,000$ tiques acelerados de maturação em sombra antes de
         propor adaptações à comunidade.

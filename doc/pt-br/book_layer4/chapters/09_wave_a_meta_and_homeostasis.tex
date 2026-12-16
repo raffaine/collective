@@ -58,20 +58,20 @@ orquestração precisa satisfazer três precondições cibernéticas inegociáve
     \node[anchor=north west, font=\footnotesize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Camada 5 (\texttt{col-kmsd}): Veto de Estúdio, \texttt{Treaty\_CID} Tripartite, Quórum Shamir 3-de-5 \& Bloqueio \texttt{RestShield}};
 
     % Plano do Orquestrador L4
-    \node[layerbox, minimum width=13.6cm, minimum height=4.4cm, below=0.95cm of l5] (l4) {};
+    \node[layerbox, minimum width=13.6cm, minimum height=4.75cm, below=0.95cm of l5] (l4) {};
     \node[anchor=north west, font=\footnotesize\bfseries] at ($(l4.north west)+(0.15,-0.12)$) {Camada 4 (\texttt{col-execd} @ 10 Hz): Coreografia BPMN Autonômica \& Somática da Onda A};
 
     % Coluna Cenario Zero
-    \node[wfbox, anchor=north west] (zero-auto) at ($(l4.north west)+(0.35,-0.75)$) {\textbf{Zero (Autonômico)}\\Compilação Multi-Arq 2-de-3 / 3-de-3\\Canário \texttt{L1b} 10.000 Ticks \& A/B};
-    \node[sombox, below=0.45cm of zero-auto] (zero-som) {\textbf{Zero (Somático)}\\Curadoria Merkle SBOM \&\\Coassinatura Dupla de Guilda};
+    \node[wfbox, minimum height=1.35cm, anchor=north west] (zero-auto) at ($(l4.north west)+(0.35,-0.75)$) {\textbf{Zero (Autonômico)}\\Multi-Arq 2-de-3 / 3-de-3, \texttt{256 MiB} WASM\\Canário \texttt{SimL2} 10.000 Ticks \& A/B};
+    \node[sombox, minimum height=1.35cm, below=0.45cm of zero-auto] (zero-som) {\textbf{Zero (Somático)}\\Merkle SBOM, \textit{Lithos} (\texttt{SIL-0..3})\\\& Coassinatura Dupla de Guilda};
 
     % Coluna Cenario Tau
-    \node[wfbox, right=0.55cm of zero-auto] (tau-auto) {\textbf{Tau (Autonômico)}\\Arranque \texttt{CleanSlateGenesis}\\Cascata Nó 0 \& Ping Shamir};
-    \node[sombox, below=0.45cm of tau-auto] (tau-som) {\textbf{Tau (Somático)}\\Cerimônia NFC \texttt{ATECC608A} \&\\Prova Prática Equivalência Kappa};
+    \node[wfbox, minimum height=1.35cm, right=0.55cm of zero-auto] (tau-auto) {\textbf{Tau (Autonômico)}\\Arranque \texttt{CleanSlateGenesis}\\Semente 5 Amigos \& Ping Shamir};
+    \node[sombox, minimum height=1.35cm, below=0.45cm of tau-auto] (tau-som) {\textbf{Tau (Somático)}\\NFC \texttt{ATECC608A}, \textit{Passarela}\\(\texttt{CLEAN\_DEPARTURE}) \& \texttt{Kappa}};
 
     % Coluna Cenario Sigma
-    \node[wfbox, right=0.55cm of tau-auto] (sig-auto) {\textbf{Sigma (Autonômico)}\\Guarda Assimétrico \texttt{ChillLoop}\\Teto 450 cB \& Governador Inverno};
-    \node[sombox, below=0.45cm of sig-auto] (sig-som) {\textbf{Sigma (Somático)}\\\texttt{RestShield} Voluntário \&\\Redistribuição Pool do Comum};
+    \node[wfbox, minimum height=1.35cm, right=0.55cm of tau-auto] (sig-auto) {\textbf{Sigma (Autonômico)}\\Guarda Assimétrico \texttt{ChillLoop}\\Teto 450 cB \& Governador Inverno};
+    \node[sombox, minimum height=1.35cm, below=0.45cm of sig-auto] (sig-som) {\textbf{Sigma (Somático)}\\\texttt{RestShield} Voluntário, \textit{Inner Eye}\\Fronteira RO \& Pool do Comum};
 
     % Plano de Livro-Contabil L3
     \node[layerbox, minimum width=13.6cm, minimum height=1.35cm, below=0.95cm of l4] (l3) {};
@@ -153,7 +153,7 @@ no plano autonômico:
     para as casas de banho do Cenário Zeta e as estufas do Cenário Gama \parencite{georgescu1971}.
     \item \textbf{Imersão Canário em Gêmeo Sombra (\texttt{wf.zero.oasis\_canary\_gate}):} Inicializa
     \textit{daemons} candidatos da pilha e \textit{firmware} Zephyr RTOS da Camada~2 dentro de uma
-    \textit{sandbox} isolada da \textbf{Camada~1b Oasis} para uma imersão adversarial obrigatória de
+    \textit{sandbox} isolada \textbf{\texttt{L1 + SimL2} \emph{Oasis}} sob Névoa Estocástica Legada para uma imersão adversarial obrigatória de
     $10.000\text{ ticks}$.
     \item \textbf{Aprovação Dupla de Guildas e Promoção Atômica A/B
     (\texttt{wf.zero.dual\_guild\_signoff} $\to$ \texttt{wf.zero.ab\_atomic\_promotion}):} Exige
@@ -192,15 +192,22 @@ módulos Wasmtime BPMN e \textit{firmware} RTOS da Camada~2.
 
 Na Equação~\eqref{eq:zero-canary}, o auditor binário estático varre todas as seções de código WASM e ELF
 para verificar zero \textit{opcodes} em ponto flutuante (\texttt{0x43}/\texttt{0x44} em WASM; instruções
-SSE/FP em caminhos de estado determinístico) e zero importações de soquete que saltem camadas. Binários
-aprovados entram no \textbf{Portão Canário Oasis de 10.000 Ticks}: \texttt{col-execd} conecta o
-\textit{daemon} candidato a um \texttt{uhai\_telemetry.ring} em \textit{sandbox} marcado explicitamente
-com \texttt{QUALITY\_SIMULATED = 0x01} enquanto \texttt{col-adversaryd} injeta mais de 480 partições
-bizantinas sintéticas de rede, desvios de relógio e quedas de tensão \parencite{grieves2014digital}.
-Qualquer divergência de resumo criptográfico em $\mathcal{B}$, violação ética ou \textit{deadlock} no
-canário dispara um \textbf{Aborto Pré-Atuação de Regime 1} ($t < t_{\mathrm{actuate}}$), colocando em
-quarentena a cadeia de ferramentas divergente e liberando reservas de computação sem tocar nos
-\textit{daemons} vivos \parencite{garciamolina1987sagas}.
+SSE/FP em caminhos de estado determinístico) e zero importações de soquete que saltem camadas. Sob a
+\texttt{v3.6} Linha de Base de Mundo Fechado Sem Ponto Flutuante, todo módulo BPMN compilado executando
+dentro da \textit{sandbox} Wasmtime do \texttt{col-execd} é adicionalmente limitado por um teto rígido de
+\textbf{memória linear de $256\,\mathrm{MiB}$ ($268.435.456$~bytes)}---que também restringe auditorias
+finitas Datalog e SPARQL-lite nas Camadas~5/6---enquanto toda intenção descendente da Camada~6 passa por
+Verificação de Regras de Projeto contra \textbf{20 formas SHACL de mundo fechado \texttt{@vocab: null},
+\texttt{sh:closed: true}} verificadas por \textbf{98/98 testes executáveis de falsificação} antes de
+ingressar no motor de orquestração. Binários aprovados entram no \textbf{Portão Canário \emph{Oasis} de
+10.000 Ticks}: \texttt{col-execd} conecta o \textit{daemon} candidato a um \texttt{uhai\_telemetry.ring} em
+\textit{sandbox} marcado explicitamente com \texttt{QUALITY\_SIMULATED = 0x01} enquanto
+\texttt{col-adversaryd} injeta mais de 480 partições bizantinas sintéticas de rede, desvios de relógio e
+quedas de tensão sob Névoa Estocástica Legada \texttt{L1 + SimL2} \parencite{grieves2014digital}.
+Qualquer divergência de resumo criptográfico em $\mathcal{B}$, violação ética, violação de limite SHACL
+ou de memória ou \textit{deadlock} no canário dispara um \textbf{Aborto Pré-Atuação de Regime 1} ($t <
+t_{\mathrm{actuate}}$), colocando em quarentena a cadeia de ferramentas divergente e liberando reservas de
+computação sem tocar nos \textit{daemons} vivos \parencite{garciamolina1987sagas}.
 
 Cruzar $t_{\mathrm{actuate}}$ inicia a \textbf{Promoção Atômica A/B em Partição Dupla} (\textbf{Regime 2}).
 A imagem candidata é gravada e sincronizada com \texttt{fsync} na partição dormente (\texttt{slot\_b}
@@ -266,14 +273,14 @@ Camada~5 atribua Riqueza Reputacional não financeira ($\mathcal{R}$) a montante
 \label{sec:zero-khronos-lifecycle}
 
 Uma percepção fundacional do Conselho Horizonte (\texttt{D1}) resolve como o próprio software se encaixa em
-uma ontologia ciberfísica de sete camadas: \emph{o Oasis (\texttt{Camada 1b}) não é código autocompilante
+uma ontologia ciberfísica de sete camadas: \emph{o \emph{Oasis} (\texttt{L1 + SimL2}) não é código autocompilante
 e jamais emula sistemas operacionais convidados funcionais internos ou binários de aplicativos}. Antes, o
-Oasis---e cada pacote de software n'A Coletividade---é um \textbf{Artefato de Software canônico da
+\emph{Oasis}---e cada pacote de software n'A Coletividade---é um \textbf{Artefato de Software canônico da
 Camada~6} cujo cuidado institucional é confiado a um \textbf{Grupo de Trabalho dedicado na Camada~5},
 exatamente como a especificação \textbf{OpenGL} é cuidada pelo \textbf{Khronos Group}
 \parencite{ostrom1990,w3c2020jsonld}.
 
-Dentro da simulação Oasis (\texttt{Camada 1b}, marcada com \texttt{QUALITY\_SIMULATED = 0x01}), um
+Dentro da simulação \emph{Oasis} (\texttt{L1 + SimL2}, marcada com \texttt{QUALITY\_SIMULATED = 0x01}), um
 programa em execução exibe apenas uma \textbf{pegada física leve nas Camadas~1 e~2}: lâminas de servidor
 e estações puxando potência elétrica (\texttt{mW} e \texttt{uJ}), rejeitando watts térmicos (\texttt{mK})
 em um cômodo ou circuito de recuperação hidrônica ($\ge 8.000\,\mathrm{bp}$ de reuso térmico), acumulando
@@ -425,6 +432,47 @@ Despertar por Deriva de Substrato} executa deterministicamente pela pilha:
     novamente em paz.
 \end{enumerate}
 
+\subsection{\emph{Lithos}: Silício Soberano (\texttt{SIL-0}--\texttt{SIL-3}) e o Kit Semente Sem Terra de 5 Amigos}
+\label{sec:zero-lithos-seed}
+
+A soberania de software permanece ilusória se cada bit executa em silício corporativo opaco recheado de
+motores de gerenciamento não documentados ou portas dos fundos na cadeia de suprimentos. Na \texttt{v3.6},
+o Cenário Zero expande-se para cima rumo à governança física da microeletrônica por meio da lente de
+Camada~6 \textbf{\emph{Lithos}} (\texttt{/l6/zero/lithos}, respaldada pela forma de mundo fechado
+\texttt{@vocab: null} \texttt{shacl\_zero\_lithos\_v36.jsonld}), pareando uma franca Escada de Emancipação
+em Silício e Fotônica da Sociedade Aberta em quatro níveis (\texttt{SIL-0} a \texttt{SIL-3}) com a entrada
+em software no Dia~0 sem posse fundiária:
+\begin{itemize}
+    \item \textbf{Emancipação Estratificada em Nós Maduros (\texttt{SIL-0}--\texttt{SIL-3}):} Em vez de
+    fingir que uma oficina de bairro pode operar uma fábrica de litografia ultravioleta extrema (EUV) de
+    \$20~bilhões, o \emph{Lithos} define explicitamente \texttt{sub28nmEuvNotSurvival\-DependencyFlag == true}
+    (em par com \texttt{sub28nmSiliconHonest\-PlanetaryCommonsFlag} no Cenário Alpha) para rejeitar alegações
+    ilusórias de EUV de quintal. Em seu lugar, o \texttt{col-execd} escalona fluxos de fabricação e
+    verificação em quatro níveis honestos: \texttt{SIL\_0\_BOARD\_SALVAGE} (coleta e auditoria de placas
+    computacionais legadas), \texttt{SIL\_1\_OSAT\_AND\_DIRECT\_WRITE} (encapsulamento cerâmico aberto e
+    escrita direta sem máscaras), \texttt{SIL\_2\_BIOREGIONAL\_130\_180NM\_FAB} (CMOS/fotônica biorregional
+    em nós maduros) e \texttt{SIL\_3\_PLANETARY\_28\_65NM\_DUV\_FAB} (cooperativas planetárias federadas de
+    ultravioleta profundo).
+    \item \textbf{Intertravamentos de Open-PDK, Efluente Zero e Auditoria Óptica/MEV:} Toda execução BPMN do
+    \emph{Lithos} impõe uma cadeia aberta de ferramentas RTL-para-GDSII
+    (\texttt{openRtlToGdsiiToolchain\-Verified == true}), conjuntos de instruções abertos livres de motores
+    proprietários de gerenciamento (\texttt{openIsaNo\-Proprietary\-Management\-EngineVerified == true}),
+    Open-PDKs isentos de acordos de sigilo replicados em $N \ge 3$ nós, verificação óptica e por microscopia
+    eletrônica de varredura (MEV) do GDSII até o dado físico
+    (\texttt{gdsiiToDieOpticalSem\-AuditVerified == true}, \texttt{metrologyDriftMaxBp} $\le 50$),
+    reciclagem em ciclo fechado de água ultrapura (UPW) em $\ge 9.000\,\mathrm{bp}$, estritamente
+    $0\,\mu\mathrm{g}$ de efluente não tratado de fluoretos ou solventes, fotorresistes livres de PFAS
+    (\texttt{pfasFreePhotoresist\-MandateActive == true}), proibições de coabitação sobre aquitardos secos
+    ou de fábricas úmidas em áreas residenciais, bloqueio obrigatório em dupla de guardiões para bancadas
+    úmidas perigosas e \texttt{internalRentBcc == 0}.
+    \item \textbf{Arranque pelo Kit Semente Sem Terra de 5 Amigos:} No Dia~0 do Estágio~1A, a orquestração
+    soberana não exige patrimônio fundiário nem reserva de capital de \$20.000. Um domicílio ou núcleo de
+    apartamento com cinco guardiões inicializa diretamente sobre o \textbf{Kit Semente Sem Terra de 5 Amigos}
+    ($< \$500$ no total, $< \$100$ por guardião, Nó Doméstico de $12\,\mathrm{W}$, $0$ de patrimônio fundiário),
+    executando fluxos WASM de \texttt{256 MiB}, verificação binária reproduzível e canários \texttt{SimL2}
+    sobre a fiação residencial existente antes de graduar o excedente acumulado para núcleos dos Estágios~2/3.
+\end{itemize}
+
 % ==========================================================================
 \section{Cenário Tau: Acolhimento do Guardião e Gênese do Nó (\texttt{SCN-TAU-GENESIS})}
 \label{sec:wave-a-tau}
@@ -475,7 +523,7 @@ progressiva de capacidades em três acoplamentos entre cenários:
     \item \textbf{Equivalência Acelerada de Saberes (\texttt{Tau} $\to$ \texttt{Capa}):} Recém-chegados que
     trazem domínio prévio de ofício da Camada~7 ou jovens nativos apresentando portfólios dos Círculos de
     Investigação disparam \texttt{msg:tau.kappa\_equivalence}, pareando-os com um Companheiro Par e um
-    Oficial Mestre para um teste de estresse de segurança de 100 cenários no Oasis $L_{1b}$ e uma prova
+    Oficial Mestre para um teste de estresse de segurança de 100 cenários no \emph{Oasis} \texttt{SimL2} e uma prova
     prática física para desbloquear credenciais imediatas de oficina \texttt{L1}/\texttt{L2}.
 \end{enumerate}
 
@@ -569,7 +617,7 @@ Art.~5\textordmasculine, XVII--XXI da Constituição Federal (vedada interferên
 listas de associados), e arma o \textbf{Escudo de Congelamento em Crise de Deficiência} ($d\mathcal{R}/dt
 = 0$).
 
-Adicionalmente, sob a arquitetura v3.2 / \texttt{v5.0.0-HORIZON} (\texttt{D3}, \texttt{D5}, \texttt{D6},
+Adicionalmente, sob a arquitetura \texttt{v3.6} Sem Ponto Flutuante em Mundo Fechado (\texttt{D3}, \texttt{D5}, \texttt{D6},
 \texttt{D7}), o acolhimento no Dia~0 no Cenário Tau conecta-se diretamente à \textbf{Instanciação de
 Franquia JSON-LD Chave-na-Mão} e ao \textbf{Registro de Arrendamento de Fronteira de Nó Envolvente
 $N_s=1$}:
@@ -595,6 +643,39 @@ $N_s=1$}:
     (governando decibéis compartilhados de divisória \texttt{max\_acoustic\_cb}, miliwatts de circuito
     ramal \texttt{max\_power\_mw}, exaustão térmica \texttt{max\_thermal\_delta\_mk} e prazo finito
     obrigatório \texttt{lease\_ttl\_ms}).
+\end{itemize}
+
+\subsection{\emph{Passarela} (\emph{Waystation}): Transições em Quatro Estados, Partida Limpa e Validação Sem Retenção}
+\label{sec:tau-waystation}
+
+A liberdade de associação exige uma rampa de saída tão deterministicamente engenheirada quanto o acolhimento no
+Dia~0, e o ingresso n'A Coletividade não pode presumir propriedade fundiária nem riqueza prévia. Na
+\texttt{v3.6}, o Cenário Tau pareia o \textbf{Kit Semente Sem Terra de 5 Amigos} ($< \$500$ no total, Nó
+Doméstico de $12\,\mathrm{W}$, $0$ de patrimônio fundiário) para o arranque de Estágio~1A sem terra com a lente
+de Camada~6 \textbf{\emph{Passarela} (\emph{Waystation})} (\texttt{/l6/tau/waystation}, regida pela forma de
+mundo fechado \texttt{shacl\_tau\_waystation\_v35.jsonld}):
+\begin{itemize}
+    \item \textbf{Máquina de Transições em Quatro Estados (\texttt{col:transitionType}):} A \emph{Passarela}
+    (\emph{Waystation}) vincula ingresso, pausa e saída a quatro transições BPMN explícitas e não punitivas:
+    \texttt{JOIN\_PASSIVE} (ingresso em santuário ou de baixo compromisso), \texttt{JOIN\_STEWARD} (guarda
+    operacional ativa), \texttt{ENTER\_DORMANCY} (contribuição pausada mantendo a posição cívica
+    $B_{\mathrm{baseline}}$) e \texttt{CLEAN\_DEPARTURE} (saída voluntária integral). Crucialmente,
+    \texttt{CLEAN\_DEPARTURE} executa um grafo de estados independente de \texttt{ENTER\_DORMANCY}, de modo
+    que guardiões que partem jamais fiquem aprisionados em limbo administrativo indefinido.
+    \item \textbf{Mecânica de Saída Não Punitiva e Pacto Antilocação:} Executar \texttt{CLEAN\_DEPARTURE}
+    dentro do \texttt{col-execd} dispara uma liberação incondicional de liquidez de saída anticulto de
+    $\ge 1.500\,\mathrm{bp}$ (\texttt{antiCultExitLiquidityBp} $\ge 1500$) e impõe uma meta operacional de
+    rotação unilateral de chaves $\le 48\,\mathrm{h}$ no \texttt{col-kmsd} (dentro do teto de esquema
+    \texttt{keyRolloverMaxHours} $\le 72\,\mathrm{h}$), pareada com \texttt{internalRentBcc == 0} em todas
+    as transições pluralistas para que moradia e participação nos comuns jamais degenerem em locação interna
+    predatória.
+    \item \textbf{Validação Migratória Sem Retenção e em Enclave:} Onde contextos estatutários da Camada~7
+    exigirem uma avaliação de risco migratório ou trabalhista do \emph{Epsilon}
+    (\texttt{epsilon\-Immigration\-AssessmentCleared}), a verificação ocorre estritamente dentro de um
+    enclave efêmero sem retenção: o \texttt{col-storaged} e o \texttt{col-kmsd} persistem estritamente
+    \textbf{zero bytes brutos} de documentos migratórios (\texttt{rawImmigrationDocs\-PersistedBytes == 0}),
+    e o armazenamento permanente de credenciais em \textit{smartphones} de consumo é incondicionalmente
+    proibido (\texttt{smartphonePermanent\-StorageForbidden == true}).
 \end{itemize}
 
 % ==========================================================================
@@ -639,10 +720,19 @@ O Cenário Sigma executa quatro monitores autonômicos contínuos junto a dois f
 \subsection{Histerese Assimétrica de Burnout, \texttt{RestShield} e Tetos Acústicos/Sazonais}
 
 Conferências somáticas locais de borda no painel pessoal de um guardião (\texttt{BiologicalFeelTiers}
-1--5 em \texttt{chill\_loop.hpp}) permanecem estritamente locais; se um guardião escolhe descansar,
-apenas um único bit ofuscado \texttt{RestIntent} atravessa para a Camada~5. Para evitar oscilação
-trepidante em torno dos limiares de fadiga, \texttt{col-execd} impõe uma banda morta de gatilho de Schmitt
-em \textbf{Histerese Assimétrica de Burnout} \parencite{astrom2008feedback}.
+1--5 em \texttt{chill\_loop.hpp}) permanecem estritamente locais; se a pessoa escolhe descansar,
+apenas um único bit ofuscado \texttt{RestIntent} atravessa para a Camada~5. Estendendo essa fronteira na
+\texttt{v3.6}, a superfície sensorial somente-leitura e de diário pessoal \textbf{\emph{Inner Eye}}
+(socialmente ancorada pelo \emph{Wellcraft}, \texttt{shacl\_chi\_wellcraft\_v36.jsonld}) impõe uma barreira
+absoluta de isolamento unidirecional acima da regulação somática: o \texttt{col-execd}, o \texttt{col-storaged}
+e o \texttt{col-kmsd} são estruturalmente impedidos de ler reflexões do \emph{Inner Eye} ou aceitar qualquer
+escrita ascendente de volta às camadas L3--L5 (\texttt{innerEyeReadOnly\-FrameworkSourceVerified == true},
+\texttt{innerEyeWriteBackToLower\-LayersForbidden == true}, $0\,\mathrm{B}$ de telemetria de vestíveis em
+nuvem, custódia em drive de bolso \texttt{R0} e \texttt{domesticCareTokenMinting == 0}). Sentimentos pessoais e
+hábitos autodeterminados jamais podem se tornar diretivas vinculantes de fila, pontuações biométricas ou
+gatilhos coercitivos de produtividade. Para evitar oscilação trepidante em torno dos limiares de fadiga, o
+\texttt{col-execd} impõe uma banda morta de gatilho de Schmitt em \textbf{Histerese Assimétrica de Burnout}
+\parencite{astrom2008feedback}.
 
 \begin{invariant}[Histerese Assimétrica \texttt{ChillLoop}, \texttt{RestShield} e Tetos de Silêncio]
 \label{inv:sigma-homeostasis}
@@ -732,7 +822,7 @@ de autoclave) através de BCCs Bilaterais. Sobre \texttt{l4\_l5.sock}, \texttt{c
 bloqueio de notificações na borda em \texttt{col-kmsd} e roteia quadros
 \texttt{AntiMartyrdomReliefBeacon} e \texttt{DrudgeryAutomationQuestIntent} para cima.
 
-Na arquitetura Tempo Sem Margens v3.2 (\texttt{D6}, \texttt{D8}), os governadores acústicos e metabólicos do
+Na arquitetura Tempo Sem Margens \texttt{v3.6} (\texttt{D6}, \texttt{D8}), os governadores acústicos e metabólicos do
 Cenário Sigma integram-se diretamente ao \textbf{Hipervisor de Nó Envolvente} e culminam na
 \textbf{Libertação Zero-Stat}:
 \begin{itemize}
@@ -772,12 +862,16 @@ silencioso de quarto e uma cerimônia NFC na mesa da cozinha até um conservató
 com aquecimento distrital e santuário convalescente, preservando contratos idênticos de soquete em ponto
 fixo.
 
-No \textbf{Estágio 1A} (\textit{Semente Doméstica}, 1 lote urbano ou periurbano sob Associação Privada de
-Vizinhos conforme \texttt{CF/88 Art.~5\textordmasculine, XVII--XXI} e \texttt{Código Civil Arts.~53--61}),
-um mini-PC silencioso ($\le 380\,\mathrm{cB}$) inicializa o \texttt{CleanSlateGenesis}, executa
-verificações reproduzíveis Nix/Bazel 2-de-3 com dois pares WireGuard, acolhe cerimônias NFC
-sensorialmente calmas na mesa da cozinha com café coado ou no quintal ($\le 350\,\mathrm{cB}$) e impõe
-bandas mortas domésticas \texttt{ChillLoop} e quietude noturna de \texttt{450 cB}. No \textbf{Estágio 1B}
+No \textbf{Estágio 1A} (\textit{Semente Doméstica ou Sem Terra}, inicializando em 1 lote urbano ou
+periurbano sob Associação Privada de Vizinhos conforme \texttt{CF/88 Art.~5\textordmasculine, XVII--XXI} e
+\texttt{Código Civil Arts.~53--61}, ou em um apartamento sem patrimônio fundiário por meio do \textbf{Kit
+Semente Sem Terra de 5 Amigos} a $< \$500$ no total e Nó Doméstico de $12\,\mathrm{W}$), um mini-PC silencioso
+($\le 380\,\mathrm{cB}$) inicializa o \texttt{CleanSlateGenesis}, impõe limites de memória WASM de
+\texttt{256 MiB} e \texttt{20} verificações SHACL em mundo fechado, executa checagens reproduzíveis Nix/Bazel
+2-de-3 com dois pares WireGuard, acolhe cerimônias NFC sensorialmente calmas na mesa da cozinha com café
+coado ou no quintal ($\le 350\,\mathrm{cB}$), impõe bandas mortas domésticas \texttt{ChillLoop} e quietude
+noturna de \texttt{450 cB}, e mantém isolamento somente-leitura do \emph{Inner Eye} em drive de bolso
+\texttt{R0}. No \textbf{Estágio 1B}
 (\textit{Malha de Bairro}, 5--12 lotes pareados em rede), três arquiteturas distintas de processadores
 (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) atingem consenso local completo 3-de-3 sobre
 Reticulum, fragmentos Shamir 3-de-5 distribuem-se entre cinco guardiões vizinhos e deveres Nível~1/2 do
@@ -805,11 +899,11 @@ autopoiética permanente.
 \midrule
 \textbf{Fluxos Ativos na Onda A} & $8\text{--}14$ instâncias ($1\text{--}3$ fichas/tick; $88\%$ autonômico) & $22\text{--}38$ instâncias ($3\text{--}7$ fichas/tick; $89\%$ autonômico) & $64\text{--}115$ instâncias ($8\text{--}18$ fichas/tick; $90\%$ autonômico) & $190\text{--}420$ instâncias ($22\text{--}55$ fichas/tick; $91\%$ autonômico) \\
 \addlinespace[3pt]
-\textbf{Topologia Forja \texttt{Zero}} & Mini-PC doméstico ($\le 380\,\mathrm{cB}$); checagem hash 2-de-3; canário \texttt{L1b} 10k-tick & Consenso de quadra 3-arq (\texttt{x86}/\texttt{ARM}/\texttt{RISC-V}); sincronia Ágora DTN/WireGuard & Rack compil./render. líquido ($\ge 8000\,\mathrm{bp}$ calor p/ banhos); $\Phi_t$ jogos/apps L7 & Conservatório solar/hidrônico; bancada HIL 7 camadas; cofre frio M-DISC 1000 anos \\
+\textbf{Topologia Forja \texttt{Zero}} & \texttt{12 W} / mini-PC ($\le 380\,\mathrm{cB}$); \texttt{256 MiB} WASM; 20 formas SHACL (98/98 testes); canário \texttt{SimL2} 10k-tick; \textit{Lithos} \texttt{SIL-0} & Consenso de quadra 3-arq (\texttt{x86}/\texttt{ARM}/\texttt{RISC-V}); sincronia Ágora DTN/WireGuard; \textit{Lithos} \texttt{SIL-1} OSAT/escrita direta & Rack compil./render. líquido ($\ge 8000\,\mathrm{bp}$ calor p/ banhos); \textit{Lithos} \texttt{SIL-2} 130--180\,nm ($\ge 9000\,\mathrm{bp}$ UPW, $0\,\mu\mathrm{g}$ efluente) & Conservatório solar/hidrônico; bancada HIL 7 camadas; cofre frio M-DISC 1000 anos; \textit{Lithos} \texttt{SIL-3} 28--65\,nm DUV \\
 \addlinespace[3pt]
-\textbf{Gênese \& Identidade \texttt{Tau}} & \texttt{CleanSlateGenesis}; semente JSON-LD chave-na-mão; arrend. Envelope $N_s=1$; $B_{\mathrm{baseline}}$ & Fragmentos Shamir 3-de-5 em 5 lotes pares; blindagem L7 híbrida; prova \texttt{Kappa} & Vestíbulo Boas-Vindas sem degraus; Ateliê CNC/CAA Assistivo $R_0$; baia VR Oasis & Pórtico desenho universal (rampa $\le 500\,\mathrm{bp}$); Pavilhão Maioridade ($\mathcal{R}=0$) \\
+\textbf{Gênese \& Identidade \texttt{Tau}} & \texttt{CleanSlateGenesis}; Kit Semente 5 Amigos $< \$500$; JSON-LD chave-na-mão; Envelope $N_s=1$; \textit{Passarela} 4 estados ($\ge 1500\,\mathrm{bp}$ saída, \texttt{internalRentBcc=0}) & Fragmentos Shamir 3-de-5 em 5 lotes pares; blindagem L7 híbrida; enclave imigração \texttt{0 B}; prova \texttt{Kappa} & Vestíbulo Boas-Vindas sem degraus; rotação chaves $\le 48\,\mathrm{h}$; Ateliê CNC/CAA Assistivo $R_0$; baia VR \texttt{SimL2} & Pórtico desenho universal (rampa $\le 500\,\mathrm{bp}$); Pavilhão Maioridade ($\mathcal{R}=0$) \\
 \addlinespace[3pt]
-\textbf{Imune Somático \texttt{Sigma}} & \texttt{ChillLoop} local ($8500/4500\,\mathrm{bp}$); teto noite $\le 450\,\mathrm{cB}$; trava quarto $\le 300\,\mathrm{cB}$ & Repasse Nível 1/2 Pool do Comum; mutirões passivos caçambas; Congelamento Duplo & Sauna madeira calor residual; sinaliz. alívio \texttt{Pi}; missões P\&D contra desgaste & Cabanas sabáticas na mata; governador sazonal inverno $\rho_{\max}$; Libertação Zero-Stat \\
+\textbf{Imune Somático \texttt{Sigma}} & \texttt{ChillLoop} local ($8500/4500\,\mathrm{bp}$); teto noite $\le 450\,\mathrm{cB}$; trava quarto $\le 300\,\mathrm{cB}$; \textit{Inner Eye} RO (\texttt{0} escrita L3--L5) & Repasse Nível 1/2 Pool do Comum; mutirões passivos caçambas; Congelamento Duplo; \texttt{0 B} telemetria nuvem & Sauna madeira calor residual; sinaliz. alívio \texttt{Pi}; missões P\&D contra desgaste & Cabanas sabáticas na mata; governador sazonal inverno $\rho_{\max}$; Libertação Zero-Stat \\
 \bottomrule
 \end{tabular}%
 }

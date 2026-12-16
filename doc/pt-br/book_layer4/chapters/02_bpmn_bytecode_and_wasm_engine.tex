@@ -19,11 +19,11 @@ nosso protótipo inicial \texttt{SharedStackRuntime} exibia essa tensão: embora
 Process Model and Notation (BPMN~2.0) \parencite{omg2011bpmn,chinosi2012bpmn}, o
 protótipo em C++ avaliava diversas transições por meio de métodos específicos de domínio,
 como \texttt{EnsureSpecificWorkflowSpawned()} e
-\texttt{StepGardenWorkflowBiologyAndTimers()}, enquanto \texttt{col-execd/main.cpp} operava
+\texttt{StepGarden\-WorkflowBiology\-AndTimers()}, enquanto \texttt{col-execd/main.cpp} operava
 como um arcabouço de buffer circular de telemetria UHAI a $10\,\mathrm{Hz}$ aguardando
 execução viva de bytecode.
 
-A Versão~3.1 do \texttt{col-execd} elimina todas as ramificações em C++ específicas de
+A Versão~3.6 do \texttt{col-execd} elimina todas as ramificações em C++ específicas de
 domínio dentro do orquestrador. A Camada~4 é estritamente uma \textbf{máquina virtual de
 estados e bytecode genérica e determinística}. Esteja um nó inoculando sementes de
 \textit{Pisum sativum} com \textit{Rhizobium leguminosarum}, mantendo caldo de ossos ou
@@ -219,9 +219,9 @@ Endereçadas por Conteúdo} replicadas sobre a Camada~3 (\texttt{col-storaged} e
 \midrule
 \textbf{1. O Grafo Ontológico} & \texttt{collective:OntologicalArtifactGraph} (L2 / L3 / L4) & Definições endereçadas por conteúdo de materiais, ferramentas, fixadores (\texttt{M6}, \texttt{M8}), recipientes modulares (\texttt{Gastronorm GN 1/1}, \texttt{caixa ISO 600x400 mm}), credenciais de capacidade, classes de equivalência funcional e interfaces físicas de atuadores \parencite{w3c2020jsonld}. \\
 \addlinespace
-\textbf{2. O Registro de Orquestração} & \texttt{collective:ParameterizedBpmnTemplate} (L4 \texttt{col-execd}) & Grafos de processo BPMN~2.0 / redes de Petri componíveis e parametrizados em que cada nó de tarefa declara \textbf{restrições funcionais abstratas e intervalos SI canônicos} (\texttt{uJ}, \texttt{mW}, \texttt{mK}, \texttt{mg}, \texttt{mL}, \texttt{ms}) em vez de marcas proprietárias chumbadas no código. \\
+\textbf{2. O Registro de Orquestração} & \texttt{collective:Parameterized\-BpmnTemplate} (L4 \texttt{col-execd}) & Grafos de processo BPMN~2.0 / redes de Petri componíveis e parametrizados em que cada nó de tarefa declara \textbf{restrições funcionais abstratas e intervalos SI canônicos} (\texttt{uJ}, \texttt{mW}, \texttt{mK}, \texttt{mg}, \texttt{mL}, \texttt{ms}) em vez de marcas proprietárias chumbadas no código. \\
 \addlinespace
-\textbf{3. A Linha de Base Física} & \texttt{collective:ThermodynamicBenchmarkLedger} / \texttt{collective:thermodynamicProof} (L2 / L3) & Distribuições empíricas de telemetria assinadas que registram exergia real consumida por massa produzida ($\mu\mathrm{J}/\mathrm{mg}$), duração do ciclo (\texttt{ms}), taxas de perda/refugo (\texttt{bp}), tempo médio observado entre falhas (\texttt{observed\_mtbf\_sec}) e Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) alcançados em implantações físicas. \\
+\textbf{3. A Linha de Base Física} & \texttt{collective:Thermodynamic\-BenchmarkLedger} / \texttt{collective:thermodynamicProof} (L2 / L3) & Distribuições empíricas de telemetria assinadas que registram exergia real consumida por massa produzida ($\mu\mathrm{J}/\mathrm{mg}$), duração do ciclo (\texttt{ms}), taxas de perda/refugo (\texttt{bp}), tempo médio observado entre falhas (\texttt{observed\_mtbf\_sec}) e Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) alcançados em implantações físicas. \\
 \bottomrule
 \end{tabular}%
 }
@@ -277,6 +277,32 @@ de Instanciação de Franquia na Camada~4}:
         bem-sucedidos são republicados ao Registro de Orquestração como novas franquias de
         origem para os bens comuns globais.
 \end{enumerate}
+
+\subsection{Verificação de Regras de Projeto SHACL em Mundo Fechado e o Teto WASM de 256 MiB}
+\label{subsec:ch2-shacl-wasm-cap}
+
+Antes que qualquer intenção BPMN descendente oriunda das 17+ Lentes de Aplicação da
+Camada~6 ingresse no \texttt{col-bpmnc} ou alcance a ratificação de governança na Camada~5, o
+\texttt{col-commonsd} executa a \textbf{Verificação de Regras de Projeto SHACL} em mundo
+fechado contra as \textbf{20 formas SHACL \texttt{@vocab: null} (\texttt{sh:closed: true})
+ativas} em \texttt{core/6\_intent/shacl/}, verificadas continuamente por \textbf{98/98 testes
+executáveis de falsificação}. Como \texttt{@vocab: null} e \texttt{sh:closed: true} rejeitam
+qualquer chave de propriedade não reconhecida, anotação de inferência em mundo aberto ou
+literal em ponto flutuante no momento da análise sintática, intenções malformadas ou ambíguas
+falham imediatamente na fronteira da Camada~6 em vez de atravessar silenciosamente a
+compilação.
+
+Em tempo de execução, essa disciplina de entrada em mundo fechado é pareada a um envelope
+rígido de memória e execução dentro do \texttt{col-execd}. Todo módulo compilado e manifesto
+de capacidades impõe um \textbf{teto rígido de memória linear WebAssembly de 256~MiB}
+(\texttt{max\_wasm\_linear\_memory\_bytes = 268435456ULL} em \texttt{execd\_self\_host.hpp})
+junto a orçamentos fixos de combustível de instruções por tique. Ao executar consultas locais
+finitas de Nível~5 em Datalog e SPARQL-lite---como provar alcançabilidade de grafo nula a
+partir de registros clínicos privados de \texttt{Chi}/\texttt{Tau}/\texttt{Phi} para dentro
+de qualquer exportação \textit{Xenia}---estritamente dentro dessa arena linear limitada de
+$256\,\mathrm{MiB}$ e teto fixo de combustível, o \texttt{col-execd} garante término
+determinístico das consultas e previne subtensões por falta de memória (OOM) em computadores
+de placa única garimpados.
 
 \section{A Lei do Zero-Float (\texttt{floating\_point\_opcodes == 0})}
 \label{sec:ch2-zero-float-law}
@@ -431,24 +457,26 @@ Por que a uniformidade ponta a ponta em microjoules (\texttt{\_uj}) é tão vita
 auditoria de código do Conselho em \texttt{src/daemons/col-execd/execd\_self\_host.hpp}
 (Teto~\#6), nossos engenheiros descobriram um erro clássico de fronteira de unidades na
 linha~324 dentro de \texttt{ResolveRecursiveBomNode()}:
-\begin{lstlisting}[language=C++,caption={O defeito de escala de $10^9$ entre quilojoules e megajoules descoberto no protótipo \texttt{execd\_self\_host.hpp:324} e sua resolução na v3.1.},label={lst:ch2-uj-scaling-fix}]
-// DEFEITO DO PROTOTIPO (execd_self_host.hpp:324):
+\begin{lstlisting}[language=C++,caption={O defeito de escala de $10^9$ entre quilojoules e megajoules descoberto no protótipo \texttt{execd\_self\_host.hpp} e sua resolução na v3.6.},label={lst:ch2-uj-scaling-fix}]
+// DEFEITO DO PROTOTIPO:
 // 1 MJ = 1.000.000.000.000 uJ (10^12 uJ), NAO 10^9 uJ (que vale 1 kJ)!
 // Dividir por 10^9 rotulava quilojoules erroneamente como megajoules (erro de 1000x),
 // e truncava para zero qualquer deficit de exergia menor que 1 kJ!
 out_yield_packet->required_exergy_mj =
     static_cast<int64_t>(required_exergy_uj / 1000000000ULL); // BUG: 10^9 e kJ!
 
-// RESOLUCAO DE FIO RATIFICADA V3.1:
-// Nunca dividir nem trocar prefixos SI entre estruturas IPC! Carregar microjoules (_uj)
-// com ou sem sinal ponta a ponta atraves de L2 -> L3 -> L4 -> L5.
-// Max int64_t = 9.223.372.036.854.775.807 uJ (~9,22 TJ = 2,56 GWh).
-out_yield_packet_v31->required_exergy_uj =
+// RESOLUCAO DE FIO RATIFICADA V3.6 (execd_self_host.hpp):
+// Impor 1 MJ = 10^12 uJ onde a conversao em megajoules for auditada e carregar
+// microjoules (_uj) ponta a ponta atraves de L2 -> L3 -> L4 -> L5 com zero divisao!
+constexpr uint64_t kMicrojoulesPerMegajoule = 1000000000000ULL;
+out_yield_packet->saved_exergy_uj =
     static_cast<int64_t>(required_exergy_uj); // Exato ate 1 uJ; zero divisao!
 \end{lstlisting}
-Ao banir divisões de reescalonamento de unidades entre pacotes de fio e padronizar
-estritamente em \texttt{\_uj} cada canal do livro-contábil
-(\texttt{PairwiseBccChannel::balance\_u\_to\_v\_uj}), nó de BOM
+Em \texttt{src/daemons/col-execd/execd\_self\_host.hpp}, \texttt{ResolveRecursiveBomNode()}
+agora ancora explicitamente \texttt{kMicrojoulesPerMegajoule = 1000000000000ULL} enquanto
+propaga \texttt{saved\_exergy\_uj} diretamente em microjoules. Ao banir divisões com perda de
+reescalonamento de unidades entre pacotes de fio e padronizar estritamente em \texttt{\_uj}
+cada canal do livro-contábil (\texttt{PairwiseBccChannel::balance\_u\_to\_v\_uj}), nó de BOM
 (\texttt{RecursiveBomNode::required\_exergy\_uj}) e pacote de escalonamento ascendente,
 erros de prefixo de $1000\times$ desaparecem permanentemente.
 
@@ -462,7 +490,7 @@ ingenuamente $\Delta x_t = \lfloor N_t / D \rfloor$ em cada tique de $100\,\math
 descartar o resto, qualquer taxa que produza $N_t < D$ por tique resulta em $\Delta x_t = 0$
 para sempre, congelando completamente processos biológicos lentos!
 
-As Camadas~1b e~4 eliminam a deriva de truncamento inteiro por meio de \textbf{acumuladores
+O \texttt{SimL2} e a Camada~4 eliminam a deriva de truncamento inteiro por meio de \textbf{acumuladores
 euclidianos persistentes de resto} (exemplificados por \texttt{growth\_sub\_accum} e
 \texttt{moisture\_et\_sub\_accum} em \texttt{SharedStackRuntime}):
 
@@ -546,8 +574,8 @@ Metrológico de Duas Zonas}:
         fixo de 64 bits ($\mathrm{SI}_{\mathrm{fixed}}$) antes da Leitura Determinística do
         Estágio~4 e da assinatura criptográfica. Na Leitura do Estágio~4, a lente da
         Camada~6 exibe \textbf{tanto} a expressão humana localizada quanto o compromisso
-        inteiro SI canônico exato lado a lado (por exemplo: \textit{``Manter núcleo >= 74,0
-        °C (165,2 °F / 347.150 mK) por 120 s (120.000 ms)''}).
+        inteiro SI canônico exato lado a lado (por exemplo: \textit{``Manter núcleo >= $74{,}0\,^\circ\mathrm{C}$
+        ($165{,}2\,^\circ\mathrm{F}$ / 347.150 mK) por 120 s (120.000 ms)''}).
 \end{enumerate}
 
 A Tabela~\ref{tab:ch2-two-zone-localization} ilustra o funtor determinístico de localização
@@ -566,7 +594,7 @@ de borda através das cinco traduções canônicas de ofício especificadas em \
 \midrule
 Hidratação de Massa de Padeiro & \texttt{78,00\%} hidratação & \texttt{int64\_t} (\texttt{bp}, $10^{-4}$) & $7\,800\,\mathrm{bp}$ & \texttt{"Razão de hidratação: 78,00\% (7.800 bp)"} \\
 Marcenaria de Demolição & \texttt{1,50 pol} espessura & \texttt{int64\_t} (\texttt{um}, $10^{-6}\,\mathrm{m}$) & $38\,100\,\mu\mathrm{m}$ ($38{,}1\,\mathrm{mm}$) & \texttt{"Espessura da peça: 1,50 pol / 38,1 mm (38.100 um)"} \\
-Pasteurização Culinária & \texttt{74,0 °C / 165,2 °F} & \texttt{int64\_t} (\texttt{mK}, $10^{-3}\,\mathrm{K}$) & $347\,150\,\mathrm{mK}$ & \texttt{"Manter núcleo: >= 74,0 °C (165,2 °F / 347.150 mK)"} \\
+Pasteurização Culinária & \texttt{74,0 C / 165,2 F} & \texttt{int64\_t} (\texttt{mK}, $10^{-3}\,\mathrm{K}$) & $347\,150\,\mathrm{mK}$ & \texttt{"Manter núcleo: >= 74,0 C (165,2 F / 347.150 mK)"} \\
 Ruído na Divisa do Envelope & \texttt{42,0 dBA} teto & \texttt{int64\_t} (\texttt{cB}, $10^{-1}\,\mathrm{dB}$) & $420\,\mathrm{cB}$ & \texttt{"Teto de silêncio: <= 42,0 dBA (420 cB)"} \\
 Exergia Elétrica do Lote & \texttt{1,30 kWh} orçamento & \texttt{int64\_t} (\texttt{uJ}, $10^{-6}\,\mathrm{J}$) & $4\,680\,000\,000\,000\,\mu\mathrm{J}$ & \texttt{"Concessão de exergia: 1,30 kWh / 4,68 MJ (4.680.000.000.000 uJ)"} \\
 \bottomrule
@@ -587,7 +615,7 @@ diretamente dentro da estrutura do orquestrador ao lado de \texttt{std::string}s
 no heap que espalhavam o estado por linhas de cache da CPU; e (3) \texttt{BpmnTokenState}
 rastreava apenas cinco estados grosseiros por meio de uma varredura linear em vetor.
 
-Na Versão~3.1, todas as variáveis específicas de domínio são expulsas da Camada~4 para
+Na Versão~3.6, todas as variáveis específicas de domínio são expulsas da Camada~4 para
 registradores de entidade endereçados por conteúdo na Camada~3 chaveados por
 \texttt{(scope\_entity\_id, prop\_hash)}. Múltiplas instâncias concorrentes do mesmo
 \texttt{workflow\_def\_cid} são endereçadas univocamente pela tupla
@@ -601,7 +629,7 @@ Dentro da arena do \texttt{col-execd}, cada ficha de execução ocupa \textbf{pr
 linha de cache de CPU de 64 bytes} (\texttt{alignas(64)}), com zero ponteiros no heap e
 zero alocações de \texttt{std::string}:
 
-\begin{lstlisting}[language=C++,caption={\texttt{BpmnTokenFrame} de 64 bytes alinhado à linha de cache e enumeração do ciclo de vida em 12 estados no \texttt{col-execd} v3.1.},label={lst:ch2-token-frame}]
+\begin{lstlisting}[language=C++,caption={\texttt{BpmnTokenFrame} de 64 bytes alinhado à linha de cache e enumeração do ciclo de vida em 12 estados no \texttt{col-execd} v3.6.},label={lst:ch2-token-frame}]
 enum class TokenLifecycleState : uint8_t {
     DORMANT                = 0,  // Encaixe nao alocado na arena de fichas
     READY                  = 1,  // Executavel na fila de prioridade de 5 niveis neste tique
