@@ -96,13 +96,13 @@ Les attestations de maintien thermique de lot et les remontées de rupture de st
 
 \subsection{L'anonymiseur de boulangerie à double boucle, l'absorption d'escapade dans \textit{Le Garde-Manger} et le partage 85/15 \textit{Montage}}
 
-Tel qu'établi dans la synthèse Horizon v3.2 (\texttt{D4}, \texttt{D5} / \S2.2--\S2.3), le Scénario~Gamma sépare nettement la consommation périssable domestique (\textbf{La Lentille \textit{Le Garde-Manger}}, qui suit les courbes biologiques d'Arrhenius et les retraits en stock) de la production culinaire commune (\textbf{La Lentille de métier \textit{La Boulangerie / Le Foyer}}) grâce à l'\textbf{Architecture de Boulangerie à Double Boucle} :
+Tel qu'établi dans la synthèse v3.6 (socle à monde fermé sans virgule flottante, \texttt{D4}, \texttt{D5} / \S2.2--\S2.3), le Scénario~Gamma sépare nettement la consommation périssable domestique (\textbf{La Lentille \textit{Le Garde-Manger}}, qui suit les courbes biologiques d'Arrhenius et les retraits en stock) de la production culinaire commune (\textbf{La Lentille de métier \textit{La Boulangerie / Le Foyer}}) grâce à l'\textbf{Architecture de Boulangerie à Double Boucle} :
 \begin{enumerate}
 \item \textbf{Boucle 1 --- Gouvernance d'adhésion au nœud ($N_s$ boulangères et boulangers actifs) :} Le poids de vote $V_i(t) = 1 + R_i(t)$ au sein de la Guilde de Boulangerie appartient exclusivement aux $N_s$ membres actifs (jamais aux $N_p = 500$ mangeuses et mangeurs externes). En vertu du Pilier~I (\texttt{collective:SurfaceAllocationPolicy}), les boulangers consacrent \textbf{$8\,500\,\mathrm{bp}$ ($85\,\%$)} de la capacité des fours et marmites de Couche~4 aux aliments de base vérifiés du quartier (pain au levain croûté à mie moelleuse, gamelles de soupe aux pois jaunes) et réservent \textbf{$1\,500\,\mathrm{bp}$ ($15\,\%$)} au \textit{montage} compositionnel de Dr\_Sofia (expérimentations culinaires non commandées validées par les cellules de pesée en Couche~2 sur les tablettes et par d'éventuelles notes de goût anonymes).
 \item \textbf{Boucle 2 --- Dépouillement de la demande sans surveillance et absorption des escapades spontanées de fin de semaine ($N_p$) :} Lorsque la lentille locale \textit{Le Garde-Manger} d'un foyer franchit un seuil de réapprovisionnement, le \texttt{col-kmsd} local dépouille tous les identifiants personnels \texttt{did:peer} au moyen d'une preuve à divulgation nulle d'appartenance en anneau \texttt{BBS+} avant d'émettre un \textbf{\texttt{AnonymousAppetiteLeaseV50}} de 64~octets (Listage~\ref{lst:waveb-appetite-lease}) muni d'un \texttt{expiry\_hlc\_ms} de courte durée s'éteignant automatiquement ($12\,\mathrm{heures}$). Si la moitié du quartier décide spontanément de partir vers les Laurentides ou les Cantons-de-l'Est un samedi ensoleillé, la baisse locale du garde-manger de Couche~2 met en pause automatiquement les renouvellements et les baux de cueillette non renouvelés expirent en silence---ajustant les fournées de la boulangerie pour éviter tout gaspillage alimentaire avec \textbf{zéro suivi GPS, zéro surveillance d'agenda et zéro alerte de confirmation agaçante}.
 \end{enumerate}
 
-\begin{lstlisting}[language=C++, caption={\texttt{AnonymousAppetiteLeaseV50} de 64 octets sans surveillance, dépouillé de tout DID par \texttt{col-kmsd} local (v3.2)}, label={lst:waveb-appetite-lease}]
+\begin{lstlisting}[language=C++, caption={\texttt{AnonymousAppetiteLeaseV50} de 64 octets sans surveillance, dépouillé de tout DID par \texttt{col-kmsd} local (v3.6)}, label={lst:waveb-appetite-lease}]
 #include <cstdint>
 
 namespace collective::l5::wave_b {
@@ -199,6 +199,11 @@ Le Scénario~Beta gouverne les cinq artères physiques qui relient les foyers et
 Les flux de captage d'eau s'arrêtent dès que le débit écologique en rivière tombe sous $8\,000\,\mathrm{bp}$, et aucun flux de fret autonome ne peut traverser un polygone \texttt{No-Transit} ratifié ($\mathtt{no\_transit\_polygon\_hit} = 1 \implies \mathtt{manual\_chi\_upsilon\_override} = 1$).
 \end{invariant}
 
+\begin{sloppypar}
+\paragraph{Garde-fou fédératif des cinq artères \textit{Xenia} (\texttt{shacl\_beta\_xenia\_v36}).}
+Étendue aux cinq artères avec \textit{Epsilon}, la règle \textit{Xenia} empêche la solidarité inter-bassins de vider la résilience domestique : les garde-manger locaux maintiennent une réserve minimale de $90\,\mathrm{jours}$ (\texttt{localSurvivalFloorLarderMinDays} $\ge 90$), les exportations énergétiques vitales exigent un état de charge du micro-réseau d'au moins $3\,000\,\mathrm{bp}$ (\texttt{localLifelineExportMinSocBp} $\ge 3\,000$), les seuils hydrologiques transfrontaliers préservent $\ge 8\,000\,\mathrm{bp}$ (\texttt{transboundaryWatershedWeirMinBp} $\ge 8\,000$), le service de messagerie est plafonné à $\le 900\,\mathrm{min/semaine}$ (\texttt{courierDutyCapMaxMinPerWeek} $\le 900$) et toute contrebande sous droit d'auteur propriétaire est bloquée dès l'expédition (\texttt{proprietaryCopyrightContrabandCount == 0}).
+\end{sloppypar}
+
 \begin{lstlisting}[language=C++, caption={Plancher écologique des cinq artères et porte \texttt{No-Transit} du Scénario Beta (\texttt{col-kmsd})}, label={lst:waveb-beta-gate}]
 #include <cstdint>
 
@@ -234,7 +239,7 @@ Les corridors FIB de transit compilés et les bornes de traités HTLC descendent
 \section{Synthèse de la Vague B : maturité conviviale, $V_i(t)=1+R_i(t)$, baux enveloppants et Jurisprudence à Deux Vitesses}
 \label{sec:waveb-synthesis}
 
-Dans le Scénario~Alpha (\texttt{SCN-ALPHA-FAB}), la v3.2 associe \textbf{La Lentille durable \textit{L'Atelier}} (qui suit les heures discrètes de broche, l'usure mécanique, les intervalles d'étalonnage et les baux de garde à travers les trois Bibliothèques Souveraines : \textit{Graphe ontologique}, \textit{Registre d'orchestration} et \textit{Socle physique}) à la progression matérielle à trois niveaux (\texttt{D7}, \texttt{D8}) : passant des \textbf{Appareils Couche~7 récupérés de Stade~I} (souffrant de cales L2 intrusives et de blocages durs aveugles en milieu de lot) aux \textbf{Rétrofits hybrides Droit à la réparation de Stade~II} (frappant une Preuve d'Intendance Couche~3/5 de premier rang $\Delta R_{i,\mathrm{bp}} > 0$ via \texttt{ProofOfStewardshipRetrofitRecordV50}) et au \textbf{Matériel natif à spécifications ouvertes de Stade~III} (échanges métriques prédictifs en 5~minutes et \textbf{Libération Zéro-Stat}). Les Tableaux~\ref{tab:waveb-maturity} et~\ref{tab:waveb-v32-jurisprudence} synthétisent la Vague~B à travers les stades de maturité et les paramètres du noyau v3.2.
+Dans le Scénario~Alpha (\texttt{SCN-ALPHA-FAB}), la v3.6 associe \textbf{La Lentille durable \textit{L'Atelier}} (qui suit les heures discrètes de broche, l'usure mécanique, les intervalles d'étalonnage et les baux de garde à travers les trois Bibliothèques Souveraines : \textit{Graphe ontologique}, \textit{Registre d'orchestration} et \textit{Socle physique}) à la progression matérielle à trois niveaux (\texttt{D7}, \texttt{D8}) : passant des \textbf{Appareils Couche~7 récupérés de Stade~I} (subissant un prélèvement continu de tare par adaptateurs externes non invasifs L2 et des blocages durs aveugles en milieu de lot) aux \textbf{Rétrofits hybrides Droit à la réparation de Stade~II} (frappant une Preuve d'Intendance Couche~3/5 de premier rang $\Delta R_{i,\mathrm{bp}} > 0$ via \texttt{ProofOfStewardshipRetrofitRecordV50}) et au \textbf{Matériel natif à spécifications ouvertes de Stade~III} (échanges métriques prédictifs en 5~minutes et \textbf{Libération Zéro-Stat}). Les Tableaux~\ref{tab:waveb-maturity} et~\ref{tab:waveb-v32-jurisprudence} synthétisent la Vague~B à travers les stades de maturité et les paramètres du noyau v3.6.
 
 \begin{table}[htbp]
 \centering
@@ -256,7 +261,7 @@ Dans le Scénario~Alpha (\texttt{SCN-ALPHA-FAB}), la v3.2 associe \textbf{La Len
 
 \begin{table}[htbp]
 \centering
-\caption{Paramètres constitutionnels du noyau v3.2 Vague~B : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
+\caption{Paramètres constitutionnels du noyau v3.6 Vague~B : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
 \label{tab:waveb-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%

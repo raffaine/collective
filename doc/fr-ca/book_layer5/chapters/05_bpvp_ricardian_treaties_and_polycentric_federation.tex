@@ -242,7 +242,7 @@ Ayant établi comment \texttt{col-kmsd} fédère capacités et pactes à travers
 \section{Nœuds polycentriques superposés dans un même espace physique et Hyperviseur de nœud enveloppant aveugle au domaine}
 \label{sec:ch5-enveloping-hypervisor}
 
-L'une des percées architecturales les plus fécondes de la synthèse Horizon v3.2 (\texttt{D5}, \texttt{D6} / \S3.4) réside dans la façon dont la Pile Souveraine rejette le zonage monoculturel moderniste (« un bâtiment est \textit{soit} un logement, \textit{soit} un bureau, \textit{soit} un atelier ») en découplant la topologie institutionnelle de Couche~5 des coordonnées spatiales de Couche~2. Un même triplex montréalais ou bâtiment coopératif peut abriter simultanément un foyer domestique ($N_s = 4$), un studio d'enregistrement solo ($N_s = 1$), un four de céramiste ($N_s = 1$) et un atelier d'usinage du bois ($N_s = 12$), tous servis par un unique démon sémantique local de Couche~6 (\texttt{col-commonsd}).
+L'une des percées architecturales les plus fécondes du socle à monde fermé sans virgule flottante v3.6 (\texttt{D5}, \texttt{D6} / \S3.4) réside dans la façon dont la Pile Souveraine rejette le zonage monoculturel moderniste (« un bâtiment est \textit{soit} un logement, \textit{soit} un bureau, \textit{soit} un atelier ») en découplant la topologie institutionnelle de Couche~5 des coordonnées spatiales de Couche~2. Un même triplex montréalais ou bâtiment coopératif peut abriter simultanément un foyer domestique ($N_s = 4$), un studio d'enregistrement solo ($N_s = 1$), un four de céramiste ($N_s = 1$) et un atelier d'usinage du bois ($N_s = 12$), tous servis par un unique démon sémantique local de Couche~6 (\texttt{col-commonsd}).
 
 \subsection{Comment un nœud solo $N_s = 1$ importe des conventions externes de Couche~5}
 
@@ -273,7 +273,7 @@ Chaque être humain exploitant un nœud enfant à l'intérieur de cette emprise 
 \item \textbf{Couche~6 (\texttt{col-commonsd} + Lentilles) :} Décompile toute contention de bail en une \textbf{fiche de Diff sémantique} lisible par des humains (p.\ ex., \textit{\guillemotleft{}~Conflit de frontière acoustique dans l'enveloppe d'immeuble : la coupe CNC de l'établi ($750\,\mathrm{cB}$) dépasse le plafond de $420\,\mathrm{cB}$ pendant que le studio solo détient un bail d'enregistrement actif~\guillemotright{}}).
 \end{enumerate}
 
-\begin{lstlisting}[language=C++, caption={Structure \texttt{EnvelopingBoundaryLeaseV50} aveugle au domaine appliquée par \texttt{col-kmsd} et \texttt{col-execd} (v3.2)}, label={lst:ch5-enveloping-lease}]
+\begin{lstlisting}[language=C++, caption={Structure \texttt{EnvelopingBoundaryLeaseV50} aveugle au domaine appliquée par \texttt{col-kmsd} et \texttt{col-execd} (v3.6)}, label={lst:ch5-enveloping-lease}]
 #include <cstdint>
 #include <array>
 
@@ -314,3 +314,17 @@ static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 200, "EnvelopingBoundaryLeas
 
 } // namespace collective::l5::envelope
 \end{lstlisting}
+
+\section{Pactes transfrontaliers \texttt{v3.6} : \textit{Xenia}, \textit{Episteme}, \textit{Harborline} et \textit{Peaceway}}
+\label{sec:ch5-v36-covenants}
+
+Au-dessus des nœuds enveloppants locaux, la \textbf{version~3.6} lie la solidarité inter-bassins, la réplication scientifique, les secours médicaux et la médiation de conflits à travers les frontières organiques \textit{Politeia} ($R_3\text{--}R_6$) au moyen de quatre pactes ricardiens SHACL à monde fermé :
+
+\begin{sloppypar}
+\begin{itemize}
+\item \textbf{Garde-fou de solidarité \textit{Xenia} (\texttt{shacl\_beta\_xenia\_v36}) :} L'entraide inter-bassins ne draine jamais la subsistance domestique sous les planchers stricts de survie : les réserves du garde-manger local restent d'au moins $90\,\mathrm{j}$ (\texttt{localSurvivalFloorLarderMinDays} $\ge 90$), l'exportation de survie exige un état de charge minimal du microréseau (\texttt{localLifelineExportMinSocBp} $\ge 3{,}000\,\mathrm{bp}$), les aquifères partagés préservent les seuils de déversoir de bassin versant (\texttt{transboundaryWatershedWeirMinBp} $\ge 8{,}000\,\mathrm{bp}$), le service de messagerie inter-nœuds demeure à rythme humain (\texttt{courierDutyCapMaxMinPerWeek} $\le 900\,\mathrm{min/sem.}$) et toute contrebande d'enclosure propriétaire est strictement interdite (\texttt{proprietaryCopyrightContrabandCount == 0}).
+\item \textbf{Fédération de recherche ouverte \textit{Episteme} (\texttt{shacl\_iota\_episteme\_v36}) :} Les études conjointes de validation exigent une reproductibilité multi-nœuds (\texttt{independentReplicationNodeCount} $\ge 3$), un alignement métrologique serré (\texttt{metrologyCalibrationDriftMaxBp} $\le 50\,\mathrm{bp}$), la publication ouverte des résultats négatifs, l'antériorité défensive horodatée contre l'enclosure par brevets (\texttt{patentEnclosureOfCommonsBanned == true}), des boucliers anti-biopiraterie FPIC/SisGen ainsi que la divulgation sélective sans connaissance préalable \texttt{BBS+}.
+\item \textbf{Couloirs humanitaires \textit{Harborline} (\texttt{shacl\_upsilon\_harborline\_v36}) :} Les voies logistiques d'urgence expirent de façon déterministe en $\le 72\,\mathrm{h}$ (\texttt{emergencyCorridorSunsetMaxSec} $\le 259{,}200\,\mathrm{s}$), maintiennent l'intégrité de la chaîne du froid biologique entre $275{,}150$ et $277{,}150\,\mathrm{mK}$ ($2.0\text{--}4.0\,^\circ\mathrm{C}$) et vérifient la pureté médicinale (\texttt{pharmaAssayPurityMinBp} $\ge 9{,}950\,\mathrm{bp}$).
+\item \textbf{Médiation stabilisatrice \textit{Peaceway} (\texttt{shacl\_psi\_peaceway\_v36}) :} Le règlement des différends transfrontaliers préserve les seuils écologiques en amont (\texttt{watershedWeirFloorPreservedMinBp} $\ge 8{,}000\,\mathrm{bp}$), plafonne la concentration bancaire externe de Couche~7 (\texttt{singleExternalBankMaxShareBp} $\le 3{,}300\,\mathrm{bp}$), achève le basculement de carapace L7 en $\le 60\,\mathrm{s}$ (\texttt{carapaceFailoverMaxSec} $\le 60$) et garantit la résilience de la pépinière de phare planétaire (\texttt{planetaryLighthouseSeedbedMinBp} $\ge 500\,\mathrm{bp}$).
+\end{itemize}
+\end{sloppypar}

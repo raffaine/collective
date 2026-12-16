@@ -45,6 +45,11 @@ Les \textbf{Arbres-Mères} centenaires et les bosquets sacrés désignés sont i
 \texttt{col-kmsd} refuse la coupe en taillis dès que $\mathtt{mother\_tree\_refusal\_hit} \ne 0$, $\mathtt{soil\_temp\_mk} \ge 278\,150$ ou $\mathtt{coarse\_woody\_debris\_bp} < 3\,000$.
 \end{invariant}
 
+\begin{sloppypar}
+\paragraph{Douze biomes vérifiés et veto coutumier ancestral \texttt{BIOME-12} (\texttt{shacl\_biome\_adaptation\_v50}).}
+À travers les \textbf{12/12 adaptations de biomes vérifiées}, \texttt{BIOME-12} encode un verrou non dérogeable \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} : les quorums fédérés $V_i(t) = 1 + R_i(t)$ ne l'emportent jamais sur le droit coutumier autochtone ou ancestral du bassin versant, exerçant un veto coutumier ancestral sur les projections externes $V_i(t)$ où les nœuds externes n'interviennent strictement que sur invitation et consentement libre, préalable et éclairé (\texttt{CLPE}).
+\end{sloppypar}
+
 \begin{lstlisting}[language=C++, caption={Porte de dormance du taillis, de biodiversité et de cueillette du Scénario Êta (\texttt{col-kmsd})}, label={lst:waved-eta-gate}]
 #include <cstdint>
 
@@ -235,6 +240,11 @@ Par la \texttt{NodeArchitecturalPolicy} polycentrique, la Couche~5 rejette le pu
 Les charpentes collectives de Support imposent $\mathrm{SF} \ge 25\,000\,\mathrm{bp}$ et $\mathrm{STC} \ge 650\,\mathrm{cB}$, tandis que le Remplissage intérieur $R_0$ impose $\mathtt{r0\_lidar\_scans\_count} \equiv 0$.
 \end{invariant}
 
+\begin{sloppypar}
+\paragraph{Enveloppes géométriques de grappe \textit{Atrium} (\texttt{shacl\_xi\_atrium\_v36}).}
+L'architecture résidentielle partagée impose des proportions spatiales protégeant la vie privée au sein des grappes coopératives : $4$ à $6$ suites privées $R_0$ par grappe, une superficie minimale de $12\,\mathrm{m}^2$ par suite privée et un balcon ou porche privé d'au moins $2\,\mathrm{m}^2$ par occupant, au moins $36\,\mathrm{m}^2$ d'aires communes partagées (salon, salle à manger et cuisine), au moins $2$ salles de bain complètes et un tampon acoustique minimal de $480\,\mathrm{cB}$ entre $R_1$ et $R_0$ (\texttt{r1ToR0AcousticBufferStcCb} $\ge 480$).
+\end{sloppypar}
+
 \begin{lstlisting}[language=C++, caption={Porte de sûreté du Support Habraken et de sanctuaire du Remplissage $R_0$ du Scénario Xi (\texttt{col-kmsd})}, label={lst:waved-xi-gate}]
 #include <cstdint>
 
@@ -298,7 +308,7 @@ Les Tableaux~\ref{tab:waved-maturity} et~\ref{tab:waved-v32-jurisprudence} synth
 
 \begin{table}[htbp]
 \centering
-\caption{Paramètres constitutionnels du noyau v3.2 Vague~D : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
+\caption{Paramètres constitutionnels du noyau v3.6 Vague~D : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
 \label{tab:waved-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%

@@ -26,7 +26,7 @@ La \textbf{Vague~E} élève la gouvernance polycentrique du métabolisme physiqu
     \node[anchor=north west, font=\scriptsize\bfseries] at ($(l4.north west)+(0.15,-0.12)$) {Couche 4 (\texttt{col-execd} / \texttt{l4\_l5.sock}) : VLANs fédérés, étalonnage jumeau Oasis, gréement et corvées};
 
     \node[outbox, anchor=north west] (feps) at ($(l4.north west)+(0.25,-0.58)$) {VLAN \texttt{802.1Q} + $\ge 8000\,\mathrm{bp}$\\Chaleur serveurs vers \texttt{Zeta}};
-    \node[outbox, right=0.28cm of feps] (fiota) {Patch physique Oasis \texttt{L1b}\\Diode antériorité \texttt{DPL v1}};
+    \node[outbox, right=0.28cm of feps] (fiota) {Patch physique Oasis \texttt{SimL2}\\Diode antériorité \texttt{DPL v1}};
     \node[outbox, right=0.28cm of fiota] (flamb) {Journaux \texttt{cB} scalaires ($0$ audio)\\$0$ NFT d'art frappé};
     \node[outbox, right=0.28cm of flamb] (fpi) {FIB guilde BPVP \texttt{0x0504}\\Réciprocité $\ge 7000\,\mathrm{bp}$};
 
@@ -53,6 +53,11 @@ Durant les transitions des Stades~1 et~2, les nœuds de quartier naissants souha
 \label{inv:wavee-epsilon-dock}
 L'arrimage sous une carapace juridique partagée n'accorde au nœud hôte \textit{aucun} vote ni veto à l'intérieur du nœud arrimé (\texttt{vsm\_command\_over\_docked} $= 0$), et la prise de mandats L7 externes s'interrompt dès que \texttt{cluster\_fiat\_earned\_cents} $\ge$ \texttt{cluster\_fiat\_target\_cents}.
 \end{invariant}
+
+\begin{sloppypar}
+\paragraph{Triage des travailleurs L7 \textit{Technè} et étanchéité salaire--réputation (\texttt{shacl\_pi\_techne\_v36}).}
+La paie externe de Couche~7 et le triage statutaire du travail demeurent strictement cantonnés derrière la carapace \textit{Epsilon} : la Couche~5 conserve zéro octet de renseignement personnel (PII) des travailleurs (\texttt{l7WorkerPiiIsolatedInEpsilonShellBytes == 0}), et les contrats rémunérés en Couche~7 ne peuvent jamais acheter ni gonfler le statut interne de gouvernance en vertu de \texttt{l7PayrollNeverInflatesInternalReputation}.
+\end{sloppypar}
 
 \begin{lstlisting}[language=C++, caption={Porte d'arrimage de carapace partagée et de plafond $\Phi_{\mathrm{cluster}}$ du Scénario Epsilon (\texttt{col-kmsd})}, label={lst:wavee-epsilon-gate}]
 #include <cstdint>
@@ -87,19 +92,24 @@ Les traités d'arrimage sont ratifiés sur \texttt{l5\_l6.sock} (\texttt{0x0601}
 \section{Scénario Iota (\texttt{SCN-IOTA-EPISTEMIC}) : Science épistémique ouverte}
 \label{sec:wavee-iota}
 
-Le Scénario~Iota remplace les revues payantes, les dettes étudiantes et le biais de publication par une enquête scientifique démarchandisée ($\mathtt{tuition\_charged\_cents} \equiv 0$, zéro surveillance étudiante conforme à la \texttt{Loi~25}, zéro classement en courbe de Gauss, en dialogue avec les communs francophones et québécois comme \texttt{Érudit}, \texttt{BAnQ}, l'\texttt{IRDA} et \texttt{OURANOS} ainsi que l'encadrement coopératif de l'enseignement alternatif prévu par la \texttt{LIP}, \texttt{RLRQ, c.~I-13.3}) et par une \textbf{Porte cryptographique topologique de réplication anti-Sybil} gouvernant les mises à jour des coefficients de simulation d'Oasis (\texttt{Layer 1b}) \parencite{douceur2002sybil,grieves2014digital}.
+Le Scénario~Iota remplace les revues payantes, les dettes étudiantes et le biais de publication par une enquête scientifique démarchandisée ($\mathtt{tuition\_charged\_cents} \equiv 0$, zéro surveillance étudiante conforme à la \texttt{Loi~25}, zéro classement en courbe de Gauss, en dialogue avec les communs francophones et québécois comme \texttt{Érudit}, \texttt{BAnQ}, l'\texttt{IRDA} et \texttt{OURANOS} ainsi que l'encadrement coopératif de l'enseignement alternatif prévu par la \texttt{LIP}, \texttt{RLRQ, c.~I-13.3}) et par une \textbf{Porte cryptographique topologique de réplication anti-Sybil} gouvernant les mises à jour des coefficients de simulation d'Oasis (\texttt{L1 + SimL2}) \parencite{douceur2002sybil,grieves2014digital}.
 
 \subsection{Réplication anti-Sybil sur trois nœuds, parité des résultats nuls et refus autochtone}
 
-Aucun nœud unique---ni aucune grappe locale en collusion---ne peut injecter des rendements culturaux falsifiés, des courbes de batterie faussées ou des constantes pharmacologiques erronées dans le moteur physique Oasis \texttt{L1b} de la fédération. La mise à jour d'un coefficient empirique canonique \texttt{L1b} requiert des paquets expérimentaux signés par \textbf{$\ge 3$ Nœuds Autonomes topologiquement distincts} à travers $R_3\text{--}R_5$ dotés de racines matérielles \texttt{ATECC608A} indépendantes, d'une dérive d'étalonnage d'instrument $\le 50\,\mathrm{bp}$ ($0{,}50\,\%$) et d'une significativité statistique combinée $p < 100\,\mathrm{bp}$ ($1{,}00\,\%$). Les réplications nulles et négatives bien conduites obtiennent une \textbf{parité de statut de $10\,000\,\mathrm{bp}$ ($100\,\%$)} avec les découvertes positives, les résultats publiés entrent dans le commun défensif d'antériorité \texttt{DPL v1} (horodaté comme état de la technique opposable en vertu de la \textit{Loi sur les brevets} et de l'\texttt{OPIC}), et les savoirs écologiques autochtones de \textit{Tiohtià:ke / Mooniyang / Nitassinan} demeurent protégés sous le \texttt{Protocole de Refus} \parencite{kimmerer2013}.
+Aucun nœud unique---ni aucune grappe locale en collusion---ne peut injecter des rendements culturaux falsifiés, des courbes de batterie faussées ou des constantes pharmacologiques erronées dans le moteur physique Oasis \texttt{L1 + SimL2} de la fédération. La mise à jour d'un coefficient empirique canonique \texttt{SimL2} requiert des paquets expérimentaux signés par \textbf{$\ge 3$ Nœuds Autonomes topologiquement distincts} à travers $R_3\text{--}R_5$ dotés de racines matérielles \texttt{ATECC608A} indépendantes, d'une dérive d'étalonnage d'instrument $\le 50\,\mathrm{bp}$ ($0{,}50\,\%$) et d'une significativité statistique combinée $p < 100\,\mathrm{bp}$ ($1{,}00\,\%$). Les réplications nulles et négatives bien conduites obtiennent une \textbf{parité de statut de $10\,000\,\mathrm{bp}$ ($100\,\%$)} avec les découvertes positives, les résultats publiés entrent dans le commun défensif d'antériorité \texttt{DPL v1} (horodaté comme état de la technique opposable en vertu de la \textit{Loi sur les brevets} et de l'\texttt{OPIC}), et les savoirs écologiques autochtones de \textit{Tiohtià:ke / Mooniyang / Nitassinan} demeurent protégés sous le \texttt{Protocole de Refus} \parencite{kimmerer2013}.
 
-\begin{theorem}[Intégrité épistémique anti-Sybil des mises à jour physiques d'Oasis \texttt{L1b}]
+\begin{theorem}[Intégrité épistémique anti-Sybil des mises à jour physiques d'Oasis \texttt{L1 + SimL2}]
 \label{thm:wavee-iota-replication}
-Sous la porte de réplication du Scénario~Iota exigeant $m \ge 3$ nœuds $R_3\text{--}R_5$ attestés en matériel à sommets disjoints avec une dérive d'étalonnage $\le 50\,\mathrm{bp}$, aucun adversaire contrôlant moins de trois enclaves de nœuds physiques indépendants à travers des coupes de parrainage distinctes du bassin versant ne peut altérer aucun paramètre physique fédéré d'Oasis \texttt{L1b}.
+Sous la porte de réplication du Scénario~Iota exigeant $m \ge 3$ nœuds $R_3\text{--}R_5$ attestés en matériel à sommets disjoints avec une dérive d'étalonnage $\le 50\,\mathrm{bp}$, aucun adversaire contrôlant moins de trois enclaves de nœuds physiques indépendants à travers des coupes de parrainage distinctes du bassin versant ne peut altérer aucun paramètre physique fédéré d'Oasis \texttt{L1 + SimL2}.
 \end{theorem}
 \begin{proof}
 Chaque paquet de réplication porte une signature de conseil \texttt{FROST} liée à \texttt{ATECC608A} dont la lignée doit traverser des chemins de parrainage BPVP à sommets disjoints dans $R_3\text{--}R_5$ (chapitre~\ref{ch:l5-trust-rings}). Par le théorème de Menger \parencite{ford1956maximal}, forger $m \ge 3$ attestations à sommets disjoints exige de compromettre au moins trois enclaves de nœuds physiquement distinctes à travers des coupes de confiance indépendantes ; avec $\le 2$ nœuds compromis, \texttt{independent\_r3\_r5\_nodes < 3} rejette le correctif de façon déterministe.
 \end{proof}
+
+\begin{sloppypar}
+\paragraph{Clôture de science ouverte \textit{Episteme} et bouclier anti-biopiraterie (\texttt{shacl\_iota\_episteme\_v36}).}
+En version~v3.6, le registre \textit{Episteme} (\texttt{/l6/iota/episteme}) codifie six invariants en monde fermé : \texttt{independentReplicationNodeCount} $\ge 3$, dérive d'étalonnage bornée à \texttt{metrologyCalibrationDriftMaxBp} $\le 50\,\mathrm{bp}$, publication ouverte obligatoire des résultats nuls (\texttt{negativeResultsPublishedOpenly == true}), antériorité défensive horodatée contre toute enclosure (\texttt{patentEnclosureOfCommonsBanned == true}), verrous anti-biopiraterie CLPE/SisGen vérifiés (\texttt{fpicAndSisgenBiopiracyShieldVerified == true}) et divulgation sélective des attestations à divulgation nulle \texttt{BBS+}.
+\end{sloppypar}
 
 \begin{lstlisting}[language=C++, caption={Porte topologique de réplication anti-Sybil et de parité des résultats nuls du Scénario Iota (\texttt{col-kmsd})}, label={lst:wavee-iota-gate}]
 #include <cstdint>
@@ -147,6 +157,11 @@ La Chambre des Communs égalitaire (1p1v) ratifie les calendriers des fêtes, le
 \texttt{col-kmsd} impose $\mathtt{art\_nft\_tokens\_minted} \equiv 0$, $\mathtt{raw\_audio\_bytes\_retained} \equiv 0$, et $\mathcal{R}_{\mathrm{culture}} \le 800\,\mathrm{bp}$.
 \end{invariant}
 
+\begin{sloppypar}
+\paragraph{Trois pare-feu laïques \textit{Téménos} (\texttt{shacl\_lambda\_temenos\_v36}).}
+Protégeant les veillées sacrées et le pluralisme culturel sans capture confessionnelle, \textit{Téménos} verrouille trois pare-feu laïques stricts : zéro octet de registre confessionnel ou de credo conservé (\texttt{creedRegistryRetainedBytes == 0}), zéro poids religieux dans les scrutins de Couche~5 (\texttt{creedCivicGovernanceWeightBp == 0}) et un plafond anti-monopole d'espace partagé de $\le 2\,000\,\mathrm{bp}$ (\texttt{singleCreedSharedSpaceMaxBp} $\le 2\,000$) dans les salles communes.
+\end{sloppypar}
+
 \begin{lstlisting}[language=C++, caption={Porte de couvre-feu acoustique, plafond de gréement et refus de veillée du Scénario Lambda (\texttt{col-kmsd})}, label={lst:wavee-lambda-gate}]
 #include <cstdint>
 
@@ -190,6 +205,11 @@ Pour tout \texttt{TaskSwarm\_CID} doté d'une échéance \texttt{swarm\_ttl\_hlc
 \begin{proof}
 Chaque vérification de prise \texttt{0x0503} et de table FIB \texttt{0x0504} évalue le prédicat en entiers purs $\mathtt{current\_hlc} < \mathtt{swarm\_ttl\_hlc}$ avant d'émettre toute capacité. Puisque les horodatages HLC progressent de manière monotone \parencite{kulkarni2014logical}, dès que $\mathtt{current\_hlc} \ge \mathtt{swarm\_ttl\_hlc}$, toutes les évaluations ultérieures de capacité retournent identiquement \texttt{false} sans aucun délai de révocation manuelle.
 \end{proof}
+
+\begin{sloppypar}
+\paragraph{Fédération organique \textit{Politeia} et fluidité des chartes \textit{Technè}.}
+À l'échelle de la confédération de guildes, \textit{Politeia} (\texttt{shacl\_pi\_politeia\_v36}) ancre la délégation organique $R_3$--$R_6$ sur la topologie du bassin versant, de la biorégion et du continent pour aboutir à $R_6$ comme seul anneau préexistant des Communs planétaires, plafonnant la durée des mandats (\texttt{delegateTermMaxDays} $\in [1, 180]\,\mathrm{j}$), la part d'une seule grappe (\texttt{singleClusterMaxShareBp} $\in [1, 1500]\,\mathrm{bp}$) et la fuite transfrontalière de PII des bulletins $R_0$ (\texttt{crossBorderBallotR0PiiBytes == 0}). Parallèlement, \textit{Technè} (\texttt{shacl\_pi\_techne\_v36}) borne l'horizon d'une charte fondatrice de guilde à $\le 730\,\mathrm{jours}$ via \texttt{foundationGuildMaxCharterHorizonDays} afin que les fondateurs ne figent jamais leur emprise sur les apprentis qui leur succèdent.
+\end{sloppypar}
 
 \begin{lstlisting}[language=C++, caption={Porte de dissolution TTL des essaims de corvée et de réciprocité du Scénario Pi (\texttt{col-kmsd})}, label={lst:wavee-pi-gate}]
 #include <cstdint>
@@ -240,7 +260,7 @@ Dans la Vague~E, la colocation polycentrique atteint sa pleine expression : un a
 \textbf{Scénario} & \textbf{Stade 1A (Graine de quartier)} & \textbf{Stade 1B (Maillage de ruelle)} & \textbf{Stade 2 (Pôle coopératif)} & \textbf{Stade 3 (Campus souverain FUS)} \\
 \midrule
 \texttt{Epsilon} (Cotravail) & VLAN studio $N_s=1$ + réutil. chaleur & Traité arrimé \texttt{FUS}/\texttt{RLRQ c.~C-67.2} & Nœud Enveloppant immeuble + $\Phi_{\mathrm{cluster}}$ & Carapace multi-nœuds ($0$ autorité VSM) \\
-\texttt{Iota} (Science) & Carnet de labo ouvert ; $0$ frais scolarité & Banc sol/HPTLC étalonné ($\le 50\,\mathrm{bp}$) & Réplication \texttt{L1b} $\ge 3$ nœuds + parité nulle & Maillage recherche bassin (\texttt{Érudit}) + \texttt{DPL v1} \\
+\texttt{Iota} (Science) & Carnet de labo ouvert ; $0$ frais scolarité & Banc sol/HPTLC étalonné ($\le 50\,\mathrm{bp}$) & Réplication \texttt{SimL2} $\ge 3$ nœuds + parité nulle & Maillage recherche bassin (\texttt{Érudit}) + \texttt{DPL v1} \\
 \texttt{Lambda} (Culture) & Cercle acoustique salon ($\le 450\,\mathrm{cB}$) & Festival de ruelle + moniteur \texttt{cB} scalaire & Bourses culturelles 1p1v ($0$ NFT) & Amphithéâtre + coupure physique relais veillée \\
 \texttt{Pi} (Guildes) & TTL corvée de fin de semaine entre voisins & Partage validations guilde $R_1/R_2$ & Matrice Ostrom 3 axes + porte Anti-Siphon & Balises de croissance homomorphiques ZK ($R_3\text{--}R_5$) \\
 \bottomrule
@@ -250,7 +270,7 @@ Dans la Vague~E, la colocation polycentrique atteint sa pleine expression : un a
 
 \begin{table}[htbp]
 \centering
-\caption{Paramètres constitutionnels du noyau v3.2 Vague~E : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
+\caption{Paramètres constitutionnels du noyau v3.6 Vague~E : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
 \label{tab:wavee-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -259,7 +279,7 @@ Dans la Vague~E, la colocation polycentrique atteint sa pleine expression : un a
 \textbf{Scénario} & \textbf{Voix $(N_s, B, R_i, \tau_{1/2})$} & \textbf{Bail de frontière enveloppant} & \textbf{Préemption danger Voie Rapide} & \textbf{Précédent Semantic Diff Voie Lente} \\
 \midrule
 \texttt{Epsilon} (Cotravail) & $N_{\mathrm{envelope}}$ membres colocalisés ($V_i=1+R_i$, $\tau_{1/2}=180\mathrm{j}$) ; $0$ VSM sur enfant & Aire ouverte $\le 550\,\mathrm{cB}$, VLAN \texttt{802.1Q}, $\ge 8000\,\mathrm{bp}$ chaleur vers \texttt{Zeta}, TTL $8\mathrm{h}$ & $\Phi_{\mathrm{cluster}}$ à $100\,\%$ ou $>550\,\mathrm{cB}$ pour $>180\,\mathrm{s}$ oriente vers cabine & Contention diurne cloison Menuiserie ($850\,\mathrm{cB}$) vs Cotravail $\to$ Diff L6 compile horaire 08h--20h \\
-\texttt{Iota} (Science) & $N_s$ Gardiens labo ($V_i=1+R_i$, $\tau_{1/2}=365\mathrm{j}$) ; parité $100\,\%$ nulle & Enveloppe vibration et EMI salle propre/optique, $\le 1\,500\,000\,\mathrm{mW}$, \texttt{No-Transit} mm & Dérive d'étalonnage $>50\,\mathrm{bp}$ ou chute débit hotte verrouille synthèse en $<10\,\mathrm{ms}$ & Divergence coefficient physique \texttt{L1b} inter-bassin $\to$ Diff L6 ratifie protocole $\ge 3$ nœuds \\
+\texttt{Iota} (Science) & $N_s$ Gardiens labo ($V_i=1+R_i$, $\tau_{1/2}=365\mathrm{j}$) ; parité $100\,\%$ nulle & Enveloppe vibration et EMI salle propre/optique, $\le 1\,500\,000\,\mathrm{mW}$, \texttt{No-Transit} mm & Dérive d'étalonnage $>50\,\mathrm{bp}$ ou chute débit hotte verrouille synthèse en $<10\,\mathrm{ms}$ & Divergence coefficient physique \texttt{SimL2} inter-bassin $\to$ Diff L6 ratifie protocole $\ge 3$ nœuds \\
 \texttt{Lambda} (Culture) & $N_s=1$ luthier ou studio $N_s$ ($B=10\,000\,\mathrm{bp}$, $\mathcal{R}_{\mathrm{culture}}\le 800\,\mathrm{bp}$) & Bail calme Niv.~\texttt{200} : $\le 450\,\mathrm{cB}$ nuit, $\le 650\,\mathrm{cB}$ dBC faune, TTL $3\mathrm{h}$ & Aspirateur eau bris tuyau (\texttt{HAZARD\_CLASS\_WATER\_INGRESS}, $820\,\mathrm{cB}$, Niv.~\texttt{950}) prime sur studio & Studio conteste déclenchement monocapteur $\to$ Diff L6 compile double capteur + $+120\,\mathrm{min}$ priorité \\
 \texttt{Pi} (Guildes) & $N_s$ membres de guilde ($V_i=1+R_i$, $N_s > R_{\max}+2$) ; TTL essaim $\to 0$ & \texttt{EnvelopingBoundaryLeaseV50} importé ($\le 550\,\mathrm{cB}$, $\le 1{,}5\,\mathrm{kW}$, TTL $\le \mathtt{swarm\_ttl}$) & \texttt{current\_hlc >= swarm\_ttl\_hlc} ou drapeau Anti-Siphon ramène autorité à \texttt{ZERO\_AUTHORITY} & \texttt{BEACON\_GRAVITY\_WELL} ($\ge 18\,\mathrm{GJ/mois}$ à 3~sauts) $\to$ Diff L6 fonde clone séchoir local $R_1/R_2$ \\
 \bottomrule

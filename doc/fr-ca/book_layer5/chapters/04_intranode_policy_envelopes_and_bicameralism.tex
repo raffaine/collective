@@ -77,7 +77,7 @@ Corrigeant le plafond~7 relevé par le Conseil des spécialistes (chapitre~\ref{
 \section{Les quatre piliers constitutionnels et le bicamérisme orthogonal harmonisés avec $V_i(t) = 1 + R_i(t)$}
 \label{sec:ch4-bicameralism}
 
-Afin de remplacer les références vagues aux « règles de gouvernance » par un schéma exact et vérifiable, la synthèse Horizon v3.2 (\texttt{D6} / \S3.5) structure toute constitution de nœud de Couche~5 autour des \textbf{quatre piliers constitutionnels} (tableau~\ref{tab:ch4-four-pillars}) :
+Afin de remplacer les références vagues aux « règles de gouvernance » par un schéma exact et vérifiable, la synthèse à monde fermé v3.6 (\texttt{D6} / \S3.5) structure toute constitution de nœud de Couche~5 autour des \textbf{quatre piliers constitutionnels} (tableau~\ref{tab:ch4-four-pillars}) :
 \begin{enumerate}
 \item \textbf{Pilier~I --- Allocation des surfaces (\texttt{collective:SurfaceAllocationPolicy}) :}
         Gouverne le multiplexage temporel, les baies spatiales, les durées finies des baux et les budgets frontaliers de l'Hyperviseur de nœud enveloppant (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) entre activités concurrentes. Par exemple, le Pilier~I alloue $8{,}500\,\mathrm{bp}$ ($85\%$) des heures de four de boulangerie à la production vérifiée de pains de base de quartier et réserve $1{,}500\,\mathrm{bp}$ ($15\%$) des heures creuses aux recettes expérimentales en \textit{montage} de \texttt{Dr\_Sofia} (\texttt{D4}), tout en attribuant les plages diurnes à fort niveau sonore à l'atelier de menuiserie et les plages calmes en soirée au studio d'enregistrement.
@@ -91,7 +91,7 @@ Afin de remplacer les références vagues aux « règles de gouvernance » par u
 
 \begin{table}[htbp]
 \centering
-\caption{Les quatre piliers constitutionnels d'un nœud de Couche~5 dans \texttt{col-kmsd} (v3.2)}
+\caption{Les quatre piliers constitutionnels d'un nœud de Couche~5 dans \texttt{col-kmsd} (v3.6)}
 \label{tab:ch4-four-pillars}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -148,7 +148,7 @@ Enfin, \texttt{col-kmsd} protège les droits fondamentaux contre des majorités 
         Gouverne les chartes de conseils, $\tau_{1/2}$ et les plafonds de crédit par anneau. Suivant \textcite{chesterton1929}, toute Méta-règle lie un \textbf{registre de justification} (\textit{Rationale Record}) signé énonçant l'échec historique qu'elle prévient ainsi qu'une date obligatoire de révision ou d'extinction.
 \item \textbf{Palier~III --- Politique ordinaire :} Enveloppes d'actifs permanentes et ajouts de plans directeurs, gouvernés par consentement asynchrone \parencite{buck2007sociocracy} ou cosignature sectorielle.
 \item \textbf{Trois micro-comités par tirage au sort VRF \parencite{fishkin1991,sintomer2010sortition,wales2015future} :}
-        Des fonctions aléatoires vérifiables cryptographiques \parencite{micali1999vrf} tirent au sort des comités citoyens échelonnés de 3 à 7~personnes : (1)~\textbf{Conseils de révision par tirage au sort} (prononçant des injonctions suspensives lorsqu'une politique ordinaire enfreint le Palier~I) ; (2)~\textbf{Comités des générations futures} (convoqués pour les projets forestiers ou architecturaux à horizon $>25\text{~ans}$ à l'aide des projections Oasis \texttt{L1b}, détenant un veto suspensif d'un an et inspirés autant de la loi galloise sur le bien-être des générations futures que de l'horizon des Sept Générations de \textit{Tiohtià:ke}) ; et (3)~\textbf{Comités biorégionaux par tirage au sort} (assurant la médiation des différends de traités entre nœuds).
+        Des fonctions aléatoires vérifiables cryptographiques \parencite{micali1999vrf} tirent au sort des comités citoyens échelonnés de 3 à 7~personnes : (1)~\textbf{Conseils de révision par tirage au sort} (prononçant des injonctions suspensives lorsqu'une politique ordinaire enfreint le Palier~I) ; (2)~\textbf{Comités des générations futures} (convoqués pour les projets forestiers ou architecturaux à horizon $>25\text{~ans}$ à l'aide des projections Oasis \texttt{L1 + SimL2}, détenant un veto suspensif d'un an et inspirés autant de la loi galloise sur le bien-être des générations futures que de l'horizon des Sept Générations de \textit{Tiohtià:ke}) ; et (3)~\textbf{Comités biorégionaux par tirage au sort} (assurant la médiation des différends de traités entre nœuds).
 \end{itemize}
 
 \begin{figure}[htbp]
@@ -245,5 +245,18 @@ static_assert(sizeof(StewardChamberBallot) == 16);
 \label{inv:ch4-meta-rule}
 À travers toutes les chambres de Couche~5 : (i)~les votes de la Chambre des communs satisfont $\mathtt{delegation\_hops} \equiv 0$ ; (ii)~les délégations en Chambre de gérance satisfont $\mathtt{delegation\_hops} \le 1$ avec une part effective post-délégation $\le 800\,\mathrm{bp}$ ; et (iii)~aucune Méta-règle de Palier~II ne se compile dans un \texttt{PolicyBundle\_CID} actif sans un \texttt{rationale\_record\_cid} non nul et une date de révision finie.
 \end{invariant}
+
+\section{Apprentissages \textit{Technè}, géométrie \textit{Atrium} et veto \texttt{BIOME-12}}
+\label{sec:ch4-techne-atrium-fpic}
+
+En version~3.6, les enveloppes de politique intra-nœud appliquent trois boucliers structurels supplémentaires directement lors de la compilation bicamérale :
+
+\begin{sloppypar}
+\begin{itemize}
+\item \textbf{Chartes de guildes de métier \textit{Technè} et isolation L7 \textit{Epsilon} (\texttt{shacl\_pi\_techne\_v36}) :} Les guildes de métier fondatrices portent des horizons de charte bornés dans le temps (\texttt{foundationGuildMaxCharterHorizonDays} $\le 730$) afin que les fondateurs ne puissent enfermer les apprentis dans une hégémonie perpétuelle. Simultanément, la paie salariale externe de Couche~7 et les contrôles réglementaires d'ordres professionnels demeurent cloisonnés dans la carapace frontalière \textit{Epsilon} (\texttt{l7WorkerPiiIsolatedInEpsilonShellBytes == 0} dans la garde de Couche~5, jumelé à \texttt{l7PayrollNeverInflatesInternalReputation} pour que les contrats rémunérés en Couche~7 n'achètent jamais de statut interne $R_i(t)$).
+\item \textbf{Enveloppes de grappe \textit{Atrium} (\texttt{shacl\_xi\_atrium\_v36}) :} Les habitations partagées sont constitutionnellement protégées contre la suroccupation et l'intrusion acoustique : de $4$ à $6$ suites $R_0$ par grappe (\texttt{r0SuitesPerClusterCount} $\in [4, 6]$), une aire privée minimale de $12\,\mathrm{m}^2$ par suite (\texttt{minR0PrivateAreaM2} $\ge 12$), un balcon ou une galerie privée d'au moins $2\,\mathrm{m}^2$ (\texttt{minR0BalconyOrPorchAreaM2} $\ge 2\,\mathrm{m}^2$), une aire commune cuisine-séjour d'au moins $36\,\mathrm{m}^2$ (\texttt{r1SharedLivingDiningKitchenAreaM2} $\ge 36$), au moins $2$ salles de bain complètes (\texttt{fullBathroomsPerClusterCount} $\ge 2$) et une isolation acoustique intérieure d'au moins $480\,\mathrm{cB}$ (\texttt{r1ToR0AcousticBufferStcCb} $\ge 480$).
+\item \textbf{Veto coutumier \texttt{BIOME-12} (\texttt{shacl\_biome\_adaptation\_v50}) :} À travers l'ensemble des \textbf{12/12 adaptations de biomes vérifiées}, \texttt{BIOME-12} impose la souveraineté de gouvernance \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}, garantissant qu'aucun quota $V_i(t)$ externe ni aucune politique régionale de bassin versant ne peut outrepasser la gérance autochtone ou coutumière sans consentement explicite préalable (\textit{opt-in}).
+\end{itemize}
+\end{sloppypar}
 
 Après avoir montré comment un même nœud gouverne sereinement des centaines de flux internes concurrents, nous changeons d'échelle vers l'extérieur au chapitre~\ref{ch:l5-bpvp-federation} vers la fédération inter-nœuds : comment des nœuds autonomes acheminent des capacités, ratifient des traités ricardiens et se coordonnent à l'échelle des bassins versants au moyen du protocole à vecteurs de chemin biorégional.

@@ -37,7 +37,7 @@ L6 & \texttt{col-commonsd} / \texttt{gatewayd} & \texttt{l5\_l6.sock} (\texttt{S
 L4 & \texttt{col-execd} (Orchestrateur) & \texttt{l4\_l5.sock} (\texttt{SEQPACKET}) & UID \texttt{SO\_PEERCRED} == \texttt{uid\_col\_execd} ; aveugle au DID \\
 L3 & \texttt{col-storaged} (Grand Livre CRDT) & \textit{Interdit} (0 descripteur BD) & Zéro clé étrangère partagée RocksDB/SQLCipher \\
 L2 & \texttt{col-telemetryd} / \texttt{meshd} & \textit{Interdit} (0 socket radio) & Trames maillées via $\mathrm{L5}\leftrightarrow\mathrm{L4}\leftrightarrow\mathrm{L3}\leftrightarrow\mathrm{L2}$ \\
-L1 / 1b & Biome physique \& Jumeau Oasis & \textit{Interdit} (SHM lecture seule) & Isolement cloisonné \texttt{QUALITY\_SIMULATED = 0x01} \\
+L1 + SimL2 & Biome physique \& Jumeau Oasis & \textit{Interdit} (SHM lecture seule) & Isolement cloisonné \texttt{QUALITY\_SIMULATED = 0x01} \\
 \bottomrule
 \end{tabular}%
 }
@@ -49,7 +49,7 @@ Tout comme la Couche~4 restreint \texttt{0x0300..0x03FF} à \texttt{l3\_l4.sock}
 
 \begin{table}[htbp]
 \centering
-\caption{Codes opérationnels filaires canoniques ratifiés v3.1 sur \texttt{l4\_l5.sock} et \texttt{l5\_l6.sock}}
+\caption{Codes opérationnels filaires canoniques ratifiés v3.6 sur \texttt{l4\_l5.sock} et \texttt{l5\_l6.sock}}
 \label{tab:ch1-l5-opcodes}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -93,7 +93,7 @@ enum class KmsSocketPort : uint8_t {
 
 struct alignas(8) L5SeqPacketHeader {
     uint32_t magic{0x434F4C35U};       // "COL5" governance wire magic (4B)
-    uint16_t protocol_version{0x0301U};// Ratified v3.1 wire ABI (2B)
+    uint16_t protocol_version{0x0301U};// Wire ABI 0x0301 under v3.6 baseline (2B)
     uint16_t opcode{0};                // 0x0500..0x05FF or 0x0600..0x06FF (2B)
     uint64_t sender_hlc{0};            // Monotonic Hybrid Logical Clock (8B)
     uint64_t correlation_id{0};        // Yield / docket / intent nonce (8B)
@@ -218,7 +218,7 @@ Pour comprendre comment la Couche~5 évite de dégénérer en planificateur cent
     arr/.style={-{Stealth[length=2.3mm]}, thick}
 ]
     \node[vsmbox, fill=cyan!10] (s5) {\textbf{Système~5 VSM : \texttt{col-kmsd} (Couche~5)}\\ Identité constitutionnelle, planchers ($F_{\mathrm{eco}}, B_{\mathrm{baseline}}$) \& traités};
-    \node[vsmbox, fill=blue!7, below left=1.0cm and -1.8cm of s5] (s4) {\textbf{Système~4 VSM : Couche~6 + Oasis \texttt{L1b}}\\ Prospective écologique \guillemotleft{}~dehors-et-demain~\guillemotright{}\\ \& simulation canari sur 10\,000 cycles};
+    \node[vsmbox, fill=blue!7, below left=1.0cm and -1.8cm of s5] (s4) {\textbf{Système~4 VSM : Couche~6 + Oasis \texttt{L1 + SimL2}}\\ Prospective écologique \guillemotleft{}~dehors-et-demain~\guillemotright{}\\ \& simulation canari sur 10\,000 cycles};
     \node[vsmbox, fill=green!8, below right=1.0cm and -1.8cm of s5] (s3) {\textbf{Systèmes~3 \& 2 VSM : \texttt{col-execd} (Couche~4)}\\ Stabilité BPMN 10~Hz \guillemotleft{}~dedans-et-maintenant~\guillemotright{}\\ \& amortissement ordonné des baux};
     \node[vsmbox, fill=gray!12, below=2.35cm of s5] (s1) {\textbf{Système~1 VSM : Stations des Couches~1--3}\\ Planches potagères, foyers, solaire, ateliers \& îlots de soin};
     \node[side, fill=amber!10, fill=orange!8, right=0.9cm of s5] (s3star) {\textbf{Audit Système~$3^*$ VSM}\\ \texttt{BBS+} divulgation nulle,\\ PoTW \texttt{ATECC608A} \& SMT};
@@ -236,7 +236,7 @@ Pour comprendre comment la Couche~5 évite de dégénérer en planificateur cent
 \label{fig:ch1-vsm-recursion}
 \end{figure}
 
-Au sein du VSM de Beer au \textbf{niveau de récursion~$N$} (un Nœud Souverain donné), tout organisme viable vit une tension créatrice permanente entre le \textbf{Système~3} (\texttt{col-execd} optimisant l'homéostasie présente « dedans-et-maintenant » à travers les flux actifs) et le \textbf{Système~4} (la Couche~6 et Oasis \texttt{Couche 1b} explorant les adaptations futures « dehors-et-demain », les caprices météorologiques hivernaux et les nouveaux plans). Laissé à lui-même, le Système~3 se fige en conservatisme cassant tandis que le Système~4 court après des expériences déstabilisantes. Le \textbf{Système~5 (\texttt{col-kmsd})} boucle cet homéostat en fournissant l'identité constitutionnelle : faisant respecter les planchers écologiques et de dignité inviolables tout en ratifiant les améliorations éprouvées en banc canari. Simultanément, \texttt{col-kmsd} co-implémente l'\textbf{audit sporadique du Système~$3^*$} par preuves cryptographiques à divulgation nulle --- vérifiant les attestations de travail thermodynamique (PoTW) signées par matériel et la non-révocation \texttt{BBS+} sans scruter la vie privée des membres.
+Au sein du VSM de Beer au \textbf{niveau de récursion~$N$} (un Nœud Souverain donné), tout organisme viable vit une tension créatrice permanente entre le \textbf{Système~3} (\texttt{col-execd} optimisant l'homéostasie présente « dedans-et-maintenant » à travers les flux actifs) et le \textbf{Système~4} (la Couche~6 et Oasis \texttt{L1 + SimL2} explorant les adaptations futures « dehors-et-demain », les caprices météorologiques hivernaux et les nouveaux plans). Laissé à lui-même, le Système~3 se fige en conservatisme cassant tandis que le Système~4 court après des expériences déstabilisantes. Le \textbf{Système~5 (\texttt{col-kmsd})} boucle cet homéostat en fournissant l'identité constitutionnelle : faisant respecter les planchers écologiques et de dignité inviolables tout en ratifiant les améliorations éprouvées en banc canari. Simultanément, \texttt{col-kmsd} co-implémente l'\textbf{audit sporadique du Système~$3^*$} par preuves cryptographiques à divulgation nulle --- vérifiant les attestations de travail thermodynamique (PoTW) signées par matériel et la non-révocation \texttt{BBS+} sans scruter la vie privée des membres.
 
 \begin{lstlisting}[language=C++,caption={Descripteur de budget mémoire à virgule fixe et de récursion VSM appliqué au démarrage de \texttt{col-kmsd}.},label={lst:ch1-vsm-boot-config}]
 #include <cstdint>
@@ -271,7 +271,7 @@ Aucun nœud externe ni conseil de bassin versant au niveau de récursion~$N+1$ n
 \section{Pourquoi la méritocratie pure ($B=0$) échoue dans les communs matures : le détournement d'un nœud dormant par un mainteneur unique}
 \label{sec:ch1-dormant-hijack}
 
-Une intuition fondatrice de la synthèse Horizon v3.2 (\textit{L'Architecture du Temps Illimité}, dialogues~\texttt{D2}, \texttt{D3} et~\texttt{D8}) porte sur ce qu'il advient d'un nœud de gouvernance cybernétique \textit{après} le succès de son ingénierie. Sous le capitalisme de risque de Couche~7, les logiciels et les protocoles d'atelier n'ont jamais le droit d'être achevés, car l'extraction de rente récurrente exige un renouvellement perpétuel d'interfaces et une obsolescence fabriquée. Dans Le Collectif, au contraire, les Couches~4 et~5 (\texttt{col-execd} et \texttt{col-kmsd}) fonctionnent comme des moteurs d'exécution cybernétiques formels tandis que la Couche~6 (\texttt{col-commonsd} et les lentilles d'application spécialisées) agit comme le \textbf{compilateur sociétal descendant} ($\Pi_{\mathrm{down}} : \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) et le \textbf{décompilateur sémantique ascendant de Diffs} ($\Pi_{\mathrm{up}} : \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$).
+Une intuition fondatrice du socle à monde fermé sans virgule flottante v3.6 (\textit{L'Architecture du Temps Illimité}, dialogues~\texttt{D2}, \texttt{D3} et~\texttt{D8}) porte sur ce qu'il advient d'un nœud de gouvernance cybernétique \textit{après} le succès de son ingénierie. Sous le capitalisme de risque de Couche~7, les logiciels et les protocoles d'atelier n'ont jamais le droit d'être achevés, car l'extraction de rente récurrente exige un renouvellement perpétuel d'interfaces et une obsolescence fabriquée. Dans Le Collectif, au contraire, les Couches~4 et~5 (\texttt{col-execd} et \texttt{col-kmsd}) fonctionnent comme des moteurs d'exécution cybernétiques formels tandis que la Couche~6 (\texttt{col-commonsd} et les lentilles d'application spécialisées) agit comme le \textbf{compilateur sociétal descendant} ($\Pi_{\mathrm{down}} : \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4}$) et le \textbf{décompilateur sémantique ascendant de Diffs} ($\Pi_{\mathrm{up}} : \mathrm{L4} \to \mathrm{L5} \to \mathrm{L6}$).
 
 Dans tout nœud sectoriel --- qu'il s'agisse d'un groupe de travail logiciel (\texttt{SCN-ZERO-SOFTWARE}, gérant une spécification logicielle de Couche~6 à la manière dont le Khronos Group gère OpenGL), d'un répertoire de lutherie acoustique (\texttt{SCN-LAMBDA-CULTURE}) ou d'un four de métallurgie de précision (\texttt{SCN-ALPHA-FAB} / \texttt{SCN-THETA-FOUNDRY}) --- l'activité de gérance suit naturellement une \textbf{courbe en S de maturité thermodynamique et fonctionnelle} :
 \begin{enumerate}
@@ -312,5 +312,15 @@ qui satisfait $S_{\mathrm{attacker}}(t) < \frac{1}{2}$ dès que $N_s > \Delta R_
 \begin{proof}
 Dans la limite de l'Équilibre dormant $\lim_{t\to\infty} R_j(t) = 0$, chaque membre $j \in \{1,\dots,N_s\}$ conserve $V_j(t) = B = 1$ ($10{,}000\,\mathrm{bp}$), de sorte que le poids agrégé du socle vaut $\sum_{j=1}^{N_s} B = N_s$. Lorsqu'un membre ou un contributeur nouvellement admis effectue une opération isolée de maintenance rapportant $\Delta R_{\mathrm{attacker}} > 0$, son poids devient $1 + \Delta R_{\mathrm{attacker}}$ tandis que les $N_s - 1$ autres membres conservent $(N_s - 1)\cdot 1$, produisant un poids total du nœud égal à $N_s + \Delta R_{\mathrm{attacker}}$ et une part $S_{\mathrm{attacker}} = \frac{1 + \Delta R_{\mathrm{attacker}}}{N_s + \Delta R_{\mathrm{attacker}}}$. Un réarrangement algébrique donne $S_{\mathrm{attacker}} < \frac{1}{2} \iff 2 + 2\Delta R_{\mathrm{attacker}} < N_s + \Delta R_{\mathrm{attacker}} \iff N_s > \Delta R_{\mathrm{attacker}} + 2$. Pour $N_s = 50$ et $\Delta R_{\mathrm{attacker}} = 0.5$ ($5{,}000\,\mathrm{bp}$), on obtient $S_{\mathrm{attacker}} = \frac{1.5}{50.5} \approx 2.97\% \ll 66.7\%$. Ainsi, le nœud passe automatiquement d'une ingénierie active pondérée par le mérite durant les phases de fort développement à une garde civique « une personne, un vote » durant l'Équilibre dormant, sans aucun commutateur manuel de mode.
 \end{proof}
+
+\section{Compilation de politiques à monde fermé \texttt{@vocab: null} et séparation stricte L5/L6/L7}
+\label{sec:ch1-closed-world-shacl}
+
+Afin d'éliminer les clés d'extension JSON-LD non validées, la dérive en virgule flottante et la négociation sémantique implicite entre démons autonomes, la \textbf{version~3.6} gèle l'ensemble des graphes constitutionnels normatifs des Couches~5 et~6 sous des formes SHACL à monde fermé \texttt{@vocab: null} (couvrant \textbf{20 graphes de politiques ratifiés} vérifiés par \textbf{98/98 tests déterministes}). Cette discipline de compilation repose sur deux pare-feu structurels :
+
+\begin{enumerate}
+\item \textbf{Échelle sémantique ancrée à cinq niveaux et ligne rouge stricte :} La sémantique circule strictement de bas en haut sans aucune inférence ontologique autonome en exécution : (N1)~trames binaires à largeur fixe sur \texttt{l4\_l5.sock} et \texttt{l5\_l6.sock} ; (N2)~formes SHACL à monde fermé \texttt{@vocab: null} rejetant tout terme non déclaré ; (N3)~évaluateurs entiers en points de base (\texttt{bp}) et en unités SI ; (N4)~condensats bilatéraux explicites préfixés par longueur \texttt{Treaty\_CID} ; et (N5)~ratification bicamérale humaine. Trois \textbf{lignes rouges strictes} sont constitutionnellement interdites en exécution : \textbf{zéro raisonneur OWL~DL}, \textbf{zéro ontologie universelle ou fusion \texttt{owl:sameAs}}, et \textbf{zéro négociation ontologique autonome en exécution}.
+\item \textbf{Séparation stricte des Couches~5, 6 et~7 :} La Couche~5 (\texttt{col-kmsd}) détient la garde souveraine, les anneaux de confiance et les droits de sortie ; la Couche~6 assure la prospective et la synthèse écologique sans jamais muter les clés de garde ; et toute interface municipale, bancaire, fiscale ou de travail externe héritée est confinée derrière une carapace de traduction unidirectionnelle à l'intérieur de la \textbf{Couche~7}.
+\end{enumerate}
 
 Avec la membrane bilatérale de sockets scellée, le coffre SQLCipher isolé, le Système~5 du VSM borné au niveau de récursion~$N$ et le détournement de nœud dormant mathématiquement fermé par $V_i(t) = 1 + R_i(t)$, nous nous tournons maintenant au chapitre~\ref{ch:l5-hardware-custody} vers le silicium physique au sein duquel naissent, sont gardés et sont récupérés les clés souveraines et les interverrouillages de capacité mentor-apprenti.

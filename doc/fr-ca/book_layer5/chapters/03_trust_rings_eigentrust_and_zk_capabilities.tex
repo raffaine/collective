@@ -25,16 +25,45 @@ Plutôt que de traiter « la communauté » comme un espace de noms mondial plat
 $R_0$ & Sanctuaire domestique intime & Logement / Lot privé & $0$ & $B_{\mathrm{baseline}}$ inconditionnel & Sanctuaire sans clé ; zéro capteur intérieur \\
 $R_1$ & Communs du milieu de vie primaire & $\le 500\,\mathrm{m}$ & $1$ & $360\,\mathrm{GJ/MJ}$ ($100\,\mathrm{EC}$) & NFC physique ($>-55\,\mathrm{dBm}$) + \texttt{FROST} 2-sur-3 \\
 $R_2$ & Maillage d'îlots / ruelles voisines & $\le 5\,\mathrm{km}$ & $2$ & $216\,\mathrm{MJ}$ ($60\,\mathrm{EC}$) & \texttt{did:peer} inter-îlots + VC de compétence \texttt{BBS+} \\
-$R_3$ & Bassin versant / Probatoire & $\le 30\,\mathrm{km}$ & $2\text{--}3$ & $90\,\mathrm{MJ}$ ($25\,\mathrm{EC}$) & $7\text{j}$ refuge + $36\,\mathrm{MJ}$ PoTW (ou traité de bassin) \\
-$R_4$ & Congrès fluvial biorégional & $\le 150\,\mathrm{km}$ & $4$ & Borné par traité $[-C_1, +C_2]$ & \texttt{FROST} agrégé / \texttt{Treaty\_CID} ricardien \\
-$R_5$ & Fédération DTN continentale & $\le 1{,}000\,\mathrm{km}$ & $6$ & Séquestre HTLC / secours sinistre & Réplication multi-nœuds \texttt{Iota} \& \texttt{BPVP} \\
-$R_6$ & Écoumène \& Horizon humanitaire & Planétaire / Frontière L7 & $\infty$ & $0\,\mathrm{uJ}$ crédit (plancher $B_t$ à $100\%$) & Refuge à foyer ouvert + Carapace juridique L7 \\
+$R_3$ & Bassin versant & Bassin versant organique & $2\text{--}3$ & $90\,\mathrm{MJ}$ ($25\,\mathrm{EC}$) & $7\text{j}$ refuge + $36\,\mathrm{MJ}$ PoTW (ou traité de bassin) \\
+$R_4$ & Fédération biorégionale & Biorégion organique (\textit{Politeia}) & $4$ & Borné par traité $[-C_1, +C_2]$ & \texttt{FROST} agrégé / \texttt{Treaty\_CID} ricardien \\
+$R_5$ & Communs géologiques / continentaux & Plateau continental / cordillère & $6$ & Séquestre HTLC / secours sinistre & Réplication multi-nœuds \texttt{Iota} \& \texttt{BPVP} \\
+$R_6$ & Communs planétaires & \textbf{Seul anneau préexistant (Communs planétaires)} & $\infty$ & $0\,\mathrm{uJ}$ crédit (plancher $B_t$ à $100\%$) & Refuge à foyer ouvert (interfaces héritées confinées à L7) \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-On relèvera le double rôle des anneaux extérieurs : même en $R_6$ (un nouvel arrivant non vérifié se présentant à la porte durant un sinistre hivernal ou une crise écologique), la dignité de survie humaine ($B_{\mathrm{baseline}}$) est active à $10{,}000\,\mathrm{bp}$ ($100\%$) dès la première minute, tandis que l'exposition discrétionnaire au crédit mutuel et l'autorité sur les actionneurs dangereux se déploient strictement vers l'intérieur à mesure que s'établit la confiance physique réciproque.
+\begin{sloppypar}
+En \textbf{version~3.6} (\textit{Politeia}, \texttt{shacl\_pi\_politeia\_v36}), les anneaux $R_3$ à $R_6$ abandonnent les boîtes kilométriques arbitraires au profit de frontières écologiques vivantes : $R_3$ épouse l'hydrologie du bassin versant, $R_4$ suit les frontières d'assemblée biorégionale, $R_5$ couvre les corridors géologiques ou continentaux, et \textbf{$R_6$ constitue le seul anneau préexistant (Communs planétaires)}, confinant toute interface étatique, commerciale et civile héritée strictement derrière la carapace externe de la \textbf{Couche~7}. Même en $R_6$, la dignité inconditionnelle de survie humaine ($B_{\mathrm{baseline}}$) demeure active à $10{,}000\,\mathrm{bp}$ ($100\%$) dès la première minute, tandis que les délégués de fédération inter-anneaux sont soumis à des plafonds stricts de mandat (\texttt{delegateTermMaxDays} $\in [1, 180]$), de capture par grappe (\texttt{singleClusterMaxShareBp} $\in [1, 1500]\,\mathrm{bp}$) et de zéro fuite d'octets identifiants $R_0$ sur les bulletins fédérés (\texttt{crossBorderBallotR0PiiBytes == 0}).
+\end{sloppypar}
+
+\begin{lstlisting}[language=C++,caption={Porte de gouvernance fédérative \textit{Politeia} à monde fermé sous \texttt{shacl\_pi\_politeia\_v36} (entiers purs v3.6).},label={lst:ch3-politeia-gate}]
+namespace collective::l5 {
+
+struct alignas(8) PoliteiaRingGovernanceGateV36 {
+    uint32_t delegate_term_max_days{180U};               // Must stay in [1, 180]
+    uint16_t single_cluster_max_share_bp{1500U};         // Must stay in [1, 1500] bp
+    uint16_t cross_border_ballot_r0_pii_bytes{0U};       // Hard invariant: == 0
+    uint8_t  r6_sole_preexisting_planetary_verified{1U}; // R6 only; legacy L7 isolated
+    uint8_t  reserved_pad[3]{0};
+};
+static_assert(sizeof(PoliteiaRingGovernanceGateV36) == 12,
+              "PoliteiaRingGovernanceGateV36 must maintain 12-byte packed layout.");
+
+[[nodiscard]] inline bool validate_politeia_federation(
+    const PoliteiaRingGovernanceGateV36& g) noexcept
+{
+    return (g.delegate_term_max_days >= 1U) && (g.delegate_term_max_days <= 180U) &&
+           (g.single_cluster_max_share_bp >= 1U) && (g.single_cluster_max_share_bp <= 1500U) &&
+           (g.cross_border_ballot_r0_pii_bytes == 0U) &&
+           (g.r6_sole_preexisting_planetary_verified == 1U);
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+On observera comment les invariants mathématiques de \textit{Politeia} empêchent les fédérations des anneaux extérieurs de dériver vers une oligarchie représentative distante : aucun délégué ne conserve un mandat au-delà d'une saison semestrielle, aucune grappe locale ne peut capter plus de $15\%$ ($1{,}500\,\mathrm{bp}$) du poids de quorum inter-bassins, et tout bulletin touchant la gouvernance fédérée est cryptographiquement purgé de tout octet identifiant $R_0$ avant d'atteindre \texttt{BPVP}.
 
 \section{Atténuation de graphe à virgule fixe et immunité empirique aux Sybils}
 \label{sec:ch3-eigentrust-sybil}
@@ -47,7 +76,7 @@ en exigeant $N \ge 3$ chemins de parrainage disjoints par les sommets avant d'ac
 
 \subsection{Trois découvertes empiriques issues de \texttt{test\_eigentrust\_sybil.py}}
 
-Lors de la montée en échelle de l'évaluation de confiance sur des maillages fédérés ($1{,}024+$ nœuds), l'équipe de mise à l'épreuve adversariale dans \texttt{verification/test\_eigentrust\_sybil.py} a mis au jour trois pièges mathématiques décisifs qui ont façonné le moteur ratifié v3.1 :
+Lors de la montée en échelle de l'évaluation de confiance sur des maillages fédérés ($1{,}024+$ nœuds), l'équipe de mise à l'épreuve adversariale dans \texttt{verification/test\_eigentrust\_sybil.py} a mis au jour trois pièges mathématiques décisifs qui ont façonné le moteur ratifié v3.6 :
 \begin{enumerate}
 \item \textbf{Contournement du clustering triangulaire par graphe bipartite $K_{25,25}$ :} Les systèmes naïfs de toile de confiance tentent de repérer les réseaux de robots Sybils en signalant les grappes affichant un coefficient de clustering triangulaire anormalement élevé. Notre suite de vérification a prouvé qu'un adversaire de 50~robots organisés en graphe bipartite complet $K_{25,25}$ atteint un parrainage croisé interne maximal tout en maintenant un coefficient de clustering triangulaire identiquement égal à \textbf{$0\,\mathrm{bp}$ ($0.0000$)} --- parce que les graphes bipartites ne renferment aucun cycle impair !
 \item \textbf{Absorption par puits de rang sous itération de puissance non ancrée :} L'exécution d'une itération markovienne non ancrée $\mathbf{t}^{(k+1)} = C^T \mathbf{t}^{(k)}$ permet à un « puits de rang » Sybil cyclique de 5~nœuds (acceptant les parrainages entrants tout en n'émettant aucune arête sortante vers les nœuds honnêtes) d'absorber \textbf{$100\%$ ($10{,}000\,\mathrm{bp}$)} de la confiance globale du réseau.
@@ -203,6 +232,13 @@ static_assert(sizeof(L5ToL4ClaimCommand) == 64,
 \label{inv:ch3-did-nonleakage}
 Aucune trame émise sur \texttt{l4\_l5.sock} (\texttt{0x0501..0x0506}) ne contient jamais de chaîne ou de condensat calculable de façon déterministe à partir du \texttt{did:peer} d'un membre sans la clé d'enclave verrouillée dans le matériel $K_{\mathrm{L5}}$ ; de surcroît, tout \texttt{ClaimHandle} expiré ou libéré par \texttt{UNCLAIM\_GUILT\_FREE} n'entraîne aucune déduction de statut dans \texttt{col-kmsd}.
 \end{invariant}
+
+\subsection{Triade clinique de confidentialité zéro-nuage (\texttt{Chi}, \texttt{Tau}, \texttt{Phi})}
+\label{sec:ch3-clinical-triad}
+
+\begin{sloppypar}
+Sous la version~3.6, la discipline d'isolement aveuglé du \texttt{ClaimHandle} s'étend directement aux soins cliniques, au triage d'accueil et à la logistique de réadaptation par la triade clinique de confidentialité zéro-nuage \texttt{Chi}/\texttt{Tau}/\texttt{Phi} : (i)~\textit{Wellcraft} (\texttt{Chi}, \texttt{shacl\_chi\_wellcraft\_v36}) impose une agrégation par cohorte $k$-anonymisée (\texttt{gammaBlindedNutritionKAnonymityMin} $\ge 5$), \texttt{0} octet de fuite de profil de santé personnel (\texttt{gammaPersonalHealthProfileLeakBytes == 0}), \texttt{0} octet de télémétrie vestimentaire ou portable nuagique externe (\texttt{cloudWearableTelemetryBytes == 0}) et une interdiction stricte de toute réécriture des signaux de soin intime vers les poids de gouvernance des couches inférieures (\texttt{innerEyeWriteBackToLowerLayersForbidden == true}) ; (ii)~\textit{Waystation} (\texttt{Tau}) écarte dès la porte du foyer les octets bruts d'immigration et d'accueil traumatique ; et (iii)~\textit{Harborline} (\texttt{Phi}) signe la chaîne de garde du froid médicinale sans jamais exposer l'identité du patient entre les sauts DTN inter-nœuds.
+\end{sloppypar}
 
 \section{Poids de vote unifié $V_i(t) = 1 + R_i(t)$, régimes d'échelle et circonscription aux membres du nœud ($N_s$) c.\ consommateurs externes ($N_p$)}
 \label{sec:ch3-ns-vs-np}

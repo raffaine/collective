@@ -161,6 +161,9 @@ L'émission d'une attestation de sécurité \texttt{BBS+} \texttt{L1+} non super
 Aucune attestation \texttt{BBS+} \texttt{L1+} d'équipement dangereux n'est frappée à moins que $\mathtt{bkt\_mastery\_prob\_bp} \ge 9\,500$, $\mathtt{estop\_reflex\_ms} \le 1\,500$ et $\mathtt{distinct\_steward\_sigs} \ge 3$ entre pactes de maisonnée non identiques.
 \end{invariant}
 
+\paragraph{Arrimage avec l'enquête ouverte \textit{Episteme} (\texttt{shacl\_iota\_episteme\_v36}).}
+Les manuels d'apprentissage somatique et les journaux d'essais diagnostiques s'harmonisent avec les règles épistémiques ouvertes d'\textit{Episteme} : réplication indépendante sur au moins $3$~nœuds, dérive d'étalonnage métrologique bornée à $\le 50\,\mathrm{bp}$, publication ouverte obligatoire des résultats négatifs ou nuls, et interdiction stricte d'enclosure des savoirs de métier partagés par des brevets.
+
 \begin{lstlisting}[language=C++, caption={Porte de maîtrise somatique et d'émission anti-népotisme du Scénario Kappa (\texttt{col-kmsd})}, label={lst:wavec-kappa-gate}]
 #include <cstdint>
 
@@ -172,7 +175,7 @@ struct alignas(8) KappaMasteryPromotionV31 {
     uint16_t estop_reflex_ms;             // Doit satisfaire <= 1500 ms arret urgence physique
     uint16_t mentor_uwb_dist_mm;          // <= 2000 mm requis durant la formation L0
     uint8_t  target_level;                // 0=L0, 1=L1, 2=L2, 3=L3
-    uint8_t  distinct_steward_sigs;       // >= 3 (1 Maitre L3 + 2 maisonnées distinctes)
+    uint8_t  distinct_steward_sigs;       // >= 3 (1 Maitre L3 + 2 maisonnees distinctes)
 };
 static_assert(sizeof(KappaMasteryPromotionV31) == 16, "KappaMasteryPromotionV31 ABI");
 
@@ -205,6 +208,11 @@ Sous le \texttt{Protocole de Refus}, \texttt{col-kmsd} impose $\mathtt{interior\
 \label{inv:wavec-zeta-shelter}
 Nul résident ne peut jamais être expulsé pour un déficit sur Canal de compensation bilatéral ($\mathtt{eviction\_on\_bcc\_deficit} = 0$), $\mathtt{interior\_sensors\_count} \equiv 0$, et les collecteurs sanitaires maintiennent une récupération des nutriments $\ge 9\,000\,\mathrm{bp}$.
 \end{invariant}
+
+\begin{sloppypar}
+\paragraph{Coupures domestiques \textit{Zêta} et lutte contre la captivité (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}).}
+En version~v3.6, le loquet de laiton d'un logement sert strictement de coupure mécanique pour l'infrastructure numérique (\texttt{r0BrassLatchIsDigitalInfraCutOffOnly == true}), avec une politique en cas de panne électrique repliée par défaut en sécurité sur \texttt{FAIL\_OPEN} (ou \texttt{FAIL\_LOCKED\_WITH\_ALT\_EGRESS}). Une garde temporaire optionnelle à deux occupants (\texttt{r0DualOccupantEphemeralTtlS} bornée dans $[60, 43\,200]\,\mathrm{s}$) atténue les risques de captivité intime en $R_0$ sans transformer l'hospitalité ordinaire en $R_1$ en point de contrôle accrédité ; l'effacement des données au départ d'un invité s'achève en $\le 50\,\mathrm{ms}$, et les interventions d'assainissement ciblent strictement les pathogènes biologiques tout en tolérant le désordre humain quotidien.
+\end{sloppypar}
 
 \begin{lstlisting}[language=C++, caption={Porte anti-éviction en FUS et collecteur sanctuaire du Scénario Zêta (\texttt{col-kmsd})}, label={lst:wavec-zeta-gate}]
 #include <cstdint>
@@ -264,7 +272,7 @@ Les Tableaux~\ref{tab:wavec-maturity} et~\ref{tab:wavec-v32-jurisprudence} synth
 
 \begin{table}[htbp]
 \centering
-\caption{Paramètres constitutionnels du noyau v3.2 Vague~C : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
+\caption{Paramètres constitutionnels du noyau v3.6 Vague~C : $(N_s, B=1, R_i(t), \tau_{1/2})$, Baux de Nœud Enveloppant et Jurisprudence à Deux Vitesses}
 \label{tab:wavec-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%
