@@ -260,35 +260,53 @@ Le moteur modélise le potentiel matriciel $\psi_m(\theta)$ à l'aide de la cour
 \end{equation}
 Cette formulation permet aux planificateurs agricoles et urbains de simuler le drainage pluvial lors d'orages estivaux torrentiels ou de la fonte printanière dans les ruelles bleues-vertes montréalaises et les sols argilo-limoneux des basses-terres du Saint-Laurent, la remontée capillaire durant les sécheresses de juillet et l'absorption hydrique racinaire au sein des guildes nordiques en permaculture (pois jaunes fixateurs d'azote, amélanchier, camerisier et argousier).
 
-\section{Démarcation entre la Couche 1a et la Couche 1b (SBR-5) : répétition SITL prédictive et jumeaux numériques de Couche 2}
+\section{Démarcation entre la Couche~1 physique et \texttt{L1 physique + SimL2} (SBR-5) : répétition SITL prédictive et jumeaux numériques de Couche 2}
 
-Afin de préserver une sécurité physique absolue et d'empêcher toute confusion entre un banc d'essai \textit{in silico} et du matériel de maintien des fonctions vitales en exploitation, La Pile Souveraine applique une frontière architecturale stricte en vertu de la \textbf{Règle de frontière de pile 5 (SBR-5)} et de l'\textbf{Invariant du Conseil CCI-1} entre la \textbf{Couche~1a} et la \textbf{Couche~1b} :
+Afin de préserver une sécurité physique absolue et d'empêcher toute confusion entre un banc d'essai \textit{in silico} et du matériel de maintien des fonctions vitales en exploitation, La Pile Souveraine applique une frontière architecturale stricte en vertu de la \textbf{Règle de frontière de pile 5 (SBR-5)} et de l'\textbf{Invariant du Conseil CCI-1} entre la \textbf{Couche~1 physique (\texttt{L1})} et le bac à sable simulé \textbf{\texttt{L1 physique + SimL2}} :
 
 \begin{enumerate}
-    \item \textbf{Couche 1a (Réalité physique) :} La terre arable et le gravier de basalte réels du bassin du Saint-Laurent, les jeux de barres en cuivre, les cellules d'accumulateurs $\mathrm{LiFePO}_4$ ou sodium-ion et l'eau circulant dans une installation physique. La Couche~1a renferme \textbf{zéro logiciel, zéro micrologiciel, zéro microcontrôleur et zéro clé cryptographique}. Elle s'interface exclusivement avec les transducteurs physiques et les relais d'actionnement de la Couche~2 au Seuil transducteur.
-    \item \textbf{Couche 1b (Le banc d'essai virtuel SITL d'Oasis) :} Le moteur de simulation par voxels et ECS tournant dans \texttt{core/1\_simulation/}. En vertu de \textbf{SBR-5}, Oasis (\texttt{Layer 1b}) est strictement un \textbf{producteur de télémétrie logiciel-dans-la-boucle (SITL) non transitoire et uniquement sortant} (émettant des trames marquées \texttt{QUALITY\_SIMULATED = 0x01}) ainsi qu'un \textbf{consommateur descendant} des commandes d'actionneurs de Couche~4/2 (\texttt{0x02}) via \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}). Oasis ne se transforme \textbf{jamais} en contrôleur domestique réel, n'embarque \textbf{jamais} d'en-têtes des Couches~2 à~7 et \textbf{n'ingère jamais de télémétrie physique réelle à $60\,\mathrm{Hz}$ issue d'un établissement vivant} (abolissant définitivement l'ancien contre-patron du «~Miroir vivant~»).
+    \item \textbf{Couche~1 physique (\texttt{L1}) :} La terre arable et le gravier de basalte réels du bassin du Saint-Laurent, les jeux de barres en cuivre, les cellules d'accumulateurs $\mathrm{LiFePO}_4$ ou sodium-ion et l'eau circulant dans une installation physique. La Couche~1 physique renferme \textbf{zéro logiciel, zéro micrologiciel, zéro microcontrôleur et zéro clé cryptographique}. Elle s'interface exclusivement avec les transducteurs physiques et les relais d'actionnement de la Couche~2 au Seuil transducteur.
+    \item \textbf{Bac à sable simulé (\texttt{L1 physique + SimL2}, \texttt{engine/l2\_sim/}) :} Le moteur de simulation par voxels, physique ECS et couche virtualisée de capteurs/contrôleurs tournant dans \texttt{core/1\_simulation/} et \texttt{engine/l2\_sim/}. En vertu de \textbf{SBR-5}, \texttt{L1 physique + SimL2} est strictement un \textbf{producteur de télémétrie logiciel-dans-la-boucle (SITL) non transitoire et uniquement sortant} (émettant des trames marquées \texttt{QUALITY\_SIMULATED = 0x01} directement dans la Couche~3 externe non modifiée \texttt{col-storaged} selon le même contrat binaire sans virgule flottante) ainsi qu'un \textbf{consommateur descendant} des commandes d'actionneurs (\texttt{0x02}) via \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}). Le simulateur ne se transforme \textbf{jamais} en contrôleur domestique réel, n'embarque \textbf{jamais} d'en-têtes des Couches~3 à~7 et \textbf{n'ingère jamais de télémétrie physique réelle à $60\,\mathrm{Hz}$ issue d'un établissement vivant} (abolissant définitivement l'ancien contre-patron du «~Miroir vivant~»).
 \end{enumerate}
 
-\subsection{Mode 1 : Répétition SITL in silico prédictive en Couche 1b (Oasis)}
+\subsection{Mode 1 : Répétition SITL in silico prédictive en \texttt{L1 physique + SimL2} (Oasis)}
 
-À l'intérieur de la \textbf{Couche~1b}, le moteur de simulation Oasis s'exécute plus vite que le temps réel comme canari SITL uniquement sortant et terrain de validation pour le développement piloté par scénarios (ScDD). Opérant entièrement en mémoire, il évalue les architectures de nœuds proposées, les gabarits de franchise BPMN clé en main de la Couche~4 (tels que la coupure d'îlotage en moins de $16\,\mathrm{ms}$ entre le réseau \texttt{Hydro-Québec} $120\,\mathrm{V}/240\,\mathrm{V}$ et le bus interne $48\,\mathrm{V}$ CC, ou les verrouillages thermiques de charge sous $0{,}0^\circ\mathrm{C}$) et les amendements constitutionnels de la Couche~5 face à des décennies d'aléas climatiques simulés --- des blizzards polaires à $-25^\circ\mathrm{C}$ et épisodes de verglas à l'échelle de 1998 jusqu'aux canicules de $+32^\circ\mathrm{C}$ --- ainsi qu'à l'usure matérielle et aux chocs de frontière avant même qu'une seule fondation soit coulée.
+À l'intérieur de \textbf{\texttt{L1 physique + SimL2}}, le moteur de simulation Oasis s'exécute plus vite que le temps réel comme canari SITL uniquement sortant et terrain de validation pour le développement piloté par scénarios (ScDD). Opérant entièrement en mémoire, il évalue les architectures de nœuds proposées, les gabarits de franchise BPMN clé en main de la Couche~4 (tels que la coupure d'îlotage en moins de $16\,\mathrm{ms}$ entre le réseau \texttt{Hydro-Québec} $120\,\mathrm{V}/240\,\mathrm{V}$ et le bus interne $48\,\mathrm{V}$ CC, ou les verrouillages thermiques de charge sous $0{,}0^\circ\mathrm{C}$) et les amendements constitutionnels de la Couche~5 face à des décennies d'aléas climatiques simulés --- des blizzards polaires à $-25^\circ\mathrm{C}$ et épisodes de verglas à l'échelle de 1998 jusqu'aux canicules de $+32^\circ\mathrm{C}$ --- ainsi qu'à l'usure matérielle et aux chocs de frontière avant même qu'une seule fondation soit coulée.
 
-Parce que tout ce qui surplombe la physique de la Couche~1 réside dans les véritables démons des Couches~2 à~6 de La Pile Souveraine, un agent autonome évoluant dans Oasis (\texttt{Layer 1b}) et un foyer réel opérant sur la \textbf{Couche~1a} interagissent avec les \textbf{exactes mêmes Lentilles d'application de Couche~6} (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer} et \textit{Studio Forge Scénario Zéro}) desservies par le démon sémantique local de Couche~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}).
+Parce que tout ce qui surplombe la Couche~2 physique et simulée réside dans les véritables démons des Couches~3 à~6 de La Pile Souveraine, un agent autonome évoluant dans Oasis (\texttt{L1 + SimL2}) et un foyer réel opérant sur la \textbf{Couche~1 physique (\texttt{L1})} interagissent avec les \textbf{exactes mêmes Lentilles d'application de Couche~6} (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer} et \textit{Studio Forge Scénario Zéro}) desservies par le démon sémantique local de Couche~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}).
 
-\subsection{Mode 2 : Calibration du jumeau numérique de bordure de Couche 2 sur la Couche 1a}
+\subsection{Mode 2 : Calibration du jumeau numérique de bordure de Couche~2 sur la Couche~1 physique}
 
-Lorsque l'infrastructure matérielle est déployée en \textbf{Couche~1a}, de véritables transducteurs physiques (shunts de courant \texttt{INA226}, sondes RTD \texttt{PT1000}, microphones de frontière, débitmètres) échantillonnent la réalité physique. Les microcontrôleurs de Couche~2 (exécutant Zephyr RTOS) et le démon de télémétrie hôte (\texttt{col-telemetryd}, jumelé à \texttt{core/2\_twin/}) numérisent et signent ces lectures dans les registres entiers canoniques à virgule fixe sur $64\,\mathrm{bits}$ SI marqués d'une provenance matérielle (\texttt{QUALITY\_HARDWARE\_ROOT = 0x02}).
+Lorsque l'infrastructure matérielle est déployée en \textbf{Couche~1 physique (\texttt{L1})}, de véritables transducteurs physiques (shunts de courant \texttt{INA226}, sondes RTD \texttt{PT1000}, microphones de frontière, débitmètres) échantillonnent la réalité physique. Les microcontrôleurs de Couche~2 (exécutant Zephyr RTOS) et le démon de télémétrie hôte (\texttt{col-telemetryd}, jumelé à \texttt{core/2\_twin/}) numérisent et signent ces lectures dans les registres entiers canoniques à virgule fixe sur $64\,\mathrm{bits}$ SI marqués d'une provenance matérielle (\texttt{QUALITY\_HARDWARE\_ROOT = 0x02}).
 
-Point déterminant : la télémétrie physique réelle est traitée par le \textbf{jumeau numérique de bordure de Couche~2} (\texttt{core/2\_twin/} et \texttt{col-telemetryd}) --- et jamais réinjectée dans le moteur de jeu Oasis de la Couche~1b. Le jumeau numérique de bordure de Couche~2 compare la télémétrie matérielle réelle à sa prédiction locale d'espace d'états :
+Point déterminant : la télémétrie physique réelle est traitée par le \textbf{jumeau numérique de bordure de Couche~2} (\texttt{core/2\_twin/} et \texttt{col-telemetryd}) --- et jamais réinjectée dans le moteur Oasis (\texttt{L1 + SimL2}). Le jumeau numérique de bordure de Couche~2 compare la télémétrie matérielle réelle à sa prédiction locale d'espace d'états :
 \begin{equation}
 \mathbf{e}(t) = \mathbf{y}_{\mathrm{hardware}}(t) - \hat{\mathbf{y}}_{\mathrm{L2\_twin}}(t)
 \label{eq:telemetry_error}
 \end{equation}
 en exploitant les résidus d'innovation de Kalman pour suivre le vieillissement de la résistance interne des batteries (critique sous les gels hivernaux montréalais), les dérives d'infiltration des sols ou l'usure des roulements d'outillage à travers la flotte matérielle à trois stades.
 
+\subsection{Brouillard stochastique hérité et transitions d'état des parcelles}
+\label{subsec:ch06_stochastic_fog}
+Parce qu'une simulation souveraine ne doit jamais postuler une surveillance omnisciente des quartiers environnants, les parcelles situées au-delà du périmètre physique des transducteurs relèvent de l'automate du \textbf{Brouillard stochastique hérité} :
+\begin{equation}
+\texttt{STOCHASTIC\_FOG} \;\longrightarrow\; \texttt{TRANSITIONING\_SHIM} \;\longrightarrow\; \texttt{SOVEREIGN\_VOXEL}
+\label{eq:stochastic_fog_fsm}
+\end{equation}
+Les parcelles en \texttt{STOCHASTIC\_FOG} demeurent hors de visibilité des capteurs souverains et ne sont représentées que par des a priori statistiques de bassin versant ou de réseau public. Lorsqu'un foyer voisin adhère par cales externes non invasives de Stade~I (\texttt{0x04}), la parcelle passe à \texttt{TRANSITIONING\_SHIM} avec une incertitude diagnostique explicite ($\pm 1\,500\,\mathrm{bp}$). Ce n'est qu'après pose licite de transducteurs ouverts (\texttt{0x02}/\texttt{0x08}) sur un périmètre contigu que la parcelle accède à \texttt{SOVEREIGN\_VOXEL}, activant la conduction déterministe par voxels de $10\,\mathrm{cm}$, l'hydrologie non saturée de Richards et le bilan microréseau par SOR. Dans ces trois états, les chocs réglementaires et économiques de Couche~7 tournent exclusivement en simulation à événements discrets virtuelle (\texttt{col-adversaryd}), sans aucune API externe active.
+
+\subsection{Le continuum des trois jeux : \textit{Oasis}, \textit{Horizons: Towns} et \textit{Horizons: Earth}}
+\label{subsec:ch06_three_game_continuum}
+Dans l'architecture \texttt{v3.6}, la physique de \texttt{L1 physique + SimL2} s'étage continûment sur trois horizons spatiaux alignés aux anneaux concentriques ($R_0 \dots R_6$) :
+\begin{enumerate}
+    \item \textbf{\textit{Oasis} ($R_0\text{--}R_2$, Échelle domestique et d'établissement) :} Résout logements, grappes \textit{Atrium}, baissières Keyline, thermodynamique sur voxels de $10\,\mathrm{cm}$, entités Flecs et microréseau $48\,\mathrm{V}$ sur \texttt{engine/l2\_sim/}, émettant \texttt{QUALITY\_SIMULATED = 0x01} vers la Couche~3 externe (\texttt{col-storaged}).
+    \item \textbf{\textit{Horizons: Towns} ($R_3\text{--}R_4$, Échelle de bassin versant et biorégionale) :} Agrège hydrologie multi-établissements, artères HVDC $\pm 380\,\mathrm{V}$ inter-nœuds, logistique fédérée \textit{Politeia} et filières \textit{Lithos}/\textit{Établi Chimique}.
+    \item \textbf{\textit{Horizons: Earth} ($R_5\text{--}R_6$, Communs continentaux et planétaire) :} Applique les enveloppes climatiques et géologiques sur l'ensemble des \textbf{12/12 biomes humains $\times$ naturels} jusqu'à l'unique anneau commun planétaire préexistant ($R_6$).
+\end{enumerate}
+
 \section{Le filtre de coupure matérielle (Airgap) et la Préoccupation de dérive du code 1}
 
-Afin de garantir une sûreté totale lorsque des simulations canaris SITL de Couche~1b tournent parallèlement à du matériel physique actif de Couche~1a, La Pile Souveraine applique une isolation stricte par cryptographie et masque binaire au niveau de la membrane de Couche~2.
+Afin de garantir une sûreté totale lorsque des simulations canaris SITL de \texttt{L1 physique + SimL2} tournent parallèlement à du matériel physique actif de Couche~1 physique (\texttt{L1}), La Pile Souveraine applique une isolation stricte par cryptographie et masque binaire au niveau de la membrane de Couche~2.
 
 \subsection{Le filtre de coupure matérielle et les drapeaux de provenance matérielle à 3 stades}
 
@@ -296,16 +314,16 @@ Dans \texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}, la pile définit \t
 \begin{verbatim}
 enum class AirgapDecision : uint8_t {
     ACCEPTED_HARDWARE_ROOT = 0,               // 0x02/0x04/0x08: Physical hardware
-    DROPPED_SIMULATED_SECURITY_VIOLATION = 1, // 0x01: Oasis Layer 1b SITL packet
+    DROPPED_SIMULATED_SECURITY_VIOLATION = 1, // 0x01: Oasis L1+SimL2 SITL packet
     DROPPED_INVALID_FLAG = 2                  // Corrupted or unrecognized
 };
 \end{verbatim}
 
-Chaque paquet de télémétrie transitant par le bus mémoire partagé UHAI ou par \texttt{l2\_l1.sock} porte obligatoirement un champ \texttt{quality\_flag}. Lorsque Oasis (\texttt{Layer 1b}) est en cours d'exécution, il émet exclusivement des paquets marqués \texttt{QUALITY\_SIMULATED = 0x01}. Les trames matérielles physiques de Couche~1a portent des drapeaux de provenance distinguant les trois stades de maturité de la flotte matérielle à Montréal (Dialogue~D8, Invariant \textbf{CCI-6}) :
+Chaque paquet de télémétrie transitant par le bus mémoire partagé UHAI ou par \texttt{l2\_l1.sock} porte obligatoirement un champ \texttt{quality\_flag}. Lorsque Oasis (\texttt{L1 + SimL2}) est en cours d'exécution, il émet exclusivement des paquets marqués \texttt{QUALITY\_SIMULATED = 0x01}. Les trames matérielles physiques de Couche~1 physique (\texttt{L1}) portent des drapeaux de provenance distinguant les trois stades de maturité de la flotte matérielle à Montréal (Dialogue~D8, Invariant \textbf{CCI-6}) :
 \begin{itemize}
-    \item \texttt{QUALITY\_SIMULATED = 0x01} : Trame de simulation SITL uniquement sortante d'Oasis Couche~1b.
+    \item \texttt{QUALITY\_SIMULATED = 0x01} : Trame de simulation SITL uniquement sortante d'Oasis (\texttt{L1 + SimL2}).
     \item \texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02} (\texttt{QUALITY\_HARDWARE\_ROOT}) : Matériel natif ouvert de \textbf{Stade~III} signé par un élément sécurisé \texttt{ATECC608A} (incertitude de $\pm 50\,\mathrm{bp}$, registres complets de prédiction d'usure des roulements et de régime en tours par minute pour la flotte d'atelier ouverte).
-    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} : Appareil récupéré de Couche~7 de \textbf{Stade~I} (tel un équipement ou électroménager repêché sur \textit{Kijiji} ou \textit{Marketplace Montréal}) enveloppé dans une interface d'adaptation parasitaire (\textit{shim}) de Couche~2 à pince ampèremétrique externe ou thermistance collée (incertitude diagnostique de $\pm 1\,500\,\mathrm{bp}$ et taxe de veille en watts).
+    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} : Appareil récupéré de Couche~7 de \textbf{Stade~I} (tel un équipement ou électroménager repêché sur \textit{Kijiji} ou \textit{Marketplace Montréal}) enveloppé dans une cale externe non invasive de Couche~2 à pince ampèremétrique ou thermistance collée (incertitude diagnostique de $\pm 1\,500\,\mathrm{bp}$ et consommation continue de tare en watts).
     \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} : Contrôleur hybride de rétrofit Droit à la réparation de \textbf{Stade~II} (carte ouverte ESP32-S3/RISC-V montée sur un châssis hérité rescapé et remis en état en atelier, incertitude de $\pm 350\,\mathrm{bp}$).
 \end{itemize}
 
@@ -316,7 +334,7 @@ if (quality_flag == oasis::uhai::QUALITY_SIMULATED) {
     return AirgapDecision::DROPPED_SIMULATED_SECURITY_VIOLATION;
 }
 \end{verbatim}
-Ce filtre mathématique garantit que des états d'emballement simulés en Couche~1b (par exemple un essai simulé de surchauffe d'un four de boulangerie ou un canari de défaillance de microréseau lors d'une tempête de verglas) ne pourront \textbf{jamais} déclencher de contacteurs ou de relais physiques en Couche~1a.
+Ce filtre mathématique garantit que des états d'emballement simulés en \texttt{L1 physique + SimL2} (par exemple un essai simulé de surchauffe d'un four de boulangerie ou un canari de défaillance de microréseau lors d'une tempête de verglas) ne pourront \textbf{jamais} déclencher de contacteurs ou de relais physiques en Couche~1 physique (\texttt{L1}).
 
 \subsection{Préoccupation de dérive du code 1 : le lanceur de rayons déconnecté}
 

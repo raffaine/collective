@@ -170,6 +170,15 @@ où $\dot{Q}_k = \dot{m}_{\mathrm{fluid}} c_{p,\mathrm{water}} (T_{k,\mathrm{in}
 
 En structurant l'exergie thermique sous forme de cascade, le milieu de vie extrait de multiples services de travail utile à partir du même joule d'énergie originel à mesure qu'il descend vers l'équilibre ambiant. La chaleur fatale du silicium de calcul --- que les centres de données corporatifs dépensent de l'électricité à rejeter --- devient ainsi le moteur premier de la sécurité alimentaire hivernale du Collectif.
 
+\subsection{Enveloppes thermiques de microréacteurs, récupération de solvants et lignes de vie dispersées}
+\label{subsec:ch04_chembench_lifelines}
+La cascade d'exergie thermique à 4~étages soutient directement la chimie de quartier sécuritaire et la résilience thermique face aux mégacastrophes dans l'architecture \texttt{v3.6} :
+\begin{itemize}
+    \item \textbf{Enveloppes de microréacteurs en flux continu (\textit{Établi Chimique} / \textit{Chembench}) :} Les cuves agitées discontinues traditionnelles souffrent d'un mauvais rapport surface/volume ($A/V \propto 1/L$), emprisonnant la chaleur exothermique et favorisant l'emballement. Les microréacteurs capillaires et à plaques en flux continu réduisent le diamètre hydraulique ($d_h \sim 0{,}5\text{--}3\,\mathrm{mm}$), multipliant $A/V$ par cent pour que les chemises hydroniques maintiennent un régime quasi isotherme tout en limitant la charge réactive à quelques grammes plutôt qu'à des fûts.
+    \item \textbf{Récupération de solvants \texttt{Mu} en boucle fermée ($\ge 9\,000\,\mathrm{bp}$) :} La chaleur hydronique à basse température ($60\,^\circ\mathrm{C}\text{--}110\,^\circ\mathrm{C}$ issue des économiseurs de cornue et thermopompes) alimente des évaporateurs sous vide ou à film mince pour l'éthanol, l'acétone et les biosolvants du bois. Par condensation contre le retour froid géothermique ou des citernes, \textit{Établi Chimique} impose un taux de récupération \texttt{Mu} $\ge 9\,000\,\mathrm{bp}$ ($\ge 90\,\%$ massique) avec $0\,\mu\mathrm{g}$ d'effluent liquide non traité.
+    \item \textbf{Lignes de vie thermiques dispersées (Résilience \texttt{RT-TECH-05}) :} Une chaufferie centrale unique constitue un point de défaillance unique lors d'un verglas majeur ou d'un séisme. Conformément à l'analyse Red-Team \texttt{v3.6} des mégacatastrophes (\texttt{RT-TECH-05}, risque résiduel honnête de $1\,450\,\mathrm{bp}$), la sûreté thermique repose sur des \textbf{lignes de vie dispersées non concentrées} : ballons tampons hydroniques répartis par bâtiment, accumulateurs à changement de phase, coupures bimétalliques Klixon $8\,\mathrm{ms}$ et foyers indépendants à biochar empêchant qu'une rupture isolée ne gèle l'établissement.
+\end{itemize}
+
 % ============================================================================
 % SECTION 4.4 : MASSE THERMIQUE DE L'ENVELOPPE DU BÂTIMENT
 % ============================================================================
@@ -264,7 +273,7 @@ L'ancre de calcul du Nœud~0 repose sur $3\times$ processeurs Rockchip RK3588 gr
 P_{\mathrm{dyn}} = \alpha_{\mathrm{act}} C_{\mathrm{load}} V_{dd}^2 f_{\mathrm{clk}}
 \label{eq:cmos_dynamic_power}
 \end{equation}
-où $\alpha_{\mathrm{act}}$ est le facteur d'activité des portes, $C_{\mathrm{load}}$ est la capacité parasite des grilles et des interconnexions, $V_{dd} \approx 0{,}85\,\mathrm{V}$ est la tension d'alimentation du cœur, et $f_{\mathrm{clk}} \approx 2{,}4\,\mathrm{GHz}$ est la fréquence d'horloge des cœurs Cortex-A76. La puissance totale inclut également les fuites statiques sous le seuil par effet tunnel quantique $P_{\mathrm{leak}} = V_{dd} I_{\mathrm{leak}}(T_j)$, qui croissent exponentiellement avec la température de jonction $T_j$ de la puce.
+où $\alpha_{\mathrm{act}}$ est le facteur d'activité des portes, $C_{\mathrm{load}}$ est la capacité vagabonde des grilles et des interconnexions, $V_{dd} \approx 0{,}85\,\mathrm{V}$ est la tension d'alimentation du cœur, et $f_{\mathrm{clk}} \approx 2{,}4\,\mathrm{GHz}$ est la fréquence d'horloge des cœurs Cortex-A76. La puissance totale inclut également les fuites statiques sous le seuil par effet tunnel quantique $P_{\mathrm{leak}} = V_{dd} I_{\mathrm{leak}}(T_j)$, qui croissent exponentiellement avec la température de jonction $T_j$ de la puce.
 
 À pleine charge computationnelle (exécution du consensus cryptographique local et du jumeau numérique Oasis), chaque RK3588 dissipe jusqu'à $25{,}0\,\mathrm{W}$ sur une surface active à peine égale à $110\,\mathrm{mm^2}$, produisant une densité de flux thermique localisée de :
 \begin{equation}
@@ -354,7 +363,7 @@ L'\textbf{Hyperviseur de nœud enveloppant}, agissant de manière aveugle au dom
 Sous les climats nordiques rigoureux comme celui du bassin du Saint-Laurent et de Montréal, où l'ensoleillement hivernal chute de plus de $70\,\%$ entre novembre et janvier tandis que le mercure plonge à $-25\,^\circ\mathrm{C}$ ($248\,150\,\mathrm{mK}$, $-35\,^\circ\mathrm{C}$ en refroidissement éolien), l'exergie thermique doit être complétée par la conversion thermochimique du bois de taillis biogénique local --- notamment l'érable, le bouleau jaune (merisier) et le saule à courte rotation issus des boisés aménagés du \textit{Scénario Eta}. Cependant, la combustion ouverte et non maîtrisée de biomasse humide constitue un désastre entropique.
 
 \subsection{La pénalité d'humidité et la combustion nette négative}
-Le bois vert fraîchement abattu présente souvent une teneur en humidité $M_w \ge 50\,\%$ sur base humide. Avant que l'oxydation exothermique de la cellulose et de la lignine ne puisse libérer une exergie thermique utile, toute l'eau liée doit être portée au point d'ébullition et vaporisée en vapeur d'eau. L'énergie thermique parasite drainée par la vaporisation de l'humidité est :
+Le bois vert fraîchement abattu présente souvent une teneur en humidité $M_w \ge 50\,\%$ sur base humide. Avant que l'oxydation exothermique de la cellulose et de la lignine ne puisse libérer une exergie thermique utile, toute l'eau liée doit être portée au point d'ébullition et vaporisée en vapeur d'eau. L'énergie thermique latente drainée par la vaporisation de l'humidité est :
 \begin{equation}
 Q_{\mathrm{vaporize}} = m_{\mathrm{H_2O}} \left[ c_{p,\mathrm{water}} (100\,^\circ\mathrm{C} - T_0) + L_v \right]
 \label{eq:moisture_penalty_calc}

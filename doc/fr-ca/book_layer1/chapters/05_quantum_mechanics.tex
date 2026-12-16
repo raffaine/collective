@@ -348,6 +348,34 @@ E_{\mathrm{bit}} \ge (1{,}3806 \times 10^{-23}\,\mathrm{J/K})(300\,\mathrm{K})(0
 \label{eq:landauer_value}
 \end{equation}
 
-Les microprocesseurs commerciaux modernes gravés à $5\,\mathrm{nm}$ et $8\,\mathrm{nm}$ (tels que les ordinateurs monocartes Rockchip RK3588 spécifiés dans la nomenclature matérielle du N\oe{}ud~0) dissipent environ $10^7$ à $10^8$ fois la limite de Landauer par transition logique ($\approx 10^{-14}\,\mathrm{J} = 10\,\mathrm{fJ}$ par commutation de porte), principalement en raison de la charge des capacités parasites de grille ($E = \frac{1}{2} C V_{dd}^2$), des courants de fuite sous le seuil au drain et de la résistance des fils d'interconnexion.
+Les microprocesseurs commerciaux modernes gravés à $5\,\mathrm{nm}$ et $8\,\mathrm{nm}$ (tels que les ordinateurs monocartes Rockchip RK3588 spécifiés dans la nomenclature matérielle du N\oe{}ud~0) dissipent environ $10^7$ à $10^8$ fois la limite de Landauer par transition logique ($\approx 10^{-14}\,\mathrm{J} = 10\,\mathrm{fJ}$ par commutation de porte), principalement en raison de la charge des capacités vagabondes de grille ($E = \frac{1}{2} C V_{dd}^2$), des courants de fuite sous le seuil au drain et de la résistance des fils d'interconnexion.
+
+\section{\textit{Lithos} : L'échelle d'émancipation du silicium ouvert en quatre paliers (\texttt{SIL-0}--\texttt{SIL-3})}
+\label{sec:ch05_lithos_ladder}
+
+La souveraineté thermodynamique et cryptographique s'effondre si les puces exécutant la télémétrie de Couche~2 et la coordination des Couches~3 à~6 demeurent des boîtes noires vulnérables aux embargos ou aux portes dérobées matérielles. En même temps, l'ingénierie rigoureuse rejette les chimères utopistes : une coopérative de quartier ne bâtira jamais une usine de lithographie EUV sous-$10\,\mathrm{nm}$ à $20\,\mathrm{G\$}$ dans un cabanon. Sous la doctrine matérielle \textbf{\textit{Lithos}} de la \texttt{v3.6}, l'émancipation sur silicium progresse honnêtement à travers quatre paliers stratifiés (Tableau~\ref{tab:ch05_lithos_tiers}) :
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|p{0.24\textwidth}|p{0.28\textwidth}|p{0.28\textwidth}|}
+\hline
+\textbf{Palier} & \textbf{Substrat physique} & \textbf{Rôle d'émancipation} & \textbf{Plafond physique et opérationnel} \\
+\hline
+\textbf{\texttt{SIL-0}} & Matériel x86/ARM récupéré (10--20 ans) ; Nœud \texttt{12\,W} & Amorçage Trousse Jour-0 ; réparation composants (condensateurs/MOSFETs) & Démons essentiels bornés à $\le 256\text{--}512\,\mathrm{Mio}$ RAM ; zéro énergie de fonderie neuve. \\
+\hline
+\textbf{\texttt{SIL-1}} & ARM64 / RISC-V audités + \texttt{ATECC608A} & Microcontrôleurs, SBC et cartes BMS Droit à la réparation Stade~II & Cartes porteuses ouvertes ; clés sous treillis anti-effraction ; supports remplaçables. \\
+\hline
+\textbf{\texttt{SIL-2}} & ASIC sur PDK ouvert ($130\text{--}180\,\mathrm{nm}$) et FPGA & Étages d'acquisition CAN Couche~2 déterministes, BMS et MPPT & PDK libres de blobs (classe SkyWater 130\,nm / GF180MCU) ; navettes MPW régionales. \\
+\hline
+\textbf{\texttt{SIL-3}} & Fonderies coopératives fédérées $R_3$--$R_5$ ($28\text{--}65\,\mathrm{nm}$) & Silicium souverain pour \textit{Atrium}, \textit{Waystation} et établis & Fédération régionale à fort capital uniquement ; jamais d'illusions EUV artisanales. \\
+\hline
+\end{tabular}
+\caption{Échelle stratifiée d'émancipation du silicium ouvert \textit{Lithos} (\texttt{SIL-0}--\texttt{SIL-3}).}
+\label{tab:ch05_lithos_tiers}
+\end{table}
+
+Point essentiel : la Couche~2 maintient une couche stricte d'abstraction matérielle (HAL) au Seuil transducteur afin que toutes les couches supérieures (Couches~3 à~6) restent intégralement indépendantes du jeu d'instructions (ISA). Qu'un nœud s'exécute sur un ordinateur récupéré \texttt{SIL-0} en appartement ou sur un contrôleur RISC-V \texttt{SIL-2}/\texttt{SIL-3} dans un bassin versant mature, le contrat binaire SI en virgule fixe et les garanties de racine cryptographique par effet tunnel demeurent identiques.
 
 Dans une infrastructure souveraine, le calcul n'est pas considéré comme une abstraction immatérielle, mais comme une transformation thermodynamique physique. La dissipation de trois puces RK3588 à pleine charge ($75\,\mathrm{W}$, soit $75\,000\,\mathrm{mW}$) représente une perte d'exergie de haute qualité qui doit être captée par des plaques froides hydroniques en aluminium et acheminée directement vers l'étage~0 de la cascade thermique de l'établissement --- contribuant notamment, durant les hivers montréalais, au préchauffage des coffrets de batteries ou de l'eau de procédé du n\oe{}ud. Silicium, cellules solaires, batteries et coprocesseurs sécurisés ne forment pas des artefacts techniques disjoints ; ils sont les manifestations d'une réalité unifiée du solide qui enracine La Pile Souveraine dans les lois immuables du monde quantique.

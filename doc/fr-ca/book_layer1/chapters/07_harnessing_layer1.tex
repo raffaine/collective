@@ -49,7 +49,7 @@ La frontière entre la Couche~1 (réalité physique) et la Couche~2 (membrane cy
     \item \textbf{Grilles de MOSFET et bobines de maintien de contacteurs :} Portes inductives et capacitives où des signaux numériques basse tension modulent des circuits CC ou CA de forte puissance.
 \end{enumerate}
 
-L'adjacence stricte exige que la Couche~1 s'interface \textbf{exclusivement} avec la Couche~2. Il incombe uniquement aux microcontrôleurs de la Couche~2 (doubles ESP32-S3 exécutant Zephyr RTOS) d'échantillonner ces tensions analogiques, d'appliquer les courbes d'étalonnage polynomiales, de numériser les mesures en valeurs entières 64~bits SI sans virgule flottante, d'y apposer des horodatages monotones et de transmettre vers le haut une télémétrie signée à travers le socket de frontière :
+L'adjacence stricte exige que la Couche~1 s'interface \textbf{exclusivement} avec la Couche~2. Cet invariant s'applique uniformément aux deux paliers d'entrée matériels de l'architecture \texttt{v3.6} : depuis la \textbf{Trousse de départ à 5 amis sans terre} au Jour-0 ($<500\,\$$ au total, nœud domestique de \texttt{12\,W} muni de cales externes non invasives et zéro capital foncier) jusqu'à la \textbf{nomenclature (BOM) de l'ancre d'établissement mature de Stade~2/3} (grappe $3\times$ RK3588, champ photovoltaïque $6{,}4\,\mathrm{kWc}$ et banc $\mathrm{LiFePO}_4$ $14{,}34\,\mathrm{kWh}$). Il incombe uniquement aux microcontrôleurs de la Couche~2 (doubles ESP32-S3 exécutant Zephyr RTOS) d'échantillonner ces tensions analogiques, d'appliquer les courbes d'étalonnage polynomiales, de numériser les mesures en valeurs entières 64~bits SI sans virgule flottante, d'y apposer des horodatages monotones et de transmettre vers le haut une télémétrie signée à travers le socket de frontière :
 \begin{center}
 \texttt{/run/collective/ipc/l1\_l2.sock}
 \end{center}
@@ -210,13 +210,13 @@ Cette conception sans verrou procure une latence IPC déterministe inférieure �
 
 \section{Le filtre d'isolation matérielle (\textit{HardwareAirgapFilter}), l'isolation SITL SBR-5 et la topologie à 9 daemons}
 
-Afin d'empêcher que des trames issues d'une simulation logicielle ne déclenchent des contacteurs physiques, la Pile Souveraine impose la \textbf{Règle de frontière de pile 5 (SBR-5)} et implémente \texttt{HardwareAirgapFilter} (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). En vertu de SBR-5, la Couche~1a (réalité physique : zéro logiciel, zéro micrologiciel, zéro clé) est strictement démarquée de la Couche~1b (le banc d'essai fantôme SITL Oasis) : la Couche~1b est exclusivement productrice vers l'extérieur de trames \texttt{QUALITY\_SIMULATED = 0x01} et consommatrice descendante de commandes d'actionnement \texttt{0x02} sur \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}), et n'ingère jamais la télémétrie en direct des logements ou d'un milieu de vie réel.
+Afin d'empêcher que des trames issues d'une simulation logicielle ne déclenchent des contacteurs physiques, la Pile Souveraine impose la \textbf{Règle de frontière de pile 5 (SBR-5)} et implémente \texttt{HardwareAirgapFilter} (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). En vertu de SBR-5, la Couche~1 physique (\texttt{L1} : zéro logiciel, zéro micrologiciel, zéro clé) est strictement démarquée de \texttt{L1 physique + SimL2} (\texttt{engine/l2\_sim/}) : le banc d'essai SITL d'Oasis est exclusivement producteur vers l'extérieur de trames \texttt{QUALITY\_SIMULATED = 0x01} (vers la Couche~3 externe non modifiée \texttt{col-storaged}) et consommateur descendant de commandes d'actionnement \texttt{0x02} sur \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}), et n'ingère jamais la télémétrie en direct des logements ou d'un milieu de vie réel.
 
 \subsection{Inspection des fanions de qualité, provenance du parc en 3 stades et filtrage de sécurité}
 
 Chaque échantillon de télémétrie transporte un masque binaire \texttt{quality\_flag} de 8~bits qui encode à la fois l'isolation SITL et la provenance matérielle du parc sur 3~stades (Dialogue~D8, Invariant \textbf{CCI-6}) :
 \begin{itemize}
-    \item \texttt{QUALITY\_SIMULATED = 0x01} : Trame émise par les simulateurs externes Software-in-the-Loop (SITL) (Couche~1b d'Oasis).
+    \item \texttt{QUALITY\_SIMULATED = 0x01} : Trame émise par les simulateurs externes Software-in-the-Loop (SITL) (\texttt{L1 + SimL2} d'Oasis).
     \item \texttt{QUALITY\_HARDWARE\_ROOT = 0x02} (\texttt{QUALITY\_OPEN\_SPEC\_NATIVE}) : Trame authentifiée par une signature cryptographique ATECC608A provenant de transducteurs natifs vérifiés à spécification ouverte du Stade~III (incertitude $\pm 50\,\mathrm{bp}$).
     \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} : Trame provenant d'un électroménager ou équipement de Couche~7 récupéré au Stade~I (p.~ex., un réfrigérateur, une cuisinière commerciale ou une thermopompe usagée dénichée sur \textit{Kijiji} ou \textit{Marketplace} à Montréal) enveloppé dans un cale-capteur (\textit{shim}) externe de Couche~2 tel qu'une pince ampèremétrique ou une thermistance fixée au ruban thermique (incertitude $\pm 1\,500\,\mathrm{bp}$ et consommation fantôme en veille).
     \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} : Trame provenant d'une carte hybride de mise à niveau «~Droit à la réparation~» de Stade~II (contrôleur ouvert ESP32-S3/RISC-V pilotant un châssis hérité rescapé, incertitude $\pm 350\,\mathrm{bp}$).
@@ -239,7 +239,7 @@ AirgapDecision HardwareAirgapFilter::Evaluate(uint8_t quality_flag) noexcept {
 }
 \end{verbatim}
 
-Si \texttt{quality\_flag} vaut \texttt{0x01} (\texttt{QUALITY\_SIMULATED}), le paquet est immédiatement rejeté des chemins d'actionnement physique et \texttt{stats\_.dropped\_simulated} est incrémenté. La trame est interdite d'accès au pipeline d'actionneurs matériels de la Couche~2. Cette coupure mathématique garantit qu'un opérateur testant la surchauffe d'un four ou une décharge d'urgence de batterie dans le jumeau numérique Couche~1b d'Oasis ne puisse jamais purger de vapeur physique ni ouvrir des contacteurs sous charge dans la Couche~1a.
+Si \texttt{quality\_flag} vaut \texttt{0x01} (\texttt{QUALITY\_SIMULATED}), le paquet est immédiatement rejeté des chemins d'actionnement physique et \texttt{stats\_.dropped\_simulated} est incrémenté. La trame est interdite d'accès au pipeline d'actionneurs matériels de la Couche~2. Cette coupure mathématique garantit qu'un opérateur testant la surchauffe d'un four ou une décharge d'urgence de batterie dans \texttt{L1 physique + SimL2} (Oasis) ne puisse jamais purger de vapeur physique ni ouvrir des contacteurs sous charge en Couche~1 physique (\texttt{L1}).
 
 \subsection{Préoccupation de dérive de code 6 et la topologie à 9 daemons de la Pile Souveraine}
 
@@ -262,7 +262,7 @@ La feuille de route architecturale corrige la Préoccupation de dérive~6 en imp
 
 \subsection{Scénario Zéro (\texttt{SCN-ZERO-SOFTWARE}) dans Oasis : Empreinte douce Couches 1/2 sans émulation binaire interne}
 \label{subsec:ch07_scenario_zero_footprint}
-Tel qu'établi dans le Dialogue~D1, le logiciel au sein du Collectif --- y compris Oasis lui-même --- est gouverné comme un \textbf{artefact logiciel de Couche~6} de type Khronos/OpenGL sous la garde d'un \textbf{groupe de travail dédié de Couche~5} dans le cadre du \textbf{Scénario Zéro (\texttt{SCN-ZERO-SOFTWARE})}. À l'intérieur de la simulation Oasis (\texttt{Layer 1b}), le Scénario Zéro n'émule jamais de systèmes d'exploitation invités internes ni ne compile de binaires applicatifs internes. Le logiciel se manifeste plutôt aux \textbf{Couches~1 et~2 exclusivement par son empreinte physique thermo-électrique et d'usure mécanique} :
+Tel qu'établi dans le Dialogue~D1, le logiciel au sein du Collectif --- y compris Oasis lui-même --- est gouverné comme un \textbf{artefact logiciel de Couche~6} de type Khronos/OpenGL sous la garde d'un \textbf{groupe de travail dédié de Couche~5} dans le cadre du \textbf{Scénario Zéro (\texttt{SCN-ZERO-SOFTWARE})}. À l'intérieur de la simulation Oasis (\texttt{L1 + SimL2}), le Scénario Zéro n'émule jamais de systèmes d'exploitation invités internes ni ne compile de binaires applicatifs internes. Le logiciel se manifeste plutôt aux \textbf{Couches~1 et~2 exclusivement par son empreinte physique thermo-électrique et d'usure mécanique} :
 \begin{itemize}
     \item \textbf{Puissance électrique et tirage d'exergie :} Les baies locales de compilation, d'intégration continue (CI) et des daemons tirent une puissance électrique continue en virgule fixe ($P_{\mathrm{rack}} \approx 18\,000\text{--}450\,000\,\mathrm{mW}$, $E_{\mathrm{build}}$ en $\mu\mathrm{J}$) sur le bus $48\,\mathrm{V}$~CC sous un bail d'Enveloppe de local serveur.
     \item \textbf{Rejet thermique de chaleur fatale :} Le silicium des serveurs rejette $100\,\%$ de son exergie électrique consommée sous forme de chaleur thermique ($\Delta T$ en $\mathrm{mK}$) dans l'air du local ou directement dans le Stade~0 de la cascade d'exergie thermique hydronique ($\ge 8\,000\,\mathrm{bp}$ / $80\,\%$ de récupération de chaleur fatale pour préchauffer l'eau chaude domestique ou la zone racinaire des serres solaires hivernales face aux nuits québécoises à $-25^\circ\mathrm{C}$).
@@ -281,8 +281,9 @@ Chaque vanne motorisée, contacteur haute tension, commutateur de transfert auto
 \begin{itemize}
     \item Une vanne à bille motorisée doit être munie d'un levier mécanique rouge vif directement goupillé sur la tige de la vanne. En tournant le levier, on contourne physiquement le réducteur électrique pour fermer l'arrivée d'eau lors d'un épisode de gel intense à $-25^\circ\mathrm{C}$, même si tous les microcontrôleurs de commande ont grillé.
     \item Les contacteurs haute tension doivent disposer de boutons-poussoirs mécaniques manuels permettant d'ouvrir ou de fermer physiquement les contacts contre la pression des ressorts selon des procédures rigoureuses de cadenassage (\textit{Lockout/Tagout} --- \texttt{LOTO}) conformes aux normes \texttt{CNESST / RSST / CSA Z460}.
+    \item \textbf{Invariant du loquet mécanique en laiton \texttt{Zeta} et sécurité des issues :} Les loquets mécaniques en laiton du domaine \texttt{Zeta} agissent \textbf{strictement comme coupe-circuits physiques d'infrastructure numérique} (coupant mécaniquement l'alimentation des bus de calcul, relais de télémétrie ou étages radio RF) et \textbf{jamais comme serrures de porte}. Toutes les issues humaines emploient des pênes mécaniques à déverrouillage automatique hors tension (\textit{fail-open} ; le maintien verrouillé n'est permis que là où une issue mécanique indépendante existe), et les protocoles d'assainissement physique ciblent uniquement les pathogènes et toxines chimiques hors zones occupées.
 \end{itemize}
-Aucun algorithme informatique ne détient l'autorité morale de verrouiller un être humain hors de son infrastructure vitale.
+Aucun algorithme informatique ne détient l'autorité morale de verrouiller un être humain hors de son infrastructure vitale ou de le confiner physiquement.
 
 \subsection{Lisibilité sensorielle et mécanique}
 
@@ -302,6 +303,18 @@ Pour prévenir toute dépendance à l'outillage propriétaire des fabricants et 
     \item Tous les raccordements de plomberie doivent employer des raccords-unions normalisés universels (filetage conique NPT courant en Amérique du Nord ou BSP) munis de joints toriques EPDM standards.
 \end{itemize}
 N'importe quel non-spécialiste muni d'une simple clé à molette et d'outils à main de base doit pouvoir démonter, inspecter, réparer et remonter l'installation physique du nœud.
+
+\subsection{\textit{Établi-Circuit} (\textit{Circuitbench}, \texttt{/l6/alpha/circuitbench}) : fabrication de BPC et récupération de composants}
+\label{subsec:ch07_circuitbench}
+Exécuter les rétrofits Droit à la réparation de Stade~II et entretenir les transducteurs de Couche~2 exige un poste électronique propre et discipliné dans le domaine \texttt{Alpha} :
+\begin{itemize}
+    \item \textbf{Extraction des fumées de soudure et discipline du plomb :} Les postes de brasage intègrent des hottes fermées à filtres HEPA + charbon actif maintenant une vitesse frontale $\ge 1{,}5\,\mathrm{m/s}$ sur les panaches de flux. La soudure sans plomb (SAC305) est privilégiée ; lorsque la récupération de cartes anciennes exige du plomb eutectique, plateaux dédiés, nettoyage humide et lavage des mains en quarantaine empêchent tout transfert vers les cuisines ou logements.
+    \item \textbf{Récupération sur cartes et fabrication de BPC ouverts :} Stations à air chaud et préchauffeurs prélèvent condensateurs électrolytiques, MOSFETs de puissance, optocoupleurs et inductances de mode commun sur des appareils mis au rebut de Couche~7, vérifiés au traceur de courbes avant montage sur cartes porteuses ouvertes de Couche~2 (lignes de fuite et isolement à $2{,}5\,\mathrm{kV}_{\mathrm{eff}}$) posées sur tapis ESD dissipatifs ($10^6\text{--}10^9\,\Omega$).
+\end{itemize}
+
+\subsection{\textit{Atrium} (\texttt{/l6/xi/atrium}) : géométrie équilibrée de grappe résidentielle}
+\label{subsec:ch07_atrium}
+Lorsque coopératives urbaines et milieux de vie ruraux aménagent des logements selon le patron \texttt{Xi} (\textit{Atrium}), l'architecture physique garantit un équilibre éprouvé d'intimité et d'accessibilité : chaque grappe réunit \textbf{4 à 6 suites privées $R_0$ pour 1 à 2~personnes} articulées autour d'un espace commun partagé \textbf{$R_1$ (salon, salle à manger et cuisinette)} plus \textbf{$\ge 2$ salles de bain complètes}. Chaque suite privée $R_0$ dispose d'un \textbf{balcon ou galerie privé obligatoire} offrant air frais extérieur, lumière du jour et décompression psychologique sans isoler la personne de la vie collective. Seuils de portes et salles d'eau respectent un ressaut nul de \texttt{0\,mm} tout en intégrant des sas thermiques contre l'hiver rigoureux dans les plexes de \texttt{BIOME-10}.
 
 \section{La Carapace physique à double membrane : Ingénierie de la coupure d'air}
 

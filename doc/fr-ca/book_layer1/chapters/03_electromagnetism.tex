@@ -327,7 +327,7 @@ Lorsque plusieurs nœuds autonomes de Couche~5 cohabitent dans une même emprein
 \sum_{k=1}^{K} P_{k,\mathrm{instant}}(t) + P_{\mathrm{shim},k} \le P_{\mathrm{breaker\_max}} \quad (\mathrm{mW}), \qquad \int_{t_0}^{t_0 + \Delta t_{\mathrm{window}}} \sum_{k=1}^{K} P_{k,\mathrm{instant}}(\tau)\,d\tau \le E_{\mathrm{envelope\_window}} \quad (\mu\mathrm{J})
 \label{eq:enveloping_feeder_constraints}
 \end{equation}
-où $P_{\mathrm{shim},k}$ comptabilise toute consommation parasite de veille du calage (\textit{shim}) de Couche~2 ($15\,000\text{--}45\,000\,\mathrm{mW}$) sur les appareils de Couche~7 récupérés au Stade~I (fours commerciaux, thermopompes ou outillage acquis d'occasion sur \textit{Kijiji} ou \textit{Marketplace} Montréal). À travers toute la hiérarchie spatiale fractale, l'hyperviseur de nœud enveloppant arbitre trois ordres de grandeur électriques au moyen de la même primitive SI à virgule fixe (\texttt{EnvelopingBoundaryLeaseV50}) :
+où $P_{\mathrm{shim},k}$ comptabilise toute consommation continue de tare de veille de la cale (\textit{shim}) externe de Couche~2 ($15\,000\text{--}45\,000\,\mathrm{mW}$) sur les appareils de Couche~7 récupérés au Stade~I (fours commerciaux, thermopompes ou outillage acquis d'occasion sur \textit{Kijiji} ou \textit{Marketplace} Montréal). À travers toute la hiérarchie spatiale fractale, l'hyperviseur de nœud enveloppant arbitre trois ordres de grandeur électriques au moyen de la même primitive SI à virgule fixe (\texttt{EnvelopingBoundaryLeaseV50}) :
 \begin{enumerate}
     \item \textbf{Baux de précision sous-kilowatt et d'armoire serveur ($10^4\text{--}10^6\,\mathrm{mW}$) :} Une armoire de compilation/CI locale du Scénario Zéro (\texttt{SCN-ZERO-SOFTWARE}) ou un studio silencieux de chambre détient un bail enveloppant plafonné entre $P_{\max} = 450\,000\,\mathrm{mW}$ ($450\,\mathrm{W}$) et $1\,500\,000\,\mathrm{mW}$ ($1{,}5\,\mathrm{kW}$), protégeant la capacité admissible du circuit de dérivation et les limites de dissipation thermique de la pièce.
     \item \textbf{Baux d'enveloppe résidentielle et de foyer multi-kilowatts ($10^6\text{--}10^7\,\mathrm{mW}$) :} Une enveloppe Lot/Maison Genèse (\texttt{SCN-TAU-GENESIS}, telle qu'un lot montréalais tempéré doté d'une thermopompe grand froid \texttt{R290} et d'un caveau à racines) ou un foyer de boulangerie au rez-de-chaussée (\texttt{SCN-GAMMA-KITCHEN}) impose un plafond de bus principal de $P_{\max} = 6\,000\,000\,\mathrm{mW}$ ($6{,}0\,\mathrm{kW}$) à $9\,600\,000\,\mathrm{mW}$ ($9{,}6\,\mathrm{kW}$, correspondant à $200\,\mathrm{A}$ à $48\,\mathrm{V}$ CC ou $40\,\mathrm{A}$ à $240\,\mathrm{V}$ CA) avec un budget d'exergie par fenêtre de $E_{\max} = 5\,400\,000\,000\,000\,\mu\mathrm{J}$ ($5{,}4\,\mathrm{MJ}$ par créneau).
@@ -387,4 +387,33 @@ L'ingénierie de la Couche~1---en accord avec les règles d'appareillage et de r
     \item \textbf{Graisse inhibitrice antioxydante au polybutène :} Toutes les jonctions électriques serties et boulonnées sont enduites d'une graisse synthétique au polybutène contenant des paillettes de zinc en suspension (de type \textit{Penetrox}). Cette graisse scelle hermétiquement l'interface métallique contre l'humidité atmosphérique, la neige fondante chargée de sel de voirie, l'oxygène et les précipitations acides, éliminant l'électrolyte aqueux indispensable à la circulation du courant galvanique.
 \end{enumerate}
 
-En maîtrisant l'électrodynamique des bus CC natifs, les réductions de pertes des liaisons HVDC bipolaires, la physique des champs des barrières galvaniques et l'électrochimie de l'atténuation de la corrosion, la Couche~1 procure à l'ensemble de \textbf{La Pile Souveraine} une fondation électrique inébranlable et résiliente.
+\section{Établis électromagnétiques \texttt{Alpha} et magnétique clinique}
+\label{sec:ch03_workbenches_magnetics}
+
+Les invariants électrodynamiques du bus $48\,\mathrm{V}$ et des artères HVDC ne tiennent sur plusieurs décennies que si le rebobinage, l'appareillage de coupure, le triage de cellules et le magnétisme demeurent physiquement intelligibles dans les ateliers de quartier. Dans l'architecture \texttt{v3.6}, trois domaines électromagnétiques spécialisés de Couche~1 relient autonomie mécanique et soin clinique.
+
+\subsection{\textit{Powerbench} (\texttt{/l6/alpha/powerbench}) : moteurs, appareillage et groupes motopropulseurs HT}
+Un établissement souverain ne traite ni les stators grillés, ni les contacts piqués, ni les onduleurs de traction comme des boîtes scellées jetables. La station \textit{Powerbench} codifie l'établi électromagnétique pour machines tournantes et appareillage haute puissance :
+\begin{itemize}
+    \item \textbf{Rebobinage de moteurs et préservation des tôles :} Les stators monophasés, triphasés et BLDC récupérés sont débobinés sans dépasser $400\,^\circ\mathrm{C}$ afin de préserver l'isolation interlamellaire contre les courants de Foucault et l'hystérésis. Le rebobinage conserve le coefficient de remplissage avec fil de cuivre émaillé classe~H et vernis diélectrique imprégné sous vide.
+    \item \textbf{Transformateurs secs et chambres de coupure d'arc :} Les commutateurs de transfert et contacteurs CC reçoivent un réglage des ressorts et un surfaçage des contacts argent-tungstène, maintenant l'alignement des bobines de soufflage magnétique et des chambres d'extinction d'arc.
+    \item \textbf{Isolation haute tension des véhicules électriques utilitaires \texttt{Beta} :} L'entretien des chaînes de traction légères ($300\text{--}800\,\mathrm{V}$~CC) impose une double isolation stricte sous \texttt{LOTO} : retrait du connecteur d'entretien orange, vérification au mégohmmètre ($R_{\mathrm{iso}} \ge 500\,\Omega/\mathrm{V}$), outillage isolé $1\,000\,\mathrm{V}$ et confirmation de décharge capacitive ($V_{\mathrm{link}} < 24\,\mathrm{V}$).
+\end{itemize}
+
+\subsection{\textit{Cellbench} (\texttt{/l6/alpha/cellbench}) : triage LFP/Na-ion seconde vie et confinement d'emballement}
+Reconditionner des modules de traction récupérés ou assembler des réserves sodium-ion adaptées aux hivers québécois exige une métrologie électrochimique rigoureuse et un confinement anti-déflagration :
+\begin{itemize}
+    \item \textbf{Calibrage Kelvin à 4~fils :} Chaque cellule est évaluée par pointes Kelvin quatre fils mesurant la résistance interne CC $R_{\mathrm{int}}$ par saut d'impulsion en milliohms et appariant la capacité coulométrique ($\mathrm{Ah}$ à $\pm 100\,\mathrm{bp}$ / $1\,\%$ près par branche parallèle).
+    \item \textbf{Enceinte réfractaire sable/souffle :} Les essais en contrainte s'effectuent en armoire d'acier ventilée doublée de panneaux réfractaires sous trémie fusible à sable sec, évacuant tout panache gazeux directement vers l'extérieur par conduit pare-étincelles.
+    \item \textbf{Verrouillage thermique analogique sans logiciel :} Les cartes BMS sont validées sur émulateurs résistifs afin de garantir que des thermistances CTN analogiques bloquent physiquement la charge $\mathrm{LiFePO}_4$ dès $T \le 0\,^\circ\mathrm{C}$ (prévenant le placage métallique du lithium), tout en validant les bancs sodium-ion (\texttt{Na-ion}) à cathode bleu/blanc de Prusse opérationnels jusqu'à $-20\,^\circ\mathrm{C}$.
+\end{itemize}
+
+\subsection{Réseaux de Halbach sans hélium pour \textit{Materia Medica} (\texttt{Chi})}
+L'imagerie par résonance magnétique hospitalière traditionnelle dépend de bobines supraconductrices niobium-titane refroidies à l'hélium liquide ($4{,}2\,\mathrm{K}$), verrouillées par les cartels cryogéniques centralisés. Pour l'imagerie de proximité sous la lentille \texttt{Chi} (\textit{Materia Medica}), la physique médicale ouverte emploie des cylindres d'aimants permanents de \textbf{Halbach sans cryogénie}. En orientant des barreaux de $\mathrm{Nd}_2\mathrm{Fe}_{14}\mathrm{B}$ selon une rotation dipolaire $\theta_m = 2\phi$ entre $r_{\mathrm{in}}$ et $r_{\mathrm{out}}$, le champ de fuite externe s'annule tandis que le champ interne se concentre selon :
+\begin{equation}
+B_0 \approx B_r \ln\left(\frac{r_{\mathrm{out}}}{r_{\mathrm{in}}}\right)
+\label{eq:halbach_field}
+\end{equation}
+produisant un champ homogène à très bas champ ($B_0 \approx 50\text{--}100\,\mathrm{mT}$) apte à l'IRM crânienne et orthopédique sur amplificateurs $48\,\mathrm{V}$~CC jumelés à l'échographie piézoélectrique ouverte---sans hélium liquide et sans risque de \textit{quench}.
+
+En maîtrisant l'électrodynamique des bus CC natifs, les réductions de pertes des liaisons HVDC bipolaires, la physique des champs des barrières galvaniques, les établis électromécaniques ouverts et l'électrochimie de l'atténuation de la corrosion, la Couche~1 procure à l'ensemble de \textbf{La Pile Souveraine} une fondation électrique inébranlable et résiliente.
