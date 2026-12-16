@@ -170,6 +170,15 @@ where $\dot{Q}_k = \dot{m}_{\mathrm{fluid}} c_{p,\mathrm{water}} (T_{k,\mathrm{i
 
 By structuring thermal exergy as a cascade, the settlement extracts multiple useful work services from the same original Joule of energy as it descends toward ambient equilibrium. Compute silicon waste heat that corporate data centers spend energy to discard becomes the primary driver of winter agricultural food security.
 
+\subsection{Microreactor Thermal Envelopes, Solvent Recovery, and Dispersed Thermal Lifelines}
+\label{subsec:ch04_chembench_lifelines}
+The 4-Stage Thermal Exergy Cascade directly underpins safe neighborhood chemical processing and megadisaster thermal survivability under the \texttt{v3.6} architecture:
+\begin{itemize}
+    \item \textbf{\textit{Chembench} Continuous-Flow Microreactor Envelopes:} Traditional stirred batch chemical vats suffer from unfavorable surface-area-to-volume scaling ($A/V \propto 1/L$), trapping exothermic reaction heat and risking violent thermal runaway. Continuous-flow capillary and plate microreactors shrink hydraulic channel diameters ($d_h \sim 0.5\text{--}3\,\mathrm{mm}$), boosting $A/V$ by two orders of magnitude so hydronic cascade jackets hold reaction beds near-isothermal while bounding active reagent inventory inside the zone to grams rather than barrels.
+    \item \textbf{\texttt{Mu} Closed-Loop Solvent Recovery ($\ge 9{,}000\,\mathrm{bp}$):} Low-grade hydronic cascade heat ($60^\circ\mathrm{C}\text{--}110^\circ\mathrm{C}$ from retort economizers and heat-pump boost stages) drives reduced-pressure rotary or thin-film evaporation stills for ethanol, acetone, and wood-derived bio-solvents. By condensing vapor streams against cool ground-loop or cistern return lines, \textit{Chembench} enforces a \texttt{Mu} closed-loop recovery floor of $\ge 9{,}000\,\mathrm{bp}$ ($\ge 90\%$ mass recovery) with $0\,\mu\mathrm{g}$ untreated liquid effluent discharged to watershed soils.
+    \item \textbf{Dispersed Thermal Lifelines (\texttt{RT-TECH-05} Resilience):} Centralized district-heating steam mains represent single-point failure targets during severe storms or earthquakes. In alignment with the \texttt{v3.6} Red-Team megadisaster analysis (\texttt{RT-TECH-05}, carrying an honest $1{,}450\,\mathrm{bp}$ residual risk), thermal security relies on \textbf{dispersed non-concentrated lifelines}: decoupled building-scale insulated hydronic tanks, localized phase-change salt/paraffin buffers, Klixon $8\,\mathrm{ms}$ over-temperature cutoffs, and independent solid-fuel biochar hearths so no single storm strike or manifold rupture can freeze the entire settlement.
+\end{itemize}
+
 % ============================================================================
 % SECTION 4.4: BUILDING ENVELOPE THERMAL MASS
 % ============================================================================
@@ -264,7 +273,7 @@ The Node~0 compute anchor utilizes 3$\times$ Rockchip RK3588 processors etched o
 P_{\mathrm{dyn}} = \alpha_{\mathrm{act}} C_{\mathrm{load}} V_{dd}^2 f_{\mathrm{clk}}
 \label{eq:cmos_dynamic_power}
 \end{equation}
-where $\alpha_{\mathrm{act}}$ is gate activity factor, $C_{\mathrm{load}}$ is parasitic gate and interconnect capacitance, $V_{dd} \approx 0.85\,\mathrm{V}$ is core supply voltage, and $f_{\mathrm{clk}} \approx 2.4\,\mathrm{GHz}$ is clock frequency on Cortex-A76 cores. Total power also includes sub-threshold static quantum tunneling leakage $P_{\mathrm{leak}} = V_{dd} I_{\mathrm{leak}}(T_j)$, which escalates exponentially with die junction temperature $T_j$.
+where $\alpha_{\mathrm{act}}$ is gate activity factor, $C_{\mathrm{load}}$ is stray gate and interconnect capacitance, $V_{dd} \approx 0.85\,\mathrm{V}$ is core supply voltage, and $f_{\mathrm{clk}} \approx 2.4\,\mathrm{GHz}$ is clock frequency on Cortex-A76 cores. Total power also includes sub-threshold static quantum tunneling leakage $P_{\mathrm{leak}} = V_{dd} I_{\mathrm{leak}}(T_j)$, which escalates exponentially with die junction temperature $T_j$.
 
 At peak computational load (running local cryptographic consensus and the Oasis digital twin), each RK3588 dissipates up to $25.0\,\mathrm{W}$ across an active die area of barely $110\,\mathrm{mm^2}$, producing a localized heat flux density:
 \begin{equation}
@@ -353,7 +362,7 @@ The domain-blind \textbf{Enveloping Node Hypervisor} enforces a strict boundary 
 In seasonal climates where winter solar insolation drops by over $70\%$, thermal exergy must be supplemented through the thermochemical conversion of local biological coppice wood (Scenario Eta). However, unengineered open combustion of wet biomass is an entropic disaster.
 
 \subsection{The Moisture Penalty and Net-Negative Combustion}
-Freshly felled green timber often carries a moisture content $M_w \ge 50\%$ on a wet basis. Before the exothermic oxidation of cellulose and lignin can release useful thermal exergy, all bound moisture must be heated to the boiling point and vaporized into steam. The parasitic thermal energy drained by moisture vaporization is:
+Freshly felled green timber often carries a moisture content $M_w \ge 50\%$ on a wet basis. Before the exothermic oxidation of cellulose and lignin can release useful thermal exergy, all bound moisture must be heated to the boiling point and vaporized into steam. The latent thermal energy drained by moisture vaporization is:
 \begin{equation}
 Q_{\mathrm{vaporize}} = m_{\mathrm{H_2O}} \left[ c_{p,\mathrm{water}} (100^\circ\mathrm{C} - T_0) + L_v \right]
 \label{eq:moisture_penalty_calc}

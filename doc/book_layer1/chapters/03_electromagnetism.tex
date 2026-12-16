@@ -327,7 +327,7 @@ At Layer~1, every electrical branch panel and neighborhood feeder is bounded by 
 \sum_{k=1}^{K} P_{k,\mathrm{instant}}(t) + P_{\mathrm{shim},k} \le P_{\mathrm{breaker\_max}} \quad (\mathrm{mW}), \qquad \int_{t_0}^{t_0 + \Delta t_{\mathrm{window}}} \sum_{k=1}^{K} P_{k,\mathrm{instant}}(\tau)\,d\tau \le E_{\mathrm{envelope\_window}} \quad (\mu\mathrm{J})
 \label{eq:enveloping_feeder_constraints}
 \end{equation}
-where $P_{\mathrm{shim},k}$ accounts for any parasitic Layer~2 shim standby draw ($15{,}000\text{--}45{,}000\,\mathrm{mW}$) on Stage~I scavenged Layer~7 appliances. Across the fractal spatial hierarchy, the Enveloping Node Hypervisor arbitrates three orders of electrical magnitude using the exact same fixed-point SI boundary primitive (\texttt{EnvelopingBoundaryLeaseV50}):
+where $P_{\mathrm{shim},k}$ accounts for any continuous external non-invasive Layer~2 shim tare draw ($15{,}000\text{--}45{,}000\,\mathrm{mW}$) on Stage~I scavenged Layer~7 appliances. Across the fractal spatial hierarchy, the Enveloping Node Hypervisor arbitrates three orders of electrical magnitude using the exact same fixed-point SI boundary primitive (\texttt{EnvelopingBoundaryLeaseV50}):
 \begin{enumerate}
     \item \textbf{Sub-Kilowatt Precision \& Server Closet Leases ($10^4\text{--}10^6\,\mathrm{mW}$):} A Scenario Zero (\texttt{SCN-ZERO-SOFTWARE}) local build/CI server closet or a quiet bedroom studio holds an enveloping lease capped at $P_{\max} = 450{,}000\,\mathrm{mW}$ ($450\,\mathrm{W}$) to $1{,}500{,}000\,\mathrm{mW}$ ($1.5\,\mathrm{kW}$), protecting branch circuit ampacity and room thermal dissipation limits.
     \item \textbf{Multi-Kilowatt House \& Hearth Envelope Leases ($10^6\text{--}10^7\,\mathrm{mW}$):} A Lot/House Genesis Envelope (\texttt{SCN-TAU-GENESIS}) or Ground-Floor Bakery Hearth (\texttt{SCN-GAMMA-KITCHEN}) enforces a main bus ceiling of $P_{\max} = 6{,}000{,}000\,\mathrm{mW}$ ($6.0\,\mathrm{kW}$) to $9{,}600{,}000\,\mathrm{mW}$ ($9.6\,\mathrm{kW}$, corresponding to $200\,\mathrm{A}$ at $48\,\mathrm{V}$ DC or $40\,\mathrm{A}$ at $240\,\mathrm{V}$ AC) with a window exergy budget of $E_{\max} = 5{,}400{,}000{,}000{,}000\,\mu\mathrm{J}$ ($5.4\,\mathrm{MJ}$ per slot).
@@ -387,4 +387,33 @@ Layer~1 engineering strictly prohibits direct copper-to-aluminum mechanical conn
     \item \textbf{Polybutene Anti-Oxidant Inhibitor Grease:} All crimped and bolted electrical junctions are coated with synthetic polybutene grease containing suspended zinc flakes (Penetrox). The grease hermetically seals the metal interface against atmospheric moisture, atmospheric oxygen, and acid rain, eliminating the aqueous electrolyte necessary to sustain galvanic current.
 \end{enumerate}
 
-By mastering the electrodynamics of native DC buses, the loss reductions of bipolar HVDC micro-ties, the field physics of galvanic barriers, and the electrochemistry of corrosion mitigation, Layer~1 provides an unyielding, resilient electrical foundation for the entire Sovereign Stack.
+\section{Alpha Electromagnetic Workbenches and Clinical Magnetics}
+\label{sec:ch03_workbenches_magnetics}
+
+The electrodynamic invariants of the 48V bus and HVDC conduits are sustained over multi-decade hardware lifetimes only when repair, winding, cell grading, and magnetics remain physically legible inside neighborhood workshops. In the \texttt{v3.6} architecture, three specialized Layer~1 electromagnetic domains bridge workshop autonomy and clinical care.
+
+\subsection{\textit{Powerbench} (\texttt{/l6/alpha/powerbench}): Motors, Switchgear, and HV Drivetrains}
+A sovereign settlement cannot treat burned induction stators, pitted contactor tips, or failed traction inverters as disposable sealed appliances. The \textit{Powerbench} domain defines the physical electromagnetic workstation for rotating machinery and high-power switchgear:
+\begin{itemize}
+    \item \textbf{Motor Rewinding and Core Preservation:} Salvaged single-phase and three-phase AC motors and brushless DC stators are stripped without overheating laminated electrical steel cores above $400\,^\circ\mathrm{C}$ (preventing interlayer interlaminar eddy-current breakdown). Rewinding preserves slot-fill geometry using Class~H polyimide-enameled copper magnet wire and vacuum-impregnated dielectric insulating varnish.
+    \item \textbf{Dry Transformer and Switchgear Arc Maintenance:} Mechanical transfer switches and DC contactors undergo spring-tension calibration and silver-tungsten contact resurfacing, maintaining magnetic blowout coil alignment and insulating arc-chute clearance so switching transients never weld main busbars.
+    \item \textbf{High-Voltage \texttt{Beta} EV Drivetrain Isolation:} Servicing shared light utility electric drivetrains ($300\text{--}800\,\mathrm{V}$ DC traction packs) enforces strict physical double-isolation procedures: manual orange service-disconnect plugs removed under LOTO, verified $R_{\mathrm{iso}} \ge 500\,\Omega/\mathrm{V}$ megameter checks, $1{,}000\,\mathrm{V}$ insulated hand tools, and capacitive discharge verification ($V_{\mathrm{link}} < 24\,\mathrm{V}$) prior to unbolting bus covers.
+\end{itemize}
+
+\subsection{\textit{Cellbench} (\texttt{/l6/alpha/cellbench}): Second-Life LFP/Na-Ion Grading and Runaway Containment}
+Reclaiming stationary storage capacity from salvaged traction modules or building sodium-ion cold-climate reserves requires disciplined electrochemical metrology and physical blast safety:
+\begin{itemize}
+    \item \textbf{4-Wire Kelvin Capacity and Impedance Grading:} Each cell enters the \textit{Cellbench} fixture through spring-loaded four-wire Kelvin probes measuring internal DC resistance $R_{\mathrm{int}}$ via milliohm step-pulse excitation alongside Coulomb-counted charge/discharge binning ($\mathrm{Ah}$ matching within $\pm 100\,\mathrm{bp}$ / $1\%$ per parallel string).
+    \item \textbf{Thermal-Runaway Sand and Blast Containment:} High-energy testing takes place inside ventilated steel enclosures lined with refractory board and topped with overhead fusible dry-sand dump hoppers, channeling any vent-gas plume directly outdoors through spark-arrested steel ducting.
+    \item \textbf{Zero-Software Cold-Charge Lockout Verification:} Hardware BMS comparator boards are bench-tested on resistive cell emulators to verify that analog NTC thermistors physically inhibit $\mathrm{LiFePO}_4$ charging whenever cell temperature satisfies $T \le 0\,^\circ\mathrm{C}$ (preventing metallic lithium plating), while calibrating cold-climate Prussian-white sodium-ion (\texttt{Na-ion}) packs validated to accept charge down to $-20\,^\circ\mathrm{C}$.
+\end{itemize}
+
+\subsection{Helium-Free Halbach Array Magnetics for \textit{Materia Medica} (\texttt{Chi})}
+Legacy clinical magnetic resonance imaging depends on fragile superconducting niobium-titanium coils bathed in liquid helium ($4.2\,\mathrm{K}$) supplied exclusively by centralized petrochemical cryogen cartels. For neighborhood and bioregional point-of-care diagnostics under the \texttt{Chi} (\textit{Materia Medica}) lens, open-hardware medical physics turns instead to cryogenic-free permanent-magnet \textbf{Halbach cylinders}. By arranging high-remanence $\mathrm{Nd}_2\mathrm{Fe}_{14}\mathrm{B}$ bar segments along a dipole angular rotation $\theta_m = 2\phi$ around a bore of inner radius $r_{\mathrm{in}}$ and outer radius $r_{\mathrm{out}}$, external fringe flux cancels while the internal static magnetic field concentrates according to:
+\begin{equation}
+B_0 \approx B_r \ln\left(\frac{r_{\mathrm{out}}}{r_{\mathrm{in}}}\right)
+\label{eq:halbach_field}
+\end{equation}
+yielding homogeneous ultra-low fields ($B_0 \approx 50\text{--}100\,\mathrm{mT}$) capable of brain, extremity, and musculoskeletal MRI using standard $48\,\mathrm{V}$ DC gradient amplifiers and RF transceiver coils paired with piezoelectric diagnostic ultrasound---with zero liquid helium, zero quench vents, and deterministic thermal stability.
+
+By mastering the electrodynamics of native DC buses, the loss reductions of bipolar HVDC micro-ties, the field physics of galvanic barriers, open electromechanical repair benches, and the electrochemistry of corrosion mitigation, Layer~1 provides an unyielding, resilient electrical foundation for the entire Sovereign Stack.

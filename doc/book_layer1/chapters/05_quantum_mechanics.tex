@@ -164,7 +164,7 @@ The critical physical characteristic of the olivine lattice is the exceptionally
 \end{equation}
 This topotactic two-phase reaction proceeds between triphylite ($\mathrm{LiFePO}_4$) and heterosite ($\mathrm{FePO}_4$) with a volume contraction of only $\approx 6.81\%$, minimizing mechanical stress across thousands of charge-discharge cycles.
 
-Most importantly, the thermal decomposition onset of delithiated $\mathrm{FePO}_4$ occurs above $270^\circ\mathrm{C}$. When decomposition does occur at extreme temperatures ($>350^\circ\mathrm{C}$), it produces stable iron phosphate phases ($\mathrm{Fe}_2\mathrm{P}_2\mathrm{O}_7$) with **zero release of elemental oxygen gas**:
+Most importantly, the thermal decomposition onset of delithiated $\mathrm{FePO}_4$ occurs above $270^\circ\mathrm{C}$. When decomposition does occur at extreme temperatures ($>350^\circ\mathrm{C}$), it produces stable iron phosphate phases ($\mathrm{Fe}_2\mathrm{P}_2\mathrm{O}_7$) with \textbf{zero release of elemental oxygen gas}:
 \begin{equation}
 2\,\mathrm{FePO}_4 \xrightarrow{\Delta} \mathrm{Fe}_2\mathrm{P}_2\mathrm{O}_7 + \frac{1}{2}\,\mathrm{O}_2 \quad (\text{kinetically inhibited, } \Delta H > 0)
 \label{eq:lfp_thermal_decomp}
@@ -213,7 +213,7 @@ In all liquid-electrolyte lithium batteries with graphite anodes, long-term degr
 
 \subsection{SEI Passivation and Arrhenius Aging Kinetics}
 
-When a graphite electrode is first charged, its operational electrochemical potential drops below $0.2\,\mathrm{V}$ vs. $\mathrm{Li/Li}^+$, which lies well below the thermodynamic reduction stability limit of carbonate solvents ($\approx 0.8$--$1.0\,\mathrm{V}$ vs. $\mathrm{Li/Li}^+$). Consequently, the solvent molecules decompose on the graphite surface, forming a nanometer-scale passivating layer known as the **Solid Electrolyte Interphase (SEI)**:
+When a graphite electrode is first charged, its operational electrochemical potential drops below $0.2\,\mathrm{V}$ vs. $\mathrm{Li/Li}^+$, which lies well below the thermodynamic reduction stability limit of carbonate solvents ($\approx 0.8$--$1.0\,\mathrm{V}$ vs. $\mathrm{Li/Li}^+$). Consequently, the solvent molecules decompose on the graphite surface, forming a nanometer-scale passivating layer known as the \textbf{Solid Electrolyte Interphase (SEI)}:
 \begin{equation}
 2\,\mathrm{Li}^+ + 2\,e^- + \mathrm{C}_3\mathrm{H}_4\mathrm{O}_3 \longrightarrow \mathrm{Li}_2\mathrm{CO}_3 \downarrow + \mathrm{C}_2\mathrm{H}_4 \uparrow
 \label{eq:sei_formation}
@@ -227,7 +227,7 @@ where the activation energy $E_a \approx 50\,\mathrm{kJ/mol}$. Elevated temperat
 
 \subsection{The Sub-Zero Lithium Plating Hazard}
 
-While high temperatures accelerate chemical aging, low temperatures introduce an immediate, catastrophic physical failure mode: **metallic lithium plating**.
+While high temperatures accelerate chemical aging, low temperatures introduce an immediate, catastrophic physical failure mode: \textbf{metallic lithium plating}.
 
 Lithium intercalation into the graphite host matrix requires three sequential physical steps:
 \begin{enumerate}
@@ -345,6 +345,34 @@ E_{\mathrm{bit}} \ge (1.3806 \times 10^{-23}\,\mathrm{J/K})(300\,\mathrm{K})(0.6
 \label{eq:landauer_value}
 \end{equation}
 
-Modern commercial microprocessors operating at $5\,\mathrm{nm}$ and $8\,\mathrm{nm}$ nodes (such as the Rockchip RK3588 SBCs specified in the Node 0 BOM) dissipate approximately $10^7$ to $10^8$ times the Landauer limit per logic transition ($\approx 10^{-14}\,\mathrm{J} = 10\,\mathrm{fJ}$ per gate switch), primarily due to parasitic gate capacitance charging ($E = \frac{1}{2} C V_{dd}^2$), subthreshold drain leakage, and interconnect wire resistance. 
+Modern commercial microprocessors operating at $5\,\mathrm{nm}$ and $8\,\mathrm{nm}$ nodes (such as the Rockchip RK3588 SBCs specified in the Node 0 BOM) dissipate approximately $10^7$ to $10^8$ times the Landauer limit per logic transition ($\approx 10^{-14}\,\mathrm{J} = 10\,\mathrm{fJ}$ per gate switch), primarily due to stray gate capacitance charging ($E = \frac{1}{2} C V_{dd}^2$), subthreshold drain leakage, and interconnect wire resistance. 
+
+\section{\textit{Lithos}: The Four-Tier Open-Silicon Emancipation Ladder (\texttt{SIL-0}--\texttt{SIL-3})}
+\label{sec:ch05_lithos_ladder}
+
+Thermodynamic and cryptographic sovereignty collapses if the compute dies executing Layer~2 telemetry and Layer~3--6 coordination remain opaque black boxes subject to sudden supply-chain embargoes or undocumented baseband backdoors. At the same time, serious physical engineering rejects naive utopian rhetoric: a neighborhood co-op will never build a \$20\,billion Extreme Ultraviolet (EUV) $3\,\mathrm{nm}$ wafer fab in a garden shed. Under the \texttt{v3.6} \textbf{\textit{Lithos}} hardware doctrine, silicon emancipation proceeds honestly across four stratified physical tiers (Table~\ref{tab:ch05_lithos_tiers}):
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|p{0.24\textwidth}|p{0.28\textwidth}|p{0.28\textwidth}|}
+\hline
+\textbf{Tier} & \textbf{Physical Substrate} & \textbf{Emancipation Role} & \textbf{Physical \& Operational Ceiling} \\
+\hline
+\textbf{\texttt{SIL-0}} & Salvaged 10--20\,yr x86/ARM hardware; \texttt{12\,W} Home Node & Day-0 Seed Kit boot; component-level capacitor/MOSFET repair & Core daemons bounded $\le 256\text{--}512\,\mathrm{MiB}$ RAM; zero new fab energy. \\
+\hline
+\textbf{\texttt{SIL-1}} & Audited commodity ARM64 / RISC-V + \texttt{ATECC608A} & Stage~II Right-to-Repair microcontrollers, SBCs, and BMS boards & Open schematic carriers; physical tamper-mesh keys; replaceable sockets. \\
+\hline
+\textbf{\texttt{SIL-2}} & Open-PDK mature-node ($130\text{--}180\,\mathrm{nm}$) ASICs \& FPGAs & Deterministic Layer~2 ADC front-ends, BMS logic, MPPT controllers & Zero-blob PDKs (SkyWater 130\,nm / GF180MCU class); regional cleanroom MPWs. \\
+\hline
+\textbf{\texttt{SIL-3}} & Federated $R_3$--$R_5$ cooperative $28\text{--}65\,\mathrm{nm}$ foundries & Sovereign \textit{Atrium}, \textit{Waystation}, \& workbench compute/control silicon & High-capex regional federation only; never backyard sub-10\,nm EUV. \\
+\hline
+\end{tabular}
+\caption{\textit{Lithos} (\texttt{SIL-0}--\texttt{SIL-3}) Stratified Open-Silicon Emancipation Ladder.}
+\label{tab:ch05_lithos_tiers}
+\end{table}
+
+Crucially, Layer~2 maintains a strict hardware abstraction layer (HAL) across the Transducer Threshold so that all upper layers (Layers~3 through~6) remain strictly Instruction-Set Architecture (ISA) agnostic. Whether a node executes on a salvaged \texttt{SIL-0} laptop in an urban apartment or a \texttt{SIL-2}/\texttt{SIL-3} RISC-V controller in a mature watershed settlement, the fixed-point binary SI telemetry contract and quantum TRNG cryptographic root guarantees remain identical.
 
 In sovereign infrastructure, computation is recognized not as an immaterial abstraction, but as a physical thermodynamic transformation. The dissipation of three RK3588 dies under full load ($75\,\mathrm{W}$) represents a high-grade exergy loss that must be captured by aluminum hydronic cold plates and routed directly into Stage~0 of the settlement's thermal cascade. Silicon, solar cells, batteries, and secure coprocessors are not separate technical artifacts; they are manifestations of a unified solid-state reality that grounds the Sovereign Stack in the immutable physics of the quantum world.

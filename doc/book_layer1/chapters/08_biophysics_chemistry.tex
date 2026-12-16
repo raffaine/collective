@@ -68,7 +68,7 @@ Rainwater harvesting from standing-seam steel roofs provides the pristine baseli
 \dot{Q}_{\mathrm{rain}}(t) = C_{\mathrm{runoff}} \cdot i(t) \cdot A_{\mathrm{roof}} \cdot \left( \frac{10^{-3}\,\mathrm{m/mm}}{3600\,\mathrm{s/h}} \right)
 \label{eq:runoff_rate}
 \end{equation}
-For standing-seam metal roofs, the runoff coefficient is exceptionally high: $C_{\mathrm{runoff}} \approx 0.95$. The initial $0.5\,\mathrm{mm}$ of precipitation ($\approx 50\,\mathrm{L}$ per $100\,\mathrm{m}^2$) is automatically diverted by a mechanical, unpowered **First-Flush Diverter** using a buoyant ball-float chamber, washing atmospheric particulate deposition and bird droppings to ground before routing crystal-clear runoff into primary gravity cisterns.
+For standing-seam metal roofs, the runoff coefficient is exceptionally high: $C_{\mathrm{runoff}} \approx 0.95$. The initial $0.5\,\mathrm{mm}$ of precipitation ($\approx 50\,\mathrm{L}$ per $100\,\mathrm{m}^2$) is automatically diverted by a mechanical, unpowered \textbf{First-Flush Diverter} using a buoyant ball-float chamber, washing atmospheric particulate deposition and bird droppings to ground before routing crystal-clear runoff into primary gravity cisterns.
 
 \subsection{Green-Ampt Infiltration Physics in Living Soils}
 
@@ -109,7 +109,7 @@ Actual crop water demand $ET_c$ scales as $ET_c = K_c \cdot ET_0$, where the cro
 
 \section{Phyto-Purification: Kadlec-Knight Kinetics in Constructed Wetlands}
 
-Domestic wastewater must be remediated without toxic municipal chemical inputs (chlorine, aluminum sulfate) or grid-dependent aeration blowers. The Sovereign Stack routes greywater through subsurface horizontal-flow **Constructed Wetlands** planted with common reed (*Phragmites australis*), cattail (*Typha latifolia*), and yellow iris (*Iris pseudacorus*).
+Domestic wastewater must be remediated without toxic municipal chemical inputs (chlorine, aluminum sulfate) or grid-dependent aeration blowers. The Sovereign Stack routes greywater through subsurface horizontal-flow \textbf{Constructed Wetlands} planted with common reed (\textit{Phragmites australis}), cattail (\textit{Typha latifolia}), and yellow iris (\textit{Iris pseudacorus}).
 
 \subsection{First-Order Plug-Flow Kinetic Formulation}
 
@@ -186,13 +186,13 @@ D_T = D_{T_{\mathrm{ref}}} \cdot 10^{\frac{T_{\mathrm{ref}} - T}{z}}
 \end{equation}
 where $z$ is the temperature change required to alter the $D$-value tenfold ($z \approx 4.0$--$6.0^\circ\mathrm{C}$ for enteric bacteria).
 
-For pathogenic *Salmonella enterica* and *Escherichia coli* O157:H7:
+For pathogenic \textit{Salmonella enterica} and \textit{Escherichia coli} O157:H7:
 \begin{equation}
 D_{55^\circ\mathrm{C}} \approx 12.0\,\mathrm{minutes}, \quad D_{60^\circ\mathrm{C}} \approx 1.2\,\mathrm{minutes}
 \label{eq:pathogen_dvalues}
 \end{equation}
 
-\textbf{The 72-Hour Thermophilic Interlock:} To eliminate hardy pathogens, fungal spores, and helminth eggs (*Ascaris lumbricoides* ova, which require $D_{55^\circ\mathrm{C}} \approx 60\,\mathrm{minutes}$), the compost must sustain an uninterrupted core temperature:
+\textbf{The 72-Hour Thermophilic Interlock:} To eliminate hardy pathogens, fungal spores, and helminth eggs (\textit{Ascaris lumbricoides} ova, which require $D_{55^\circ\mathrm{C}} \approx 60\,\mathrm{minutes}$), the compost must sustain an uninterrupted core temperature:
 \begin{equation}
 T_{\mathrm{core}} \ge 55.0^\circ\mathrm{C} \quad \text{for an uninterrupted window of } t \ge 72\,\mathrm{hours}
 \label{eq:compost_interlock}
@@ -216,7 +216,7 @@ This raises the solution pH naturally to $8.8$--$9.2$, precipitating heavy metal
 
 \subsection{Struvite Precipitation Reaction and Recovery}
 
-To extract phosphorus in a dry, odorless, easily transportable form, the hydrolyzed urine is reacted with magnesium oxide ($\mathrm{MgO}$) or magnesium chloride ($\mathrm{MgCl}_2$). This drives the instantaneous crystallization of **struvite** (magnesium ammonium phosphate hexahydrate, $\mathrm{MgNH}_4\mathrm{PO}_4 \cdot 6\mathrm{H}_2\mathrm{O} \downarrow$):
+To extract phosphorus in a dry, odorless, easily transportable form, the hydrolyzed urine is reacted with magnesium oxide ($\mathrm{MgO}$) or magnesium chloride ($\mathrm{MgCl}_2$). This drives the instantaneous crystallization of \textbf{struvite} (magnesium ammonium phosphate hexahydrate, $\mathrm{MgNH}_4\mathrm{PO}_4 \cdot 6\mathrm{H}_2\mathrm{O} \downarrow$):
 \begin{equation}
 \mathrm{Mg}^{2+} + \mathrm{NH}_4^+ + \mathrm{PO}_4^{3-} + 6\,\mathrm{H}_2\mathrm{O} \longrightarrow \mathrm{MgNH}_4\mathrm{PO}_4 \cdot 6\,\mathrm{H}_2\mathrm{O} \downarrow
 \label{eq:struvite_precipitation}
@@ -252,14 +252,14 @@ In sovereign pharmacopeia synthesis (Scenario Chi), chemical extraction (e.g., t
 
 \subsection{Microbial Growth Kinetics and the Food Safety Danger Zone}
 
-In food storage (Scenario Gamma: The Commons Kitchen), bacterial replication of mesophilic foodborne pathogens (*Salmonella*, *Staphylococcus aureus*, *Clostridium perfringens*) follows exponential growth:
+In food storage (Scenario Gamma: The Commons Kitchen), bacterial replication of mesophilic foodborne pathogens (\textit{Salmonella}, \textit{Staphylococcus aureus}, \textit{Clostridium perfringens}) follows exponential growth:
 \begin{equation}
 \frac{dN}{dt} = \mu(T) N \implies N(t) = N_0 \exp\left( \mu(T) t \right)
 \label{eq:microbial_growth}
 \end{equation}
 where $N$ is bacterial colony population and $\mu(T)$ is the specific growth rate [$\mathrm{h^{-1}}$].
 
-In the suboptimal temperature regime ($4.0^\circ\mathrm{C} < T < 45.0^\circ\mathrm{C}$), the growth rate is accurately predicted by the **Ratkowsky square-root model** \cite{ratkowsky1982relationship}:
+In the suboptimal temperature regime ($4.0^\circ\mathrm{C} < T < 45.0^\circ\mathrm{C}$), the growth rate is accurately predicted by the \textbf{Ratkowsky square-root model} \cite{ratkowsky1982relationship}:
 \begin{equation}
 \sqrt{\mu(T)} = b (T - T_{\min})
 \label{eq:ratkowsky_model}
@@ -287,13 +287,35 @@ As formalized in Horizon Council Dialogues~D4, D5, and D8 (Invariants \textbf{CC
     \item \textbf{Biophysical Basis of Ecological Replacement Cost ($\lambda_{\mathrm{ERC}}$):} Preventing food and material spoilage directly preserves the real thermodynamic embodied exergy $\lambda_{\mathrm{ERC}}$ (in microjoules, $\mu\mathrm{J}$) invested by the settlement's soil, waterworks, and ovens. Every gram of spoiled food represents wasted photosynthetic solar radiation, pumped irrigation water, and kitchen thermal exergy that must be regenerated by the living biosphere.
 \end{enumerate}
 
+\section{\textit{Materia Medica} (\texttt{MED-0}--\texttt{MED-3}): Clinical Instrumentation and Honest Boundaries}
+\label{sec:ch08_materia_medica}
+
+Biological resilience under the \texttt{Chi} (\textit{Materia Medica}) lens requires honest physical engineering free of both brittle Big-Pharma cold-chain monopolies and reckless DIY alchemy. Local clinical autonomy follows a four-tier physical capability ladder (\texttt{MED-0} through \texttt{MED-3}) paired with a strict zero-cloud hardware privacy doctrine (\texttt{Chi}/\texttt{Tau}/\texttt{Phi}):
+\begin{itemize}
+    \item \textbf{\texttt{MED-0} (Hygiene, Potable Water, \& Essential Formulary Custody):} Safe wound-care disinfection, solar steam sterilization, oral rehydration salts, and batch custody of verified off-patent WHO essential generics tracked locally without external telemetry.
+    \item \textbf{\texttt{MED-1} (Open Diagnostic Bench \& Cold-Chain Thermal Vaults):} Solar-powered autoclaves ($121^\circ\mathrm{C}$ at $103\,\mathrm{kPa}$ saturated steam), brushed-less open micro-centrifuges ($10{,}000\text{--}15{,}000\,\mathrm{RPM}$ with mechanically interlocked lid latches), UV-Vis spectrophotometers ($200\text{--}800\,\mathrm{nm}$ diode-array optics), and buffered vaccine/insulin cold-chain chests held tightly between $275{,}150\,\mathrm{mK}$ and $277{,}150\,\mathrm{mK}$ ($2.0^\circ\mathrm{C}\text{--}4.0^\circ\mathrm{C}$).
+    \item \textbf{\texttt{MED-2} (Laminar Compounding, \texttt{HPLC} QA, \& Cryogen-Free Imaging):} Positive-pressure HEPA ISO-5 laminar-flow compounding hoods, high-performance liquid chromatography (\texttt{HPLC}) purity assays verifying $\ge 9{,}950\,\mathrm{bp}$ ($\ge 99.5\%$) active pharmaceutical ingredient purity prior to clinical release, open piezoelectric ultrasound probes, and helium-free Halbach-array low-field MRI scanners (Section~\ref{sec:ch03_workbenches_magnetics}).
+    \item \textbf{\texttt{MED-3} (Federated Bioregional Cooperative Synthesis):} Regional $R_3$--$R_4$ shared GMP-grade cooperative synthesis hubs serving dozens of neighboring settlements.
+\end{itemize}
+Across all tiers, diagnostic analyzers and clinical cold-chain sensors form the \textbf{\texttt{Chi}/\texttt{Tau}/\texttt{Phi} zero-cloud clinical privacy triad}: patient biometry remains strictly air-gapped on local sovereign storage and never traverses legacy cloud APIs. Equally crucial is epistemic honesty about physical boundaries: complex legacy hospital biologics, monoclonal antibodies, sterile cytotoxic oncology therapies, and orphan rare-disease drugs remain beyond node-level synthesis and require lawful federated clinical referrals.
+
+\section{\textit{Chembench} (\texttt{CHEM-0}--\texttt{CHEM-3}): Continuous-Flow Green Chemistry and Vessel Quarantine}
+\label{sec:ch08_chembench}
+
+Small-scale production of botanical extracts, soap/detergent surfactants, natural pigments, bio-resins, and pharmaceutical intermediates cannot simply miniaturize industrial stirred-tank chemical plants. Under \textbf{\textit{Chembench} (\texttt{CHEM-0}--\texttt{CHEM-3})} spanning lenses \texttt{Chi}, \texttt{Iota}, \texttt{Gamma}, \texttt{Alpha}, \texttt{Mu}, and \texttt{Nu}, chemical safety is guaranteed by physical reactor geometry and strict mechanical segregation:
+\begin{enumerate}
+    \item \textbf{Continuous-Flow Microreactors over Batch Vats:} Because heat transfer per unit reactor volume scales inversely with hydraulic diameter ($A/V \propto 1/d_h$), continuous-flow microreactors eliminate hot spots, compress hazardous working inventory from hundreds of liters to a few milliliters, and allow immediate passive thermal quenching if feed pressure or cascade coolant drops.
+    \item \textbf{Physical Hard Exclusions:} Node chemistry design unconditionally prohibits five classes of compounds regardless of software approvals: dual-use chemical weapons or energetic precursors, persistent \texttt{PFAS} fluorosurfactants, carcinogenic hexavalent chromium ($\mathrm{Cr(VI)}$), neurotoxic carbon disulfide ($\mathrm{CS}_2$), and synthetic azo or heavy-metal dyes---enforcing a strict \textbf{$0\,\mathrm{mg}$ heavy-metal dye ceiling} and chrome-free vegetable tanning in \texttt{Nu} textile guilds.
+    \item \textbf{Hard Mechanical Vessel Quarantine \& Trophic/Solvent Guards:} Food and clinical glassware (\texttt{Gamma}/\texttt{Chi}) is physically separated from industrial resin and solvent vessels (\texttt{Alpha}/\texttt{Mu}) in separate rooms with incompatible quick-disconnect manifold keying, preventing cross-contamination at the physical barrier. Bio-based chemical feedstocks obey the \textbf{\texttt{Gamma} food-first trophic guard} (non-edible lignocellulosic residues or surplus crops only, never starving caloric food reserves), while \texttt{Mu} vacuum distillation recovers $\ge 9{,}000\,\mathrm{bp}$ ($\ge 90\%$) of process solvents in closed loops with $0\,\mu\mathrm{g}$ untreated effluent.
+\end{enumerate}
+
 \section{Human Metabolic Energetics, Thermal Stress, and The Inviolable Protocol of Refusal}
 
 At the center of Layer~1 is the physical human body. The human organism is governed by mammalian thermodynamics, bounded by finite caloric intake, metabolic heat dissipation, and environmental heat stress.
 
 \subsection{Basal Metabolic Rate and Physical Exertion Limits}
 
-The human body consumes exergy continuously. Under resting, fasting conditions, the **Basal Metabolic Rate (BMR)** represents the continuous power required to maintain cellular sodium-potassium pumps, cardiac pumping, respiration, and brain activity:
+The human body consumes exergy continuously. Under resting, fasting conditions, the \textbf{Basal Metabolic Rate (BMR)} represents the continuous power required to maintain cellular sodium-potassium pumps, cardiac pumping, respiration, and brain activity:
 \begin{equation}
 P_{\mathrm{BMR}} \approx 80\text{--}100\,\mathrm{W} \quad (\approx 1650\text{--}2050\,\mathrm{kcal/day})
 \label{eq:bmr_power}
@@ -320,7 +342,7 @@ When ambient air temperature and relative humidity rise, the body's primary cool
 \end{equation}
 where $P_{\mathrm{skin, sat}} \approx 5.62\,\mathrm{kPa}$ at $T_{\mathrm{skin}} = 35.0^\circ\mathrm{C}$. When ambient relative humidity approaches $100\%$, $P_{\mathrm{air, v}} \to P_{\mathrm{skin, sat}}$, and evaporative heat loss drops to zero ($\dot{Q}_{\mathrm{evap}} \to 0$).
 
-To quantify environmental heat stress, Layer~1 monitors the **Wet-Bulb Globe Temperature (WBGT)**:
+To quantify environmental heat stress, Layer~1 monitors the \textbf{Wet-Bulb Globe Temperature (WBGT)}:
 \begin{equation}
 \mathrm{WBGT} = 0.7 T_{\mathrm{nw}} + 0.2 T_g + 0.1 T_d
 \label{eq:wbgt_equation}
@@ -344,15 +366,15 @@ where $A_{\mathrm{body}} \approx 1.8\,\mathrm{m^2}$ for an average adult. Mainta
 
 \subsection{The Inviolable Protocol of Refusal}
 
-The ultimate biophysical limit in sovereign engineering is not a technical equation, but an ethical imperative grounded in human bodily sovereignty: **The Unconditional Protocol of Refusal**.
+The ultimate biophysical limit in sovereign engineering is not a technical equation, but an ethical imperative grounded in human bodily sovereignty: \textbf{The Unconditional Protocol of Refusal}.
 
 In legacy wage-labor systems, physical labor is coerced through the threat of destitution: individuals must perform labor or lose access to food, shelter, and medical care. In technocratic cybernetics, labor is coerced through dynamic reputation slashing and chore-auction algorithms.
 
 The Sovereign Stack rejects all forms of labor coercion. In a sovereign node:
 \begin{enumerate}
     \item \textbf{The Inalienable Right to Rest:} Every human participant possesses an absolute, unconditional, non-penalized right to rest, to sleep, to heal, and to refuse physical labor at any time, for any reason, without justification or audit.
-    \item \textbf{The Unconditional Biophysical Floor:} Access to clean drinking water, adequate nutrition, safe heated shelter, sanitation, and medical care is an inalienable birthright derived from membership in the human family. It is **never** contingent on labor contribution, task performance, token balances, or social credit standing.
-    \item \textbf{Voluntary Convivial Stewardship:} Communal maintenance is accomplished through the **Convivial Work Bee**---festive, collective gatherings anchored in mutual aid, shared meals, music, and multi-generational camaraderie---never through algorithmic dispatch or coercive debt.
+    \item \textbf{The Unconditional Biophysical Floor:} Access to clean drinking water, adequate nutrition, safe heated shelter, sanitation, and medical care is an inalienable birthright derived from membership in the human family. It is \textbf{never} contingent on labor contribution, task performance, token balances, or social credit standing.
+    \item \textbf{Voluntary Convivial Stewardship:} Communal maintenance is accomplished through the \textbf{Convivial Work Bee}---festive, collective gatherings anchored in mutual aid, shared meals, music, and multi-generational camaraderie---never through algorithmic dispatch or coercive debt.
 \end{enumerate}
 
 Physical infrastructure exists to serve the living body; the living body is never the servant of the infrastructure. By grounding our engineering in biophysical carrying capacities, closed-loop mass balances, and the inviolable sanctity of human life, Layer~1 builds a physical world where human freedom can truly flourish.

@@ -49,6 +49,8 @@ The Sovereign Stack rejects the fantasy of immateriality and establishes three f
 
 By grounding the architecture in these physical invariants, the sovereign node ceases to be a vulnerable edge-device hanging from a centralized corporate network. It becomes an autopoietic, self-healing cybernetic organism rooted in its local bioregion.
 
+In the \textbf{v3.6 Zero-Float Closed-World Baseline}, Layer~1 physical engineering anchors all \textbf{25/25 Canonical Scenarios} (\texttt{SCN-ZERO-SOFTWARE} plus $\alpha$--$\omega$) across \textbf{7 Horizontal Waves (Waves~A--G)} and \textbf{12/12 Human $\times$ Natural Biomes} (including \texttt{BIOME-12} Ancestral Territory under strict \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} guarantees), supporting 17+ Application Lenses, 20 closed-world SHACL shapes, and 24/24 Red-Team falsification vectors (98/98 executable tests).
+
 % ============================================================================
 % SECTION 1.2: VSM SYSTEM 1 AT THE PHYSICAL INTERFACE
 % ============================================================================
@@ -299,8 +301,12 @@ The Physical Carapace enforces total galvanic and hydraulic decoupling across fi
     \item \textbf{Dielectric Fiber Optic Communications:} All telemetry crossing the physical node boundary is terminated on single-mode OS2 optical fiber in dielectric, metal-free jackets, providing infinite electrical impedance against lightning-induced Earth Potential Rise (EPR).
 \end{enumerate}
 
-\subsection{Canonical Node 0 Microgrid Architecture}
-Table~\ref{tab:ch01_node0_bom} details the physical Bill of Materials ratified for the Node~0 reference implementation, providing the physical substrate for all simulation models developed across this volume.
+\subsection{Day-0 Accessible Entry: The 5-Friend Zero-Land Seed Kit}
+\label{subsec:ch01_seed_kit}
+A sovereign settlement does \textbf{not} begin with a \$20,000 capital reserve, rural acreage, or a dedicated rack-mounted battery room. Presenting a multi-kilowatt settlement cluster as the sole Day-0 threshold excludes landless urban renters and working households. Instead, the \texttt{v3.6} baseline anchors Day-0 physical deployment on the \textbf{5-Friend Zero-Land Seed Kit}: five cooperating neighbors pooling under \$500 total ($<\$100$ per household) with \textbf{zero land equity} across any of the \textbf{12/12 Human $\times$ Natural Biomes}---including rented apartments in \texttt{BIOME-01} Vertical Urban Towers and \texttt{BIOME-10} Missing-Middle Winter Plexes. Compute boots on salvaged legacy hardware or a single \texttt{12\,W} Home Node SBC paired with external non-invasive current-clamp/thermistor shims (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM}), turning cash-flow positive from Month~1 through bulk pantry coordination and Stage~II tool-repair savings while the cluster builds toward physical autonomy.
+
+\subsection{Stage 2/3 Mature Settlement Anchor BOM (Canonical Node 0)}
+Table~\ref{tab:ch01_node0_bom} details the physical Bill of Materials ratified for the \textbf{Stage 2/3 Mature Settlement Anchor} (canonical Node~0 microgrid reference) toward which Day-0 seed clusters graduate once cooperative capital reserves and physical land/roof leases mature, providing the full hardware substrate modeled across this monograph.
 
 \begin{table}[htbp]
 \centering
@@ -327,23 +333,23 @@ Table~\ref{tab:ch01_node0_bom} details the physical Bill of Materials ratified f
 \textbf{Isolation Trans.} & 1:1 Dry-Type Magnetic Transformer & $5.0\,\mathrm{kVA}$ rating, electrostatic Faraday shield & Eliminates ground loops, common-mode line transients, and surges. \\
 \hline
 \end{tabular}
-\caption{Node 0 Hardware Bill of Materials and Layer 1 Subsystem Specifications.}
+\caption{Stage 2/3 Mature Settlement Anchor (Node 0) Hardware Bill of Materials and Layer 1 Subsystem Specifications (graduated from the $<\$500$, \texttt{12\,W} Day-0 Seed Kit).}
 \label{tab:ch01_node0_bom}
 \end{table}
 
-\subsection{Grounding in the Oasis Engine, Layer 1a vs. Layer 1b Demarcation (SBR-5), and Codebase Drift}
-Within the Sovereign Stack architecture, Layer~1 is strictly bifurcated into two non-overlapping domains under \textbf{Stack Boundary Rule 5 (SBR-5)} and \textbf{Council Invariant CCI-1}:
+\subsection{Grounding in the Oasis Engine, Physical Layer 1 vs.\ \texttt{L1 + SimL2} Demarcation (SBR-5), and Codebase Drift}
+Within the Sovereign Stack architecture, real physical reality and the in-silico proving ground are strictly demarcated under \textbf{Stack Boundary Rule 5 (SBR-5)} and \textbf{Council Invariant CCI-1}:
 \begin{enumerate}
-    \item \textbf{Layer 1a (Physical Reality):} The unmediated material world of basalt soil, copper busbars, flowing water, lithium-iron-phosphate cells, and living biology. Layer~1a contains \textbf{zero software, zero firmware, zero microcontrollers, and zero cryptographic keys}. It interfaces upward with Layer~2 exclusively across physical transducer pins and analog actuator coils.
-    \item \textbf{Layer 1b (The Oasis SITL Shadow Proving Ground):} An in-silico software-in-the-loop (SITL) proving ground that models physical reality as a discrete, decimeter-scale 3D Digital Differential Analyzer (DDA) voxel lattice. Every $100\,\mathrm{mm} \times 100\,\mathrm{mm} \times 100\,\mathrm{mm}$ voxel ($1\,\mathrm{dm}^3$) maintains a packed 32-bit state tensor capturing material classification, moisture fraction, and thermodynamic temperature:
+    \item \textbf{Physical Layer 1 (\texttt{L1}):} The unmediated material world of basalt soil, copper busbars, flowing water, lithium-iron-phosphate cells, and living biology. Physical Layer~1 contains \textbf{zero software, zero firmware, zero microcontrollers, and zero cryptographic keys}. It interfaces upward with Layer~2 exclusively across physical transducer pins and analog actuator coils.
+    \item \textbf{Simulated Sandbox (\texttt{L1 + SimL2}, \texttt{engine/l2\_sim/}):} An in-silico software-in-the-loop (SITL) proving ground that models physical reality as a discrete, decimeter-scale 3D Digital Differential Analyzer (DDA) voxel lattice paired with virtualized Layer~2 sensors and controllers. Every $100\,\mathrm{mm} \times 100\,\mathrm{mm} \times 100\,\mathrm{mm}$ voxel ($1\,\mathrm{dm}^3$) maintains a packed 32-bit state tensor capturing material classification, moisture fraction, and thermodynamic temperature:
 \begin{equation}
 \mathrm{Voxel32} = (M_{\mathrm{id}} \ll 24) \mid (\Theta_{\mathrm{moist}} \ll 16) \mid (T_{\mathrm{quant}} \ll 8) \mid \Phi_{\mathrm{meta}}
 \label{eq:packed_voxel_tensor}
 \end{equation}
-    Under \textbf{SBR-5}, Layer~1b (Oasis) is strictly an \textbf{outward producer} of synthetic physical telemetry tagged with \texttt{QUALITY\_SIMULATED = 0x01} and a \textbf{downward consumer} of Layer~2/4 actuator setpoints (\texttt{0x02}) over \texttt{/run/col/l2\_l1.sock} (or \texttt{/run/collective/ipc/l1\_l2.sock}). It \textbf{never} embeds Layer~2--7 headers, never executes inner guest application binaries, and \textbf{never ingests live physical telemetry back from a real home or settlement} (eliminating the deprecated ``60~Hz Living Mirror'' anti-pattern).
+    Under \textbf{SBR-5}, \texttt{L1 + SimL2} (\textit{Oasis}) is strictly an \textbf{outward producer} of synthetic telemetry frames tagged with \texttt{QUALITY\_SIMULATED = 0x01} bridged into unmodified External Layer~3 (\texttt{col-storaged}) under the same zero-float binary contract, and a \textbf{downward consumer} of actuator setpoints (\texttt{0x02}) over \texttt{/run/col/l2\_l1.sock} (or \texttt{/run/collective/ipc/l1\_l2.sock}). It \textbf{never} embeds Layer~3--7 headers, never executes inner guest application binaries, and \textbf{never ingests live physical telemetry back from a real home or settlement} (eliminating the deprecated ``60~Hz Living Mirror'' anti-pattern).
 \end{enumerate}
 
-To prevent simulation artifacts from commanding physical equipment, the host telemetry daemon (\texttt{col-telemetryd}) executes the \textbf{Hardware Airgap Filter}. Telemetry frames emitted by the Oasis simulation engine (Layer~1b) are tagged with \texttt{QUALITY\_SIMULATED = 0x01}. Frames originating from real physical microcontrollers signed by the ATECC608A secure element carry \texttt{QUALITY\_HARDWARE\_ROOT = 0x02} (or hardware provenance flags for retrofitted and shimmed fleets). The airgap filter unconditionally drops all \texttt{0x01} frames from physical hardware actuator queues, ensuring that software-in-the-loop tests and synthetic rehearsals can never trigger physical relays or fire physical microgrid contactors.
+To prevent simulation artifacts from commanding physical equipment, the host telemetry daemon (\texttt{col-telemetryd}) executes the \textbf{Hardware Airgap Filter}. Telemetry frames emitted by the Oasis \texttt{L1 + SimL2} sandbox are tagged with \texttt{QUALITY\_SIMULATED = 0x01}. Frames originating from real physical microcontrollers signed by the ATECC608A secure element carry \texttt{QUALITY\_HARDWARE\_ROOT = 0x02} (or hardware provenance flags for retrofitted and shimmed fleets). The airgap filter unconditionally drops all \texttt{0x01} frames from physical hardware actuator queues, ensuring that software-in-the-loop tests and synthetic rehearsals can never trigger physical relays or fire physical microgrid contactors.
 
 \subsection{Lock-Free Concurrency and Memory Fences in the UHAI Ring Buffer}
 At the shared memory boundary between the simulation runtime and the Sovereign Stack daemons, communication occurs across \texttt{/dev/shm/uhai\_telemetry} via a Single-Producer Single-Consumer (SPSC) lock-free circular ring buffer defined in \texttt{uhai\_ring\_buffer.hpp}. 

@@ -49,7 +49,7 @@ The boundary between Layer~1 (Physical Reality) and Layer~2 (The Cybernetic Memb
     \item \textbf{MOSFET Gate Pins and Contactor Holding Coils:} Physical inductive and capacitive gates where low-voltage digital signals modulate high-power DC or AC circuits.
 \end{enumerate}
 
-Strict Adjacency mandates that Layer~1 interfaces \textbf{exclusively} with Layer~2. It is strictly the responsibility of Layer~2 microcontrollers (dual ESP32-S3s running Zephyr RTOS) to sample these analog voltages, apply polynomial calibration curves, digitize the readings into integer values, attach monotonic timestamps, and pass signed telemetry upward across the boundary socket:
+Strict Adjacency mandates that Layer~1 interfaces \textbf{exclusively} with Layer~2. This invariant holds uniformly across both entry hardware tiers of the \texttt{v3.6} architecture: from the Day-0 \textbf{5-Friend Zero-Land Seed Kit} ($<\$500$ total, \texttt{12\,W} Home Node SBC with non-invasive external shims and zero land equity) up through the \textbf{Stage~2/3 Mature Settlement Anchor BOM} ($3\times$ RK3588 cluster, $6.4\,\mathrm{kWp}$ PV array, and $14.34\,\mathrm{kWh}$ $\mathrm{LiFePO}_4$ bank). It is strictly the responsibility of Layer~2 microcontrollers (dual ESP32-S3s running Zephyr RTOS) to sample these analog voltages, apply polynomial calibration curves, digitize the readings into integer values, attach monotonic timestamps, and pass signed telemetry upward across the boundary socket:
 \begin{center}
 \texttt{/run/collective/ipc/l1\_l2.sock}
 \end{center}
@@ -210,15 +210,15 @@ This lock-free design delivers deterministic sub-microsecond IPC latency, proces
 
 \section{The Hardware Airgap Filter, SBR-5 SITL Isolation, and the 9-Daemon Stack Topology}
 
-To prevent software simulation frames from triggering physical contactors, the Sovereign Stack enforces \textbf{Stack Boundary Rule 5 (SBR-5)} and implements the \texttt{HardwareAirgapFilter} (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). Under SBR-5, Layer~1a (Physical Reality: zero software, zero firmware, zero keys) is strictly demarcated from Layer~1b (the Oasis SITL Shadow Proving Ground): Layer~1b is strictly an outward producer of \texttt{QUALITY\_SIMULATED = 0x01} frames and downward consumer of \texttt{0x02} actuator commands over \texttt{/run/col/l2\_l1.sock} (or \texttt{/run/collective/ipc/l1\_l2.sock}), and never ingests live home or settlement telemetry.
+To prevent software simulation frames from triggering physical contactors, the Sovereign Stack enforces \textbf{Stack Boundary Rule 5 (SBR-5)} and implements the \texttt{HardwareAirgapFilter} (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). Under SBR-5, Physical Layer~1 (\texttt{L1}: zero software, zero firmware, zero keys) is strictly demarcated from the simulated sandbox \texttt{L1 + SimL2} (\texttt{engine/l2\_sim/}): \texttt{L1 + SimL2} is strictly an outward producer of \texttt{QUALITY\_SIMULATED = 0x01} frames into unmodified External Layer~3 (\texttt{col-storaged}) and downward consumer of \texttt{0x02} actuator commands over \texttt{/run/col/l2\_l1.sock} (or \texttt{/run/collective/ipc/l1\_l2.sock}), and never ingests live home or settlement telemetry.
 
 \subsection{Quality Flag Inspection, 3-Tier Fleet Provenance, and Security Filtering}
 
 Every telemetry sample carries an 8-bit \texttt{quality\_flag} bitmask encoding both SITL isolation and 3-tier hardware fleet provenance (Dialogue~D8, Invariant \textbf{CCI-6}):
 \begin{itemize}
-    \item \texttt{QUALITY\_SIMULATED = 0x01}: Frame emitted by external Software-in-the-Loop (SITL) simulators (Oasis Layer~1b).
+    \item \texttt{QUALITY\_SIMULATED = 0x01}: Frame emitted by external Software-in-the-Loop (SITL) simulators (Oasis \texttt{L1 + SimL2}).
     \item \texttt{QUALITY\_HARDWARE\_ROOT = 0x02} (\texttt{QUALITY\_OPEN\_SPEC\_NATIVE}): Frame authenticated by an ATECC608A cryptographic signature originating from verified Stage~III native open-spec transducers ($\pm 50\,\mathrm{bp}$ uncertainty).
-    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}: Frame originating from a Stage~I scavenged Layer~7 appliance wrapped in a parasitic Layer~2 external current-clamp or taped-thermistor shim ($\pm 1{,}500\,\mathrm{bp}$ uncertainty and phantom standby power draw).
+    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}: Frame originating from a Stage~I scavenged Layer~7 appliance monitored via an external non-invasive Layer~2 current-clamp or taped-thermistor shim ($\pm 1{,}500\,\mathrm{bp}$ uncertainty and continuous shim tare draw).
     \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}: Frame originating from a Stage~II Right-to-Repair hybrid retrofit board (open ESP32-S3/RISC-V controller driving a rescued legacy chassis, $\pm 350\,\mathrm{bp}$ uncertainty).
 \end{itemize}
 
@@ -239,7 +239,7 @@ AirgapDecision HardwareAirgapFilter::Evaluate(uint8_t quality_flag) noexcept {
 }
 \end{verbatim}
 
-If \texttt{quality\_flag} is \texttt{0x01} (\texttt{QUALITY\_SIMULATED}), the packet is immediately dropped from physical actuation paths, and \texttt{stats\_.dropped\_simulated} increments. The frame is barred from entering the Layer~2 hardware actuator pipeline. This mathematical airgap ensures that an operator testing a high-temperature furnace burnout or emergency battery dump in the Oasis Layer~1b digital twin cannot accidentally vent physical steam or disconnect live electrical contactors in Layer~1a.
+If \texttt{quality\_flag} is \texttt{0x01} (\texttt{QUALITY\_SIMULATED}), the packet is immediately dropped from physical actuation paths, and \texttt{stats\_.dropped\_simulated} increments. The frame is barred from entering the Layer~2 hardware actuator pipeline. This mathematical airgap ensures that an operator testing a high-temperature furnace burnout or emergency battery dump in the Oasis \texttt{L1 + SimL2} digital twin cannot accidentally vent physical steam or disconnect live electrical contactors in Physical Layer~1 (\texttt{L1}).
 
 \subsection{Codebase Drift Concern 6 \& The 9-Daemon Sovereign Stack Topology}
 
@@ -262,7 +262,7 @@ The architectural roadmap remediates Drift Concern~6 by enforcing \textbf{Strict
 
 \subsection{Scenario Zero (\texttt{SCN-ZERO-SOFTWARE}) Inside Oasis: Mild Layer 1/2 Footprint Without Inner Binary Emulation}
 \label{subsec:ch07_scenario_zero_footprint}
-As established in Dialogue~D1, software inside The Collective---including Oasis itself---is governed as a Khronos/OpenGL-style \textbf{Layer~6 Software Artifact} stewarded by a dedicated \textbf{Layer~5 Working Group} under \textbf{Scenario Zero (\texttt{SCN-ZERO-SOFTWARE})}. Inside the Oasis simulation (\texttt{Layer 1b}), Scenario Zero never emulates inner guest operating systems or compiles inner application binaries. Instead, software manifests at \textbf{Layers~1 and~2 exclusively through its physical thermal-electric and mechanical wear footprint}:
+As established in Dialogue~D1, software inside The Collective---including Oasis itself---is governed as a Khronos/OpenGL-style \textbf{Layer~6 Software Artifact} stewarded by a dedicated \textbf{Layer~5 Working Group} under \textbf{Scenario Zero (\texttt{SCN-ZERO-SOFTWARE})}. Inside the Oasis simulation (\texttt{L1 + SimL2}), Scenario Zero never emulates inner guest operating systems or compiles inner application binaries. Instead, software manifests at \textbf{Layers~1 and~2 exclusively through its physical thermal-electric and mechanical wear footprint}:
 \begin{itemize}
     \item \textbf{Electrical Power \& Exergy Draw:} Local build, CI, and daemon server racks draw continuous fixed-point electrical power ($P_{\mathrm{rack}} \approx 18{,}000\text{--}450{,}000\,\mathrm{mW}$, $E_{\mathrm{build}}$ in $\mu\mathrm{J}$) from the 48V DC bus under an Enveloping Node server-closet lease.
     \item \textbf{Thermal Waste-Heat Rejection:} Server silicon rejects $100\%$ of its consumed electrical exergy as thermal heat ($\Delta T$ in $\mathrm{mK}$) into the server closet air or directly into Stage~0 of the hydronic Thermal Exergy Cascade ($\ge 8{,}000\,\mathrm{bp}$ / $80\%$ waste-heat recovery into domestic hot water or greenhouse root zones).
@@ -281,8 +281,9 @@ Every motorized valve, high-voltage contactor, automatic transfer switch, and ve
 \begin{itemize}
     \item A motorized ball valve must feature a bright red mechanical lever directly pinned to the valve stem. Turning the lever physically overrides and back-drives the electric gearbox, allowing a human operator to shut off water during a freeze even if all control microcontrollers are burned out.
     \item High-voltage contactors must feature physical manual push-buttons that mechanically open or close contacts against spring pressure under Lockout/Tagout (LOTO) procedures.
+    \item \textbf{\texttt{Zeta} Brass Mechanical Latch \& Egress Safety Invariant:} Brass mechanical security latches in the \texttt{Zeta} infrastructure domain operate \textbf{exclusively as physical digital-infrastructure kill-switches} (mechanically severing compute bus power, fieldbus telemetry relays, or wireless RF front-ends) and \textbf{never as architectural door locks}. All human egress doorways enforce fail-open mechanical deadbolts upon power loss (fail-locked latches are permitted solely where independent mechanical alternate egress exists), and automated physical sanitation actuators target verified biological pathogens and chemical toxins strictly outside occupied zones.
 \end{itemize}
-No computer algorithm possesses the moral authority to lock a human out of their life-support infrastructure.
+No computer algorithm possesses the moral authority to lock a human out of their life-support infrastructure or physically confine an occupant.
 
 \subsection{Sensory and Mechanical Legibility}
 
@@ -302,6 +303,18 @@ To prevent dependency on proprietary manufacturer tooling and eliminate the high
     \item All plumbing connections must utilize standard universal pipe unions (National Pipe Taper NPT or British Standard Pipe BSP) with standard EPDM O-ring seals.
 \end{itemize}
 Any non-specialist armed with a basic adjustable wrench and hand tools must be capable of disassembling, repairing, and reassembling the node's physical plant.
+
+\subsection{\textit{Circuitbench} (\texttt{/l6/alpha/circuitbench}): PCB Fabrication and Salvaged Board Harvesting}
+\label{subsec:ch07_circuitbench}
+Executing Stage~II Right-to-Repair retrofits and maintaining Layer~2 transducers requires a clean, disciplined electronics workbench inside the \texttt{Alpha} domain:
+\begin{itemize}
+    \item \textbf{Solder-Fume Extraction \& Lead Hygiene:} Soldering stations integrate closed ducted HEPA + activated-carbon fume extractors pulling $\ge 1.5\,\mathrm{m/s}$ face velocity across flux plumes. Tin-silver-copper (SAC305) lead-free solder is preferred; wherever eutectic lead-tin rework of salvaged boards occurs, dedicated bench trays, wipe-down surfaces, and handwash quarantine prevent toxic dust transfer to kitchen or residential zones.
+    \item \textbf{Salvaged Board Harvesting \& Open PCB Fabrication:} Hot-air preheaters and controlled-temperature reflow stations recover electrolytic capacitors, high-current MOSFETs, optocouplers, and common-mode chokes from discarded Layer~7 appliances, testing each harvested component on open LCR/semiconductor curve tracers before soldering onto isolated Layer~2 carrier PCBs ($2.5\,\mathrm{kV}_{\mathrm{RMS}}$ creepage/clearance routing) over static-dissipative ($10^6\text{--}10^9\,\Omega$) ESD mats.
+\end{itemize}
+
+\subsection{\textit{Atrium} (\texttt{/l6/xi/atrium}): Balanced Residential Cluster Geometry}
+\label{subsec:ch07_atrium}
+Where urban co-ops and land-based settlements alike configure living quarters under the \texttt{Xi} (\textit{Atrium}) pattern, physical architecture enforces a proven psychosocial and accessibility equilibrium: a cluster pairs \textbf{4 to 6 private 1--2 person $R_0$ suites} arranged around a shared \textbf{$R_1$ living, dining, and kitchenette commons} plus \textbf{$\ge 2$ full bathrooms}. Every private $R_0$ suite includes a \textbf{mandatory private balcony or porch} providing direct outdoor fresh-air exchange, daylight, and solitary psychological decompression without isolating residents from neighborhood fellowship. Doorways and wet-rooms enforce \texttt{0\,mm} step-free mobility thresholds alongside cold-climate airlock vestibules when deployed in harsh winters (\texttt{BIOME-10} Winter Plexes).
 
 \section{The Physical Dual-Membrane Carapace: Engineering the Air Gap}
 
