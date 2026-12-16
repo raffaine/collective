@@ -98,6 +98,17 @@ Em todo instante HLC $\tau$, cada registro $r \in \mathcal{T}_{\mathrm{appetite}
 Em conformidade com o sigilo constitucional associativo (Art.~5º, XVII--XXI da CF/88), com o princípio da minimização de dados da LGPD (Lei nº~13.709/2018, Art.~6º, III) e com a doutrina comparada de não-existência de dados de \textit{NAACP v.\ Alabama} \parencite{naacp1958}, o \texttt{col-storaged} é fisicamente incapaz de reconstruir qual morador comeu qual fornada.
 \end{invariant}
 
+\section{Não-Comodificação e Firewalls de Zero-Write-Back (\texttt{v3.6})}
+\label{sec:ch4-zero-write-back}
+
+Para garantir que bem-estar preventivo, reflexão pessoal, alegria criativa e vida doméstica jamais degenerem em crédito social gamificado ou trabalho avulso por peça, a \texttt{v3.6} impõe quatro corta-fogos rígidos de zero-write-back entre as lentes da Camada~6 e a Camada~3 (\texttt{col-storaged}):
+\begin{enumerate}
+    \item \textbf{Corta-Fogo Zero-Write-Back \textit{Bem-Viver} (\texttt{/l6/chi/wellcraft}) $\to$ \textit{Olho Interior} (\texttt{Tau}):} Sob \textit{Bem-Viver}, a agregação nutricional de bairro no \texttt{Scenario Gamma} apoia-se estritamente em leases anônimos de apetite de coorte com $k \ge 5$ ($0\,\mathrm{B}$ de PII, $0\,\mathrm{B}$ de sincronização em nuvem de vestíveis, soberania de bolso em $R_0$). Nem práticas preventivas de \textit{Bem-Viver} nem as reflexões somente-leitura d'\textit{Olho Interior} em \texttt{Tau} gravam pontuações de saúde, métricas de vigilância alimentar ou obrigações comportamentais nas Camadas~3--5.
+    \item \textbf{Guarda Tópica de Conservação Alimento-Primeiro em \texttt{Gamma}:} A contabilidade agrícola e de biomassa no \texttt{col-storaged} impõe prioridade trófica estrita garantindo que a soberania alimentar humana prevaleça sempre sobre desvios químicos industriais (\textit{A Bancada Química}).
+    \item \textbf{Incomensurabilidade Constitucional d'\textit{Alegria de Criar} (\texttt{/l6/lambda/joy-of-creating}):} A prática guiada de arte, ofício e música---incluindo retorno MIDI local opt-in---executa inteiramente em memória local $R_0$ com $0$ tokens, $0$ contadores de ofensiva (\textit{streaks}) e $0$ rankings; a Camada~3 mede apenas o consumo elétrico tangível compartilhado do espaço ($R_0$--$R_4$).
+    \item \textbf{Contabilidade de Saneamento Apenas-Patógenos em \texttt{Zeta} (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}):} A manutenção de quartos de hóspedes e áreas comuns rejeita mercados de faxina por bico ($0$ tokens de limpeza); o revezamento de guardiões visa exclusivamente patógenos biológicos e toxinas químicas, acolhendo a bagunça humana cotidiana.
+\end{enumerate}
+
 \begin{lstlisting}[language=C++,caption={Estrutura \texttt{AnonymousAppetiteLeaseV50} de 64 bytes alinhada à linha de cache e agregador determinístico de coorte sensível a desvios de fim de semana no \texttt{col-storaged}.},label={lst:ch4-appetite-lease}]
 #pragma once
 #include <cstdint>

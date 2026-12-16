@@ -1,0 +1,92 @@
+\chapter{Roteiros da Onda D no Livro-Contábil: Silvicultura Sintrópica, Biorrefinarias, Metalurgia, Têxteis e Construção Aberta (\texttt{Eta}, \texttt{Mu}, \texttt{Theta}, \texttt{Nu}, \texttt{Xi})}
+\label{ch:wave-d-walkthroughs}
+
+\epigraph{Quando uma fundição molda suas próprias matrizes métricas M8 a partir de sucata de aço reaproveitada, uma biorrefinaria recupera mais de noventa por cento do seu solvente com efluente zero, uma tinturaria proíbe metais pesados e corantes azo, e um apartamento em Átrio equilibra varandas privativas em torno de áreas comuns compartilhadas, o Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) despenca rumo a zero e a bacia hidrográfica respira aliviada.}{---Síntese do Conselho do Horizonte \texttt{v3.6}, Onda D (Metabolismo Pesado do Estágio 2)}
+
+\section{Visão Geral da Onda D (Estágio de Maturidade 2: Terra, Materiais Primários, Química Verde e Arquitetura)}
+\label{sec:ch13-overview}
+
+A \textbf{Onda~D} estende o livro-contábil vetorial da Camada~3 para o substrato biorregional: manejo agroflorestal sintrópico na Mata Atlântica e no Alto Tietê (\texttt{SCN-ETA-COPPICE}), biorrefinarias de recuperação mineral e química (\texttt{SCN-MU-EXTRACTION}), metalurgia de indução em alta temperatura (\texttt{SCN-THETA-FOUNDRY}), teares têxteis de fibras naturais (\texttt{SCN-NU-FASHION}) e construção aberta de Habraken (\texttt{SCN-XI-ARCHITECTURE}) com encaixes \textit{Kigumi} sob a \texttt{ABNT NBR 7190} \parencite{habraken1972supports}. Ao longo da Onda~D, o \textbf{Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$)}, as \textbf{regras de conservação química d'\textit{A Bancada Química}}, a \textbf{medição compartilhada em $R_1$ d'\textit{Átrio}} e a \textbf{Cascata BPMN de Adaptação de Hardware em 3 Níveis} governam os fluxos pesados de matéria.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz de Vínculo no Livro-Contábil da Camada~3 (\texttt{col-storaged}) \texttt{v3.6} para a Onda~D (Metabolismo Pesado do Estágio~2)}
+\label{tab:ch13-wave-d-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{ID \& Slug do Cenário} & \textbf{Regime $N_s$ \& $V_i(t)$} & \textbf{Lentes Ativas da Camada 6} & \textbf{Contrato de Fronteira do Nó Envolvente} & \textbf{Mecânica Nuclear do Livro-Contábil \& Conservação \texttt{v3.6}} \\
+\midrule
+\textbf{\texttt{SCN-ETA-COPPICE}} (\texttt{eta\_coppice}) & $N_s = 4 \to 16$ guardiões agroflorestais & \textit{A Despensa} + \textit{A Oficina} & Sub-Envolvente Florestal (Alto Tietê): parcela \texttt{mm}, biomassa \texttt{uJ} & Barreira $\lambda_{\mathrm{ERC}}^{\mathrm{living}}$ ($U_{\mathrm{ceil}} = 7.500\,\mathrm{bp}$); estufa solar \texttt{mks}; \texttt{BIOME-12} \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} / \texttt{SISGEN}. \\
+\textbf{\texttt{SCN-MU-EXTRACTION}} (\texttt{mu\_extraction}) & $N_s = 6 \to 25$ guardiões de recuperação \& reciclagem & \textit{Oficina} + \textit{Bancada Química} + \textit{Bancada de Circuitos} & Envolvente de Extração: \texttt{9000 cB}, particulados \texttt{ug} \& drenagem \texttt{mL/s} & Retroalimenta $E_{\mathrm{recoverable\_stock}}$ em $\lambda_{\mathrm{ERC}}$; solventes $\ge 9{.}000\,\mathrm{bp}$ \& $0\,\mu\mathrm{g}$ efluente; recebe \texttt{BIO\_WASTE\_SLUDGE} de \texttt{Chi}. \\
+\textbf{\texttt{SCN-THETA-FOUNDRY}} (\texttt{theta\_foundry}) & $N_s = 8 \to 35$ metalúrgicos & \textit{Oficina} + \textit{Lithos}/\textit{Powerbench}/\textit{Cellbench} & Envolvente de Fundição Pesada: \texttt{9200 cB}, \texttt{mW}, lavador \texttt{ug} & Bloqueio Nível~3 por déficit (\texttt{mK}); molda chassis, \texttt{GN 1/1} \& matrizes \texttt{M6}/\texttt{M8} para \textbf{Frota Estágio~III}. \\
+\textbf{\texttt{SCN-NU-FASHION}} (\texttt{nu\_fashion}) & $N_s = 1 \to 12$ tecelões \& guardiões têxteis & \textit{Oficina} + \textit{Bancada Química} (\texttt{0 mg} corantes) & Envolvente de Estúdio Têxtil: \texttt{6500 cB}, \texttt{1.200.000 mW} & Escalonamento largura (\texttt{mm}); $0\,\mathrm{mg}$ metais pesados/corantes azo \& curtimento sem cromo; retrofit motor aberto Estágio~II. \\
+\textbf{\texttt{SCN-XI-ARCHITECTURE}} (\texttt{xi\_architecture}) & $N_s = 10 \to 45$ construtores \textit{Kigumi} & \textit{Oficina} + \textit{Nó Envolvente} + \textit{Átrio} & Canteiro \& \textit{Átrio} (\texttt{NBR 7190/10151}): \texttt{mm}, \texttt{mW}, \texttt{cB} & Divisórias reversíveis \texttt{M8} + \textit{Átrio} ($4\text{--}6$ suítes $R_0$ c/ varanda, $\ge 2$ banheiros, medição $R_1$, $0$ vigilância $R_0$). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Cenário Eta (\texttt{SCN-ETA-COPPICE}) e Cenário Mi (\texttt{SCN-MU-EXTRACTION}): Fechando o Circuito Biorregional de $\lambda_{\mathrm{ERC}}$ e d'\textit{A Bancada Química}}
+\label{sec:ch13-eta-mu}
+
+Nos primeiros rascunhos de outubro de 2026, o \texttt{Cenário Eta} foi modelado como um ``Formador de Mercado Automatizado (AMM)'' de fichas de corte de madeira. Na \texttt{v3.6}, todos os AMMs e fichas de preço foram substituídos pela contabilidade vetorial física sob o \textbf{Hipervisor Espacial do Nó Envolvente Florestal e de Bacia Hidrográfica da Mata Atlântica / Alto Tietê}:
+\begin{enumerate}
+    \item \textbf{Barreira Assintótica e Guarda \texttt{BIOME-12} \texttt{FPIC}/\texttt{SISGEN} no \texttt{SCN-ETA-COPPICE}:} Transdutores de fluxo de seiva, tensiômetros e LiDAR atualizam o incremento regenerativo anual $C_{\max}$ de talhões de manejo agroflorestal sintrópico (eucalipto manejado, bambu estrutural e nativas em \texttt{mg} e \texttt{uJ}). Cada corte avalia \texttt{ApplyAsymptoticEcologicalFirewallUj()} (Listagem~\ref{lst:ch2-erc-calc}). No \texttt{BIOME-12}, terras e saberes ancestrais permanecem estritamente protegidos por \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} / \texttt{SISGEN} com zero financeirização externa.
+    \item \textbf{Crédito $E_{\mathrm{recoverable\_stock}}$ e Pisos de Solvente d'\textit{A Bancada Química} no \texttt{SCN-MU-EXTRACTION}:} O \texttt{Cenário Mi} opera mineração urbana, garimpo de placas (\textit{Bancada de Circuitos}), sucata metálica ($E_{\mathrm{recoverable\_stock}}$ validado por XRF) e biodigestão sob travas de particulados (\texttt{ug}) e drenagem (\texttt{mL/s}). Sob \textbf{\textit{A Bancada Química}} (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}), a recuperação química exige ainda \textbf{$\ge 9{.}000\,\mathrm{bp}$ de recuperação de solventes em ciclo fechado} com \textbf{$0\,\mu\mathrm{g}$ de efluente sem tratamento}, além de receber lotes farmacêuticos de \textit{Materia Medica} (\texttt{Cenário Qui}) reprovados abaixo de $9{.}950\,\mathrm{bp}$ de pureza \texttt{HPLC} (\texttt{BIO\_WASTE\_SLUDGE} $\to$ \texttt{Mu}).
+\end{enumerate}
+
+\section{Cenário Teta (\texttt{SCN-THETA-FOUNDRY}): Bloqueios Rígidos de Nível 3 e Forja da Frota Nativa do Estágio III}
+\label{sec:ch13-theta}
+
+O \texttt{Cenário Teta} ($N_s = 8 \to 35$ metalúrgicos operando sob Envolvente de Fundição Pesada de $9{.}200\,\mathrm{cB}$) cumpre dois papéis centrais na Camada~3:
+\begin{itemize}
+    \item \textbf{Bloqueio Rígido de Restrição Verdadeira de Nível~3 (\texttt{D8}, \texttt{CCI-5}):} Quando um processo exige $T_{\mathrm{req}} = 1{.}923{.}150\,\mathrm{mK}$ ($1{.}650{,}0\,^\circ\mathrm{C}$) e o gêmeo digital local reporta $\texttt{max\_temp\_mk} = 1{.}473{.}150\,\mathrm{mK}$, o \texttt{col-execd} dispara um bloqueio verdadeiro e o \texttt{col-storaged} registra $\Delta T_{\mathrm{deficit}} = 450{.}000\,\mathrm{mK}$ para roteamento federado via \texttt{col-meshd}.
+    \item \textbf{Fabricação da Frota Nativa Aberta Estágio~III:} Funde chassis abertos, estampa cubas \textbf{GN~1/1}, usina parafusos \textbf{\texttt{M6}/\texttt{M8} (A Regra de Uma Chave Só)} a partir da sucata de \texttt{Mu} e fornece carcaças e estatores para \textit{Lithos}, \textit{Powerbench} e \textit{Cellbench}.
+\end{itemize}
+
+\section{Cenário Ni (\texttt{SCN-NU-FASHION}) e Cenário Xi (\texttt{SCN-XI-ARCHITECTURE}): Têxteis Livres de Metais Pesados e Medição Compartilhada em $R_1$ no \textit{Átrio}}
+\label{sec:ch13-nu-xi}
+
+No \texttt{Cenário Ni} ($N_s = 1 \to 12$), tecelões derivam moldes abertos (\texttt{prov:wasDerivedFrom}) reservando $15\%$ para \textit{montage} têxtil e realizando retrofits em teares travados por DRM. Sob a lente \texttt{v3.6} \textbf{\textit{A Bancada Química}}, a tinturaria e o curtimento impõem estritamente \textbf{$0\,\mathrm{mg}$ de mordentes de metais pesados, $0\,\mathrm{mg}$ de corantes azo cancerígenos e curtimento livre de cromo}, recusando precursores duais e rotas de viscose com $\mathrm{CS}_2$.
+
+No \texttt{Cenário Xi} ($N_s = 10 \to 45$), construtores aplicam \textbf{Support and Infill} \parencite{habraken1972supports}, \textit{Kigumi} em eucalipto manejado e bambu estrutural sob a \texttt{ABNT NBR 7190} e a lente \texttt{v3.6} \textbf{\textit{Átrio}} (\texttt{/l6/xi/atrium}, \texttt{shacl\_xi\_atrium\_v36.jsonld}). Painéis certificados pela \texttt{ABNT NBR 10151} ($\Delta L_{\mathrm{isolation}} \ge 4{.}500\,\mathrm{cB}$) usam fixações reversíveis \texttt{M8} ($E_{\mathrm{recoverable\_stock}} \ge 0{,}95\,E_{\mathrm{embodied}}$). Conjuntos em \textit{Átrio} combinam $4\text{--}6$ suítes privativas $R_0$ para $1\text{--}2$ pessoas (com varanda obrigatória) ao redor de sala/cozinha comum em $R_1$ com $\ge 2$ banheiros completos, medidos pelo \texttt{col-storaged} apenas na fronteira $R_1$ com $0$ vigilância interna em $R_0$.
+
+\begin{lstlisting}[language=C++,caption={Integração da Onda~D: certificação acústica de divisória em Construção Aberta / \textit{Átrio} (\texttt{SCN-XI}) no \texttt{col-storaged}.},label={lst:ch13-wave-d-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_d {
+
+struct alignas(64) PartitionAcousticCertificationRecordV50 {
+    uint64_t partition_assembly_cid{0};       // [0..7]   CID do modelo de parede em Franquia Aberta
+    uint64_t enveloping_node_id_hash{0};      // [8..15]  ID do Hipervisor do Edifício / Átrio
+    uint64_t child_room_node_id_hash{0};      // [16..23] ID da Suíte R0 ou Oficina recém-particionada
+    uint64_t l2_sweep_merkle_root{0};         // [24..31] Raiz do ensaio acústico/térmico assinado ATECC608A
+    int64_t  reversible_joinery_embodied_uj{0}; // [32..39] Exergia incorporada em encaixes M8 madeira/aço (uJ)
+    int64_t  recoverable_demount_exergy_uj{0};// [40..47] >= 95% recuperável em futura reconfiguração
+    int16_t  measured_attenuation_cb{4'500};  // [48..49] Isolamento medido na divisória (4.500 cB = 45 dB)
+    int16_t  neighbor_sleep_ceiling_cb{3'800};// [50..51] Piso silencioso do dormitório vizinho (3.800 cB = 38 dBA)
+    int16_t  authorized_child_max_cb{0};      // [52..53] max_acoustic_cb calculado para a sala filha
+    uint16_t thermal_r_value_mk_per_kw{0};    // [54..55] Índice de isolamento térmico
+    uint32_t fastener_standard_code{8};       // [56..59] 8 = Parafuso sextavado interno métrico ISO M8 reversível
+    uint32_t reserved_pad{0};                 // [60..63] Alinhamento de 64 bytes
+};
+static_assert(sizeof(PartitionAcousticCertificationRecordV50) == 64,
+              "PartitionAcousticCertificationRecordV50 must be 64 bytes.");
+
+[[nodiscard]] constexpr bool CertifyRoomEnvelopeAcousticCeilingV50(
+    PartitionAcousticCertificationRecordV50& cert) noexcept {
+    if (cert.l2_sweep_merkle_root == 0 || cert.measured_attenuation_cb <= 0 ||
+        cert.neighbor_sleep_ceiling_cb <= 0) {
+        return false;
+    }
+    // Nível acústico interno máximo do nó filho que mantém o lado vizinho <= neighbor_sleep_ceiling_cb
+    cert.authorized_child_max_cb = static_cast<int16_t>(
+        cert.neighbor_sleep_ceiling_cb + cert.measured_attenuation_cb);
+    return cert.authorized_child_max_cb >= 5'000;
+}
+
+} // namespace collective::l3::wave_d
+\end{lstlisting}

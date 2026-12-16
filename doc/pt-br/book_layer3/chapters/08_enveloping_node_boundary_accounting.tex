@@ -28,6 +28,15 @@ Cada ser humano que opera um nó-filho dentro dessa pegada física torna-se auto
     \item \textbf{Polígono Delimitador Espacial (\texttt{bounding\_box\_mm[6]}) e TTL Finito de Concessão (\texttt{lease\_ttl\_ms}):} Medidos em milímetros (\texttt{mm}) e em milissegundos do Relógio Lógico Híbrido (\texttt{ms}).
 \end{enumerate}
 
+\subsection{Acesso $R_0$/$R_1$ \texttt{Zeta}, Segurança \textit{Fail-Open} e Medição Compartilhada em $R_1$ d'\textit{Átrio} em \texttt{Xi} (\texttt{v3.6})}
+\label{subsec:ch8-zeta-xi-envelopes}
+
+Sob os contratos SHACL de mundo fechado \texttt{v3.6} (\texttt{shacl\_zeta\_r0\_r1\_access\_v36.jsonld} e \texttt{shacl\_xi\_atrium\_v36.jsonld}), o modelo de fronteira do Nó Envolvente incorpora duas salvaguardas domésticas essenciais:
+\begin{itemize}
+    \item \textbf{Segurança Física \textit{Fail-Open} \& Corte em Trinco de Latão em \texttt{Zeta}:} Fechaduras digitais da Camada~2 em dormitórios de hóspedes e cozinhas comuns assumem modo \textit{fail-open} por padrão diante de queda de energia ou comando de saída de emergência, enquanto um trinco mecânico simples de latão no lado $R_0$ impõe corte imediato de atuadores e sensores digitais remotos (\texttt{0} mercados de bicos de faxina).
+    \item \textbf{Medição Compartilhada em $R_1$ no \textit{Átrio} (\texttt{/l6/xi/atrium}):} Plantas arquitetônicas abertas equilibram $4\text{--}6$ suítes privativas $R_0$ para $1\text{--}2$ pessoas (cada uma com varanda ou sacada privativa obrigatória) ao redor de áreas comuns compartilhadas em $R_1$ com $\ge 2$ banheiros completos. O \texttt{col-storaged} mede fluxos de utilidade (\texttt{mW}, \texttt{uJ}, \texttt{mL}, \texttt{cB}) exclusivamente na fronteira compartilhada $R_1$, mantendo \textbf{$0$ vigilância interna nas suítes $R_0$}.
+\end{itemize}
+
 \section{Travamento Lexicográfico Livre de Deadlock de Concessões no \texttt{col-storaged}}
 \label{sec:ch8-lexicographic-locks}
 

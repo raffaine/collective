@@ -72,7 +72,7 @@ Em primeiro lugar, a aritmética de ponto flutuante IEEE-754 é não associativa
 
 Em segundo lugar, a história está repleta de falhas ciberfísicas catastróficas causadas por unidades metrológicas misturadas dentro do software de controle---mais notoriamente a perda do orbitador climático de Marte (\textit{Mars Climate Orbiter}) quando libras-força-segundo colidiram com newtons-segundo. No Diálogo~8 (\texttt{D8}), o Conselho do Horizonte estabeleceu o \textbf{Invariante Metrológico de Duas Zonas (\texttt{CCI-6})}:
 \begin{itemize}
-    \item \textbf{Zona 1 (O Núcleo Cibernético SI --- Camadas 2, 3 e 4):} Toda estrutura de fio (\textit{wire struct}), registro chave-valor no RocksDB, registrador CRDT do Automerge e máquina de estado WASM executa exclusivamente em inteiros canônicos SI de ponto fixo de 64 bits (\texttt{int64\_t} e \texttt{uint64\_t}).
+    \item \textbf{Zona 1 (O Núcleo Cibernético SI --- Camadas 2, 3 e 4):} Toda estrutura de fio (\textit{wire struct}), registro chave-valor no RocksDB, registrador CRDT do Automerge e máquina de estado WASM executa exclusivamente em inteiros canônicos SI de ponto fixo de 64 bits (\texttt{int64\_t} e \texttt{uint64\_t}), governados na \texttt{v3.6} por \textbf{20 formas SHACL ativas de mundo fechado Nível~1} (\texttt{@vocab: null}, \texttt{sh:closed: true}) que rejeitam chaves desconhecidas ou não tipadas na fronteira de entrada.
     \item \textbf{Zona 2 (A Borda de Localização Humana --- Lentes de Aplicação da Camada 6):} Seres humanos nunca são obrigados a fazer contas mentais de milikelvins ou microjoules. As lentes de aplicação da Camada~6 (\textit{A Despensa}, \textit{A Oficina}, \textit{A Padaria / Lareira Comum}, \textit{Estúdio de Forja do Cenário Zero}) aceitam expressões culturais e artesanais na borda humana---porcentagem de hidratação do padeiro ($78\%$), xícaras de chá ($240\,\mathrm{mL}$), caibros e medidas de obra paulistana (como ``caibro 5x6'' = $50{.}000\,\mu\mathrm{m} \times 60{.}000\,\mu\mathrm{m}$ ou polegadas $1{,}5\,\mathrm{pol}$ em planos importados), graus Celsius ($74{,}0\,^\circ\mathrm{C}$) ou Fahrenheit ($165{,}2\,^\circ\mathrm{F}$) e decibéis ponderados em A ($42{,}0\,\mathrm{dBA}$)---e as compilam deterministicamente em inteiros SI de ponto fixo canônicos antes do \textit{Read-Back} Determinístico do Estágio~4 e da assinatura em hardware.
 \end{itemize}
 
@@ -126,6 +126,16 @@ A_t = N_t + r_{t-1}, \qquad q_t = \left\lfloor \frac{A_t}{D} \right\rfloor, \qqu
 \label{eq:ch1-carry-save}
 \end{equation}
 Somando ao longo de qualquer número de ticks $T$, garante-se conservação exata: $\sum_{t=1}^{T} N_t = D \sum_{t=1}^{T} q_t + r_T - r_0$, limitando o erro acumulado de quantização a estritamente menos de um quantum físico ($< 1\,\mu\mathrm{J}$) ao longo de décadas de operação.
+
+\section{O Contrato de Paridade \texttt{L1 + SimL2 (0x01) <-> L3 Externa} e a Quarentena Criptográfica}
+\label{sec:ch1-siml2-parity}
+
+Na versão \texttt{v3.6}, a Pilha Soberana aposenta formalmente o rótulo inicial ambíguo ``Camada~1b'' e estabelece uma única fronteira limpa entre simulação de hardware e livro-contábil real: \textbf{\texttt{L1 + SimL2 (0x01) <-> L3 Externa}}. A física simulada e os transdutores de borda simulados residem dentro da \textbf{Camada~2 Simulada (\texttt{SimL2}, \texttt{engine/l2\_sim/})}, emitindo telemetria sob Névoa Estocástica Legada através do contínuo dos três jogos---\textit{Oasis} ($R_0$--$R_2$), \textit{Horizons: Towns} ($R_3$--$R_4$) e \textit{Horizons: Earth} ($R_5$--$R_6$)---para as \textbf{Camadas~3--7 Externas} sem qualquer bifurcação de código.
+
+\begin{invariant}[Paridade Binária e Quarentena \texttt{L1 + SimL2 (0x01) <-> L3 Externa}]
+\label{inv:ch1-siml2-quarantine}
+A Camada~3 externa (\texttt{col-storaged}) processa exatamente as mesmas estruturas de fio SI de ponto fixo em 64 bits (\texttt{SiVectorStockRecordV50}) quer os quadros recebidos se originem de microcontroladores físicos da Camada~2 (\texttt{quality\_provenance\_flags} $\in \{ \texttt{0x02}, \texttt{0x04}, \texttt{0x08} \}$) quer do \texttt{SimL2} (\texttt{0x01} = \texttt{QUALITY\_SIMULATED}). Contudo, o \texttt{col-storaged} impõe quarentena criptográfica rigorosa sobre todo fluxo \texttt{0x01}: quadros simulados executam apenas em partições sombra CRDT isoladas, nunca cunham Créditos de Exergia reais, nunca alteram saldos produtivos de \texttt{PairwiseBccChannel} e são descartados incondicionalmente pelo \texttt{HardwareAirgapFilter} da Camada~2 antes de alcançarem relés físicos.
+\end{invariant}
 
 \begin{lstlisting}[language=C++,caption={Constantes metrológicas canônicas SI em ponto fixo 64 bits e integrador de exergia \textit{carry-save} no \texttt{col-storaged}.},label={lst:ch1-si-core}]
 #pragma once

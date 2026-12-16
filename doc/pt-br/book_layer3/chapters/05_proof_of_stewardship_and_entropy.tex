@@ -8,7 +8,7 @@
 
 Nas DAOs de votação por tokens da Camada~7 e em plataformas gamificadas de produtividade, o peso de governança pode ser comprado diretamente em mercados secundários ou ``cultivado'' artificialmente (\textit{farmado}) por meio do disparo em massa de commits triviais, abertura de chamados sintéticos ou execução de tarefas fúteis autoatribuídas. Além disso, os primeiros rascunhos de outubro de~2026 da Camada~3 propuseram erroneamente uma ``Prova Criptográfica de Trabalho'' (\textit{Cryptographic Proof of Labor}) que amostrava sensores de corrente de efeito Hall de ferramentas e unidades de medição inercial (IMUs) para cunhar tokens de valor proporcionais ao esforço físico de quem trabalha---uma arquitetura panóptica intolerável de vigilância por produção em peça que foi permanentemente abolida pelo Conselho do Horizonte.
 
-Na versão~v3.2 da Pilha Soberana, a Camada~3 (\texttt{col-storaged}) nunca vigia corpos humanos e nunca cunha tokens circulantes. Em vez disso, quando um membro ativo $i \in \mathcal{M}_{\mathrm{node}}$ ($N_s$) de um nó da Camada~5 conclui um fluxo operacional de trabalho, a Camada~3 verifica o desfecho físico real e emite um \textbf{incremento de Prova de Guardião atestado criptograficamente ($\Delta R_{i,\mathrm{bp}} > 0$)} através de \texttt{l3\_l4.sock} $\to$ \texttt{l4\_l5.sock} até o \texttt{col-kmsd}.
+Na versão~\texttt{v3.6} da Pilha Soberana, a Camada~3 (\texttt{col-storaged}) nunca vigia corpos humanos, nunca cunha tokens circulantes e nunca permite write-back nem \texttt{PoTW} sobre lentes de bem-estar, cuidado ou alegria criativa. Em vez disso, quando um membro ativo $i \in \mathcal{M}_{\mathrm{node}}$ ($N_s$) de um nó da Camada~5 conclui um fluxo operacional de trabalho, a Camada~3 verifica o desfecho físico real e emite um \textbf{incremento de Prova de Guardião atestado criptograficamente ($\Delta R_{i,\mathrm{bp}} > 0$)} através de \texttt{l3\_l4.sock} $\to$ \texttt{l4\_l5.sock} até o \texttt{col-kmsd}.
 
 \begin{invariant}[A Conjunção Tripla Anti-Cultivo da Prova de Guardião (\texttt{D3}, \texttt{CCI-2})]
 \label{inv:ch5-anti-farming}
@@ -39,6 +39,12 @@ A alocação de recursos no \texttt{col-storaged} obedece à estrita hierarquia 
 F_{\mathrm{eco}}\;(\text{Piso Ecológico}) \;\succ\; B_{\mathrm{baseline}}\;(\text{Sobrevivência \& Cuidado Incondicional}) \;\succ\; \text{Ajuda Mútua Federada} \;\succ\; \text{Discricionário Local} \;\succ\; \text{Exportação }\Phi_t
 \label{eq:ch5-lexicographic-hierarchy}
 \end{equation}
+Igualmente, a Camada~3 impõe zero emissão de \texttt{PoTW} e zero write-back sobre \textit{Bem-Viver}, \textit{Olho Interior} (\texttt{Tau}), \textit{Alegria de Criar} (\texttt{Lambda}/\texttt{Pi}) e o saneamento doméstico apenas-patógenos de \texttt{Zeta}.
+
+\subsection{Calibração Econômica do Dia~0 (\texttt{RT-ECON-03}) e Guarda Gênese Épsilon}
+\label{subsec:ch5-seed-kit-calibration}
+
+Para derrotar a barreira plutocrática de entrada (\texttt{RT-ECON-03}: ``apenas grandes proprietários de terras conseguem iniciar um nó''), a \texttt{v3.6} calibra a viabilidade econômica do livro-contábil no Dia~0 sobre o \textbf{Kit Semente Zero-Terra de 5 Amigos}: cinco vizinhos que reúnem menos de $\mathrm{US\$}\,500$ no total ($< \mathrm{US\$}\,100$ cada, $0$ patrimônio fundiário, Nó Doméstico de $12\,\mathrm{W}$) alcançam saldo líquido positivo já no Mês~1 em todos os \texttt{12/12} Biomas por meio de compras coletivas e economia em reparos de Estágio~II antes de escalarem para uma Âncora de Assentamento Madura de Estágio~2/3 (\textit{cluster} 2U com \texttt{3$\times$ RK3588}). Simultaneamente, a contabilidade de fronteira L3/L5 aplica a \textbf{Guarda Gênese Épsilon ($\epsilon = 10\,\mathrm{bp}$)} para proteger anéis nascentes do Dia~0 contra atrito prematuro de arredondamento ou captura.
 
 \section{Demurrage Física em Exergia Armazenada vs.\ Entropia Reputacional ($\lambda$) em Equilíbrio Dormente}
 \label{sec:ch5-demurrage-and-entropy}

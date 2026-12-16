@@ -100,6 +100,17 @@ Em vez de permitir extração até $10{.}000\,\mathrm{bp}$, o Nó Envolvente da 
 \end{equation}
 Em baixa utilização de colheita ($U_{\mathrm{bp}} = 2{.}000\,\mathrm{bp}$), o multiplicador fica próximo da unidade ($\approx 1{,}07\times$). À medida que a extração se aproxima do teto de reserva ecológica ($U_{\mathrm{bp}} \to 7{.}450\,\mathrm{bp}$), $\lambda_{\mathrm{ERC}}^{\mathrm{living}}$ dispara em $75\times$, levando o resolvedor de exergia mínima da Camada~4 a pivotar automaticamente os fluxos para estoques reciclados (\texttt{Scenario Mu}) ou insumos abundantes alternativos muito antes do bloqueio rígido por intertravamento de hardware em $U_{\mathrm{bp}} = U_{\mathrm{ceil},\mathrm{bp}}$.
 
+\section{Pisos de Conservação Química d'\textit{A Bancada Química} e Bônus de Reuso \textit{Lithos}/\textit{Cellbench}}
+\label{sec:ch2-chembench-erc}
+
+Na Linha de Base de Mundo Fechado \texttt{v3.6}, o Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) estende-se de cubas e parafusos para a química fina verde (\textbf{\textit{A Bancada Química}}, \texttt{CHEM-0..3}), placas de silício aberto (\textbf{\textit{Lithos}}, \texttt{SIL-0..3}) e recuperação de células de bateria (\textbf{\textit{Cellbench}}):
+\begin{enumerate}
+    \item \textbf{Recuperação de Solventes em Ciclo Fechado \& Efluente Zero (\texttt{Scenario Mu}):} Todo fluxo de síntese ou extração registrado sob \textit{A Bancada Química} deve comprovar taxa de recuperação fechada de solventes $\ge 9{.}000\,\mathrm{bp}$ ($90{,}00\%$, \texttt{chi:solventClosedLoopRecoveryMinBp}) junto com \textbf{$0\,\mu\mathrm{g}$ de efluente sem tratamento} despejado em divisas de bacias hidrográficas.
+    \item \textbf{Proibição de Metais Pesados / Corantes Azo \& Curtimento sem Cromo (\texttt{Scenario Nu}):} O registro têxtil e de tinturaria impõe teto rígido de $0\,\mathrm{mg}$ para mordentes de metais pesados, corantes azo cancerígenos e curtimento por cromo hexavalente, recusando precursores de uso dual, \texttt{PFAS} e rotas de viscose com $\mathrm{CS}_2$.
+    \item \textbf{Penalidades de Quarentena entre Vasos Industriais e Clínicos/Alimentares:} Reutilizar um vaso de fabricação industrial (\texttt{Scenario Alpha} ou \texttt{Mu}) em linhas alimentares (\texttt{Gamma}) ou clínicas (\texttt{Chi}) sem separação física certificada incorre em penalidade máxima de perda por contaminação no $\lambda_{\mathrm{ERC}}$ e intertravamento rígido na Camada~4.
+    \item \textbf{Bônus de Exergia Incorporada em \textit{Lithos} e \textit{Cellbench}:} Recuperar e re-esferar placas de silício maduro (\textit{Lithos} \texttt{SIL-0..3}) ou reclassificar células de segunda vida $\mathrm{LiFePO}_4$ / íon-sódio (\textit{Cellbench}) eleva $E_{\mathrm{recoverable\_stock}}(c)$ e $N_{\mathrm{reuse\_cycles}}(c)$ na Equação~\eqref{eq:ch2-erc-lifecycle}, abatendo o $\lambda_{\mathrm{ERC}}$ por ciclo na microrrede.
+\end{enumerate}
+
 \begin{lstlisting}[language=C++,caption={Custo de Reposição Ecológica ($\lambda_{\mathrm{ERC}}$) em inteiros determinísticos e Firewall Assintótico de Regeneração no \texttt{col-storaged}.},label={lst:ch2-erc-calc}]
 #pragma once
 #include <cstdint>
@@ -150,6 +161,17 @@ static_assert(sizeof(ComponentLifecycleErcSpecV50) == 64,
     const int64_t ceil2  = ecological_ceiling_bp * ecological_ceiling_bp;
     const int64_t denom  = std::max<int64_t>(1, ceil2 - (u_bp * u_bp));
     return (base_erc_uj * ceil2) / denom;
+}
+
+[[nodiscard]] constexpr bool ValidateChembenchConservationErcV36(
+    int64_t solvent_recovery_bp,
+    int64_t untreated_effluent_ug,
+    int64_t heavy_metal_azo_mg,
+    bool    shared_industrial_food_vessel) noexcept {
+    return solvent_recovery_bp >= 9'000 &&
+           untreated_effluent_ug == 0 &&
+           heavy_metal_azo_mg == 0 &&
+           !shared_industrial_food_vessel;
 }
 
 } // namespace collective::l3

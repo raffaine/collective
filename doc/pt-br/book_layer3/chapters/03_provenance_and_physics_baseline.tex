@@ -92,6 +92,17 @@ onde $\bar{e}_{\mathrm{specific}}(w) = \left\lfloor \frac{\sum_{k=1}^{K} (E_{\ma
 \label{fig:ch3-proof-synthesis}
 \end{figure}
 
+\section{Escada Semântica Nível 2: DAGs Federados \texttt{PROV-O}/CID de Linhagem Material}
+\label{sec:ch3-provo-lineage}
+
+Sob a Doutrina de Camada Semântica Ancorada da \texttt{v3.6}, a Camada~3 operacionaliza a \textbf{Escada Semântica Nível~2} indexando Grafos Acíclicos Dirigidos (DAGs) de linhagem \texttt{PROV-O}/CID multicustódia e assinados criptograficamente dentro dos metadados CRDT em quatro domínios de emancipação:
+\begin{enumerate}
+    \item \textbf{\textit{Lithos} (\texttt{/l6/zero/lithos}, Linhagem de Silício \texttt{SIL-0..3}):} Rastreia recuperação de placas, síntese ASIC/FPGA em PDK aberto de $130\text{--}180\,\mathrm{nm}$, lotes em fundições cooperativas federadas de $28\text{--}65\,\mathrm{nm}$ e assinaturas de auditoria contra portas dos fundos em hardware, sem reivindicações utópicas de EUV doméstico.
+    \item \textbf{\textit{Cellbench} (\texttt{/l6/alpha/cellbench}, Proveniência de Células de Bateria):} Registra classificação individual de células de segunda vida $\mathrm{LiFePO}_4$ e íon-sódio, curvas de impedância interna, proveniência de estado de saúde (\texttt{SOH}) no BMS e certificações de contenção contra fuga térmica entre \texttt{Alpha}, \texttt{Upsilon} e \texttt{Theta}.
+    \item \textbf{\textit{Materia Medica} (\texttt{/l6/chi/materia-medica}, Qualidade Clínica \texttt{MED-0..3}):} Impõe aceitação determinística de lotes por pureza \texttt{HPLC} $\ge 9{.}950\,\mathrm{bp}$ ($99{,}50\%$). Qualquer lote com pontuação $< 9{.}950\,\mathrm{bp}$ é recusado pela proveniência da Camada~3 e desviado automaticamente para recuperação estéril de resíduos perigosos (\texttt{BIO\_WASTE\_SLUDGE} $\to$ \texttt{Scenario Mu}).
+    \item \textbf{\textit{Episteme} (\texttt{/l6/iota/episteme}, Linhagem Científica Transfronteiriça):} Vincula diários experimentais a $N \ge 3$ atestações independentes de replicação de nós, carimbos criptográficos de \texttt{Prior Art} e travas anti-biopirataria \texttt{BIOME-12} de Consentimento Livre, Prévio e Informado (\texttt{FPIC} / \texttt{SISGEN}).
+\end{enumerate}
+
 \section{Consenso Reprodutível por Três Construtores para Artefatos do Cenário Zero}
 \label{sec:ch3-merkle-artifact}
 
@@ -131,7 +142,7 @@ struct alignas(64) ThermodynamicProofRecordV50 {
     uint64_t blueprint_template_cid{0};   // [8..15]  Orchestration Registry workflow_def_cid
     uint64_t parent_lineage_cid{0};       // [16..23] prov:wasDerivedFrom upstream blueprint CID
     uint64_t l2_epoch_merkle_root{0};     // [24..31] ATECC608A hardware-signed L2 telemetry root
-    int64_t  total_exergy_consumed_uj{0}; // [32..39] Direct + parasitic shim exergy in uJ
+    int64_t  total_exergy_consumed_uj{0}; // [32..39] Direct + external non-invasive shim exergy in uJ
     int64_t  realized_erc_amortized_uj{0};// [40..47] Layer 3 lambda_ERC incurred during batch (uJ)
     int64_t  verified_output_mass_mg{0};  // [48..55] L2 load-cell verified good output mass (mg)
     uint32_t observed_mtbf_sec{0};        // [56..59] Observed mean time between hard-blocks (s)

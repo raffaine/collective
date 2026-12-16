@@ -1,0 +1,98 @@
+\chapter{Roteiros da Onda B no Livro-Contábil: Lareira, Fabricação e Trânsito em Cinco Artérias (\texttt{Gamma}, \texttt{Alpha}, \texttt{Beta})}
+\label{ch:wave-b-walkthroughs}
+
+\epigraph{Quando uma padaria de bairro assa ao ritmo silencioso das retiradas da despensa sem rastrear o calendário de um único comensal, uma oficina adapta máquinas garimpadas por meio da Bancada de Circuitos, do Powerbench e do Cellbench, e uma malha de triciclos elétricos compensa pessoas, coisas, eletricidade, água e dados pela Xênia sem vazar cargas privadas, a Camada~3 transforma a abundância local em física cotidiana.}{---Síntese do Conselho do Horizonte \texttt{v3.6}, Onda B (Estágio 1B)}
+
+\section{Visão Geral da Onda B (Estágio de Maturidade 1B: Metabolismo de Malha de Vizinhança)}
+\label{sec:ch11-overview}
+
+A \textbf{Onda~B (Estágio~1B: Metabolismo de Malha de Vizinhança)} amplia o livro-contábil soberano de um único domicílio semente para um anel interdependente de $5\text{--}12$ lotes na vizinhança ($R_1$), abrangendo produção culinária comunitária (\texttt{SCN-GAMMA-KITCHEN}), fabricação solar e reconstrução eletroeletrônica (\texttt{SCN-ALPHA-FAB}), além de frete cinético em cinco artérias e ajuda mútua transfronteiriça (\texttt{SCN-BETA-TRANSIT}).
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz de Vínculo no Livro-Contábil da Camada~3 (\texttt{col-storaged}) \texttt{v3.6} para a Onda~B (Estágio~1B)}
+\label{tab:ch11-wave-b-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{ID \& Slug do Cenário} & \textbf{Regime $N_s$ \& $V_i(t)$} & \textbf{Lentes Ativas da Camada 6} & \textbf{Contrato de Fronteira do Nó Envolvente} & \textbf{Registros Nucleares da Camada 3 \& Invariantes \texttt{v3.6}} \\
+\midrule
+\textbf{\texttt{SCN-GAMMA-KITCHEN}} (\texttt{gamma\_kitchen}) & $N_s = 5$ padeiros $\neq N_p = 500$ comensais (85/15) & \textit{A Despensa} + \textit{Padaria} + \textit{Bem-Viver} + \textit{Bancada Química} & Envolvente da Lareira Térrea: \texttt{6800 cB}, \texttt{6.000.000 mW}, \texttt{+4500 mK} & \texttt{AnonymousAppetiteLeaseV50} ($k \ge 5$, TTL em desvios); \textit{Bem-Viver} $0$ write-back; guarda trófica alimento-primeiro; \texttt{GN 1/1} $\lambda_{\mathrm{ERC}}$; retrofit PID. \\
+\textbf{\texttt{SCN-ALPHA-FAB}} (\texttt{alpha\_fabrication}) & $N_s = 1 \to 6$ operadores; escada Pilar~II & \textit{Oficina} + \textit{Bancada de Circuitos} + \textit{Powerbench} + \textit{Cellbench} & Envolvente de Galpão Industrial: \texttt{8500/5000 cB}, \texttt{4.500.000 mW} & \texttt{WorkshopDurableToolTwinV50}; \texttt{ProofOfStewardshipRetrofitRecordV50}; DAGs \texttt{PROV-O}/SOH \textit{Cellbench}; $\lambda_{\mathrm{ERC}}$ \texttt{M6}/\texttt{M8}. \\
+\textbf{\texttt{SCN-BETA-TRANSIT}} (\texttt{beta\_transit}) & $N_s = 6 \to 25$ entregadores/mecânicos ($N \gg 2$) & \textit{A Oficina} + \textit{Apetite Logístico} + \textit{Xênia} & Envolvente de Rua e Pátio: \texttt{8200 cB}, alimentador \texttt{mW}, guia \texttt{mm} & \texttt{PairwiseBccChannel} multi-salto \& HTLC nas 5 artérias \textit{Xênia} (PI $\to$ L7); caixas \texttt{ISO 600x400 mm}; BMS RISC-V aberto Estágio~II. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Cenário Gama (\texttt{SCN-GAMMA-KITCHEN}): Padaria de Duplo Loop (85/15), Privacidade \textit{Bem-Viver} e Guarda Trófica Alimento-Primeiro}
+\label{sec:ch11-gamma}
+
+O \texttt{Cenário Gama} articula cinco invariantes da Camada~3 no interior da cozinha comunitária e da \textbf{Padaria de Duplo Loop (85/15) / Cozinha Solidária} ($N_s = 5$ padeiros ativos atendendo $N_p = 500$ moradores do bairro paulistano):
+\begin{enumerate}
+    \item \textbf{Demanda em Duplo Loop e Desvios Espontâneos de Fim de Semana:} As lentes de \textit{A Despensa} emitem registros \texttt{AnonymousAppetiteLeaseV50} de 64~bytes despidos de identidade via prova ZK para o \texttt{col-storaged}. Quando vinte vizinhos decidem espontaneamente subir para a \textbf{Serra da Cantareira} ou descer pela \textbf{Serra do Mar} rumo ao \textbf{litoral paulista} na sexta-feira à tarde, as retiradas na Camada~2 pausam e os contratos de coleta expiram silenciosamente em \texttt{expiry\_hlc\_ms}. No corte das 02h00, \texttt{AggregateActiveBakeryDemandV50()} agenda exclusivamente os itens básicos ativos ($8{.}500\,\mathrm{bp}$ / $85\%$, em pão francês artesanal e pão de fermentação natural) mais os $1{.}500\,\mathrm{bp}$ ($15\%$) de \textit{montage} culinária da \texttt{Dr\_Sofia}---zero desperdício e zero notificações insistentes.
+    \item \textbf{\textit{Bem-Viver} (\texttt{/l6/chi/wellcraft}) Coorte $k \ge 5$ \& Zero Write-Back:} Sob a lente \texttt{v3.6} \textit{Bem-Viver}, a agregação nutricional do bairro impõe $k$-anonimato $k \ge 5$ sobre leases cegados ($0\,\mathrm{B}$ de PII, $0\,\mathrm{B}$ de nuvem para vestíveis), garantindo que escolhas alimentares jamais gravem pontuações de saúde, vigilância dietética ou créditos \texttt{PoTW} de volta nas Camadas~3--5.
+    \item \textbf{Guarda Trófica de Conservação Alimento-Primeiro em \texttt{Gamma} (\textit{A Bancada Química}):} A alocação de recursos na Camada~3 impõe estrita precedência trófica para que biomassa cultivável, capacidade fermentativa e exergia térmica limpa priorizem sempre a soberania alimentar humana antes de desvios para insumos químicos industriais.
+    \item \textbf{Pasteurização $F_0$ de Bigelow e Cadeia Fria de Arrhenius:} Caldo de ervilha, caldo de feijão e marmitas da Cozinha Solidária registram letalidade térmica quadrática por partes ($T \ge 347{.}150\,\mathrm{mK}$ / $74{,}0\,^\circ\mathrm{C}$ por $\ge 120{.}000\,\mathrm{ms}$), enquanto câmaras frias integram o decaimento de Arrhenius em \texttt{PantryPerishableBatchV50} a $275{.}150\text{--}277{.}150\,\mathrm{mK}$.
+    \item \textbf{Convergência \texttt{GN 1/1} e Retrofit PID de Forno no Estágio~II:} Cubas de inox $316$ \textbf{Gastronorm GN~1/1 ($530 \times 325\,\mathrm{mm}$)} transportadas em marmitas térmicas cortam o $\lambda_{\mathrm{ERC}}$ de recipientes em $76\times$ (Tabela~\ref{tab:ch2-erc-comparison}), enquanto o retrofit PID STM32/MAX31856 de um forno de lastro garimpado cunha um \texttt{ProofOfStewardshipRetrofitRecordV50}.
+\end{enumerate}
+
+\section{Cenário Alfa (\texttt{SCN-ALPHA-FAB}): A Tríade d'\textit{A Oficina} (\textit{Bancada de Circuitos}, \textit{Powerbench}, \textit{Cellbench})}
+\label{sec:ch11-alpha}
+
+No galpão solar de fabricação ($N_s = 1 \to 6$ operadores sob Envolvente Industrial de $8{.}500\,\mathrm{cB}$ diurno / $5{.}000\,\mathrm{cB}$ noturno e $4{.}500{.}000\,\mathrm{mW}$), o \texttt{col-storaged} mantém registros \texttt{WorkshopDurableToolTwinV50} agnósticos ao calendário para tornos, impressoras 3D e fresadoras CNC de 5~eixos. Quando falta soldagem a laser em uma planta importada, a Camada~4 aplica \textbf{Substituição de Macroatividade de Nível~2} (\texttt{D8}) com \textbf{parafusos métricos \texttt{M6} ISO (A Regra de Uma Chave Só)}.
+
+Na \texttt{v3.6}, o \texttt{Cenário Alfa} fecha a lacuna de reparo elétrico e eletroquímico com três lentes dedicadas da Camada~6 lastreadas em proveniência e guardião na Camada~3:
+\begin{itemize}
+    \item \textbf{\textit{Bancada de Circuitos} (\texttt{/l6/alpha/circuitbench} / \texttt{/l6/kappa/circuitbench}):} Projeto aberto de PCBs, intertravamentos de exaustão de fumos de soldagem, recuperação de placas garimpadas (\texttt{Mu}) e diagnósticos livres de DRM.
+    \item \textbf{\textit{Powerbench} (\texttt{/l6/alpha/powerbench} / \texttt{/l6/delta/powerbench}):} Eletromecânica pesada não eletrônica---rebobinamento de motores, transformadores, manobra em quadros elétricos, inversores e conjuntos motrizes elétricos para o \texttt{Cenário Beta}.
+    \item \textbf{\textit{Cellbench} (\texttt{/l6/alpha/cellbench}):} Triagem de células de segunda vida $\mathrm{LiFePO}_4$ e íon-sódio, montagem de pacotes, validação de BMS, contenção contra fuga térmica e linhagem \texttt{PROV-O}/CID do estado de saúde (\texttt{SOH}) das células no \texttt{col-storaged}.
+\end{itemize}
+
+\section{Cenário Beta (\texttt{SCN-BETA-TRANSIT}): Compensação nas Cinco Artérias \textit{Xênia} e Caixas ISO}
+\label{sec:ch11-beta}
+
+O \texttt{Cenário Beta} coordena triciclos elétricos de carga, reboques e linhas regulares de abastecimento de bairro ($N_s = 6 \to 25$, com $N_s > R_{\max} + 2$). As cargas circulam em \textbf{caixas modulares ISO $600 \times 400\,\mathrm{mm}$} (que acomodam duas cubas GN~1/1 lado a lado sem volume morto), enquanto a substituição de baterias com barramento CAN bloqueado por pacotes BMS RISC-V abertos classificados pelo \textit{Cellbench} cunha Prova de Guardião do Estágio~II.
+
+Sob a lente \texttt{v3.6} \textbf{\textit{Xênia}} (\texttt{/l6/beta/xenia}, \texttt{shacl\_beta\_xenia\_v36.jsonld}), a compensação por \texttt{PairwiseBccChannel} e HTLC inter-nós abrange \textbf{todas as cinco artérias} entre \textit{Horizons: Towns} ($R_3$--$R_4$) e \textit{Horizons: Earth} ($R_5$--$R_6$): \textbf{pessoas, coisas, eletricidade, água e dados}. Sempre que a quinta artéria (\textit{dados}) aciona restrições de direitos autorais ou depósito de PI da Camada~7, o \texttt{col-storaged} encaminha esses gatilhos em quarentena para pontes jurídicas da Camada~7 sem jamais gravar cargas restritas em seus CRDTs internos.
+
+\begin{lstlisting}[language=C++,caption={Verificação da Onda B: guarda trófica alimento-primeiro em \texttt{Gamma} e admissão HTLC nas cinco artérias \textit{Xênia} com quarentena de PI no \texttt{col-storaged}.},label={lst:ch11-wave-b-code}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_b {
+
+enum class XeniaArteryKind : uint8_t {
+    kPeople      = 0,
+    kThings      = 1,
+    kElectricity = 2,
+    kWater       = 3,
+    kData        = 4
+};
+
+[[nodiscard]] constexpr bool ValidateGammaFoodFirstTrophicGuardV36(
+    int64_t food_sovereignty_reserve_mg,
+    int64_t required_human_caloric_floor_mg,
+    int64_t requested_industrial_feedstock_mg) noexcept {
+    if (requested_industrial_feedstock_mg < 0 || required_human_caloric_floor_mg < 0) {
+        return false;
+    }
+    // Guarda trófica alimento-primeiro: desvio industrial permitido apenas acima do piso alimentar humano
+    return (food_sovereignty_reserve_mg - requested_industrial_feedstock_mg) >=
+           required_human_caloric_floor_mg;
+}
+
+[[nodiscard]] constexpr bool AdmitXeniaArteryLedgerEntryV36(
+    XeniaArteryKind artery,
+    bool triggers_l7_copyright_escrow,
+    bool routed_to_l7_bridge) noexcept {
+    if (artery == XeniaArteryKind::kData && triggers_l7_copyright_escrow) {
+        // Nunca vazar cargas restritas por PI/direito autoral da L7 nos CRDTs internos da L3
+        return routed_to_l7_bridge == false ? false : false;
+    }
+    return true;
+}
+
+} // namespace collective::l3::wave_b
+\end{lstlisting}

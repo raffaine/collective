@@ -1,0 +1,127 @@
+\chapter{Roteiros da Onda C no Livro-Contábil: Escudos de Cuidado, Parentesco, Aprendizagem e Envolventes Habitacionais (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zeta})}
+\label{ch:wave-c-walkthroughs}
+
+\epigraph{Um livro-contábil que cobra fichas para ninar um bebê febril ou tranca a porta da oficina para quem chega porque seu registro de reputação começa em zero não é uma comunidade de bens comuns; é uma prisão por dívidas com assinaturas criptográficas. O cuidado é incondicional na entrada, o trinco mecânico de latão no quarto corta a infraestrutura digital em vez de trancar pessoas lá dentro, e todo aprendiz inicia com piso cívico pleno $B = 1$ e um caminho assinado por mentor rumo à maestria.}{---Síntese do Conselho do Horizonte \texttt{v3.6}, Onda C (Estágio 2)}
+
+\section{Visão Geral da Onda C (Estágio de Maturidade 2: Reprodução Social, Parentesco e Envolventes Habitacionais)}
+\label{sec:ch12-overview}
+
+À medida que uma malha de vizinhança amadurece do Estágio~1B para uma \textbf{Carapaça Cooperativa de Uso Misto de Estágio~2}, seu livro-contábil precisa sustentar a continuidade geracional: berçários perinatais e da primeira infância (\texttt{SCN-DELTA-CHILDCARE}), domicílios fluidos de parentesco multigeracional (\texttt{SCN-OMICRON-KINSHIP}), integração prática de ofícios partindo de reputação inicial nula (\texttt{SCN-KAPPA-APPRENTICESHIP}) e edifícios residenciais multifamiliares que envolvem nós internos sobrepostos (\texttt{SCN-ZETA-LODGING}).
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz de Vínculo no Livro-Contábil da Camada~3 (\texttt{col-storaged}) \texttt{v3.6} para a Onda~C (Estágio~2)}
+\label{tab:ch12-wave-c-matrix}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{ID \& Slug do Cenário} & \textbf{Regime $N_s$ \& $V_i(t)$} & \textbf{Lentes Ativas da Camada 6} & \textbf{Contrato de Fronteira do Nó Envolvente} & \textbf{Mecânica Nuclear do Livro-Contábil (\texttt{v3.6})} \\
+\midrule
+\textbf{\texttt{SCN-DELTA-CHILDCARE}} (\texttt{delta\_childcare}) & $N_s = 4 \to 18$ guardiões de cuidado \& famílias & \textit{A Despensa} + \textit{Nó Envolvente} & Envolvente da Ala Infantil: Nível \texttt{950}, escudo de soneca \texttt{4000 cB}, \texttt{294.150 mK} & \texttt{AttemptTokenizeBaselineCare(4) == false}; TTL Arrhenius para leite materno/fórmula; restrição acústica em Via Rápida. \\
+\textbf{\texttt{SCN-OMICRON-KINSHIP}} (\texttt{omicron\_kinship}) & $N_s = 2 \to 15$ ($N=2$ diádico \& $N \gg 2$ lareira) & \textit{A Despensa} + \textit{Nó Envolvente} & Envolvente Multissuíte: pactos compartilhados em \texttt{mW} \& silêncio em \texttt{cB} & Divisão e fusão sem atrito de contratos espaciais e despensa compartilhada com zero vigilância biométrica ou de agenda. \\
+\textbf{\texttt{SCN-KAPPA-APPRENTICESHIP}} (\texttt{kappa\_apprenticeship}) & $N_s = 2 \to 20$ ($R_{\mathrm{mentor}} > 0$, $R_{\mathrm{apprentice}}(0) = 0, B=1$) & \textit{A Oficina} + \textit{Episteme} (\textit{Guildmark}) & Envolvente da Baia de Formação: \texttt{7500 cB}, intertravamento \texttt{mW} & Resolve $R_i(0)=0$ via tarefas Nível~0 não supervisionadas \& retrofits Estágio~II Nível~1 coassinados; \textit{Guildmark} portável \texttt{BBS+}. \\
+\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ moradores ($B=1$ por morador) & \textit{Hipervisor do Nó Envolvente} & \textbf{Hipervisor Principal de Edifício e Quadra} & Elimina NFTs espaciais; fechaduras L2 \textit{fail-open} por padrão; trinco de latão = corte digital; saneamento apenas-patógenos ($0$ bicos). \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Cenário Delta (\texttt{SCN-DELTA-CHILDCARE}): Escudos de Cuidado Não Comensuráveis e Envolventes de Soneca de Prioridade 950}
+\label{sec:ch12-delta}
+
+Rascunhos preliminares da Camada~3 de outubro de 2026 propuseram radar FMCW contínuo em ondas milimétricas e arranjos BLE de ângulo de chegada para publicar telemetria respiratória infantil em um livro-contábil zk-SNARK. O Conselho do Horizonte expurgou todo rastreamento biométrico contínuo de pessoas das Camadas~2 e~3 (\texttt{CCI-2}). Na \texttt{v3.6}, o \texttt{col-storaged} protege os santuários da primeira infância por meio de três mecanismos estritamente não panópticos:
+\begin{enumerate}
+    \item \textbf{Piso Incondicional de Exergia e Nutrição $B_{\mathrm{baseline}}$:} Sob \texttt{AttemptTokenizeBaselineCare(PERINATAL\_AND\_CHILDCARE\_AFFECTION) == false}, o aquecimento hidrônico do berçário ($294{.}150\,\mathrm{mK} = 21{,}0\,^\circ\mathrm{C}$), a esterilização médica e a alimentação infantil ocupam o Nível~2 ($B_{\mathrm{baseline}}$) da fila lexicográfica de preempção, imunes a cortes discricionários de carga.
+    \item \textbf{Escudo Acústico de Soneca de Prioridade 950 no Nó Envolvente:} Durante as janelas de repouso do berçário, a \texttt{EnvelopingBoundaryLeaseV50} da Ala Infantil eleva a fiscalização acústica na parede divisória para \texttt{preemption\_priority\_tier = 950} com $\texttt{max\_acoustic\_cb} = 4{.}000\,\mathrm{cB}$ ($40{,}0\,\mathrm{dBA}$), negando travas de alto decibel em bancadas adjacentes de nível~\texttt{100} e emitindo um \textit{Diff} Semântico sugerindo a janela livre da tarde.
+    \item \textbf{TTL em Cadeia Fria de Arrhenius para Leite Materno e Fórmula:} As geladeiras do berçário acompanham leite materno ordenhado e probióticos pediátricos por meio de \texttt{PantryPerishableBatchV50} entre $275{.}150\text{--}277{.}150\,\mathrm{mK}$ ($2{,}0\text{--}4{,}0\,^\circ\mathrm{C}$), alertando imediatamente os guardiões caso um shim externo de Estágio~I detecte desvio térmico.
+\end{enumerate}
+
+\section{Cenário Ômicron (\texttt{SCN-OMICRON-KINSHIP}): Parentesco Escolhido e Particionamento Fluido de Contratos Domiciliares}
+\label{sec:ch12-omicron}
+
+No \texttt{Cenário Ômicron} ($N_s = 2 \to 15$), famílias escolhidas, núcleos multigeracionais e parcerias diádicas se formam, ampliam ou reconfiguram amigavelmente suas suítes sem hipotecas bancárias nem despejos. Quando duas suítes adjacentes se fundem em uma lareira compartilhada---ou quando um domicílio diádico ($N_s = 2$) se divide em dois estúdios individuais ($N_s = 1$)---o \texttt{col-storaged} executa partição ou fusão atômica por CRDT dos respectivos polígonos espaciais em \texttt{EnvelopingBoundaryLeaseV50} (\texttt{mm}) e vetores de estoque d'\textit{A Despensa} ($\mathbf{M}_u, \mathbf{V}_u$) com zero penalidade financeira e zero histórico comportamental.
+
+\section{Cenário Capa (\texttt{SCN-KAPPA-APPRENTICESHIP}): Paradoxo de Arranque a Frio $R_i(0) = 0$ e \textit{Guildmark} Portável}
+\label{sec:ch12-kappa}
+
+No Diálogo~6 (\texttt{D6}), o Conselho resolveu como um recém-chegado sem reputação operacional ($R_i(0) = 0\,\mathrm{bp}$) pode atuar com segurança n'\textit{A Oficina} por meio do \textbf{Pilar Constitucional~II (\texttt{collective:WorkCapabilityMatrix})} e do \textbf{Livro-Contábil em Dupla Chave Mentor-Aprendiz}:
+\begin{enumerate}
+    \item \textbf{Piso Cívico desde o Dia Zero ($B = 10{.}000\,\mathrm{bp}$):} Ao ingressar em uma guilda ($N_s$), o aprendiz detém imediatamente $V_{\mathrm{apprentice}}(0) = B + 0 = 10{.}000\,\mathrm{bp}$ ($1{,}0$ voto cívico pleno).
+    \item \textbf{Fluxos de Preparo Não Supervisionados de Nível~0 do Pilar~II:} Tarefas de baixo risco (\texttt{required\_capability\_mask == 0}) permitem que o aprendiz com $R_i = 0$ assuma atividades por um \texttt{ClaimHandle} de 24~bytes e conquiste seus primeiros incrementos verificados ($\Delta R_{i,\mathrm{bp}} > 0$).
+    \item \textbf{Tarefas de Nível~1 Coassinadas por Mentor e \textit{Guildmark} Portável:} Para máquinas de alto risco (forno trifásico ou fresadora CNC), o \texttt{col-storaged} exige coassinatura de hardware \texttt{FROST} 2-de-2 combinando aprendiz e mentor certificado, creditando $\Delta R_{i,\mathrm{bp}}$ a ambos e avançando o Rastreamento Bayesiano de Conhecimento (\texttt{BKT} $\ge 9{.}500\,\mathrm{bp}$) \parencite{corbett1995bkt,komlo2020frost}. Sob a lente \texttt{v3.6} \textbf{\textit{Episteme}}, a maestria adquirida emite a credencial portável \texttt{BBS+} \textit{Guildmark} entre nós sem jamais usurpar registros profissionais estatutários (\texttt{CREA}/\texttt{CFT}).
+\end{enumerate}
+
+\section{Cenário Zeta (\texttt{SCN-ZETA-LODGING}): Envolventes \textit{Fail-Open}, Saneamento Apenas-Patógenos e Zero NFTs Espaciais}
+\label{sec:ch12-zeta}
+
+Esboços preliminares de outubro de 2026 propuseram erroneamente cunhar ``NFTs Espaciais'' para portas de dormitórios. O Conselho do Horizonte aboliu permanentemente os NFTs espaciais: a moradia n'A Coletividade é um direito desmercantilizado ancorado em um \textbf{Termo Territorial Coletivo (\texttt{TTC})}, instrumentos como \texttt{ZEIS} ou cooperativas sem lastro fundiário, jamais um ativo especulativo.
+
+Na \texttt{v3.6}, o \texttt{Cenário Zeta} ($N_s = 20 \to 120$ moradores) concretiza o \textbf{Hipervisor Principal do Nó Envolvente de Edifício (\texttt{D6}, \texttt{CCI-4}, \texttt{shacl\_zeta\_r0\_r1\_access\_v36.jsonld})}:
+\begin{itemize}
+    \item Cada morador detém $V_i(t) = 1 + R_i(t)$ no Nó Envolvente do Edifício preservando soberania privada dentro de sua suíte ($N_s = 1$ ou núcleo de parentesco).
+    \item O trinco mecânico de latão no lado $R_0$ opera estritamente como \textbf{corte da infraestrutura digital, não como fechadura de aprisionamento}; fechaduras eletrônicas L2 assumem modo \textbf{\textit{fail-open}} por padrão em falta de energia, enquanto o acesso fragmentado de hóspedes em $R_1$ resolve Wi-Fi e pareamento sem câmeras de vigilância em portas.
+    \item Limites compartilhados ($3{.}800\,\mathrm{cB}$ após as 22h00, lavanderia, sauna e quartos de hóspedes) são coordenados via \texttt{EnvelopingBoundaryLeaseV50}; a manutenção rejeita mercados de bicos de faxina ($0$ tokens de limpeza), mirando apenas patógenos biológicos e toxinas enquanto acolhe a bagunça humana cotidiana.
+\end{itemize}
+
+\begin{lstlisting}[language=C++,caption={Cunhagem de Prova de Guardião em dupla chave para aprendiz e verificador de integração a frio no \texttt{col-storaged} (\texttt{SCN-KAPPA-APPRENTICESHIP}).},label={lst:ch12-kappa-apprentice}]
+#pragma once
+#include <cstdint>
+
+namespace collective::l3::wave_c {
+
+struct alignas(64) ApprenticeDualKeyTaskCommitV50 {
+    uint64_t task_commit_cid_hash{0};         // [0..7]   CID do BatchStepCommit da Camada 4
+    uint64_t apprentice_claim_handle_hash{0}; // [8..15]  Resumo cegado de 24B do ClaimHandle (R_i pode ser 0!)
+    uint64_t mentor_claim_handle_hash{0};     // [16..23] ClaimHandle de mentor certificado (0 em tarefa Nível 0)
+    uint64_t l2_telemetry_merkle_root{0};     // [24..31] Raiz física verificada por ATECC608A na Camada 2
+    int64_t  verified_work_exergy_uj{0};      // [32..39] Trabalho termodinâmico útil ou ERC resgatado (uJ)
+    uint32_t task_hazard_capability_mask{0};  // [40..43] 0 = Nível 0 sem supervisão; >0 = exige mentor/VC
+    uint32_t mentor_certified_mask{0};        // [44..47] Máscara de bits de capacidade Pilar II do mentor
+    uint16_t apprentice_prior_bkt_bp{2'000};  // [48..49] Probabilidade prévia de maestria em bp (0..10000)
+    uint16_t apprentice_post_bkt_bp{0};       // [50..51] Probabilidade atualizada de maestria BKT em bp
+    int16_t  minted_apprentice_delta_r_bp{0}; // [52..53] Bônus de guardião creditado ao aprendiz
+    int16_t  minted_mentor_delta_r_bp{0};     // [54..55] Bônus pedagógico de guardião creditado ao mentor
+    uint8_t  frost_dual_key_verified{0};      // [56]     1 se e somente se trava de hardware dupla chave validada
+    uint8_t  erc_spike_detected{0};           // [57]     Deve ser 0 para cunhagem de Prova de Guardião
+    uint8_t  reserved_pad[6]{0};              // [58..63] Preenchimento explícito de linha de cache (64B no total)
+};
+static_assert(sizeof(ApprenticeDualKeyTaskCommitV50) == 64,
+              "ApprenticeDualKeyTaskCommitV50 must occupy exactly 1 cache line (64 bytes).");
+
+[[nodiscard]] constexpr bool EvaluateApprenticeStewardshipCommitV50(
+    ApprenticeDualKeyTaskCommitV50& commit) noexcept {
+    if (commit.apprentice_claim_handle_hash == 0 ||
+        commit.l2_telemetry_merkle_root == 0 ||
+        commit.erc_spike_detected != 0) {
+        return false;
+    }
+    // Tarefa Nível 0 não supervisionada: recém-chegado com R_i(0) == 0 pode executar diretamente!
+    if (commit.task_hazard_capability_mask == 0) {
+        commit.minted_apprentice_delta_r_bp = 120; // Passo inicial de integração de +0,0120 unidade R_i
+        commit.minted_mentor_delta_r_bp = 0;
+        commit.apprentice_post_bkt_bp = (commit.apprentice_prior_bkt_bp + 800 <= 10'000)
+            ? static_cast<uint16_t>(commit.apprentice_prior_bkt_bp + 800)
+            : 10'000;
+        return true;
+    }
+    // Tarefa de Risco Nível 1: exige coassinatura de hardware FROST em dupla chave com mentor
+    const bool mentor_qualified =
+        (commit.mentor_certified_mask & commit.task_hazard_capability_mask) ==
+        commit.task_hazard_capability_mask;
+    if (!mentor_qualified || commit.frost_dual_key_verified == 0 ||
+        commit.mentor_claim_handle_hash == 0 ||
+        commit.mentor_claim_handle_hash == commit.apprentice_claim_handle_hash) {
+        return false;
+    }
+    commit.minted_apprentice_delta_r_bp = 350; // Crédito pleno de ofício ao aprendiz
+    commit.minted_mentor_delta_r_bp     = 150; // Crédito de transmissão de mentoria
+    // Atualização inteira determinística BKT rumo ao limiar de certificação de 9.500 bp
+    const int64_t gap_bp = 10'000 - static_cast<int64_t>(commit.apprentice_prior_bkt_bp);
+    commit.apprentice_post_bkt_bp = static_cast<uint16_t>(
+        commit.apprentice_prior_bkt_bp + ((gap_bp * 3'500) / 10'000));
+    return true;
+}
+
+} // namespace collective::l3::wave_c
+\end{lstlisting}
