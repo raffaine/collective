@@ -32,13 +32,13 @@ $R_1$ & Local Sovereign Node / Hearth Assembly & Wired LAN / local Wi-Fi ($<20\,
 \addlinespace[3pt]
 $R_2$ & Valley \& Municipal Neighborhood Mesh & Short-haul point-to-point RF / fiber ($<250\,\mathrm{ms}$) & Cross-cluster working groups; shared tool-library \& transit scheduling. & Pairwise zero-sum \texttt{BCC} mutual credit ($[-C_{u\to v}, +C_{v\to u}]$). \\
 \addlinespace[3pt]
-$R_3$ & Watershed Congresses (Sub-Basin) & Directional LoRa / Reticulum DTN ($1\,\mathrm{s}$--$6\,\mathrm{h}$) & Sortition Citizens' Assemblies \parencite{fishkin1991}; Future Generations ecological panels. & Treaty-bounded \texttt{BCC} + hydrological $\lambda_{\mathrm{ERC}}$ multipliers. \\
+$R_3$ & Watershed Congresses (Shared Hydrological Basin) & Directional LoRa / Reticulum DTN ($1\,\mathrm{s}$--$6\,\mathrm{h}$) & Sortition Citizens' Assemblies \parencite{fishkin1991}; Future Generations ecological panels. & Treaty-bounded \texttt{BCC} + hydrological $\lambda_{\mathrm{ERC}}$ multipliers. \\
 \addlinespace[3pt]
-$R_4$ & Bioregional Guilds \& Assemblies ($\le 150\,\mathrm{km}$) & Multi-hop Reticulum / physical courier ($1\,\mathrm{h}$--$7\,\mathrm{d}$) & Asynchronous argument maps; inter-guild technical standards \& heavy-foundry pacts. & Pure-integer Exergy Agora \texttt{CDA} descending $\mathrm{L6}\to\mathrm{L3}$; Commons Jubilees. \\
+$R_4$ & Bioregional Guilds \& Assemblies (Natural Bioregion) & Multi-hop Reticulum / physical courier ($1\,\mathrm{h}$--$7\,\mathrm{d}$) & Asynchronous argument maps (\textit{Politeia}); inter-guild technical standards \& heavy-foundry pacts. & Pure-integer Exergy Agora \texttt{CDA} descending $\mathrm{L6}\to\mathrm{L3}$; Commons Jubilees. \\
 \addlinespace[3pt]
-$R_5$ & Continental Federation & Store-and-forward rail / trunk gateways ($1\,\mathrm{d}$--$30\,\mathrm{d}$) & Federated delegate congresses; mineral \& rail-corridor Ricardian treaties. & Escrowed multi-milestone \texttt{Treaty\_CID} barter \& knowledge commons. \\
+$R_5$ & Continental \& Geological Corridors & Store-and-forward rail / trunk gateways ($1\,\mathrm{d}$--$30\,\mathrm{d}$) & Federated delegate congresses; mineral \& rail-corridor Ricardian treaties. & Escrowed multi-milestone \texttt{Treaty\_CID} barter \& knowledge commons. \\
 \addlinespace[3pt]
-$R_6$ & Planetary Commons \& Arrival Sanctuary & Delay-tolerant archives / open municipal portal & Scientific standards compacts; open neighbor petitions; migrant guest intake. & Universal humanitarian shelter floor ($B_{\mathrm{baseline}}$); zero profiling. \\
+$R_6$ & Planetary Commons (Sole Pre-Existing Ring) \& Arrival Sanctuary & Delay-tolerant archives / open municipal portal & Scientific standards compacts; open neighbor petitions; migrant guest intake. & Universal humanitarian shelter floor ($B_{\mathrm{baseline}}$); zero profiling. \\
 \bottomrule
 \end{tabular}%
 }
@@ -86,7 +86,7 @@ While everyday subsistence within $R_0$ and $R_1$ coordinates through voluntary 
 
 The most consequential boundary in Layer~6 economics is what the Agora \emph{refuses} to price. When cooperative experiments attempt to log, price, or auction domestic cooking, infant care, elder accompaniment, grief support, mentorship, or emergency clinical triage on the same ledger as sheet metal and kilowatt-hours, intrinsic kinship solidarity rapidly corrodes into transactional score-keeping \parencite{illich1973,han2015} while simultaneously risking commercial wage-and-tax reclassification under legacy labor statutes \parencite{alamo1985}.
 
-Under the ratified v3.1 Semantic Commonwealth charter, human care and survival floors ($B_{\mathrm{baseline}}$ nourishment, potable water, thermal shelter, $R_0$ domestic care, child and elder stewardship, apprenticeship teaching, and acute medical triage) are \textbf{strictly non-commensurable} with tradable exergy credits:
+Under the ratified v3.6 Semantic Commonwealth charter, human care and survival floors ($B_{\mathrm{baseline}}$ nourishment, potable water, thermal shelter, $R_0$ domestic care, child and elder stewardship, apprenticeship teaching, and acute medical triage) are \textbf{strictly non-commensurable} with tradable exergy credits:
 \begin{equation}
   \texttt{domestic\_care\_token\_minting} \;\equiv\; 0.
   \label{eq:care-non-commensurability}
@@ -102,7 +102,7 @@ Let $\mathcal{T}_{\mathrm{care}}$ denote the set of ontology classes covering $R
 
 In the early Phase~1 prototype (\texttt{src/daemons/col-commonsd/main.cpp:226--298}), \texttt{AgoraOrder} and \texttt{AgoraExecution} represented prices and quantities as IEEE-754 \texttt{double} variables (\texttt{double price\_exergy\_mj}, \texttt{double quantity\_kwh}) and cleared midpoints via floating-point division \texttt{(P\_bid + P\_ask) / 2.0} with an arbitrary \texttt{<= 0.0001} epsilon erasure check. Across heterogeneous \texttt{x86\_64} and \texttt{aarch64} nodes replaying delayed Reticulum order streams, IEEE-754 rounding modes and subnormal residuals threaten bit-exact state-root consensus.
 
-The ratified v3.1 specification replaces all floating-point Agora fields with pure 64-bit fixed-point SI integers (\texttt{AgoraOrderV3}). Every canonical \textbf{Exergy Credit} equals exactly $1.0\,\mathrm{kWh} = 3.6\,\mathrm{MJ}$ expressed in microjoules ($\mu\mathrm{J}$):
+The ratified v3.6 specification replaces all floating-point Agora fields with pure 64-bit fixed-point SI integers (\texttt{AgoraOrderV3}). Every canonical \textbf{Exergy Credit} equals exactly $1.0\,\mathrm{kWh} = 3.6\,\mathrm{MJ}$ expressed in microjoules ($\mu\mathrm{J}$):
 \begin{equation}
   1\text{ Exergy Credit} \;=\; 3.6\,\mathrm{MJ} \;=\; 3{,}600{,}000{,}000{,}000\,\mu\mathrm{J} \;=\; 3.6 \times 10^{12}\,\mu\mathrm{J}.
   \label{eq:exergy-credit-uj}
@@ -267,7 +267,7 @@ A Ricardian treaty comprises three synchronized facets:
   \item \textbf{Deterministic Process Invariants ($\mathrm{Invariants}_{\mathrm{BPMN}}$):} BPMN~2.0 choreography \parencite{omg2011bpmn} compiled into a float-free WebAssembly binary \parencite{haas2017wasm} enforcing HLC delivery deadlines, two-phase hardware attestation locks, and autonomous curtailment halts inside \texttt{col-execd}.
 \end{enumerate}
 
-To guarantee collision resistance and cross-implementation bit identity, v3.1 replaces unescaped delimiter concatenation with a domain-separated, 64-bit big-endian length-prefixed canonical digest:
+To guarantee collision resistance and cross-implementation bit identity, v3.6 replaces unescaped delimiter concatenation with a domain-separated, 64-bit big-endian length-prefixed canonical digest:
 \begin{equation}
   \mathrm{Treaty\_CID} = \mathrm{SHA256}\Big(
     \texttt{"COL-TREATY-V3\textbackslash0"}
@@ -474,7 +474,7 @@ Maintaining a protective legal carapace toward extractive institutions never imp
 \section{Open-Source Franchising (``The Speedee Service System Without the Rent''): Browsing, Forking, and Ranking the Three Sovereign Libraries}
 \label{sec:open-source-franchising}
 
-In the legacy Layer~7 economy, corporate franchises (such as McDonald's original *Speedee Service System* or industrial fabrication turnkeys) solved a genuine operational problem---packaging ergonomic station choreography, cold-chain buffers, equipment bills of materials, and sanitation loops into a repeatable blueprint---while binding that operational knowledge to monopoly intellectual property, forced corporate uniformity, and perpetual financial rent extraction.
+In the legacy Layer~7 economy, corporate franchises (such as McDonald's original \textit{Speedee Service System} or industrial fabrication turnkeys) solved a genuine operational problem---packaging ergonomic station choreography, cold-chain buffers, equipment bills of materials, and sanitation loops into a repeatable blueprint---while binding that operational knowledge to monopoly intellectual property, forced corporate uniformity, and perpetual financial rent extraction.
 
 Layer~6 decouples operational mastery from rent extraction by providing a federated browser and semantic fork studio over the \textbf{Three Sovereign Content-Addressed JSON-LD Libraries (\texttt{CCI-5})} replicated across Layer~3 (\texttt{col-storaged} and \texttt{col-meshd}):
 
@@ -516,4 +516,15 @@ Open-Source Franchising also illuminates how an autonomous \textbf{Solo Genesis 
     \item \textbf{The Enveloping Habitat Node's Spatial/Acoustic/Power Boundary Lease:} Capping Room~104 activity after 21:00 to $L_{\max} = 5{,}500\,\mathrm{cB}$ ($55.0\,\mathrm{dBA}$) and $P_{\max} = 1{,}500{,}000\,\mathrm{mW}$ ($1.5\,\mathrm{kW}$).
 \end{enumerate}
 
-With the constitutional architecture of the Semantic Commonwealth now complete---from bilateral socket membranes, the HTTP-like Semantic Daemon, edge SI localization, hardware-signed local-first authorship, zero-surveillance need capture, the Five-Lens Reference Catalog, grounded split-sandbox edge models, and WCAG~2.2~AAA thermodynamic displays through the Bioregional Agora and Open-Source Franchising---Chapter~\ref{ch:oasis-council-l6} turns directly to the reference implementation in the repository to audit what already executes end-to-end today, specify the Layer~6 ballot UX for $V_i(t) = 1 + R_i(t)$ and Slow-Path Jurisprudence, and chart the v3.2 engineering roadmap.
+\subsection{Outer-Ring v3.6 Constellation Lenses: \textit{Politeia}, \textit{Techne}, \textit{Xenia}, and \textit{Peaceway}}
+\label{subsec:ch7-outer-ring-lenses}
+
+Across Rings~$R_3$ through~$R_6$, four dedicated v3.6 Application Lenses operationalize the Agora and treaty machinery above:
+\begin{itemize}
+    \item \textbf{\textit{Politeia} (\texttt{/l6/pi/politeia}, \texttt{shacl\_pi\_politeia\_v36.jsonld}):} Coordinates asynchronous $R_3$--$R_6$ Agora deliberation and delegate quorum ballots strictly along shared hydrological basins, natural bioregions, continental corridors, and the Planetary Commons, rejecting arbitrary flat distance limits.
+    \item \textbf{\textit{Techne} (\texttt{/l6/pi/techne}, \texttt{shacl\_pi\_techne\_v36.jsonld}) and \textit{Epsilon} L7 Triage:} Connects guild apprenticeship certification with external \texttt{l6\_l7.sock} labor, union, and statutory licensure confrontation so cooperatives defend collective autonomy at the legal carapace.
+    \item \textbf{\textit{Xenia} (\texttt{/l6/beta/xenia}, \texttt{shacl\_beta\_xenia\_v36.jsonld}):} Governs five-artery reciprocal hospitality and mutual aid across settlements---housing, food, transit, shared tooling, and dedicated Layer~7 IP/data bridge policies.
+    \item \textbf{\textit{Peaceway} (\texttt{/l6/psi/peaceway}, \texttt{shacl\_psi\_peaceway\_v36.jsonld}):} Compiles non-blockade corridor treaties, peaceful settlement fission protocols, and Scenario~\texttt{Rho} zero-contagion cordon separations so structural secession or epidemiological quarantine never escalates into collective supply starvation.
+\end{itemize}
+
+With the constitutional architecture of the Semantic Commonwealth now complete---from bilateral socket membranes, the HTTP-like Semantic Daemon, edge SI localization, hardware-signed local-first authorship, zero-surveillance need capture, the 17+-lens v3.6 Constellation, grounded split-sandbox edge models, and WCAG~2.2~AAA thermodynamic displays through the Bioregional Agora and Open-Source Franchising---Chapter~\ref{ch:oasis-council-l6} turns directly to the reference implementation in the repository to audit what already executes end-to-end today, specify the Layer~6 ballot UX for $V_i(t) = 1 + R_i(t)$ and Slow-Path Jurisprudence, and chart the v3.6 engineering roadmap.

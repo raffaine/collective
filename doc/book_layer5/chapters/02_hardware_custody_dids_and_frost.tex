@@ -15,7 +15,7 @@ and physical bodily coercion becomes an authentication vector \parencite{zuboff2
 
 Layer~5 (\texttt{col-kmsd}) grounds identity in \textbf{non-exportable physical silicon}, \textbf{pairwise
 relational unlinkability}, and \textbf{distributed threshold ceremonies}. This chapter specifies the
-four cryptographic foundations of sovereign identity in v3.1: (1)~hardware secure-element
+four cryptographic foundations of sovereign identity in v3.6: (1)~hardware secure-element
 custody (\texttt{ATECC608A}, discrete TPM~2.0, and NFC smartcards) paired with the unconditional
 constitutional ban on biometrics; (2)~the three-tier Decentralized Identifier (DID) taxonomy and
 pairwise \texttt{did:peer} derivation that defeats cross-council dossier building; (3)~Flexible
@@ -52,7 +52,7 @@ personal NFC smartcards carried by stewards:
 \item \textbf{Defeating User-Space Shared-Memory Spoofing:} As demonstrated in
         \texttt{verification/test\_remediation\_resolution.py}, trusting a user-space
         \texttt{/dev/shm} byte flag (\texttt{quality\_flags == 0x02}) alone allows a local
-        process with shared-memory write access to spoof hardware provenance. In v3.1,
+        process with shared-memory write access to spoof hardware provenance. In v3.6,
         \texttt{col-kmsd} verifies cryptographic signatures directly against the pinned public
         key roster burned into its local \texttt{ATECC608A} slot before honoring any hardware
         attestation or governance resolution.
@@ -309,7 +309,7 @@ Sparse Merkle Tree key replacement.
 \section{Binding Silicon Custody to Pillar II (\texttt{collective:WorkCapabilityMatrix}) Apprentice Interlocks}
 \label{sec:ch2-pillar-two-interlocks}
 
-A central institutional puzzle resolved by the v3.2 Council Guidance (\texttt{D6} / \S3.5) is the
+A central institutional puzzle resolved by the v3.6 Council Guidance (\texttt{D6} / \S3.5) is the
 \textbf{Cold-Start Apprentice Paradox}: if operational Proof of Stewardship $R_i(t)$ is earned by
 completing physical or epistemic Layer~4 workflows, yet high-exergy tools (induction foundries,
 5-axis CNC routers, $380\,\mathrm{V}$ HVDC buses, clinical autoclaves) require verified safety
@@ -371,6 +371,32 @@ static_assert(sizeof(PillarTwoDualKeyInterlockV50) == 32,
 
 } // namespace collective::l5
 \end{lstlisting}
+
+\section{Zero-Land Seed Kit Custody, Waystation Rollover, and Anti-Captivity Guards}
+\label{sec:ch2-seed-kit-and-rollover}
+
+Hardware custody under v3.6 decouples civic agency from capital barriers while eliminating
+exit coercion:
+
+\begin{itemize}
+    \item \textbf{5-Friend $<$ \$500 Zero-Land Seed Kit Profile.} Alongside the Mature Physical
+    Anchor (\texttt{3x RK3588} redundant cluster), v3.6 codifies an entry \textbf{5-Friend $<$ \$500
+    Zero-Land Seed Kit} centered on a $12\,\mathrm{W}$ Home Node running identical SQLCipher and
+    \texttt{FROST} thresholds so nascent groups bootstrap custody without real-estate or
+    datacenter prerequisites.
+    \item \textbf{\textit{Waystation} Unilateral Key Rollover ($\le 48\,\mathrm{h}$) and Zero-PII
+    Intake (\texttt{shacl\_tau\_waystation\_v35}).} Transient guests rotate or sever local keys
+    unilaterally within $48\,\mathrm{h}$ (hard technical SHACL ceiling
+    \texttt{keyRolloverMaxHours} $\le 72\,\mathrm{h}$), choosing freely between
+    \texttt{CLEAN\_DEPARTURE} and \texttt{ENTER\_DORMANCY}. The node persists zero bytes of raw
+    immigration or civil-status documents (\texttt{rawImmigrationDocsPersistedBytes == 0}).
+    \item \textbf{\textit{Zeta} Dual-Occupant Anti-Captivity Guard (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}).}
+    Private $R_0$ sanctuaries support optional co-occupancy with strictly bounded ephemeral leases
+    (\texttt{r0DualOccupantEphemeralTtlS} in $[60, 43{,}200]\,\mathrm{s}$), a physical brass latch
+    serving strictly as a digital infrastructure cut-off rather than a lock, prohibition of $R_1$
+    transit checkpoints, and sub-$50\,\mathrm{ms}$ guest state wiping on departure
+    (\texttt{r1GuestDepartureDataMigrationAndWipeMs} $\le 50\,\mathrm{ms}$).
+\end{itemize}
 
 Having established how sovereign identities are anchored in tamper-resistant silicon, kept
 pairwise unlinkable across councils, recovered through human solidarity, and bound to Pillar~II

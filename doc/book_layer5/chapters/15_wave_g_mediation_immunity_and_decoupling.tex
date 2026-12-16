@@ -1,0 +1,299 @@
+\chapter{Wave G: Transformative Justice, Autopoietic Immunity, and Terminal Decoupling (\texttt{Psi}, \texttt{Rho}, \texttt{Omega})}
+\label{ch:l5-wave-g}
+
+\epigraph{Having tended the storm and sheltered the vulnerable, the test of a free confederation is how gently it heals conflict without cages, how honestly it bounds systemic risk without delusion, and whether sufficiency leaves its lighthouse doors open to the world.}{---Adapted from \textcite{zehr1990}, \textcite{kropotkin1902}, and \textcite{ostrom2010}}
+
+\textbf{Wave~G} closes the twenty-five-scenario Sovereign Stack arc by stress-testing Layer~5
+against interpersonal and ecological harm (\textbf{Scenario~Psi}), legal siege, cartel capture, and
+honest red-team risk limits (\textbf{Scenario~Rho}), and constitutional graduation into
+sustainable post-scarcity with permanent Planetary Lighthouse continuity
+(\textbf{Scenario~Omega}).
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    >=Stealth,
+    plane/.style={rectangle, rounded corners=4pt, draw=black!75, thick, fill=gray!6, inner sep=6pt},
+    gbox/.style={rectangle, rounded corners=3pt, draw=red!65!black, semithick, fill=red!5, minimum width=4.1cm, minimum height=1.7cm, align=center, font=\scriptsize},
+    omega/.style={rectangle, rounded corners=3pt, draw=teal!75!black, very thick, fill=teal!8, minimum width=4.2cm, minimum height=1.7cm, align=center, font=\scriptsize}
+]
+    \node[plane, minimum width=14.4cm, minimum height=2.75cm] (l5) {};
+    \node[anchor=north west, font=\scriptsize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Layer 5 (\texttt{col-kmsd}): Wave G Non-Carceral Mediation, Red-Team Honesty \& Terminal Decoupling};
+
+    \node[gbox, anchor=north west] (gpsi) at ($(l5.north west)+(0.32,-0.65)$) {\textbf{\texttt{SCN-PSI} (\textit{Peaceway})}\\$0$ Cages/Fines $\cdot$ Non-Blockade\\3-of-3 NFC $\cdot$ Weir $\ge 8000\,\mathrm{bp}$};
+    \node[gbox, right=0.6cm of gpsi] (grho) {\textbf{\texttt{SCN-RHO} (Red-Team 24/24)}\\$8831\,\mathrm{bp}$ Covered / $1169\,\mathrm{bp}$ Residual\\Zero Contagion $\cdot$ $0$ Weapons};
+    \node[omega, right=0.6cm of grho] (gome) {\textbf{\texttt{SCN-OMEGA} (\textit{Peaceway})}\\$D_d \le 50{,}000\,\mathrm{ppm}$ $\cdot$ \texttt{SIGTERM} L7\\Lighthouse Seedbed $\ge 500\,\mathrm{bp}$};
+
+    \draw[->, thick, red!65!black] (gpsi.east) -- (grho.west);
+    \draw[->, very thick, teal!75!black] (grho.east) -- (gome.west);
+\end{tikzpicture}%
+}
+\caption{Wave G Governance Across \texttt{Psi} (\textit{Peaceway}), \texttt{Rho} (Two-Axis Immunity), and \texttt{Omega} (Terminal Decoupling)}
+\label{fig:waveg-choreography}
+\end{figure}
+
+\section{Scenario Psi (\texttt{SCN-PSI-MEDIATION}): Transformative Justice Peace Circles}
+\label{sec:waveg-psi}
+
+Operationalizing Chapter~\ref{ch:l5-sanctuary-justice}, Scenario~Psi enforces zero cages, zero
+survival-floor fines, and zero shaming pillories; audits systemic \texttt{Sigma}/\texttt{Kappa}/\texttt{Alpha}
+root causes first; seats a Living Watershed guardian for ecological restitution; seals 3-of-3 NFC
+Peace Circle covenants under a defensive \texttt{9 U.S.C.\ \S\,3} arbitration shield ($\mathtt{sheriff\_calls\_count} = 0$);
+and mandates immediate \texttt{SafeHarborSeverance} bypass whenever domestic coercion is alleged.
+
+\paragraph{\textit{Peaceway} Neutral Mediation and Non-Blockade Pacts (\texttt{shacl\_psi\_peaceway\_v36}).}
+Across disputed federations, \textit{Peaceway} forbids economic retaliation, punitive blockades, or
+infrastructure chokeholds, binding consensual exit into peaceful fission pacts while safeguarding core
+resilience: watershed weirs hold at $\ge 8{,}000\,\mathrm{bp}$
+(\texttt{watershedWeirFloorPreservedMinBp} $\ge 8{,}000$), single external Layer~7 bank share stays
+capped at $\le 3{,}300\,\mathrm{bp}$ (\texttt{singleExternalBankMaxShareBp} $\le 3{,}300$), and L7
+carapace failover finishes in $\le 60\,\mathrm{s}$ (\texttt{carapaceFailoverMaxSec} $\le 60$).
+
+\begin{lstlisting}[language=C++, caption={Scenario Psi Non-Carceral Peace Circle and Abuse-Bypass Gate (\texttt{col-kmsd})}, label={lst:waveg-psi-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_g {
+
+struct alignas(8) PsiPeaceCircleGateV31 {
+    uint64_t restitution_covenant_hash; // Sealed restorative task & watershed plan
+    uint8_t  cages_fines_pillories_cnt; // Constitutional law: MUST equal 0
+    uint8_t  sheriff_calls_count;       // Constitutional law: MUST equal 0
+    uint8_t  domestic_abuse_alleged;    // 1 => PROHIBIT mediation; run SafeHarbor
+    uint8_t  root_cause_sigma_audited;  // 1 => fatigue/tooling defects checked first
+    uint8_t  nfc_peace_circle_sigs;     // 3-of-3 consensual physical NFC co-sign
+    uint8_t  watershed_guardian_seated; // 1 => ecological voice seated if land harmed
+    uint8_t  faa_9usc3_shield_bound;    // 1 => defensive civil-litigation stay bound
+    uint8_t  safe_harbor_completed;     // Required == 1 if domestic_abuse_alleged == 1
+};
+static_assert(sizeof(PsiPeaceCircleGateV31) == 16, "PsiPeaceCircleGateV31 ABI lock");
+
+[[nodiscard]] constexpr bool validate_psi_resolution(
+    const PsiPeaceCircleGateV31& p) noexcept {
+    if (p.cages_fines_pillories_cnt != 0U || p.sheriff_calls_count != 0U) return false;
+    if (p.domestic_abuse_alleged != 0U) return p.safe_harbor_completed == 1U;
+    return (p.root_cause_sigma_audited == 1U) &&
+           (p.nfc_peace_circle_sigs >= 3U) &&
+           (p.watershed_guardian_seated == 1U) &&
+           (p.faa_9usc3_shield_bound == 1U);
+}
+
+} // namespace collective::l5::wave_g
+\end{lstlisting}
+
+\subsection{Bilateral Socket Contracts (\texttt{l4\_l5.sock} and \texttt{l5\_l6.sock})}
+
+Restorative tasks spawn as ordinary dignified workflows over \texttt{l4\_l5.sock} (\texttt{0x0502})
+with zero public stigma tags.
+
+\section{Scenario Rho (\texttt{SCN-RHO-ADVERSARY}): Autopoietic Immune Defense}
+\label{sec:waveg-rho}
+
+Scenario~Rho hardens the federation against external legal fishing expeditions (\textit{NAACP v.\ Alabama}
+\parencite{naacp1958} Structural Data Non-Existence, CLT/PPT asset walls, \texttt{DPL v1}, multi-rail
+credit-union failover) and internal cartel capture (VRF cross-watershed audits, pre-partition sharded
+BCC limits, \textbf{Fault Before Malice} conservation cross-checks, \textbf{Passive Quarantine} preserving
+$100\%$ of $R_0$ survival baselines, and $\mathtt{autonomous\_weapons\_count} \equiv 0$).
+
+\begin{theorem}[Anti-Autoimmune Survival Preservation Under Passive Quarantine]
+\label{thm:waveg-rho-quarantine}
+For every telemetry anomaly or external siege state evaluated by \texttt{col-kmsd}, if
+$\mathtt{sensor\_power\_delta\_mw} \le \mathtt{calibration\_eps\_mw}$ the event routes strictly to
+Scenario~Alpha sensor maintenance; and even when multi-enclave conservation fails, Passive Quarantine
+enforces $\mathtt{r0\_baseline\_severed\_flag} \equiv 0$, guaranteeing zero autoimmune starvation.
+\end{theorem}
+\begin{proof}
+\texttt{evaluate\_rho\_immune\_response()} checks $\mathtt{r0\_baseline\_severed\_flag} == 0$ and
+$\mathtt{autonomous\_weapons\_count} == 0$ as precondition invariants, and branches to maintenance
+whenever $\mathtt{sensor\_power\_delta\_mw} \le \mathtt{calibration\_eps\_mw}$; Tier~1--2 survival
+allocations in Chapter~\ref{ch:l5-constitutional-floors} remain outside the quarantined Tier~3--5
+credit mask.
+\end{proof}
+
+\paragraph{Zero-Contagion Containment and Two-Axis Realist Harm-Reduction (\texttt{24/24} Red-Team Envelope).}
+Under \textit{Peaceway} and Scenario~Rho, quarantine remains strictly localized: fault isolation never
+cascades into punitive collective sanctions against neutral neighbor nodes. Crucially, v3.6 frames all
+security guarantees under \textbf{Two-Axis Realist Harm-Reduction} across the \textbf{24/24 Red-Team
+adversarial matrix} ($211{,}950\,\mathrm{bp}$ aggregate score): deterministic cryptographic controls
+cover a mean of \textbf{$8{,}831\,\mathrm{bp}$ ($88.31\%$)}, leaving an explicit, non-zero
+\textbf{$1{,}169\,\mathrm{bp}$ ($11.69\%$) honest residual risk margin} (with every scenario meeting a
+$\ge 500\,\mathrm{bp}$ coverage floor). In particular, v3.6 states plainly that software
+cryptography alone cannot halt kinetic raids or extreme social capture
+(\texttt{RT-SOC-03 = 2,100 bp} residual), hostile legal compulsion (\texttt{RT-LEG-03 = 1,900 bp}),
+or physical supply-chain tampering (\texttt{RT-TECH-05 = 1,450 bp})---anchoring resilience in solidarity
+networks rather than magical security claims.
+
+\begin{lstlisting}[language=C++, caption={Scenario Rho ``Fault Before Malice'' and Passive Quarantine Gate (\texttt{col-kmsd})}, label={lst:waveg-rho-gate}]
+#include <cstdint>
+
+namespace collective::l5::wave_g {
+
+struct alignas(8) RhoImmuneGuardV31 {
+    uint64_t sensor_power_delta_mw;     // |P_elec - Q_dot| multi-enclave residual
+    uint64_t calibration_eps_mw;        // Benign drift envelope -> Alpha repair ticket
+    uint8_t  autonomous_weapons_count;  // Constitutional law: MUST equal 0
+    uint8_t  r0_baseline_severed_flag;  // Constitutional law: MUST equal 0
+    uint8_t  naacp_roster_nonexistent;  // 1 => zero central member table to subpoena
+    uint8_t  vrf_cross_watershed_audit; // 1 => anti-cartel sortition witness valid
+    uint32_t reserved_pad;
+};
+static_assert(sizeof(RhoImmuneGuardV31) == 24, "RhoImmuneGuardV31 ABI lock");
+
+// Returns: 0 = Invalid/Halted, 1 = Benign Sensor Maintenance, 2 = Passive Quarantine
+[[nodiscard]] constexpr uint8_t evaluate_rho_immune_response(
+    const RhoImmuneGuardV31& r) noexcept {
+    if (r.autonomous_weapons_count != 0U || r.r0_baseline_severed_flag != 0U) return 0U;
+    if (r.naacp_roster_nonexistent == 0U) return 0U;
+    if (r.sensor_power_delta_mw <= r.calibration_eps_mw) return 1U; // Fault, not malice
+    return (r.vrf_cross_watershed_audit != 0U) ? 2U : 1U;
+}
+
+} // namespace collective::l5::wave_g
+\end{lstlisting}
+
+\subsection{Bilateral Socket Contracts (\texttt{l4\_l5.sock} and \texttt{l5\_l6.sock})}
+
+Passive Quarantine updates peer BCC ceilings via \texttt{0x0504} on \texttt{l4\_l5.sock} while leaving
+all local $R_0$ survival workflows untouched.
+
+\section{Scenario Omega (\texttt{SCN-OMEGA-DECOUPLE}): Terminal Decoupling and the Planetary Lighthouse}
+\label{sec:waveg-omega}
+
+The entire transitional Layer~7 carapace (\texttt{col-adversaryd}, fiat tax wrappers, corporate LLC
+shells) exists solely to bridge a settlement from legacy dependence to bioregional sufficiency.
+Scenario~Omega governs the historic constitutional ceremony in which a federation retires its
+commercial Layer~7 wrapper while permanently keeping open its humanitarian \textbf{Planetary Lighthouse
+and Genesis Seedbed Bridge}.
+
+\subsection{Five-Domain Dependency Gate, Tax Endowment, and $< 100\,\mathrm{ms}$ L7 \texttt{SIGTERM}}
+
+\texttt{col-kmsd} unlocks the Terminal Decoupling ballot if and only if four objective preconditions
+hold simultaneously across a trailing $365$-day rolling window:
+\begin{enumerate}
+    \item \textbf{Five-Domain Thermodynamic Dependency Gate:} External Layer~7 precursor share
+    satisfies $D_d \le 50{,}000\,\mathrm{ppm}$ ($500\,\mathrm{bp} = 5.00\%$) independently across
+    all five vital domains: (0)~Energy, (1)~Nutrition \& Water, (2)~Materials \& Tooling,
+    (3)~Medicine \& Essential Chemistry, and (4)~Compute \& Governance Silicon.
+    \item \textbf{Sovereign Land \& Property-Tax Endowment:} Land title rests in an unincorporated
+    Perpetual Purpose Trust / Community Land Trust backed by a $10{,}000\,\mathrm{bp}$ ($100\%$)
+    capitalized \textbf{Irrevocable Property Tax Escrow Endowment} eliminating municipal tax-foreclosure risk.
+    \item \textbf{Entrenched Core Double Supermajority \& Clean Statutory Dissolution:} Ratified by
+    $\ge 8{,}000\,\mathrm{bp}$ ($80\%$) in both the Commons and Stewardship Chambers after a $60$-day
+    deliberation window and clean corporate winding-up under \texttt{RCW 23B} / \texttt{MBCA \S\,14.05}.
+    \item \textbf{Sub-$100\,\mathrm{ms}$ Layer~7 Zeroization (\texttt{SIGTERM}) \& Permanent
+    \textit{Peaceway} Planetary Lighthouse:} Upon enactment, commercial Layer~7 processes receive a
+    clean \texttt{SIGTERM}, their SQLite/WAL/SHM stores are cryptographically zeroized, and
+    \texttt{l6\_l7.sock} is unlinked in $< 100\,\mathrm{ms}$---yet the federation \textbf{never}
+    turns inward into isolationism: under \textit{Peaceway} (\texttt{shacl\_psi\_peaceway\_v36}), it
+    permanently sustains the \textbf{Planetary Lighthouse} ($R_6$ sole pre-existing Planetary Commons:
+    open knowledge, seed, hardware blueprint, clinical refuge, and Stage~1A genesis seedbed bridge
+    backed by $\mathtt{planetaryLighthouseSeedbedMinBp} \ge 500\,\mathrm{bp}$) to help new groups
+    self-organize globally.
+\end{enumerate}
+
+\begin{theorem}[Irreversible Post-Scarcity Readiness and Non-Isolationist Lighthouse Guarantee]
+\label{thm:waveg-omega-lighthouse}
+\texttt{authorize\_omega\_decoupling()} returns \texttt{true} if and only if $\max_{d \in \{0..4\}} D_d \le 50{,}000\,\mathrm{ppm}$,
+$\mathtt{tax\_endowment\_funded\_bp} \ge 10{,}000$, $\mathtt{entrenched\_both\_chambers\_bp} \ge 8{,}000$,
+$\mathtt{statutory\_dissolution\_filed} = 1$, and $\mathtt{lighthouse\_bridge\_online} = 1$, proving
+that no federation can sever its Layer~7 commercial bridge prematurely or close its humanitarian
+doors upon decoupling.
+\end{theorem}
+\begin{proof}
+Inspection of \texttt{authorize\_omega\_decoupling()} in Listing~\ref{lst:waveg-omega-gate} shows
+that each of the five domain array entries \texttt{domain\_dep\_ppm[0..4]} is bounded by $50{,}000\,\mathrm{ppm}$
+in a deterministic fixed-bound loop, conjoined with exact integer comparisons on the endowment,
+bicameral $8{,}000\,\mathrm{bp}$ quorum, statutory dissolution receipt, $< 100\,\mathrm{ms}$
+zeroization bound, and $\mathtt{lighthouse\_bridge\_online} == 1$. Falsity of any conjunct forces an
+immediate \texttt{false} return.
+\end{proof}
+
+\begin{lstlisting}[language=C++, caption={Scenario Omega Five-Domain Dependency Gate and Planetary Lighthouse Lock (\texttt{col-kmsd})}, label={lst:waveg-omega-gate}]
+#include <cstdint>
+#include <array>
+
+namespace collective::l5::wave_g {
+
+constexpr uint32_t kMaxExternalDepPpm = 50000U; // 5.00% (500 bp) per vital domain
+
+struct alignas(8) OmegaTerminalDecoupleV31 {
+    std::array<uint32_t, 5> domain_dep_ppm; // [Energy, Food, Matter, Meds, Compute]
+    uint16_t tax_endowment_funded_bp;       // >= 10,000 bp (100% PPT/CLT tax endowment)
+    uint16_t entrenched_both_chambers_bp;   // >= 8000 bp (80% Commons & Stewardship)
+    uint16_t l7_zeroize_latency_ms;         // < 100 ms DB/WAL/SHM scrub & sock unlink
+    uint8_t  statutory_dissolution_filed;   // 1 => clean RCW 23B / MBCA 14.05 wind-up
+    uint8_t  lighthouse_bridge_online;      // 1 => R6 open science/refuge/seedbed kept
+    uint32_t reserved_pad;
+};
+static_assert(sizeof(OmegaTerminalDecoupleV31) == 32, "OmegaTerminalDecoupleV31 ABI");
+
+[[nodiscard]] constexpr bool authorize_omega_decoupling(
+    const OmegaTerminalDecoupleV31& o) noexcept {
+    for (uint32_t ppm : o.domain_dep_ppm) {
+        if (ppm > kMaxExternalDepPpm) return false;
+    }
+    return (o.tax_endowment_funded_bp >= 10000U) &&
+           (o.entrenched_both_chambers_bp >= 8000U) &&
+           (o.l7_zeroize_latency_ms < 100U) &&
+           (o.statutory_dissolution_filed == 1U) &&
+           (o.lighthouse_bridge_online == 1U);
+}
+
+} // namespace collective::l5::wave_g
+\end{lstlisting}
+
+\subsection{Bilateral Socket Contracts (\texttt{l4\_l5.sock} and \texttt{l5\_l6.sock})}
+
+Upon final ratification on \texttt{l5\_l6.sock} (\texttt{0x0601}), Layer~6 unlinks \texttt{l6\_l7.sock}
+while \texttt{col-kmsd} transitions all $\Phi_t$ commercial envelopes on \texttt{l4\_l5.sock}
+(\texttt{0x0504}) permanently to $R_0\text{--}R_6$ commons reciprocity and Planetary Lighthouse seeding.
+
+\section{Wave G Synthesis: Convivial Maturity, $V_i(t)=1+R_i(t)$, Enveloping Leases, and Zero-Stat Liberation}
+\label{sec:waveg-synthesis}
+
+Tables~\ref{tab:waveg-maturity} and~\ref{tab:waveg-v36-jurisprudence} complete Part~II by
+synthesizing Wave~G across maturity stages and tabulating each scenario's $(N_s, B=1, R_i(t), \tau_{1/2})$
+voice parameters, Enveloping Node Hypervisor boundary lease, Fast-Path hazard preemption, and
+Slow-Path Semantic Diff precedent. Across all twenty-five Sovereign Scenarios and seven horizontal
+waves (\texttt{Waves A--G}), as a federation migrates from Stage~I Scavenged Layer~7 hardware through
+Stage~II Right-to-Repair Hybrid Retrofits to a Stage~III Native Open-Spec Fleet
+($D_d \le 50{,}000\,\mathrm{ppm}$ in Scenario~Omega), the ultimate reward of Layer~5 governance is
+\textbf{Zero-Stat Liberation}: not an artificial gamified badge, but silence on the fault bus,
+immunity to oligarchic capture, honest realism regarding remaining structural exposure, and the
+return of quiet, unmonitored, boundless time to human life.
+
+\begin{table}[htbp]
+\centering
+\caption{Wave G (\texttt{Psi}, \texttt{Rho}, \texttt{Omega}) Layer~5 Governance Across Maturity Stages}
+\label{tab:waveg-maturity}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Scenario} & \textbf{Stage 1A (Suburban Seed)} & \textbf{Stage 1B (Neighborhood Mesh)} & \textbf{Stage 2 (Cooperative Hub)} & \textbf{Stage 3 (CLT Sovereign Campus)} \\
+\midrule
+\texttt{Psi} (Justice) & Household SafeHarbor bypass ($<500\,\mathrm{ms}$) & 3-of-3 NFC \textit{Peaceway} Circles & \texttt{Sigma}/\texttt{Kappa} root-cause + non-blockade & Watershed Guardian seat ($0$ cages/fines) \\
+\texttt{Rho} (Immunity) & \textit{NAACP} zero-roster + hardware keys & Fault-Before-Malice sensor cross-check & CLT/PPT wall + multi-rail failover & Zero contagion + $8{,}831 / 1{,}169\,\mathrm{bp}$ honesty \\
+\texttt{Omega} (Horizon) & Track household L7 bill offset ($\Phi_t$) & Stage~II Right-to-Repair substitution log & Capitalize PPT/CLT Property Tax Endowment & $D_d \le 5\%$: \texttt{SIGTERM} L7 + Lighthouse ($\ge 500\,\mathrm{bp}$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Wave G v3.6 Constitutional Kernel Parameters: $(N_s, B=1, R_i(t), \tau_{1/2})$, Enveloping Node Leases, and Two-Speed Jurisprudence}
+\label{tab:waveg-v36-jurisprudence}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Scenario} & \textbf{Voice $(N_s, B, R_i, \tau_{1/2})$} & \textbf{Enveloping Boundary Lease} & \textbf{Fast-Path Hazard Preemption} & \textbf{Slow-Path Semantic Diff Precedent} \\
+\midrule
+\texttt{Psi} (Justice) & 3-of-3 Peace Circle + VRF Sortition Panel ($B=10{,}000\,\mathrm{bp}$ equal standing) & Neutral sanctuary room lease ($\le 400\,\mathrm{cB}$, $0$ recording relays, non-blockade pact) & Domestic abuse allegation immediately aborts mediation and executes $<500\,\mathrm{ms}$ \texttt{SafeHarborSeverance} & Root-cause inquiry (\texttt{Sigma} fatigue / \texttt{Alpha} latch defect) $\to$ L6 Diff compiles permanent workflow fix \\
+\texttt{Rho} (Immunity) & VRF cross-watershed audit panel ($B=10{,}000\,\mathrm{bp}$, anti-cartel sortition) & Pre-partition sharded BCC envelope; zero cross-node punitive contagion & Dual-enclave $|P_{\mathrm{elec}}-\dot{Q}|>\epsilon$ triggers Passive Quarantine of Tier~3--5 credit ($0$ $R_0$ cut) & Single-sensor drift or $1{,}169\,\mathrm{bp}$ Red-Team residual $\to$ L6 Diff tunes social/hardware vigilance \\
+\texttt{Omega} (Horizon) & Entrenched Core $\ge 8000\,\mathrm{bp}$ in both $B=1$ Commons \& $V_i=1+R_i$ Stewardship & Bioregional Watershed Envelope ($D_d \le 50{,}000\,\mathrm{ppm}$ across all 5 vital domains) & $<100\,\mathrm{ms}$ \texttt{SIGTERM} + L7 commercial DB/WAL/SHM zeroization & Permanent \textit{Peaceway} Planetary Lighthouse ($\ge 500\,\mathrm{bp}$) compiled as immutable $R_6$ constitutional law \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}

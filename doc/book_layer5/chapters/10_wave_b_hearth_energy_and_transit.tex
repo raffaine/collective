@@ -124,7 +124,7 @@ tiffin latch \texttt{ClaimHandle} grants cross \texttt{0x0503}, while boundary c
 
 \subsection{The Dual-Loop Bakery Anonymizer, \textit{The Pantry} Detour Absorption, and the 85/15 \textit{Montage} Split}
 
-As established in the v3.2 Horizon synthesis (\texttt{D4}, \texttt{D5} / \S2.2--\S2.3), Scenario~Gamma
+As established in the v3.6 Zero-Float Closed-World synthesis (\texttt{D4}, \texttt{D5} / \S2.2--\S2.3), Scenario~Gamma
 cleanly separates household perishable consumption (\textbf{\textit{The Pantry} Lens}, tracking
 Arrhenius biological TTL curves and stock drawdowns) from communal culinary production
 (\textbf{\textit{The Bakery / Hearth} Craft Lens}) through the \textbf{Dual-Loop Bakery Architecture}:
@@ -149,7 +149,7 @@ Arrhenius biological TTL curves and stock drawdowns) from communal culinary prod
         surveillance, and zero nagging confirmation alerts}.
 \end{enumerate}
 
-\begin{lstlisting}[language=C++, caption={Zero-Surveillance 64-Byte \texttt{AnonymousAppetiteLeaseV50} Stripped of DIDs by Local \texttt{col-kmsd} (v3.2)}, label={lst:waveb-appetite-lease}]
+\begin{lstlisting}[language=C++, caption={Zero-Surveillance 64-Byte \texttt{AnonymousAppetiteLeaseV50} Stripped of DIDs by Local \texttt{col-kmsd} (v3.6)}, label={lst:waveb-appetite-lease}]
 #include <cstdint>
 
 namespace collective::l5::wave_b {
@@ -275,6 +275,16 @@ and no autonomous freight workflow may traverse a ratified \texttt{No-Transit} p
 ($\mathtt{no\_transit\_polygon\_hit} = 1 \implies \mathtt{manual\_chi\_upsilon\_override} = 1$).
 \end{invariant}
 
+\paragraph{\textit{Xenia} Five-Artery Federation Guardrail (\texttt{shacl\_beta\_xenia\_v36}).}
+Extended across all five arteries with \textit{Epsilon}, \textit{Xenia} prevents cross-watershed
+solidarity from hollowing out home resilience: domestic larders hold at least $90\,\mathrm{days}$
+(\texttt{localSurvivalFloorLarderMinDays} $\ge 90$), lifeline energy exports require
+$\ge 3{,}000\,\mathrm{bp}$ microgrid state-of-charge (\texttt{localLifelineExportMinSocBp} $\ge
+3{,}000$), watershed weirs preserve $\ge 8{,}000\,\mathrm{bp}$
+(\texttt{transboundaryWatershedWeirMinBp} $\ge 8{,}000$), courier service is capped at $\le
+900\,\mathrm{min/wk}$ (\texttt{courierDutyCapMaxMinPerWeek} $\le 900$), and proprietary
+copyrighted contraband is blocked at dispatch (\texttt{proprietaryCopyrightContrabandCount == 0}).
+
 \begin{lstlisting}[language=C++, caption={Scenario Beta Five-Artery Ecological Floor and \texttt{No-Transit} Gate (\texttt{col-kmsd})}, label={lst:waveb-beta-gate}]
 #include <cstdint>
 
@@ -312,16 +322,17 @@ local Commons Chamber on \texttt{l5\_l6.sock} (\texttt{0x0601}).
 \section{Wave B Synthesis: Convivial Maturity, $V_i(t)=1+R_i(t)$, Enveloping Leases, and Two-Speed Jurisprudence}
 \label{sec:waveb-synthesis}
 
-In Scenario~Alpha (\texttt{SCN-ALPHA-FAB}), v3.2 pairs \textbf{\textit{The Workshop} Durable Lens}
+In Scenario~Alpha (\texttt{SCN-ALPHA-FAB}), v3.6 pairs \textbf{\textit{The Workshop} Durable Lens}
 (tracking discrete spindle hours, mechanical wear, calibration intervals, and custody leases across
 the three Sovereign Libraries: \textit{Ontological Graph}, \textit{Orchestration Registry}, and
 \textit{Physics Baseline}) with the three-tier hardware fleet progression (\texttt{D7},
-\texttt{D8}): transitioning from \textbf{Stage~I Scavenged Layer~7 Appliances} (suffering parasitic
-L2 shims and blind mid-batch hard-blocks) to \textbf{Stage~II Right-to-Repair Hybrid Retrofits}
+\texttt{D8}): transitioning from \textbf{Stage~I Scavenged Layer~7 Appliances} (incurring
+continuous shim tare draw through external non-invasive L2 shims and blind mid-batch hard-blocks)
+to \textbf{Stage~II Right-to-Repair Hybrid Retrofits}
 (minting first-class Layer~3/5 Proof of Stewardship $\Delta R_{i,\mathrm{bp}} > 0$ via
 \texttt{ProofOfStewardshipRetrofitRecordV50}) and \textbf{Stage~III Native Open-Spec Hardware}
 (5-minute predictive metric swaps and \textbf{Zero-Stat Liberation}). Tables~\ref{tab:waveb-maturity}
-and~\ref{tab:waveb-v32-jurisprudence} summarize Wave~B across maturity stages and v3.2 kernel
+and~\ref{tab:waveb-v32-jurisprudence} summarize Wave~B across maturity stages and v3.6 kernel
 parameters.
 
 \begin{table}[htbp]
@@ -344,7 +355,7 @@ parameters.
 
 \begin{table}[htbp]
 \centering
-\caption{Wave B v3.2 Constitutional Kernel Parameters: $(N_s, B=1, R_i(t), \tau_{1/2})$, Enveloping Node Leases, and Two-Speed Jurisprudence}
+\caption{Wave B v3.6 Constitutional Kernel Parameters: $(N_s, B=1, R_i(t), \tau_{1/2})$, Enveloping Node Leases, and Two-Speed Jurisprudence}
 \label{tab:waveb-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%

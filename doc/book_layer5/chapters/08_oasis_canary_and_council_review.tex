@@ -1,4 +1,4 @@
-\chapter{Oasis (\texttt{Layer 1b}) in Practice: Governance Highlights, Specialist Council Audit, and Evolution}
+\chapter{Oasis (\texttt{L1 + SimL2}) in Practice: Governance Highlights, Specialist Council Audit, and Evolution}
 \label{ch:l5-oasis-council}
 
 \epigraph{Good institutions are never designed in a vacuum and dropped whole onto a community; they are forged iteratively where formal rules collide with living friction, provided we have the humility to test our assumptions safely before staking human lives upon them.}{---Adapted from \textcite{ostrom1990} and \textcite{grieves2014digital}}
@@ -12,19 +12,19 @@ unauthenticated administrative backdoor around the entire democratic process; an
 workflow table built for four tutorial tasks collapses when a living neighborhood node scales to
 hundreds of concurrent agroforestry, culinary, childcare, and microgrid state machines.
 
-Throughout the maturation of the Sovereign Stack, \textbf{Oasis (\texttt{Layer 1b})}---our
+Throughout the maturation of the Sovereign Stack, \textbf{Oasis (\texttt{L1 + SimL2})}---our
 3D low-poly diorama and deterministic Software-in-the-Loop (SITL) proving ground instantiated on
 reference parcel \textbf{Lot~402}---has served as the honest mirror in which Layer~5's
 governance abstractions meet running C++20 silicon. This closing chapter of Part~I bridges the
 formal theory of Chapters~\ref{ch:l5-bilateral-membrane}--\ref{ch:l5-sanctuary-justice} with
 the live codebase as it stands today. First, we establish the constitutional airgap between
-Oasis (\texttt{Layer 1b}) and physical dwellings (\texttt{Layer 1a}). Second, we tour
+Oasis (\texttt{L1 + SimL2}, executed via \texttt{engine/l2\_sim/}) and physical dwellings (\texttt{L1 + Physical L2}). Second, we tour
 \textbf{seven working Layer~5 highlights} already executing end-to-end across
 \texttt{col-kmsd}, \texttt{SharedStackRuntime}, \texttt{col-gatewayd}, \texttt{col-swarmd}, and
 \texttt{col-execd}. Third, we present the complete findings of the \textbf{Five-Specialist
 Layer~5 Architectural Council Audit}, diagnosing \textbf{eight concrete runtime ceilings} in
 the current prototype---with exact file paths, line numbers, and struct layouts---paired with
-ratified v3.1 fixed-point C++20 remedies. Finally, we chart the four-milestone engineering
+ratified v3.6 fixed-point C++20 remedies. Finally, we chart the four-milestone engineering
 roadmap that elevates \texttt{col-kmsd} from its Lot~402 seed into full multi-thousand-workflow
 watershed sovereignty.
 
@@ -32,7 +32,7 @@ watershed sovereignty.
 \label{sec:ch8-sitl-demarcation}
 
 As established in \texttt{docs/BOOK\_TEAM\_DRIFT\_REPORT.md} and Volume~1, Oasis
-(\texttt{Layer 1b}) is \textit{never} a surveillance mirror ingesting live sensors from an
+(\texttt{L1 + SimL2}) is \textit{never} a surveillance mirror ingesting live sensors from an
 occupied home, nor a gamified ``transitional UI'' blurring play with real-world legal obligations
 \parencite{zuboff2019}. Instead, Oasis is a strictly outward-emitting synthetic proving ground
 and ecological foresight studio (VSM System~4):
@@ -51,6 +51,16 @@ and ecological foresight studio (VSM System~4):
         co-signs the release (\texttt{human\_steward\_co\_signed == true}), and the candidate
         passes $\ge 10{,}000$ deterministic Oasis shadow-soak ticks with zero invariant panics.
 \end{enumerate}
+
+\paragraph{Legacy Stochastic Fog and the Three-Game Simulation Continuum.}
+Across \texttt{engine/l2\_sim/}, v3.6 formalizes uncertainty outside trusted envelopes as
+\textbf{Legacy Stochastic Fog}---explicit stochastic noise on legacy utility prices, delivery
+delays, and sensor drift---so \texttt{col-kmsd} and \texttt{col-execd} prove resilience under
+unscripted perturbations rather than pristine deterministic inputs. Furthermore, \texttt{L1 +
+SimL2} anchors the \textbf{Three-Game Simulation Continuum} spanning every horizontal ring:
+\textit{Oasis} validates intimate domestic and settlement custody ($R_0$--$R_2$),
+\textit{Horizons: Towns} simulates cross-watershed and bioregional treaties ($R_3$--$R_4$), and
+\textit{Horizons: Earth} stress-tests continental and Planetary Commons coordination ($R_5$--$R_6$).
 
 \section{Seven Working Layer 5 Highlights Live on Lot 402 Today}
 \label{sec:ch8-working-highlights}
@@ -157,7 +167,7 @@ and automated Layer~2 execution via JSON-LD cultivar envelopes (\texttt{fabaceae
 
 Precisely because these seven mechanisms work concretely on Lot~402, our Five-Specialist
 Architectural Council was able to audit the live repository line-by-line and pinpoint
-\textbf{eight structural ceilings} separating the current prototype from full v3.1 production
+\textbf{eight structural ceilings} separating the earlier prototype from full v3.6 closed-world production
 sovereignty (summarized in Table~\ref{tab:ch8-council-ceilings}).
 
 \begin{table}[htbp]
@@ -168,7 +178,7 @@ sovereignty (summarized in Table~\ref{tab:ch8-council-ceilings}).
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}clll@{}}
 \toprule
-\textbf{\#} & \textbf{Prototype Ceiling \& Exact Source Location} & \textbf{Council Lead} & \textbf{Ratified v3.1 Engineering Remedy} \\
+\textbf{\#} & \textbf{Prototype Ceiling \& Exact Source Location} & \textbf{Council Lead} & \textbf{Ratified v3.6 Engineering Remedy} \\
 \midrule
 C1 & \texttt{float}/\texttt{double} fields in \texttt{kms\_assimilation.hpp:45--47} \& \texttt{trust\_gates.json} & Deterministic Systems & Pure 64-bit SI integers (\texttt{uJ}, \texttt{bp}, \texttt{cents}) + sublinear LUT \\
 C2 & Split-brain \texttt{col-kmsd/main.cpp:127} vs.\ in-RAM \texttt{SharedStackRuntime} & Deterministic Systems & Unified \texttt{col-kmsd} event loop over \texttt{l4\_l5} \& \texttt{l5\_l6.sock} \\
@@ -198,7 +208,7 @@ verified\_sweat\_equity\_mj} (line~47), alongside \texttt{float} fields in
 \texttt{EvaluateCitizenBurnAndGovernance()} (lines~453--466) computes a linear sum clamped at
 \texttt{10000ULL}.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Remedy.}
 Replace every remaining \texttt{float}/\texttt{double} field across \texttt{kms\_assimilation.hpp},
 \texttt{uhai\_ring\_buffer.hpp}, and Layer~5 JSON catalogs with exact 64-bit integer
 microjoules (\texttt{36,000,000,000ULL uJ} $= 36\,\mathrm{MJ}$), integer cents, and basis points
@@ -206,7 +216,7 @@ microjoules (\texttt{36,000,000,000ULL uJ} $= 36\,\mathrm{MJ}$), integer cents, 
 approximation clamping personal standing at \texttt{8000 bp} and single-steward chamber voting
 share at $\le 800\,\mathrm{bp}$ ($8\%$; Listing~\ref{lst:ch8-fixedpoint-assimilation}).
 
-\begin{lstlisting}[language=C++,caption={Float-free v3.1 remediation of \texttt{MigrantAssimilationStateV31} with disability/care parity (Ceilings 1 \& 8).},label={lst:ch8-fixedpoint-assimilation}]
+\begin{lstlisting}[language=C++,caption={Float-free v3.6 remediation of \texttt{MigrantAssimilationStateV31} with disability/care parity (Ceilings 1 \& 8).},label={lst:ch8-fixedpoint-assimilation}]
 #include <cstdint>
 
 namespace collective::l5 {
@@ -257,7 +267,7 @@ assimilation test solely when invoked with \texttt{--once} (lines~95--123). Mean
 \texttt{SharedStackRuntime} in their own process address spaces without calling into
 \texttt{col-kmsd}.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Remedy.}
 Consolidate all authoritative Layer~5 policy, standing, trust-graph, and capability state into
 the single \texttt{col-kmsd} process backed by \texttt{/var/lib/collective/l5/vault.enc},
 servicing \texttt{col-execd} over \texttt{l4\_l5.sock} and \texttt{col-commonsd}/\texttt{col-gatewayd}
@@ -277,7 +287,7 @@ to approve Layer~5 decisions or complete Layer~4 tasks without an L6 U-Turn or s
 Moreover, \texttt{HandleL6Intent()} (lines~1383--1418) resolves \texttt{pending\_yields\_.front()}
 via substring matching without verifying the target \texttt{yield\_id} or popping the queue.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Remedy.}
 Delete \texttt{is\_legacy\_sprint10\_l5\_test} and compile \texttt{POST /api/v1/command} out of
 all non-SITL builds (\texttt{\#if defined(OASIS\_SITL\_DEV\_HARNESS)}), enforce TLS~1.3 on VLAN~30
 port~8443, replace substring scanning with strict schema-validated \texttt{yield\_id} lookup and
@@ -295,11 +305,11 @@ not yet wired into \texttt{src/}; and \texttt{OasisApplication::Initialize()}
 (\texttt{oasis\_application.hpp:486--494}) grants all 16 capability strings to
 \texttt{steward\_caps\_} unconditionally at boot.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Remedy.}
 Wire \texttt{libsodium}/Ristretto255 2-round \texttt{FROST} verification, BLS12-381 \texttt{BBS+}
 selective-disclosure proofs against the 256-bit SMT accumulator, and \texttt{ATECC608A}
 HMAC-SHA256 PRF minting of 24-byte \texttt{ClaimHandle}s (Chapter~\ref{ch:l5-trust-rings}). In
-Oasis \texttt{Layer 1b}, initialize \texttt{steward\_caps\_} with Day-1 basic observation/domestic
+Oasis \texttt{L1 + SimL2}, initialize \texttt{steward\_caps\_} with Day-1 basic observation/domestic
 tags only, unlocking \texttt{WOODSHOP\_JOINERY}, \texttt{HVDC\_HOTWORK}, and foundry contactors
 progressively as the player earns integer BKT mastery ($P(L_t) \ge 9{,}500\,\mathrm{bp}$) and
 3-of-3 guild sign-offs.
@@ -313,7 +323,7 @@ still embed lot-correlatable \texttt{did:mesh:lot402:steward} strings, and
 \texttt{governance\_manager.js} (line~74) displays a static UI counter
 \texttt{dijkstra\_Evaluations: 148} without a C++ graph or \texttt{BPVP} engine.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Remedy.}
 Restrict \texttt{did:mesh:*} strictly to physical node routing anchors while rotating all human
 and kinship credentials to pairwise unlinkable \texttt{did:peer} identifiers, and embed the
 fixed-point anchored EigenTrust ($\alpha = 1{,}500\,\mathrm{bp}$, dynamic residual convergence)
@@ -330,7 +340,7 @@ naming assets \texttt{"asset:pea\_cultivation"} in C++ versus
 \texttt{core/5\_governance/templates/polycentric\_asset\_policies.json} (which is never loaded
 by C++), and relies on brace-unaware substring JSON lookup (\texttt{FindKeyValueStart}, line~250).
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Remedy.}
 Ingest \texttt{polycentric\_asset\_policies.json} and \texttt{*.jsonld} blueprints through a
 deterministic, depth-tracking canonical JSON-LD parser at boot, compiling each standing policy
 template into a content-addressed \texttt{PolicyBundle\_CID} AST and coalescing concurrent
@@ -346,7 +356,7 @@ enums in place without policy epoch versioning or cooloff enforcement;
 (\texttt{governance\_manager.js:312--337}); and \texttt{GOVERNANCE\_SPEC.md} (line~16) plus
 \texttt{trust\_gates.json} (line~13) still reference legacy \texttt{-1.0} ``Social Slashing.''
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Remedy.}
 Bind every active task lease to an immutable \texttt{(policy\_bundle\_cid, policy\_epoch)} so
 policy updates drain in-flight tasks cleanly; implement kernel-fast ($<500\,\mathrm{ms}$)
 \texttt{SafeHarborSeverance} inside \texttt{col-kmsd} (rotating \texttt{Zeta} lock keys and
@@ -363,7 +373,7 @@ verifies that the claimant holds an unrevoked \texttt{SkillCredential} VC before
 meanwhile, \texttt{RecordLayer3HomeostasisAndPoTWAttestation()} requires $36\,\mathrm{MJ}$ of
 kinetic sweat equity without checking Scenario Tau's \texttt{disability\_flare\_shield}.
 
-\paragraph{Ratified v3.1 Fix.}
+\paragraph{Ratified v3.6 Remedy.}
 Enforce bitwise \texttt{(claim\_handle.capability\_mask \& task.required\_cap\_mask) ==
 task.required\_cap\_mask} across both local Steward commits and inbound Ring-1 \texttt{BPVP}
 peer claims (Listing~\ref{lst:ch8-claim-gate}), and honor \texttt{disability\_or\_care\_shield}
@@ -404,7 +414,7 @@ static_assert(sizeof(VersionedClaimGateInput) == 64);
 
 \begin{invariant}[Zero Uncredentialed Hazard Actuation and Zero Survival-Floor Revocation]
 \label{inv:ch8-council-safety}
-Across both Oasis (\texttt{Layer 1b}) SITL soak runs and production nodes: (i)~no local Steward
+Across both Oasis (\texttt{L1 + SimL2}) SITL soak runs and physical \texttt{L1 + Physical L2} nodes: (i)~no local Steward
 or federated peer cluster may transition a task with $\mathtt{required\_cap\_mask} \neq 0$ into
 execution unless \texttt{AuthorizeTaskClaimV31()} evaluates to \texttt{true}; and (ii)~no failure
 of \texttt{AuthorizeTaskClaimV31()}, policy epoch rollover, or Passive Quarantine transition may
@@ -440,17 +450,17 @@ loop, development proceeds across four deterministic milestones (Figure~\ref{fig
 \end{figure}
 
 Having audited both the working foundations and the specialist engineering remedies of Part~I, we
-conclude this chapter with the v3.2 / \texttt{v5.0.0-HORIZON} Council Audit Addendum covering the
+conclude this chapter with the v3.6 Zero-Float Closed-World Council Audit Addendum covering the
 \textit{Architecture of Boundless Time} upgrades (\texttt{D1--D8}), before entering
-\textbf{Part~II (Chapters~\ref{ch:l5-wave-a}--\ref{ch:l5-wave-f})}.
+\textbf{Part~II (Chapters~\ref{ch:l5-wave-a}--\ref{ch:l5-wave-g})}.
 
-\section{v3.2 / \texttt{v5.0.0-HORIZON} Council Audit Addendum: Boundless-Time Kernel Upgrades}
+\section{v3.6 Zero-Float Closed-World \& Horizon Council Audit Addendum: Closed-World Kernel Upgrades}
 \label{sec:ch8-v32-horizon-addendum}
 
 Following the \textit{Architecture of Boundless Time} dialogues (\texttt{D1--D8}), the Horizon
 Council audited \texttt{src/daemons/col-kmsd/}, \texttt{src/stack/shared\_stack\_runtime.hpp},
 \texttt{src/daemons/col-storaged/}, and \texttt{src/daemons/col-execd/} against the Six
-Cross-Cutting Invariants (\texttt{CCI-1}--\texttt{CCI-6}) and ratified four additional v3.2
+Cross-Cutting Invariants (\texttt{CCI-1}--\texttt{CCI-6}) and ratified four additional v3.6
 kernel upgrades for \texttt{col-kmsd}:
 
 \begin{enumerate}
@@ -480,7 +490,7 @@ kernel upgrades for \texttt{col-kmsd}:
         \textit{montage} split.
 \item \textbf{Right-to-Repair Hybrid Retrofit Stewardship Minting (\texttt{D8} / \texttt{CCI-6}):}
         Real Stage~1A Genesis nodes boot with scavenged off-the-shelf Layer~7 appliances suffering
-        four structural penalties (\textit{Parasitic L2 Shims}, \textit{Blind Mid-Batch
+        four structural penalties (\textit{External Non-Invasive Shims} [continuous shim tare draw], \textit{Blind Mid-Batch
         Hard-Blocks}, \textit{L7 Fiat Tribute Escalation}, and \textit{L3 $\lambda_{\mathrm{ERC}}$
         Penalties}). When stewards replace a locked proprietary PCB with an open RISC-V/STM32/ESP32
         Layer~2 controller board and 3D-printable metric adapters (\textbf{Stage~II Right-to-Repair
@@ -520,7 +530,17 @@ static_assert(sizeof(ProofOfStewardshipRetrofitRecordV50) == 136,
 } // namespace collective::l5
 \end{lstlisting}
 
-We now enter \textbf{Part~II (Chapters~\ref{ch:l5-wave-a}--\ref{ch:l5-wave-f})}, tracing how
+\paragraph{Version 3.6 Verification Closure Across Closed-World Shapes and Adversarial Red-Teaming.}
+With all eight prototype ceilings resolved and external shims strictly classified as non-invasive
+continuous tare draws, the v3.6 Layer~5--6 specification closes across \textbf{20 closed-world
+\texttt{@vocab: null} SHACL shapes}, \textbf{98/98 deterministic verification tests}, \textbf{12/12
+bioregional biome profiles} (featuring \texttt{BIOME-12} \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}
+veto protection), the \textbf{5-Friend $<$ \$500 Zero-Land Seed Kit} custody profile, and
+\textbf{24/24 Red-Team stress tests} calibrated at $8{,}831\,\mathrm{bp}$ deterministic
+coverage alongside a transparent $1{,}169\,\mathrm{bp}$ structural residual margin.
+
+We now enter \textbf{Part~II (Chapters~\ref{ch:l5-wave-a}--\ref{ch:l5-wave-g})}, tracing how
 these exact fixed-point gates, $V_i(t) = 1 + R_i(t)$ scale regimes, Enveloping Node Hypervisor
 boundary leases, and Two-Speed Jurisprudence precedents govern hundreds of interlocking workflows
-across all \textbf{25 Sovereign Scenarios}.
+across all \textbf{25 Sovereign Scenarios} and seven horizontal waves (\texttt{Waves A--G}, one
+dedicated chapter per horizontal wave).

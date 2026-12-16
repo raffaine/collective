@@ -5,7 +5,7 @@
 
 In Chapter~\ref{ch:constellation-membrane}, we established why Layer~6 rejects the authoritarian architecture of a single monolithic ``super-app'' in favor of an open-ended \textbf{Constellation of Application Lenses} bounded strictly between \texttt{l5\_l6.sock} and \texttt{l6\_l7.sock}. Yet open-ended application plurality poses an immediate systems-engineering question: if a washable kitchen E-Ink slate, an offline agroecology fieldbook, a shop-floor woodworking terminal, a bioregional treaty studio, and a POSIX shell script each invent private JSON property names, ad-hoc unit conventions, or serialization-order-dependent hashes, the Constellation fractures into an archipelago of incompatible dialects. A batch of dried split peas harvested on the garden tablet would fail schema validation at the commissary cauldron; a Ricardian treaty drafted in one lens would compute a distinct SHA-256 content identifier (\texttt{Treaty\_CID}) when verified in another.
 
-Layer~6 resolves this tension by exposing a \textbf{Wide-Purpose Ontological Surface} beneath every lens in the Constellation. Rather than coupling applications to imperative backend controllers or brittle REST view-models, \texttt{col-commonsd} represents the entire civic and metabolic state of the node as self-describing \textbf{W3C JSON-LD~1.1} graphs \parencite{w3c2020jsonld,bernerslee2001semantic}, projected into domain-specific views via **W3C JSON-LD Framing (\texttt{@frame})**, constrained by declarative \textbf{Shapes Constraint Language (\texttt{SHACL})} forms \parencite{w3c2017shacl}, normalized through \textbf{RFC~8785 JSON Canonicalization (\texttt{JCS})} \parencite{rfc8785} and \textbf{W3C RDF Dataset Canonicalization (\texttt{RDFC-1.0})} \parencite{w3c2024rdfc}, and quantified exclusively in 64-bit integer International System (\texttt{SI}) fixed-point units anchored in \textbf{QUDT} \parencite{qudt2024}. Crucially, uniformity at the cryptographic and thermodynamic substrate never implies cultural monoculture at the human surface: Layer~6 explicitly supports \textbf{pluralistic overlapping ontologies}, allowing agronomic, engineering, ecological, and indigenous place-based knowledge graphs to coexist over the same physical watershed without flattening lived meaning into state-style legibility \parencite{scott1998,costanzachock2020design}.
+Layer~6 resolves this tension by exposing a \textbf{Wide-Purpose Ontological Surface} beneath every lens in the Constellation. Rather than coupling applications to imperative backend controllers or brittle REST view-models, \texttt{col-commonsd} represents the entire civic and metabolic state of the node as self-describing \textbf{W3C JSON-LD~1.1} graphs \parencite{w3c2020jsonld,bernerslee2001semantic}, projected into domain-specific views via \textbf{W3C JSON-LD Framing (\texttt{@frame})}, constrained by declarative \textbf{Shapes Constraint Language (\texttt{SHACL})} forms \parencite{w3c2017shacl}, normalized through \textbf{RFC~8785 JSON Canonicalization (\texttt{JCS})} \parencite{rfc8785} and \textbf{W3C RDF Dataset Canonicalization (\texttt{RDFC-1.0})} \parencite{w3c2024rdfc}, and quantified exclusively in 64-bit integer International System (\texttt{SI}) fixed-point units anchored in \textbf{QUDT} \parencite{qudt2024}. Crucially, uniformity at the cryptographic and thermodynamic substrate never implies cultural monoculture at the human surface: Layer~6 explicitly supports \textbf{pluralistic overlapping ontologies}, allowing agronomic, engineering, ecological, and indigenous place-based knowledge graphs to coexist over the same physical watershed without flattening lived meaning into state-style legibility \parencite{scott1998,costanzachock2020design}.
 
 \section{Harmonizing the Ontological Surface and Pluralistic Overlapping Graphs}
 \label{sec:pluralistic-ontologies}
@@ -21,7 +21,7 @@ An honest engineering audit of the repository's bootstrap semantic artifacts und
 
 When a single starter web client parses raw JSON keys by string matching without expanding JSON-LD \texttt{@context} mappings, such IRI divergence remains latent. The moment two independent Application Lenses expand and canonicalize RDF quads prior to hardware signing, however, \texttt{https://collective.network/ontology/v1/SovereignNeed} and \texttt{https://collective.mesh/ontology/v1\#SovereignNeed} expand into non-identical predicates, breaking cryptographic equivalence.
 
-Version~3.1 therefore ratifies a single governed root namespace across all Layer~6 schemas while preserving permanent backward aliases inside content-addressed offline context bundles:
+Version~3.6 therefore ratifies a single governed root namespace across all Layer~6 schemas while preserving permanent backward aliases inside content-addressed offline context bundles:
 \begin{equation}
     \mathcal{N}_{\mathrm{core}} = \texttt{https://w3id.org/collective/v1/}
 \end{equation}
@@ -70,11 +70,11 @@ In a Constellation of heterogeneous Application Lenses---JavaScript PWAs running
 \end{equation*}
 Because the delimiter \texttt{"|"} can appear lawfully inside legal prose or BPMN expressions without length framing, shifting bytes across a pipe boundary produces identical SHA-256 digests for distinct treaties!
 
-Version~3.1 eliminates both serialization drift and delimiter ambiguity through a two-tier canonicalization protocol paired with explicit 64-bit big-endian length framing and domain-separation tags:
+Version~3.6 eliminates both serialization drift and delimiter ambiguity through a two-tier canonicalization protocol paired with explicit 64-bit big-endian length framing and domain-separation tags:
 \begin{enumerate}
     \item \textbf{Graph-Level Canonicalization (\texttt{RDFC-1.0}):} Any JSON-LD intent or schema graph $G$ is expanded against the offline pinned \texttt{@context} registry (rejecting any unmapped properties via \texttt{@vocab: null} strict mode so typos cannot silently vanish during expansion) and normalized into canonical N-Quads via the W3C RDF Dataset Canonicalization algorithm (\texttt{RDFC-1.0}, superseding \texttt{URDNA2015}) \parencite{w3c2024rdfc}. Blank-node identifiers are deterministically relabeled (\texttt{\_:c14n0}, \texttt{\_:c14n1}, $\dots$) solely from graph isomorphism.
     \item \textbf{Wire-Envelope Canonicalization (\texttt{RFC 8785 JCS}):} Transport metadata envelopes wrapping canonical N-Quads are serialized strictly under IETF RFC~8785 JSON Canonicalization Scheme \parencite{rfc8785}, enforcing lexicographic UTF-16 key ordering and deterministic integer formatting.
-    \item \textbf{Length-Prefixed Domain-Separated Commitments:} Every composite commitment prepends an ASCII versioned domain separator $\tau \in \{\texttt{"COL-INTENT-V3.1\textbackslash0"}, \texttt{"COL-TREATY-V3.1\textbackslash0"}\}$ followed by explicit 64-bit unsigned big-endian byte lengths $\mathrm{BE64}(|x_i|)$ for every constituent payload $x_i$:
+    \item \textbf{Length-Prefixed Domain-Separated Commitments:} Every composite commitment prepends an ASCII versioned domain separator $\tau \in \{\texttt{"COL-INTENT-V3.6\textbackslash0"}, \texttt{"COL-TREATY-V3.6\textbackslash0"}\}$ followed by explicit 64-bit unsigned big-endian byte lengths $\mathrm{BE64}(|x_i|)$ for every constituent payload $x_i$:
     \begin{equation}
         \mathrm{CID}(\tau, x_1, \dots, x_k) = \mathrm{SHA256}\!\left(\tau \;\middle\|\; \big\|_{i=1}^{k} \bigl(\mathrm{BE64}(|x_i|) \,\|\, x_i\bigr)\right)
         \label{eq:length-prefixed-cid}
@@ -168,6 +168,63 @@ struct IntegerPropertyConstraint {
 } // namespace col::commons::semantic
 \end{lstlisting}
 
+\section{The Grounded Semantic Ladder (Levels 1--5), the Hard Red Line, and the 20 Closed-World SHACL Contracts}
+\label{sec:grounded-semantic-ladder}
+
+As the Constellation grew from five initial lenses to more than seventeen specialized Application Lenses spanning biomedical containment, foundry metrology, bioregional federation, and quiet domestic craft, an unrestricted ontology stack would have invited open-world semantic bloat. Unbounded description logics break offline determinism: an open-world reasoner can defer missing-property errors, merge incompatible community predicates silently, or stall an edge node's admission pipeline through undecidable tableau expansion.
+
+Version~3.6 therefore formalizes a strict \textbf{Five-Level Grounded Semantic Ladder} governed by a constitutional \textbf{Hard Red Line}:
+
+\begin{enumerate}
+    \item \textbf{Level~1 --- Strict \texttt{@vocab: null} JSON-LD~1.1 \texttt{@context} Pinning:} Every intent, treaty, and lens document resolves all keys strictly against an offline, SHA-256 content-addressed \texttt{@context} bundle. Unmapped terms fail closed with \texttt{ERR\_UNMAPPED\_TERM}.
+    \item \textbf{Level~2 --- Closed-World \texttt{SHACL} Ingress Gates (\texttt{sh:closed: true}):} Every ratified intent schema terminates in a closed-world \texttt{sh:NodeShape} enforcing exact 64-bit integer \texttt{xsd:integer} types, \texttt{QUDT} SI fixed-point scaling, and deterministic physical bounds (\texttt{sh:minInclusive} / \texttt{sh:maxInclusive}) in $O(|G|)$ linear pass time.
+    \item \textbf{Level~3 --- \texttt{RDFC-1.0} + \texttt{SPARQL} Named-Graph Projections:} Cross-layer queries inside \texttt{col-commonsd} evaluate strictly over canonicalized local Named Graphs without remote federation.
+    \item \textbf{Level~4 --- Human-Signed Offline \texttt{SKOS} Crosswalks:} When two autonomous communities (such as an indigenous watershed assembly and a neighboring foundry guild) wish to relate domain terms without sacrificing either community's primary vocabulary, stewards ratify static offline \texttt{SKOS} bridges (\texttt{skos:exactMatch}, \texttt{skos:closeMatch}, \texttt{skos:broadMatch}, \texttt{skos:narrowMatch}) signed under Layer~5 governance and Domain~B non-repudiation (Chapter~\ref{ch:authorship-crdt}).
+    \item \textbf{Level~5 --- Bounded-Horizon Finite Datalog Safety \& Privacy Audits:} Automated cross-ring disclosure checks and hazard-quarantine rules execute strictly as stratified, finite-horizon Datalog programs ($k \le 3$ strata, static termination proof) ensuring zero infinite recursion and zero non-deterministic inference inside \texttt{l5\_l6.sock} and \texttt{l6\_l7.sock}.
+\end{enumerate}
+
+\begin{invariant}[The Hard Red Line: Prohibited Semantic Mechanisms]
+\label{inv:semantic-hard-red-line}
+Layer~6 daemons and Application Lenses MUST NEVER deploy \textbf{OWL~DL} open-world tableau reasoners, \textbf{\texttt{owl:sameAs}} identity-collapsing equivalences across community graphs, or \textbf{runtime HTTP/network \texttt{@context} negotiation or automated ontology matching} in operational Layer~4, Layer~5, or Layer~6 execution paths. Cross-community equivalence is never inferred behind stewards' backs; it exists solely where stewards explicitly sign a static Level-4 \texttt{SKOS} crosswalk.
+\end{invariant}
+
+All twenty active Design-Ready-Code (\texttt{DRC}) \texttt{SHACL} shapes in \texttt{core/6\_intent/shacl/} (alongside the three foundational Stage-1A bootstrap shapes \texttt{shacl\_oasis\_beacon.jsonld}, \texttt{shacl\_tau\_genesis.jsonld}, and \texttt{shacl\_zero\_lifecycle.jsonld}) satisfy \texttt{@vocab: null} and \texttt{sh:closed: true} with zero IEEE-754 floats, as cataloged in Table~\ref{tab:ch2-shacl-drc-catalog}.
+
+\begin{table}[htbp]
+\centering
+\caption{All 20 Active Closed-World \texttt{SHACL} DRC Contracts (\texttt{@vocab: null}, \texttt{sh:closed: true}) in \texttt{core/6\_intent/shacl/}}
+\label{tab:ch2-shacl-drc-catalog}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{SHACL Contract Filename} & \textbf{Constellation Scope} & \textbf{Key Fixed-Point / Safety Gate} \\
+\midrule
+\texttt{shacl\_zero\_lithos\_v36.jsonld} & \textit{Lithos} (Wave~A / Zero) & Seed-kit thermal, wattage ($\le 12\,\mathrm{W}$), Legacy Fog bounds \\
+\texttt{shacl\_zeta\_r0\_r1\_access\_v36.jsonld} & \textit{Zeta R0/R1 Access} (Wave~A) & Accessible \texttt{R0}/\texttt{R1} modality, contrast, audio/Braille timing \\
+\texttt{shacl\_alpha\_cellbench\_v36.jsonld} & \textit{Cellbench} (Wave~B / Alpha) & Cell voltage (\texttt{mV}), internal resistance, SOP/SOH cycling \\
+\texttt{shacl\_alpha\_circuitbench\_v36.jsonld} & \textit{Circuitbench} (Wave~B / Alpha) & PCB reflow \texttt{mK}, rail limits, ESR/leakage metrology \\
+\texttt{shacl\_alpha\_powerbench\_v36.jsonld} & \textit{Powerbench} (Wave~B / Alpha) & Converter efficiency (\texttt{bp}), harmonic \& thermal soak \\
+\texttt{shacl\_beta\_xenia\_v36.jsonld} & \textit{Xenia} (Wave~B / Beta) & Five-artery mutual aid \& IP/data \texttt{L7} firewall bounds \\
+\texttt{shacl\_tau\_waystation\_v35.jsonld} & \textit{Waystation} (Wave~C / Tau) & Offline bundle \texttt{CID}, sync quota, \texttt{R0--R2} isolation \\
+\texttt{shacl\_iota\_episteme\_v36.jsonld} & \textit{Episteme} (Wave~D / Iota) & Empirical protocol falsifiability, replication quorum \\
+\texttt{shacl\_lambda\_joy\_of\_creating\_v36.jsonld} & \textit{Joy of Creating} (Wave~D / Lambda) & Voluntary shop commons, craft budget, zero metric quotas \\
+\texttt{shacl\_lambda\_temenos\_v36.jsonld} & \textit{Temenos} (Wave~D / Lambda) & Secular festival / acoustic \texttt{cB}, zero-surveillance gate \\
+\texttt{shacl\_pi\_politeia\_v36.jsonld} & \textit{Politeia} (Wave~E / Pi) & Bioregional \texttt{R3--R6} delegate ballot \& Agora sync \\
+\texttt{shacl\_pi\_techne\_v36.jsonld} & \textit{Techne} (Wave~E / Pi) & Apprentice guilds, labor/\texttt{L7} union/licensure bridge \\
+\texttt{shacl\_xi\_atrium\_v36.jsonld} & \textit{Atrium} (Wave~E / Xi) & Civic sanctuary hospitality, \texttt{R0--R2} privacy shield \\
+\texttt{shacl\_chi\_wellcraft\_v36.jsonld} & \textit{Wellcraft / Inner Eye} (Wave~F) & Dual-consent \texttt{R0/R1} triage, Zero-Log distress shield \\
+\texttt{shacl\_chi\_materia\_medica\_v36.jsonld} & \textit{Materia Medica} (Wave~F / Chi) & Cold-chain \texttt{mK}, expiry, compounded batch trace \\
+\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld} & \textit{Chembench} (Wave~F / Chi+Iota) & Vessel stoichiometry, \texttt{mpH}, thermal runaway lockout \\
+\texttt{shacl\_upsilon\_harborline\_v36.jsonld} & \textit{Harborline} (Wave~F / Upsilon) & Maritime/port freight clearing, ballast \& hull inspection \\
+\texttt{shacl\_psi\_peaceway\_v36.jsonld} & \textit{Peaceway} (Wave~G / Psi) & Non-blockade treaty, fission arbitration, \texttt{Rho} cordon \\
+\texttt{shacl\_biome\_adaptation\_v50.jsonld} & \textit{Biome Adaptation} (12 Biomes) & Watershed biome parameters, \texttt{BIOME-12} \texttt{FPIC} veto \\
+\texttt{shacl\_red\_team\_dossier\_v50.jsonld} & \textit{Red-Team Audit} (24/24 Vectors) & Adversarial dossier (\texttt{8,831 bp} / \texttt{1,169 bp} baseline) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \section{Stoichiometric Need DAGs, Cultivar Ontologies, and Multi-Layer Facility Blueprints}
 \label{sec:needs-cultivars-blueprints}
 
@@ -198,7 +255,7 @@ Finally, \texttt{core/6\_intent/blueprints/*.jsonld} demonstrates how the ontolo
     \item \textbf{Spatial \& Fidelity Projections}: Bounding-box geometry, ergonomic caloric budgets, and multi-resolution fidelity profiles (\texttt{MACRO\_ABSTRACTED} for architectural planning, \texttt{MULTI\_STAGE\_SUBSET} for daily household choreography, and \texttt{FULL\_STOICHIOMETRIC\_HIL} for hardware-in-the-loop verification).
 \end{enumerate}
 
-\begin{lstlisting}[language=jsonld,caption={Canonical v3.1 JSON-LD fragment harmonizing \texttt{SovereignNeed} stoichiometry with pure 64-bit fixed-point \texttt{uJ}, \texttt{mg}, \texttt{mL}, and \texttt{mK} units.}]
+\begin{lstlisting}[language=jsonld,caption={Canonical v3.6 JSON-LD fragment harmonizing \texttt{SovereignNeed} stoichiometry with pure 64-bit fixed-point \texttt{uJ}, \texttt{mg}, \texttt{mL}, and \texttt{mK} units.}]
 {
   "@context": {
     "@version": 1.1,

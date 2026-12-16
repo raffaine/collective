@@ -143,7 +143,7 @@ deterministic transition disciplines via \texttt{0x0501}:
 \section{The Four Constitutional Pillars and Orthogonal Bicameralism Harmonized With $V_i(t) = 1 + R_i(t)$}
 \label{sec:ch4-bicameralism}
 
-To replace vague references to ``governance rules'' with an exact, verifiable schema, the v3.2
+To replace vague references to ``governance rules'' with an exact, verifiable schema, the v3.6
 Horizon synthesis (\texttt{D6} / \S3.5) structures every Layer~5 node constitution around
 \textbf{Four Constitutional Pillars} (Table~\ref{tab:ch4-four-pillars}):
 \begin{enumerate}
@@ -176,7 +176,7 @@ Horizon synthesis (\texttt{D6} / \S3.5) structures every Layer~5 node constituti
 
 \begin{table}[htbp]
 \centering
-\caption{The Four Constitutional Pillars of a Layer~5 Node in \texttt{col-kmsd} (v3.2)}
+\caption{The Four Constitutional Pillars of a Layer~5 Node in \texttt{col-kmsd} (v3.6)}
 \label{tab:ch4-four-pillars}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -278,7 +278,7 @@ Listing~\ref{lst:ch4-bicameral-quorum}):
         staggered citizen panels by lot: (1)~\textbf{Sortition Review Councils} (issuing
         suspensive injunctions if an ordinary policy breaches Tier~I); (2)~\textbf{Future
         Generations Panels} (convened on $>25\text{-year}$ forestry/architectural proposals using
-        Oasis \texttt{L1b} projections, holding a 1-year suspensive veto); and
+        Oasis \texttt{L1 + SimL2} projections, holding a 1-year suspensive veto); and
         (3)~\textbf{Bioregional Sortition Panels} (mediating cross-node treaty disputes).
 \end{itemize}
 
@@ -380,6 +380,37 @@ post-delegation share $\le 800\,\mathrm{bp}$; and (iii)~no Tier~II Meta-Rule com
 active \texttt{PolicyBundle\_CID} without a non-null \texttt{rationale\_record\_cid} and finite
 review timestamp.
 \end{invariant}
+
+\section{\textit{Techne} Apprenticeships, \textit{Atrium} Cluster Geometry, and \texttt{BIOME-12} FPIC Veto}
+\label{sec:ch4-techne-atrium-fpic}
+
+Intra-node policy envelopes in v3.6 enforce three additional structural shields directly inside
+bicameral compilation:
+
+\begin{itemize}
+    \item \textbf{\textit{Techne} Craft Guild Charters and \textit{Epsilon} L7 Isolation
+    (\texttt{shacl\_pi\_techne\_v36}).} Founding craft guilds carry time-bounded charter
+    horizons (\texttt{foundationGuildMaxCharterHorizonDays} $\le 730$) so founders cannot lock
+    apprentices into perpetual incumbency. Simultaneously, external Layer~7 wage payroll and
+    statutory licensure checks remain sandboxed inside the \textit{Epsilon} boundary shell
+    (\texttt{l7WorkerPiiIsolatedInEpsilonShellBytes == 0} in Layer~5 custody, paired with
+    \texttt{l7PayrollNeverInflatesInternalReputation} so paid L7 contracts never buy internal
+    $R_i(t)$ standing).
+    \item \textbf{\textit{Atrium} Cluster Envelopes (\texttt{shacl\_xi\_atrium\_v36}).}
+    Shared dwellings are constitutively restrained against overcrowding or acoustic intrusion:
+    4 to 6 suites per cluster (\texttt{r0SuitesPerClusterCount} $\in [4, 6]$), at least
+    $12\,\mathrm{m}^2$ private suite area (\texttt{minR0PrivateAreaM2} $\ge 12$), private
+    balcony/porch space (\texttt{minR0BalconyOrPorchAreaM2} $\ge 2\,\mathrm{m}^2$), at least
+    $36\,\mathrm{m}^2$ shared kitchen and living area
+    (\texttt{r1SharedLivingDiningKitchenAreaM2} $\ge 36$), at least 2 full bathrooms
+    (\texttt{fullBathroomsPerClusterCount} $\ge 2$), and interior acoustic isolation of at least
+    $480\,\mathrm{cB}$ (\texttt{r1ToR0AcousticBufferStcCb} $\ge 480$).
+    \item \textbf{\texttt{BIOME-12} Customary Veto (\texttt{shacl\_biome\_adaptation\_v50}).}
+    Across all \textbf{12 verified biome adaptations}, \texttt{BIOME-12} enforces
+    \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} governance sovereignty, ensuring no external $V_i(t)$
+    quota or regional watershed policy overrides indigenous or customary stewardship without
+    explicit prior opt-in consent.
+\end{itemize}
 
 Having shown how a single node governs hundreds of concurrent internal workflows calmly, we next
 scale outward in Chapter~\ref{ch:l5-bpvp-federation} to inter-node federation: how autonomous

@@ -45,20 +45,57 @@ centered on each living hearth (Table~\ref{tab:ch3-seven-rings}).
 $R_0$ & Intimate Hearth Sanctuary & Private Suite / Lot & $0$ & Unconditional $B_{\mathrm{baseline}}$ & Keyless sanctuary; zero interior sensors \\
 $R_1$ & Primary Settlement Commons & $\le 500\,\mathrm{m}$ & $1$ & $360\,\mathrm{GJ/MJ}$ ($100\,\mathrm{EC}$) & Physical NFC ($>-55\,\mathrm{dBm}$) + 2-of-3 \texttt{FROST} \\
 $R_2$ & Neighboring Block / Pod Mesh & $\le 5\,\mathrm{km}$ & $2$ & $216\,\mathrm{MJ}$ ($60\,\mathrm{EC}$) & Cross-pod \texttt{did:peer} + \texttt{BBS+} skill VCs \\
-$R_3$ & Watershed Basin / Probationary & $\le 30\,\mathrm{km}$ & $2\text{--}3$ & $90\,\mathrm{MJ}$ ($25\,\mathrm{EC}$) & $7\text{d}$ shelter + $36\,\mathrm{MJ}$ PoTW (or basin treaty) \\
-$R_4$ & Bioregional River Congress & $\le 150\,\mathrm{km}$ & $4$ & Treaty-bounded $[-C_1, +C_2]$ & Aggregated \texttt{FROST} / Ricardian \texttt{Treaty\_CID} \\
-$R_5$ & Continental DTN Federation & $\le 1{,}000\,\mathrm{km}$ & $6$ & HTLC escrow / disaster relief & Multi-node \texttt{Iota} replication \& \texttt{BPVP} \\
-$R_6$ & Ecumene \& Humanitarian Horizon & Planetary / L7 Edge & $\infty$ & $0\,\mathrm{uJ}$ credit ($100\%$ $B_t$ floor) & Open-Hearth refuge + L7 legal carapace \\
+$R_3$ & Watershed Basin & Organic watershed catchment & $2\text{--}3$ & $90\,\mathrm{MJ}$ ($25\,\mathrm{EC}$) & $7\text{d}$ shelter + $36\,\mathrm{MJ}$ PoTW (or basin treaty) \\
+$R_4$ & Bioregional Federation & Organic bioregion (\textit{Politeia}) & $4$ & Treaty-bounded $[-C_1, +C_2]$ & Aggregated \texttt{FROST} / Ricardian \texttt{Treaty\_CID} \\
+$R_5$ & Geological / Continental Commons & Continental plateau / cordillera & $6$ & HTLC escrow / disaster relief & Multi-node \texttt{Iota} replication \& \texttt{BPVP} \\
+$R_6$ & Planetary Commons & Sole pre-existing biosphere ring & $\infty$ & $0\,\mathrm{uJ}$ credit ($100\%$ $B_t$ floor) & Open-Hearth refuge (legacy interfaces confined to L7) \\
 \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-Notice the dual role of the outer rings: even at $R_6$ (an unverified newcomer arriving at the
-gate during an ecological crisis), human survival dignity ($B_{\mathrm{baseline}}$) is
-$10{,}000\,\mathrm{bp}$ ($100\%$) active on minute one, while discretionary mutual-credit
-exposure and hazardous actuator authority scale strictly inward as reciprocal physical trust is
-established.
+In \textbf{Version~3.6} (\textit{Politeia}, \texttt{shacl\_pi\_politeia\_v36}), rings $R_3$ through
+$R_6$ abandon arbitrary kilometer boxes in favor of living ecological boundaries: $R_3$ follows
+watershed hydrology, $R_4$ traces bioregional assembly boundaries, $R_5$ spans geological or
+continental corridors, and \textbf{$R_6$ stands as the sole pre-existing Planetary Commons},
+quarantining every legacy state, commercial, and civil interface strictly behind the external
+\textbf{Layer~7} carapace. Even at $R_6$, unconditional human survival dignity ($B_{\mathrm{baseline}}$)
+remains $10{,}000\,\mathrm{bp}$ ($100\%$) active on minute one, while cross-ring federation
+delegates face strict term caps (\texttt{delegateTermMaxDays} $\in [1, 180]$), cluster capture
+ceilings (\texttt{singleClusterMaxShareBp} $\in [1, 1500]\,\mathrm{bp}$), and zero leakage of
+intimate $R_0$ personally identifiable bytes on federated ballots
+(\texttt{crossBorderBallotR0PiiBytes == 0}).
+
+\begin{lstlisting}[language=C++, caption={Closed-world \textit{Politeia} ring-federation gate enforced under \texttt{shacl\_pi\_politeia\_v36} (pure integer v3.6).}, label={lst:ch3-politeia-gate}]
+namespace collective::l5 {
+
+struct alignas(8) PoliteiaRingGovernanceGateV36 {
+    uint32_t delegate_term_max_days{180U};               // Must stay in [1, 180]
+    uint16_t single_cluster_max_share_bp{1500U};         // Must stay in [1, 1500] bp
+    uint16_t cross_border_ballot_r0_pii_bytes{0U};       // Hard invariant: == 0
+    uint8_t  r6_sole_preexisting_planetary_verified{1U}; // R6 only; legacy L7 isolated
+    uint8_t  reserved_pad[3]{0};
+};
+static_assert(sizeof(PoliteiaRingGovernanceGateV36) == 12,
+              "PoliteiaRingGovernanceGateV36 must maintain 12-byte packed layout.");
+
+[[nodiscard]] inline bool validate_politeia_federation(
+    const PoliteiaRingGovernanceGateV36& g) noexcept
+{
+    return (g.delegate_term_max_days >= 1U) && (g.delegate_term_max_days <= 180U) &&
+           (g.single_cluster_max_share_bp >= 1U) && (g.single_cluster_max_share_bp <= 1500U) &&
+           (g.cross_border_ballot_r0_pii_bytes == 0U) &&
+           (g.r6_sole_preexisting_planetary_verified == 1U);
+}
+
+} // namespace collective::l5
+\end{lstlisting}
+
+Observe how \textit{Politeia}'s mathematical invariants prevent outer-ring federations from
+drifting back into remote representational oligarchy: no delegate holds mandate past a single
+half-year season, no single settlement cluster may capture more than $15\%$ ($1{,}500\,\mathrm{bp}$)
+of cross-basin quorum weight, and any ballot touching federated governance is cryptographically
+scrubbed of $R_0$ identifying bytes before touching \texttt{BPVP}.
 
 \section{Fixed-Point Graph Attenuation and Empirical Sybil Immunity}
 \label{sec:ch3-eigentrust-sybil}
@@ -77,7 +114,7 @@ requiring $N \ge 3$ vertex-disjoint vouch paths before granting high-trust ring 
 
 When scaling trust evaluation across federated meshes ($1{,}024+$ nodes), adversarial red-teaming
 in \texttt{verification/test\_eigentrust\_sybil.py} uncovered three critical mathematical traps
-that shaped the ratified v3.1 engine:
+that shaped the ratified v3.6 engine:
 \begin{enumerate}
 \item \textbf{Bipartite $K_{25,25}$ Bypass of Triangle Clustering:} Naive Web-of-Trust systems
         attempt to detect Sybil botnets by flagging clusters with abnormally high triangle
@@ -304,6 +341,21 @@ hash deterministically computable from a citizen's \texttt{did:peer} without the
 enclave key $K_{\mathrm{L5}}$; additionally, any expired or \texttt{UNCLAIM\_GUILT\_FREE}
 \texttt{ClaimHandle} triggers zero standing deduction in \texttt{col-kmsd}.
 \end{invariant}
+
+\subsection{Zero-Cloud Clinical Privacy Triad (\texttt{Chi}, \texttt{Tau}, \texttt{Phi})}
+\label{sec:ch3-clinical-triad}
+
+Under v3.6, the blinded \texttt{ClaimHandle} isolation discipline extends directly across clinical
+care, arrival triage, and rehabilitation logistics through the \texttt{Chi}/\texttt{Tau}/\texttt{Phi}
+Zero-Cloud Clinical Privacy Triad: (i)~\textit{Wellcraft} (\texttt{Chi}, \texttt{shacl\_chi\_wellcraft\_v36})
+enforces $k$-anonymized cohort aggregation (\texttt{gammaBlindedNutritionKAnonymityMin} $\ge 5$),
+\texttt{0~B} personal health profile leakage (\texttt{gammaPersonalHealthProfileLeakBytes == 0}),
+\texttt{0~B} external cloud wearable telemetry (\texttt{cloudWearableTelemetryBytes == 0}), and a
+hard prohibition against inner-care signals mutating lower-layer governance weights
+(\texttt{innerEyeWriteBackToLowerLayersForbidden == true}); (ii)~\textit{Waystation} (\texttt{Tau})
+drops raw immigration and trauma intake bytes at the hearth gate; and (iii)~\textit{Harborline}
+(\texttt{Phi}) signs medicinal cold-chain custody without exposing patient identity across
+inter-node DTN hops.
 
 \section{Unified Voting Weight $V_i(t) = 1 + R_i(t)$, Scale Regimes, and Scoping to Node Membership ($N_s$) vs.\ External Consumers ($N_p$)}
 \label{sec:ch3-ns-vs-np}

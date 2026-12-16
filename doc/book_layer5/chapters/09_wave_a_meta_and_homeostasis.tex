@@ -39,7 +39,7 @@ unpleasant maintenance still gets done?}
     \node[plane, minimum width=13.8cm, minimum height=2.4cm, below=0.75cm of l6] (l5) {};
     \node[anchor=north west, font=\scriptsize\bfseries] at ($(l5.north west)+(0.15,-0.12)$) {Layer 5 (\texttt{col-kmsd}): Wave A Constitutional Gates \& Cross-Workflow Standing Envelopes};
 
-    \node[gate, anchor=north west] (gzero) at ($(l5.north west)+(0.3,-0.65)$) {\textbf{\texttt{SCN-ZERO} Release Gate}\\3-Arch Digest $\cdot$ $0$ Floats\\$\ge 10{,}000$ \texttt{L1b} Ticks $\cdot$ Bicameral};
+    \node[gate, anchor=north west] (gzero) at ($(l5.north west)+(0.3,-0.65)$) {\textbf{\texttt{SCN-ZERO} Release Gate}\\3-Arch Digest $\cdot$ $0$ Floats\\$\ge 10{,}000$ \texttt{SimL2} Ticks $\cdot$ Bicameral};
     \node[gate, right=0.5cm of gzero] (gtau) {\textbf{\texttt{SCN-TAU} Genesis Gate}\\Clean-Slate Boot $\cdot$ 3-of-5 FROST\\$R_6 \to R_3 \to R_1$ $\cdot$ Disability Parity};
     \node[gate, right=0.5cm of gtau] (gsigma) {\textbf{\texttt{SCN-SIGMA} Homeostasis}\\$>144{,}000\,\mathrm{s}$ Dual-Freeze Shield\\$3\times$ Drudgery $\to$ \texttt{Alpha} Bounty};
 
@@ -92,7 +92,7 @@ promotion unless: (1)~independent reproducible builds across \texttt{x86\_64}, \
 \texttt{riscv64} yield bit-identical BLAKE3 digests ($\mathtt{arch\_consensus\_mask} = \mathtt{0x07}$);
 (2)~static ELF/Wasm binary audit confirms $\mathtt{float\_opcodes\_l2\_l5} = 0$ and
 $\mathtt{layer\_skip\_imports} = 0$; and (3)~the candidate release completes $\ge 10{,}000$
-deterministic shadow ticks inside Oasis (\texttt{Layer 1b}) with zero invariant regressions. Even
+deterministic shadow ticks inside Oasis (\texttt{L1 + SimL2}) with zero invariant regressions. Even
 post-promotion, a physical toggle switch wired to the node chassis executes a $< 500\,\mathrm{ms}$
 hardware \textbf{Break-Glass Rollback} to \texttt{prev\_verified\_cid} without requiring network
 consensus.
@@ -107,7 +107,7 @@ namespace collective::l5::wave_a {
 struct alignas(8) ZeroReleaseRatificationV31 {
     std::array<uint8_t, 32> release_cid;       // Tri-arch reproducible BLAKE3 digest
     std::array<uint8_t, 32> prev_verified_cid; // < 500 ms Break-Glass rollback anchor
-    uint64_t oasis_shadow_soak_ticks;          // Must satisfy >= 10,000 ticks in L1b
+    uint64_t oasis_shadow_soak_ticks;          // Must satisfy >= 10,000 ticks in SimL2
     uint16_t commons_yes_bp;                   // Required if touches_l3_or_l5_law == 1
     uint8_t  arch_consensus_mask;              // Bit 0: x86_64, Bit 1: arm64, Bit 2: rv64
     uint8_t  maintainer_cosigs;                // >= 2 of 3 Domain Maintainers
@@ -141,8 +141,8 @@ drain cleanly before binary cutover.
 
 \subsection{The Khronos/OpenGL Working-Group Lifecycle, Dormant Equilibrium, and Substrate Drift}
 
-As codified in the v3.2 Horizon synthesis (\texttt{D1}, \texttt{D2}, \texttt{D3}), Oasis
-(\texttt{Layer 1b}) is not self-compiling code and never emulates inner guest operating systems at
+As codified in the v3.6 Zero-Float Closed-World synthesis (\texttt{D1}, \texttt{D2}, \texttt{D3}), Oasis
+(\texttt{L1 + SimL2}) is not self-compiling code and never emulates inner guest operating systems at
 Layer~1. Rather, Oasis---and every software package in The Collective---is a \textbf{governed
 Layer~6 Software Artifact} whose institutional care is entrusted to a dedicated \textbf{Layer~5
 Working Group} ($V_i(t) = 1 + R_i(t)$ scoped to $N_s$ active working-group members), exactly as
@@ -212,6 +212,16 @@ holders achieve $10{,}000\,\mathrm{bp}$ civic parity across $R_6 \to R_3 \to R_1
 medical interrogation.
 \end{invariant}
 
+\paragraph{\textit{Waystation} Voluntary Departure and Inner Privacy (\texttt{shacl\_tau\_waystation\_v35}).}
+Operationalized through \texttt{/l6/tau/waystation}, v3.6 draws a hard distinction between
+\texttt{CLEAN\_DEPARTURE} and passive \texttt{ENTER\_DORMANCY}: any resident may execute unilateral
+$\le 48\,\mathrm{h}$ key rollover (\texttt{keyRolloverMaxHours} $\le 72\,\mathrm{h}$ technical SHACL
+ceiling) with guaranteed $\ge 1{,}500\,\mathrm{bp}$ anti-cult exit liquidity
+(\texttt{antiCultExitLiquidityBp} $\ge 1{,}500$) and zero reputational coercion. Intake drops all raw
+immigration files immediately (\texttt{rawImmigrationDocsPersistedBytes == 0}), while read-only
+\textit{Inner Eye} and \textit{Wellcraft} wellness telemetry enforces zero governance write-back
+into Layer~5 standing across the \texttt{Chi}/\texttt{Tau}/\texttt{Phi} privacy triad.
+
 \begin{lstlisting}[language=C++, caption={Scenario Tau Multi-Pathway Onboarding and Disability Parity Gate (\texttt{col-kmsd})}, label={lst:wavea-tau-gate}]
 #include <cstdint>
 
@@ -241,7 +251,7 @@ static_assert(sizeof(TauAssimilationGateV31) == 24, "TauAssimilationGateV31 ABI 
         return 1U; // Promoted to R1 Settlement Steward
     }
     if (g.shelter_tenure_days >= 7U && potw_or_parity) return 3U; // R3 Probationary
-    return 6U; // R6 Ecumene Sanctuary Arrival
+    return 6U; // R6 Planetary Commons Sanctuary Arrival
 }
 
 } // namespace collective::l5::wave_a
@@ -357,7 +367,7 @@ federated campus without increasing meeting burden.
 
 \begin{table}[htbp]
 \centering
-\caption{Wave A v3.2 Constitutional Kernel Parameters: $(N_s, B=1, R_i(t), \tau_{1/2})$, Enveloping Node Leases, and Two-Speed Jurisprudence}
+\caption{Wave A v3.6 Constitutional Kernel Parameters: $(N_s, B=1, R_i(t), \tau_{1/2})$, Enveloping Node Leases, and Two-Speed Jurisprudence}
 \label{tab:wavea-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%

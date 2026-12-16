@@ -383,7 +383,7 @@ baselines and non-commensurable care.
 \section{Polycentric Overlapping Nodes in One Physical Space and the Domain-Blind Enveloping Node Hypervisor}
 \label{sec:ch5-enveloping-hypervisor}
 
-One of the richest architectural insights of the v3.2 Horizon synthesis (\texttt{D5}, \texttt{D6}
+One of the richest architectural insights of the v3.6 Zero-Float Closed-World synthesis (\texttt{D5}, \texttt{D6}
 / \S3.4) is how the Sovereign Stack rejects modernist monoculture zoning (``a building is
 \textit{either} a home \textit{or} an office \textit{or} a workshop'') by decoupling Layer~5
 institutional topology from Layer~2 spatial coordinates. A single suburban house or cooperative
@@ -451,7 +451,7 @@ five-layer vertical trace:
         ceiling while Solo Studio holds an active recording lease''}).
 \end{enumerate}
 
-\begin{lstlisting}[language=C++, caption={Domain-Blind \texttt{EnvelopingBoundaryLeaseV50} Enforced by \texttt{col-kmsd} and \texttt{col-execd} (v3.2)}, label={lst:ch5-enveloping-lease}]
+\begin{lstlisting}[language=C++, caption={Domain-Blind \texttt{EnvelopingBoundaryLeaseV50} Enforced by \texttt{col-kmsd} and \texttt{col-execd} (v3.6)}, label={lst:ch5-enveloping-lease}]
 #include <cstdint>
 #include <array>
 
@@ -492,3 +492,41 @@ static_assert(sizeof(EnvelopingBoundaryLeaseV50) == 200, "EnvelopingBoundaryLeas
 
 } // namespace collective::l5::envelope
 \end{lstlisting}
+
+\section{Cross-Border \texttt{v3.6} Covenants: \textit{Xenia}, \textit{Episteme}, \textit{Harborline}, and \textit{Peaceway}}
+\label{sec:ch5-v36-covenants}
+
+Above local Enveloping Nodes, \textbf{Version~3.6} binds external solidarity, scientific
+replication, medical relief, and conflict mediation across organic \textit{Politeia}
+($R_3$--$R_6$) boundaries via four closed-world SHACL Ricardian covenants:
+
+\begin{itemize}
+    \item \textbf{\textit{Xenia} Solidarity Guardrail (\texttt{shacl\_beta\_xenia\_v36}).}
+    Cross-basin aid never drains domestic subsistence below hard survival floors: local larder
+    reserves remain at least $90\,\mathrm{d}$ (\texttt{localSurvivalFloorLarderMinDays} $\ge 90$),
+    lifeline export requires minimum microgrid charge (\texttt{localLifelineExportMinSocBp} $\ge
+    3{,}000\,\mathrm{bp}$), shared aquifers preserve watershed weir minima
+    (\texttt{transboundaryWatershedWeirMinBp} $\ge 8{,}000\,\mathrm{bp}$), inter-node courier
+    service stays human-paced (\texttt{courierDutyCapMaxMinPerWeek} $\le 900\,\mathrm{min/wk}$),
+    and proprietary enclosure contraband is strictly barred
+    (\texttt{proprietaryCopyrightContrabandCount == 0}).
+    \item \textbf{\textit{Episteme} Open Inquiry Federation (\texttt{shacl\_iota\_episteme\_v36}).}
+    Joint validation studies require multi-node reproducibility
+    (\texttt{independentReplicationNodeCount} $\ge 3$), tight calibration alignment
+    (\texttt{metrologyCalibrationDriftMaxBp} $\le 50\,\mathrm{bp}$), open publication of negative
+    findings, timestamped defensive prior art against patent enclosure
+    (\texttt{patentEnclosureOfCommonsBanned == true}), FPIC/SisGen biopiracy shields, and
+    \texttt{BBS+} zero-knowledge selective disclosure.
+    \item \textbf{\textit{Harborline} Humanitarian Corridors (\texttt{shacl\_upsilon\_harborline\_v36}).}
+    Emergency logistics lanes expire deterministically within $72\,\mathrm{h}$
+    (\texttt{emergencyCorridorSunsetMaxSec} $\le 259{,}200\,\mathrm{s}$), maintain biological
+    cold-chain integrity between $275{,}150$ and $277{,}150\,\mathrm{mK}$ ($2.0$--$4.0^\circ\mathrm{C}$),
+    and verify medicinal purity (\texttt{pharmaAssayPurityMinBp} $\ge 9{,}950\,\mathrm{bp}$).
+    \item \textbf{\textit{Peaceway} Stabilizing Mediation (\texttt{shacl\_psi\_peaceway\_v36}).}
+    Transboundary dispute resolution preserves upstream ecological weirs
+    (\texttt{watershedWeirFloorPreservedMinBp} $\ge 8{,}000\,\mathrm{bp}$), bounds external Layer~7
+    banking concentration (\texttt{singleExternalBankMaxShareBp} $\le 3{,}300\,\mathrm{bp}$),
+    completes L7 carapace failover within $60\,\mathrm{s}$ (\texttt{carapaceFailoverMaxSec} $\le 60$),
+    and guarantees planetary lighthouse seedbed resilience
+    (\texttt{planetaryLighthouseSeedbedMinBp} $\ge 500\,\mathrm{bp}$).
+\end{itemize}

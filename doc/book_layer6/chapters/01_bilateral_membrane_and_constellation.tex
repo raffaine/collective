@@ -16,7 +16,7 @@ activities are funneled through one generalist dashboard, people must mentally t
 situated physical craft---cooking, farming, machining, caregiving, or deliberating---into the
 rigid schema of an engineering control panel \parencite{illich1973,costanzachock2020design}.
 
-To avoid that trap permanently, Version~3.2 opens with a foundational architectural analogy:
+To avoid that trap permanently, Version~3.6 (\textit{Zero-Float Closed-World Baseline}) opens with a foundational architectural analogy:
 
 \begin{quote}
 \textbf{The HTTP Protocol Analogy for Layer~6:} Just as HTTP is not ``one giant website to rule
@@ -242,7 +242,7 @@ governing the Layer~6 socket boundary and VLAN~30 session gate. All structures e
 \begin{lstlisting}[language=C++,caption={Layer 6 bilateral SEQPACKET wire header, VLAN 30 security configuration, and capability-scoped session token.},label={lst:ch1-l6-wire-abi}]
 struct alignas(8) L5L6SeqPacketHeader {
     uint32_t magic{0x434F4C36U};       // "COL6" Layer 6 frame discriminator (4B)
-    uint16_t protocol_version{0x0302}; // Ratified v3.2 wire ABI (2B)
+    uint16_t protocol_version{0x0306}; // Ratified v3.6 wire ABI (2B)
     uint16_t opcode{0};                // 0x05xx on l5_l6.sock; 0x06xx on l6_l7.sock (2B)
     uint64_t sender_hlc{0};            // Monotonic Hybrid Logical Clock (8B)
     uint64_t correlation_nonce{0};     // Request / upward-yield correlation ID (8B)
@@ -339,21 +339,25 @@ $\mathrm{Frame}_{F_a}$ applies a declarative W3C JSON-LD Frame $F_a$ \parencite{
 that shapes the flat triple graph into the exact hierarchical view tree $\mathcal{V}_a(t)$ needed
 by that application's user interface.
 
-\section{Thermodynamic Taxonomy of Core Application Lenses and Zero-Stat Liberation}
+\section{Thermodynamic Taxonomy of Core Lenses, the $17+$ Lens Constellation, and Zero-Stat Liberation}
 \label{sec:ch1-constellation}
 
-A critical insight of Version~3.2 (\textbf{Law~2 / \texttt{CCI-3}}) is that **perishable biological
+A critical insight of Version~3.6 (\textbf{Law~2 / \texttt{CCI-3}}) is that \textbf{perishable biological
 larder stocks, durable workshop tools, communal culinary batch production, software specification
-stewardship, and room-boundary lease arbitration follow distinct physical laws at Layers~1 and~2**.
+stewardship, and room-boundary lease arbitration follow distinct physical laws at Layers~1 and~2}.
 Grouping perishables and durable hand tools into a generic ``inventory UI''---or conflating
 household larder consumption (\textit{The Pantry}) with communal commissary production
 (\textit{The Bakery / Hearth})---obscures their underlying thermodynamics.
 
 Table~\ref{tab:ch1-thermodynamic-lenses} establishes the five canonical Layer~6 Application Lens
 families served by the local Layer~6 Semantic Daemon (\texttt{col-commonsd} +
-\texttt{col-gatewayd}), while Table~\ref{tab:ch1-constellation-catalog} maps the broader
-open-ended Constellation of specialized lenses and screenless modalities across all twenty-five
-Sovereign Scenarios.
+\texttt{col-gatewayd}), while Table~\ref{tab:ch1-constellation-catalog} and
+Table~\ref{tab:ch1-v36-extended-lenses} show how those anchors expand across the full \textbf{$17+$
+Application Lens Constellation} governed by \textbf{$20$ active closed-world \texttt{@vocab: null},
+\texttt{sh:closed: true} SHACL shapes} in \texttt{core/6\_intent/shacl/} across all twenty-five
+Sovereign Scenarios and twelve Biomes. With $17+$ specialized lenses active, hand-coding static screens
+per lens is unviable; declarative \texttt{<col-ontology-lens>} renderers synthesize compliant forms
+and Deterministic Read-Back cards directly from the signed closed-world SHACL shapes.
 
 \begin{table}[htbp]
 \centering
@@ -405,11 +409,50 @@ Paper / Voice / CLI Lenses & QR Travelers, Audio, POSIX CLI & Scoped per script 
 }
 \end{table}
 
+\begin{table}[htbp]
+\centering
+\caption{The \texttt{v3.6} $17+$ Application Lens Constellation Over Closed-World \texttt{@vocab: null} SHACL Shapes}
+\label{tab:ch1-v36-extended-lenses}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllp{5.0cm}@{}}
+\toprule
+\textbf{Family / Lens} & \textbf{Route Namespace} & \textbf{Anchor(s)} & \textbf{Closed-World SHACL Contract} & \textbf{Architectural Role \& Hard Invariants} \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Family A: Domestic Dignity, Physical Craft, Health \& Stratified Material Emancipation}} \\
+\midrule
+\textit{Waystation} & \texttt{/l6/tau/waystation} & \texttt{Tau}, \texttt{Epsilon}, \texttt{Pi} & \texttt{shacl\_tau\_waystation\_v35} & Onboarding \& clean Departure ($\ge 1{,}500\,\mathrm{bp}$ exit liquidity, $\le 48\,\mathrm{h}$ rollover, \texttt{0} raw immigration bytes persisted). \\
+\textit{Zeta} $R_0/R_1$ Access & \texttt{/l6/zeta/access} & \texttt{Zeta}, \texttt{Beta}, \texttt{Zero} & \texttt{shacl\_zeta\_r0\_r1\_access\_v36} & Brass latch = digital cut-off; fail-open L2 locks; optional 2-occupant anti-captivity; pathogen/toxin-only sanitation. \\
+\textit{Atrium} & \texttt{/l6/xi/atrium} & \texttt{Xi}, \texttt{Zeta} & \texttt{shacl\_xi\_atrium\_v36} & $4\text{--}6$ $1\text{--}2$-person $R_0$ suites with mandatory private balconies around shared $R_1$ + $\ge 2$ full baths. \\
+\textit{Circuitbench} & \texttt{/l6/alpha/circuitbench} & \texttt{Alpha}, \texttt{Zero}, \texttt{Mu} & \texttt{shacl\_alpha\_circuitbench\_v36} & Local PCB design, solder/reflow fume safety, salvaged board harvesting, zero-DRM hardware diagnostics. \\
+\textit{Powerbench} & \texttt{/l6/alpha/powerbench} & \texttt{Alpha}, \texttt{Beta}, \texttt{Theta} & \texttt{shacl\_alpha\_powerbench\_v36} & Heavy electrics: motor rewinding, transformers, switchgear, inverters \& electric drivetrains. \\
+\textit{Cellbench} & \texttt{/l6/alpha/cellbench} & \texttt{Alpha}, \texttt{Upsilon} & \texttt{shacl\_alpha\_cellbench\_v36} & Second-life $\mathrm{LiFePO}_4$/Na-ion pack grading, BMS validation, thermal-runaway containment \& lot lineage. \\
+\textit{Joy of Creating} & \texttt{/l6/lambda/joy-of-creating} & \texttt{Lambda}, \texttt{Tau} & \texttt{shacl\_lambda\_joy\_of\_creating\_v36} & Unscored, unsurveilled follow-along crafts + opt-in local WebMIDI feedback celebrating intentional divergence. \\
+\textit{Temenos} & \texttt{/l6/lambda/temenos} & \texttt{Lambda}, \texttt{Pi}, \texttt{Iota} & \texttt{shacl\_lambda\_temenos\_v36} & Inclusive spiritual/secular pluralism under three hard secular firebreaks (civic, science, social moralism). \\
+\textit{Lithos} & \texttt{/l6/zero/lithos} & \texttt{Zero}, \texttt{Alpha}, \texttt{Iota} & \texttt{shacl\_zero\_lithos\_v36} & Honest \texttt{SIL-0..3} silicon emancipation (salvage $\to$ $130\text{--}180\,\mathrm{nm}$ open-PDK $\to$ $28\text{--}65\,\mathrm{nm}$ foundries); hardware backdoor audit. \\
+\textit{Materia Medica} & \texttt{/l6/chi/materia-medica} & \texttt{Chi}, \texttt{Iota}, \texttt{Tau}, \texttt{Phi} & \texttt{shacl\_chi\_materia\_medica\_v36} & Honest \texttt{MED-0..3} health emancipation, \texttt{HPLC >= 9,950 bp} verification, hard \texttt{Chi}/\texttt{Tau}/\texttt{Phi} clinical privacy triad. \\
+\textit{Wellcraft} $\to$ \textit{Inner Eye} & \texttt{/l6/chi/wellcraft} & \texttt{Chi}, \texttt{Iota}, \texttt{Gamma}, \texttt{Tau} & \texttt{shacl\_chi\_wellcraft\_v36} & \textit{Iota} $N \ge 3$ literacy + blinded $k \ge 5$ nutrition + \textit{Lambda} movement; grounded base for \textit{Tau}'s read-only \textit{Inner Eye} (\texttt{0} L3--L5 write-back). \\
+\textit{Chembench} & \texttt{/l6/chi/chembench} & \texttt{Chi}, \texttt{Iota}, \texttt{Gamma}, \texttt{Mu}, \texttt{Nu} & \texttt{shacl\_chi\_iota\_chembench\_v36} & \texttt{CHEM-0..3} microreactors; dual-use/\texttt{PFAS}/\texttt{CS2} refusal; hard vessel quarantine; $\ge 9{,}000\,\mathrm{bp}$ solvent recovery, $0\,\mu\mathrm{g}$ effluent. \\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Family B: Macro $R_3$--$R_6$ Bioregional Federation \& Red-Team Continuity}} \\
+\midrule
+\textit{Xenia} & \texttt{/l6/beta/xenia} & \texttt{Beta}, \texttt{Epsilon}, \texttt{Rho} & \texttt{shacl\_beta\_xenia\_v36} & Cross-border mutual aid across all 5 arteries including data/IP confronting Layer~7 copyright law. \\
+\textit{Politeia} & \texttt{/l6/pi/politeia} & \texttt{Pi} & \texttt{shacl\_pi\_politeia\_v36} & Organic bottom-up governance: $R_3$ watershed, $R_4$ bioregion, $R_5$ geological corridors, $R_6$ sole pre-existing Planetary Commons. \\
+\textit{Techne} & \texttt{/l6/pi/techne} & \texttt{Pi}, \texttt{Epsilon} & \texttt{shacl\_pi\_techne\_v36} & Fluid guild lifetimes near foundation + mandatory \textit{Epsilon} L7 labor, union \& statutory licensure triage. \\
+\textit{Episteme} & \texttt{/l6/iota/episteme} & \texttt{Iota}, \texttt{Kappa} & \texttt{shacl\_iota\_episteme\_v36} & $N \ge 3$ cross-border replication, \texttt{Prior Art} timestamps, \texttt{BIOME-12} \texttt{FPIC}/\texttt{SISGEN} lock, portable \textit{Guildmark}. \\
+\textit{Harborline} & \texttt{/l6/upsilon/harborline} & \texttt{Upsilon}, \texttt{Chi} & \texttt{shacl\_upsilon\_harborline\_v36} & Cross-border disaster relief and clinical surge corridors (evacuation handoffs, blood/cold-chain routing). \\
+\textit{Peaceway} & \texttt{/l6/psi/peaceway} & \texttt{Psi}, \texttt{Rho}, \texttt{Omega} & \texttt{shacl\_psi\_peaceway\_v36} & Inter-node mediation, non-blockade peaceful fission, \textit{Rho} zero-contagion shielding \& \textit{Omega} lighthouse continuity. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
 \subsection{Zero-Stat Liberation vs.\ the Panoptic Layer 7 Attention Economy}
 \label{subsec:ch1-zero-stat-liberation}
 
 Why does separating \textit{The Pantry}, \textit{The Workshop}, \textit{The Bakery}, \textit{Scenario
-Zero}, and \textit{The Enveloping Node} matter so deeply for human freedom? In the legacy Layer~7
+Zero}, \textit{The Enveloping Node}, and the full $17+$ Lens Constellation matter so deeply for
+human freedom? In the legacy Layer~7
 attention economy, applications are optimized to capture and monetize human dwell time
 \parencite{zuboff2019,gray2018darkpatterns}: users are bombarded with artificial urgency (``Confirm
 your pickup in 2 hours!''), gamified dopamine loops (``Earn 500 Baker XP to unlock Tier~2 Oven
@@ -422,10 +465,10 @@ In \textit{The Architecture of Boundless Time}, Layer~6 enforces the exact oppos
           guild upgrades a scavenged Layer~7 commercial oven or CNC mill (Stage~I) via a
           Right-to-Repair Hybrid Retrofit kit (Stage~II) or fabricates a Native Open-Spec machine
           (Stage~III), the machine does not acquire a fictional ``$+25\%$ cooking speed'' stat
-          multiplier. Instead, its real physical penalties vanish: parasitic Layer~2 shim watt
-          drain drops to zero, Layer~7 fiat spare-part tribute drops to zero, and unannounced blind
-          mid-batch breakdowns are replaced by quiet, predictable 5-minute metric part swaps
-          scheduled automatically by Layer~4.
+          multiplier. Instead, its real physical penalties vanish: continuous external non-invasive
+          Layer~2 shim tare drain drops to zero, Layer~7 fiat spare-part tribute drops to zero, and
+          unannounced blind mid-batch breakdowns are replaced by quiet, predictable 5-minute metric
+          part swaps scheduled automatically by Layer~4.
     \item \textbf{The 30-Second Liberation Target:} A successful Layer~6 Application Lens is
           measured by how \emph{little} time a steward spends staring at it. Whether tapping an NFC
           tiffin carrier at \textit{The Bakery}, glancing at an Arrhenius TTL bar in \textit{The
@@ -437,8 +480,8 @@ In \textit{The Architecture of Boundless Time}, Layer~6 enforces the exact oppos
 \subsection{The Five-Part Layer~6 Application Lens Developer Contract}
 \label{subsec:ch1-developer-contract}
 
-How does a developer build a new Application Lens---say, a *Beekeeping Apiary Fieldbook* or a
-*Ceramic Kiln Firing Monitor*---so that it plugs seamlessly into any Collective node? Every
+How does a developer build a new Application Lens---say, a \textit{Beekeeping Apiary Fieldbook} or a
+\textit{Ceramic Kiln Firing Monitor}---so that it plugs seamlessly into any Collective node? Every
 Layer~6 application implements a concise, language-agnostic \textbf{Five-Part Lens Developer Contract}:
 
 \begin{enumerate}
@@ -461,9 +504,12 @@ Layer~6 application implements a concise, language-agnostic \textbf{Five-Part Le
           cursors---never polling full node snapshots in a timer loop.
     \item \textbf{Generate Input Controls Declaratively from \texttt{SHACL} Shapes with Edge SI Localization:}
           Rather than hardcoding validation rules in client JavaScript, query
-          \texttt{GET /api/v1/l6/shacl/<intent\_type>} for any target intent class in
-          \texttt{core/6\_intent/}. Bind UI controls directly to \texttt{sh:minInclusive} and
-          \texttt{sh:maxInclusive} while invoking the deterministic \textbf{Edge SI Localization
+          \texttt{GET /api/v1/l6/shacl/<intent\_type>} for any target closed-world shape in
+          \texttt{core/6\_intent/shacl/} (or mount the declarative \texttt{<col-ontology-lens>}
+          Custom Element to synthesize the form directly from the fetched \texttt{shacl\_*\_v36.jsonld} /
+          \texttt{v35} / \texttt{v50} graph). Bind UI controls strictly to \texttt{sh:minInclusive} and
+          \texttt{sh:maxInclusive} under \texttt{@vocab: null} and \texttt{sh:closed: true}
+          while invoking the deterministic \textbf{Edge SI Localization
           Functor} ($\mathcal{U}_{\mathrm{loc}} \leftrightarrow \mathrm{SI}_{\mathrm{fixed}}$,
           Chapter~\ref{ch:semantic-foundation}) so stewards can input familiar craft idioms
           (\texttt{cups}, hydration~$\%$, \texttt{in}, $^\circ\mathrm{F}/^\circ\mathrm{C}$,

@@ -93,7 +93,7 @@ Whenever a physical room's mechanical \textbf{Unmediated Space Latch} is thrown 
 
 When stewards \textit{do} use graphical Constellation apps, those interfaces must honor universal human ergonomics rather than dense ``cyberpunk'' micro-text. As our Specialist Council documents in Chapter~\ref{ch:oasis-council-l6}, the early bootstrap stylesheet inherited dense diagnostic-HUD habits---hardcoding $8.5\text{--}9.5\,\mathrm{px}$ font sizes, $< 24\,\mathrm{px}$ buttons, suppressed \texttt{:focus} outlines, and muted slate-on-navy text with $\approx 5.6:1$ contrast.
 
-Version~3.1 mandates \textbf{W3C WCAG~2.2 Level~AAA} compliance \parencite{w3c2023wcag} across every production Constellation design-token sheet:
+Version~3.6 mandates \textbf{W3C WCAG~2.2 Level~AAA} compliance \parencite{w3c2023wcag} across every production Constellation design-token sheet:
 \begin{enumerate}
     \item \textbf{Relative Luminance Contrast $\ge 7.0 : 1$:} For linearized sRGB channel luminances $L = 0.2126 R_{\mathrm{lin}} + 0.7152 G_{\mathrm{lin}} + 0.0722 B_{\mathrm{lin}}$, foreground-to-background contrast ratio on all body and numeric telemetry text MUST satisfy:
     \begin{equation}
@@ -104,7 +104,7 @@ Version~3.1 mandates \textbf{W3C WCAG~2.2 Level~AAA} compliance \parencite{w3c20
     \item \textbf{Keyboard Focus, Roving ARIA, and Linear Prose BPMN Equivalents:} Every interactive element renders a high-contrast $3\,\mathrm{px}$ \texttt{:focus-visible} ring; tablist widgets implement WAI-ARIA \texttt{role="tablist"}, \texttt{aria-selected}, \texttt{aria-controls}, and roving arrow-key \texttt{tabindex}; \texttt{prefers-reduced-motion: reduce} disables all transitions; and \textbf{every visual BPMN state graph generates a synchronized, screen-reader-navigable linear prose walkthrough} so blind stewards hold $100\%$ parity in auditing Layer~4 workflows.
 \end{enumerate}
 
-\begin{lstlisting}[caption={Ratified v3.1 WCAG 2.2 AAA and E-Ink / Print adaptive design tokens replacing sub-10px HUD styles.}]
+\begin{lstlisting}[caption={Ratified v3.6 WCAG 2.2 AAA and E-Ink / Print adaptive design tokens replacing sub-10px HUD styles.}]
 :root {
   /* WCAG 2.2 AAA Dark Calm Palette: #f8fafc on #090d16 => Contrast 17.8 : 1 */
   --col-bg-surface: #090d16;
@@ -137,6 +137,16 @@ Version~3.1 mandates \textbf{W3C WCAG~2.2 Level~AAA} compliance \parencite{w3c20
 \subsection{Community Dialect Lexicons and the Zero-ID Municipal Neighbor Portal}
 
 Accessibility extends beyond visual contrast to linguistic and civic inclusion. Every SHACL label and Deterministic Read-Back template in \texttt{col-commonsd} resolves through community-governed multilingual resource bundles (\texttt{@language} tags in JSON-LD), supporting regional immigrant languages, plain-language cognitive-accessibility phrasing, and indigenous oral-tradition audio bindings ratified by local speakers. Finally, for surrounding neighbours who are not members of the Web of Trust, \texttt{col-gatewayd} serves an open, zero-cookie, zero-DID \textbf{Municipal Neighbor Portal} on a walk-up E-Ink/web endpoint, enabling anyone on the block to inspect public watershed/acoustic telemetry, reserve community rooms (Scenario~\texttt{Epsilon}), locate storm warming refuges (Scenario~\texttt{Upsilon}), or file neighbour petitions without ever creating an account.
+
+\subsection{Shop, Lab, and Sanctuary Display Patterns: Bench Workbenches, \textit{Chembench} Quarantine, and \textit{Temenos} Firebreaks}
+\label{subsec:ch6-bench-chembench-temenos}
+
+The thermodynamic display rules above directly shape the specialized v3.6 Constellation hardware surfaces:
+\begin{itemize}
+    \item \textbf{Foundry \& Power Benches (\textit{Circuitbench}, \textit{Powerbench}, \textit{Cellbench}):} Shop-floor slates enforce high-contrast monochrome E-Ink or dimmed OLED palettes with $\ge 64 \times 64\,\mathrm{CSS\,px}$ insulated-glove targets, displaying live fixed-point \texttt{mV}, \texttt{mW}, \texttt{mK}, and harmonic telemetry alongside tactile hardware Emergency-Stop / LOTO interlock state.
+    \item \textbf{\textit{Chembench} Vessel Quarantine Signage (\texttt{shacl\_chi\_iota\_chembench\_v36.jsonld}):} Reaction vessel terminals pair passive NFC vessel tags with bistable E-Ink batch placards so hazardous \texttt{mpH} excursions or thermal-runaway interlocks remain unmistakably legible on the hood glass even during a grid blackout.
+    \item \textbf{\textit{Temenos} Secular Festival Firebreaks (\texttt{shacl\_lambda\_temenos\_v36.jsonld}):} Cultural gathering lenses display public acoustic decibel envelopes (\texttt{cB}) and walk-up accessibility maps while binding directly to the room's physical Unmediated Space Latch so festive or ceremonial sanctuaries stay free of ambient recording.
+\end{itemize}
 
 \begin{figure}[htbp]
 \centering

@@ -31,7 +31,7 @@ and \textbf{Scenario~Pi} (\textit{Polycentric Guilds, Work-Bee Swarms, and ZK Gr
     \node[anchor=north west, font=\scriptsize\bfseries] at ($(l4.north west)+(0.15,-0.12)$) {Layer 4 (\texttt{col-execd} / \texttt{l4\_l5.sock}): Federated VLANs, Oasis Twin Calibration, Rigging \& Work-Bees};
 
     \node[outbox, anchor=north west] (feps) at ($(l4.north west)+(0.25,-0.58)$) {\texttt{802.1Q} VLAN + $\ge 8000\,\mathrm{bp}$\\Server Heat to \texttt{Zeta}};
-    \node[outbox, right=0.28cm of feps] (fiota) {Oasis \texttt{L1b} Physics Patch\\\texttt{DPL v1} Prior-Art Diode};
+    \node[outbox, right=0.28cm of feps] (fiota) {Oasis \texttt{SimL2} Physics Patch\\\texttt{DPL v1} Prior-Art Diode};
     \node[outbox, right=0.28cm of fiota] (flamb) {Scalar \texttt{cB} Logs ($0$ Audio)\\$0$ Art NFTs Minted};
     \node[outbox, right=0.28cm of flamb] (fpi) {BPVP \texttt{0x0504} Guild FIB\\$\ge 7000\,\mathrm{bp}$ Reciprocity};
 
@@ -72,6 +72,12 @@ docked node (\texttt{vsm\_command\_over\_docked} $= 0$), and external L7 intake 
 \texttt{cluster\_fiat\_earned\_cents} $\ge$ \texttt{cluster\_fiat\_target\_cents}.
 \end{invariant}
 
+\paragraph{\textit{Techne} L7 Worker Triage and Wage-to-Standing Isolation (\texttt{shacl\_pi\_techne\_v36}).}
+External Layer~7 payroll and statutory labor triage remain strictly fenced behind the \textit{Epsilon}
+shell: Layer~5 retains zero worker PII (\texttt{l7WorkerPiiIsolatedInEpsilonShellBytes == 0}), and
+paid Layer~7 contracts can never purchase internal governance standing under
+\texttt{l7PayrollNeverInflatesInternalReputation}.
+
 \begin{lstlisting}[language=C++, caption={Scenario Epsilon Shared Carapace Docking and $\Phi_{\mathrm{cluster}}$ Gate (\texttt{col-kmsd})}, label={lst:wavee-epsilon-gate}]
 #include <cstdint>
 
@@ -109,13 +115,13 @@ $\Phi_{\mathrm{cluster}}$ envelopes to \texttt{col-execd} over \texttt{l4\_l5.so
 Scenario~Iota replaces paywalled journals, tuition debt, and publication bias with decommodified
 inquiry ($\mathtt{tuition\_charged\_cents} \equiv 0$, zero student surveillance, zero bell-curve
 grading) and a cryptographic \textbf{Topological Anti-Sybil Replication Gate} governing updates to Oasis
-(\texttt{Layer 1b}) simulation coefficients \parencite{douceur2002sybil,grieves2014digital}.
+(\texttt{L1 + SimL2}) simulation coefficients \parencite{douceur2002sybil,grieves2014digital}.
 
 \subsection{Three-Node Anti-Sybil Replication, Null-Result Parity, and Indigenous Refusal}
 
 No single node---nor a colluding local cluster---can inject falsified crop yields, battery curves,
-or pharmacological constants into the federation's Oasis \texttt{L1b} physics engine. Updating a
-canonical \texttt{L1b} empirical coefficient requires signed experimental bundles from \textbf{$\ge 3$
+or pharmacological constants into the federation's Oasis \texttt{L1 + SimL2} physics engine. Updating a
+canonical \texttt{SimL2} empirical coefficient requires signed experimental bundles from \textbf{$\ge 3$
 topologically distinct Autonomous Nodes} across $R_3\text{--}R_5$ with independent \texttt{ATECC608A}
 hardware roots, instrument calibration drift $\le 50\,\mathrm{bp}$ ($0.50\%$), and combined
 statistical significance $p < 100\,\mathrm{bp}$ ($1.00\%$). Well-controlled null and negative
@@ -123,12 +129,12 @@ replications earn \textbf{$10{,}000\,\mathrm{bp}$ ($100\%$) standing parity} wit
 published findings enter the \texttt{DPL v1} defensive prior-art commons, and indigenous ecological
 knowledge remains protected under the \texttt{Protocol of Refusal} \parencite{kimmerer2013}.
 
-\begin{theorem}[Anti-Sybil Epistemic Integrity of Oasis \texttt{L1b} Physics Updates]
+\begin{theorem}[Anti-Sybil Epistemic Integrity of Oasis \texttt{L1 + SimL2} Physics Updates]
 \label{thm:wavee-iota-replication}
 Under Scenario~Iota's replication gate requiring $m \ge 3$ vertex-disjoint $R_3\text{--}R_5$
 hardware-attested nodes with calibration drift $\le 50\,\mathrm{bp}$, no adversary controlling fewer
 than three independent physical node enclaves across distinct watershed vouch cuts can alter any
-federated Oasis \texttt{L1b} physical parameter.
+federated Oasis \texttt{L1 + SimL2} physical parameter.
 \end{theorem}
 \begin{proof}
 Each replication bundle carries an \texttt{ATECC608A}-bound \texttt{FROST} council signature whose
@@ -137,6 +143,15 @@ By Menger's theorem \parencite{ford1956maximal}, forging $m \ge 3$ vertex-disjoi
 requires compromising at least three physically separate node enclaves across independent trust cuts;
 with $\le 2$ compromised nodes, \texttt{independent\_r3\_r5\_nodes < 3} rejects the patch deterministically.
 \end{proof}
+
+\paragraph{\textit{Episteme} Open-Science Closure and Biopiracy Shield (\texttt{shacl\_iota\_episteme\_v36}).}
+In v3.6, the \textit{Episteme} ledger (\texttt{/l6/iota/episteme}) codifies six closed-world
+invariants: \texttt{independentReplicationNodeCount} $\ge 3$, calibration drift bounded at
+\texttt{metrologyCalibrationDriftMaxBp} $\le 50\,\mathrm{bp}$, mandatory open publication of null
+outcomes (\texttt{negativeResultsPublishedOpenly == true}), timestamped defensive prior art against
+enclosure (\texttt{patentEnclosureOfCommonsBanned == true}), verified FPIC/SisGen anti-biopiracy
+locks (\texttt{fpicAndSisgenBiopiracyShieldVerified == true}), and \texttt{BBS+} zero-knowledge
+credential selective disclosure.
 
 \begin{lstlisting}[language=C++, caption={Scenario Iota Topological Anti-Sybil Replication and Null-Result Gate (\texttt{col-kmsd})}, label={lst:wavee-iota-gate}]
 #include <cstdint>
@@ -195,6 +210,13 @@ to all stage microphones and cameras while perimeter monitors log only scalar ce
 and $\mathcal{R}_{\mathrm{culture}} \le 800\,\mathrm{bp}$.
 \end{invariant}
 
+\paragraph{\textit{Temenos} Three Hard Secular Firebreaks (\texttt{shacl\_lambda\_temenos\_v36}).}
+Protecting sacred vigils and cultural diversity without confessional capture, \textit{Temenos}
+locks three civic boundaries: zero denominational or creed registries retained
+(\texttt{creedRegistryRetainedBytes == 0}), zero religious weight in Layer~5 voting
+(\texttt{creedCivicGovernanceWeightBp == 0}), and a shared-space anti-monopoly ceiling of
+$\le 2{,}000\,\mathrm{bp}$ (\texttt{singleCreedSharedSpaceMaxBp} $\le 2{,}000$) across common halls.
+
 \begin{lstlisting}[language=C++, caption={Scenario Lambda Acoustic Curfew, Rigging Cap, and Vigil Refusal Gate (\texttt{col-kmsd})}, label={lst:wavee-lambda-gate}]
 #include <cstdint>
 
@@ -248,6 +270,16 @@ $\mathtt{current\_hlc} < \mathtt{swarm\_ttl\_hlc}$ prior to issuing capabilities
 timestamps advance monotonically \parencite{kulkarni2014logical}, once $\mathtt{current\_hlc} \ge \mathtt{swarm\_ttl\_hlc}$,
 all subsequent capability evaluations return \texttt{false} identically with zero manual revocation delay.
 \end{proof}
+
+\paragraph{\textit{Politeia} Organic Federation and \textit{Techne} Charter Fluidity.}
+At guild confederation scale, \textit{Politeia} (\texttt{shacl\_pi\_politeia\_v36}) anchors
+$R_3$--$R_6$ delegation on watershed, bioregion, and continental topology terminating in $R_6$ as
+the sole pre-existing Planetary Commons, capping mandate length (\texttt{delegateTermMaxDays}
+$\in [1, 180]$), single-cluster share (\texttt{singleClusterMaxShareBp} $\in [1, 1500]\,\mathrm{bp}$),
+and $R_0$ ballot PII leakage (\texttt{crossBorderBallotR0PiiBytes == 0}). In parallel,
+\textit{Techne} (\texttt{shacl\_pi\_techne\_v36}) bounds founding charter duration to $\le 730$ days
+via \texttt{foundationGuildMaxCharterHorizonDays} so founders never ossify control over
+succeeding apprentices.
 
 \begin{lstlisting}[language=C++, caption={Scenario Pi Task-Swarm TTL Dissolution and Reciprocity Gate (\texttt{col-kmsd})}, label={lst:wavee-pi-gate}]
 #include <cstdint>
@@ -303,7 +335,7 @@ cooperative building wrapped by a domain-blind \textbf{Room/Building Enveloping 
 \textbf{Scenario} & \textbf{Stage 1A (Suburban Seed)} & \textbf{Stage 1B (Neighborhood Mesh)} & \textbf{Stage 2 (Cooperative Hub)} & \textbf{Stage 3 (CLT Sovereign Campus)} \\
 \midrule
 \texttt{Epsilon} (Cowork) & $N_s=1$ studio VLAN + heat reuse & Docked UUNAA/Sub-T peer treaty & Building Enveloping Node + $\Phi_{\mathrm{cluster}}$ & Multi-node carapace ($0$ VSM bossing) \\
-\texttt{Iota} (Science) & Open lab notebook; $0$ tuition & Calibrated soil/HPTLC bench ($\le 50\,\mathrm{bp}$) & $\ge 3$-node \texttt{L1b} replication + null parity & Bioregional research mesh + \texttt{DPL v1} \\
+\texttt{Iota} (Science) & Open lab notebook; $0$ tuition & Calibrated soil/HPTLC bench ($\le 50\,\mathrm{bp}$) & $\ge 3$-node \texttt{SimL2} replication + null parity & Bioregional research mesh + \texttt{DPL v1} \\
 \texttt{Lambda} (Culture) & Living-room acoustic circle ($\le 450\,\mathrm{cB}$) & Porch festival + scalar \texttt{cB} monitor & 1p1v Cultural Fellowships ($0$ NFTs) & Amphitheater + physical vigil relay cutoff \\
 \texttt{Pi} (Guilds) & Weekend neighbor work-bee TTL & $R_1/R_2$ craft guild check-ride sharing & 3-axis Ostrom matrix + Anti-Siphon gate & ZK Homomorphic Growth Beacons ($R_3\text{--}R_5$) \\
 \bottomrule
@@ -313,7 +345,7 @@ cooperative building wrapped by a domain-blind \textbf{Room/Building Enveloping 
 
 \begin{table}[htbp]
 \centering
-\caption{Wave E v3.2 Constitutional Kernel Parameters: $(N_s, B=1, R_i(t), \tau_{1/2})$, Enveloping Node Leases, and Two-Speed Jurisprudence}
+\caption{Wave E v3.6 Constitutional Kernel Parameters: $(N_s, B=1, R_i(t), \tau_{1/2})$, Enveloping Node Leases, and Two-Speed Jurisprudence}
 \label{tab:wavee-v32-jurisprudence}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -322,7 +354,7 @@ cooperative building wrapped by a domain-blind \textbf{Room/Building Enveloping 
 \textbf{Scenario} & \textbf{Voice $(N_s, B, R_i, \tau_{1/2})$} & \textbf{Enveloping Boundary Lease} & \textbf{Fast-Path Hazard Preemption} & \textbf{Slow-Path Semantic Diff Precedent} \\
 \midrule
 \texttt{Epsilon} (Cowork) & $N_{\mathrm{envelope}}$ co-located members ($V_i=1+R_i$, $\tau_{1/2}=180\mathrm{d}$); $0$ VSM over child & Open floor $\le 550\,\mathrm{cB}$, \texttt{802.1Q} VLAN, $\ge 8000\,\mathrm{bp}$ server heat to \texttt{Zeta}, TTL $8\mathrm{h}$ & $\Phi_{\mathrm{cluster}}$ reaching $100\%$ offset or $>550\,\mathrm{cB}$ for $>180\,\mathrm{s}$ triggers immediate booth redirect & Diurnal partition contention between Woodshop ($850\,\mathrm{cB}$) \& Cowork $\to$ L6 Diff compiles 08:00--20:00 schedule \\
-\texttt{Iota} (Science) & $N_s$ lab stewards ($V_i=1+R_i$, $\tau_{1/2}=365\mathrm{d}$); $100\%$ null-result parity & Cleanroom/optical lab vibration \& EMI envelope, $\le 1{,}500{,}000\,\mathrm{mW}$, \texttt{No-Transit} mm & Calibration drift $>50\,\mathrm{bp}$ or fume-hood airflow drop locks out reagent synthesis in $<10\,\mathrm{ms}$ & Cross-watershed \texttt{L1b} physics coefficient divergence $\to$ L6 Diff ratifies $\ge 3$-node replication protocol \\
+\texttt{Iota} (Science) & $N_s$ lab stewards ($V_i=1+R_i$, $\tau_{1/2}=365\mathrm{d}$); $100\%$ null-result parity & Cleanroom/optical lab vibration \& EMI envelope, $\le 1{,}500{,}000\,\mathrm{mW}$, \texttt{No-Transit} mm & Calibration drift $>50\,\mathrm{bp}$ or fume-hood airflow drop locks out reagent synthesis in $<10\,\mathrm{ms}$ & Cross-watershed \texttt{SimL2} physics coefficient divergence $\to$ L6 Diff ratifies $\ge 3$-node replication protocol \\
 \texttt{Lambda} (Culture) & $N_s=1$ luthier or $N_s$ studio ($B=10{,}000\,\mathrm{bp}$, $\mathcal{R}_{\mathrm{culture}}\le 800\,\mathrm{bp}$) & Tier~\texttt{200} quiet lease: $\le 450\,\mathrm{cB}$ night, $\le 650\,\mathrm{cB}$ dBC wildlife, TTL $3\mathrm{h}$ & Burst-pipe wet-vac (\texttt{HAZARD\_CLASS\_WATER\_INGRESS}, $820\,\mathrm{cB}$, Tier~\texttt{950}) preempts studio quiet lease & Studio challenges single-sensor trip $\to$ L6 Diff compiles dual-sensor check + $+120\,\mathrm{min}$ priority compensation \\
 \texttt{Pi} (Guilds) & $N_s$ guild members ($V_i=1+R_i$, $N_s > R_{\max}+2$); swarm TTL $\to 0$ & Imported host-room \texttt{EnvelopingBoundaryLeaseV50} ($\le 550\,\mathrm{cB}$, $\le 1.5\,\mathrm{kW}$, TTL $\le \mathtt{swarm\_ttl}$) & \texttt{current\_hlc >= swarm\_ttl\_hlc} or Anti-Siphon flag collapses swarm authority to \texttt{ZERO\_AUTHORITY} & \texttt{BEACON\_GRAVITY\_WELL} ($\ge 18\,\mathrm{GJ/mo}$ 3-hop haul) $\to$ L6 Diff charters local $R_1/R_2$ kiln clone \\
 \bottomrule

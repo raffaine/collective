@@ -79,7 +79,7 @@ L6 & \texttt{col-commonsd} / \texttt{gatewayd} & \texttt{l5\_l6.sock} (\texttt{S
 L4 & \texttt{col-execd} (Orchestrator) & \texttt{l4\_l5.sock} (\texttt{SEQPACKET}) & \texttt{SO\_PEERCRED} UID == \texttt{uid\_col\_execd}; DID-blind \\
 L3 & \texttt{col-storaged} (CRDT Ledger) & \textit{Forbidden} (0 DB handles) & Zero shared RocksDB/SQLCipher foreign keys \\
 L2 & \texttt{col-telemetryd} / \texttt{meshd} & \textit{Forbidden} (0 radio sockets) & Mesh packets traverse $\mathrm{L5}\leftrightarrow\mathrm{L4}\leftrightarrow\mathrm{L3}\leftrightarrow\mathrm{L2}$ \\
-L1 / 1b & Physical Biome \& Oasis Twin & \textit{Forbidden} (Read-only SHM) & \texttt{QUALITY\_SIMULATED = 0x01} airgap isolation \\
+L1 + SimL2 & Physical Biome \& Oasis Twin & \textit{Forbidden} (Read-only SHM) & \texttt{QUALITY\_SIMULATED = 0x01} airgap isolation \\
 \bottomrule
 \end{tabular}%
 }
@@ -96,7 +96,7 @@ inject a human ballot. Opcodes \texttt{0x0500..0x05FF} are valid solely on
 
 \begin{table}[htbp]
 \centering
-\caption{Canonical Ratified v3.1 Wire Opcodes Across \texttt{l4\_l5.sock} and \texttt{l5\_l6.sock}}
+\caption{Canonical Ratified v3.6 Wire Opcodes Across \texttt{l4\_l5.sock} and \texttt{l5\_l6.sock}}
 \label{tab:ch1-l5-opcodes}
 \footnotesize
 \resizebox{\textwidth}{!}{%
@@ -155,7 +155,7 @@ enum class KmsSocketPort : uint8_t {
 
 struct alignas(8) L5SeqPacketHeader {
     uint32_t magic{0x434F4C35U};       // "COL5" governance wire magic (4B)
-    uint16_t protocol_version{0x0301U};// Ratified v3.1 wire ABI (2B)
+    uint16_t protocol_version{0x0301U};// Wire ABI 0x0301 under v3.6 baseline (2B)
     uint16_t opcode{0};                // 0x0500..0x05FF or 0x0600..0x06FF (2B)
     uint64_t sender_hlc{0};            // Monotonic Hybrid Logical Clock (8B)
     uint64_t correlation_id{0};        // Yield / docket / intent nonce (8B)
@@ -365,7 +365,7 @@ Cybernetic Meta-Recursion} coupled to Stafford Beer's \textbf{Viable System Mode
     arr/.style={-{Stealth[length=2.3mm]}, thick}
 ]
     \node[vsmbox, fill=cyan!10] (s5) {\textbf{VSM System 5: \texttt{col-kmsd} (Layer 5)}\\ Constitutional Identity, Floors ($F_{\mathrm{eco}}, B_{\mathrm{baseline}}$) \& Treaties};
-    \node[vsmbox, fill=blue!7, below left=1.0cm and -1.8cm of s5] (s4) {\textbf{VSM System 4: Layer 6 + Oasis \texttt{L1b}}\\ ``Outside-and-Then'' Ecological Foresight\\ \& 10,000-Tick Canary Simulation};
+    \node[vsmbox, fill=blue!7, below left=1.0cm and -1.8cm of s5] (s4) {\textbf{VSM System 4: Layer 6 + Oasis \texttt{L1 + SimL2}}\\ ``Outside-and-Then'' Ecological Foresight\\ \& 10,000-Tick Canary Simulation};
     \node[vsmbox, fill=green!8, below right=1.0cm and -1.8cm of s5] (s3) {\textbf{VSM System 3 \& 2: \texttt{col-execd} (Layer 4)}\\ ``Inside-and-Now'' 10 Hz BPMN Stability\\ \& Ordered Resource Lease Damping};
     \node[vsmbox, fill=gray!12, below=2.35cm of s5] (s1) {\textbf{VSM System 1: Layers 1--3 Stations}\\ Garden Beds, Hearths, Solar, Workshops \& Care Pods};
     \node[side, fill=amber!10, fill=orange!8, right=0.9cm of s5] (s3star) {\textbf{VSM System $3^*$ Audit}\\ Zero-Knowledge \texttt{BBS+},\\ \texttt{ATECC608A} PoTW \& SMT};
@@ -386,7 +386,7 @@ Cybernetic Meta-Recursion} coupled to Stafford Beer's \textbf{Viable System Mode
 Within Beer's VSM at \textbf{Recursion Level~$N$} (a single Sovereign Node), every viable organism
 experiences a permanent creative tension between \textbf{System~3} (\texttt{col-execd} optimizing
 present ``inside-and-now'' homeostasis across active workflows) and \textbf{System~4} (Layer~6 and
-Oasis \texttt{Layer 1b} exploring future ``outside-and-then'' adaptations, weather shifts, and
+Oasis \texttt{L1 + SimL2} exploring future ``outside-and-then'' adaptations, weather shifts, and
 new blueprints). Left unchecked, System~3 freezes into brittle conservatism while System~4
 chases destabilizing experiments. \textbf{System~5 (\texttt{col-kmsd})} closes this homeostat by
 supplying constitutional identity: enforcing inviolable ecological and dignity floors while
@@ -432,7 +432,7 @@ counter-signed Ricardian treaties (\texttt{Treaty\_CID}) and inviolable constitu
 \section{Why Pure Meritocracy ($B=0$) Fails in Mature Commons: The Dormant-Node Single-Maintainer Hijack}
 \label{sec:ch1-dormant-hijack}
 
-A foundational insight of the v3.2 Horizon synthesis (\textit{Architecture of Boundless Time},
+A foundational insight of the v3.6 Zero-Float Closed-World synthesis (\textit{Architecture of Boundless Time},
 Dialogues~\texttt{D2}, \texttt{D3}, and \texttt{D8}) concerns what happens to a cybernetic
 governance node \textit{after} its engineering succeeds. Under Layer~7 venture capitalism,
 software and workshop protocols are never permitted to be finished because recurring rent
@@ -527,6 +527,30 @@ and $\Delta R_{\mathrm{attacker}} = 0.5$ ($5{,}000\,\mathrm{bp}$), $S_{\mathrm{a
 merit-weighted active engineering during high-churn development to one-member-one-vote civic
 custody during Dormant Equilibrium without a manual mode switch.
 \end{proof}
+
+\section{Closed-World \texttt{@vocab: null} Policy Compilation and Strict L5/L6/L7 Separation}
+\label{sec:ch1-closed-world-shacl}
+
+To eliminate unvalidated JSON-LD extension keys, floating-point drift, and implicit semantic
+negotiation across autonomous daemons, \textbf{Version~3.6} freezes all normative Layer~5--6
+constitutional graphs under closed-world \texttt{@vocab: null} SHACL shapes (spanning \textbf{20
+ratified policy graphs} verified across \textbf{98/98 deterministic tests}). This compilation
+discipline rests on two structural firebreaks:
+
+\begin{enumerate}
+    \item \textbf{Five-Level Grounded Semantic Ladder and the Hard Red Line.} Semantics flow
+    strictly upward without autonomous runtime ontological inference: (L1)~fixed-width ABI binary
+    frames on \texttt{l4\_l5.sock} and \texttt{l5\_l6.sock}; (L2)~closed-world \texttt{@vocab: null}
+    SHACL shapes rejecting any undeclared term; (L3)~integer basis-point (\texttt{bp}) and SI
+    unit evaluators; (L4)~explicit length-prefixed \texttt{Treaty\_CID} bilateral digests; and
+    (L5)~human bicameral ratification. Three \textbf{Hard Red Lines} are constitutionally
+    prohibited at runtime: \textbf{zero OWL~DL reasoners}, \textbf{zero universal ontology or
+    \texttt{owl:sameAs} merges}, and \textbf{zero live autonomous ontology negotiation}.
+    \item \textbf{Strict L5/L6/L7 Separation.} Layer~5 (\texttt{col-kmsd}) holds sovereign
+    custody, trust rings, and exit rights; Layer~6 performs foresight and ecological synthesis
+    without mutating custody keys; and every legacy municipal, banking, tax, and external labor
+    interface is isolated behind a one-way translation carapace inside \textbf{Layer~7}.
+\end{enumerate}
 
 With the bilateral socket membrane sealed, the SQLCipher vault isolated, VSM System~5 bounded at
 Recursion Level~$N$, and Dormant-Node Hijack mathematically closed via $V_i(t) = 1 + R_i(t)$, we

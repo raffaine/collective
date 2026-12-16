@@ -433,7 +433,7 @@ How does a Twin Fracture feel to the steward when their cargo e-trike rolls back
 \section{Zero-Surveillance Local Need Capture, Spontaneous Weekend Detours, and the Dual-Loop Bakery ($N_s$ vs.\ $N_p$)}
 \label{sec:zero-surveillance-need-capture}
 
-A fundamental constitutional boundary in Version~3.2 (\textbf{Law~3 / \texttt{CCI-2}}) governs how individual household needs in \textit{The Pantry} interact with producer guilds such as \textit{The Bakery / Communal Hearth} (\texttt{SCN-GAMMA-KITCHEN}) or a fabrication shop (\texttt{SCN-ALPHA-FAB}).
+A fundamental constitutional boundary in Version~3.6 (\textbf{Law~3 / \texttt{CCI-2}}) governs how individual household needs in \textit{The Pantry} interact with producer guilds such as \textit{The Bakery / Communal Hearth} (\texttt{SCN-GAMMA-KITCHEN}) or a fabrication shop (\texttt{SCN-ALPHA-FAB}).
 
 \subsection{Strict Separation of Node Membership Governance ($N_s$) from Community Appetite ($N_p$)}
 
@@ -467,7 +467,7 @@ Suppose forty neighbors express a standing preference for Saturday sourdough, an
 
 Listing~\ref{lst:ch3-anonymous-appetite-lease} provides the 64-byte cache-aligned C++20 wire specification for \texttt{AnonymousAppetiteLeaseV50} shared between \texttt{col-commonsd}, \texttt{col-kmsd}, and \texttt{col-storaged}.
 
-\begin{lstlisting}[language=C++,label={lst:ch3-anonymous-appetite-lease},caption={Zero-surveillance 64-byte Layer 3 cohort appetite and auto-expiring pickup intent lease (`AnonymousAppetiteLeaseV50`).}]
+\begin{lstlisting}[language=C++,label={lst:ch3-anonymous-appetite-lease},caption={Zero-surveillance 64-byte Layer 3 cohort appetite and auto-expiring pickup intent lease (\texttt{AnonymousAppetiteLeaseV50}).}]
 namespace collective::l3 {
 
 enum class DemandCommitmentTier : uint8_t {
@@ -497,4 +497,13 @@ static_assert(sizeof(AnonymousAppetiteLeaseV50) == 64,
 } // namespace collective::l3
 \end{lstlisting}
 
-By uniting speech-act provenance, non-exportable hardware keys, Stationary Read-Back spatial separation, $500\,\mathrm{ms}$ Fitts-law speedbumps, local-first Automerge CRDTs, conservation-safe Twin Fracture reconciliation, and zero-surveillance \texttt{AnonymousAppetiteLeaseV50} demand signaling, Layer~6 guarantees that human beings remain sovereign authors of civic commitments without ever becoming tracked subjects of a panoptic database. Yet how do these guarantees manifest concretely across the five canonical Application Lenses when a maturing settlement scales to more than two thousand concurrent workflows? Chapter~\ref{ch:cognitive-triage} answers that question by pairing cybernetic variety attenuation with the complete **Five-Lens Reference Catalog**.
+\subsection{Human-Signed Offline SKOS Crosswalks (Level~4) and Bounded Datalog Privacy Audits (Level~5)}
+\label{sec:ch3-skos-datalog}
+
+Authorship and local-first custody also govern Levels~4 and~5 of the Grounded Semantic Ladder (Chapter~\ref{ch:semantic-foundation}). Because Layer~6 enforces the Hard Red Line against automatic \texttt{owl:sameAs} conflation, no background daemon may equate a neighborhood herbal term in \textit{Materia Medica} with an industrial clinical entry in \textit{Wellcraft}, nor flatten an indigenous watershed category in \textit{Politeia} into an outside technical code. Instead, inter-community alignment occurs solely through \textbf{Level-4 Human-Signed Offline \texttt{SKOS} Crosswalks}:
+\begin{itemize}
+    \item Stewards author explicit \texttt{skos:closeMatch}, \texttt{skos:broadMatch}, or \texttt{skos:exactMatch} assertions in an offline \textit{Crosswalk Studio}, inspect a Stationary Read-Back card specifying exactly which \texttt{SHACL} fields will translate across guilds, and co-sign the crosswalk bundle via hardware WebAuthn / \texttt{ATECC608A} keys after Layer~5 quorum ratification.
+    \item Before any \texttt{R0--R2} sanctuary or biomedical dataset is surfaced inside cross-ring lenses (\textit{Atrium}, \textit{Wellcraft / Inner Eye}, \textit{Waystation}, \textit{Politeia}), \textbf{Level-5 Bounded-Horizon Finite Datalog Privacy Audits} evaluate stratified non-disclosure invariants ($k \le 3$ strata, static finite-termination bound) directly inside \texttt{col-commonsd}. Every join path that could leak a household member's \texttt{did:peer} or \texttt{AnonymousAppetiteLeaseV50} metadata across a trust boundary is rejected deterministically before reaching the UI or an outward socket.
+\end{itemize}
+
+By uniting speech-act provenance, non-exportable hardware keys, Stationary Read-Back spatial separation, $500\,\mathrm{ms}$ Fitts-law speedbumps, local-first Automerge CRDTs, conservation-safe Twin Fracture reconciliation, Level-4/5 human-ratified crosswalk and privacy bounds, and zero-surveillance \texttt{AnonymousAppetiteLeaseV50} demand signaling, Layer~6 guarantees that human beings remain sovereign authors of civic commitments without ever becoming tracked subjects of a panoptic database. Yet how do these guarantees manifest concretely across the Constellation of 17+ Application Lenses when a maturing settlement scales to more than two thousand concurrent workflows? Chapter~\ref{ch:cognitive-triage} answers that question by pairing cybernetic variety attenuation with the \textbf{Five Primary Lenses and Extended v3.6 Constellation Catalog}.
