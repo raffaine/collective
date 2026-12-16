@@ -3,7 +3,7 @@
 
 \epigraph{Dans une société de consommation, il existe inévitablement deux sortes d'esclaves : les prisonniers de la dépendance et les prisonniers de l'envie. Les outils conviviaux sont ceux qui offrent à chaque personne qui s'en sert la plus grande possibilité d'enrichir son milieu par les fruits de sa propre vision.}{---\textcite{illich1973}, \textit{Tools for Conviviality}}
 
-Lorsqu'un véritable nœud de genèse du Stade~1A démarre sur un lot de ruelle verte à Rosemont--La Petite-Patrie ou à Pointe-Saint-Charles avec sa réserve fiduciaire initiale de $20\,000\,\$\,\mathrm{CAD}$ (\texttt{2\,000\,000 cents}, $\Phi_0$) --- ou lorsqu'une cohorte fondatrice lance un milieu de vie sur le terrain d'essai Oasis (\texttt{Layer~1b}) --- la communauté ne déballe pas un conteneur maritime de machines industrielles ouvertes fabriquées sur mesure. Elle amorce son métabolisme avec du \textbf{Matériel récupéré de Couche~7} : réfrigérateurs commerciaux d'occasion dénichés sur \textit{Kijiji} ou \textit{Marketplace} à Montréal, fours à convection provenant de liquidations de boulangeries du plateau, fraiseuses CNC usagées dotées de contrôleurs propriétaires noyés dans l'époxy, laveuses résidentielles à cartes électroniques encapsulées et blocs-batteries de vélos électriques verrouillés derrière des poignées de main chiffrées sur bus CAN \parencite{perzanowski2022right}.
+Lorsqu'un véritable nœud de genèse du Stade~1A démarre sur un lot de ruelle verte à Rosemont--La Petite-Patrie ou à Pointe-Saint-Charles avec sa réserve fiduciaire initiale de $20\,000\,\$\,\mathrm{CAD}$ (\texttt{2\,000\,000 cents}, $\Phi_0$) --- ou lorsqu'une cohorte fondatrice lance une simulation d'entraînement sur le banc virtuel \texttt{SimL2} (\textbf{Continuum des Trois Jeux \texttt{L1 + SimL2}}) --- la communauté ne déballe pas un conteneur maritime de machines industrielles ouvertes fabriquées sur mesure. Elle amorce son métabolisme avec du \textbf{Matériel récupéré de Couche~7} : réfrigérateurs commerciaux d'occasion dénichés sur \textit{Kijiji} ou \textit{Marketplace} à Montréal, fours à convection provenant de liquidations de boulangeries du plateau, fraiseuses CNC usagées dotées de contrôleurs propriétaires noyés dans l'époxy, laveuses résidentielles à cartes électroniques encapsulées et blocs-batteries de vélos électriques verrouillés derrière des poignées de main chiffrées sur bus CAN \parencite{perzanowski2022right}.
 
 Dans le Dialogue~8 (\texttt{D8}) de \textit{L'Architecture du Temps Illimité} et l'Invariant transversal~\textbf{CCI-6}, le Conseil Horizon a édicté une loi d'ingénierie fondatrice : \textbf{ni Oasis ni les monographies de la Pile Souveraine ne peuvent jamais modéliser le progrès technique par de faux «~arbres technologiques~» de jeu de rôle} (comme payer «~500 points de science~» pour débloquer un modificateur magique de «~$+25\,\%$ de vitesse de cuisson~»). Un élément chauffant de $2\,200\,000\,\mathrm{mW}$ ($2,2\,\mathrm{kW}$) obéit exactement à la même première loi de la thermodynamique qu'il soit monté dans un appareil commercial récupéré ou dans un chaudron collectif natif de spécification ouverte.
 
@@ -32,7 +32,7 @@ Lorsqu'un nœud du Collectif au Stade~1A intègre ces machines récupérées à 
 ]
     \node[core] (hw) {\textbf{Stade I : Appareil récupéré de Couche 7}\\Carte noyée $\cdot$ Micrologiciel chiffré $\cdot$ Boîtier collé};
 
-    \node[box, above left=0.8cm and 0.6cm of hw] (p1) {\textbf{Pénalité 1 : Pontages externes Couche 2 (\texttt{0x04})}\\Pinces ampèremétriques, thermistances collées \& capteurs\\optiques sur DEL $\to$ $+45\,000\,\mathrm{mW}$ en veille\\et $\pm 1\,500\,\mathrm{bp}$ d'incertitude d'inférence d'état.};
+    \node[box, above left=0.8cm and 0.6cm of hw] (p1) {\textbf{Pénalité 1 : Cales externes non invasives L2 (\texttt{0x04})}\\Pinces ampèremétriques, thermistances collées \& capteurs\\optiques sur DEL $\to$ $15\text{--}45\,\mathrm{W}$ de tare continue\\et $\pm 1\,500\,\mathrm{bp}$ d'incertitude d'inférence d'état.};
 
     \node[box, above right=0.8cm and 0.6cm of hw] (p2) {\textbf{Pénalité 2 : Blocages aveugles mi-lot en Couche 4}\\Zéro télémétrie interne roulement/bobine $\to$ panne soudaine\\en pleine cuisson ($p_{\mathrm{fault}} = 350\,\mathrm{bp}$) alors que\\les horloges d'Arrhenius du \textit{Garde-Manger} avancent.};
 
@@ -50,10 +50,10 @@ Lorsqu'un nœud du Collectif au Stade~1A intègre ces machines récupérées à 
 \label{fig:ch2-four-penalties}
 \end{figure}
 
-\section{Pénalité 1 : Pontages externes de Couche~2 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
+\section{Pénalité 1 : Cales externes non invasives de Couche~2 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
 \label{sec:l7-penalty-shims}
 
-Puisqu'un appareil récupéré de Couche~7 refuse d'exposer une table déterministe de registres Modbus RS-485 ou CANopen à \texttt{col-telemetryd}, les gardiens ne peuvent pas lire directement son état interne. Pour mettre la machine en service dès le Jour~1, le nœud doit l'envelopper d'une \textbf{interface de pontage externe en Couche~2} (marquée dans le protocole par l'indicateur hérité \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) :
+Puisqu'un appareil récupéré de Couche~7 refuse d'exposer une table déterministe de registres Modbus RS-485 ou CANopen à \texttt{col-telemetryd}, les gardiens ne peuvent pas lire directement son état interne. Pour mettre la machine en service dès le Jour~1 sans modifier illégalement son faisceau haute tension, le nœud l'enveloppe d'une \textbf{cale externe non invasive de Couche~2} (marquée dans le protocole par l'indicateur \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) :
 \begin{itemize}
     \item un transformateur de courant (TC) à noyau ouvrant pincé autour du cordon secteur $120/240\,\mathrm{V}$ afin de déduire si le compresseur ou la résistance chauffante est sous tension ;
     \item un thermocouple de type K ou une thermistance NTC collée sur l'enveloppe extérieure ou glissée dans le joint de porte pour estimer la température interne de la cavité ;
@@ -61,9 +61,9 @@ Puisqu'un appareil récupéré de Couche~7 refuse d'exposer une table détermini
     \item un contacteur statique en ligne ou un relais proxy local qui coupe ou rétablit grossièrement l'alimentation depuis l'extérieur.
 \end{itemize}
 
-Dans \texttt{col-telemetryd}, toute trame issue d'une machine ainsi instrumentée de l'extérieur reçoit le drapeau de provenance \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}. Ce pontage externe impose deux taxes thermodynamiques et informationnelles immédiates :
+Dans \texttt{col-telemetryd}, toute trame issue d'une machine ainsi instrumentée de l'extérieur reçoit le drapeau de provenance \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}. Cette cale externe non invasive impose deux taxes thermodynamiques et informationnelles immédiates :
 \begin{enumerate}
-    \item \textbf{Consommation fantôme de veille et surcoût exergétique du pontage ($P_{\mathrm{shim}}$) :} Maintenir sous tension le transformateur interne de l'appareil hérité, son module Wi-Fi de télémétrie propriétaire et la passerelle externe de traduction en Couche~2 consomme une puissance continue de pontage $P_{\mathrm{shim}} \in [15\,000,\, 85\,000]\,\mathrm{mW}$ ($15\text{--}85\,\mathrm{W}$). Sur une tâche de durée $\Delta t_{\mathrm{ms}}$, l'exergie gaspillée en microjoules (\texttt{uJ}, selon l'identité SI exacte $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$) s'établit à :
+    \item \textbf{Consommation continue de tare et surcoût exergétique de cale ($P_{\mathrm{shim}}$) :} Maintenir sous tension le transformateur interne de l'appareil hérité, son module de télémétrie propriétaire et la passerelle externe de traduction en Couche~2 consomme une puissance continue de tare $P_{\mathrm{shim}} \in [15\,000,\, 45\,000]\,\mathrm{mW}$ ($15\text{--}45\,\mathrm{W}$, pouvant monter à $85\,\mathrm{W}$ sur les fours industriels non isolés). Sur une tâche de durée $\Delta t_{\mathrm{ms}}$, l'exergie gaspillée en microjoules (\texttt{uJ}, selon l'identité SI exacte $1\,\mathrm{mW} \times 1\,\mathrm{ms} = 1\,\mu\mathrm{J}$) s'établit à :
     \begin{equation}
     E_{\mathrm{shim\_waste},\mu\mathrm{J}} = P_{\mathrm{shim},\mathrm{mW}} \times \Delta t_{\mathrm{ms}} + P_{\mathrm{standby},\mathrm{mW}} \times \Delta t_{\mathrm{idle,ms}}
     \label{eq:ch2-shim-waste}
@@ -117,10 +117,10 @@ Lorsqu'un appareil récupéré de Couche~7 impose la mise au rebut prématurée 
 \resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-\textbf{Métrique cyber-physique (SI virgule fixe 64 bits)} & \textbf{Stade I : Couche 7 ponté} & \textbf{Stade II : Hybride réparé} & \textbf{Stade III : Natif Open-Spec} \\
+\textbf{Métrique cyber-physique (SI virgule fixe 64 bits)} & \textbf{Stade I : Couche 7 à cale externe} & \textbf{Stade II : Hybride réparé} & \textbf{Stade III : Natif Open-Spec} \\
 \midrule
 Indicateur de provenance matérielle L2 & \texttt{0x04} (\texttt{SCAVENGED\_L7\_SHIM}) & \texttt{0x08} (\texttt{RETROFIT\_HYBRID}) & \texttt{0x02} (\texttt{OPEN\_SPEC\_NATIVE}) \\
-Surconsommation de veille de pontage (\texttt{parasitic\_shim\_overhead\_mw}) & $45\,000\,\mathrm{mW}$ ($45\,\mathrm{W}$) & $3\,500\,\mathrm{mW}$ ($3,5\,\mathrm{W}$) & $0\,\mathrm{mW}$ (bus intégré) \\
+Consommation continue de tare (\texttt{shim\_tare\_draw\_mw}) & $15\,000\text{--}45\,000\,\mathrm{mW}$ ($15\text{--}45\,\mathrm{W}$) & $3\,500\,\mathrm{mW}$ ($3,5\,\mathrm{W}$) & $0\,\mathrm{mW}$ (bus intégré) \\
 Bande d'incertitude diagnostique L2 ($\sigma_{\mathrm{telemetry}}$) & $\pm 1\,500\,\mathrm{bp}$ ($\pm 15,0\,\%$) & $\pm 350\,\mathrm{bp}$ ($\pm 3,5\,\%$) & $\pm 50\,\mathrm{bp}$ ($\pm 0,5\,\%$) \\
 Taux de blocage sec mi-lot imprévu (\texttt{unscheduled\_fault\_prob\_bp}) & $350\,\mathrm{bp}$ ($3,50\,\%\text{ / cycle}$) & $40\,\mathrm{bp}$ ($0,40\,\%\text{ / cycle}$) & $5\,\mathrm{bp}$ ($0,05\,\%\text{ / cycle}$) \\
 Temps d'arrêt moyen par panne ($\Delta t_{\mathrm{downtime}}$) & $345\,600\,000\,\mathrm{ms}$ ($96\,\mathrm{h}$ messagerie) & $2\,700\,000\,\mathrm{ms}$ ($45\,\mathrm{min}$ local) & $300\,000\,\mathrm{ms}$ ($5\,\mathrm{min}$ prédictif) \\

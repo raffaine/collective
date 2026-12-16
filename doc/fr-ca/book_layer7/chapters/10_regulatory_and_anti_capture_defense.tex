@@ -50,10 +50,10 @@ La Couche~5 (\texttt{col-kmsd}) et les statuts coopératifs de Couche~7 rendent 
 \end{equation}
 Pour $N_s = 50$ membres en dormance totale et $\Delta R_{\mathrm{attacker,bp}} = 5\,000\,\mathrm{bp}$ ($0,5\,B$), l'attaquant n'acquiert que $\frac{15\,000}{505\,000} = 2,97\,\%$ ($297\,\mathrm{bp}$) des voix --- très loin de la supermajorité constitutionnelle de $6\,667\,\mathrm{bp}$ ($66,67\,\%$) requise pour amender la charte de Couche~5 ou ordonner à la Couche~7 de grever les actifs coopératifs.
 
-\section{Le moteur de simulation à événements discrets (DES) de \texttt{col-adversaryd} et l'assimilation en Anneau~$R_6$}
+\section{Le moteur de simulation à événements discrets (DES) \texttt{SimL2} et l'assimilation en Anneau~$R_6$}
 \label{sec:l7-des-engine}
 
-Pour éprouver sous contrainte la résilience juridique, fiscale et thermodynamique du milieu de vie dans Oasis (\texttt{Layer~1b}) avant son déploiement réel à Montréal, \texttt{col-adversaryd} (\texttt{src/daemons/col-adversaryd/adversary\_engine.hpp}) exécute un moteur déterministe de \textbf{simulation à événements discrets (DES)} initialisé par un générateur \texttt{PcgXshRr32} à flux séparés selon quatre régimes progressifs de menace :
+Pour éprouver sous contrainte la résilience juridique, fiscale et thermodynamique du milieu de vie dans le simulateur exclusivement virtuel \textbf{\texttt{SimL2}} (\textbf{Continuum des Trois Jeux \texttt{L1 + SimL2}}, ligne de base \texttt{v3.6}) avant son déploiement réel à Montréal, \texttt{col-adversaryd} (\texttt{src/daemons/col-adversaryd/adversary\_engine.hpp}) exécute un moteur déterministe de \textbf{simulation à événements discrets (DES)} initialisé par un générateur \texttt{PcgXshRr32} à flux séparés selon quatre régimes progressifs de menace :
 \begin{itemize}
     \item \textbf{\texttt{LEVEL\_0\_BENIGN} :} Régime favorable d'autoproduction et mesurage net Hydro-Québec (multiplicateur tarifaire $8\,000\,\mathrm{bp}$), inspections espacées, faible détresse macroéconomique ($D_{\mathrm{legacy}}(t) \le 3\,500\,\mathrm{bp}$).
     \item \textbf{\texttt{LEVEL\_1\_STANDARD} :} Tarifs commerciaux standards ($10\,000\,\mathrm{bp}$), inspections municipales et sanitaires triennales, poussées périodiques d'inflation ou pannes hivernales.
@@ -61,4 +61,27 @@ Pour éprouver sous contrainte la résilience juridique, fiscale et thermodynami
     \item \textbf{\texttt{LEVEL\_3\_SIEGE} :} Surtaxes de $500\,\%$ suivies en 12 heures d'ordres de débranchement à distance (\texttt{UTILITY\_DISCONNECT\_ORDER}) ou d'un effondrement de réseau de type Grand Verglas, gels de comptes bancaires (\texttt{BANKING\_ALGORITHMIC\_FREEZE}), hypothèques légales fiscales, injonctions civiles et perquisitions réglementaires conjointes sans préavis.
 \end{itemize}
 
-Simultanément, \texttt{col-adversaryd} calcule l'\textbf{Indice de détresse macroéconomique ($D_{\mathrm{legacy,bp}}(t) \in [0, 10\,000]\,\mathrm{bp}$)} comme combinaison linéaire pondérée du niveau de menace ($40\,\%$), du choc d'inflation de l'IPC ($30\,\%$), de la sévérité des pannes du réseau électrique ($20\,\%$) et des chocs climatiques régionaux ($10\,\%$). Chaque fois que $D_{\mathrm{legacy,bp}}(t) \ge 6\,500\,\mathrm{bp}$, le moteur DES planifie un \textbf{événement d'arrivée de vague migratoire} ($1\text{ à }12$ personnes déplacées climatiques ou économiques arrivant au seuil du milieu de vie) et le propage strictement vers l'intérieur le long de la chaîne des 5 sockets ($\mathrm{L7} \to \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4} \to \mathrm{L3} \to \mathrm{L2}$). En Couche~5, \texttt{col-kmsd} marque les nouveaux arrivants dans \textbf{l'Anneau de confiance~$R_6$ (\texttt{UNVERIFIED\_MIGRANT\_TRUST\_RING})}, leur refusant les clés autonomes d'outillage lourd ou de trésorerie tout en activant sans condition leur \textbf{Droit d'exister $B_{\mathrm{baseline}}$} (repas chauds de soupe aux pois, abri chauffé à $20\,^\circ\mathrm{C}$ et soins) et en ouvrant la passerelle d'assimilation en trois étapes ($R_6 \to R_3 \to R_1$) vers la pleine qualité de membre $V_i(t) = 1 + R_i(t)$.
+Simultanément, \texttt{col-adversaryd} calcule l'\textbf{Indice de détresse macroéconomique ($D_{\mathrm{legacy,bp}}(t) \in [0, 10\,000]\,\mathrm{bp}$)} comme combinaison linéaire pondérée du niveau de menace ($40\,\%$), du choc d'inflation de l'IPC ($30\,\%$), de la sévérité des pannes du réseau électrique ($20\,\%$) et des chocs climatiques régionaux ($10\,\%$). Chaque fois que $D_{\mathrm{legacy,bp}}(t) \ge 6\,500\,\mathrm{bp}$, le moteur DES planifie un \textbf{événement d'arrivée de vague migratoire} ($1\text{ à }12$ personnes déplacées climatiques ou économiques arrivant au seuil du milieu de vie) et le propage strictement vers l'intérieur le long de la chaîne des 5 sockets ($\mathrm{L7} \to \mathrm{L6} \to \mathrm{L5} \to \mathrm{L4} \to \mathrm{L3} \to \mathrm{L2}$). En Couche~5, \texttt{col-kmsd} marque les nouveaux arrivants dans \textbf{l'Anneau de confiance~$R_6$ (\texttt{UNVERIFIED\_MIGRANT\_TRUST\_RING})} sous séparation \textbf{\textit{Politeia}} (aucun compte interne exigé ni vote sur la gouvernance interne $N_s$), active sans condition leur \textbf{Droit d'exister $B_{\mathrm{baseline}}$} (repas chauds de soupe aux pois, abri chauffé à $20\,^\circ\mathrm{C}$ et soins) et ouvre la passerelle d'assimilation \textbf{\textit{Passerelle}} (\texttt{0}~octet brut de document migratoire persisté, réserve de sortie $\ge 1\,500\,\mathrm{bp}$, rotation $\le 48\,\mathrm{h}$) vers la pleine qualité de membre $V_i(t) = 1 + R_i(t)$.
+
+\section{Doctrine de Réduction des Méfaits à Deux Axes et pare-feu de survie (\texttt{v3.6})}
+\label{sec:l7-dual-axis-harm-reduction}
+
+Au lieu de prétendre à une invulnérabilité rhétorique contre le gel bancaire ou la pression juridique, la ligne de base \texttt{v3.6} intègre la \textbf{Doctrine de Réduction des Méfaits à Deux Axes} vérifiée par bancs de simulation adverses : face à une contrainte légale ou financière combinée ($8\,831\,\mathrm{bp}$ de surface défendue et $1\,169\,\mathrm{bp}$ de risque résiduel inéliminable, avec un plancher de redondance incompressible $\ge 500\,\mathrm{bp}$), chaque nœud québécois déploie cinq pare-feux \textbf{\textit{Voie-de-Paix}} (\textit{Peaceway}) résumés au Tableau~\ref{tab:ch10-harm-reduction}.
+
+\begin{table}[htbp]
+\centering
+\caption{Architecture de la Doctrine de Réduction des Méfaits à Deux Axes (\texttt{v3.6}) : risques dominants et pare-feux \textit{Voie-de-Paix}}
+\label{tab:ch10-harm-reduction}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrl@{}}
+\toprule
+\textbf{Identifiant} & \textbf{Vecteur de menace critique} & \textbf{Exposition} & \textbf{Pare-feu \textit{Voie-de-Paix} obligatoire en Couche~7} \\
+\midrule
+\texttt{RT-SOC-03} & Epuisement humain \& surcharge cognitive des mandataires & $2\,100\,\mathrm{bp}$ & Plafond horaire strict, rotation des mandataires, cercles \texttt{Scénario Psi} \\
+\texttt{RT-LEG-03} & Gel bancaire algorithmique ou injonction municipale / fiscale & $1\,900\,\mathrm{bp}$ & Plafond de solde bancaire $\le 3\,300\,\mathrm{bp}$, ségrégation $\rho_t$, dotation \texttt{FUS} \\
+\texttt{RT-TECH-05} & Panne d'hébergement, coupure réseau ou perte d'infrastructure clé & $1\,450\,\mathrm{bp}$ & Basculement îloté $\le 60\,\mathrm{s}$ (\texttt{IEEE~1547}) et $N \ge 3$ copies \textit{Épistémè} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
