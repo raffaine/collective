@@ -16,18 +16,18 @@ Dans Le Collectif, la technologie n'est pas conçue pour nous abstraire du réel
 
 Nous puisons abondamment dans la tradition anarchiste de Pierre Kropotkine, qui a démontré mathématiquement et historiquement que l'entraide, et non la concurrence impitoyable, constitue le facteur premier de la survie évolutive \parencite{kropotkin1902}. Nous mettons en œuvre les modèles de gouvernance polycentrique d'Elinor Ostrom, prouvant que des communautés locales peuvent gérer des communs complexes --- des aquifères jusqu'aux ateliers de fabrication --- sans la tragédie de l'épuisement ni l'intervention coercitive de l'État \parencite{ostrom1990}. Et nous structurons nos données collectives à l'aide de la cybernétique de gestion de Stafford Beer, en traitant la communauté comme un Modèle du Système Viable (VSM) --- un système nerveux biologique décentralisé capable d'homéostasie autonome \parencite{beer1972}.
 
-Ce volume principal sert de point d'ancrage architectural à la série de monographies de \textit{La Pile Souveraine}, Version~3.2, appuyée par sept volumes techniques approfondis correspondant à chaque couche de l'architecture (tableau~\ref{tab:preface-series-catalog}) et validée de bout en bout à travers vingt-cinq scénarios canoniques de développement --- depuis le Scénario~Zéro (\texttt{SCN-ZERO-SOFTWARE}, les communs logiciels et informatiques auto-hébergés) jusqu'à vingt-quatre scénarios physiques et sociaux ($\alpha$ à $\omega$) organisés en six vagues horizontales (Vagues~A à~F) et quatre stades de maturité (Stades~1A, 1B, 2 et~3).
+Ce volume principal sert de point d'ancrage architectural à la série de monographies de \textit{La Pile Souveraine}, Version~3.6 (\textit{Édition monde fermé et zéro flottant}), appuyée par sept volumes techniques approfondis correspondant à chaque couche de l'architecture (tableau~\ref{tab:preface-series-catalog}) et validée de bout en bout à travers vingt-cinq scénarios canoniques de développement --- depuis le Scénario~Zéro (\texttt{SCN-ZERO-SOFTWARE}, les communs logiciels et informatiques auto-hébergés) jusqu'à vingt-quatre scénarios physiques et sociaux ($\alpha$ à $\omega$) organisés en sept vagues horizontales (Vagues~A à~G) et quatre stades de maturité (Stades~1A, 1B, 2 et~3), éprouvés sur 12/12~biomes, 24/24~Dossiers Red-Team ($8\,831\,\mathrm{bp}$ de couverture moyenne / $1\,169\,\mathrm{bp}$ de risque résiduel moyen honnête sous la \textit{Réduction des Méfaits à Deux Axes}), 20~schémas SHACL \texttt{@vocab: null} et 98/98~tests exécutables de falsification.
 
 \begin{table}[htbp]
 \centering
 \small
 \begin{tabular}{|p{0.16\textwidth}|p{0.34\textwidth}|p{0.42\textwidth}|}
 \hline
-\textbf{Volume} & \textbf{Titre (Référence Horizon v3.2)} & \textbf{Portée architecturale et démons principaux} \\
+\textbf{Volume} & \textbf{Titre (Socle v3.6 zéro flottant)} & \textbf{Portée architecturale et démons principaux} \\
 \hline
-Volume principal & \textit{La Pile Souveraine : Plan directeur pour une écologie cybernétique et l'entraide} & Philosophie inter-couches, synthèse des 7~couches, protocole Prime Genesis et les 25~scénarios MVS (Vagues~A--F). \\
+Volume principal & \textit{La Pile Souveraine : Plan directeur pour une écologie cybernétique et l'entraide} & Philosophie inter-couches, synthèse des 7~couches, protocole Prime Genesis, 25~scénarios MVS (Vagues~A--G), 12/12~biomes, 24/24~Red-Team et 98/98~tests. \\
 \hline
-Monographie Couche~1 & \textit{Couche 1 : La réalité physique et le banc d'essai SITL Oasis} & Thermodynamique, cascades d'exergie à 4~étages, microréseaux 48V~DC, usure mécanique vs Arrhenius et Oasis isolé physiquement (\texttt{Layer 1b}). \\
+Monographie Couche~1 & \textit{Couche 1 : La réalité physique et le banc d'essai SITL Oasis} & Thermodynamique, cascades d'exergie à 4~étages, Trousse de départ à 5~amis sans terre ($< 500~\$$), noyau matériel ouvert \textit{Lithos} (\texttt{SIL-0..3}), 12/12~biomes et démarcation \texttt{L1 + SimL2} (\textit{Oasis} / \textit{Horizons}). \\
 \hline
 Monographie Couche~2 & \textit{Couche 2 : La membrane cybernétique et le jumeau numérique de périphérie} & Hiérarchie MCU Zephyr RTOS à 3~niveaux, noyau SI 64~bits à virgule fixe, télémétrie de flotte matérielle à 3~niveaux et \texttt{col-telemetryd} / \texttt{col-meshd}. \\
 \hline
@@ -37,12 +37,12 @@ Monographie Couche~4 & \textit{Couche 4 : L'Orchestrateur déterministe et le fr
 \hline
 Monographie Couche~5 & \textit{Couche 5 : Le noyau constitutionnel, le socle universel et l'hyperviseur de nœud englobant} & Gouvernance unifiée $V_i(t) = 1 + R_i(t)$, immunité de l'équilibre dormant, hyperviseurs de nœud englobants, jurisprudence à deux vitesses et \texttt{col-kmsd}. \\
 \hline
-Monographie Couche~6 & \textit{Couche 6 : Le moteur d'intention sémantique et les lentilles d'application plurielles} & Démon sémantique local (\texttt{col-commonsd} + \texttt{col-gatewayd}), compilation sociétale descendante/ascendante et lentilles plurielles (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer}, \textit{Le Studio Forge}). \\
+Monographie Couche~6 & \textit{Couche 6 : Le moteur d'intention sémantique et les lentilles d'application plurielles} & Démon sémantique local (\texttt{col-commonsd} + \texttt{col-gatewayd}), compilation sociétale descendante/ascendante, 20~schémas SHACL \texttt{@vocab: null} et 17+~lentilles plurielles (\textit{Le Garde-Manger}, \textit{L'Atelier}, \textit{La Boulangerie / Le Foyer}, \textit{Le Studio Forge}, \textit{Atrium}, \textit{Passerelle}, \textit{Mieux-Vivre}, \textit{Établi Chimique}, \textit{L'Œil Intérieur}, \textit{Établi-Circuit}, \textit{Cellbench} et \textit{Powerbench}). \\
 \hline
 Monographie Couche~7 & \textit{Couche 7 : La Carapace et le pont d'assimilation} & Carapace à double membrane (\texttt{col-adversaryd} sur VLAN~40), châssis juridique tripartite, coupure automatique de facturation à zéro ($\Phi_t = 0$) et transition matérielle pour le droit à la réparation. \\
 \hline
 \end{tabular}
-\caption{Catalogue de la série de monographies de La Pile Souveraine, Version~3.2.}
+\caption{Catalogue de la série de monographies de La Pile Souveraine, Version~3.6.}
 \label{tab:preface-series-catalog}
 \end{table}
 
