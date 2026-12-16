@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-GAM
 
 ---
 
+## `v3.6` (2026-12-16) — ***Chembench*** (*Bancada Química* / *Établi Chimique*, `/l6/chi/chembench`) Food-First Bio-Feedstock Co-Pillar (`Chi` + `Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`)
+* **What Changed:** Added the `v3.6` *Chembench* bio-feedstock bridge across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)), locking `gammaFoodFirstTrophicPriorityVerified == true` (non-food byproducts/post-baseline surplus only) and strict vessel quarantine from `Alpha` industrial reagents.
+
+---
+
 ## `v3.6` (2026-12-16) — ***Wellcraft*** (*Bem-Viver* / *Mieux-Vivre*, `/l6/chi/wellcraft`) Blinded Nutritional Provision & Anti-Diet-Shaming Co-Pillar (`Chi` + `Iota` + `Gamma` + `Lambda` + `Tau`)
 * **What Changed:** Added the `v3.6` *Wellcraft* co-pillar bridge across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md), binding *The Pantry* and *The Hearth* to **`Scenario Chi`'s `v3.6` *Wellcraft*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) under strict `gammaBlindedNutritionKAnonymityMin >= 5`, `gammaPersonalHealthProfileLeakBytes == 0`, `punitiveCalorieShamingOrStreakNaggingBanned == true`, and `domesticCareTokenMinting == 0`.
 

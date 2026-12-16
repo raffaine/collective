@@ -35,6 +35,7 @@ from tools.v35_runtime.sovereign_v35_engine import (
     validate_atrium_cluster_balance,
     validate_biome_profile_v50,
     validate_cellbench_energy_storage_pack,
+    validate_chembench_open_fine_chemistry,
     validate_circuitbench_board_fab,
     validate_episteme_cross_border_science_and_guildmark,
     validate_harborline_cross_border_disaster_clinical_surge,
@@ -1748,6 +1749,86 @@ class TestChiIotaGammaLambdaTauV36Wellcraft(unittest.TestCase):
         with self.assertRaises(SovereignInvariantError) as c4:
             validate_wellcraft_preventive_wellness_and_inner_eye("EVIDENCE_TIER_1_REPLICATED_CLINICAL", 3, True, 5, 0, False, True, True, True, False, True, True, 0, False, True, True)
         self.assertEqual(c4.exception.code, "ERR_WELLCRAFT_BODY_MIND_OR_MONETIZATION_BREACH")
+
+
+class TestChiIotaGammaAlphaMuNuV36Chembench(unittest.TestCase):
+    """Executable tests for Scenario Chi + Iota v3.6 Chembench (`LENS-CHI-IOTA-CHEMBENCH`)."""
+
+    def test_chi_iota_v36_chembench_tri_locale_shacl_conformance(self) -> None:
+        shape = _load_shacl("shacl_chi_iota_chembench_v36.jsonld")
+        for rel in [
+            "docs/scenarios/chi_paramedic/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/chi_paramedic/bra/detailed/01_identities_and_ontologies.md",
+            "docs/scenarios/chi_paramedic/qc/detailed/01_identities_and_ontologies.md",
+        ]:
+            blocks = extract_json_blocks(REPO_ROOT / rel)
+            c_blocks = [
+                b for b in blocks if b.get("@type") == "chi:ChembenchOpenFineChemistryLedgerV50"
+            ]
+            self.assertEqual(len(c_blocks), 1, f"Missing Chembench ledger in {rel}")
+            validate_against_shacl_shape(c_blocks[0], shape)
+
+    def test_chembench_continuous_flow_green_fine_chemistry_passes(self) -> None:
+        out = validate_chembench_open_fine_chemistry(
+            fine_chemistry_tier="CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM",
+            iota_replicated_nodes_n=4,
+            metrology_drift_bp=22,
+            dual_use_weapons_or_explosives_attempted=False,
+            pfas_halogenated_or_cs2_viscose_attempted=False,
+            industrial_vs_clinical_vessel_crosscontam_attempted=False,
+            gamma_food_first_trophic_priority_verified=True,
+            alpha_closed_loop_etchant_and_bioresin_supported=True,
+            nu_zero_heavy_metal_azo_dye_and_chrome_free_tanning_verified=True,
+            heavy_metal_and_azo_dye_mg=0,
+            solvent_closed_loop_recovery_bp=9450,
+            untreated_chemical_effluent_ug=0,
+            failed_residue_mu_pyrolysis_zero_runoff_verified=True,
+            residential_hazardous_chemistry_colocation_attempted=False,
+            hazardous_lab_buddy_stewards=2,
+            statutory_chemical_safety_and_precursor_carapace_compliant=True,
+            existing_chi_iota_gamma_alpha_mu_nu_lenses_preserved=True,
+        )
+        self.assertTrue(out["verified"])
+        self.assertEqual(out["lensId"], "LENS-CHI-IOTA-CHEMBENCH")
+        self.assertEqual(out["solventClosedLoopRecoveryBp"], 9450)
+        self.assertEqual(out["untreatedChemicalEffluentUg"], 0)
+        self.assertEqual(out["heavyMetalAndAzoDyeMg"], 0)
+
+    def test_chembench_blocks_dual_use_vessel_crosscontam_food_diversion_and_heavy_metal_dyes(self) -> None:
+        # Dual-use weapons/explosives or PFAS/CS2 viscose is hard-banned
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_chembench_open_fine_chemistry("CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM", 3, 20, True, False, False, True, True, True, 0, 9400, 0, True, False, 2, True, True)
+        self.assertEqual(c1.exception.code, "ERR_CHEMBENCH_DUAL_USE_OR_TOXIC_CHEMISTRY_BANNED")
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_chembench_open_fine_chemistry("CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM", 3, 20, False, True, False, True, True, True, 0, 9400, 0, True, False, 2, True, True)
+        self.assertEqual(c2.exception.code, "ERR_CHEMBENCH_DUAL_USE_OR_TOXIC_CHEMISTRY_BANNED")
+        # Industrial-to-clinical vessel cross-contamination or Gamma food-baseline diversion is hard-banned
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_chembench_open_fine_chemistry("CHEM_1_WATERSHED_ANALYTICAL_AND_FORMULATION", 3, 20, False, False, True, True, True, True, 0, 9400, 0, True, False, 2, True, True)
+        self.assertEqual(c3.exception.code, "ERR_CHEMBENCH_CONTAMINATION_OR_FOOD_TROPHIC_BREACH")
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_chembench_open_fine_chemistry("CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM", 3, 20, False, False, False, False, True, True, 0, 9400, 0, True, False, 2, True, True)
+        self.assertEqual(c4.exception.code, "ERR_CHEMBENCH_CONTAMINATION_OR_FOOD_TROPHIC_BREACH")
+        # Heavy-metal/azo textile dyes (> 0 mg) for Nu are rejected
+        with self.assertRaises(SovereignInvariantError) as c5:
+            validate_chembench_open_fine_chemistry("CHEM_1_WATERSHED_ANALYTICAL_AND_FORMULATION", 3, 20, False, False, False, True, True, True, 5, 9400, 0, True, False, 2, True, True)
+        self.assertEqual(c5.exception.code, "ERR_CHEMBENCH_ALPHA_OR_NU_MATERIAL_BREACH")
+
+    def test_chembench_enforces_mu_solvent_recovery_zero_effluent_residential_ban_and_buddy_lock(self) -> None:
+        # Solvent recovery < 9,000 bp or untreated chemical effluent > 0 ug is blocked
+        with self.assertRaises(SovereignInvariantError) as c1:
+            validate_chembench_open_fine_chemistry("CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM", 3, 20, False, False, False, True, True, True, 0, 8200, 0, True, False, 2, True, True)
+        self.assertEqual(c1.exception.code, "ERR_CHEMBENCH_SOLVENT_RECOVERY_OR_EFFLUENT_BREACH")
+        with self.assertRaises(SovereignInvariantError) as c2:
+            validate_chembench_open_fine_chemistry("CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM", 3, 20, False, False, False, True, True, True, 0, 9400, 15, True, False, 2, True, True)
+        self.assertEqual(c2.exception.code, "ERR_CHEMBENCH_SOLVENT_RECOVERY_OR_EFFLUENT_BREACH")
+        # Residential R0/R1 co-location or solo hazardous lab (k < 2) or drift > 50 bp is blocked
+        with self.assertRaises(SovereignInvariantError) as c3:
+            validate_chembench_open_fine_chemistry("CHEM_1_WATERSHED_ANALYTICAL_AND_FORMULATION", 3, 20, False, False, False, True, True, True, 0, 9400, 0, True, True, 2, True, True)
+        self.assertEqual(c3.exception.code, "ERR_CHEMBENCH_LAB_SAFETY_OR_METROLOGY_BREACH")
+        with self.assertRaises(SovereignInvariantError) as c4:
+            validate_chembench_open_fine_chemistry("CHEM_1_WATERSHED_ANALYTICAL_AND_FORMULATION", 3, 20, False, False, False, True, True, True, 0, 9400, 0, True, False, 1, True, True)
+        self.assertEqual(c4.exception.code, "ERR_CHEMBENCH_LAB_SAFETY_OR_METROLOGY_BREACH")
 
 
 if __name__ == "__main__":

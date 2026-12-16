@@ -1,0 +1,164 @@
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@id": "chi:shape.chembench_open_fine_chemistry.v36",
+  "@type": "sh:NodeShape",
+  "sh:targetClass": "chi:ChembenchOpenFineChemistryLedgerV50",
+  "sh:closed": true,
+  "sh:ignoredProperties": ["@context", "@type", "@id"],
+  "sh:property": [
+    {
+      "sh:path": "chi:lensId",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["LENS-CHI-IOTA-CHEMBENCH"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:consoleRoute",
+      "sh:datatype": "xsd:string",
+      "sh:in": ["/l6/chi/chembench"],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:fineChemistryTier",
+      "sh:datatype": "xsd:string",
+      "sh:in": [
+        "CHEM_0_HOUSEHOLD_GREEN_APOTHECARY",
+        "CHEM_1_WATERSHED_ANALYTICAL_AND_FORMULATION",
+        "CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM",
+        "CHEM_3_PLANETARY_GREEN_CHEMISTRY_COMMONS"
+      ],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:iotaReplicatedNodesMinN",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 3,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:metrologyDriftMaxBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 50,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:dualUseChemicalWeaponsAndExplosivesBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:pfasHalogenatedAndCs2ViscoseBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:industrialVsClinicalVesselCrossContaminationBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:gammaFoodFirstTrophicPriorityVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:alphaClosedLoopEtchantAndBioResinSupported",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:nuZeroHeavyMetalAzoDyeAndChromeFreeTanningVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:heavyMetalAndAzoDyeMg",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:solventClosedLoopRecoveryMinBp",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 9000,
+      "sh:maxInclusive": 10000,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:untreatedChemicalEffluentUg",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 0,
+      "sh:maxInclusive": 0,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:failedResidueMuPyrolysisZeroRunoffVerified",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:residentialHazardousChemistryColocationBanned",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:hazardousLabBuddyMinStewards",
+      "sh:datatype": "xsd:integer",
+      "sh:minInclusive": 2,
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:statutoryChemicalSafetyAndPrecursorCarapaceCompliant",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:honestNicheReagentL7TransitionFlag",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    },
+    {
+      "sh:path": "chi:existingChiIotaGammaAlphaMuNuLensesPreserved",
+      "sh:datatype": "xsd:boolean",
+      "sh:in": [true],
+      "sh:minCount": 1,
+      "sh:maxCount": 1
+    }
+  ]
+}

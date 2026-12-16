@@ -550,3 +550,43 @@ Conecta fisiologia preventiva `Chi`, letramento em níveis de evidência `Iota`,
 ```
 
 > **Leitura Determinística — ***Bem-Viver*** (`LENS-CHI-WELLCRAFT`):** Evidência Nível 1 (`Iota` `N = 4` nós replicados, pseudociência perigosa bloqueada), provisão nutricional cega `Gama` (`k >= 5`, `0 B` de perfil pessoal vazado, zero vergonha calórica), práticas conviviais corpo-mente `Lambda` (zero rankings/monetização) e fonte somente-leitura de modelos para o *Olho Interior* (`Tau` — `0` escrita em `L3`–`L5`, compromissos voluntários comparados à realidade medida em drive `R0`, `0 B` de vestíveis em nuvem, `0 B` em flash celular, Direito de Destruir e `0` fichas de cuidado).
+
+
+---
+
+## 7. Intenção `v3.6` ***Bancada Química*** (*Chembench*) — Química Fina Verde Aberta (`ChembenchOpenFineChemistryIntent`)
+
+Coordena laboratórios `CHEM-1` de bacia e microrreatores em fluxo contínuo `CHEM-2` integrando `Chi`, `Iota`, `Gama`, `Alfa`, `Mu` e `Nu` sob quarentena estrita de vidrarias, recuperação de solventes `>= 9.000 bp` e `0 mg` de corantes metálicos/azo:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:intent:chembench-continuous-flow-001",
+  "@type": "chi:ChembenchOpenFineChemistryIntent",
+  "chi:lensId": "LENS-CHI-IOTA-CHEMBENCH",
+  "chi:consoleRoute": "/l6/chi/chembench",
+  "chi:fineChemistryTier": "CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM",
+  "chi:iotaReplicatedNodesMinN": 4,
+  "chi:metrologyDriftMaxBp": 22,
+  "chi:dualUseChemicalWeaponsAndExplosivesBanned": true,
+  "chi:pfasHalogenatedAndCs2ViscoseBanned": true,
+  "chi:industrialVsClinicalVesselCrossContaminationBanned": true,
+  "chi:gammaFoodFirstTrophicPriorityVerified": true,
+  "chi:alphaClosedLoopEtchantAndBioResinSupported": true,
+  "chi:nuZeroHeavyMetalAzoDyeAndChromeFreeTanningVerified": true,
+  "chi:heavyMetalAndAzoDyeMg": 0,
+  "chi:solventClosedLoopRecoveryMinBp": 9450,
+  "chi:untreatedChemicalEffluentUg": 0,
+  "chi:failedResidueMuPyrolysisZeroRunoffVerified": true,
+  "chi:residentialHazardousChemistryColocationBanned": true,
+  "chi:hazardousLabBuddyMinStewards": 2,
+  "chi:statutoryChemicalSafetyAndPrecursorCarapaceCompliant": true,
+  "chi:honestNicheReagentL7TransitionFlag": true,
+  "chi:existingChiIotaGammaAlphaMuNuLensesPreserved": true
+}
+```
+
+> **Leitura Determinística — ***Bancada Química*** (`LENS-CHI-IOTA-CHEMBENCH`):** Síntese verde em fluxo contínuo `CHEM-2` (`Iota` `N = 4` nós replicados, deriva `22 bp <= 50 bp`, `>= 2` guardiões, zero colocalização residencial, uso duplo/`PFAS`/halogenados/`CS2` banidos), quarentena física entre vidrarias industriais (`Alfa`) e linhas clínicas/alimentares (`Chi`/`Gama`), prioridade alimentar `Gama`, `Nu` `0 mg` de corantes metálicos/azo e curtimento sem cromo, e recuperação `Mu` de `9.450 bp` (`>= 9.000 bp`) com `0 ug` de efluente sem tratamento (`material_id = 99`).

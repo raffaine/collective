@@ -199,3 +199,10 @@ Agissant comme pilier de contrôle analytique strictement séparé de la lentill
 ## 12. ***Mieux-Vivre*** (*Wellcraft*, `Chi + Iota + Gamma + Lambda + Tau`) — Copilier Épistémique par Paliers de Preuve et Anti-Charlatanisme (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`, `v3.6`)
 
 En préservant ***Tuteur Socratique***, ***Almanach***, ***Épistémè*** et carnets pré-enregistrés à 100 % (`existingChiIotaGammaLambdaTauLensesPreserved == true`), le `Scénario Iota` ancre la littératie empirique de ***Mieux-Vivre*** (`Scénario Chi` `v3.6`, [chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) : chaque guide préventif, nutritionnel, d'herboristerie ou de mouvement porte un **palier de preuve épistémique** explicite (`EVIDENCE_TIER_1_REPLICATED_CLINICAL` exigeant `iotaReplicatedNodesMinN >= 3` et la parité des résultats nuls, `EVIDENCE_TIER_2_TRADITIONAL_SAFE_COMPLEMENT` ou `EVIDENCE_TIER_3_PERSONAL_EXPLORATION_UNPROVEN`), bloquant la pseudoscience dangereuse (`hazardousPseudoscienceBlocked == true`) tout en gardant les requêtes `R0` sans trace (*Loi 25*).
+
+
+---
+
+## 13. ***Établi Chimique*** (*Chembench*, `Chi + Iota` Co-ancres · `Gamma`, `Alpha`, `Mu`, `Nu`) — Co-ancre de Métrologie Analytique, Spectres Ouverts et Refus Double Usage (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+En préservant ***Tuteur Socratique***, ***Almanach***, ***Épistémè*** et carnets pré-enregistrés à 100 % (`existingChiIotaGammaAlphaMuNuLensesPreserved == true`), le `Scénario Iota` co-ancre la lentille **`v3.6` *Établi Chimique*** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) : gouvernant la métrologie analytique `<= 50 bp` (`HPLC`/`GC-MS`/`FTIR`/`NMR`), la réplication `N >= 3` de chimie verte à parité de résultats nuls, les fiches `SDS`/`SIMDUT` ouvertes et le **Protocole de Refus** contre armes chimiques, explosifs, `PFAS` et viscose `CS2` au Grand Livre Thermodynamique.

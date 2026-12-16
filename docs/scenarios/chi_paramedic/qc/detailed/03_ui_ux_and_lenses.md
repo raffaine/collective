@@ -198,3 +198,30 @@ S'exécute strictement en local sur la `LocalFirstR0PersonalPocketDriveV50` du m
 | [ EXPLORER GUIDE IOTA ] [ SIGNAL AVEUGLE GAMMA ] [ OUVRIR L'OEIL INTERIEUR ] |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 7. Console de Lentille `v3.6` : ***Établi Chimique*** — Chimie fine verte et récupération de solvants (`/l6/chi/chembench`)
+
+Montée sur les postes sous hotte analytique et à flux continu (`CHEM-1`/`CHEM-2`), verrouillant visiblement la ségrégation entre lignes industrielles (`Alpha`/`Nu`) et cliniques/alimentaires (`Chi`/`Gamma`) :
+
+```text
++------------------------------------------------------------------------------+
+| ETABLI CHIMIQUE (/l6/chi/chembench) — CHIMIE FINE VERTE [v3.6 0-FLOTT.]      |
++------------------------------------------------------------------------------+
+| PALIER ACTIF: CHEM-2 (Microreacteurs Flux Continu et Biocatalyse)            |
+| SECURITE LAB: Colocalisation Residentielle INTERDITE [OK] | Binome >= 2 [OK] |
+| REFUS STRICT: Armes/Explosifs/PFAS/Halogenes/Viscose CS2 : INTERDITS    [OK] |
++------------------------------------------------------------------------------+
+| VERROUS MATERIELS ET QUARANTAINE (6 SCENARIOS)                               |
+|  * CHI + IOTA : Derive HPLC/GC-MS/FTIR : 22 bp (<= 50) | Replique N = 4 [OK] |
+|  * VERRERIE   : Industrielle (Alpha/Nu) != Clinique/Alimentaire (Chi/Ga)[OK] |
+|  * GAMMA BASE : Sous-produits / Surplus Non Alimentaires SEULEMENT      [OK] |
+|  * ALPHA / NU : Gravure PCB Regen · Bio-Resines · 0 mg Colorant Metall. [OK] |
+|  * MU BOUCLE  : Solvants Recuperes : 9 450 bp (>= 9 000) | Effl. : 0 ug [OK] |
++------------------------------------------------------------------------------+
+| CARAPACE LEGALE : CNESST SIMDUT-WHMIS / MELCCFP / CWC CONFORME          [OK] |
+| [ VERIFIER VERRERIE ] [ LANCER FLUX ] [ REDISTILLER ] [ PYROLYSE MU 99 ]     |
++------------------------------------------------------------------------------+
+```

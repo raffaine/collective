@@ -197,3 +197,30 @@ Runs strictly locally against the member's `LocalFirstR0PersonalPocketDriveV50`�
 | [ EXPLORE IOTA GUIDE ] [ SEND BLINDED GAMMA NEED ] [ OPEN TAU INNER EYE ]    |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 7. `v3.6` Lens Console: ***Chembench*** Green Fine Chemistry & Solvent Recovery Console (`/l6/chi/chembench`)
+
+Mounted on fume-hood analytical and continuous-flow slates (`CHEM-1`/`CHEM-2`), visibly locking vessel quarantine between industrial (`Alpha`/`Nu`) and clinical/food (`Chi`/`Gamma`) lines:
+
+```text
++------------------------------------------------------------------------------+
+| CHEMBENCH (/l6/chi/chembench) — GREEN FINE CHEMISTRY [v3.6 0-FLOAT]          |
++------------------------------------------------------------------------------+
+| ACTIVE TIER : CHEM-2 (Bioregional Continuous-Flow Microreactors & Bio-Cat)   |
+| LAB SAFETY  : Residential Co-Loc BANNED [OK] | Buddy Stewards: 2 (>= 2) [OK] |
+| REFUSAL LOCK: Weapons/Explosives/PFAS/Halogenated/CS2 Viscose: BANNED   [OK] |
++------------------------------------------------------------------------------+
+| SIX-SCENARIO MATERIAL & QUARANTINE INTERLOCKS                                |
+|  * CHI + IOTA : HPLC/GC-MS/FTIR Drift: 22 bp (<= 50) | Replicated N = 4 [OK] |
+|  * VESSEL WALL: Industrial (Alpha/Nu) != Clinical/Food (Chi/Gamma)      [OK] |
+|  * GAMMA FEED : Non-Food Byproduct/Surplus ONLY (Food-First Guard)      [OK] |
+|  * ALPHA/NU   : Regen PCB Etchant · Bio-Resins · 0 mg Heavy/Azo Dyes    [OK] |
+|  * MU CLOSURE : Solvent Recovery: 9,450 bp (>= 9,000) | Effluent: 0 ug  [OK] |
++------------------------------------------------------------------------------+
+| STATUTORY CARAPACE: OSHA / NR-15 / CNESST WHMIS / IBAMA / CWC COMPLIANT [OK] |
+| [ VERIFY VESSEL TAG ] [ START FLOW RUN ] [ REDISTILL SOLVENT ] [ MU 99 ]     |
++------------------------------------------------------------------------------+
+```

@@ -707,3 +707,41 @@ chi:ClinicalTriageAndPharmacopoeiaShape
   "chi:domesticCareTokenMinting": 0
 }
 ```
+
+
+---
+
+## 9. Ontologia de Lente `v3.6`: ***Bancada Química*** (*Chembench*) — Química Fina Verde Aberta (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`)
+
+`ChembenchOpenFineChemistryLedgerV50` (`chi:shape.chembench_open_fine_chemistry.v36` — contrato canônico [`shacl_chi_iota_chembench_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) impõe em mundo fechado (`@vocab: null`, `sh:closed: true`, zero floats) a ponte `Chi` + `Iota` + `Gama` + `Alfa` + `Mu` + `Nu` no Livro-Contábil:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:chembench:chem2-continuous-flow-v36",
+  "@type": "chi:ChembenchOpenFineChemistryLedgerV50",
+  "chi:lensId": "LENS-CHI-IOTA-CHEMBENCH",
+  "chi:consoleRoute": "/l6/chi/chembench",
+  "chi:fineChemistryTier": "CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM",
+  "chi:iotaReplicatedNodesMinN": 4,
+  "chi:metrologyDriftMaxBp": 22,
+  "chi:dualUseChemicalWeaponsAndExplosivesBanned": true,
+  "chi:pfasHalogenatedAndCs2ViscoseBanned": true,
+  "chi:industrialVsClinicalVesselCrossContaminationBanned": true,
+  "chi:gammaFoodFirstTrophicPriorityVerified": true,
+  "chi:alphaClosedLoopEtchantAndBioResinSupported": true,
+  "chi:nuZeroHeavyMetalAzoDyeAndChromeFreeTanningVerified": true,
+  "chi:heavyMetalAndAzoDyeMg": 0,
+  "chi:solventClosedLoopRecoveryMinBp": 9450,
+  "chi:untreatedChemicalEffluentUg": 0,
+  "chi:failedResidueMuPyrolysisZeroRunoffVerified": true,
+  "chi:residentialHazardousChemistryColocationBanned": true,
+  "chi:hazardousLabBuddyMinStewards": 2,
+  "chi:statutoryChemicalSafetyAndPrecursorCarapaceCompliant": true,
+  "chi:honestNicheReagentL7TransitionFlag": true,
+  "chi:existingChiIotaGammaAlphaMuNuLensesPreserved": true
+}
+```

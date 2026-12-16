@@ -68,3 +68,15 @@ Pour garantir que l'intervention clinique d'urgence et la confidentialité des d
 * **Gouvernance et preuves entières (`04` §7) :** Formalise le filtrage `N >= 3` des preuves cliniques, la confidentialité nutritionnelle `k >= 5` / `0 B` et l'étanchéité lecture seule de *L'Œil Intérieur*.
 * **BPMN 2.0 exécutable (`05` §9) :** Ajoute `ChiWellcraftPreventiveWellnessAndInnerEyeProcess` (`col:zeroFloatVerified="true"`).
 * **Guides opératoires (`06` §7) :** Ajoute `MED-11`–`MED-12` couvrant les cercles préventifs à paliers de preuve et l'alignement souverain de *L'Œil Intérieur* sur clé `R0`.
+
+
+---
+
+## 5. Extension de Lentille `v3.6` : ***Établi Chimique*** (*Chembench*, `LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`) — Chimie fine verte ouverte (`Chi` + `Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`)
+
+* **Ontologies et SHACL en monde fermé (`01` §9) :** Ajoute `ChembenchOpenFineChemistryLedgerV50` et `chi:shape.chembench_open_fine_chemistry.v36` ([`shacl_chi_iota_chembench_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) verrouillant `CHEM_0`–`CHEM_3`, `Iota` `N >= 3` / `<= 50 bp`, l'interdiction double usage/explosifs/`PFAS`/halogénés/`CS2`, la quarantaine industrielle (`Alpha`) vs clinique/alimentaire (`Chi`/`Gamma`), la priorité alimentaire `Gamma`, `Nu` `0 mg` colorants métalliques/azoïques et tannage sans chrome, `Mu` récupération `>= 9 000 bp` et `0 ug` d'effluent (`material_id = 99`), l'interdiction en milieu résidentiel, `>= 2` binômes et la conformité `CNESST SIMDUT-WHMIS`/`MELCCFP`/`CWC` au Grand Livre Thermodynamique.
+* **Intention sémantique (`02` §7) :** Ajoute `ChembenchOpenFineChemistryIntent` (`@vocab: null`, zéro flottant).
+* **Console Wireframe (`03` §7) :** Ajoute `/l6/chi/chembench` — Console ***Établi Chimique*** de chimie fine verte, flux continu et récupération de solvants.
+* **Gouvernance et preuves entières (`04` §8) :** Formalise quarantaine de verrerie, récupération de solvants `>= 9 000 bp`, `0 mg` colorants métalliques/azoïques et verrou `>= 2` gardiens sous hotte.
+* **BPMN 2.0 exécutable (`05` §10) :** Ajoute `ChiIotaChembenchGreenFineChemistryProcess` (`col:zeroFloatVerified="true"`).
+* **Guides opératoires (`06` §7) :** Ajoute `MED-13`–`MED-14` couvrant la synthèse en flux continu ségréguée et la redistillation de solvants / neutralisation `Mu 99`.

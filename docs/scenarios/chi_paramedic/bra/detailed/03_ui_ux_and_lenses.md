@@ -197,3 +197,30 @@ Opera estritamente de forma local sobre o `LocalFirstR0PersonalPocketDriveV50` d
 | [ EXPLORAR GUIA IOTA ] [ ENVIAR SINAL CEGO GAMA ] [ ABRIR OLHO INTERIOR ]    |
 +------------------------------------------------------------------------------+
 ```
+
+
+---
+
+## 7. Console de Lente `v3.6`: ***Bancada Química*** — Química Fina Verde e Recuperação de Solventes (`/l6/chi/chembench`)
+
+Instalado em bancadas de capela analítica e fluxo contínuo (`CHEM-1`/`CHEM-2`), travando visivelmente a segregação entre linhas industriais (`Alfa`/`Nu`) e clínicas/alimentares (`Chi`/`Gama`):
+
+```text
++------------------------------------------------------------------------------+
+| BANCADA QUIMICA (/l6/chi/chembench) — QUIMICA FINA VERDE [v3.6 0-FLOAT]      |
++------------------------------------------------------------------------------+
+| NIVEL ATIVO : CHEM-2 (Microrreatores em Fluxo Continuo e Biocatalise)        |
+| SEGURANCA   : Colocalizacao Residencial BANIDA [OK] | Dupla >= 2 Guard. [OK] |
+| RECUSA DURA : Armas/Explosivos/PFAS/Halogenados/Viscose CS2: BANIDOS    [OK] |
++------------------------------------------------------------------------------+
+| INTERTRAVAMENTOS DE MATERIAIS E QUARENTENA (6 CENARIOS)                      |
+|  * CHI + IOTA : Deriva HPLC/GC-MS/FTIR: 22 bp (<= 50) | Replicado N = 4 [OK] |
+|  * VIDRARIAS  : Industrial (Alfa/Nu) != Clinica/Alimentar (Chi/Gama)    [OK] |
+|  * GAMA BASE  : Apenas Subproduto/Excedente Nao Alimentar (Comida 1o)   [OK] |
+|  * ALFA / NU  : Corrosivo PCB Regen · Biorresinas · 0 mg Corante Metal  [OK] |
+|  * MU FECHADO : Solventes Recuperados: 9.450 bp (>= 9.000) | Efl.: 0 ug [OK] |
++------------------------------------------------------------------------------+
+| CARAPACA LEGAL: NR-15 / IBAMA / ANVISA / CWC EM CONFORMIDADE            [OK] |
+| [ VERIFICAR VIDRARIA ] [ INICIAR FLUXO ] [ REDESTILAR ] [ PIROLISE MU 99 ]   |
++------------------------------------------------------------------------------+
+```

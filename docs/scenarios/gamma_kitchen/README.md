@@ -277,3 +277,10 @@ The `v3.5` Engineering Deep Dive completes the 25-scenario Sovereign Stack by co
 ## `v3.6` Bridge: ***Wellcraft*** (`Chi + Iota + Gamma + Lambda + Tau`) Privacy-Preserving Nutritional Provision Co-Pillar (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`)
 
 Preserving ***The Pantry***, ***The Hearth / Bakery***, and ***The Homestead*** 100% intact (`existingChiIotaGammaLambdaTauLensesPreserved == true`), `Scenario Gamma` supplies the sovereign nutritional provision pillar of **`Scenario Chi`'s `v3.6` *Wellcraft*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)): personal `R0` micronutrient and therapeutic food priorities resolve locally inside *The Pantry* and emit strictly `BBS+` allergen masks plus blinded $k \ge 5$ communal Hearth signals (`gammaBlindedNutritionKAnonymityMin >= 5`, `gammaPersonalHealthProfileLeakBytes == 0`), constitutionally banning punitive calorie-shaming, body-weight rankings, and streak nagging (`punitiveCalorieShamingOrStreakNaggingBanned == true`, `domesticCareTokenMinting == 0`).
+
+
+---
+
+## `v3.6` Bridge: ***Chembench*** (`Chi + Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`) Food-First Bio-Feedstock Co-Pillar (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`)
+
+Preserving ***The Pantry***, ***The Hearth***, and ***The Homestead*** 100% intact, `Scenario Gamma` supplies renewable bio-feedstocks (fermentation ethanol, organic acids, plant oils/terpenes, glycerol, starch, botanical extracts) to **`v3.6` *Chembench*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) strictly under the **Food-First Trophic Guard (`gammaFoodFirstTrophicPriorityVerified == true`)**—drawing solely from non-food byproducts, waste streams, or post-`B_baseline` surplus—and enforcing absolute vessel quarantine from `Alpha` industrial chemistry (`industrialVsClinicalVesselCrossContaminationBanned == true`).

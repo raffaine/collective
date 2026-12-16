@@ -67,3 +67,15 @@ To prevent clinical emergency response and private patient care from ever being 
 * **Governance & Integer Proofs (`04` §7):** Formalizes `N >= 3` clinical evidence gating, `k >= 5` / `0 B` nutritional privacy, and read-only *Inner Eye* reality-alignment separation.
 * **Executable BPMN 2.0 (`05` §9):** Adds `ChiWellcraftPreventiveWellnessAndInnerEyeProcess` (`col:zeroFloatVerified="true"`).
 * **Runbooks (`06` §7):** Appends `MED-11`–`MED-12` covering *Wellcraft* evidence-tiered preventive circles and privacy-sovereign *Inner Eye* pocket-drive alignment.
+
+
+---
+
+## 5. `v3.6` Lens Expansion: ***Chembench*** (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`) — Open-Society Green Fine Chemistry (`Chi` + `Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`)
+
+* **Ontologies & Closed-World SHACL (`01` §9):** Adds `ChembenchOpenFineChemistryLedgerV50` and `chi:shape.chembench_open_fine_chemistry.v36` ([`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) locking `CHEM_0`–`CHEM_3` tiers, `Iota` `N >= 3` / `<= 50 bp` metrology, hard dual-use/explosives/PFAS/halogenated/`CS2` bans, industrial (`Alpha`) vs. clinical/food (`Chi`/`Gamma`) vessel quarantine, `Gamma` food-first trophic priority, `Nu` `0 mg` heavy-metal/azo dyes & chrome-free tanning, `Mu` `>= 9,000 bp` solvent recovery & `0 ug` effluent (`material_id = 99` pyrolysis), residential co-location ban, `>= 2` buddy stewards, and statutory `OSHA`/`NR-15`/`WHMIS`/`CWC` carapace.
+* **Semantic Intent (`02` §7):** Adds zero-float `@vocab: null` `ChembenchOpenFineChemistryIntent`.
+* **Console Wireframe (`03` §7):** Adds `/l6/chi/chembench` ***Chembench*** Green Fine Chemistry, Continuous-Flow & Solvent Recovery Console.
+* **Governance & Integer Proofs (`04` §8):** Formalizes vessel quarantine, `>= 9,000 bp` solvent recovery closure, `0 mg` heavy-metal dye limits, and `>= 2` buddy fume-hood safety gates.
+* **Executable BPMN 2.0 (`05` §10):** Adds `ChiIotaChembenchGreenFineChemistryProcess` (`col:zeroFloatVerified="true"`).
+* **Runbooks (`06` §7):** Appends `MED-13`–`MED-14` covering continuous-flow fine-chemistry release (`Alpha`/`Nu`/`Chi` segregation) and `Mu` solvent redistillation / `material_id = 99` neutralization.

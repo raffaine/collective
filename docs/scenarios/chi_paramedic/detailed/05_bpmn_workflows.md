@@ -344,3 +344,31 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 10. `v3.6` Executable BPMN 2.0: ***Chembench*** Continuous-Flow Green Fine Chemistry & Solvent Loop (`ChiIotaChembenchGreenFineChemistryProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  targetNamespace="https://w3id.org/collective/v1/chi/chembench"
+                  col:zeroFloatVerified="true">
+  <bpmn:process id="ChiIotaChembenchGreenFineChemistryProcess" isExecutable="true">
+    <bpmn:startEvent id="Start_ChembenchRun" name="Receive ChembenchOpenFineChemistryIntent (CHEM-0..CHEM-3)" />
+    <bpmn:serviceTask id="Task_RefusalAndSafetyCheck" name="Iota/Epsilon: Enforce Dual-Use/PFAS/CS2 Ban, Non-Residential Siting, &gt;= 2 Buddy Stewards &amp; WHMIS/NR-15/CWC" col:daemon="col-kmsd" />
+    <bpmn:serviceTask id="Task_FeedstockAndVesselQuarantine" name="Gamma/Chi/Alpha: Verify Food-First Trophic Guard &amp; Strict Industrial vs Clinical/Food Vessel Segregation" col:daemon="col-execd" />
+    <bpmn:userTask id="Task_FlowSynthesisAndIotaAssay" name="Chi/Iota/Alpha/Nu: Run Continuous-Flow Synthesis / Botanical Dye-Tannin Extraction &amp; Verify &lt;= 50 bp HPLC/FTIR Purity" />
+    <bpmn:serviceTask id="Task_MuSolventRecoveryAndPyrolysis" name="Mu: Redistill &gt;= 9,000 bp Solvents, Regenerate Etchants &amp; Route Non-Recoverable Residue to Mu 99 (0 ug Effluent)" col:daemon="col-storaged" />
+    <bpmn:endEvent id="End_ChembenchCertified" name="Certified Green Reagent / Intermediate / Dye Lot Released With Zero Untreated Runoff" />
+
+    <bpmn:sequenceFlow id="cb1" sourceRef="Start_ChembenchRun" targetRef="Task_RefusalAndSafetyCheck" />
+    <bpmn:sequenceFlow id="cb2" sourceRef="Task_RefusalAndSafetyCheck" targetRef="Task_FeedstockAndVesselQuarantine" />
+    <bpmn:sequenceFlow id="cb3" sourceRef="Task_FeedstockAndVesselQuarantine" targetRef="Task_FlowSynthesisAndIotaAssay" />
+    <bpmn:sequenceFlow id="cb4" sourceRef="Task_FlowSynthesisAndIotaAssay" targetRef="Task_MuSolventRecoveryAndPyrolysis" />
+    <bpmn:sequenceFlow id="cb5" sourceRef="Task_MuSolventRecoveryAndPyrolysis" targetRef="End_ChembenchCertified" />
+  </bpmn:process>
+</bpmn:definitions>
+```

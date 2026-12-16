@@ -155,3 +155,10 @@ Portant la **Vague D** à `80 %` (`Theta` + `Mu` + `Eta` + `Nu`), la version `v3
 * **Mathématiques Entières d'Imbrication, Ressemelage et Partage `85/15` (`04`) :** Formalise le rendement de coupe ($\eta_{\mathrm{nest,bp}} \ge 9\,200\,\mathrm{bp}$), l'exergie de ressemelage Goodyear (`1 142 bp` multipliant la durée de vie par `10`) et la réserve créative `85 % / 15 %` du Pilier I.
 * **BPMN Exécutable Bassin de Fibres et Purge RAM (`05`) :** Ajoute le diagramme Mermaid et le XML BPMN 2.0 valide `NuFiberShedRamPurgeAndEthicalLeatherProcess` (`col:zeroFloatVerified="true"`).
 * **Nomenclature Stade I, Carapace Québécoise *Loi 25* / `CSA Z195` et 6 Manuels (`06`) :** Détaille l'équipement couture/projecteur DEL/cordonnerie/tannerie/filtres `50 um`, la carapace québécoise (*Loi 25* non-existence biométrique, `CSA Z195`/`RSST`, `RLRQ c. Q-2`) et six manuels opérationnels (`LOOM-01`..`LOOM-06`).
+
+
+---
+
+## 10. ***Établi Chimique*** (*Chembench*, `Chi + Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`) — Teintures Botaniques, Tannage Sans Chrome et Apprêts Zéro-PFAS (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+Le `Scénario Nu` s'arrime directement à ***Établi Chimique*** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) pour éliminer la chimie textile toxique : teintures botaniques normalisées (cuves d'indigo fermenté, roucou, garance, gaude, noyer), mordants sûrs fer/alun/tanin, tanins végétaux d'écorce sans chrome hexavalent, imperméabilisation cire d'abeille/végétale/colophane zéro PFAS et décreusage enzymatique avec recyclage vert de la cellulose (`nuZeroHeavyMetalAzoDyeAndChromeFreeTanningVerified == true`, `heavyMetalAndAzoDyeMg == 0`, `pfasHalogenatedAndCs2ViscoseBanned == true`) retournant chaque vêtement 100 % compostable vers `Mu`.

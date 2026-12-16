@@ -162,3 +162,10 @@ Avançando a **Onda D** diretamente a montante do `Cenário Theta`, a versão `v
 * **Matemática Inteira Exata de Estequiometria de Nutrientes e Emancipação (`04`):** Formaliza o fechamento inteiro de fósforo via estruvita (exemplo auditável de núcleo de `50` pessoas produzindo `~180 g/dia`), o reset atômico `0 s` em queda térmica e a inversão da margem de `4.000–6.000 bp` das terceirizadas de limpeza financiando salários dignos `R0` e liberação de terra (`Cenário Omega`).
 * **BPMN Executável em 5 Fluxos e Higienização (`05`):** Adiciona diagrama Mermaid e XML BPMN 2.0 válido `MuFiveStreamTriageThermophilicAndSanitationProcess` (`col:zeroFloatVerified="true"`).
 * **Lista de Materiais Estágio I, Paridade Quebequense e 6 Manuais Circulares (`06`):** Detalha o kit físico `PT100`/`TLUD`/estruvita/`UDDT`/hidropolpador/vapor seco, a paridade estatutária quebequense (`RLRQ c. Q-2`, `BNQ 0413-200`, `RECYC-QUÉBEC`, piso salarial sindical) e seis manuais determinísticos (`CIRC-01`..`CIRC-06`).
+
+
+---
+
+## 10. ***Bancada Química*** (*Chembench*, `Chi + Iota` · `Gama`, `Alfa`, `Mu`, `Nu`) — Recuperação Circular de Solventes e Fechamento Zero-Efluente (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+O `Cenário Mu` fecha o balanço de massa da ***Bancada Química*** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)): operando redestilação fracionada de solventes (`solventClosedLoopRecoveryMinBp >= 9000` para etanol, acetato de etila, acetona e água), recuperação fechada de cobre/ferro dos corrosivos do *Circuitbench* (`Alfa`) e pirólise monitorada de alta temperatura (`material_id = 99`) para resíduos não recuperáveis—garantindo `untreatedChemicalEffluentUg == 0` e `failedResidueMuPyrolysisZeroRunoffVerified == true` no Livro-Contábil.

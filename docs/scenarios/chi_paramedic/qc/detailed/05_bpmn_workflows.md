@@ -345,3 +345,31 @@ flowchart LR
   </bpmn:process>
 </bpmn:definitions>
 ```
+
+
+---
+
+## 10. BPMN 2.0 Exécutable `v3.6` : ***Établi Chimique*** — Chimie fine à flux continu et boucle solvants (`ChiIotaChembenchGreenFineChemistryProcess`)
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:col="https://w3id.org/collective/v1/"
+                  targetNamespace="https://w3id.org/collective/v1/chi/chembench"
+                  col:zeroFloatVerified="true">
+  <bpmn:process id="ChiIotaChembenchGreenFineChemistryProcess" isExecutable="true">
+    <bpmn:startEvent id="Start_ChembenchRun" name="Recevoir ChembenchOpenFineChemistryIntent (CHEM-0..CHEM-3)" />
+    <bpmn:serviceTask id="Task_RefusalAndSafetyCheck" name="Iota/Epsilon : Refus Double Usage/PFAS/CS2, Hors Residentiel, &gt;= 2 Gardiens et SIMDUT/MELCCFP/CWC" col:daemon="col-kmsd" />
+    <bpmn:serviceTask id="Task_FeedstockAndVesselQuarantine" name="Gamma/Chi/Alpha : Verifier Priorite Alimentaire et Segregation Stricte Verrerie Industrielle vs Clinique" col:daemon="col-execd" />
+    <bpmn:userTask id="Task_FlowSynthesisAndIotaAssay" name="Chi/Iota/Alpha/Nu : Executer Flux Continu / Extraction Botanique Nu et Verifier HPLC/FTIR &lt;= 50 bp" />
+    <bpmn:serviceTask id="Task_MuSolventRecoveryAndPyrolysis" name="Mu : Redistiller &gt;= 9 000 bp Solvants, Regenerer Bains et Router Residus vers Mu 99 (0 ug Effluent)" col:daemon="col-storaged" />
+    <bpmn:endEvent id="End_ChembenchCertified" name="Lot Vert Certifie Libere Avec Zero Effluent Non Traite" />
+
+    <bpmn:sequenceFlow id="cb1" sourceRef="Start_ChembenchRun" targetRef="Task_RefusalAndSafetyCheck" />
+    <bpmn:sequenceFlow id="cb2" sourceRef="Task_RefusalAndSafetyCheck" targetRef="Task_FeedstockAndVesselQuarantine" />
+    <bpmn:sequenceFlow id="cb3" sourceRef="Task_FeedstockAndVesselQuarantine" targetRef="Task_FlowSynthesisAndIotaAssay" />
+    <bpmn:sequenceFlow id="cb4" sourceRef="Task_FlowSynthesisAndIotaAssay" targetRef="Task_MuSolventRecoveryAndPyrolysis" />
+    <bpmn:sequenceFlow id="cb5" sourceRef="Task_MuSolventRecoveryAndPyrolysis" targetRef="End_ChembenchCertified" />
+  </bpmn:process>
+</bpmn:definitions>
+```

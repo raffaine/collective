@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-IOT
 
 ---
 
+## `v3.6` (2026-12-16) — ***Chembench*** (*Bancada Química* / *Établi Chimique*, `/l6/chi/chembench`) Analytical Metrology, Open Spectra & Dual-Use Refusal Co-Anchor (`Chi` + `Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`)
+* **What Changed:** Added Section 13 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) plus `docs/horizons_scenarios/iota_epistemic/` co-anchoring **`v3.6` *Chembench*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) with `N >= 3` green-synthesis replication, `<= 50 bp` `HPLC`/`GC-MS`/`FTIR` metrology, open `SDS`, and hard dual-use/PFAS/`CS2` refusal.
+
+---
+
 ## `v3.6` (2026-12-16) — ***Wellcraft*** (*Bem-Viver* / *Mieux-Vivre*, `/l6/chi/wellcraft`) Epistemic Evidence-Tier & Anti-Quackery Co-Pillar (`Chi` + `Iota` + `Gamma` + `Lambda` + `Tau`)
 * **What Changed:** Added Section 12 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Iota` (preserving *Socratic Tutor*, *Almanac*, and *Episteme* intact) as the empirical evidence-tier (`N >= 3` clinical replication + null-result parity) and anti-quackery (`hazardousPseudoscienceBlocked == true`) backbone of **`Scenario Chi`'s `v3.6` *Wellcraft*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)).
 

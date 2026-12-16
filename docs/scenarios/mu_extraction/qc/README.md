@@ -196,3 +196,10 @@ Poursuivant la **Vague D** directement en amont du `Scénario Theta`, la version
 * **Mathématiques Entières de Stœchiométrie et d'Émancipation (`04`) :** Formalise la récupération entière du phosphore par struvite (noyau de `50` personnes produisant `~180 g/jour`), la remise à zéro atomique `0 s` en cas de baisse thermique et la captation des `4 000–6 000 bp` de marge des sous-traitants commerciaux finançant des salaires décents `R0` et la libération foncière (`Scénario Omega`).
 * **BPMN Exécutable 5 Flux et Assainissement (`05`) :** Ajoute le diagramme Mermaid et le XML BPMN 2.0 valide `MuFiveStreamTriageThermophilicAndSanitationProcess` (`col:zeroFloatVerified="true"`).
 * **Nomenclature Stade I, Carapace Québécoise `BNQ`/`LNT` et 6 Manuels Circulaires (`06`) :** Détaille l'équipement `PT100`/`TLUD`/struvite/`UDDT`/hydropulpeur/vapeur sèche, la carapace québécoise (`RLRQ c. Q-2`, `BNQ 0413-200`, `RECYC-QUÉBEC`, *Décret sur le personnel d'entretien d'édifices publics*) et six manuels déterministes (`CIRC-01`..`CIRC-06`).
+
+
+---
+
+## 10. ***Établi Chimique*** (*Chembench*, `Chi + Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`) — Récupération Circulaire des Solvants et Fermeture Zéro Effluent (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+Le `Scénario Mu` boucle le bilan massique de ***Établi Chimique*** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) : redistillation fractionnée des solvants (`solventClosedLoopRecoveryMinBp >= 9000` pour éthanol, acétate d'éthyle, acétone et eau), récupération en boucle fermée du cuivre/fer des bains *Établi-Circuit* (`Alpha`) et pyrolyse haute température (`material_id = 99`) pour tout résidu non récupérable — verrouillant `untreatedChemicalEffluentUg == 0` et `failedResidueMuPyrolysisZeroRunoffVerified == true` au Grand Livre Thermodynamique.

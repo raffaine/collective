@@ -310,3 +310,10 @@ Extending upward from *Circuitbench* (`SIL-0`) while preserving *Circuitbench*, 
 ## 14. ***Materia Medica*** (`Chi + Iota + Alpha + Theta + Kappa + Tau + Phi`) Open MedTech & Helium-Free Halbach MRI Co-Pillar (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
 
 Co-linked into **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), `Scenario Alpha` (paired with `Zero`/`Lithos`) builds and repairs zero-DRM `MED-1` clinical devices (`openMedtechZeroDrmHeliumFreeMriSupported == true`: autoclaves, PSA oxygen concentrators, infusion pumps, open `HPLC`, open ultrasound, and permanent-magnet `0.05–0.5 T` Halbach Open MRI requiring zero liquid helium), enforcing immediate volatile RAM wipe after writing diagnostic scans strictly to the patient's `R0` pocket drive.
+
+
+---
+
+## 15. ***Chembench*** (`Chi + Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`) Closed-Loop Etchants, Bio-Resins & Open Microreactor Co-Pillar (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+Preserving ***Circuitbench***, ***Powerbench***, and ***Cellbench*** 100% intact, `Scenario Alpha` connects bidirectionally with **`v3.6` *Chembench*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)): receiving closed-loop regenerated copper/ferric PCB etchants (*Circuitbench*), rosin solder fluxes, PFAS-free photoresists (*Lithos*), electrolyte salts (*Cellbench*), and bio-resins (`alphaClosedLoopEtchantAndBioResinSupported == true`), while fabricating open-hardware continuous-flow microreactors, syringe pumps, and fume-hood interlocks under hard **industrial-vs.-clinical vessel quarantine (`industrialVsClinicalVesselCrossContaminationBanned == true`)**.

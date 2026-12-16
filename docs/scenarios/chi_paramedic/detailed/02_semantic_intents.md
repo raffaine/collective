@@ -550,3 +550,43 @@ Bridges `Chi` preventive physiology with `Iota` evidence-tiered literacy, `Gamma
 ```
 
 > **Deterministic Read-Back — ***Wellcraft*** (`LENS-CHI-WELLCRAFT`):** Evidence Tier 1 (`Iota` `N = 4` replicated nodes, hazardous pseudoscience blocked), `Gamma` blinded nutritional provision (`k >= 5`, `0 B` personal profile leak, zero diet-culture shaming), `Lambda` convivial body-mind practice (zero leaderboards/monetization), and read-only socially grounded model source for `Tau`'s *Inner Eye* (`0` L3–L5 write-back, voluntary self-shaped commitments matched against `R0` pocket-drive reality, `0 B` cloud wearables, `0 B` smartphone flash, unilateral Right-to-Destroy, `0` care tokens).
+
+
+---
+
+## 7. `v3.6` ***Chembench*** Open-Society Green Fine Chemistry Intent (`ChembenchOpenFineChemistryIntent`)
+
+Coordinates `CHEM-1` watershed analytical/formulation labs and `CHEM-2` bioregional continuous-flow microreactors across `Chi`, `Iota`, `Gamma`, `Alpha`, `Mu`, and `Nu` under strict vessel quarantine, `>= 9,000 bp` solvent recovery, and `0 mg` heavy-metal/azo dye guarantees:
+
+```json
+{
+  "@context": {
+    "@vocab": null,
+    "chi": "https://collective.network/ontology/v1/chi/"
+  },
+  "@id": "urn:collective:chi:intent:chembench-continuous-flow-001",
+  "@type": "chi:ChembenchOpenFineChemistryIntent",
+  "chi:lensId": "LENS-CHI-IOTA-CHEMBENCH",
+  "chi:consoleRoute": "/l6/chi/chembench",
+  "chi:fineChemistryTier": "CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM",
+  "chi:iotaReplicatedNodesMinN": 4,
+  "chi:metrologyDriftMaxBp": 22,
+  "chi:dualUseChemicalWeaponsAndExplosivesBanned": true,
+  "chi:pfasHalogenatedAndCs2ViscoseBanned": true,
+  "chi:industrialVsClinicalVesselCrossContaminationBanned": true,
+  "chi:gammaFoodFirstTrophicPriorityVerified": true,
+  "chi:alphaClosedLoopEtchantAndBioResinSupported": true,
+  "chi:nuZeroHeavyMetalAzoDyeAndChromeFreeTanningVerified": true,
+  "chi:heavyMetalAndAzoDyeMg": 0,
+  "chi:solventClosedLoopRecoveryMinBp": 9450,
+  "chi:untreatedChemicalEffluentUg": 0,
+  "chi:failedResidueMuPyrolysisZeroRunoffVerified": true,
+  "chi:residentialHazardousChemistryColocationBanned": true,
+  "chi:hazardousLabBuddyMinStewards": 2,
+  "chi:statutoryChemicalSafetyAndPrecursorCarapaceCompliant": true,
+  "chi:honestNicheReagentL7TransitionFlag": true,
+  "chi:existingChiIotaGammaAlphaMuNuLensesPreserved": true
+}
+```
+
+> **Deterministic Read-Back — ***Chembench*** (`LENS-CHI-IOTA-CHEMBENCH`):** `CHEM-2` continuous-flow green synthesis (`Iota` `N = 4` replicated nodes, `22 bp <= 50 bp` metrology, `>= 2` buddy stewards, zero residential co-location, dual-use/PFAS/halogenated/`CS2` hard-banned), hard vessel quarantine between `Alpha` industrial reagents and `Chi`/`Gamma` clinical/food lines, `Gamma` food-first trophic guard, `Nu` `0 mg` heavy-metal/azo dyes & chrome-free tanning, and `Mu` `9,450 bp` (`>= 9,000 bp`) closed-loop solvent recovery with `0 ug` untreated effluent (`material_id = 99` residue pyrolysis).

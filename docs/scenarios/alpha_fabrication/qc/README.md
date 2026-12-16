@@ -201,3 +201,10 @@ Prolongeant *Établi-Circuit* (`SIL-0`) tout en préservant intégralement *Éta
 ## 14. ***Materia Medica*** (`Chi + Iota + Alpha + Thêta + Kappa + Tau + Phi`) MedTech libre et IRM Halbach sans hélium (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
 
 Relié à la lentille **`v3.6` *Materia Medica* du `Scénario Chi`** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), le `Scénario Alpha` (`Zéro`/`Lithos`) fabrique et répare l'équipement clinique `MED-1` sans DRM (*Loi 29*, `openMedtechZeroDrmHeliumFreeMriSupported == true` : autoclaves, oxygène PSA, pompes à perfusion, `HPLC`, échographe et IRM Halbach `0,05–0,5 T` sans hélium liquide), en écrivant les clichés uniquement sur la clé `R0` du patient avec effacement RAM immédiat.
+
+
+---
+
+## 15. ***Établi Chimique*** (*Chembench*, `Chi + Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`) — Copilier de Bains Régénérés, Bio-Résines et Microréacteurs Libres (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+En préservant ***Établi-Circuit***, ***Powerbench*** et ***Cellbench*** à 100 %, le `Scénario Alpha` s'arrime à ***Établi Chimique*** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) : recevant des bains de gravure cuivre/fer régénérés en boucle fermée, flux de colophane, photorésines sans PFAS (*Lithos*), électrolytes (*Cellbench*) et bio-résines (`alphaClosedLoopEtchantAndBioResinSupported == true`), tout en fabriquant des microréacteurs à flux continu, pousse-seringues et verrouillages de hotte sous **quarantaine stricte entre verrerie industrielle et lignes cliniques/alimentaires (`industrialVsClinicalVesselCrossContaminationBanned == true`)**.

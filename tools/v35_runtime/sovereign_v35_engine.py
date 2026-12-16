@@ -2094,6 +2094,98 @@ def validate_wellcraft_preventive_wellness_and_inner_eye(
     }
 
 
+def validate_chembench_open_fine_chemistry(
+    fine_chemistry_tier: str,
+    iota_replicated_nodes_n: int,
+    metrology_drift_bp: int,
+    dual_use_weapons_or_explosives_attempted: bool,
+    pfas_halogenated_or_cs2_viscose_attempted: bool,
+    industrial_vs_clinical_vessel_crosscontam_attempted: bool,
+    gamma_food_first_trophic_priority_verified: bool,
+    alpha_closed_loop_etchant_and_bioresin_supported: bool,
+    nu_zero_heavy_metal_azo_dye_and_chrome_free_tanning_verified: bool,
+    heavy_metal_and_azo_dye_mg: int,
+    solvent_closed_loop_recovery_bp: int,
+    untreated_chemical_effluent_ug: int,
+    failed_residue_mu_pyrolysis_zero_runoff_verified: bool,
+    residential_hazardous_chemistry_colocation_attempted: bool,
+    hazardous_lab_buddy_stewards: int,
+    statutory_chemical_safety_and_precursor_carapace_compliant: bool,
+    existing_chi_iota_gamma_alpha_mu_nu_lenses_preserved: bool,
+    honest_niche_reagent_l7_transition_flag: bool = True,
+) -> Dict[str, Any]:
+    """
+    Pure 64-bit integer validator for Scenario Chi + Iota Chembench
+    (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`) bridged to Gamma, Alpha, Mu, and Nu:
+    - Enforces 4-tier stratified fine chemistry (`CHEM_0`..`CHEM_3`) with hard bans on
+      dual-use chemical weapons/explosives, PFAS/halogenated solvents/CS2 viscose, and
+      residential R0/R1 co-location of hazardous synthesis.
+    - Enforces absolute vessel/line quarantine between Alpha industrial reagents and
+      Chi/Gamma human-consumption clinical/food batches, plus Gamma food-first trophic guard.
+    - Enforces Nu zero heavy-metal/azo dyes & chrome-free vegetable tanning, Mu >= 9,000 bp
+      closed-loop solvent recovery with 0 ug untreated effluent & material_id=99 pyrolysis,
+      Iota N>=3 replication / <= 50 bp metrology, >= 2 buddy stewards, and OSHA/NR-15/WHMIS/CWC.
+    """
+    valid_tiers = {
+        "CHEM_0_HOUSEHOLD_GREEN_APOTHECARY",
+        "CHEM_1_WATERSHED_ANALYTICAL_AND_FORMULATION",
+        "CHEM_2_BIOREGIONAL_CONTINUOUS_FLOW_FINE_CHEM",
+        "CHEM_3_PLANETARY_GREEN_CHEMISTRY_COMMONS",
+    }
+    if fine_chemistry_tier not in valid_tiers:
+        raise SovereignInvariantError("ERR_CHEMBENCH_INVALID_TIER", fine_chemistry_tier)
+
+    for name, val in [
+        ("iota_replicated_nodes_n", iota_replicated_nodes_n),
+        ("metrology_drift_bp", metrology_drift_bp),
+        ("heavy_metal_and_azo_dye_mg", heavy_metal_and_azo_dye_mg),
+        ("solvent_closed_loop_recovery_bp", solvent_closed_loop_recovery_bp),
+        ("untreated_chemical_effluent_ug", untreated_chemical_effluent_ug),
+        ("hazardous_lab_buddy_stewards", hazardous_lab_buddy_stewards),
+    ]:
+        checked_i64(val, name)
+
+    if not existing_chi_iota_gamma_alpha_mu_nu_lenses_preserved:
+        raise SovereignInvariantError("ERR_CHEMBENCH_EXISTING_LENSES_PRESERVATION_REQUIRED")
+    if dual_use_weapons_or_explosives_attempted or pfas_halogenated_or_cs2_viscose_attempted:
+        raise SovereignInvariantError("ERR_CHEMBENCH_DUAL_USE_OR_TOXIC_CHEMISTRY_BANNED")
+    if industrial_vs_clinical_vessel_crosscontam_attempted or not gamma_food_first_trophic_priority_verified:
+        raise SovereignInvariantError("ERR_CHEMBENCH_CONTAMINATION_OR_FOOD_TROPHIC_BREACH")
+    if (
+        not alpha_closed_loop_etchant_and_bioresin_supported
+        or not nu_zero_heavy_metal_azo_dye_and_chrome_free_tanning_verified
+        or heavy_metal_and_azo_dye_mg != 0
+    ):
+        raise SovereignInvariantError("ERR_CHEMBENCH_ALPHA_OR_NU_MATERIAL_BREACH")
+    if (
+        solvent_closed_loop_recovery_bp < 9000
+        or solvent_closed_loop_recovery_bp > BP_SCALE
+        or untreated_chemical_effluent_ug != 0
+        or not failed_residue_mu_pyrolysis_zero_runoff_verified
+    ):
+        raise SovereignInvariantError("ERR_CHEMBENCH_SOLVENT_RECOVERY_OR_EFFLUENT_BREACH")
+    if (
+        iota_replicated_nodes_n < 3
+        or metrology_drift_bp < 0
+        or metrology_drift_bp > 50
+        or residential_hazardous_chemistry_colocation_attempted
+        or hazardous_lab_buddy_stewards < 2
+        or not statutory_chemical_safety_and_precursor_carapace_compliant
+        or not honest_niche_reagent_l7_transition_flag
+    ):
+        raise SovereignInvariantError("ERR_CHEMBENCH_LAB_SAFETY_OR_METROLOGY_BREACH")
+
+    return {
+        "verified": True,
+        "lensId": "LENS-CHI-IOTA-CHEMBENCH",
+        "consoleRoute": "/l6/chi/chembench",
+        "fineChemistryTier": fine_chemistry_tier,
+        "solventClosedLoopRecoveryBp": solvent_closed_loop_recovery_bp,
+        "untreatedChemicalEffluentUg": 0,
+        "heavyMetalAndAzoDyeMg": 0,
+    }
+
+
 
 
 

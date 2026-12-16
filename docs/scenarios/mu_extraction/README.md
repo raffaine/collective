@@ -179,3 +179,10 @@ Advancing **Wave D** directly upstream of `Scenario Theta`, `v3.5` upgrades all 
 * **Exact 64-Bit Integer Nutrient Stoichiometry & Sanitation Emancipation Math (`04`):** Formalizes exact integer struvite phosphorus closure (`50`-person pod worked audit yielding `~180 g/day` dry struvite), the atomic `0 s` thermal-dip clock reset rule, and the `4,000–6,000 bp` corporate cleaning-broker margin inversion funding `R0` living wages and `Scenario Omega` land liberation.
 * **Executable Five-Stream & Sanitation BPMN (`05`):** Adds Mermaid + valid BPMN 2.0 XML `MuFiveStreamTriageThermophilicAndSanitationProcess` (`col:zeroFloatVerified="true"`).
 * **Stage I Circular Yard BOM, Québec `BNQ`/`LNT` Carapace & 6 Circularity Runbooks (`06`):** Details a buildable Stage I `PT100`/`TLUD`/struvite/`UDDT`/hydropulper/steam-sanitation BOM, the Québec statutory carapace (`RLRQ c. Q-2`, `BNQ 0413-200`, `RECYC-QUÉBEC`, `Décret sur le personnel d'entretien` union wage floor), and six deterministic operational runbooks (`CIRC-01`..`CIRC-06`).
+
+
+---
+
+## 10. ***Chembench*** (`Chi + Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`) Circular Solvent Reclamation & Zero-Runoff Residue Closure (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+`Scenario Mu` closes the thermodynamic mass balance of **`v3.6` *Chembench*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)): executing fractional solvent redistillation (`solventClosedLoopRecoveryMinBp >= 9000` for ethanol, ethyl acetate, acetone, and process water), closed-loop copper/iron recovery from spent `Alpha` *Circuitbench* etchants, and monitored high-temperature pyrolysis/mineralization (`material_id = 99`) for all non-recoverable chemical residues—strictly enforcing `untreatedChemicalEffluentUg == 0` and `failedResidueMuPyrolysisZeroRunoffVerified == true`.

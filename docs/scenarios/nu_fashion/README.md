@@ -154,3 +154,10 @@ Advancing **Wave D** to `80%` (`Theta` + `Mu` + `Eta` + `Nu`), `v3.5` upgrades a
 * **Exact 64-Bit Integer Nesting, Resoling Exergy & `85/15` Loom Math (`04`):** Formalizes cloth nesting yield ($\eta_{\mathrm{nest,bp}} \ge 9{,}200\,\mathrm{bp}$), cobbler resoling exergy ($1{,}142\,\mathrm{bp}$ worked Goodyear-welt audit extending boot life `10x`), and the Pillar I `85% / 15%` staple-vs-creative loom split.
 * **Executable Fiber-Shed & RAM-Purge BPMN (`05`):** Adds Mermaid + valid BPMN 2.0 XML `NuFiberShedRamPurgeAndEthicalLeatherProcess` (`col:zeroFloatVerified="true"`).
 * **Stage I Atelier/Tannery BOM, Québec *Loi 25* / `CSA Z195` Carapace & 6 Runbooks (`06`):** Details a buildable Stage I sewing/LED-projector/cobbler/tannery/microfiber-filter BOM, the Québec statutory carapace (*Loi 25* biometric non-existence, `CSA Z195`/`RSST` `PPE`, `RLRQ c. Q-2`), and six operational runbooks (`LOOM-01`..`LOOM-06`).
+
+
+---
+
+## 10. ***Chembench*** (`Chi + Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`) Botanical Dyes, Chrome-Free Tanning & Zero-PFAS Textile Finishes (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+`Scenario Nu` couples directly with **`v3.6` *Chembench*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) to eliminate toxic legacy textile chemistry: sourcing standardized botanical dyes (indigo fermentation vats, *urucum*, madder, weld, walnut), safe iron/alum/tannin mordants, chrome-free bark/mimosa vegetable tannins, beeswax/plant-wax/rosin zero-PFAS waterproofing, and gentle enzymatic scouring/green cellulose recovery (`nuZeroHeavyMetalAzoDyeAndChromeFreeTanningVerified == true`, `heavyMetalAndAzoDyeMg == 0`, `pfasHalogenatedAndCs2ViscoseBanned == true`) so retired textiles return 100% compostably to `Mu`.

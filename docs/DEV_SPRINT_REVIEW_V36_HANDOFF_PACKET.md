@@ -6,7 +6,7 @@
   * **Pillar 3 (`L6` Domain Apps & `<col-ontology-lens>`):** [L6_LENSES_AND_ASSETS_BACKLOG_V9.md](../L6_LENSES_AND_ASSETS_BACKLOG_V9.md) (`V9.1.0`, last synced `2026-12-02 @ dad932e`)
   * **Macro Games (`Horizons: Towns` & `Horizons: Earth`):** [HORIZONS_ARCHITECTURE.md](./HORIZONS_ARCHITECTURE.md) · [HORIZONS_TOWNS_GDD.md](./HORIZONS_TOWNS_GDD.md) · [HORIZONS_EARTH_GDD.md](./HORIZONS_EARTH_GDD.md)
 * **Spec & Reference Code Anchor:** `arch-v2-genesis @ 51d84fe` + [V36_ARCHITECTURAL_CHANGES_SUMMARY.md](./V36_ARCHITECTURAL_CHANGES_SUMMARY.md)
-* **Live Reference Runtime & CI Gates:** [sovereign_v35_engine.py](../tools/v35_runtime/sovereign_v35_engine.py) · [audit_v35_corpus.py](../tools/v35_runtime/audit_v35_corpus.py) · [test_red_team_v35_falsification.py](../tests/adversarial/test_red_team_v35_falsification.py) (`94/94` passing, `0` floats)
+* **Live Reference Runtime & CI Gates:** [sovereign_v35_engine.py](../tools/v35_runtime/sovereign_v35_engine.py) · [audit_v35_corpus.py](../tools/v35_runtime/audit_v35_corpus.py) · [test_red_team_v35_falsification.py](../tests/adversarial/test_red_team_v35_falsification.py) (`98/98` passing, `0` floats)
 
 > [!IMPORTANT]
 > **Sprint Discipline Rule:** No edits have been applied directly to the `V9.1` backlogs or `HORIZONS_*` specs by this packet. Do **NOT** derail **Track 0.5 (`V9-*-SEAM`, `26 SP`)**—finishing the `Simulated L2 (0x01) <-> External L3` seam (`OAS9-S0-001..002`, `SS9-S0-001..002`, `L6A-S0-001..002`) remains P0. Use this packet during Sprint Review to (1) lock in **immediate schema/contract updates** affecting Track 0.5 and Wave A/B, (2) adopt the **Grounded Semantic Layer (L1–L5) scope lock** for `col-commonsd` and `<col-ontology-lens>`, and (3) stage Wave C–G `v3.6` contracts cleanly for `V9.2`.
@@ -17,8 +17,8 @@
 
 | Dimension | `V9.1` Freeze (`2026-12-02`, `dad932e`) | Current `v3.6` Baseline (`51d84fe`) | Engineering Consequence |
 | :--- | :--- | :--- | :--- |
-| **Closed-World SHACL Shapes (`core/6_intent/shacl/`)** | `3` seed shapes (`oasis_beacon`, `zero_lifecycle`, `tau_genesis`) | **`22` total files (`19` new `v3.5`/`v3.6` shapes)** | Ready-to-ingest contracts for `col-commonsd` & `<col-ontology-lens>` (`Gate C`). |
-| **Executable Python Reference Validators** | None in `tools/v35_runtime/` | **Full zero-float engine (`sovereign_v35_engine.py`) + `94/94` tests** | Exact integer bit-level oracle for C++20/WASM port verification. |
+| **Closed-World SHACL Shapes (`core/6_intent/shacl/`)** | `3` seed shapes (`oasis_beacon`, `zero_lifecycle`, `tau_genesis`) | **`23` total files (`20` new `v3.5`/`v3.6` shapes)** | Ready-to-ingest contracts for `col-commonsd` & `<col-ontology-lens>` (`Gate C`). |
+| **Executable Python Reference Validators** | None in `tools/v35_runtime/` | **Full zero-float engine (`sovereign_v35_engine.py`) + `98/98` tests** | Exact integer bit-level oracle for C++20/WASM port verification. |
 | **Human × Natural Biomes** | `BIOME-01..09` in `HORIZONS_*` docs | **`12/12` (`BIOME-01..12`)** (`36` SHACL manifests) | Adds `BIOME-10` Winter Plex, `BIOME-11` Forest Town, and **`BIOME-12` `FPIC_ANCESTRAL_OPT_IN_ONLY`** hard lock. |
 | **Layer 6 Lens Constellation** | `4` core Wave A/B lenses | **`15+` formally specified Lenses** (Waves `A`–`G`) | Proves `<col-ontology-lens>` dynamic SHACL rendering is mandatory (cannot hand-code static views). |
 | **Red-Team & L7 DES Calibration** | Informal risk notes | **`24/24` vectors (`8,831 bp` cov / `1,169 bp` residual) + Two-Axis Harm-Reduction** | Provides calibrated `col-adversaryd` DES shock models and mandatory anti-utopian CI assertions. |
@@ -75,7 +75,7 @@ flowchart TD
   3. Support **bounded local graph queries** (e.g., proving zero graph edge from `Chi`/`Tau`/`Phi` private records into any `Xenia` external manifest, or tracing a recalled `Cellbench` lot CID to dependent `R1` shelters).
 
 ### 3.2. `v3.6` SHACL Contracts & Target Daemon Mapping (Porting Checklist)
-All `19` new contracts in `core/6_intent/shacl/` have live Python reference validators in [sovereign_v35_engine.py](../tools/v35_runtime/sovereign_v35_engine.py) ready to port to `collective::v51` C++ PODs/validators:
+All `20` new contracts in `core/6_intent/shacl/` have live Python reference validators in [sovereign_v35_engine.py](../tools/v35_runtime/sovereign_v35_engine.py) ready to port to `collective::v51` C++ PODs/validators:
 
 | SHACL Contract (`core/6_intent/shacl/`) | Primary Target Daemons | Hard Invariants to Preserve in C++ |
 | :--- | :--- | :--- |
@@ -94,6 +94,7 @@ All `19` new contracts in `core/6_intent/shacl/` have live Python reference vali
 | [shacl_zero_lithos_v36.jsonld](../core/6_intent/shacl/shacl_zero_lithos_v36.jsonld) | `col-storaged`, `col-commonsd`, `col-kmsd` | `SIL-0..3` open-silicon tier provenance, silicon-backdoor audit flags, `0` backyard-EUV fantasy claims. |
 | [shacl_chi_materia_medica_v36.jsonld](../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld) | `col-storaged`, `col-commonsd`, `col-kmsd` | `MED-0..3` open pharma/MedTech, `HPLC >= 9950 bp`, hard **`Chi`/`Tau`/`Phi` zero-cloud clinical privacy triad**. |
 | [shacl_chi_wellcraft_v36.jsonld](../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld) | `col-commonsd`, `col-kmsd` | `Iota` `N >= 3` evidence tiers + quackery block, `Gamma` `k >= 5` / `0 B` leak nutrition, `Lambda` convivial body-mind, read-only `Tau` *Inner Eye* model source (`0` L3–L5 write-back, `0 B` cloud wearables, `0 B` mobile flash). |
+| [shacl_chi_iota_chembench_v36.jsonld](../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld) | `col-storaged`, `col-execd`, `col-kmsd`, `col-adversaryd` | `CHEM-0..3` continuous-flow fine chemistry, dual-use/`PFAS`/`CS2` refusal, hard industrial (`Alpha`) vs. clinical/food (`Chi`/`Gamma`) vessel quarantine, `Gamma` food-first priority, `Nu` `0 mg` heavy-metal/azo dyes & chrome-free tanning, `Mu` `>= 9,000 bp` solvent recovery & `0 ug` effluent, `>= 2` buddy stewards. |
 
 ### 3.3. `col-adversaryd` (`L7` DES) — Two-Axis Realist Harm-Reduction Shocks
 * Update virtual L7 DES shock generators in `col-adversaryd` (`<= 24M`, strictly `--uds-in /run/collective/ipc/l6_l7.sock`, `0` `--uds-out`) to model **irreducible high-severity shocks** along two separate parameters rather than binary "prevented / failed":
@@ -111,7 +112,7 @@ All `19` new contracts in `core/6_intent/shacl/` have live Python reference vali
   2. ***Atrium* Cluster Balance Card:** Visualizes R0 suite count (`4–6`), private balcony compliance (`100%`), and shared full-bath ratio (`>= 2`).
   3. ***Lithos* & *Materia Medica* Tier Lineage Viewer:** Lightweight DAG view over L2 `PROV-O`/CID provenance chains (`SIL-0..3` / `MED-0..3` + `HPLC >= 9,950 bp` certificate verification) inside `eink-1bit.css` / `WCAG 2.2 AAA`.
 * **CI Integration (`L6A-S0-002` — `sdd_compiler.py`):**
-  * Wire [audit_v35_corpus.py](../tools/v35_runtime/audit_v35_corpus.py) (`94/94` tests, `@vocab: null`, zero floats, tri-locale parity, anti-utopian residual floors, PT-BR *Livro-Contábil* hygiene) directly into `sdd_compiler.py` CI alongside `Gates A/B/C + 1–5`.
+  * Wire [audit_v35_corpus.py](../tools/v35_runtime/audit_v35_corpus.py) (`98/98` tests, `@vocab: null`, zero floats, tri-locale parity, anti-utopian residual floors, PT-BR *Livro-Contábil* hygiene) directly into `sdd_compiler.py` CI alongside `Gates A/B/C + 1–5`.
 
 ---
 

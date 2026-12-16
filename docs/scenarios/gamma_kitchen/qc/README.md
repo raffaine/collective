@@ -254,3 +254,10 @@ L'approfondissement d'ingénierie `v3.5` achève les 25 scénarios de la Pile So
 ## Pont `v3.6` : ***Mieux-Vivre*** (*Wellcraft*, `Chi + Iota + Gamma + Lambda + Tau`) — Copilier de Provision Nutritionnelle Confidentielle (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`)
 
 En préservant ***Le Garde-Manger***, ***L'Âtre / Boulangerie*** et ***Le Domaine*** à 100 % (`existingChiIotaGammaLambdaTauLensesPreserved == true`), le `Scénario Gamma` fournit le pilier nutritionnel souverain de ***Mieux-Vivre*** (`Scénario Chi` `v3.6`, [chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)) : les priorités nutritionnelles privées en `R0` se résolvent localement au *Garde-Manger* et n'émettent que des masques d'allergènes `BBS+` et des signaux aveugles `k >= 5` vers l'*Âtre Commun* (`gammaBlindedNutritionKAnonymityMin >= 5`, `gammaPersonalHealthProfileLeakBytes == 0`), bannissant culpabilisation calorique, classements pondéraux et harcèlement de séries (`punitiveCalorieShamingOrStreakNaggingBanned == true`, `domesticCareTokenMinting == 0`, *Loi 25*).
+
+
+---
+
+## Pont `v3.6` : ***Établi Chimique*** (*Chembench*, `Chi + Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`) — Copilier de Bio-Intrants Sous Priorité Alimentaire (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`)
+
+En préservant ***Le Garde-Manger***, ***L'Âtre*** et ***Le Domaine*** à 100 %, le `Scénario Gamma` fournit des bio-intrants renouvelables (éthanol de fermentation, acides organiques, huiles végétales/terpènes, glycérol, amidon, extraits botaniques) à ***Établi Chimique*** ([chi_paramedic/qc/README.md](../../chi_paramedic/qc/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) strictement sous **Priorité Trophique Alimentaire (`gammaFoodFirstTrophicPriorityVerified == true`)** — uniquement sous-produits non alimentaires ou surplus post-`B_baseline` — et quarantaine physique totale face à la chimie industrielle (`Alpha`).

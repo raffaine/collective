@@ -4,6 +4,11 @@ This log records why architectural changes were made across versions of `SCN-ALP
 
 ---
 
+## `v3.6` (2026-12-16) — ***Chembench*** (*Bancada Química* / *Établi Chimique*, `/l6/chi/chembench`) Closed-Loop Etchants, Bio-Resins & Continuous-Flow Microreactor Co-Pillar (`Chi` + `Iota` · `Gamma`, `Alpha`, `Mu`, `Nu`)
+* **What Changed:** Added Section 15 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) linking `Scenario Alpha` (*Circuitbench*, *Powerbench*, *Cellbench*) to **`v3.6` *Chembench*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) for closed-loop regenerated PCB etchants, rosin fluxes, PFAS-free photoresists, bio-resins, open continuous-flow microreactors, and strict industrial-vs.-clinical vessel quarantine.
+
+---
+
 ## `v3.6` (2026-12-13) — ***Materia Medica*** (`/l6/chi/materia-medica`) Open MedTech Hardware & Helium-Free `0.05–0.5 T` Halbach Open MRI Co-Pillar (`Chi` + `Iota` + `Alpha` + `Theta` + `Kappa` + `Tau` + `Phi`)
 * **What Changed:** Added Section 14 across [README.md](./README.md), [bra/README.md](./bra/README.md), and [qc/README.md](./qc/README.md) binding `Scenario Alpha` into **`Scenario Chi`'s `v3.6` *Materia Medica*** ([chi_paramedic/README.md](../chi_paramedic/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)) for zero-DRM `MED-1` open clinical hardware (autoclaves, PSA oxygen concentrators, infusion pumps, open `HPLC`, open ultrasound, helium-free `0.05–0.5 T` Halbach Open MRI) streaming scans strictly onto `Chi`/`Tau` `R0` pocket drives.
 

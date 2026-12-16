@@ -280,3 +280,10 @@ O Aprofundamento de Engenharia `v3.5` conclui os 25 cenários da Pilha Soberana 
 ## Ponte `v3.6`: ***Bem-Viver*** (*Wellcraft*, `Chi + Iota + Gama + Lambda + Tau`) — Copilar de Provisão Nutricional com Privacidade (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`)
 
 Preservando ***A Despensa***, ***A Cozinha / Padaria*** e ***O Sítio*** 100% intactos (`existingChiIotaGammaLambdaTauLensesPreserved == true`), o `Cenário Gama` fornece o pilar soberano de nutrição de ***Bem-Viver*** (`Cenário Chi` `v3.6`, [chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)): prioridades nutricionais privadas em `R0` resolvem-se localmente na *Despensa* e emitem apenas máscaras `BBS+` de alérgenos e sinais cegos `k >= 5` para a *Cozinha Comum* (`gammaBlindedNutritionKAnonymityMin >= 5`, `gammaPersonalHealthProfileLeakBytes == 0`), banindo cultura de dieta punitiva, rankings corporais e cobrança de sequências (`punitiveCalorieShamingOrStreakNaggingBanned == true`, `domesticCareTokenMinting == 0` no Livro-Contábil).
+
+
+---
+
+## Ponte `v3.6`: ***Bancada Química*** (*Chembench*, `Chi + Iota` · `Gama`, `Alfa`, `Mu`, `Nu`) — Copilar de Bioinsumos Sob Prioridade Alimentar (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`)
+
+Preservando ***A Despensa***, ***A Cozinha*** e ***O Sítio*** 100% intactos, o `Cenário Gama` fornece bioinsumos renováveis (etanol de fermentação, ácidos orgânicos, óleos vegetais/terpenos, glicerol, amido, extratos botânicos) à ***Bancada Química*** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) estritamente sob **Prioridade Trófica Alimentar (`gammaFoodFirstTrophicPriorityVerified == true`)**—apenas subprodutos não alimentares ou excedentes pós-`B_baseline`—e quarentena física total frente à química industrial (`Alfa`).

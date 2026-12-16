@@ -155,3 +155,10 @@ Levando a **Onda D** a `80%` (`Theta` + `Mu` + `Eta` + `Nu`), a versão `v3.5` e
 * **Matemática Inteira Exata de Encaixe, Ressola e Divisão `85/15` (`04`):** Formaliza rendimento de corte ($\eta_{\mathrm{nest,bp}} \ge 9.200\,\mathrm{bp}$), exergia de ressola Goodyear (`1.142 bp` ampliando a vida útil em `10x`) e a divisão `85% / 15%` do Pilar I.
 * **BPMN Executável de Bacia de Fibras e Expurgo RAM (`05`):** Adiciona diagrama Mermaid e XML BPMN 2.0 válido `NuFiberShedRamPurgeAndEthicalLeatherProcess` (`col:zeroFloatVerified="true"`).
 * **Lista de Materiais Estágio I, Paridade Quebequense e 6 Manuais do Ateliê (`06`):** Detalha o kit físico de costura/projetor LED/sapataria/curtume/filtros `50 um`, a paridade quebequense (*Loi 25*, `CSA Z195`/`RSST`, `RLRQ c. Q-2`) e seis manuais operacionais (`LOOM-01`..`LOOM-06`).
+
+
+---
+
+## 10. ***Bancada Química*** (*Chembench*, `Chi + Iota` · `Gama`, `Alfa`, `Mu`, `Nu`) — Corantes Botânicos, Curtimento Sem Cromo e Acabamentos Zero-PFAS (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+O `Cenário Nu` acopla-se diretamente à ***Bancada Química*** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) para eliminar química têxtil tóxica: extratos padronizados de corantes naturais (índigo fermentado, urucum, garança, nogueira), mordentes seguros de ferro/alúmen/tanino, taninos vegetais de acácia/casca livres de cromo hexavalente, impermeabilizantes de cera de abelha/vegetal/breu sem PFAS e purga enzimática com reciclagem limpa de celulose (`nuZeroHeavyMetalAzoDyeAndChromeFreeTanningVerified == true`, `heavyMetalAndAzoDyeMg == 0`, `pfasHalogenatedAndCs2ViscoseBanned == true`) devolvendo peças aposentadas 100% compostáveis ao `Mu` no Livro-Contábil.

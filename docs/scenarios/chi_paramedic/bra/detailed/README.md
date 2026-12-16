@@ -67,3 +67,15 @@ Para evitar que a resposta clínica de emergência e o cuidado privado ao pacien
 * **Governança e Provas Inteiras (`04` §7):** Formaliza os portões `N >= 3` de evidência clínica, privacidade nutricional `k >= 5` / `0 B` e separação somente-leitura do *Olho Interior*.
 * **BPMN 2.0 Executável (`05` §9):** Adiciona `ChiWellcraftPreventiveWellnessAndInnerEyeProcess` (`col:zeroFloatVerified="true"`).
 * **Runbooks (`06` §7):** Acrescenta `MED-11`–`MED-12` cobrindo rodas preventivas com níveis de evidência e alinhamento do *Olho Interior* sob soberania de privacidade em drive `R0`.
+
+
+---
+
+## 5. Expansão de Lente `v3.6`: ***Bancada Química*** (*Chembench*, `LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`) — Química Fina Verde Aberta (`Chi` + `Iota` · `Gama`, `Alfa`, `Mu`, `Nu`)
+
+* **Ontologias e SHACL em Mundo Fechado (`01` §9):** Adiciona `ChembenchOpenFineChemistryLedgerV50` e `chi:shape.chembench_open_fine_chemistry.v36` ([`shacl_chi_iota_chembench_v36.jsonld`](../../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)) travando `CHEM_0`–`CHEM_3`, `Iota` `N >= 3` / `<= 50 bp`, proibição de uso duplo/explosivos/`PFAS`/halogenados/`CS2`, quarentena industrial (`Alfa`) vs. clínica/alimentar (`Chi`/`Gama`), prioridade alimentar `Gama`, `Nu` `0 mg` corantes metálicos/azo e curtimento sem cromo, `Mu` recuperação `>= 9.000 bp` e `0 ug` de efluente (`material_id = 99`), proibição em moradias, `>= 2` guardiões e carapaça `NR-15`/`IBAMA`/`CWC` no Livro-Contábil.
+* **Intenção Semântica (`02` §7):** Adiciona `ChembenchOpenFineChemistryIntent` (`@vocab: null`, zero floats).
+* **Console Wireframe (`03` §7):** Adiciona `/l6/chi/chembench` — Console ***Bancada Química*** de Química Fina Verde, Fluxo Contínuo e Recuperação de Solventes.
+* **Governança e Provas Inteiras (`04` §8):** Formaliza quarentena de vidrarias, recuperação de solventes `>= 9.000 bp`, `0 mg` corantes metálicos/azo e trava de `>= 2` guardiões.
+* **BPMN 2.0 Executável (`05` §10):** Adiciona `ChiIotaChembenchGreenFineChemistryProcess` (`col:zeroFloatVerified="true"`).
+* **Runbooks (`06` §7):** Acrescenta `MED-13`–`MED-14` cobrindo síntese em fluxo contínuo segregada e redestilação de solventes / neutralização `Mu 99`.

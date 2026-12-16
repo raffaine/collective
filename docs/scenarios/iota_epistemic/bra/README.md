@@ -198,3 +198,10 @@ Atuando como pilar independente de controle analítico da lente **`v3.6` *Materi
 ## 12. ***Bem-Viver*** (*Wellcraft*, `Chi + Iota + Gama + Lambda + Tau`) — Copilar Epistêmico por Níveis de Evidência e Anticharlatanismo (`LENS-CHI-WELLCRAFT`, `/l6/chi/wellcraft`, `v3.6`)
 
 Preservando ***Tutor Socrático***, ***Almanaque***, ***Episteme*** e cadernos pré-registrados 100% intactos (`existingChiIotaGammaLambdaTauLensesPreserved == true`), o `Cenário Iota` ancora o letramento empírico de ***Bem-Viver*** (`Cenário Chi` `v3.6`, [chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_wellcraft_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_wellcraft_v36.jsonld)): todo guia preventivo, nutricional, fitoterápico ou corporal porta um **Nível de Evidência Epistêmica** explícito (`EVIDENCE_TIER_1_REPLICATED_CLINICAL` exigindo `iotaReplicatedNodesMinN >= 3` e paridade de resultados nulos, `EVIDENCE_TIER_2_TRADITIONAL_SAFE_COMPLEMENT` ou `EVIDENCE_TIER_3_PERSONAL_EXPLORATION_UNPROVEN`), bloqueando pseudociência perigosa (`hazardousPseudoscienceBlocked == true`) e mantendo consultas `R0` sem rastro no Livro-Contábil.
+
+
+---
+
+## 13. ***Bancada Química*** (*Chembench*, `Chi + Iota` Coâncoras · `Gama`, `Alfa`, `Mu`, `Nu`) — Coâncora de Metrologia Analítica, Espectros Abertos e Recusa de Uso Duplo (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+Preservando ***Tutor Socrático***, ***Almanaque***, ***Episteme*** e cadernos pré-registrados 100% intactos (`existingChiIotaGammaAlphaMuNuLensesPreserved == true`), o `Cenário Iota` coancora a lente **`v3.6` *Bancada Química*** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)): governando metrologia analítica `<= 50 bp` (`HPLC`/`GC-MS`/`FTIR`/`NMR`), replicação `N >= 3` de síntese verde com paridade de resultados nulos, fichas `SDS` abertas e o **Protocolo de Recusa** contra armas químicas, explosivos, `PFAS` e viscose `CS2` no Livro-Contábil.

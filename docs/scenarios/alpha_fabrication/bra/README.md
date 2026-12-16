@@ -309,3 +309,10 @@ Avançando acima da *Bancada de Circuitos* (`SIL-0`) e preservando integralmente
 ## 14. ***Materia Medica*** (`Chi + Iota + Alfa + Teta + Capa + Tau + Fi`) MedTech Aberta e RM Halbach Sem Hélio (`LENS-CHI-MATERIA-MEDICA`, `/l6/chi/materia-medica`, `v3.6`)
 
 Vinculado à lente **`v3.6` *Materia Medica* do `Cenário Chi`** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_materia_medica_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_materia_medica_v36.jsonld)), o `Cenário Alfa` (`Zero`/`Lithos`) fabrica e repara equipamentos `MED-1` sem DRM (`openMedtechZeroDrmHeliumFreeMriSupported == true`: autoclaves, oxigênio PSA, bombas de infusão, `HPLC` aberto, ultrassom e RM Halbach `0,05–0,5 T` sem hélio líquido), gravando imagens apenas no drive `R0` do paciente com zeragem imediata da RAM.
+
+
+---
+
+## 15. ***Bancada Química*** (*Chembench*, `Chi + Iota` · `Gama`, `Alfa`, `Mu`, `Nu`) — Copilar de Corrosivos Regenerados, Biorresinas e Microrreatores Abertos (`LENS-CHI-IOTA-CHEMBENCH`, `/l6/chi/chembench`, `v3.6`)
+
+Preservando ***Bancada de Circuitos***, ***Powerbench*** e ***Cellbench*** 100% intactas, o `Cenário Alfa` integra-se à ***Bancada Química*** ([chi_paramedic/bra/README.md](../../chi_paramedic/bra/README.md), [`shacl_chi_iota_chembench_v36.jsonld`](../../../../core/6_intent/shacl/shacl_chi_iota_chembench_v36.jsonld)): recebendo corrosivos de cobre/ferro regenerados em ciclo fechado, fluxos de breu, fotorresistes sem PFAS (*Lithos*), eletrólitos (*Cellbench*) e biorresinas (`alphaClosedLoopEtchantAndBioResinSupported == true`), enquanto fabrica microrreatores de fluxo contínuo, bombas de seringa e sensores de capela sob **quarentena estrita entre vidrarias industriais e linhas clínicas/alimentares (`industrialVsClinicalVesselCrossContaminationBanned == true`)**.
