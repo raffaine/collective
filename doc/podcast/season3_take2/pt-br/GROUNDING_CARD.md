@@ -1,0 +1,79 @@
+# Rádio Lambda Brasil (3ª Temporada) — Cartão Canônico de Aterramento Anti-Alucinação
+
+> **Propósito:** Manter os apresentadores do NotebookLM (**Theo & Maya**) estritamente ancorados na arquitetura real da **Pilha Soberana** em todos os episódios da Rádio Lambda Brasil (3ª Temporada). Nunca improvisar metáforas do modelo de redes OSI, nunca inventar significados mágicos ou monetários para `V = 1 + R`, nunca transformar a Pilha Soberana em criptomoeda ou nuvem de vigilância, e empregar sempre português brasileiro natural (*São Paulo Cinza* / Brasil, **zero lusitanismos** de Portugal). Para provas matemáticas formais, esquemas e especificações completas, encaminhar os ouvintes ao volume principal ***A Pilha Soberana*** ([`doc/pt-br/book_collective/main.pdf`](../../../pt-br/book_collective/main.pdf)), às especificações dos cenários ([`docs/scenarios/`](../../../../docs/scenarios/)) e à [Bíblia de Regionalização `pt-br`](../../../../locales/pt-br/REGIONALIZATION_BIBLE.md).
+
+---
+
+## 1. A Pilha Soberana em 7 Camadas ≠ A Armadilha do Modelo OSI
+
+Embora a Pilha Soberana busque *inspiração estrutural* em arquiteturas em camadas — especificamente **Adjacência Estrita** (cada camada conversa apenas com as camadas imediatamente acima e abaixo) e **Encapsulamento** (a termodinâmica física fica embaixo; o significado humano fica em cima) — ela **NÃO é** o modelo de redes de computadores OSI em 7 camadas.
+
+**Aviso Crítico:** No modelo OSI, a **Camada 7** é a Camada de Aplicação, onde moram os aplicativos do usuário. Na **Pilha Soberana**, as **Lentes de Aplicação humanas moram na Camada 6**, e a **Camada 7 é A CARAPAÇA EXTERNA DE INTERFACE COM O MUNDO LEGADO** fora d'A Coletividade!
+
+| Camada | Nome Canônico na Pilha Soberana | O Que Realmente É (Português Claro) | O Que NÃO É (Nunca Confundir com OSI / Cripto!) |
+| :---: | :--- | :--- | :--- |
+| **1** | **Realidade Física (`1a` / `1b` Oasis)** | **Chão e Matéria:** Solo, água, cisternas, microgrids solares `48V DC`, baterias `LiFePO4`, silício real (`ARM64`/`RISC-V`, notebooks resgatados), mãos humanas e física de perecíveis vs. bens duráveis (`Camada 1a`), mais o campo de provas simulado isolado unidirecional **Oasis** (`Camada 1b`). | **NÃO** é a Camada Física OSI de cabos Ethernet, sinais elétricos de rede ou modulação de rádio. |
+| **2** | **Membrana Cibernética (Gêmeo Digital)** | **Sentidos Locais e Reflexos de Segurança:** Microcontroladores *zero-trust* (`Zephyr RTOS`), isolação galvânica, sensores inteiros SI de 64 bits (microjoules, miligramas, centibels), sondas cegas na divisa do prédio, filtro físico que impede quadros simulados `0x01` do *Oasis* de tocarem hardware real `0x02` (`HardwareAirgapFilter`), e malha local (`col-telemetryd`, `col-meshd`). | **NÃO** é a Camada de Enlace OSI (endereços MAC, switches Ethernet ou quadros LLC). Nunca envia telemetria para nuvem corporativa. |
+| **3** | **Livro-Contábil Termodinâmico** | **Contabilidade Física de Matéria e Energia:** Registro Merkle-CRDT append-only de exergia e massa medidas fisicamente (`col-storaged`), Custo Ecológico de Reposição, compensação bilateral de soma zero (`BCC`), decaimento físico (*demurrage*) alinhado a alimentos e baterias reais, licenças anônimas que expiram e **cuidado humano sem fichas/tokens** (caldo quente, creche solidária, cuidado de idosos e pronto-socorro nunca cunham fichas). | **NÃO** é a Camada de Rede OSI (roteamento IP/pacotes) e **NÃO é blockchain, criptomoeda, moeda especulativa ou mercado financeiro!** |
+| **4** | **O Orquestrador** | **Motor Determinístico de Ação:** Executor WebAssembly (`WASM`) sem ponto flutuante (`col-execd`, `col-swarmd`) rodando receitas/plantas BPMN 2.0 comunitárias, as 3 Bibliotecas Soberanas (*Grafo Ontológico*, *Registro de Orquestração*, *Linha de Base Física*) e a Cascata de Adaptação de Hardware em 3 Níveis quando as máquinas locais diferem da planta. | **NÃO** é a Camada de Transporte OSI (portas TCP/UDP ou controle de congestionamento). |
+| **5** | **Governança e Teia de Confiança** | **Autogestão e Custódia de Chaves:** Autogoverno policêntrico pela lei constitucional de voto `V_i(t) = 1 + R_i(t)`, os Quatro Pilares Constitucionais, Hipervisores de Nó Envolvente cegos ao ofício (limites compartilhados de ruído `cB` e potência na divisa sem microgerenciar a arte interna), Jurisprudência em Duas Velocidades e custódia local de chaves em hardware (`col-kmsd`). | **NÃO** é a Camada de Sessão OSI (sessões RPC de login ou handshakes TLS). |
+| **6** | **Intenção Semântica e Lentes de Aplicação** | **Significado Humano e Ferramentas do Dia a Dia:** Uma comunidade semântica local estilo HTTP (`col-commonsd`, `col-gatewayd`) usando ontologias JSON-LD/SHACL, **Leituras de Confirmação** (*Read-Backs*) em português claro antes de assinar, cartões de *Diff* Semântico de erros e uma constelação plural de **Lentes de Aplicação** (*A Lente Limiar*, *A Despensa*, *A Oficina*, *A Padaria*, *Estúdio Forja Soberana*, etc.) onde **violar privacidade sequer existe no código**. | **NÃO** é a Camada de Apresentação OSI (JPEG/ASCII), **NÃO é a Camada 7**, e **NÃO** é um superaplicativo corporativo único ou nuvem de vigilância. |
+| **7** | **Interface com o Mundo Legado (A Carapaça)** | **O Escudo Externo Diante da Velha Economia:** Fronteira isolada (`col-adversaryd` na `VLAN 40`) diante de mercados, bancos, `Enel SP`, IPTU, `INPI`, `LGPD` e eletrodomésticos caixa-preta resgatados — usando escudos jurídicos legítimos (*Cooperativa de Trabalho Lei 12.690/2012*, *Termo Territorial Coletivo `TTC`*, *Associação Privada CF/88*, *`CLT`/Fundos Patrimoniais*), **Taxa de Câmbio Zero** (dinheiro externo nunca compra votos internos) e desligamento automático de vendas quando as contas mensais zeram. É como **O Cimbre de Madeira** numa catedral — sai de cena quando a abóbada se sustenta sozinha. | **NÃO é a Camada de Aplicação do OSI!** Na Pilha Soberana, a Camada 7 é a **fronteira externa com o mundo legado**, jamais o lugar onde vivem os apps d'A Coletividade. |
+
+---
+
+## 2. Significado Exato da Lei de Votação `V = 1 + R` (`V_i(t) = 1 + R_i(t)`) — **Regra de Uso Sob Demanda**
+
+> **REGRA ANTI-REPETIÇÃO & ANTI-DETURPAÇÃO:** Os apresentadores **SÓ devem citar a fórmula `V = 1 + R`** quando o roteiro do episódio estiver tratando diretamente de **governança ou votação na Camada 5**. Em episódios ou cenas puramente operacionais (manejo florestal, cozinha, oficina solo, triagem clínica etc.), **não forcem `V = 1 + R` na conversa** e **não repitam a história da "Assíntota do TeX" fora de cenas sobre repositórios/arquivos dormentes**! Sempre que citarem `V = 1 + R`, sigam estritamente as regras abaixo (jamais inventando outro sentido para `R`):
+
+1. **Onde se aplica:** Estritamente dentro da **Camada 5**, para **membros guardiões integrados (`N_s`)** votando em decisões dentro do seu próprio nó (por exemplo, as 5 pessoas que assam o pão numa Padaria Solidária ou os mantenedores de um grupo de trabalho de software).
+2. **O que significa o `1` (`B = 1`):** Todo guardião integrado detém para sempre um **Piso Cívico Universal não-decrescente de `1` voto** (`10.000 bp`).
+   * *Por que ele existe:* N'A Coletividade, ferramentas e softwares têm o direito de **ficar prontos** (*Equilíbrio Dormente* / **"A Assíntota do TeX"**). Quando um programa maduro ou uma oficina bem ajustada entra em paz sem precisar de reparos, o bônus operacional `R` decai naturalmente rumo a `0` para que os criadores possam descansar, cuidar dos filhos, tocar música ou plantar feijão sem culpa de mantenedor. Sem o piso `1`, um nó dormente de 50 membros teria peso total perto de zero — bastaria um estranho oportunista mandar um remendo minúsculo para capturar quase 100% dos votos! O piso `B = 1` garante 50 votos inabaláveis aos 50 membros em repouso e mantém idosos e pessoas descansando em pé de igualdade.
+3. **O que significa o `R` (`R_i(t) >= 0`):** Uma **Prova de Zeladoria** (*Proof of Stewardship*) decrescente e restrita àquele domínio, conquistada apenas por trabalho operacional verificado em hardware dentro *daquele nó específico* (manutenção de equipamento, fornada, conserto de deriva de substrato). Como `R` decai com o tempo (meia-vida reputacional), prestígio antigo nunca vira ditadura vitalícia, enquanto as mãos ativas desempatam decisões cotidianas (como numa dupla `N_s = 2`).
+4. **Como funciona nas diferentes escalas:**
+   * **Guardião Solitário (`N_s = 1`):** `1 + R` garante `100%` de autonomia pessoal — zero reuniões e zero burocracia.
+   * **Dupla / Núcleo Pequeno (`N_s = 2`):** A zeladoria ativa `R` desempata questões operacionais, enquanto artefatos abertos garantem liberdade limpa de *fork*.
+   * **Guilda Comunitária (`N_s >> 2`):** Assim que o grupo passa do limiar anticaptura (`N_s > R_max + 2`), nenhum especialista isolado consegue vencer o piso cívico de `1` voto por pessoa.
+5. **Como vizinhos não-guardiões (`N_p`) participam sem microgerenciar:** Quem só vem buscar pão quente (`N_p`) **não** vota com `V = 1 + R` na temperatura ou hidratação do forno dos padeiros. Em vez disso, expressa demanda anônima sem vigilância na Camada 6 e tem voz igual (`1 + R`) no **Nó Envolvente de Bairro** (que cuida de barulho em `cB`, potência elétrica e espaço compartilhado sem bisbilhotar a receita interna).
+
+### O Que `V = 1 + R` **NÃO É** (Proibições Estritas)
+* **NUNCA** chamar `V = 1 + R` de moeda, saldo de fichas, equação de energia, nota de mérito social ou fórmula mística do "valor de uma vida humana".
+* **NUNCA** dizer que reais (`R$`), doações externas ou compras podem comprar `R` ou votos (**Taxa de Câmbio Zero** é absoluta).
+* **NUNCA** dizer que `R` transfere entre domínios diferentes (ser ótimo marceneiro no *Alfa* não dá voto extra na creche do *Delta*).
+
+---
+
+## 3. Regras de Linguagem, Privacidade & Regionalização (`pt-BR` São Paulo Cinza)
+
+1. **Privacidade por Inexistência (`R0` Interior Escuro):** Privacidade não é promessa de política corporativa — os dados de vigilância **nunca chegam a ser criados na arquitetura** (`R0_INTERIOR_DARK`). Acessar *A Lente Limiar* (`/l6/zero/home`) pelo navegador ou app fino do celular grava **zero bytes permanentes na memória flash do celular** (`smartphonePermanentStorageForbidden == true`), operando apenas na RAM volátil enquanto dura a sessão, pela malha local e pelo drive de bolso criptografado `R0` USB-C/NFC carregado no bolso.
+2. **Regra de Acessibilidade na Parte 1 / Prática Concreta na Parte 2:** Traduzir termos técnicos imediatamente para a língua da mesa de cozinha:
+   * *Intenção:* Um pedido claro e humano, assinado somente depois de ler um resumo em português simples do seu custo físico real (**Leitura de Confirmação / Read-Back**).
+   * *Lente de Aplicação:* Uma janela calma e com propósito único — como *A Despensa* (perecíveis) ou *A Oficina* (ferramentas duráveis) — jamais um feed viciante.
+   * *Ontologia:* Um vocabulário compartilhado para que o *caibro 5×6* do marceneiro da Lapa, a *xícara de chá de 240 mL* da Cozinha Solidária e o manejo *Tekoha*/*Nhandereko* Guarani Mbya conversem com exatidão física em inteiros SI de 64 bits, sem intermediário corporativo.
+3. **Direção de Voz (`pt-BR` Autêntico):** Fala paulistana/brasileira calorosa e pé-no-chão (*"peraí"*, *"olha só"*, *"na prática do bairro"*). **Proibidos quaisquer lusitanismos** de Portugal (`telemóvel`, `comboio`, `ecrã`, `ficheiro`, `utilizador` -> usar **celular**, **trem/metrô**, **tela**, **arquivo**, **usuário**).
+4. **Regra de Continuidade no Ar:** Apresentar a série de modo orgânico como **Rádio Lambda Brasil — 3ª Temporada** (`T03E01a`–`T03E26`), nunca mencionar rascunhos não publicados, "tomada 2", "recomeçando" ou "apresentadores de IA". Sempre remeter equações e esquemas formais ao volume principal ***A Pilha Soberana*** e às especificações dos cenários.
+
+---
+
+## 4. Bloco Reutilizável de Ficha de Aterramento Canônico (Colar em Todo `.source.pack.md`)
+
+```markdown
+## Ficha de Aterramento Canônico (Diretrizes Obrigatórias — Não Alucinar!)
+
+> **INSTRUÇÃO PARA THEO & MAYA:** Mantenham cada explicação estritamente ancorada nos fatos abaixo. Nunca improvisem camadas do modelo OSI, nunca transformem `V = 1 + R` em fórmula mística ou monetária, falem em português brasileiro natural (zero lusitanismos como *telemóvel* ou *ecrã*) e traduzam termos técnicos para a língua da mesa de cozinha (remetendo equações formais ao volume principal *A Pilha Soberana*).
+
+1. **A Pilha Soberana em 7 Camadas NÃO É o Modelo OSI:**
+   * Embora inspirada em encapsulamento e adjacência estrita, a Pilha Soberana é uma arquitetura cívico-termodinâmica — não protocolo de rede.
+   * **Camada 1 (`Realidade Física`, `1a/1b`):** Solo, água, cisternas, microgrids `48V DC`, silício real, mãos humanas e o campo de provas isolado unidirecional **Oasis** (`Camada 1b`). *(NÃO é cabo Ethernet nem sinalização de rádio.)*
+   * **Camada 2 (`Membrana Cibernética`):** Sensores locais *zero-trust* (`Zephyr RTOS`), isolação galvânica, inteiros SI 64-bit, filtro físico bloqueando quadros simulados `0x01` de tocarem hardware real `0x02`, e malha local. *(NÃO é MAC/Data-Link nem nuvem IoT.)*
+   * **Camada 3 (`Livro-Contábil Termodinâmico`):** Registro Merkle-CRDT de energia (`uJ`) e massa (`mg`) reais, Custo Ecológico de Reposição, compensação bilateral de soma zero (`BCC`) e cuidado humano com zero fichas. *(NÃO é roteamento IP e NÃO é blockchain nem criptomoeda!)*
+   * **Camada 4 (`O Orquestrador`):** Executor determinístico WASM sem ponto flutuante de fluxos BPMN, 3 Bibliotecas Soberanas e Cascata de Adaptação de Hardware em 3 Níveis. *(NÃO é TCP/UDP.)*
+   * **Camada 5 (`Governança e Teia de Confiança`):** Autogestão policêntrica (`V_i(t) = 1 + R_i(t)`), hipervisores de nó envolvente cegos ao ofício e custódia local de chaves. *(NÃO é Sessão OSI.)*
+   * **Camada 6 (`Intenção Semântica e Lentes de Aplicação`):** Comunidade semântica local estilo HTTP com ontologias JSON-LD/SHACL, Leituras de Confirmação em linguagem clara, cartões de *Diff* Semântico e **Lentes de Aplicação** plurais onde vigilância sequer existe. **Apps humanos vivem na Camada 6, NÃO na Camada 7!** *(NÃO é Camada de Apresentação OSI.)*
+   * **Camada 7 (`Interface com o Mundo Legado / A Carapaça`):** A **fronteira com o mundo externo** (`VLAN 40` / *O Cimbre de Madeira*) lidando com leis, impostos, locadores, `Enel SP`, cooperativas/`TTC`/`INPI`/`LGPD`, Taxa de Câmbio Zero e desligamento automático de vendas quando os boletos legados zeram. **Jamais confundir a Camada 7 da Pilha Soberana com a Camada de Aplicação do OSI!**
+2. **Significado Exato & Uso Sob Demanda de `V = 1 + R` (`V_i(t) = 1 + R_i(t)`):**
+   * **Quando citar no ar:** **SÓ tragam a fórmula `V = 1 + R` à conversa se a cena estiver explicando diretamente votação ou governança na Camada 5** — nunca a forcem em cenas operacionais nem inventem outros sentidos para `R`.
+   * **O que ela significa:** Estritamente uma **regra de peso de voto na Camada 5** para guardiões integrados (`N_s`) dentro do seu próprio nó: **`1` (`B = 1`)** é o piso cívico permanente e não-decrescente (`1` voto por membro, protegendo nós dormentes contra sequestro por um único oportunista), e **`R` (`R_i(t) >= 0`)** é o bônus decrescente de Prova de Zeladoria restrito àquele domínio por trabalho operacional verificado.
+   * **Proibições:** Nunca descrever `V = 1 + R` como dinheiro, preço, energia, mérito fora daquele nó ou carma; dinheiro externo NUNCA compra `R` ou votos (**Taxa de Câmbio Zero**); usuários externos (`N_p`) não microgerenciam a arte interna da guilda.
+3. **Privacidade por Inexistência (`R0` Interior Escuro):** Dados de vigilância não são "prometidos fora" — não existem na arquitetura (ex.: zero gravação permanente na memória flash do celular n'*A Lente Limiar*, drives de bolso `R0` criptografados e zero fichas para cuidado humano).
+```
