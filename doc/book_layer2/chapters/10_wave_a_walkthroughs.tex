@@ -1,0 +1,62 @@
+\chapter{Wave A Walkthroughs: Epistemic Foundations, Genesis, and Somatic Homeostasis (\texttt{Zero}, \texttt{Tau}, \texttt{Sigma})}
+\label{ch:wave-a-walkthroughs}
+
+\epigraph{A software specification in The Collective does not float in an immaterial cloud; it draws milliwatts from a battery bus, warms a domestic hot-water loop by two thousand millikelvins, and rests quietly in Dormant Equilibrium until a physical sensor drifts beneath it.}{--- Architectural Commentary on Dialogue~1 and Dialogue~2 (\texttt{D1}, \texttt{D2}), Horizon Council Synthesis}
+
+\section{Overview of Wave A (Stage 1A: The Foundational Triad)}
+\label{sec:l2-wave-a-overview}
+
+Part~II of this monograph translates the theoretical hardware, metrological, and cybernetic primitives of Part~I into concrete operational specifications across all \textbf{25 Reorganized Sovereign Scenarios} (\texttt{docs/03\_SCENARIOS.md}), organized one horizontal wave per chapter (\texttt{Waves~A through~G} across Chapters~10--16). In this chapter, we examine \textbf{Wave~A (Stage~1A: The Foundational Triad --- \texttt{zero\_software}, \texttt{tau\_genesis}, \texttt{sigma\_burnout})}, summarized in Table~\ref{tab:l2-wave-a-matrix}.
+
+\begin{table}[htbp]
+\centering
+\caption{Horizon Council \texttt{v3.6} Layer~2 Architectural Binding Matrix for Wave~A (Stage~1A).}
+\label{tab:l2-wave-a-matrix}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{2.0cm}p{3.0cm}p{3.0cm}p{3.4cm}@{}}
+\toprule
+\textbf{Scenario ID \& Slug} & \textbf{Node Regime ($N_s$)} & \textbf{Primary Layer 6 Lens} & \textbf{Enveloping Boundary Lease (\texttt{cB}, \texttt{mW}, \texttt{mK})} & \textbf{Stage I $\to$ II $\to$ III Fleet \& L4 Cascade Archetype} \\
+\midrule
+\textbf{\texttt{SCN-ZERO-SOFTWARE}} (\texttt{zero\_software}) & $N_s = 1 \to 12$ ($B=1$ anti-hijack at $R_i \to 0$) & \textit{Scenario Zero Forge Studio Lens} & Server Closet Lease: $\le 4{,}200\,\mathrm{cB}$, $\le 450{,}000\,\mathrm{mW}$, $+2{,}000\,\mathrm{mK}$ & Mild L1/L2 rack thermal/power footprint ($\ge 8{,}000\,\mathrm{bp}$ heat reuse); Substrate Drift wake-up; \textit{Lithos} (\texttt{SIL-0..3}) open silicon. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-TAU-GENESIS}} (\texttt{tau\_genesis}) & $N_s = 1 \to 4$ founding household & \textit{Pantry} + \textit{Workshop} + \textit{Envelope} Lenses & Lot/House Genesis Envelope: $5{,}500\,\mathrm{cB}$ day / $3{,}800\,\mathrm{cB}$ night, $9{,}600{,}000\,\mathrm{mW}$ & JTAG \texttt{ATECC608A} key birth; boots on Stage~I Scavenged L7 gear wrapped in External Non-Invasive L2 shims (\texttt{0x04}); $< \$500$ / $12\,\mathrm{W}$ Seed Kit \& \textit{Waystation} rollover. \\
+\addlinespace[3pt]
+\textbf{\texttt{SCN-SIGMA-BURNOUT}} (\texttt{sigma\_burnout}) & $N_s = 1 \to 6$ stewards ($B=1$ preserved at rest) & \textit{Workshop} + \textit{Pantry} (Calm Triage UX) & Personal Sanctuary Quiet Shield: $\le 3{,}800\,\mathrm{cB}$, zero non-hazard alerts & Piezoelectric FFT modal vibration; Stage~I$\to$III transition achieves \textbf{Zero-Stat Liberation}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Scenario Zero: Autopoietic Software as a Khronos-Style Layer 6 Object (\texttt{SCN-ZERO-SOFTWARE} / \texttt{zero\_software})}
+\label{sec:l2-wave-a-zero}
+
+In Dialogue~1 and Dialogue~2 (\texttt{D1}, \texttt{D2}), the Horizon Council clarified that \texttt{SimL2} (\textit{Oasis} under \texttt{engine/l2\_sim/}, governed by the \texttt{L1 + SimL2 <-> External L3} boundary) never emulates inner guest operating systems or application binaries at Layer~1. Instead, software in The Collective is a \textbf{governed Layer~6 Software Artifact} stewarded by a dedicated \textbf{Layer~5 Working Group} ($N_s = 1 \to 12$, analogous to the Khronos Group stewarding OpenGL) across a five-phase organizational BPMN lifecycle (\textit{Friction to RFC $\to$ Working Group Charter $\to$ Inception and Build $\to$ Spec Ratification $\to$ Servicing and Dormant Equilibrium}).
+
+At Layer~2, Scenario~Zero exhibits three exact physical behaviors:
+\begin{enumerate}
+    \item \textbf{Mild Thermal-Electric and Component-Wear Footprint:} Inside both a physical settlement server closet and the Oasis simulation, the three reproducible build architectures (\texttt{x86\_64}, \texttt{aarch64}, \texttt{riscv64}) operate under a Habitat Enveloping Node Server Closet Lease ($\mathtt{max\_acoustic\_cb} = 4{,}200\,\mathrm{cB}$ [$42.0\,\mathrm{dBA}$], $\mathtt{max\_power\_mw} = 450{,}000\,\mathrm{mW}$, $\mathtt{max\_thermal\_delta\_mk} = +2{,}000\,\mathrm{mK}$). High-side \texttt{INA226} DC bus shunts meter exact build exergy ($\Delta E_{\mathrm{uj}} = P_{\mathrm{mw}}\cdot\Delta t_{\mathrm{ms}}$), while paired manifold PT100 RTDs ($T_{\mathrm{inlet\_mk}}$, $T_{\mathrm{outlet\_mk}}$) and an inline turbine flowmeter ($Q_{\mathrm{coolant\_ml\_s}}$) verify that $\ge 8{,}000\,\mathrm{bp}$ ($80.0\%$) of compute waste heat is captured into the domestic hot-water or greenhouse hydronic loop (\texttt{ComputeHydronicHeatRecoveryAndBcc} in \path{src/daemons/col-execd/execd_self_host.hpp}). Simultaneously, \texttt{col-sensord} tracks cooling-fan tachometer RPM and NVMe SSD SMART write-wear basis points for \textit{The Workshop} lens.
+    \item \textbf{Substrate Drift Wake-Up from Dormant Equilibrium (``The \TeX\ Asymptote''):} When a Scenario~Zero software package reaches rock-solid maturity, servicing tickets drop to zero and working-group operational reputation $R_i(t) \to 0$ while the non-decaying civic baseline $B = 1$ ($10{,}000\,\mathrm{bp}$) protects the repository against single-maintainer hijack. When a physical Layer~2 sensor revision drifts underneath the stationary specification (e.g., a new soil probe firmware revision emitting 24-bit dielectric frames), \texttt{col-telemetryd} flags \texttt{STATUS\_SUBSTRATE\_DRIFT\_SCHEMA\_MISMATCH}, triggering a Layer~4 hard-block that decompiles into a Layer~6 \textit{Scenario Zero Forge Studio} Semantic Diff Card to wake the working group.
+    \item \textbf{\textit{Lithos} Open-Silicon Emancipation (\texttt{shacl\_zero\_lithos\_v36}, \texttt{SIL-0}--\texttt{SIL-3}):} Spanning salvaged controller boards (\texttt{SIL\_0\_BOARD\_SALVAGE}) up to regional $28\text{--}65\,\mathrm{nm}$ DUV foundries (\texttt{SIL\_3\_PLANETARY\_28\_65NM\_DUV\_FAB}), \textit{Lithos} requires open RTL-to-GDSII synthesis, open ISAs free of proprietary management engines, NDA-free open PDKs replicated across $\ge 3$ sovereign nodes, post-tapeout optical/SEM GDSII-to-die audit, explicit independence from sub-$28\,\mathrm{nm}$ EUV lithography (\texttt{sub28nmEuvNotSurvivalDependencyFlag = true}), $\ge 9{,}000\,\mathrm{bp}$ ultra-pure water closed-loop recycling, PFAS-free photoresists, and $0\,\mu\mathrm{g}$ untreated fluoride or solvent effluent.
+\end{enumerate}
+
+% ==========================================================================
+\section{Scenario Tau: Clean-Slate Genesis and Stage I Shim Bootstrapping (\texttt{SCN-TAU-GENESIS} / \texttt{tau\_genesis})}
+\label{sec:l2-wave-a-tau}
+
+Scenario~Tau models Day-0 bring-up on Lot~402 ($N_s = 1 \to 4$ founding stewards starting with the $\$20{,}000$ / \texttt{2,000,000 cents} reserve $\Phi_0$):
+\begin{enumerate}
+    \item \textbf{Silicon Birth and JTAG Fuse Lockout:} Stewards flash the deterministic Zephyr RTOS image onto the four-node homestead cluster (\texttt{node-01:office}, \texttt{node-02:garage}, \texttt{node-03:garden}, \texttt{node-04:hearth}) via Serial Wire Debug (\texttt{SWD}), trigger internal thermal-avalanche key generation inside each \texttt{ATECC608A} Slot~0, and blow the external JTAG readback fuse.
+    \item \textbf{Clean-Slate Hardware Gate (\texttt{DENIED\_NO\_L2\_SENSOR}):} On Day~1, \texttt{SharedStackRuntime} boots with zero phantom sensors. Any query to an uncommissioned register returns \texttt{DENIED\_NO\_L2\_SENSOR}, keeping Layer~4 tasks in \texttt{MANUAL\_HUMAN\_OBSERVATION} until physical transducers (\texttt{enclosure\_env\_v1}, \texttt{soil\_probe\_v1}, \texttt{irrigation\_valve\_v1}, \texttt{culinary\_vessel\_v1}) are physically wired and cryptographically attested.
+    \item \textbf{Booting on the 5-Friend Seed Kit and Stage~I Scavenged Layer~7 Appliances:} Rather than exhausting $\Phi_0$ on luxury gear or waiting to acquire land, a five-person household boots on the \textbf{5-Friend Zero-Land Seed Kit} ($< \$500$ BOM, $\le 12\,\mathrm{W}$ steady draw on an \texttt{N100}/\texttt{ESP32-S3}/\texttt{RP2040} controller that later scales to a Stage~2/3 \texttt{3x RK3588} Mature Settlement Anchor), wrapping a secondhand refrigerator, induction stockpot, and washer in Tier~3 \texttt{RP2040} External Non-Invasive Layer~2 Shims (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) under the Lot/House Genesis Envelope ($\le 5{,}500\,\mathrm{cB}$ daytime / $\le 3{,}800\,\mathrm{cB}$ nighttime, $\le 9{,}600{,}000\,\mathrm{mW}$ main breaker).
+    \item \textbf{\textit{Waystation} Key Rollover (\texttt{shacl\_tau\_waystation\_v35}) and \textit{Inner Eye} $R_0$ Custody:} Household arrivals, dormancy transitions, and clean departures (\texttt{JOIN\_PASSIVE}, \texttt{JOIN\_STEWARD}, \texttt{ENTER\_DORMANCY}, \texttt{CLEAN\_DEPARTURE}) enforce $\le 48\,\mathrm{h}$ ($1\text{--}72\,\mathrm{h}$ bound) key rollover, $\mathtt{rawImmigrationDocsPersistedBytes} == 0$, anti-cult exit liquidity ($1{,}500\text{--}10{,}000\,\mathrm{bp}$), zero permanent smartphone persistence, and local-first $R_0$ pocket-drive custody for read-only \textit{Inner Eye} logs.
+\end{enumerate}
+
+% ==========================================================================
+\section{Scenario Sigma: Somatic Homeostasis, Modal Vibration, and Zero-Stat Liberation (\texttt{SCN-SIGMA-BURNOUT} / \texttt{sigma\_burnout})}
+\label{sec:l2-wave-a-sigma}
+
+Scenario~Sigma protects human stewards ($N_s = 1 \to 6$) from nervous exhaustion without ever attaching biometric sensors to human bodies (\texttt{INV\_ANTI\_PANOPTICON}):
+\begin{itemize}
+    \item \textbf{Personal Sanctuary Quiet Shield (\texttt{3,800 cB}):} When a steward reports somatic fatigue in their Layer~6 lens (or enters scheduled rest while retaining $100\%$ of their non-decaying $B=1$ civic baseline), the Enveloping Node Hypervisor activates a Personal Sanctuary Quiet Shield around sleeping quarters, capping partition acoustics to $\le 3{,}800\,\mathrm{cB}$ ($38.0\,\mathrm{dBA}$) and muting all non-life-safety alerts in favor of calm peripheral amber/blue wood-baffle luminescence \parencite{weiser1996calm}.
+    \item \textbf{Zero-Stat Liberation via Predictive Piezoelectric FFT Diagnostics:} The primary driver of founder burnout in Stage~1A is chronic emergency interruptions caused by Stage~I Scavenged Layer~7 machines suffering blind mid-batch hard-blocks ($350\,\mathrm{bp}$ fault rate). As stewards execute Stage~II Right-to-Repair retrofits and commission Stage~III Native Open-Spec tools equipped with bonded piezoelectric accelerometers ($X(k)$ modal FFT in Equation~\eqref{eq:l2-stage3-fft}), unannounced breakdowns turn into calm, five-minute scheduled Layer~4 swaps---proving how reliable open hardware directly liberates human rest.
+\end{itemize}

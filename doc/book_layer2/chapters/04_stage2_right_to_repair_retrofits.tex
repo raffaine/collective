@@ -29,7 +29,7 @@ Published as content-addressed JSON-LD and KiCad/STEP bundles inside the \textbf
 
 \begin{table}[htbp]
 \centering
-\caption{Canonical Stage~II Right-to-Repair Hybrid Retrofit Kit Archetypes Across Waves~A--F.}
+\caption{Canonical Stage~II Right-to-Repair Hybrid Retrofit Kit Archetypes Across Waves~A--G.}
 \label{tab:l2-retrofit-kit-archetypes}
 \footnotesize
 \begin{tabular}{@{}p{2.6cm}p{2.7cm}p{4.3cm}p{4.1cm}@{}}
@@ -47,12 +47,12 @@ Published as content-addressed JSON-LD and KiCad/STEP bundles inside the \textbf
 \end{tabular}
 \end{table}
 
-\subsection{Eliminating the Parasitic Shim Tax and Shrinking Diagnostic Uncertainty}
+\subsection{Eliminating the Continuous Shim Tare Draw and Shrinking Diagnostic Uncertainty}
 
 The instant a Stage~I appliance is upgraded with a Stage~II Hybrid Retrofit Kit and passes its hardware-in-the-loop verification sweep, its Layer~2 register profile undergoes four measurable physical improvements:
 \begin{enumerate}
     \item \textbf{Provenance Promotion (\texttt{0x04} $\to$ \texttt{0x08}):} \texttt{col-telemetryd} updates the device's quality byte from \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} to \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} (\texttt{HardwareFleetTier::kRightToRepairHybrid}).
-    \item \textbf{Elimination of Parasitic Shim Power ($\mathtt{parasitic\_shim\_overhead\_mw} \to 0$):} Because the always-on proprietary display transformer, vendor Wi-Fi radio, and external cloud-spoofing proxy are physically removed, idle standby power drops from $45{,}000\,\mathrm{mW}$ to $< 1{,}200\,\mathrm{mW}$ (or $10\,\mu\mathrm{A}$ in Zephyr deep sleep).
+    \item \textbf{Elimination of Continuous Shim Tare Draw ($\mathtt{shim\_tare\_overhead\_mw} \to 0$):} Because the always-on proprietary display transformer, vendor Wi-Fi radio, and external cloud-spoofing proxy are physically removed, idle standby power drops from $45{,}000\,\mathrm{mW}$ to $< 1{,}200\,\mathrm{mW}$ (or $10\,\mu\mathrm{A}$ in Zephyr deep sleep).
     \item \textbf{Direct Internal Transduction ($\pm 1{,}500\,\mathrm{bp} \to \pm 350\,\mathrm{bp}$):} Because the 4-wire PT100 RTD or thermocouple now sits inside the geometric center of the oven chamber or cold-room plenum rather than taped to the exterior sheet-metal skin, the $4\text{-minute}$ thermal diffusion lag ($\tau_{\mathrm{lag}}$ in Equation~\eqref{eq:l2-shim-thermal-lag}) vanishes. Diagnostic uncertainty shrinks from $\pm 1{,}500\,\mathrm{bp}$ ($\pm 15.0\%$) to $\pm 350\,\mathrm{bp}$ ($\pm 3.5\%$).
     \item \textbf{7-Fold Reduction in Unscheduled Mid-Batch Hard-Blocks:} Because the open controller monitors heater coil resistance $R_{\mathrm{coil}}(t) = V_{\mathrm{bus}}(t)/I_{\mathrm{shunt}}(t)$ and motor phase current directly, Kalman innovation residuals catch degrading relays before mid-batch failure, dropping $\mathtt{unscheduled\_fault\_prob\_bp}$ from $350\,\mathrm{bp}$ ($3.50\%$) down to $45\,\mathrm{bp}$ ($0.45\%$).
 \end{enumerate}
@@ -73,7 +73,7 @@ As established in Part~III (\S3.3) of the Council Guidance (\texttt{CCI-2}), ope
 Specifically, during the final step of the Layer~4 retrofit workflow (\texttt{wf.alpha.right\_to\_repair\_retrofit}), \texttt{col-telemetryd} executes an automated 300-second \textbf{Hardware-in-the-Loop (HIL) Burn-In Handshake}:
 \begin{enumerate}
     \item The new open-spec Tier~2 controller signs a cryptographic identity challenge using its onboard \texttt{ATECC608A} secure element ($sk_{\mathrm{hw}}$).
-    \item \texttt{col-actuated} sweeps the retrofitted actuator across three calibration setpoints while \texttt{col-sensord} verifies that the internal transducer response tracks the physical plant model within the Stage~II uncertainty bound ($\le 350\,\mathrm{bp}$) and that parasitic standby draw has dropped below the Stage~II threshold.
+    \item \texttt{col-actuated} sweeps the retrofitted actuator across three calibration setpoints while \texttt{col-sensord} verifies that the internal transducer response tracks the physical plant model within the Stage~II uncertainty bound ($\le 350\,\mathrm{bp}$) and that continuous shim tare draw has dropped below the Stage~II threshold.
     \item Upon passing burn-in, \texttt{col-telemetryd} emits a signed \texttt{RetrofitBurnInAttestationV50} frame over \path{/run/collective/ipc/l2_l3.sock} to \texttt{col-storaged}, which commits the \texttt{ProofOfStewardshipRetrofitRecordV50} (Listing~\ref{lst:l2-stage2-retrofit-record}).
 \end{enumerate}
 
@@ -109,7 +109,7 @@ struct RetrofitBurnInAttestationV50 {
     std::array<uint8_t, 32> kit_blueprint_cid;     // Content-addressed KiCad/Zephyr kit CID
     std::array<uint8_t, 32> tool_did_hash;         // Upgraded physical appliance identity
     uint64_t burn_in_duration_ms{300'000};         // 300-second closed-loop HIL verification
-    int64_t  pre_shim_overhead_mw{45'000};         // Stage I parasitic shim drain (45.0 W)
+    int64_t  pre_shim_overhead_mw{45'000};         // Stage I continuous shim tare draw (45.0 W)
     int64_t  post_idle_power_mw{850};              // Stage II Zephyr idle draw (0.85 W)
     uint16_t pre_uncertainty_bp{1'500};            // Stage I +/- 15.00%
     uint16_t post_uncertainty_bp{350};             // Stage II +/- 3.50%
@@ -144,3 +144,13 @@ struct ProofOfStewardshipRetrofitRecordV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{Circular Electronics, Transformer, and Battery Benches (\texttt{v3.6})}
+\label{sec:l2-circuit-power-cell-benches}
+
+Version~3.6 extends the Stage~II circular instrumentation pattern across three domain-specific SHACL-gated rebuild benches under \texttt{Scenario Alpha}:
+\begin{itemize}
+    \item \textbf{\textit{Circuitbench} (\texttt{shacl\_alpha\_circuitbench\_v36}):} PCB fabrication and microelectronics salvage default to chemical-free CNC milling (\texttt{tier1ChemicalFreeCncMillingDefault = true}, \texttt{heavyMetalEffluentUg == 0}), enforce hand-repairable geometry ($\mathtt{minHandRepairableTraceSpaceUm} \ge 200\,\mu\mathrm{m}$), ban potted/DRM-locked boards, require $\ge 7{,}000\,\mathrm{bp}$ component salvage yield and lead-free solder ($\le 1{,}000\,\mathrm{ppm}$ Pb), monitor fume hoods ($\mathrm{PM}_{2.5} \le 15\,\mu\mathrm{g/m^3}$), standardize on $\ge 20$-year socketed compute carrier boards with harsh-climate IP65 conformal coatings, and mandate \texttt{Rho} RF/optical hardware implant screening (\texttt{rhoHardwareImplantScreeningVerified = true}).
+    \item \textbf{\textit{Powerbench} (\texttt{shacl\_alpha\_powerbench\_v36}):} Motor and transformer winding benches enforce recycled copper reclamation ($\mathtt{muRecycledCopperWindingRatioBp} \ge 7{,}000$), ban toxic dielectric oils and potted unserviceable coils, verify $\ge 100\,\mathrm{M}\Omega$ high-voltage insulation resistance (\texttt{Iota}-traceable) and $\le 15\,\mu\mathrm{g/m^3}$ varnish-cure fume limits, require $\ge 2$ stewards on high-voltage buddy lockout, and couple all bench busbar isolation to the mechanical \textbf{Red Lever} trip ($1\text{--}4\,\mathrm{ms}$, \texttt{zeroSoftwareInTripPathVerified = true}).
+    \item \textbf{\textit{Cellbench} (\texttt{shacl\_alpha\_cellbench\_v36}):} Second-life traction ($\mathrm{SoH} \ge 8{,}000\,\mathrm{bp}$) and stationary ($\mathrm{SoH} \ge 6{,}500\,\mathrm{bp}$) $\mathrm{LiFePO_4}$/$\mathrm{Na}$-ion battery grading enforces series internal resistance spread $\le 500\,\mathrm{bp}$, bans glued/potted packs and residential $R_0$/$R_1$ NMC chemistry, mandates Modality~6 ceramic thermal barriers, triggers hard thermal cutoff between $313{,}150$ and $328{,}150\,\mathrm{mK}$ ($40\text{--}55\,^\circ\mathrm{C}$), caps teardown bench dust at $\le 15\,\mu\mathrm{g/m^3}$ $\mathrm{PM}_{2.5}$, and drives battery landfill mass to $0\,\mu\mathrm{g}$.
+\end{itemize}

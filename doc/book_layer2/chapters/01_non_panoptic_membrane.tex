@@ -20,10 +20,10 @@ Before specifying a single amplifier or fieldbus, Layer~2 enforces an absolute c
 
 In late-stage platform capitalism, sensors were weaponized against workers and households \parencite{zuboff2019,han2015}. Warehouse scanners timed bathroom breaks; biometric wristbands monitored heart-rate variability; computer-vision cameras tracked facial posture; and even early decentralised prototypes fell into the trap of ``Cryptographic Proof of Labor''---proposing to attach Hall-effect sensors and 6-DoF inertial measurement units (IMUs) to hand tools so an embedded digital signal processor could verify a worker's physical exertion signature and mint ``Value Tokens.''
 
-The Horizon Council's v3.2 specification permanently purges ``Proof of Labor'' worker surveillance, scalar ``Value Tokens,'' optical person-tracking, and continuous vital-sign telemetry from Layer~2:
+The Horizon Council's Version~3.6 (\texttt{v3.6}) specification permanently purges ``Proof of Labor'' worker surveillance, scalar ``Value Tokens,'' optical person-tracking, and continuous vital-sign telemetry from Layer~2:
 \begin{itemize}
     \item \textbf{No Worker Surveillance or Exertion Signatures:} Layer~2 never verifies \textit{who} held a soldering iron or how hard a carpenter pushed a saw. In The Collective, Proof of Stewardship ($\Delta R_{i,\mathrm{bp}}(t)$ feeding the unified Layer~5 voting weight $V_i(t) = 1 + R_i(t)$) is minted exclusively when a ratified Layer~4 BPMN workflow resolves a community need verified by objective material or thermodynamic state transitions in Layer~2 and Layer~3 (e.g., a cistern filled, a pasteurization hold completed, or a right-to-repair controller board passing hardware-in-the-loop diagnostics).
-    \item \textbf{Ban on Body-Worn and Biometric Transducers:} No sensor measuring heart rate, galvanic skin response, electroencephalography, step counts, eye gaze, or sleeping chest-cavity respiration is permitted on a Layer~2 bus. Even in elder sanctuary suites (\texttt{Scenario Phi}), safety relies on non-biometric ambient environmental telemetry (fixture power draw, bathroom floor hydro/thermal trip arrays, and voluntary tactile pull-cords), never non-consensual radar vital-sign tracking.
+    \item \textbf{Ban on Body-Worn and Biometric Transducers:} No sensor measuring heart rate, galvanic skin response, electroencephalography, step counts, eye gaze, or sleeping chest-cavity respiration is permitted on a Layer~2 bus. Even in elder sanctuary suites (\texttt{Scenario Phi}), safety relies on non-biometric ambient environmental telemetry (fixture power draw, bathroom floor hydro/thermal trip arrays, and voluntary tactile pull-cords) alongside strictly opt-in, camera-free, microphone-free, wearable-free 60~GHz mmWave contactless kinematic fall-impact detection ($< 1{,}000\,\mathrm{ms}$) that processes only coarse impact transitions and never non-consensual radar vital-sign or respiration tracking.
     \item \textbf{Waveform Zeroization on Acoustic and Optical Channels:} Where Layer~2 measures room acoustics to enforce Enveloping Node quiet leases (Chapter~\ref{ch:enveloping-node-partition-sensing}), the microcontroller's $I^2S$ DMA buffer converts Pulse Density Modulation (PDM) samples immediately into scalar root-mean-square centibels (\texttt{cB}) and overwrites the waveform memory with zeros before any frame can enter the network stack. Speech and faces are physically non-existent to the ledger.
 \end{itemize}
 
@@ -37,6 +37,16 @@ Let $\mathcal{S}_{\mathrm{L2}}$ denote the set of all telemetry registers expose
 Any firmware image or device schema importing person-identification, facial/gait optical tracking, raw audio streaming, or worker-exertion scoring symbols is rejected at compile time and by the Zephyr hardware secure bootloader.
 \end{invariant}
 
+\subsection{Zero-Cloud Clinical, Wellness, and Creative Privacy Silos (\texttt{v3.6})}
+\label{sec:l2-zero-cloud-silos}
+
+Version~3.6 reinforces the Layer~2 hardware membrane across clinical care, personal reflection, and cultural practice so that safety and craftsmanship never become pretexts for biometric extraction:
+\begin{itemize}
+    \item \textbf{\texttt{Chi}/\texttt{Tau}/\texttt{Phi} Zero-Cloud Clinical Privacy Triad:} In \textit{Materia Medica} (\texttt{shacl\_chi\_materia\_medica\_v36}), hospital/clinic instrumentation outputs are divorced from identity storage: \texttt{clinicCustodyOfPersonalMedicalDataForbidden = true}, \texttt{smartphonePermanentStorageForbidden = true}, and \texttt{rightToDestroyPersonalDataGuaranteed = true}. Personal health files remain strictly in citizen-held $R_0$ custody, while \texttt{Scenario Phi} elder sanctuary rooms honor \texttt{cameraFreeR0DignityAndLivingWillHonored = true}. Only stripped aggregate pharmacovigilance signals ($k$-anonymity $\ge 5$, \texttt{pharmacovigilancePiiBytes == 0}) may cross above $R_1$.
+    \item \textbf{\textit{Wellcraft} $\to$ Read-Only \textit{Inner Eye} MPU Isolation:} Household wellness and nutritional balance (\texttt{shacl\_chi\_wellcraft\_v36}) enforce \texttt{cloudWearableTelemetryBytes == 0}, \texttt{domesticCareTokenMinting == 0}, and \texttt{localFirstR0PocketDriveCustodyVerified = true}. Personal logs reside on the citizen's pocket drive; optional linkage to \textit{Inner Eye} (\texttt{Scenario Chi}) is gated by MPU hardware memory protection such that \texttt{innerEyeReadOnlyFrameworkSourceVerified = true} and \texttt{innerEyeWriteBackToLowerLayersForbidden = true}. Group nutrition telemetry (\texttt{Scenario Gamma}) enforces $k \ge 5$ blinding with \texttt{gammaPersonalHealthProfileLeakBytes == 0}.
+    \item \textbf{\textit{Joy of Creating} (\texttt{Scenario Lambda}) Local MIDI Purge:} Music and studio practice peripherals (\texttt{shacl\_lambda\_joy\_of\_creating\_v36}) run strictly offline (\texttt{offlineLocalPlaybackRequired = true}, \texttt{companionTelemetryUploadBytes == 0}). Practice-companion buffers flush deterministically in local SRAM with zero cloud telemetry, zero engagement or streak counters, and zero performance grading (\texttt{intentionalDivergenceWelcomeNoScore = true}).
+\end{itemize}
+
 \section{Strict Seven-Layer Adjacency and the Nine-Daemon Roster}
 \label{sec:l2-strict-adjacency-daemons}
 
@@ -44,7 +54,7 @@ Layer~2 never opens sockets directly to Layer~4 (\texttt{col-execd}), Layer~5 (\
 
 \begin{table}[htbp]
 \centering
-\caption{The Canonical Nine-Daemon Sovereign Stack Topology and Layer~2 Socket Boundaries (v3.2).}
+\caption{The Canonical Nine-Daemon Sovereign Stack Topology and Layer~2 Socket Boundaries (\texttt{v3.6}).}
 \label{tab:l2-nine-daemon-roster}
 \footnotesize
 \begin{tabular}{@{}llllp{5.5cm}@{}}
@@ -89,7 +99,7 @@ Physical transducers cannot be wired directly to a multi-tasking Linux applicati
 \addlinespace[3pt]
 \textbf{Tier 2: Distributed Biome Pod} & Espressif \texttt{ESP32-S3-WROOM-1} / \texttt{ESP32-C6} (RISC-V) & Dual Xtensa LX7 @ $240\,\mathrm{MHz}$ (or RV32IMAC); $512\,\mathrm{KB}$ SRAM; $8\,\mathrm{MB}$ Flash; ULP coprocessor ($< 10\,\mu\mathrm{A}$) & Rhizosphere FDR soil moisture arrays, cold-chain \textit{Pantry} Arrhenius integrators, Enveloping Node boundary SPL (\texttt{cB}) monitors, and Stage~II Right-to-Repair retrofit boards. \\
 \addlinespace[3pt]
-\textbf{Tier 3: Salvage \& PIO Bridge} & Raspberry Pi \texttt{RP2040} / \texttt{RP2350} (ARM/Hazard3 RISC-V) & Dual Cortex-M0+/M33 or Hazard3 RISC-V @ $150\,\mathrm{MHz}$; $264\text{--}520\,\mathrm{KB}$ SRAM; $8\text{--}12\times$ PIO state machines & Cycle-accurate bit-banging of Stage~I Parasitic Layer~2 Shims: optical 7-segment display decoders, Gray-code rotary encoders, 1-Wire strings, and legacy serial scrap. \\
+\textbf{Tier 3: Salvage \& PIO Bridge} & Raspberry Pi \texttt{RP2040} / \texttt{RP2350} (ARM/Hazard3 RISC-V) & Dual Cortex-M0+/M33 or Hazard3 RISC-V @ $150\,\mathrm{MHz}$; $264\text{--}520\,\mathrm{KB}$ SRAM; $8\text{--}12\times$ PIO state machines & Cycle-accurate bit-banging of Stage~I External Non-Invasive Layer~2 Shims: optical 7-segment display decoders, Gray-code rotary encoders, 1-Wire strings, and legacy serial scrap. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -124,33 +134,33 @@ Layer~2 mandates \textbf{complete galvanic isolation} across every physical tran
 \section{Outward-Only SITL Demarcation and the Hardware Airgap Filter (\texttt{CCI-1}, \texttt{SBR-5})}
 \label{sec:l2-hardware-airgap-filter}
 
-A critical architectural correction ratified by the Horizon Council in Deliverable~\#2 (\texttt{CCI-1} and \texttt{SBR-5}) resolves the ontological relationship between physical settlements (\texttt{Layer 1a}) and the Oasis Software-in-the-Loop (\texttt{SITL}) simulation proving ground (\texttt{Layer 1b}).
+A critical architectural boundary ratified by the Horizon Council in Deliverable~\#2 (\texttt{CCI-1} and \texttt{SBR-5}) and formalized in \texttt{v3.6} as \texttt{L1 + SimL2 <-> External L3} resolves the ontological relationship between physical settlements (\texttt{Layer~1} / \texttt{L1}) and the in-engine Software-in-the-Loop (\texttt{SITL}) simulation proving ground (\texttt{SimL2}, resident under \texttt{engine/l2\_sim/}). Across the Three-Game Continuum (\emph{Oasis} at $R_0$--$R_2$, \emph{Horizons: Towns} at $R_3$--$R_4$, and \emph{Horizons: Earth} at $R_5$--$R_6$), environmental realism models unmeasured pre-convergence infrastructure via the three-state Legacy Stochastic Fog lifecycle (\texttt{STOCHASTIC\_FOG} $\to$ \texttt{TRANSITIONING\_SHIM} $\to$ \texttt{SOVEREIGN\_VOXEL}) without polluting physical reality:
 
 Early drafts of the main volume erroneously described a ``Living Mirror'' phase transition in which Oasis would ingest live $60\,\mathrm{Hz}$ physical telemetry from real homes over \path{/dev/shm/oasis_telemetry}. That bidirectional ingestion model is \textbf{architecturally prohibited}:
 \begin{enumerate}
-    \item \textbf{Oasis (\texttt{Layer 1b}) Is Strictly an Outward-Only Producer of \texttt{0x01} Simulated Telemetry:} Oasis is a standalone C++20 proving ground and Scenario~Zero canary soak-testbed ($\ge 10{,}000$ deterministic ticks). It produces synthetic physical telemetry tagged with provenance flag \texttt{QUALITY\_SIMULATED = 0x01} into the lock-free UHAI ring buffer so that the real Sovereign Stack daemons (\texttt{col-telemetryd} $\to$ \texttt{col-storaged} $\to$ \texttt{col-execd} $\to$ \texttt{col-kmsd} $\to$ \texttt{col-commonsd}) can be tested against simulated droughts, blizzard shocks, and hardware failures. Oasis never ingests live telemetry from physical households.
+    \item \textbf{\texttt{SimL2} (\emph{Oasis} / \texttt{engine/l2\_sim/}) Is Strictly an Outward-Only Producer of \texttt{0x01} Simulated Telemetry:} Oasis is a standalone C++20 proving ground and Scenario~Zero canary soak-testbed ($\ge 10{,}000$ deterministic ticks). It produces synthetic physical telemetry tagged with provenance flag \texttt{QUALITY\_SIMULATED = 0x01} into the lock-free UHAI ring buffer so that the real Sovereign Stack daemons (\texttt{col-telemetryd} $\to$ \texttt{col-storaged} $\to$ \texttt{col-execd} $\to$ \texttt{col-kmsd} $\to$ \texttt{col-commonsd}) can be tested against simulated droughts, blizzard shocks, and hardware failures. Oasis never ingests live telemetry from physical households.
     \item \textbf{The Hardware Airgap Filter in \texttt{col-telemetryd}:} Conversely, on a physical node, synthetic simulation frames (\texttt{0x01}) must never be permitted to energize real physical MOSFETs, solenoids, or high-voltage contactors. Inside \path{src/daemons/col-telemetryd/airgap_filter.hpp}, the \texttt{HardwareAirgapFilter} inspects the 8-bit \texttt{quality\_flags} register of every incoming frame before any state can cross into physical Hardware Abstraction Layer (\texttt{HAL}) actuation relays.
 \end{enumerate}
 
-At Horizon Council v3.2, \texttt{HardwareAirgapFilter} is extended to discriminate across both the SITL airgap and the \textbf{Three-Tier Hardware Fleet Provenance Flags} (Chapters~\ref{ch:stage1-scavenged-shims}--\ref{ch:stage3-open-spec-twins}), as formalized in Listing~\ref{lst:l2-airgap-filter-v50}.
+At Horizon Council \texttt{v3.6}, \texttt{HardwareAirgapFilter} is extended to discriminate across both the SITL airgap and the \textbf{Three-Tier Hardware Fleet Provenance Flags} (Chapters~\ref{ch:stage1-scavenged-shims}--\ref{ch:stage3-open-spec-twins}), as formalized in Listing~\ref{lst:l2-airgap-filter-v50}.
 
-\begin{lstlisting}[language=C++,caption={Hardened v3.2 \texttt{HardwareAirgapFilter} enforcing outward-only \texttt{0x01} SITL isolation and 3-tier hardware fleet provenance discrimination in \texttt{col-telemetryd}.},label={lst:l2-airgap-filter-v50}]
+\begin{lstlisting}[language=C++,caption={Hardened \texttt{v3.6} \texttt{HardwareAirgapFilter} enforcing outward-only \texttt{0x01} SITL isolation and 3-tier hardware fleet provenance discrimination in \texttt{col-telemetryd}.},label={lst:l2-airgap-filter-v50}]
 #pragma once
 #include <cstdint>
 #include <string_view>
 
 namespace collective::layer2 {
 
-// Canonical v3.2 / v5.0 UHAI Provenance & Hardware Fleet Quality Flags
-inline constexpr uint8_t QUALITY_SIMULATED          = 0x01; // Layer 1b Oasis SITL (Airgap Drop!)
+// Canonical v3.6 / v5.0 UHAI Provenance & Hardware Fleet Quality Flags
+inline constexpr uint8_t QUALITY_SIMULATED          = 0x01; // SimL2 Oasis SITL (Airgap Drop!)
 inline constexpr uint8_t QUALITY_OPEN_SPEC_NATIVE   = 0x02; // Stage III Native Open-Spec (+/- 50 bp)
-inline constexpr uint8_t QUALITY_SCAVENGED_L7_SHIM  = 0x04; // Stage I Parasitic L2 Shim (+/- 1500 bp)
+inline constexpr uint8_t QUALITY_SCAVENGED_L7_SHIM  = 0x04; // Stage I External L2 Shim (+/- 1500 bp)
 inline constexpr uint8_t QUALITY_RETROFIT_HYBRID    = 0x08; // Stage II Right-to-Repair (+/- 350 bp)
 
 enum class AirgapDecision : uint8_t {
     ACCEPTED_STAGE3_OPEN_SPEC_NATIVE       = 0, // 0x02: Full predictive twin, +/- 50 bp uncertainty
     ACCEPTED_STAGE2_RETROFIT_HYBRID        = 1, // 0x08: Open MCU retrofit on salvaged chassis
-    ACCEPTED_STAGE1_SCAVENGED_L7_SHIM      = 2, // 0x04: Parasitic clamp/thermistor shim (high uncertainty)
+    ACCEPTED_STAGE1_SCAVENGED_L7_SHIM      = 2, // 0x04: External non-invasive clamp/thermistor shim (high uncertainty)
     DROPPED_SIMULATED_SECURITY_VIOLATION   = 3, // 0x01: Synthetic Oasis SITL frame barred from HAL
     DROPPED_INVALID_FLAG                   = 4  // Unrecognized or corrupted provenance byte
 };

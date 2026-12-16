@@ -84,6 +84,25 @@ In communal soup cauldrons (\texttt{culinary\_vessel\_v1} in \texttt{Scenario Ga
     \item \textbf{Non-Dispersive Infrared (NDIR) Biogas \& Indoor Air Quality (\texttt{ppm}):} In anaerobic digesters (\texttt{Scenario Mu}) and coworking halls (\texttt{Scenario Epsilon}), gas concentration $c_{\mathrm{ppm}}$ ($\mathrm{CO_2}$ at $\lambda = 4.26\,\mu\mathrm{m}$, $\mathrm{CH_4}$ at $\lambda = 3.31\,\mu\mathrm{m}$) is derived from the Beer-Lambert optical absorption law $I = I_0 e^{-\varepsilon c l}$ \parencite{hodgkinson2013non}, completely isolating optical windows from corrosive $\mathrm{H_2S}$.
 \end{itemize}
 
+\subsection{\textit{Chembench} and \textit{Materia Medica} Fixed-Point Assay Registers (\texttt{mEU/mL}, \texttt{bp}, \texttt{ug})}
+\label{sec:l2-chembench-materia-assays}
+
+Version~3.6 brings industrial apothecary and reagent verification under the same Zero-Float SI discipline via \texttt{shacl\_chi\_iota\_chembench\_v36} (\texttt{CHEM-0} through \texttt{CHEM-3}) and \texttt{shacl\_chi\_materia\_medica\_v36} (\texttt{MED-0} through \texttt{MED-3}):
+\begin{itemize}
+    \item \textbf{Clinical Assay Purity and Pyrogen Floor:} Optical HPLC/GC-MS spectrophotometers and Limulus Amebocyte Lysate (LAL) kinetic readers report batch assay purity in basis points ($\mathtt{hplcGcMsPurityMinBp} \ge 9{,}950$, i.e., $99.50\%$) and bacterial endotoxin concentration in integer \textbf{milli-endotoxin units per milliliter} ($\mathtt{endotoxinMaxMeuPerMl} \le 500\,\mathrm{mEU/mL}$).
+    \item \textbf{Closed-Loop Solvent Recovery and Calibration Drift:} Analytical benches cross-check against $\ge 3$ \texttt{Iota}-replicated calibration references ($\mathtt{metrologyDriftMaxBp} \le 50$). Gravimetric and flow sensors track \texttt{solventClosedLoopRecoveryMinBp} ($\ge 9{,}000$) and assert zero-discharge invariants ($\mathtt{untreatedChemicalEffluentUg} == 0$, $\mathtt{heavyMetalAndAzoDyeMg} == 0$).
+\end{itemize}
+
+\subsection{Twelve-Biome Adaptive Sensing Envelopes (\texttt{BIOME-01}--\texttt{BIOME-12})}
+\label{sec:l2-twelve-biome-envelopes}
+
+A Layer~2 enclosure deployed in an Arctic permafrost village (\texttt{BIOME-01}) encounters radically different transducer physics than one deployed in an arid desert caldera or flooded mangrove delta. Under \texttt{shacl\_biome\_adaptation\_v50}, every physical node calibrates its alarm and interlock thresholds against a signed 12-biome profile (\texttt{BIOME-01} through \texttt{BIOME-12}) expressed purely in SI integers:
+\begin{itemize}
+    \item \textbf{Thermal and Moisture Envelopes:} Ambient operating bounds span $\mathtt{ambientDesignTempMinMk} \in [213{,}150, 305{,}150]\,\mathrm{mK}$ and $\mathtt{ambientDesignTempMaxMk} \in [280{,}150, 333{,}150]\,\mathrm{mK}$, paired with sub-zero $248{,}150\,\mathrm{mK}$ ($-25\,^\circ\mathrm{C}$) sodium-ion cold-climate curves in boreal nodes and harsh-climate IP65 conformal dust/WBGT stress ratings in arid/tropical deployments.
+    \item \textbf{Structural Elevation, Acoustic, and Hydration Floors:} Biome profiles parameterize plinth/piling elevation (\texttt{permafrostOrFloodPulseElevationMm} $\in [0, 20{,}000]\,\mathrm{mm}$), slab load floor (\texttt{maxFloorSlabLoadMgPerM2} $\ge 150{,}000{,}000\,\mathrm{mg/m^2}$), daytime/nighttime acoustic ceilings ($300\text{--}920\,\mathrm{cB}$ and $250\text{--}500\,\mathrm{cB}$), and water autonomy ($\mathtt{waterAutonomyFloorMlPerPersonDay} \in [20{,}000, 150{,}000]\,\mathrm{mL/person/day}$).
+    \item \textbf{Constitutional Sovereign Zone Mode (\texttt{BIOME-12}):} Whereas \texttt{BIOME-01} through \texttt{BIOME-11} default to \texttt{STANDARD\_NODE\_VI\_1\_PLUS\_R}, \texttt{BIOME-12} (Ancestral and Indigenous Sovereignty Zones) enforces \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}: ecological and ancestral telemetry stays strictly inside local biome custody with zero external egress by default.
+\end{itemize}
+
 \section{Ashby's Law and the Five-Stage Afferent Variety Attenuation Pipeline}
 \label{sec:l2-variety-attenuation}
 

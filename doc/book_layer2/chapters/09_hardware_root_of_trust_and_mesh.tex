@@ -75,13 +75,13 @@ Because received backscatter power decays with the fourth power of distance ($R^
 
 \subsection{3. Remediating \texttt{col-meshd}: Integer \texttt{FlowContractV50} and DTN Sovereign Library Gossip}
 
-As identified in Part~I (\S1.3.E.3) and Part~V (\S5.11.2) of the Horizon Council Guidance, \path{src/daemons/col-meshd/main.cpp} requires two specific v3.2 upgrades (Listing~\ref{lst:l2-col-meshd-v50}):
+As identified in Part~I (\S1.3.E.3) and Part~V (\S5.11.2) of the Horizon Council Guidance, \path{src/daemons/col-meshd/main.cpp} carries the canonical \texttt{v3.6} hardening upgrades (Listing~\ref{lst:l2-col-meshd-v50}):
 \begin{enumerate}
     \item \textbf{Purging \texttt{double rate\_per\_tick} from \texttt{FlowContract}:} Replace the legacy IEEE-754 floating-point flow rate with canonical 64-bit integer microjoules per tick (\texttt{int64\_t rate\_uj\_per\_tick}) and milligrams/milliliters per tick.
     \item \textbf{DTN Gossip Propagation of the Three Sovereign Libraries and \texttt{thermodynamicProof}:} Across OS2 optical fiber, $802.11\mathrm{ah}$ Wi-Fi HaLow, LoRa, and Scenario~Beta cargo e-trike Delay-Tolerant Networking (\texttt{DTN}) sneakernet bricks \parencite{fall2003,shapiro2011crdt}, \texttt{col-meshd} replicates content-addressed deltas for the three \textbf{Sovereign Libraries} (\textit{Ontological Graph}, \textit{Orchestration Registry}, and \textit{Physics Baseline} \texttt{collective:thermodynamicProof} records) alongside federated Tier~3 True-Constraint Hard-Block capability queries for \texttt{col-swarmd}.
 \end{enumerate}
 
-\begin{lstlisting}[language=C++,caption={Zero-Float \texttt{FlowContractV50} and DTN Sovereign Library Gossip Envelope in \texttt{col-meshd} (\texttt{src/daemons/col-meshd/main.cpp} v3.2 remediation).},label={lst:l2-col-meshd-v50}]
+\begin{lstlisting}[language=C++,caption={Zero-Float \texttt{FlowContractV50} and DTN Sovereign Library Gossip Envelope in \texttt{col-meshd} (\texttt{src/daemons/col-meshd/main.cpp} \texttt{v3.6} hardening).},label={lst:l2-col-meshd-v50}]
 #pragma once
 #include <cstdint>
 #include <array>
@@ -130,3 +130,13 @@ static_assert(sizeof(SovereignLibraryGossipFrameV50) == 64,
 
 } // namespace collective::layer2::mesh
 \end{lstlisting}
+
+\section{\texttt{Scenario Rho} NVRAM Zeroization, \textit{Waystation} Key Rollover, and \texttt{BIOME-12} Non-Egress (\texttt{v3.6})}
+\label{sec:l2-rho-tau-biome12-crypto}
+
+Across physical seizure, voluntary migration, and ancestral sovereignty zones, \texttt{v3.6} binds hardware key custody to three non-negotiable rules:
+\begin{enumerate}
+    \item \textbf{\texttt{Scenario Rho} $5\,\mathrm{ms}$ NVRAM Zeroization and Thermodynamic Cross-Sensor Sanity Check:} Beyond sub-$10\,\mu\mathrm{s}$ SRAM session wiping, active battery-backed NVRAM keyslots (\texttt{ATECC608A} / TPM volatile state) erase completely within $\le 5\,\mathrm{ms}$ upon sustained tamper or duress trigger. Simultaneously, \texttt{col-telemetryd} evaluates cross-sensor thermodynamic conservation checks (comparing reported electrical power against calipered thermal/flow deltas) so single-sensor physical spoofing is quarantined before corrupting Layer~3.
+    \item \textbf{\textit{Waystation} Onboarding and Clean-Departure Rollover (\texttt{shacl\_tau\_waystation\_v35}):} Whether a newcomer joins (\texttt{JOIN\_PASSIVE}, \texttt{JOIN\_STEWARD}), enters dormancy, or executes \texttt{CLEAN\_DEPARTURE} (with anti-cult exit liquidity $1{,}500\text{--}10{,}000\,\mathrm{bp}$), transient verification keys roll over within $1\text{--}72\,\mathrm{h}$ ($\le 48\,\mathrm{h}$ operational target), \texttt{rawImmigrationDocsPersistedBytes == 0}, and \texttt{smartphonePermanentStorageForbidden = true}.
+    \item \textbf{\texttt{BIOME-12} Sovereign Ancestral Non-Egress (\texttt{shacl\_biome\_adaptation\_v50}):} When a Reticulum or LoRa interface operates inside a \texttt{BIOME-12} node, \texttt{col-meshd} enforces \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} at the transport socket: outbound DTN gossip bridges drop all ecological and cultural frames unless explicit free, prior, and informed cryptographic consent has been signed locally.
+\end{enumerate}

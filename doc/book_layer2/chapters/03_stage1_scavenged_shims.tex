@@ -1,4 +1,4 @@
-\chapter{Stage I Hardware Reality: Parasitic Layer 2 Shims on Scavenged Layer 7 Machines}
+\chapter{Stage I Hardware Reality: External Non-Invasive Layer 2 Shims on Scavenged Layer 7 Machines}
 \label{ch:stage1-scavenged-shims}
 
 \epigraph{When a tool grows beyond a certain threshold of complexity and proprietary enclosure, it ceases to be an instrument of human freedom and becomes an engine of compulsory dependency.}{--- after \textcite{illich1973}}
@@ -8,7 +8,7 @@
 
 A persistent fallacy in utopian systems engineering is assuming that a new community boots inside a gleaming sci-fi cleanroom populated from Day~0 with custom open-source silicon, precision-cast modular machinery, and native fieldbus sensors. In physical reality---and inside the Oasis simulation proving ground (\texttt{Scenario Tau: Genesis} on Lot~402)---communities bootstrap out of the ruins and surplus of Layer~7.
 
-When a Stage~1A Genesis Node launches with its initial $\$20{,}000$ fiat reserve ($\Phi_0 = 2{,}000{,}000\,\text{\texttt{cents}}$), stewards do not spend $\$18{,}000$ commissioning a custom industrial autoclave or a bespoke open-frame induction hearth. They buy secondhand commercial refrigerators off Craigslist, salvage three-phase bakery deck ovens from closed restaurants, pick up used consumer washing machines, repurpose CAN-locked cargo e-bikes, and inherit desktop CNC routers or 3D printers whose controller boards are encased in black epoxy potting compound and locked behind vendor Digital Rights Management (\texttt{DRM}).
+When a Stage~1A Genesis Node launches with its initial $\$20{,}000$ fiat reserve ($\Phi_0 = 2{,}000{,}000\,\text{\texttt{cents}}$), stewards do not spend $\$18{,}000$ commissioning a custom industrial autoclave or a bespoke open-frame induction hearth. They start from a compact \textbf{5-Friend Zero-Land Seed Kit} ($< \$500$ BOM, $\le 12\,\mathrm{W}$ steady-state compute/telemetry draw on an \texttt{N100}/\texttt{ESP32-S3}/\texttt{RP2040} core), buy secondhand commercial refrigerators off Craigslist, salvage three-phase bakery deck ovens from closed restaurants, pick up used consumer washing machines, repurpose CAN-locked cargo e-bikes, and inherit desktop CNC routers or 3D printers whose controller boards are encased in black epoxy potting compound and locked behind vendor Digital Rights Management (\texttt{DRM}). Once the household collective graduates to Stage~2/3 land-backed workshop and foundry operations, the $12\,\mathrm{W}$ Seed Kit expands cleanly into a federated \textbf{\texttt{3x RK3588} Mature Settlement Anchor} without rewriting Layer~2 schemas.
 
 In Dialogue~7 and Dialogue~8 (\texttt{CCI-6}), the Horizon Council codified a foundational design law governing how the Sovereign Stack models this hardware evolution:
 
@@ -30,7 +30,7 @@ Why is hostile, black-box Layer~7 hardware so costly to operate inside a coopera
 \toprule
 \textbf{Penalty Class} & \textbf{Primary Layer} & \textbf{Cyber-Physical Mechanism} & \textbf{Operational \& Thermodynamic Cost} \\
 \midrule
-\textbf{1. Parasitic Layer~2 Shims} & Layer~2 (\texttt{col-telemetryd}) & Locked firmware forces external split-core CT clamps, taped thermistors, optical 7-segment readers, and local cloud-spoofing proxy daemons onto the exterior of the appliance. & Continuous phantom standby drain ($\mathtt{parasitic\_shim\_overhead\_mw} \approx 15{,}000\text{--}65{,}000\,\mathrm{mW}$) plus coarse, laggy thermal/state inference ($\pm 1{,}500\,\mathrm{bp}$ uncertainty). \\
+\textbf{1. External Non-Invasive Layer~2 Shims} & Layer~2 (\texttt{col-telemetryd}) & Locked firmware forces external split-core CT clamps, taped thermistors, optical 7-segment readers, and local cloud-spoofing proxy daemons onto the exterior of the appliance. & Continuous shim tare draw ($\mathtt{shim\_tare\_overhead\_mw} \approx 15{,}000\text{--}65{,}000\,\mathrm{mW}$) plus coarse, laggy thermal/state inference ($\pm 1{,}500\,\mathrm{bp}$ uncertainty). \\
 \addlinespace[3pt]
 \textbf{2. Blind Mid-Batch Hard-Blocks} & Layer~4 (\texttt{col-execd}) & Sealed firmware hides internal bearing harmonics, brush wear, and coil resistance drift behind a single opaque \texttt{ERR\_42} fault LED, preventing Kalman residual prognostics. & High unscheduled mid-batch fault probability ($\mathtt{unscheduled\_fault\_prob\_bp} \approx 350\,\mathrm{bp}$); sudden failures halt Layer~4 while \textit{The Pantry}'s perishable clocks tick toward spoilage. \\
 \addlinespace[3pt]
@@ -41,10 +41,10 @@ Why is hostile, black-box Layer~7 hardware so costly to operate inside a coopera
 \end{tabular}
 \end{table}
 
-\section{Engineering Parasitic Layer 2 Shims (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
-\label{sec:l2-parasitic-shim-engineering}
+\section{Engineering External Non-Invasive Layer 2 Shims (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
+\label{sec:l2-external-shim-engineering}
 
-To bring a Stage~I Scavenged Layer~7 appliance online on Day~0 without violating the hardware airgap or voiding immediate functionality, Layer~2 wraps the black-box machine in a non-invasive \textbf{Parasitic Layer~2 Shim} driven by a Tier~3 \texttt{RP2040}/\texttt{RP2350} or Tier~2 \texttt{ESP32-S3} node (Figure~\ref{fig:l2-stage1-parasitic-shim}). Every frame emitted by such a wrapper is explicitly tagged with provenance flag \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} and $\pm 1{,}500\,\mathrm{bp}$ ($\pm 15.0\%$) diagnostic uncertainty.
+To bring a Stage~I Scavenged Layer~7 appliance online on Day~0 without violating the hardware airgap or voiding immediate functionality, Layer~2 wraps the black-box machine in an \textbf{External Non-Invasive Layer~2 Shim} driven by a Tier~3 \texttt{RP2040}/\texttt{RP2350} or Tier~2 \texttt{ESP32-S3} node (Figure~\ref{fig:l2-stage1-external-shim}). Every frame emitted by such a wrapper is explicitly tagged with provenance flag \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} and $\pm 1{,}500\,\mathrm{bp}$ ($\pm 15.0\%$) diagnostic uncertainty.
 
 \begin{figure}[htbp]
 \centering
@@ -66,7 +66,7 @@ To bring a Stage~I Scavenged Layer~7 appliance online on Day~0 without violating
     };
 
     \node[shim, right=1.6cm of l7box, minimum width=5.6cm] (pio) {
-        \textbf{Tier 3 RP2040 / ESP32-S3 Parasitic Shim}\\[2pt]
+        \textbf{Tier 3 RP2040 / ESP32-S3 External Shim}\\[2pt]
         1. Split-Core CT Clamp on AC Cord ($\hat{P}_{\mathrm{mw}}$)\\
         2. Exterior Taped NTC Thermistor ($\hat{T}_{\mathrm{skin\_mk}}$)\\
         3. Photodiode Array over 7-Seg LEDs (PIO OCR)\\
@@ -86,11 +86,11 @@ To bring a Stage~I Scavenged Layer~7 appliance online on Day~0 without violating
     \draw[arr] (pio.east) -- node[above, font=\scriptsize] {\texttt{RS-485} / \texttt{CAN-FD}} (telem.west);
 \end{tikzpicture}%
 }
-\caption{Anatomy of a Stage~I Parasitic Layer~2 Shim (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) wrapping a closed-firmware Layer~7 appliance.}
-\label{fig:l2-stage1-parasitic-shim}
+\caption{Anatomy of a Stage~I External Non-Invasive Layer~2 Shim (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) wrapping a closed-firmware Layer~7 appliance.}
+\label{fig:l2-stage1-external-shim}
 \end{figure}
 
-\subsection{The Five Hardware Channels of a Stage I Parasitic Shim}
+\subsection{The Five Hardware Channels of a Stage I External Shim}
 
 \begin{enumerate}
     \item \textbf{Split-Core Non-Invasive Current Transformer (CT) State Inference:} Because the appliance's internal power relays cannot be queried, a split-core ferromagnetic CT clamp (e.g., \texttt{SCT-013-030}) is clipped around the external AC supply conductor. By sampling the $50/60\,\mathrm{Hz}$ current envelope at $2{,}400\,\mathrm{Hz}$, the shim infers coarse operational states from quantized power plateaus:
@@ -113,9 +113,9 @@ To bring a Stage~I Scavenged Layer~7 appliance online on Day~0 without violating
 \section{Mathematical Model of Stage I Shim Overhead and Blind Hard-Blocks}
 \label{sec:l2-stage1-math-model}
 
-In \path{src/stack/shared_stack_runtime.hpp}, \path{src/daemons/col-telemetryd/main.cpp}, and \path{src/daemons/col-adversaryd/adversary_engine.hpp}, Stage~I hardware friction is governed by two deterministic C++20 structures: the parasitic exergy tax and the blind mid-batch hard-block generator (Listing~\ref{lst:l2-stage1-shim-tribute}).
+In \path{src/stack/shared_stack_runtime.hpp}, \path{src/daemons/col-telemetryd/main.cpp}, and \path{src/daemons/col-adversaryd/adversary_engine.hpp}, Stage~I hardware friction is governed by two deterministic C++20 structures: the continuous shim tare draw and the blind mid-batch hard-block generator (Listing~\ref{lst:l2-stage1-shim-tribute}).
 
-Given a batch workflow of duration $\Delta t_{\mathrm{batch\_ms}}$ running on a Stage~I machine with active process power $P_{\mathrm{active\_mw}}$, parasitic shim and standby power $P_{\mathrm{shim\_mw}} = \mathtt{parasitic\_shim\_overhead\_mw}$, and high Stage~I Ecological Replacement Cost $\lambda_{\mathrm{ERC,StageI\_uj}}$, total batch exergy charged in Layer~3 is:
+Given a batch workflow of duration $\Delta t_{\mathrm{batch\_ms}}$ running on a Stage~I machine with active process power $P_{\mathrm{active\_mw}}$, continuous shim tare standby power $P_{\mathrm{shim\_mw}} = \mathtt{shim\_tare\_overhead\_mw}$, and high Stage~I Ecological Replacement Cost $\lambda_{\mathrm{ERC,StageI\_uj}}$, total batch exergy charged in Layer~3 is:
 \begin{equation}
     E_{\mathrm{total,StageI\_uj}} = \bigl(P_{\mathrm{active\_mw}} + P_{\mathrm{shim\_mw}}\bigr)\cdot \Delta t_{\mathrm{batch\_ms}} + \lambda_{\mathrm{ERC,StageI\_uj}}.
     \label{eq:l2-stage1-total-exergy}
@@ -129,17 +129,17 @@ Worse, because the sealed PCB hides internal component degradation ($\mathcal{M}
     \item Because no open CAD or PCB schematic exists yet for the Stage~I unit, the fault escalates through Layer~5 and Layer~6 to Layer~7 (\texttt{col-adversaryd}), emitting a \texttt{ScavengedHardwareTributeEvent} that deducts external fiat spare-part tribute (\texttt{fiat\_tribute\_cents}) from $\Phi_t$ and locks the station for $\mathtt{courier\_lead\_time\_ticks}$ ($48\text{--}120\,\mathrm{hours}$).
 \end{enumerate}
 
-\begin{lstlisting}[language=C++,caption={Stage~I Parasitic Layer~2 Shim telemetry and Layer~7 Tribute Escalation event structs (\texttt{col-telemetryd} and \texttt{col-adversaryd}).},label={lst:l2-stage1-shim-tribute}]
+\begin{lstlisting}[language=C++,caption={Stage~I External Non-Invasive Layer~2 Shim telemetry and Layer~7 Tribute Escalation event structs (\texttt{col-telemetryd} and \texttt{col-adversaryd}).},label={lst:l2-stage1-shim-tribute}]
 #pragma once
 #include <cstdint>
 #include <array>
 
 namespace collective::layer2 {
 
-struct Stage1ParasiticShimRegistersV50 {
+struct Stage1ExternalShimRegistersV50 {
     uint32_t appliance_tool_id{0};
     int64_t  inferred_active_power_mw{0};        // From external split-core CT clamp (mW)
-    int64_t  parasitic_shim_overhead_mw{45'000}; // 45.0 W continuous phantom/shim tax (mW)
+    int64_t  shim_tare_overhead_mw{45'000};      // 45.0 W continuous phantom/shim tare draw (mW)
     int64_t  exterior_skin_temp_mk{293'150};     // Taped surface thermistor (mK)
     int64_t  inferred_core_temp_mk{293'150};     // Lag-compensated estimate (+/- 1500 bp)
     uint32_t thermal_lag_tau_ms{240'000};        // 4-minute thermal diffusion lag across chassis

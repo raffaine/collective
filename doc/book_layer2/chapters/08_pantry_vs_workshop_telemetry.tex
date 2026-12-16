@@ -6,7 +6,7 @@
 \section{Thermodynamic Basis of Layer 6 Lens Separation (\texttt{CCI-3}, \texttt{D1}, \texttt{D5})}
 \label{sec:l2-thermodynamic-lens-separation}
 
-In Part~II (\S2.2) of the Horizon Council Guidance (\texttt{CCI-3}), the Council established why Layer~6 is not a single monolithic ``inventory super-app,'' but an HTTP-like local Semantic Daemon (\texttt{col-commonsd} + \texttt{col-gatewayd}) serving distinct Application Lenses: \textbf{\textit{The Pantry}}, \textbf{\textit{The Workshop}}, \textbf{\textit{The Bakery / Hearth}}, and \textbf{\textit{Scenario Zero Forge Studio}}.
+In Part~II (\S2.2) of the Horizon Council Guidance (\texttt{CCI-3}) and the \texttt{v3.6} closed-world expansion, the Council established why Layer~6 is not a single monolithic ``inventory super-app,'' but an HTTP-like local Semantic Daemon (\texttt{col-commonsd} + \texttt{col-gatewayd}) serving a constellation of \textbf{$17+$ domain-scoped Application Lenses} governed by \textbf{$20$ \texttt{@vocab: null} SHACL shapes}---anchored physically by \textbf{\textit{The Pantry}}, \textbf{\textit{The Workshop}}, \textbf{\textit{The Bakery / Hearth}}, and \textbf{\textit{Scenario Zero Forge Studio}}, alongside specialized \texttt{v3.6} benches such as \textit{Chembench}, \textit{Circuitbench}, \textit{Powerbench}, \textit{Cellbench}, \textit{Wellcraft}/\textit{Inner Eye}, \textit{Materia Medica}, \textit{Lithos}, \textit{Waystation}, \textit{Atrium}, and \textit{Joy of Creating}.
 
 That separation at Layer~6 is not a superficial UX preference; it mirrors three fundamentally incompatible physical and metrological regimes down in Layer~1 and Layer~2:
 \begin{enumerate}
@@ -142,3 +142,13 @@ struct BakeryShelfClearanceRegistersV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{Pathogen-Only Sanitation, Food-First \textit{Chembench} Isolation, and \textit{Wellcraft} Boundaries (\texttt{v3.6})}
+\label{sec:l2-pathogen-chembench-wellcraft-v36}
+
+Expanding the pantry-versus-workshop boundary across \texttt{v3.6} domestic, apothecary, and wellness lenses prevents care or chemistry sensors from degenerating into lifestyle policing:
+\begin{itemize}
+    \item \textbf{Pathogen-Only Sanitation Scope (\texttt{shacl\_zeta\_r0\_r1\_access\_v36}):} Shared kitchens (\texttt{Gamma}), clinical rooms (\texttt{Chi}), and sanctuaries (\texttt{Zeta}) enforce \texttt{humanMessinessAllowed = true}, \texttt{tidinessPolicingBanned = true}, and \texttt{sanitationScopePathogensAndToxinsOnly = true}. Layer~2 optical/swab/ATP/temperature instrumentation monitors pathogen hazards and spoilage toxins, never domestic tidiness or personal habits.
+    \item \textbf{Food-First Trophic Priority on \textit{Chembench} (\texttt{shacl\_chi\_iota\_chembench\_v36}):} Dual-use fermenters and extractors enforce \texttt{gammaFoodFirstTrophicPriorityVerified = true} (routing calories to \textit{The Pantry} before industrial chemistry) alongside \texttt{industrialVsClinicalVesselCrossContaminationBanned = true} and \texttt{heavyMetalAndAzoDyeMg == 0}.
+    \item \textbf{\textit{Wellcraft} $\to$ Read-Only \textit{Inner Eye} $R_0$ Custody (\texttt{shacl\_chi\_wellcraft\_v36}):} Personal hydration/nutrition telemetry obeys \texttt{cloudWearableTelemetryBytes == 0}, \texttt{localFirstR0PocketDriveCustodyVerified = true}, and \texttt{innerEyeWriteBackToLowerLayersForbidden = true}; aggregate Pantry nutrition feedback enforces $k \ge 5$ anonymity with \texttt{gammaPersonalHealthProfileLeakBytes == 0}.
+\end{itemize}

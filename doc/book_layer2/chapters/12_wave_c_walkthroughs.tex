@@ -6,11 +6,11 @@
 \section{Overview of Wave C (Stage 2: Social Reproduction \& Habitat)}
 \label{sec:l2-wave-c-overview}
 
-As a neighborhood mesh consolidates into a Stage~2 Cooperative Shell, \textbf{Wave~C} anchors social reproduction, multi-generational kinship, technical apprenticeship, and shared residential architecture. Table~\ref{tab:l2-wave-c-matrix} summarizes the Horizon Council v3.2 Layer~2 bindings across the four Wave~C scenarios: \textbf{Scenario Delta} (\texttt{delta\_childcare}), \textbf{Scenario Omicron} (\texttt{omicron\_kinship}), \textbf{Scenario Kappa} (\texttt{kappa\_apprenticeship}), and \textbf{Scenario Zeta} (\texttt{zeta\_lodging}).
+As a neighborhood mesh consolidates into a Stage~2 Cooperative Shell, \textbf{Wave~C} anchors social reproduction, multi-generational kinship, technical apprenticeship, and shared residential architecture. Table~\ref{tab:l2-wave-c-matrix} summarizes the Horizon Council \texttt{v3.6} Layer~2 bindings across the four Wave~C scenarios: \textbf{Scenario Delta} (\texttt{delta\_childcare}), \textbf{Scenario Omicron} (\texttt{omicron\_kinship}), \textbf{Scenario Kappa} (\texttt{kappa\_apprenticeship}), and \textbf{Scenario Zeta} (\texttt{zeta\_lodging}).
 
 \begin{table}[htbp]
 \centering
-\caption{Horizon Council v3.2 Layer~2 Architectural Binding Matrix for Wave~C (Stage~2).}
+\caption{Horizon Council \texttt{v3.6} Layer~2 Architectural Binding Matrix for Wave~C (Stage~2).}
 \label{tab:l2-wave-c-matrix}
 \footnotesize
 \begin{tabular}{@{}p{2.5cm}p{2.1cm}p{2.9cm}p{3.0cm}p{3.2cm}@{}}
@@ -23,7 +23,7 @@ As a neighborhood mesh consolidates into a Stage~2 Cooperative Shell, \textbf{Wa
 \addlinespace[3pt]
 \textbf{\texttt{SCN-KAPPA-APPRENTICESHIP}} (\texttt{kappa\_apprenticeship}) & $N_s = 2 \to 20$ ($R_{\mathrm{mentor}} > 0$, $R_{\mathrm{apprentice}}(0) = 0$) & \textit{The Workshop} (Pillar~II Tier-0 \& Tier-1 dual-key tasks) & Training Bay Envelope: $\le 7{,}500\,\mathrm{cB}$, dual-key interlock power \texttt{mW} & Dual-Key Mentor-Apprentice Hardware Interlock solving cold-start $R_i=0$ via Stage~II retrofits. \\
 \addlinespace[3pt]
-\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ residents ($B=1$ civic floor each) & \textit{The Enveloping Node Hypervisor Lens} & \textbf{Primary Building \& Block Enveloping Hypervisor} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) & Executes Two-Speed Jurisprudence (Fast-Path flood/fire override + Slow-Path \texttt{cB} precedent compilation). \\
+\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ residents ($B=1$ civic floor each) & \textit{The Enveloping Node Hypervisor Lens} & \textbf{Primary Building \& Block Enveloping Hypervisor} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) & Executes Two-Speed Jurisprudence, \texttt{FAIL\_OPEN} electric strikes, mechanical brass latch cutoff, and pathogen-only sanitation. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -84,7 +84,7 @@ When a federation guest or resident unlocks a suite door, their local device pre
     F_{\mathrm{mag}} = \frac{\mu_0\, N_{\mathrm{turns}}^2\, I^2\, A_{\mathrm{core}}}{2 g^2},
     \label{eq:l2-solenoid-force}
 \end{equation}
-scaled in millinewtons (\texttt{mN}) from coil current $I_{\mathrm{ma}}$ and gap $g_{\mathrm{um}}$. In strict compliance with the \textbf{Red Lever Rule} and life-safety fire codes, the interior door handle is mechanically coupled directly to the deadbolt retraction cam: an occupant can always exit with one hand even if building power and silicon fail completely, and the door controller never logs identity-linked entry/exit timestamps to Layer~3.
+scaled in millinewtons (\texttt{mN}) from coil current $I_{\mathrm{ma}}$ and gap $g_{\mathrm{um}}$. Under \texttt{shacl\_zeta\_r0\_r1\_access\_v36}, Layer~2 access hardware enforces non-carceral failsafes: electric strikes default strictly to \texttt{r0PowerFailurePolicy = FAIL\_OPEN} (with fail-locked permitted only where verified alternate physical egress exists), \texttt{r0AutoLockSuppressedOnThresholdViolation = true} forbids automated lease lockouts, and mechanical interior brass latches enforce \texttt{r0BrassLatchIsDigitalInfraCutOffOnly = true} (isolating digital infrastructure cleanly without substituting for electronic locks). Non-panoptic $R_0$/$R_1$ rituals ban fragmented ostensive door monitors (\texttt{r1FragmentedOstensiveDoorMonitorsBanned = true}), expire optional dual-occupant guest tokens within $60\text{--}43{,}200\,\mathrm{s}$, complete $R_1$ guest departure migration/wipe in $1\text{--}50\,\mathrm{ms}$, and hold zero permanent entry/exit identity logs in Layer~3.
 
 \subsection{2. Building-Scale Two-Speed Jurisprudence Execution}
 
@@ -93,3 +93,7 @@ Scenario~Zeta's Layer~2 partition network (\texttt{EnvelopingPartitionTelemetryF
     \item \textbf{Fast Path:} Sub-panel solid-state CTs enforce the building's diurnal power envelope; partition MEMS microphones (\texttt{cB}) enforce nighttime quiet hours (\texttt{22:00--07:00}: $\le 4{,}000\,\mathrm{cB}$); and utility-chase water-ingress / smoke sensors trigger instant priority-\texttt{950} hazard preemption (shutting main water solenoids under Joukowsky slew limits and overriding studio quiet leases for emergency wet-vac extraction).
     \item \textbf{Slow Path:} Whenever two child nodes collide on an unmapped courtyard or elevator lease, \texttt{col-telemetryd} supplies the signed objective physical trace (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ms}) for upward decompilation into a Layer~6 Semantic Diff ballot whose ratified precedent compiles directly back into the building's Layer~4 and Layer~2 guard tables.
 \end{itemize}
+
+\subsection{3. Pathogen-Only Sanitation Sensing (\texttt{v3.6})}
+
+Shared sanitation and hygiene checks inside Scenario~Zeta ($R_0$/$R_1$) enforce \texttt{humanMessinessAllowed = true}, \texttt{tidinessPolicingBanned = true}, and \texttt{sanitationScopePathogensAndToxinsOnly = true}: municipal water purity, pathogen/toxin indicators, and shared fixture sterility are metered strictly for biological safety while remaining completely blind to household clutter or lifestyle variation.

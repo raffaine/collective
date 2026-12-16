@@ -27,7 +27,7 @@ Unlike corporate machinery engineered for planned obsolescence and proprietary l
 \textbf{C++20 Enum Tag} & \texttt{kScavengedLayer7Shimmed} & \texttt{kRightToRepairHybrid} & \texttt{kNativeOpenSpec} \\
 \textbf{UHAI Provenance Byte} & \texttt{0x04} & \texttt{0x08} & \texttt{0x02} (\texttt{ATECC608A} root) \\
 \textbf{Diagnostic Uncertainty} & $\pm 1{,}500\,\mathrm{bp}$ ($\pm 15.00\%$) & $\pm 350\,\mathrm{bp}$ ($\pm 3.50\%$) & $\pm 50\,\mathrm{bp}$ ($\pm 0.50\%$) \\
-\textbf{Parasitic Shim Overhead} & $15{,}000\text{--}65{,}000\,\mathrm{mW}$ & $0\,\mathrm{mW}$ (shim removed) & $0\,\mathrm{mW}$ (native deep sleep) \\
+\textbf{Continuous Shim Tare Draw} & $15{,}000\text{--}65{,}000\,\mathrm{mW}$ & $0\,\mathrm{mW}$ (shim removed) & $0\,\mathrm{mW}$ (native deep sleep) \\
 \textbf{Blind Fault Probability} & $350\,\mathrm{bp}$ ($3.50\%$ / cycle) & $45\,\mathrm{bp}$ ($0.45\%$ / cycle) & $5\,\mathrm{bp}$ ($0.05\%$ / cycle) \\
 \textbf{Amortized $\lambda_{\mathrm{ERC}}$ / Cycle} & $850{,}000{,}000\,\mu\mathrm{J}$ ($850\,\mathrm{J}$) & $190{,}000{,}000\,\mu\mathrm{J}$ ($190\,\mathrm{J}$) & $35{,}000{,}000\,\mu\mathrm{J}$ ($35\,\mathrm{J}$) \\
 \textbf{L7 Fiat Tribute / Fault} & $8{,}000\text{--}45{,}000\,\text{\texttt{cents}} + 72\,\mathrm{h}$ & $0\,\text{\texttt{cents}}$ (open PCB/3D print) & $0\,\text{\texttt{cents}}$ (local M6/M8 swap) \\
@@ -64,7 +64,7 @@ If a cutting tool encounters a hard knot or chip buildup, the phase angle betwee
 
 When a steward pulls a turnkey open-source franchise blueprint from the Sovereign Libraries at Layer~6 (\textit{``The Speedee Service System Without the Rent''} from Dialogue~7) and compiles it down to Layer~4 (\texttt{col-execd}), the blueprint's abstract SI task requirements (\texttt{BpmnTaskRequirementV50}) must be matched against the local room's actual Layer~2 Digital Twin inventory (\texttt{ToolTwinCapabilityV50}).
 
-As ratified in Part~IV (\S4.2 and \S4.4) of the Council Guidance (\texttt{CCI-5}), Layer~2 exposes the exact capability registers (\texttt{max\_volume\_ml}, \texttt{max\_power\_mw}, \texttt{max\_temp\_mk}, \texttt{parasitic\_shim\_overhead\_mw}, \texttt{erc\_amortized\_per\_cycle\_uj}) that drive Layer~4's deterministic \textbf{3-Tier BPMN Hardware Adaptation Cascade} (Listing~\ref{lst:l2-bpmn-cascade-v50}):
+As ratified in Part~IV (\S4.2 and \S4.4) of the Council Guidance (\texttt{CCI-5}), Layer~2 exposes the exact capability registers (\texttt{max\_volume\_ml}, \texttt{max\_power\_mw}, \texttt{max\_temp\_mk}, \texttt{shim\_tare\_overhead\_mw}, \texttt{erc\_amortized\_per\_cycle\_uj}) that drive Layer~4's deterministic \textbf{3-Tier BPMN Hardware Adaptation Cascade} (Listing~\ref{lst:l2-bpmn-cascade-v50}):
 \begin{enumerate}
     \item \textbf{Tier 1 --- Automatic SI Parameter Scaling (\texttt{kTier1SiParameterScaled}):} When the local Layer~2 appliance matches the blueprint's functional archetype and intensive temperature limit ($\mathtt{required\_temp\_mk} \le \mathtt{max\_temp\_mk}$) but has a smaller volumetric chamber ($\mathtt{max\_volume\_ml} = 10{,}000\,\mathrm{mL}$ vs.\ $20{,}000\,\mathrm{mL}$) or different power rating ($\mathtt{max\_power\_mw}$), Layer~4 keeps the sub-workflow intact, splits the batch into $k = \lceil V_{\mathrm{req}} / V_{\mathrm{tool}} \rceil$ sub-batches, and recalculates thermal duty duration $\Delta t_{\mathrm{ms}} = E_{\mathrm{req\_uj}} / P_{\mathrm{tool\_mw}}$ directly from Layer~2 telemetry.
     \item \textbf{Tier 2 --- Macro-Activity Substitution (\texttt{kTier2MacroActivitySpliced}):} When scalar scaling cannot bridge a process modality difference (e.g., a burger kitchen blueprint specifies an induction griddle sub-process while the local Layer~2 twin reports only a convection deck oven, or a chassis blueprint calls for laser seam welding while the workshop twin reports only a CNC drill press and \texttt{M6} fastener stock), Layer~4 splices the functionally equivalent BPMN Call Activity (\texttt{macro\_substitute\_cid}) behind strict material contracts without altering upstream prep.
@@ -97,7 +97,7 @@ struct ToolTwinCapabilityV50 {
     int64_t max_volume_ml{10'000};                 // Canonical milliliters (mL)
     int64_t max_power_mw{1'800'000};               // Canonical milliwatts (mW)
     int64_t max_temp_mk{523'150};                  // Canonical millikelvins (523.15 K = 250.0 C)
-    int64_t parasitic_shim_overhead_mw{45'000};    // Extra standby/shim power draw for Stage I gear
+    int64_t shim_tare_overhead_mw{45'000};         // Continuous shim tare power draw for Stage I gear
     int64_t erc_amortized_per_cycle_uj{850'000'000LL}; // Layer 3 ERC per cycle (uJ)
     int64_t unscheduled_fault_prob_bp{350};        // Stage I: 350 bp; Stage II: 45 bp; Stage III: 5 bp
     bool has_macro_substitute_available{false};
@@ -147,7 +147,7 @@ struct BpmnCascadeOutcomeV50 {
         (tool.max_power_mw > 0) ? (req.required_thermal_energy_uj / tool.max_power_mw) : 0;
     out.scaled_sub_batch_count = batches;
     out.scaled_duration_ms = batches * single_batch_duration_ms;
-    const int64_t shim_waste_uj = tool.parasitic_shim_overhead_mw * out.scaled_duration_ms;
+    const int64_t shim_waste_uj = tool.shim_tare_overhead_mw * out.scaled_duration_ms;
     out.total_exergy_with_erc_uj =
         (batches * req.required_thermal_energy_uj) + shim_waste_uj + (batches * tool.erc_amortized_per_cycle_uj);
     out.resolution = (batches > 1)
@@ -158,6 +158,16 @@ struct BpmnCascadeOutcomeV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{\textit{Lithos}: Open-Silicon Emancipation Across Tiers \texttt{SIL-0}--\texttt{SIL-3} (\texttt{v3.6})}
+\label{sec:l2-lithos-silicon-emancipation}
+
+Even a Stage~III open-mechanical chassis remains vulnerable if every transistor on its controller board is an imported corporate black box concealing undocumented management engines or vendor kill-switches. Version~3.6 codifies the four-rung \textit{Lithos} semiconductor sovereignty ladder via \texttt{shacl\_zero\_lithos\_v36} (\texttt{SIL\_0\_BOARD\_SALVAGE} through \texttt{SIL\_3\_PLANETARY\_28\_65NM\_DUV\_FAB}):
+\begin{itemize}
+    \item \textbf{Auditable Open RTL-to-GDSII Toolchain:} Every custom controller ASIC requires verified open-source synthesis (\texttt{openRtlToGdsiiToolchainVerified = true}), open instruction-set architecture free of proprietary management engines (\texttt{openIsaNoProprietaryManagementEngineVerified = true}), NDA-free open PDK replication across $\ge 3$ sovereign nodes, and post-tapeout optical/SEM die verification against the published GDSII masks (\texttt{gdsiiToDieOpticalSemAuditVerified = true}).
+    \item \textbf{Mature-Node Survival Boundary:} \texttt{Lithos} explicitly flags sub-$28\,\mathrm{nm}$ EUV silicon as non-essential for settlement survival (\texttt{sub28nmEuvNotSurvivalDependencyFlag = true}), anchoring bioregional microcontrollers and power ASICs in durable $28\text{--}65\,\mathrm{nm}$ DUV processes paired with socketed \textit{Circuitbench} compute carriers.
+    \item \textbf{Cleanroom Containment and Zero-Effluent Telemetry:} Layer~2 wet-bench monitors enforce closed-loop ultra-pure water recycling ($\mathtt{upwClosedLoopRecycleMinBp} \ge 9{,}000$), PFAS-free photoresist mandates, zero untreated fluoride or solvent discharge ($\mathtt{untreatedFluorideOrSolventEffluentUg} == 0$), $\le 50\,\mathrm{bp}$ calibration drift, mandatory two-steward wet-bench buddy lockouts, and strict prohibition against colocating wet fabs inside residential zones.
+\end{itemize}
 
 \section{Dormant Equilibrium (``The \TeX\ Asymptote'') and Substrate Drift Wake-Ups (\texttt{D2})}
 \label{sec:l2-substrate-drift-wakeup}

@@ -1,0 +1,61 @@
+\chapter{Wave F Walkthroughs: Clinical Care, Ecological Shock, and Elder Sanctuary (\texttt{Chi}, \texttt{Upsilon}, \texttt{Phi})}
+\label{ch:wave-f-walkthroughs}
+
+\epigraph{When a retired elder rests in her sanctuary suite and her physical task rate drops to zero, her constitutional voice in the settlement never decays below $B = 1$, and her walls guard her warmth and quiet without ever pointing a camera, microphone, or vital-sign beam at her chest.}{--- Architectural Commentary on Dialogue~3 (\texttt{D3}) and \texttt{Scenario Phi}, Horizon Council Synthesis}
+
+\section{Overview of Wave F (Stage 3: Clinical Continuity, Shock Islanding, and Elder Dignity)}
+\label{sec:l2-wave-f-overview}
+
+\textbf{Wave~F} stress-tests Layer~2's commitment to bodily autonomy and life-safety continuity during acute medical trauma, grid/watershed shocks, and aging in sanctuary (\texttt{chi\_paramedic}, \texttt{upsilon\_shock}, \texttt{phi\_elder}), summarized in Table~\ref{tab:l2-wave-f-matrix}.
+
+\begin{table}[htbp]
+\centering
+\caption{Horizon Council \texttt{v3.6} Layer~2 Architectural Binding Matrix for Wave~F (Stage~3).}
+\label{tab:l2-wave-f-matrix}
+\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{1.9cm}p{2.8cm}p{3.1cm}p{3.5cm}@{}}
+\toprule
+\textbf{Scenario ID \& Slug} & \textbf{Node Regime ($N_s$)} & \textbf{Primary Layer 6 Lens} & \textbf{Enveloping Boundary Lease (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ug})} & \textbf{Layer 2 Reflex, Jurisprudence \& Fleet Archetype} \\
+\midrule
+\textbf{\texttt{SCN-CHI-PARAMEDIC}} (\texttt{chi\_paramedic}) & $N_s = 8 \to 35$ clinicians & \textit{Materia Medica} + \textit{Wellcraft}/\textit{Inner Eye} & Clinical Response Envelope: priority \texttt{999} Fast-Path power/corridor & $\ge 9{,}950\,\mathrm{bp}$ HPLC, $\le 500\,\mathrm{mEU/mL}$, \texttt{Chi}/\texttt{Tau}/\texttt{Phi} zero-cloud clinical triad, $0\,\mathrm{B}$ cloud wearables. \\
+\addlinespace[2pt]
+\textbf{\texttt{SCN-UPSILON-SHOCK}} (\texttt{upsilon\_shock}) & Federated emergency continuity & \textit{Enveloping Hypervisor} + \textit{Harborline} & Microgrid \& Watershed Shock Envelope (IEEE~1547 islanding) & $< 16\,\mathrm{ms}$ sub-cycle ATS islanding (\texttt{RT-TECH-05}), zero-crossing SSR shedding, \texttt{BIOME-01..12} shock floors. \\
+\addlinespace[2pt]
+\textbf{\texttt{SCN-PHI-ELDER}} (\texttt{phi\_elder}) & $N_s = 6 \to 30$ ($B=1$ non-decaying elder voice) & \textit{Pantry} + \textit{Envelope} + Clinical Triad & Elder Sanctuary Envelope: $\le 4{,}000\,\mathrm{cB}$, $\ge 295{,}150\,\mathrm{mK}$ floor, backup \texttt{mW} & Non-biometric ambient safety + opt-in camera/mic/wearable-free $60\,\mathrm{GHz}$ mmWave fall impact ($< 1{,}000\,\mathrm{ms}$). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Scenario Chi: Acute Paramedics, \textit{Materia Medica}, and the Zero-Cloud Clinical Triad (\texttt{SCN-CHI-PARAMEDIC} / \texttt{chi\_paramedic})}
+\label{sec:l2-wave-f-chi}
+
+Scenario~Chi ($N_s = 8 \to 35$ paramedics, midwives, and trauma clinicians) holds the highest preemption authority in the Sovereign Stack (\textbf{Priority Tier \texttt{999}}):
+\begin{itemize}
+    \item \textbf{Instant Fast-Path Corridor and Microgrid Preemption:} When a trauma bay or emergency medical e-ambulance is activated, Layer~2 trips \texttt{PhysicalHazardClass::kClinicalTraumaSurgeOverride}, immediately preempting lower-priority workshop, kiln, and elevator leases to guarantee uninterrupted surgical power ($\mathrm{mW}$), elevator custody, and corridor clearance (\texttt{mm}).
+    \item \textbf{Clinical \textit{Pantry} Arrhenius Cold-Chain and Tier~3 Sterile Hard-Blocks:} Blood-bank, reagent, and vaccine refrigerators execute continuous 4-wire PT100 Arrhenius TTL integration ($275{,}150\text{--}277{,}150\,\mathrm{mK}$); surgical steam autoclaves verify 12-log Bigelow spore lethality at $\ge 394{,}150\,\mathrm{mK}$ ($121.0\,^\circ\mathrm{C}$) and $205{,}000\,\mathrm{Pa}$ absolute pressure; and automated self-test registers monitor defibrillator capacitor charge and ventilator flow transducers (\textit{The Workshop} lens). If a pharmaceutical compounding workflow requires ISO Class~5 laminar-flow sterility ($< 3{,}520$ particles/$\mathrm{m^3}$ at $\ge 0.5\,\mu\mathrm{m}$) and the room's optical particle counter reports ISO Class~7, Layer~2 forces a \textbf{Tier~3 True-Constraint Hard-Block}, refusing unsafe execution and routing the request to a certified clinical cleanroom node.
+    \item \textbf{\textit{Materia Medica}, \textit{Chembench}, and \textit{Wellcraft}/\textit{Inner Eye} Clinical Privacy (\texttt{v3.6}):} Under \texttt{shacl\_chi\_materia\_medica\_v36} (\texttt{MED-0..3}) and \texttt{shacl\_chi\_iota\_chembench\_v36}, clinical apothecary batches enforce HPLC/GC-MS purity $\ge 9{,}950\,\mathrm{bp}$, endotoxin ceiling $\le 500\,\mathrm{mEU/mL}$, and keyed industrial-vs.-clinical vessel quarantine. Across the \textbf{\texttt{Chi}/\texttt{Tau}/\texttt{Phi} Zero-Cloud Clinical Privacy Triad}, clinics are strictly barred from permanent custody of personal medical files (\texttt{clinicCustodyOfPersonalMedicalDataForbidden = true}, \texttt{smartphonePermanentStorageForbidden = true}, \texttt{rightToDestroyPersonalDataGuaranteed = true}), pharmacovigilance signals release only with $k \ge 5$ anonymity and $0\,\mathrm{B}$ PII, and \textit{Wellcraft} wellness inputs route only to resident $R_0$ pocket drives and read-only \textit{Inner Eye} instances with $0\,\mathrm{B}$ cloud wearable egress (\texttt{innerEyeWriteBackToLowerLayersForbidden = true}).
+\end{itemize}
+
+% ==========================================================================
+\section{Scenario Upsilon: Ecological/Grid Shock, Sub-$16\,\mathrm{ms}$ Islanding, and \textit{Harborline} (\texttt{SCN-UPSILON-SHOCK} / \texttt{upsilon\_shock})}
+\label{sec:l2-wave-f-upsilon}
+
+Scenario~Upsilon tests federated survival when external Layer~7 supply chains or municipal power grids collapse during a blizzard, wildfire, coastal storm surge, or macroeconomic crisis:
+\begin{itemize}
+    \item \textbf{Sub-$16\,\mathrm{ms}$ IEEE~1547 Islanding (\texttt{RT-TECH-05}) and Zero-Crossing SSR Load Shedding:} Tier~1 \texttt{STM32H743} grid-tie monitors sample municipal AC voltage, phase angle, and frequency in millihertz ($\mathtt{grid\_freq\_mhz}$). The instant $|f - 60{,}000\,\mathrm{mHz}| > 500\,\mathrm{mHz}$ or voltage sags outside IEEE~1547 bounds, the Automatic Transfer Switch completes full break-before-make islanding transfer in $< 16\,\mathrm{ms}$ ($2\text{--}4\,\mathrm{ms}$ solid-state break-before-make dead-time within a single $60\,\mathrm{Hz}$ cycle).
+    \item \textbf{5-Tier Constitutional Load Shedding:} Zero-crossing Solid-State Relays (\texttt{SSRs}) switching at $V_{\mathrm{AC}} = 0\,\mathrm{mV}$ shed Tier~5 (Foundry), Tier~4 (Maker CNC), and Tier~3 (Discretionary) feeders without inductive EMI spikes, preserving $100\%$ power continuity for Tier~1--2 life-safety, clinical cold-chain (\texttt{Chi}), nursery (\texttt{Delta}), elder sanctuary (\texttt{Phi}), and communal \textit{Pantry} refrigeration baselines.
+    \item \textbf{\textit{Harborline} and Twelve-Biome Shock Envelopes (\texttt{BIOME-01}--\texttt{BIOME-12}):} Coastal and flood-pulse settlements couple \textit{Harborline} tide/plinth sensors ($0\text{--}20{,}000\,\mathrm{mm}$ elevation bounds) and water autonomy floors ($20{,}000\text{--}150{,}000\,\mathrm{mL/person/day}$) directly to Layer~2 shock-mode islanding, while boreal cold-climate deployments validate sub-zero $248{,}150\,\mathrm{mK}$ ($-25\,^\circ\mathrm{C}$) $\mathrm{Na}$-ion storage curves.
+\end{itemize}
+
+% ==========================================================================
+\section{Scenario Phi: Elder Sanctuary, Non-Decaying $B=1$ Voice, and Camera-Free Kinematic Fall Safety (\texttt{SCN-PHI-ELDER} / \texttt{phi\_elder})}
+\label{sec:l2-wave-f-phi}
+
+Scenario~Phi ($N_s = 6 \to 30$ elder-care stewards and senior residents) is the human cornerstone of the \textbf{Non-Decaying Universal Civic Baseline ($B = 1 \equiv 10{,}000\,\mathrm{bp}$)} (\texttt{CCI-2}, \texttt{D3}): when an elder retires from physical workshop or garden tasks ($\dot{r}_i(\tau) \to 0 \implies R_i(t) \to 0$), their constitutional voting weight in their household, building (\texttt{Zeta}), and elder-sanctuary node never decays below $V_i(t) = B = 1$.
+
+At Layer~2, Scenario~Phi enforces the strict \texttt{v3.6} purge of biometric surveillance alongside dignified sanctuary protection:
+\begin{itemize}
+    \item \textbf{Ban on Continuous Biometric and Respiration Surveillance (\texttt{CCI-2}):} Early legacy stubs proposed aiming FMCW millimeter-wave radar at sleeping elders to stream continuous chest-cavity respiratory waveforms at $f_s \ge 1\,\mathrm{Hz}$. Under Horizon Council \texttt{v3.6} (\texttt{INV\_ANTI\_PANOPTICON}), continuous vital-sign or respiration tracking, optical cameras, audio recording microphones, and mandatory body-worn trackers inside private $R_0$ sanctuaries are permanently \textbf{prohibited} (\texttt{cameraFreeR0DignityAndLivingWillHonored = true}).
+    \item \textbf{Non-Biometric Ambient Safety and Opt-In $60\,\mathrm{GHz}$ mmWave Fall-Impact Detection:} The Elder Sanctuary Envelope guarantees a priority-\texttt{950} quiet shield ($\le 4{,}000\,\mathrm{cB}$), warm radiant heating ($\ge 295{,}150\,\mathrm{mK}$ [$22.0\,^\circ\mathrm{C}$]), medication cold-chain Arrhenius tracking in \textit{The Pantry} lens, non-biometric bathroom floor water/slip trips, induction boil-dry cutoffs, and tactile pull-cords. Where explicitly requested by the resident, a strictly \textbf{opt-in, local-only, camera-free, microphone-free, and wearable-free $60\,\mathrm{GHz}$ mmWave contactless kinematic sensor} monitors coarse room-scale posture transitions solely to trigger $< 1{,}000\,\mathrm{ms}$ fall-impact alerts---integrating seamlessly with the \texttt{Chi}/\texttt{Tau}/\texttt{Phi} Zero-Cloud Clinical Privacy Triad and local $R_0$ living-will custody.
+\end{itemize}
