@@ -170,6 +170,15 @@ onde $\dot{Q}_k = \dot{m}_{\mathrm{fluid}} c_{p,\mathrm{water}} (T_{k,\mathrm{in
 
 Ao estruturar a exergia térmica como uma cascata, o assentamento extrai múltiplos serviços de trabalho útil do mesmo joule original de energia enquanto ele desce em direção ao equilíbrio ambiente. O calor residual do silício computacional que centros de dados corporativos gastam energia para descartar torna-se o motor primário da segurança alimentar de viveiros no inverno e da estabilização energética por biogás.
 
+\subsection{Envelopes Térmicos de Microrreatores, Recuperação de Solventes e Linhas Vitais Dispersas}
+\label{subsec:ch04_chembench_lifelines}
+A Cascata de Exergia Térmica em 4~Estágios sustenta diretamente o processamento químico seguro de bairro e a sobrevivência térmica em megadesastres na arquitetura \texttt{v3.6}:
+\begin{itemize}
+    \item \textbf{Envelopes de Microrreatores em Fluxo Contínuo (\textit{Bancada Química} / \textit{Chembench}):} Reatores batelada agitados tradicionais sofrem com razão área-volume desfavorável ($A/V \propto 1/L$), aprisionando calor exotérmico e elevando o risco de fuga térmica. Microrreatores capilares e de placas em fluxo contínuo reduzem o diâmetro hidráulico ($d_h \sim 0{,}5\text{--}3\,\mathrm{mm}$), ampliando $A/V$ em duas ordens de grandeza para que jaquetas hidrônicas da cascata mantenham o leito quase isotérmico enquanto limitam o inventário ativo a gramas em vez de tambores.
+    \item \textbf{Recuperação de Solventes \texttt{Mu} em Malha Fechada ($\ge 9{.}000\,\mathrm{bp}$):} Calor hidrônico de baixa temperatura ($60^\circ\mathrm{C}\text{--}110^\circ\mathrm{C}$ oriundo de economizadores de retorta e bombas de calor) alimenta evaporadores rotativos ou de filme fino a pressão reduzida para etanol, acetona e bio-solventes de madeira. Ao condensar vapores contra o retorno frio do solo ou de cisternas, a \textit{Bancada Química} impõe recuperação fechada \texttt{Mu} de $\ge 9{,}000\,\mathrm{bp}$ ($\ge 90\%$ em massa) com $0\,\mu\mathrm{g}$ de efluente líquido não tratado descartado na bacia.
+    \item \textbf{Linhas Vitais Térmicas Dispersas (Resiliência \texttt{RT-TECH-05}):} Redes centrais únicas de vapor distrital são alvos de ponto único de falha em tempestades severas ou abalos sísmicos. Em alinhamento à análise Red-Team \texttt{v3.6} para megadesastres (\texttt{RT-TECH-05}, com risco residual honesto de $1{,}450\,\mathrm{bp}$), a segurança térmica apoia-se em \textbf{linhas vitais dispersas não concentradas}: acumuladores hidrônicos descentralizados por edifício, buffers locais por mudança de fase, cortes térmicos bimetálicos Klixon de $8\,\mathrm{ms}$ e lareiras/fogões independentes a biocarvão para que nenhum dano isolado congele o assentamento.
+\end{itemize}
+
 % ============================================================================
 % SECTION 4.4: BUILDING ENVELOPE THERMAL MASS
 % ============================================================================
@@ -264,7 +273,7 @@ A âncora de computação do Nó~0 emprega 3$\times$ processadores Rockchip RK35
 P_{\mathrm{dyn}} = \alpha_{\mathrm{act}} C_{\mathrm{load}} V_{dd}^2 f_{\mathrm{clk}}
 \label{eq:cmos_dynamic_power}
 \end{equation}
-onde $\alpha_{\mathrm{act}}$ é o fator de atividade de portas, $C_{\mathrm{load}}$ é a capacitância parasita de portas e interconexões, $V_{dd} \approx 0{,}85\,\mathrm{V}$ é a tensão de alimentação de núcleo e $f_{\mathrm{clk}} \approx 2{,}4\,\mathrm{GHz}$ é a frequência de relógio nos núcleos Cortex-A76. A potência total inclui ainda a corrente de fuga estática por tunelamento quântico sublimiar $P_{\mathrm{leak}} = V_{dd} I_{\mathrm{leak}}(T_j)$, que escala exponencialmente com a temperatura de junção da pastilha $T_j$.
+onde $\alpha_{\mathrm{act}}$ é o fator de atividade de portas, $C_{\mathrm{load}}$ é a capacitância espúria de portas e interconexões, $V_{dd} \approx 0{,}85\,\mathrm{V}$ é a tensão de alimentação de núcleo e $f_{\mathrm{clk}} \approx 2{,}4\,\mathrm{GHz}$ é a frequência de relógio nos núcleos Cortex-A76. A potência total inclui ainda a corrente de fuga estática por tunelamento quântico sublimiar $P_{\mathrm{leak}} = V_{dd} I_{\mathrm{leak}}(T_j)$, que escala exponencialmente com a temperatura de junção da pastilha $T_j$.
 
 Sob carga computacional de pico (executando consenso criptográfico local e o gêmeo digital), cada RK3588 dissipa até $25{,}0\,\mathrm{W}$ através de uma área ativa de pastilha de apenas $110\,\mathrm{mm^2}$, produzindo uma densidade de fluxo térmico localizada de:
 \begin{equation}
@@ -353,7 +362,7 @@ O \textbf{Hipervisor de Nó Envolvente} cego ao domínio impõe um teto estrito 
 Durante períodos prolongados de frente fria nublada no inverno ou em lotes sombreados pela topografia da Serra da Cantareira e da Serra do Mar onde a insolação solar direta sofre quedas expressivas, a exergia térmica deve ser suplementada pela conversão termoquímica de biomassa lenhosa manejada localmente---oriunda do manejo rotacionado de eucalipto/pinus e podas de estratificação da agrofloresta sintrópica na Mata Atlântica (Cenário~Eta). Contudo, a queima aberta e não projetada de lenha úmida constitui um desastre entrópico.
 
 \subsection{A Penalidade da Umidade e a Combustão Líquida Negativa}
-Madeira verde recém-podada frequentemente carrega um teor de umidade $M_w \ge 50\%$ em base úmida. Antes que a oxidação exotérmica da celulose e da lignina possa liberar exergia térmica útil, toda a umidade ligada precisa ser aquecida até o ponto de ebulição e vaporizada em vapor d'água. A energia térmica parasitária drenada pela vaporização da umidade é:
+Madeira verde recém-podada frequentemente carrega um teor de umidade $M_w \ge 50\%$ em base úmida. Antes que a oxidação exotérmica da celulose e da lignina possa liberar exergia térmica útil, toda a umidade ligada precisa ser aquecida até o ponto de ebulição e vaporizada em vapor d'água. A energia térmica latente drenada pela vaporização da umidade é:
 \begin{equation}
 Q_{\mathrm{vaporize}} = m_{\mathrm{H_2O}} \left[ c_{p,\mathrm{water}} (100^\circ\mathrm{C} - T_0) + L_v \right]
 \label{eq:moisture_penalty_calc}

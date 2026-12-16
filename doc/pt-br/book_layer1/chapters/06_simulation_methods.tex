@@ -260,35 +260,53 @@ O motor modela o potencial mátrico $\psi_m(\theta)$ utilizando a curva de reten
 \end{equation}
 Isso permite aos planejadores agrícolas simular a drenagem hídrica após enxurradas convectivas torrenciais de verão, a ascensão capilar durante a estiagem seca de inverno na Bacia do Alto Tietê e a absorção hídrica na zona radicular em consórcios agroflorestais sintrópicos.
 
-\section{Demarcação Camada~1a vs.\ Camada~1b (SBR-5): Ensaio SITL em Malha Aberta vs.\ Gêmeos Digitais de Borda da Camada~2}
+\section{Demarcação Camada~1 Física vs.\ Simulada (\texttt{L1 Física / SimL2}) sob SBR-5: Ensaio SITL em Malha Aberta vs.\ Gêmeos Digitais de Borda da Camada~2}
 
-Para preservar segurança física rigorosa e impedir qualquer confusão entre um campo de provas \textit{in silico} e hardware real de suporte à vida, a Pilha Soberana impõe uma fronteira arquitetônica rígida sob a \textbf{Regra de Fronteira de Pilha 5 (SBR-5)} e o \textbf{Invariante do Conselho CCI-1} entre a \textbf{Camada~1a} e a \textbf{Camada~1b}:
+Para preservar segurança física rigorosa e impedir qualquer confusão entre um campo de provas \textit{in silico} e hardware real de suporte à vida, a Pilha Soberana impõe uma fronteira arquitetônica rígida sob a \textbf{Regra de Fronteira de Pilha 5 (SBR-5)} e o \textbf{Invariante do Conselho CCI-1} entre a \textbf{Camada~1 Física (\texttt{L1})} e o ambiente simulado \textbf{\texttt{L1 Física / SimL2} (\texttt{L1 + SimL2})}:
 
 \begin{enumerate}
-    \item \textbf{Camada~1a (Realidade Física):} O latossolo e solo basáltico reais, barramentos de cobre, células de bateria de fosfato de ferro-lítio e água corrente de um assentamento físico. A Camada~1a contém \textbf{zero software, zero firmware, zero microcontroladores e zero chaves criptográficas}. Ela faz interface exclusivamente com transdutores físicos e relés atuadores da Camada~2 através do Limiar dos Transdutores.
-    \item \textbf{Camada~1b (O Campo de Provas Sombra SITL Oasis):} O motor computacional de voxels e ECS executando dentro de \texttt{core/1\_simulation/}. Sob a \textbf{SBR-5}, o Oasis (\texttt{Layer 1b}) é estritamente um \textbf{produtor de telemetria Software-in-the-Loop (SITL) não transicional e unidirecional para fora} (emitindo quadros etiquetados como \texttt{QUALITY\_SIMULATED = 0x01}) e um \textbf{consumidor voltado para baixo} de comandos de atuadores das Camadas~4/2 (\texttt{0x02}) através de \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}). O Oasis \textbf{nunca} transiciona para um controlador doméstico do mundo real, \textbf{nunca} incorpora cabeçalhos da pilha das Camadas~2--7 e \textbf{nunca ingere telemetria física ao vivo a 60~Hz proveniente de um assentamento real} (abolindo permanentemente o antipadrão depreciado do ``Espelho Vivo'').
+    \item \textbf{Camada~1 Física (\texttt{L1}):} O latossolo e solo basáltico reais, barramentos de cobre, células de bateria de fosfato de ferro-lítio e água corrente de um assentamento físico. A Camada~1 Física contém \textbf{zero software, zero firmware, zero microcontroladores e zero chaves criptográficas}. Ela faz interface exclusivamente com transdutores físicos e relés atuadores da Camada~2 através do Limiar dos Transdutores.
+    \item \textbf{Ambiente Simulado (\texttt{L1 Física / SimL2}, \texttt{engine/l2\_sim/}):} O motor computacional de voxels, física ECS e camada virtualizada de sensores/controladores operando em \texttt{core/1\_simulation/} e \texttt{engine/l2\_sim/}. Sob a \textbf{SBR-5}, \texttt{L1 Física / SimL2} é estritamente um \textbf{produtor de telemetria Software-in-the-Loop (SITL) não transicional e unidirecional para fora} (emitindo quadros etiquetados como \texttt{QUALITY\_SIMULATED = 0x01} diretamente para a Camada~3 Externa não modificada \texttt{col-storaged} sob o mesmo contrato binário sem ponto flutuante) e um \textbf{consumidor voltado para baixo} de comandos de atuadores (\texttt{0x02}) através de \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}). O simulador \textbf{nunca} transiciona para um controlador doméstico do mundo real, \textbf{nunca} incorpora cabeçalhos das Camadas~3--7 e \textbf{nunca ingere telemetria física ao vivo a 60~Hz proveniente de um assentamento real} (abolindo permanentemente o antipadrão depreciado do ``Espelho Vivo'').
 \end{enumerate}
 
-\subsection{Modo 1: Ensaio SITL In-Silico em Malha Aberta na Camada~1b (Oasis)}
+\subsection{Modo 1: Ensaio SITL In-Silico em Malha Aberta em \texttt{L1 Física / SimL2} (Oasis)}
 
-No interior da \textbf{Camada~1b}, o motor de simulação Oasis executa mais rápido que o tempo real como canário SITL voltado para fora e campo de provas de Desenvolvimento Orientado a Cenários (ScDD). Operando inteiramente em memória, avalia arquiteturas de assentamento propostas, modelos prontos de franquias BPMN da Camada~4 e emendas constitucionais da Camada~5 contra décadas de clima estocástico simulado, desgaste de equipamentos e choques de fronteira antes que uma única fundação física seja assentada.
+No interior do ambiente \textbf{\texttt{L1 Física / SimL2}}, o motor de simulação Oasis executa mais rápido que o tempo real como canário SITL voltado para fora e campo de provas de Desenvolvimento Orientado a Cenários (ScDD). Operando inteiramente em memória, avalia arquiteturas de assentamento propostas, modelos prontos de franquias BPMN da Camada~4 e emendas constitucionais da Camada~5 contra décadas de clima estocástico simulado, desgaste de equipamentos e choques de fronteira antes que uma única fundação física seja assentada.
 
-Como tudo acima da física da Camada~1 reside nos próprios daemons das Camadas~2--6 da Pilha Soberana, um agente autônomo dentro do Oasis (\texttt{Layer 1b}) e uma residência real operando sobre a \textbf{Camada~1a} interagem com exatamente as \textbf{mesmas Lentes de Aplicação da Camada~6} (\textit{A Despensa}, \textit{A Oficina}, \textit{A Padaria / Cozinha}, \textit{Estúdio Forja Cenário Zero}) sustentadas pelo Daemon Semântico local da Camada~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}).
+Como tudo acima da Camada~2 física e simulada reside nos próprios daemons das Camadas~3--6 da Pilha Soberana, um agente autônomo dentro do Oasis (\texttt{L1 + SimL2}) e uma residência real operando sobre a \textbf{Camada~1 Física (\texttt{L1})} interagem com exatamente as \textbf{mesmas Lentes de Aplicação da Camada~6} (\textit{A Despensa}, \textit{A Oficina}, \textit{A Padaria / Cozinha}, \textit{Estúdio Forja Cenário Zero}) sustentadas pelo Daemon Semântico local da Camada~6 (\texttt{col-commonsd} + \texttt{col-gatewayd}).
 
-\subsection{Modo 2: Calibração do Gêmeo Digital de Borda da Camada~2 sobre a Camada~1a}
+\subsection{Modo 2: Calibração do Gêmeo Digital de Borda da Camada~2 sobre a Camada~1 Física}
 
-Quando a infraestrutura física é implantada na \textbf{Camada~1a}, transdutores físicos reais (shunts de corrente INA226, termorresistências PT1000, microfones de fronteira, medidores de vazão) amostram a realidade física. Microcontroladores da Camada~2 (executando Zephyr RTOS) e o daemon de telemetria do hospedeiro (\texttt{col-telemetryd}, pareado com \texttt{core/2\_twin/}) digitalizam e assinam essas leituras em registradores SI canônicos em ponto fixo de 64 bits etiquetados com proveniência em hardware (\texttt{QUALITY\_HARDWARE\_ROOT = 0x02}).
+Quando a infraestrutura física é implantada na \textbf{Camada~1 Física (\texttt{L1})}, transdutores físicos reais (shunts de corrente INA226, termorresistências PT1000, microfones de fronteira, medidores de vazão) amostram a realidade física. Microcontroladores da Camada~2 (executando Zephyr RTOS) e o daemon de telemetria do hospedeiro (\texttt{col-telemetryd}, pareado com \texttt{core/2\_twin/}) digitalizam e assinam essas leituras em registradores SI canônicos em ponto fixo de 64 bits etiquetados com proveniência em hardware (\texttt{QUALITY\_HARDWARE\_ROOT = 0x02}).
 
-Crucialmente, a telemetria física ao vivo é processada pelo \textbf{Gêmeo Digital de Borda da Camada~2} (\texttt{core/2\_twin/} e \texttt{col-telemetryd})---nunca realimentada de volta ao motor gráfico Oasis da Camada~1b. O Gêmeo Digital de Borda da Camada~2 compara a telemetria real do hardware frente à sua predição local em espaço de estados:
+Crucialmente, a telemetria física ao vivo é processada pelo \textbf{Gêmeo Digital de Borda da Camada~2} (\texttt{core/2\_twin/} e \texttt{col-telemetryd})---nunca realimentada de volta ao motor Oasis (\texttt{L1 + SimL2}). O Gêmeo Digital de Borda da Camada~2 compara a telemetria real do hardware frente à sua predição local em espaço de estados:
 \begin{equation}
 \mathbf{e}(t) = \mathbf{y}_{\mathrm{hardware}}(t) - \hat{\mathbf{y}}_{\mathrm{L2\_twin}}(t)
 \label{eq:telemetry_error}
 \end{equation}
 utilizando resíduos de inovação de Kalman para acompanhar o envelhecimento da resistência interna de baterias, desvios na infiltração do solo ou desgaste de rolamentos de ferramentas ao longo da frota de hardware em 3~níveis.
 
+\subsection{Névoa Estocástica Legada e Transições de Estado de Parcelas}
+\label{subsec:ch06_stochastic_fog}
+Como uma simulação soberana jamais deve pressupor vigilância onisciente sobre vizinhanças externas, parcelas situadas além da fronteira física de transdutores do assentamento são modeladas pela máquina de estados da \textbf{Névoa Estocástica Legada}:
+\begin{equation}
+\texttt{STOCHASTIC\_FOG} \;\longrightarrow\; \texttt{TRANSITIONING\_SHIM} \;\longrightarrow\; \texttt{SOVEREIGN\_VOXEL}
+\label{eq:stochastic_fog_fsm}
+\end{equation}
+Parcelas em \texttt{STOCHASTIC\_FOG} permanecem fora da visibilidade direta de sensores soberanos e são parametrizadas apenas por priores estatísticos agregados de bacia ou concessionária. À medida que vizinhos aderem voluntariamente via shims externos não invasivos do Estágio~I (\texttt{0x04}), a parcela ingressa em \texttt{TRANSITIONING\_SHIM} com incerteza diagnóstica explícita ($\pm 1{.}500\,\mathrm{bp}$). Somente após a instalação legítima de transdutores abertos (\texttt{0x02}/\texttt{0x08}) em um perímetro contíguo a zona é promovida para \texttt{SOVEREIGN\_VOXEL}, habilitando condução determinística em voxels de $10\,\mathrm{cm}$, hidrologia não saturada de Richards e balanço de microrrede por SOR. Em todos os três estados, choques regulatórios e macroeconômicos da Camada~7 executam exclusivamente via simulação de eventos discretos virtual (\texttt{col-adversaryd}), sem quaisquer APIs externas ao vivo.
+
+\subsection{O Contínuo dos Três Jogos: \textit{Oasis}, \textit{Horizons: Towns} e \textit{Horizons: Earth}}
+\label{subsec:ch06_three_game_continuum}
+Na arquitetura \texttt{v3.6}, a física de \texttt{L1 Física / SimL2} escala continuamente através de três horizontes espaciais alinhados aos anéis concêntricos ($R_0 \dots R_6$):
+\begin{enumerate}
+    \item \textbf{\textit{Oasis} ($R_0\text{--}R_2$, Escala Doméstica \& de Assentamento):} Resolve moradias, conjuntos \textit{Átrio}, valas Keyline, termodinâmica em voxels de $10\,\mathrm{cm}$, ciclos Flecs e microrredes de 48V sobre \texttt{engine/l2\_sim/}, emitindo quadros \texttt{QUALITY\_SIMULATED = 0x01} para a Camada~3 Externa (\texttt{col-storaged}).
+    \item \textbf{\textit{Horizons: Towns} ($R_3\text{--}R_4$, Escala de Bacia Hidrográfica \& Biorregional):} Agrega hidrologia multi-assentamento, alimentadores HVDC $\pm 380\,\mathrm{V}$ entre núcleos, logística federada \textit{Politeia} e redes produtivas \textit{Lithos}/\textit{Bancada Química}.
+    \item \textbf{\textit{Horizons: Earth} ($R_5\text{--}R_6$, Comuns Continentais \& Planetário):} Impõe envoltórias climáticas e geológicas ao longo de todos os \textbf{12/12 Biomas Humanos $\times$ Naturais} até o único anel comum planetário pré-existente ($R_6$).
+\end{enumerate}
+
 \section{O Filtro de Isolamento Físico de Hardware e a Preocupação de Deriva de Código 1}
 
-Para garantir segurança completa ao executar simulações canário SITL da Camada~1b em paralelo com hardware físico vivo da Camada~1a, a Pilha Soberana implementa isolamento criptográfico e por máscara de bits estrito na membrana da Camada~2.
+Para garantir segurança completa ao executar simulações canário SITL em \texttt{L1 Física / SimL2} em paralelo com hardware físico vivo da Camada~1 Física (\texttt{L1}), a Pilha Soberana implementa isolamento criptográfico e por máscara de bits estrito na membrana da Camada~2.
 
 \subsection{O Filtro de Isolamento Físico e os Sinalizadores de Proveniência da Frota em 3 Níveis}
 
@@ -296,16 +314,16 @@ Em \texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}, a pilha define o \tex
 \begin{verbatim}
 enum class AirgapDecision : uint8_t {
     ACCEPTED_HARDWARE_ROOT = 0,               // 0x02/0x04/0x08: Hardware fisico
-    DROPPED_SIMULATED_SECURITY_VIOLATION = 1, // 0x01: Pacote SITL Oasis Camada 1b
+    DROPPED_SIMULATED_SECURITY_VIOLATION = 1, // 0x01: Pacote SITL L1+SimL2 Oasis
     DROPPED_INVALID_FLAG = 2                  // Corrompido ou nao reconhecido
 };
 \end{verbatim}
 
-Todo pacote de telemetria que chega pelo barramento de memória compartilhada UHAI ou por \texttt{l2\_l1.sock} carrega um \texttt{quality\_flag} obrigatório. Quando o Oasis (\texttt{Layer 1b}) está em execução, ele emite pacotes estritamente marcados com \texttt{QUALITY\_SIMULATED = 0x01}. Quadros de hardware físico da Camada~1a portam sinalizadores de proveniência distinguindo os três níveis de maturidade da frota de hardware (Diálogo~D8, Invariante \textbf{CCI-6}):
+Todo pacote de telemetria que chega pelo barramento de memória compartilhada UHAI ou por \texttt{l2\_l1.sock} carrega um \texttt{quality\_flag} obrigatório. Quando o Oasis (\texttt{L1 + SimL2}) está em execução, ele emite pacotes estritamente marcados com \texttt{QUALITY\_SIMULATED = 0x01}. Quadros de hardware físico da Camada~1 Física (\texttt{L1}) portam sinalizadores de proveniência distinguindo os três níveis de maturidade da frota de hardware (Diálogo~D8, Invariante \textbf{CCI-6}):
 \begin{itemize}
-    \item \texttt{QUALITY\_SIMULATED = 0x01}: Quadro de simulação SITL Oasis Camada~1b exclusivamente voltado para fora.
+    \item \texttt{QUALITY\_SIMULATED = 0x01}: Quadro de simulação SITL \texttt{L1 + SimL2} (Oasis) exclusivamente voltado para fora.
     \item \texttt{QUALITY\_OPEN\_SPEC\_NATIVE = 0x02} (\texttt{QUALITY\_HARDWARE\_ROOT}): Hardware nativo de especificação aberta em Estágio~III assinado por um elemento seguro \texttt{ATECC608A} ($\pm 50\,\mathrm{bp}$ de incerteza, registradores completos de desgaste preditivo de rolamentos/RPM).
-    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}: Eletrodoméstico ou máquina recuperada da Camada~7 em Estágio~I envolvida em um \textit{shim} parasitário externo de garra de corrente ou termistor fixado por fora ($\pm 1\,500\,\mathrm{bp}$ de incerteza diagnóstica e taxa energética em espera).
+    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}: Eletrodoméstico ou máquina recuperada da Camada~7 em Estágio~I envolvida em um \textit{shim} externo não invasivo de garra de corrente ou termistor fixado por fora ($\pm 1\,500\,\mathrm{bp}$ de incerteza diagnóstica e consumo contínuo de tara).
     \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}: Controlador de retrofit híbrido de Direito ao Reparo em Estágio~II (placa aberta ESP32-S3/RISC-V instalada sobre um chassi legado resgatado, $\pm 350\,\mathrm{bp}$ de incerteza).
 \end{itemize}
 
@@ -316,7 +334,7 @@ if (quality_flag == oasis::uhai::QUALITY_SIMULATED) {
     return AirgapDecision::DROPPED_SIMULATED_SECURITY_VIOLATION;
 }
 \end{verbatim}
-Esse filtro matemático garante que estados simulados descontrolados na Camada~1b (por exemplo, um teste simulado de sobretemperatura em forno ou um canário de falta na microrrede) \textbf{jamais} possam disparar contatores físicos ou relés na Camada~1a.
+Esse filtro matemático garante que estados simulados descontrolados em \texttt{L1 + SimL2} (por exemplo, um teste simulado de sobretemperatura em forno ou um canário de falta na microrrede) \textbf{jamais} possam disparar contatores físicos ou relés na Camada~1 Física (\texttt{L1}).
 
 \subsection{Preocupação de Deriva de Código 1: O Raymarcher Desconectado}
 

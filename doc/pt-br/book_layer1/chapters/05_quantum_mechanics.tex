@@ -345,6 +345,34 @@ E_{\mathrm{bit}} \ge (1{,}3806 \times 10^{-23}\,\mathrm{J/K})(300\,\mathrm{K})(0
 \label{eq:landauer_value}
 \end{equation}
 
-Microprocessadores comerciais modernos operando em nós litográficos de $5\,\mathrm{nm}$ e $8\,\mathrm{nm}$ (como os SBCs Rockchip RK3588 especificados na BOM do Nó~0) dissipam aproximadamente $10^7$ a $10^8$ vezes o limite de Landauer por transição lógica ($\approx 10^{-14}\,\mathrm{J} = 10\,\mathrm{fJ}$ por chaveamento de porta), principalmente devido ao carregamento da capacitância parasita de porta ($E = \frac{1}{2} C V_{dd}^2$), à corrente de fuga sublimiar de dreno e à resistência das trilhas de interconexão.
+Microprocessadores comerciais modernos operando em nós litográficos de $5\,\mathrm{nm}$ e $8\,\mathrm{nm}$ (como os SBCs Rockchip RK3588 especificados na BOM do Nó~0) dissipam aproximadamente $10^7$ a $10^8$ vezes o limite de Landauer por transição lógica ($\approx 10^{-14}\,\mathrm{J} = 10\,\mathrm{fJ}$ por chaveamento de porta), principalmente devido ao carregamento da capacitância espúria de porta ($E = \frac{1}{2} C V_{dd}^2$), à corrente de fuga sublimiar de dreno e à resistência das trilhas de interconexão.
+
+\section{\textit{Lithos}: A Escada de Emancipação de Silício Aberto em Quatro Níveis (\texttt{SIL-0}--\texttt{SIL-3})}
+\label{sec:ch05_lithos_ladder}
+
+A soberania termodinâmica e criptográfica desmorona se as pastilhas de computação que executam a telemetria de Camada~2 e a coordenação de Camadas~3--6 permanecerem caixas-pretas sujeitas a embargos ou portas dos fundos não documentadas. Ao mesmo tempo, a engenharia física séria rejeita fantasias ingênuas: uma cooperativa de bairro jamais construirá uma fábrica de litografia EUV sub-$10\,\mathrm{nm}$ de US\$~20 bilhões em um galpão. Sob a doutrina de hardware \textbf{\textit{Lithos}} da \texttt{v3.6}, a emancipação em silício avança honestamente através de quatro patamares físicos estratificados (Tabela~\ref{tab:ch05_lithos_tiers}):
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|p{0.24\textwidth}|p{0.28\textwidth}|p{0.28\textwidth}|}
+\hline
+\textbf{Nível} & \textbf{Substrato Físico} & \textbf{Papel de Emancipação} & \textbf{Teto Físico \& Operacional} \\
+\hline
+\textbf{\texttt{SIL-0}} & Hardware x86/ARM recuperado (10--20 anos); Nó \texttt{12\,W} & Boot do Kit Semente Dia-0; reparo em nível de capacitores/MOSFETs & Daemons centrais limitados a $\le 256\text{--}512\,\mathrm{MiB}$ RAM; zero energia de nova fábrica. \\
+\hline
+\textbf{\texttt{SIL-1}} & ARM64 / RISC-V auditados + \texttt{ATECC608A} & Microcontroladores, SBCs e BMS de Direito ao Reparo em Estágio~II & Placas portadoras abertas; chaves em malha antiviolação; soquetes substituíveis. \\
+\hline
+\textbf{\texttt{SIL-2}} & ASICs em PDK aberto ($130\text{--}180\,\mathrm{nm}$) \& FPGAs & Front-ends ADC determinísticos de Camada~2, lógica BMS e MPPT & PDKs livres de blobs (classe SkyWater 130\,nm / GF180MCU); MPWs em sala limpa regional. \\
+\hline
+\textbf{\texttt{SIL-3}} & Fundições cooperativas federadas $R_3$--$R_5$ ($28\text{--}65\,\mathrm{nm}$) & Silício soberano de controle e cômputo para \textit{Átrio}, \textit{Waystation} \& bancadas & Apenas federação regional de alto capex; nunca ilusões EUV no quintal. \\
+\hline
+\end{tabular}
+\caption{Escada Estratificada de Emancipação de Silício Aberto \textit{Lithos} (\texttt{SIL-0}--\texttt{SIL-3}).}
+\label{tab:ch05_lithos_tiers}
+\end{table}
+
+Crucialmente, a Camada~2 preserva uma camada estrita de abstração de hardware (HAL) através do Limiar do Transdutor para que todas as camadas superiores (Camadas~3 a~6) permaneçam estritamente agnósticas à Arquitetura de Conjunto de Instruções (ISA). Seja executando em um notebook recuperado \texttt{SIL-0} em um apartamento alugado, seja em um controlador RISC-V \texttt{SIL-2}/\texttt{SIL-3} em bacia madura, o contrato binário SI em ponto fixo e as garantias de raiz criptográfica por tunelamento quântico mantêm-se idênticos.
 
 Na infraestrutura soberana, a computação é reconhecida não como uma abstração imaterial, mas como uma transformação termodinâmica física. A dissipação de três pastilhas RK3588 sob carga plena ($75\,\mathrm{W}$) representa uma perda de exergia de alta qualidade que deve ser capturada por placas frias hidrônicas e roteada diretamente para o Estágio~0 da cascata térmica do assentamento. Silício, células solares, baterias e coprocessadores seguros não são artefatos técnicos separados; são manifestações de uma realidade unificada de estado sólido que ancora a Pilha Soberana nas leis imutáveis do mundo quântico.

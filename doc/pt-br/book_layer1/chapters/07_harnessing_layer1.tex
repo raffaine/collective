@@ -49,7 +49,7 @@ A fronteira entre a Camada~1 (Realidade Física) e a Camada~2 (A Membrana Ciberf
     \item \textbf{Pinos de Porta MOSFET e Bobinas de Retenção de Contatores:} Portas indutivas e capacitivas físicas nas quais sinais digitais de baixa tensão modulam circuitos CC ou CA de alta potência.
 \end{enumerate}
 
-A Adjacência Estrita determina que a Camada~1 faça interface \textbf{exclusivamente} com a Camada~2. Cabe estritamente aos microcontroladores da Camada~2 (ESP32-S3 duplos executando Zephyr RTOS) amostrar essas tensões analógicas, aplicar curvas polinomiais de calibração, digitalizar as leituras em valores inteiros, anexar carimbos de tempo monotônicos e repassar a telemetria assinada para cima através do socket de fronteira:
+A Adjacência Estrita determina que a Camada~1 faça interface \textbf{exclusivamente} com a Camada~2. Esse invariante vale igualmente nos dois patamares de entrada de hardware da arquitetura \texttt{v3.6}: desde o \textbf{Kit Semente de 5 Amigos Sem Terra} no Dia-0 ($<\$500$ no total, Nó Doméstico de \texttt{12\,W} com shims externos não invasivos e zero patrimônio fundiário) até a \textbf{BOM da Âncora de Assentamento Maduro em Estágio~2/3} (cluster $3\times$ RK3588, arranjo fotovoltaico de $6{,}4\,\mathrm{kWp}$ e banco $\mathrm{LiFePO}_4$ de $14{,}34\,\mathrm{kWh}$). Cabe estritamente aos microcontroladores da Camada~2 (ESP32-S3 duplos executando Zephyr RTOS) amostrar essas tensões analógicas, aplicar curvas polinomiais de calibração, digitalizar as leituras em valores inteiros, anexar carimbos de tempo monotônicos e repassar a telemetria assinada para cima através do socket de fronteira:
 \begin{center}
 \texttt{/run/collective/ipc/l1\_l2.sock}
 \end{center}
@@ -210,15 +210,15 @@ Esse projeto \textit{lock-free} entrega latência determinística sub-microssegu
 
 \section{O Filtro de Airgap de Hardware, Isolamento SITL SBR-5 e a Topologia de 9 Daemons}
 
-Para impedir que quadros de simulação em software disparem contatores físicos, a Pilha Soberana impõe a \textbf{Regra de Fronteira de Pilha 5 (SBR-5)} e implementa o \texttt{HardwareAirgapFilter} (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). Sob a SBR-5, a Camada~1a (Realidade Física: zero software, zero firmware, zero chaves) é estritamente demarcada da Camada~1b (o Campo de Provas Sombra SITL do Oasis): a Camada~1b é estritamente produtora unidirecional para fora de quadros \texttt{QUALITY\_SIMULATED = 0x01} e consumidora descendente de comandos de atuação \texttt{0x02} sobre \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}), jamais ingerindo telemetria ao vivo de residências ou núcleos reais.
+Para impedir que quadros de simulação em software disparem contatores físicos, a Pilha Soberana impõe a \textbf{Regra de Fronteira de Pilha 5 (SBR-5)} e implementa o \texttt{HardwareAirgapFilter} (\texttt{src/daemons/col-telemetryd/airgap\_filter.hpp}). Sob a SBR-5, a Camada~1 Física (\texttt{L1}: zero software, zero firmware, zero chaves) é estritamente demarcada do ambiente simulado \texttt{L1 Física / SimL2} (\texttt{engine/l2\_sim/}): o campo de provas SITL do Oasis é estritamente produtor unidirecional para fora de quadros \texttt{QUALITY\_SIMULATED = 0x01} (para a Camada~3 Externa não modificada \texttt{col-storaged}) e consumidor descendente de comandos de atuação \texttt{0x02} sobre \texttt{/run/col/l2\_l1.sock} (ou \texttt{/run/collective/ipc/l1\_l2.sock}), jamais ingerindo telemetria ao vivo de residências ou núcleos reais.
 
 \subsection{Inspeção da Flag de Qualidade, Proveniência da Frota em 3 Estágios e Filtragem de Segurança}
 
 Cada amostra de telemetria carrega uma máscara de bits \texttt{quality\_flag} de 8 bits que codifica tanto o isolamento SITL quanto a proveniência da frota de hardware em 3 estágios (Diálogo~D8, Invariante \textbf{CCI-6}):
 \begin{itemize}
-    \item \texttt{QUALITY\_SIMULATED = 0x01}: Quadro emitido por simuladores externos Software-in-the-Loop (SITL) (Camada~1b do Oasis).
+    \item \texttt{QUALITY\_SIMULATED = 0x01}: Quadro emitido por simuladores externos Software-in-the-Loop (SITL) (\texttt{L1 + SimL2} do Oasis).
     \item \texttt{QUALITY\_HARDWARE\_ROOT = 0x02} (\texttt{QUALITY\_OPEN\_SPEC\_NATIVE}): Quadro autenticado por assinatura criptográfica ATECC608A oriunda de transdutores nativos de especificação aberta do Estágio~III ($\pm 50\,\mathrm{bp}$ de incerteza).
-    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}: Quadro oriundo de um eletrodoméstico ou máquina de Camada~7 garimpada do Estágio~I (como geladeiras ou fornos usados da OLX/Santa Ifigênia) envolvido em um adaptador externo parasita de Camada~2 --- alicate amperímetro ou termistor colado com fita térmica ($\pm 1{.}500\,\mathrm{bp}$ de incerteza e consumo fantasma em \textit{standby}).
+    \item \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}: Quadro oriundo de um eletrodoméstico ou máquina de Camada~7 garimpada do Estágio~I (como geladeiras ou fornos usados da OLX/Santa Ifigênia) envolvido em um \textit{shim} externo não invasivo de Camada~2 --- alicate amperímetro ou termistor colado com fita térmica ($\pm 1{.}500\,\mathrm{bp}$ de incerteza e consumo contínuo de tara em \textit{standby}).
     \item \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08}: Quadro oriundo de uma placa híbrida de \textit{retrofit} Direito ao Reparo do Estágio~II (controlador aberto ESP32-S3/RISC-V conduzindo um chassi legado resgatado, $\pm 350\,\mathrm{bp}$ de incerteza).
 \end{itemize}
 
@@ -239,7 +239,7 @@ AirgapDecision HardwareAirgapFilter::Evaluate(uint8_t quality_flag) noexcept {
 }
 \end{verbatim}
 
-Se \texttt{quality\_flag} for \texttt{0x01} (\texttt{QUALITY\_SIMULATED}), o pacote é descartado imediatamente dos caminhos de atuação física e \texttt{stats\_.dropped\_simulated} é incrementado. O quadro é barrado de entrar na pipeline de atuadores de hardware da Camada~2. Esse \textit{airgap} matemático garante que um operador testando a queima de um forno em alta temperatura ou uma descarga de emergência de bateria no gêmeo digital da Camada~1b do Oasis jamais possa ventilar vapor físico ou desligar contatores energizados na Camada~1a.
+Se \texttt{quality\_flag} for \texttt{0x01} (\texttt{QUALITY\_SIMULATED}), o pacote é descartado imediatamente dos caminhos de atuação física e \texttt{stats\_.dropped\_simulated} é incrementado. O quadro é barrado de entrar na pipeline de atuadores de hardware da Camada~2. Esse \textit{airgap} matemático garante que um operador testando a queima de um forno em alta temperatura ou uma descarga de emergência de bateria em \texttt{L1 Física / SimL2} (Oasis) jamais possa ventilar vapor físico ou desligar contatores energizados na Camada~1 Física (\texttt{L1}).
 
 \subsection{Preocupação de Deriva 6 \& A Topologia de 9 Daemons da Pilha Soberana}
 
@@ -262,7 +262,7 @@ O roteiro arquitetural corrige a Preocupação de Deriva~6 ao impor \textbf{Adja
 
 \subsection{Cenário Zero (\texttt{SCN-ZERO-SOFTWARE}) Dentro do Oasis: Pegada Leve nas Camadas 1/2 sem Emulação de Binários Internos}
 \label{subsec:ch07_scenario_zero_footprint}
-Conforme estabelecido no Diálogo~D1, o software dentro d'A Coletividade --- incluindo o próprio Oasis --- é governado como um \textbf{Artefato de Software da Camada~6} no estilo Khronos/OpenGL, cuidado por um \textbf{Grupo de Trabalho da Camada~5} dedicado sob o \textbf{Cenário Zero (\texttt{SCN-ZERO-SOFTWARE})}. Dentro da simulação Oasis (\texttt{Layer 1b}), o Cenário Zero jamais emula sistemas operacionais convidados internos nem compila binários de aplicativos internos. Em vez disso, o software se manifesta nas \textbf{Camadas~1 e~2 exclusivamente por meio de sua pegada física termoelétrica e de desgaste mecânico}:
+Conforme estabelecido no Diálogo~D1, o software dentro d'A Coletividade --- incluindo o próprio Oasis --- é governado como um \textbf{Artefato de Software da Camada~6} no estilo Khronos/OpenGL, cuidado por um \textbf{Grupo de Trabalho da Camada~5} dedicado sob o \textbf{Cenário Zero (\texttt{SCN-ZERO-SOFTWARE})}. Dentro da simulação Oasis (\texttt{L1 + SimL2}), o Cenário Zero jamais emula sistemas operacionais convidados internos nem compila binários de aplicativos internos. Em vez disso, o software se manifesta nas \textbf{Camadas~1 e~2 exclusivamente por meio de sua pegada física termoelétrica e de desgaste mecânico}:
 \begin{itemize}
     \item \textbf{Consumo de Potência Elétrica \& Exergia:} Racks locais de compilação, integração contínua (CI) e servidores dos daemons drenam potência elétrica contínua em ponto fixo ($P_{\mathrm{rack}} \approx 18{.}000\text{--}450{.}000\,\mathrm{mW}$, $E_{\mathrm{build}}$ em $\mu\mathrm{J}$) do barramento de $48\,\mathrm{V}$ CC sob uma concessão de armário de servidores de Nó Envolvente (\textit{Enveloping Node}).
     \item \textbf{Rejeição de Calor Residual Térmico:} O silício dos servidores rejeita $100\%$ da exergia elétrica consumida como calor térmico ($\Delta T$ em $\mathrm{mK}$) para o ar da sala técnica ou diretamente para o Estágio~0 da Cascata Hidrônica de Exergia Térmica ($\ge 8{.}000\,\mathrm{bp}$ / $80\%$ de recuperação de calor residual para água quente sanitária de uso doméstico ou para os leitos radiculares de estufas nos períodos de frente fria).
@@ -281,8 +281,9 @@ Toda válvula motorizada, contator de alta corrente, chave de transferência aut
 \begin{itemize}
     \item Uma válvula esfera motorizada deve trazer uma alavanca mecânica vermelha brilhante pinada diretamente à haste da válvula. Girar a alavanca sobrepuja fisicamente e retroaciona a caixa de engrenagens elétrica, permitindo que qualquer pessoa corte o fluxo de água durante uma ruptura hidráulica ou frente fria intensa mesmo se todos os microcontroladores de controle estiverem queimados.
     \item Contatores de alta corrente devem incorporar botões manuais físicos que abrem ou fecham mecanicamente os contatos contra a pressão de mola sob procedimentos de bloqueio e etiquetagem (\textit{Lockout/Tagout} --- LOTO).
+    \item \textbf{Invariante da Trava Mecânica de Latão \texttt{Zeta} e Segurança de Egresso:} Travas mecânicas de latão no domínio \texttt{Zeta} atuam \textbf{exclusivamente como chaves gerais físicas de infraestrutura digital} (cortando mecanicamente a alimentação de barramentos de computação, relés de telemetria ou front-ends de rádio) e \textbf{nunca como fechaduras de porta}. Todas as portas de egresso humano utilizam ferrolhos mecânicos \textit{fail-open} na queda de energia (travas \textit{fail-locked} são admitidas apenas quando houver rota mecânica independente de saída alternativa), e protocolos automatizados de higienização física visam estritamente patógenos biológicos e toxinas químicas fora de zonas ocupadas.
 \end{itemize}
-Nenhum algoritmo computacional possui autoridade moral para trancar um ser humano para fora de sua própria infraestrutura de suporte à vida.
+Nenhum algoritmo computacional possui autoridade moral para trancar um ser humano para fora de sua própria infraestrutura de suporte à vida ou confiná-lo fisicamente.
 
 \subsection{Legibilidade Sensorial e Mecânica}
 
@@ -302,6 +303,18 @@ Para evitar dependência de ferramental proprietário de fabricantes e eliminar 
     \item Todas as conexões hidráulicas devem empregar uniões universais padronizadas (rosca cônica NPT ou paralela/cônica BSP, amplamente disponíveis nas casas de material hidráulico paulistanas) com anéis de vedação padrão O-ring em EPDM.
 \end{itemize}
 Qualquer pessoa não especialista armada com uma simples chave inglesa ajustável e ferramentas manuais básicas deve ser capaz de desmontar, reparar e remontar a planta física do nó.
+
+\subsection{\textit{Bancada de Circuitos} (\textit{Circuitbench}, \texttt{/l6/alpha/circuitbench}): Fabricação de PCBs e Colheita de Placas}
+\label{subsec:ch07_circuitbench}
+Executar retrofits Direito ao Reparo em Estágio~II e manter transdutores da Camada~2 requer uma bancada eletrônica limpa e disciplinada no domínio \texttt{Alpha}:
+\begin{itemize}
+    \item \textbf{Extração de Fumos de Solda \& Higiene com Chumbo:} Estações de soldagem integram exaustores fechados com filtro HEPA + carvão ativado mantendo velocidade facial $\ge 1{,}5\,\mathrm{m/s}$ sobre a pluma de fluxo. Prefere-se solda sem chumbo (SAC305); sempre que houver retrabalho eutético estanho-chumbo em placas garimpadas, bandejas dedicadas, limpeza úmida e quarentena de lavagem das mãos impedem a transferência de poeira tóxica para cozinhas ou áreas residenciais.
+    \item \textbf{Colheita de Placas Recuperadas \& Fabricação de PCBs Abertos:} Pré-aquecedores por ar quente e estações de retrabalho resgatam capacitores eletrolíticos, MOSFETs de alta corrente, acopladores ópticos e indutores de modo comum de eletrodomésticos descartados da Camada~7, testando cada componente em traçadores de curva antes de soldar sobre PCBs portadores abertos de Camada~2 (distâncias de escoamento e isolação de $2{,}5\,\mathrm{kV}_{\mathrm{RMS}}$) apoiados em tapetes ESD dissipativos ($10^6\text{--}10^9\,\Omega$).
+\end{itemize}
+
+\subsection{\textit{Átrio} (\textit{Atrium}, \texttt{/l6/xi/atrium}): Geometria Equilibrada de Conjunto Residencial}
+\label{subsec:ch07_atrium}
+Sempre que cooperativas urbanas ou assentamentos rurais organizam moradias sob o padrão \texttt{Xi} (\textit{Átrio}), a arquitetura física impõe um equilíbrio comprovado psicossocial e de acessibilidade: cada conjunto reúne \textbf{4 a 6 suítes privativas $R_0$ para 1--2 pessoas} dispostas ao redor de uma área comum compartilhada \textbf{$R_1$ (sala, refeições e minicozinha)} mais \textbf{$\ge 2$ banheiros completos}. Toda suíte privativa $R_0$ inclui uma \textbf{varanda ou alpendre privativo obrigatório} garantindo ventilação cruzada direta ao ar livre, luz natural e descompressão psicológica sem isolar os moradores do convívio de vizinhança. Portas e áreas molhadas adotam soleiras niveladas com \texttt{0\,mm} de desnível e adaptabilidade climática com antecâmaras térmicas onde necessário.
 
 \section{A Carapaça Física de Dupla Membrana: Engenharia do Air Gap}
 

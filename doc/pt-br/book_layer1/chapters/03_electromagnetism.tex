@@ -263,20 +263,20 @@ onde $f$ é a frequência em gigahertz e $d_f$ é o comprimento do percurso atra
 
 As interações eletromagnéticas na Camada~1 estendem-se além das comunicações e linhas de energia; constituem o mecanismo físico primordial para refino de materiais em alta temperatura e reciclagem de sucata metálica (Cenário~Teta: A Fundição). Fornos elétricos por indução eliminam a resistência térmica de elementos resistivos externos ao gerar calor diretamente no interior da carga metálica condutora.
 
-\subsection{Indução de Faraday e Aquecimento Joule por Correntes Parasitas}
+\subsection{Indução de Faraday e Aquecimento Joule por Correntes de Foucault}
 Uma corrente alternada $I(t) = I_0 \cos(\omega t)$ circulando por bobinas de trabalho de cobre resfriadas a água produz um campo magnético axial rapidamente oscilante $\mathbf{B}(t)$. De acordo com a lei de indução de Faraday:
 \begin{equation}
 \nabla \times \mathbf{E} = -\frac{\partial \mathbf{B}}{\partial t}
 \label{eq:faraday_induction_melt}
 \end{equation}
-Esse campo elétrico impulsiona \textbf{correntes parasitas} (\textit{correntes de Foucault}) circulares fechadas $\mathbf{J}_{\mathrm{eddy}} = \sigma \mathbf{E}$ no interior da carga de sucata condutora contida em um cadinho cerâmico. A taxa local de aquecimento volumétrico por efeito Joule é:
+Esse campo elétrico impulsiona \textbf{correntes de Foucault} (\textit{eddy currents}) circulares fechadas $\mathbf{J}_{\mathrm{eddy}} = \sigma \mathbf{E}$ no interior da carga de sucata condutora contida em um cadinho cerâmico. A taxa local de aquecimento volumétrico por efeito Joule é:
 \begin{equation}
 p_{\mathrm{joule}}(\mathbf{r}) = \frac{|\mathbf{J}_{\mathrm{eddy}}(\mathbf{r})|^2}{\sigma} = \sigma |\mathbf{E}(\mathbf{r})|^2 \quad (\mathrm{W/m^3})
 \label{eq:joule_heating_density}
 \end{equation}
 
 \subsection{A Profundidade Pelicular em Alta Frequência \texorpdfstring{($\delta$)}{(delta)}}
-Como o campo magnético induzido se opõe ao campo externo (lei de Lenz), as correntes parasitas concentram-se próximas à superfície externa da peça metálica. A densidade de corrente decai exponencialmente com a profundidade $z$:
+Como o campo magnético induzido se opõe ao campo externo (lei de Lenz), as correntes de Foucault concentram-se próximas à superfície externa da peça metálica. A densidade de corrente decai exponencialmente com a profundidade $z$:
 \begin{equation}
 J(z) = J_0 \exp\left(-\frac{z}{\delta}\right)
 \label{eq:skin_depth_decay}
@@ -327,7 +327,7 @@ Na Camada~1, cada quadro de ramais elétricos e cada alimentador de quadra é li
 \sum_{k=1}^{K} P_{k,\mathrm{instant}}(t) + P_{\mathrm{shim},k} \le P_{\mathrm{breaker\_max}} \quad (\mathrm{mW}), \qquad \int_{t_0}^{t_0 + \Delta t_{\mathrm{window}}} \sum_{k=1}^{K} P_{k,\mathrm{instant}}(\tau)\,d\tau \le E_{\mathrm{envelope\_window}} \quad (\mu\mathrm{J})
 \label{eq:enveloping_feeder_constraints}
 \end{equation}
-onde $P_{\mathrm{shim},k}$ contabiliza qualquer consumo parasita em espera de \textit{shims} da Camada~2 ($15\,000\text{--}45\,000\,\mathrm{mW}$) sobre eletrodomésticos recuperados da Camada~7 em Estágio~I. Ao longo da hierarquia espacial fractal, o Hipervisor de Nó Envolvente arbitra três ordens de grandeza elétrica utilizando exatamente a mesma primitiva de fronteira SI em ponto fixo (\texttt{EnvelopingBoundaryLeaseV50}):
+onde $P_{\mathrm{shim},k}$ contabiliza qualquer consumo contínuo de tara em espera de \textit{shims} externos da Camada~2 ($15\,000\text{--}45\,000\,\mathrm{mW}$) sobre eletrodomésticos recuperados da Camada~7 em Estágio~I. Ao longo da hierarquia espacial fractal, o Hipervisor de Nó Envolvente arbitra três ordens de grandeza elétrica utilizando exatamente a mesma primitiva de fronteira SI em ponto fixo (\texttt{EnvelopingBoundaryLeaseV50}):
 \begin{enumerate}
     \item \textbf{Concessões de Precisão Subquilowatt e Armário de Servidores ($10^4\text{--}10^6\,\mathrm{mW}$):} Um servidor local de compilação/CI do Cenário Zero (\texttt{SCN-ZERO-SOFTWARE}) ou um estúdio silencioso de quarto mantém uma concessão envolvente limitada entre $P_{\max} = 450\,000\,\mathrm{mW}$ ($450\,\mathrm{W}$) e $1\,500\,000\,\mathrm{mW}$ ($1{,}5\,\mathrm{kW}$), protegendo a ampacidade do circuito ramal (\texttt{ABNT NBR 5410}) e os limites de dissipação térmica do ambiente.
     \item \textbf{Concessões de Envoltória Doméstica e Cozinha Multiquilowatt ($10^6\text{--}10^7\,\mathrm{mW}$):} Uma Envoltória Gênese de Lote/Casa (\texttt{SCN-TAU-GENESIS}, como no Lote~402) ou Cozinha Solidária / Padaria Comunitária Térrea (\texttt{SCN-GAMMA-KITCHEN}) impõe um teto no barramento principal entre $P_{\max} = 6\,000\,000\,\mathrm{mW}$ ($6{,}0\,\mathrm{kW}$) e $9\,600\,000\,\mathrm{mW}$ ($9{,}6\,\mathrm{kW}$, correspondente a $200\,\mathrm{A}$ em $48\,\mathrm{V}$ CC ou $\approx 43{,}6\,\mathrm{A}$ em $220\,\mathrm{V}$ CA bifásico) com um orçamento de exergia por janela de $E_{\max} = 5\,400\,000\,000\,000\,\mu\mathrm{J}$ ($5{,}4\,\mathrm{MJ}$ por intervalo).
@@ -387,4 +387,33 @@ A engenharia da Camada~1 proíbe estritamente conexões mecânicas diretas cobre
     \item \textbf{Graxa Inibidora Antioxidante de Polibuteno:} Todas as emendas prensadas e conexões parafusadas recebem aplicação de graxa sintética de polibuteno com partículas de zinco em suspensão. A graxa veda hermeticamente a interface metálica contra umidade atmosférica, oxigênio e chuva ácida, eliminando o eletrólito aquoso necessário para sustentar a corrente galvânica.
 \end{enumerate}
 
-Ao dominar a eletrodinâmica dos barramentos CC nativos, a redução de perdas das micro-interligações HVDC bipolares, a física de campos das barreiras galvânicas e a eletroquímica da mitigação corrosiva, a Camada~1 fornece um alicerce elétrico implacável e resiliente para toda a Pilha Soberana.
+\section{Bancadas Eletromagnéticas \texttt{Alpha} e Magnética Clínica}
+\label{sec:ch03_workbenches_magnetics}
+
+Os invariantes eletrodinâmicos do barramento de 48V e dos condutores HVDC sustentam-se por décadas apenas quando rebobinagem, chaveamento, classificação de células e magnética permanecem fisicamente legíveis nas oficinas de bairro. Na arquitetura \texttt{v3.6}, três domínios eletromagnéticos especializados da Camada~1 conectam a autonomia fabril ao cuidado clínico.
+
+\subsection{\textit{Powerbench} (\texttt{/l6/alpha/powerbench}): Motores, Manobra e Trens de Força HV}
+Um assentamento soberano não trata estatores queimados, contatos escoriados ou inversores de tração como caixas seladas descartáveis. A estação \textit{Powerbench} define a bancada eletromagnética para máquinas rotativas e manobra de alta potência:
+\begin{itemize}
+    \item \textbf{Rebobinagem de Motores e Preservação de Núcleos:} Estatores monofásicos, trifásicos e BLDC recuperados são desmontados sem superaquecer as chapas laminadas de aço silício acima de $400\,^\circ\mathrm{C}$ (preservando o isolamento interlaminar contra perdas por correntes de Foucault). A rebobinagem mantém o fator de enchimento com fio esmaltado de cobre classe~H e verniz dielétrico impregnado a vácuo.
+    \item \textbf{Transformadores a Seco e Extinção de Arco:} Chaves de transferência mecânica e contatores CC recebem calibração de molas e retificação de contatos prata-tungstênio, mantendo alinhadas as bobinas de sopro magnético e as câmaras de extinção de arco.
+    \item \textbf{Isolamento de Trens de Força EV \texttt{Beta} em Alta Tensão:} A manutenção de veículos elétricos utilitários leves ($300\text{--}800\,\mathrm{V}$ CC) exige dupla isolação física sob LOTO: remoção de plugues laranja de serviço, verificação por megôhmetro ($R_{\mathrm{iso}} \ge 500\,\Omega/\mathrm{V}$), ferramentas isoladas para $1{.}000\,\mathrm{V}$ e descarregamento capacitivo confirmado ($V_{\mathrm{link}} < 24\,\mathrm{V}$).
+\end{itemize}
+
+\subsection{\textit{Cellbench} (\texttt{/l6/alpha/cellbench}): Classificação LFP/Na-Ion de Segunda Vida e Contenção Térmica}
+Reaproveitar módulos de tração ou montar reservas de íons de sódio para climas frios exige metrologia eletroquímica rigorosa e contenção física contra explosão:
+\begin{itemize}
+    \item \textbf{Classificação Kelvin a 4 Fios:} Cada célula passa por ponteiras Kelvin de quatro fios que medem a resistência interna CC $R_{\mathrm{int}}$ por degrau de pulso em miliohms e pareiam capacidade coulombimétrica ($\mathrm{Ah}$ dentro de $\pm 100\,\mathrm{bp}$ / $1\%$ por ramo paralelo).
+    \item \textbf{Contenção de Areia e Alívio de Gases contra Fuga Térmica:} Testes de estresse ocorrem em armários de aço ventilados revestidos com placa refratária e funil superior fusível de areia seca, canalizando eventuais jatos de gás para o exterior com corta-chamas.
+    \item \textbf{Bloqueio Térmico Analógico Sem Software:} Placas BMS são testadas em emuladores resistivos para confirmar que termistores NTC analógicos impedem fisicamente a carga de $\mathrm{LiFePO}_4$ para $T \le 0\,^\circ\mathrm{C}$ (evitando deposição metálica de lítio), validando simultaneamente bancos de íons de sódio (\texttt{Na-ion}) com cátodo de branco da Prússia operacionais até $-20\,^\circ\mathrm{C}$.
+\end{itemize}
+
+\subsection{Matrizes de Halbach Sem Hélio para \textit{Materia Medica} (\texttt{Chi})}
+A ressonância magnética hospitalar tradicional depende de bobinas supercondutoras de nióbio-titânio resfriadas por hélio líquido ($4{,}2\,\mathrm{K}$), mantido por cartéis petroquímicos centralizados. Para diagnósticos de bairro e biorregionais na lente \texttt{Chi} (\textit{Materia Medica}), a física médica aberta utiliza cilindros permanentes de \textbf{Halbach sem criogenia}. Dispondo segmentos de $\mathrm{Nd}_2\mathrm{Fe}_{14}\mathrm{B}$ com rotação angular dipolar $\theta_m = 2\phi$ entre raios $r_{\mathrm{in}}$ e $r_{\mathrm{out}}$, o campo externo se cancela enquanto o campo interno se concentra segundo:
+\begin{equation}
+B_0 \approx B_r \ln\left(\frac{r_{\mathrm{out}}}{r_{\mathrm{in}}}\right)
+\label{eq:halbach_field}
+\end{equation}
+produzindo campos homogêneos ultrabaixos ($B_0 \approx 50\text{--}100\,\mathrm{mT}$) capazes de gerar imagens neurológicas e musculoesqueléticas com amplificadores de gradiente a $48\,\mathrm{V}$ CC em conjunto com ultrassonografia piezoelétrica aberta---com zero hélio líquido e zero risco de \textit{quench}.
+
+Ao dominar a eletrodinâmica dos barramentos CC nativos, a redução de perdas das micro-interligações HVDC bipolares, a física de campos das barreiras galvânicas, as bancadas eletromecânicas abertas e a eletroquímica da mitigação corrosiva, a Camada~1 fornece um alicerce elétrico implacável e resiliente para toda a Pilha Soberana.
