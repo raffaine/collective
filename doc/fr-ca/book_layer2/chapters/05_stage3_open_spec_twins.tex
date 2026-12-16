@@ -27,7 +27,7 @@ Contrairement à la machinerie corporative conçue pour l'obsolescence programm�
 \textbf{Étiquette enum C++20} & \texttt{kScavengedLayer7Shimmed} & \texttt{kRightToRepairHybrid} & \texttt{kNativeOpenSpec} \\
 \textbf{Octet de provenance UHAI} & \texttt{0x04} & \texttt{0x08} & \texttt{0x02} (racine \texttt{ATECC608A}) \\
 \textbf{Incertitude diagnostique} & $\pm 1\,500\,\mathrm{bp}$ ($\pm 15{,}00\,\%$) & $\pm 350\,\mathrm{bp}$ ($\pm 3{,}50\,\%$) & $\pm 50\,\mathrm{bp}$ ($\pm 0{,}50\,\%$) \\
-\textbf{Surcoût de cale parasitaire} & $15\,000\text{--}65\,000\,\mathrm{mW}$ & $0\,\mathrm{mW}$ (cale retirée) & $0\,\mathrm{mW}$ (veille profonde native) \\
+\textbf{Consommation continue de tare} & $15\,000\text{--}65\,000\,\mathrm{mW}$ & $0\,\mathrm{mW}$ (cale retirée) & $0\,\mathrm{mW}$ (veille profonde native) \\
 \textbf{Probabilité de panne aveugle} & $350\,\mathrm{bp}$ ($3{,}50\,\%$ / cycle) & $45\,\mathrm{bp}$ ($0{,}45\,\%$ / cycle) & $5\,\mathrm{bp}$ ($0{,}05\,\%$ / cycle) \\
 \textbf{$\lambda_{\mathrm{ERC}}$ amorti / cycle} & $850\,000\,000\,\mu\mathrm{J}$ ($850\,\mathrm{J}$) & $190\,000\,000\,\mu\mathrm{J}$ ($190\,\mathrm{J}$) & $35\,000\,000\,\mu\mathrm{J}$ ($35\,\mathrm{J}$) \\
 \textbf{Tribut fiduciaire L7 / panne} & $8\,000\text{--}45\,000\,\text{\texttt{cents}}$ CAD $+ 72\,\mathrm{h}$ & $0\,\text{\texttt{cents}}$ (PCB ouvert/impression 3D) & $0\,\text{\texttt{cents}}$ (échange local M6/M8) \\
@@ -64,7 +64,7 @@ Si un outil de coupe rencontre un n\oe{}ud dur dans une pièce d'épinette-pin-s
 
 Lorsqu'un Gardien ou une Gardienne extrait un plan de franchise libre clé en main depuis les Bibliothèques Souveraines en Couche~6 (\textit{«~Le système de service rapide sans le loyer~»} issu du Dialogue~7) et le compile vers la Couche~4 (\texttt{col-execd}), les exigences abstraites de tâche SI du plan (\texttt{BpmnTaskRequirementV50}) doivent être appariées à l'inventaire réel du Jumeau Numérique de Bordure en Couche~2 du local (\texttt{ToolTwinCapabilityV50}).
 
-Tel que ratifié dans la Partie~IV (\S4.2 et \S4.4) du Guide du Conseil (\texttt{CCI-5}), la Couche~2 expose les registres exacts de capacité (\texttt{max\_volume\_ml}, \texttt{max\_power\_mw}, \texttt{max\_temp\_mk}, \texttt{parasitic\_shim\_overhead\_mw}, \texttt{erc\_amortized\_per\_cycle\_uj}) qui pilotent la \textbf{Cascade déterministe d'adaptation matérielle BPMN à 3 niveaux} de la Couche~4 (Listing~\ref{lst:l2-bpmn-cascade-v50})~:
+Tel que ratifié dans la Partie~IV (\S4.2 et \S4.4) du Guide du Conseil (\texttt{CCI-5}), la Couche~2 expose les registres exacts de capacité (\texttt{max\_volume\_ml}, \texttt{max\_power\_mw}, \texttt{max\_temp\_mk}, \texttt{shim\_tare\_overhead\_mw}, \texttt{erc\_amortized\_per\_cycle\_uj}) qui pilotent la \textbf{Cascade déterministe d'adaptation matérielle BPMN à 3 niveaux} de la Couche~4 (Listing~\ref{lst:l2-bpmn-cascade-v50})~:
 \begin{enumerate}
     \item \textbf{Niveau~1 --- Mise à l'échelle automatique des paramètres SI (\texttt{kTier1SiParameterScaled})~:} Lorsque l'appareil local de Couche~2 correspond à l'archétype fonctionnel du plan et respecte la limite intensive de température ($\mathtt{required\_temp\_mk} \le \mathtt{max\_temp\_mk}$), mais possède une cuve de moindre volume ($\mathtt{max\_volume\_ml} = 10\,000\,\mathrm{mL}$ contre $20\,000\,\mathrm{mL}$) ou une puissance nominale différente ($\mathtt{max\_power\_mw}$), la Couche~4 conserve le sous-flux intact, scinde la fournée en $k = \lceil V_{\mathrm{req}} / V_{\mathrm{tool}} \rceil$ sous-lots et recalcule la durée de charge thermique $\Delta t_{\mathrm{ms}} = E_{\mathrm{req\_uj}} / P_{\mathrm{tool\_mw}}$ directement depuis la télémétrie de Couche~2.
     \item \textbf{Niveau~2 --- Substitution de macro-activité (\texttt{kTier2MacroActivitySpliced})~:} Lorsqu'une mise à l'échelle scalaire ne peut combler une différence de modalité de procédé (par exemple, un plan de cuisine collective exige une plaque chauffante à induction alors que le jumeau local de Couche~2 ne rapporte qu'un four à sole à convection ou un chaudron à soupe aux pois jaunes, ou encore un plan de châssis requiert un soudage continu au laser tandis que le jumeau de \textit{L'Atelier} ne rapporte qu'une perceuse à colonne CNC et de la visserie \texttt{M6}), la Couche~4 insère par épissure l'activité d'appel BPMN fonctionnellement équivalente (\texttt{macro\_substitute\_cid}) sous contrats matériels stricts sans altérer la préparation en amont.
@@ -97,7 +97,7 @@ struct ToolTwinCapabilityV50 {
     int64_t max_volume_ml{10'000};                 // Millilitres canoniques (mL)
     int64_t max_power_mw{1'800'000};               // Milliwatts canoniques (mW)
     int64_t max_temp_mk{523'150};                  // Millikelvins canoniques (523,15 K = 250,0 C)
-    int64_t parasitic_shim_overhead_mw{45'000};    // Surcoût veille/cale pour matériel de Stade I
+    int64_t shim_tare_overhead_mw{45'000};         // Consommation continue de tare pour materiel de Stade I
     int64_t erc_amortized_per_cycle_uj{850'000'000LL}; // ERC Couche 3 par cycle (uJ)
     int64_t unscheduled_fault_prob_bp{350};        // Stade I: 350 bp; Stade II: 45 bp; Stade III: 5 bp
     bool has_macro_substitute_available{false};
@@ -147,7 +147,7 @@ struct BpmnCascadeOutcomeV50 {
         (tool.max_power_mw > 0) ? (req.required_thermal_energy_uj / tool.max_power_mw) : 0;
     out.scaled_sub_batch_count = batches;
     out.scaled_duration_ms = batches * single_batch_duration_ms;
-    const int64_t shim_waste_uj = tool.parasitic_shim_overhead_mw * out.scaled_duration_ms;
+    const int64_t shim_waste_uj = tool.shim_tare_overhead_mw * out.scaled_duration_ms;
     out.total_exergy_with_erc_uj =
         (batches * req.required_thermal_energy_uj) + shim_waste_uj + (batches * tool.erc_amortized_per_cycle_uj);
     out.resolution = (batches > 1)
@@ -158,6 +158,16 @@ struct BpmnCascadeOutcomeV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{\textit{Lithos}~: émancipation en silicium ouvert aux niveaux \texttt{SIL-0}--\texttt{SIL-3} (\texttt{v3.6})}
+\label{sec:l2-lithos-silicon-emancipation}
+
+Même un châssis mécanique ouvert de Stade~III demeure vulnérable si chaque transistor de sa carte contrôleur provient d'une boîte noire corporative dissimulant un moteur de gestion propriétaire. La Version~3.6 codifie l'échelle de souveraineté silicium \textit{Lithos} via \texttt{shacl\_zero\_lithos\_v36} (\texttt{SIL\_0\_BOARD\_SALVAGE} jusqu'à \texttt{SIL\_3\_PLANETARY\_28\_65NM\_DUV\_FAB})~:
+\begin{itemize}
+    \item \textbf{Chaîne ouverte vérifiable RTL-vers-GDSII~:} Tout ASIC de contrôle exige une synthèse ouverte vérifiée (\texttt{openRtlToGdsiiToolchainVerified = true}), un jeu d'instructions ouvert sans moteur de gestion propriétaire (\texttt{openIsaNoProprietaryManagementEngineVerified = true}), un PDK ouvert sans NDA répliqué sur $\ge 3$ nœuds souverains et un audit optique/MEB post-gravure confrontant la puce aux masques GDSII publiés (\texttt{gdsiiToDieOpticalSemAuditVerified = true}).
+    \item \textbf{Frontière de survie sur nœud mûr~:} \textit{Lithos} établit explicitement que la lithographie EUV sous $28\,\mathrm{nm}$ n'est pas une dépendance vitale ($\mathtt{sub28nmEuvNotSurvivalDependencyFlag} = \mathrm{true}$), ancrant microcontrôleurs et ASIC de puissance dans des procédés DUV éprouvés de $28\text{--}65\,\mathrm{nm}$ sur cartes amovibles \textit{Circuitbench}.
+    \item \textbf{Confinement de salle blanche et rejet zéro-effluent~:} Les bancs humides assurent un recyclage fermé d'eau ultra-pure $\ge 9\,000\,\mathrm{bp}$, l'absence totale de résines PFAS, un rejet nul de fluorures ou solvants ($\mathtt{untreatedFluorideOrSolventEffluentUg} == 0$), une dérive métrologique $\le 50\,\mathrm{bp}$, le travail en binôme ($\ge 2$ Gardien(ne)s) et l'interdiction en zone résidentielle.
+\end{itemize}
 
 \section{L'Équilibre Dormant («~l'Asymptote de \TeX{}~») et les réveils par dérive du substrat (\texttt{D2})}
 \label{sec:l2-substrate-drift-wakeup}

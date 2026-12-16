@@ -1,16 +1,16 @@
-\chapter{Parcours de la vague C~:~Soin, parenté choisie, apprentissage et Hyperviseur de nœud enveloppant (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zêta})}
+\chapter{Parcours de l'Onde C~:~Soin, parenté choisie, apprentissage et Hyperviseur de nœud enveloppant (\texttt{Delta}, \texttt{Omicron}, \texttt{Kappa}, \texttt{Zêta})}
 \label{ch:wave-c-walkthroughs}
 
 \epigraph{La véritable mesure d'une architecture d'automatisation se révèle dans la douceur avec laquelle elle entoure un nourrisson endormi, la patience avec laquelle elle accueille une personne apprentie novice sans réputation, et la célérité avec laquelle elle préempte un bail d'heures de silence lorsqu'une conduite d'eau éclate au sous-sol.}{--- Commentaire architectural sur les dialogues~3 et~6 (\texttt{D3}, \texttt{D6}), Synthèse du Conseil de l'Horizon}
 
-\section{Vue d'ensemble de la vague C (Stade 2~:~Reproduction sociale et habitat)}
+\section{Vue d'ensemble de l'Onde C (Stade 2~:~Reproduction sociale et habitat)}
 \label{sec:l2-wave-c-overview}
 
-À mesure qu'une maille de quartier montréalaise se consolide en \textbf{Carapace coopérative de Stade~2} (régie notamment par la \textit{Loi sur les coopératives}, \texttt{RLRQ, c. C-67.2}, et la \textit{Fiducie d'utilité sociale}), la \textbf{Vague~C} ancre la reproduction sociale, la parenté choisie multigénérationnelle, l'apprentissage technique et l'architecture résidentielle partagée. Le tableau~\ref{tab:l2-wave-c-matrix} résume les liaisons de Couche~2 du Conseil de l'Horizon v3.2 pour les quatre scénarios de la Vague~C~: \textbf{Scénario Delta} (\texttt{delta\_childcare}), \textbf{Scénario Omicron} (\texttt{omicron\_kinship}), \textbf{Scénario Kappa} (\texttt{kappa\_apprenticeship}) et \textbf{Scénario Zêta} (\texttt{zeta\_lodging}).
+À mesure qu'une maille de quartier montréalaise se consolide en \textbf{Carapace coopérative de Stade~2} (régie notamment par la \textit{Loi sur les coopératives}, \texttt{RLRQ, c. C-67.2}, et la \textit{Fiducie d'utilité sociale}), l'\textbf{Onde~C} ancre la reproduction sociale, la parenté choisie multigénérationnelle, l'apprentissage technique et l'architecture résidentielle partagée. Le tableau~\ref{tab:l2-wave-c-matrix} résume les liaisons de Couche~2 du Conseil de l'Horizon \texttt{v3.6} pour les quatre scénarios de l'Onde~C~: \textbf{Scénario Delta} (\texttt{delta\_childcare}), \textbf{Scénario Omicron} (\texttt{omicron\_kinship}), \textbf{Scénario Kappa} (\texttt{kappa\_apprenticeship}) et \textbf{Scénario Zêta} (\texttt{zeta\_lodging}).
 
 \begin{table}[htbp]
 \centering
-\caption{Matrice de liaison architecturale de Couche~2 du Conseil de l'Horizon v3.2 pour la Vague~C (Stade~2).}
+\caption{Matrice de liaison architecturale de Couche~2 du Conseil de l'Horizon \texttt{v3.6} pour l'Onde~C (Stade~2).}
 \label{tab:l2-wave-c-matrix}
 \footnotesize
 \begin{tabular}{@{}p{2.5cm}p{2.1cm}p{2.9cm}p{3.0cm}p{3.2cm}@{}}
@@ -23,7 +23,7 @@
 \addlinespace[3pt]
 \textbf{\texttt{SCN-KAPPA-APPRENTICESHIP}} (\texttt{kappa\_apprenticeship}) & $N_s = 2 \to 20$ ($R_{\mathrm{mentor}} > 0$, $R_{\mathrm{apprentice}}(0) = 0$) & \textit{L'Atelier} (tâches Pilier~II palier~0 \& palier~1 à double clé) & Enveloppe de baie de formation~:~$\le 7\,500\,\mathrm{cB}$, puissance sur interverrouillage double clé \texttt{mW} & Interverrouillage matériel mentor-apprenti à double clé résolvant le démarrage à froid $R_i=0$ via rétrofits Stade~II. \\
 \addlinespace[3pt]
-\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ résidents (plancher civique $B=1$ chacun) & \textit{Lentille Hyperviseur de nœud enveloppant} & \textbf{Hyperviseur enveloppant primaire d'immeuble \& d'îlot} (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{mm}) & Exécute la Jurisprudence à deux vitesses (dérivation voie rapide inondation/incendie + compilation précédents \texttt{cB} voie lente). \\
+\textbf{\texttt{SCN-ZETA-LODGING}} (\texttt{zeta\_lodging}) & $N_s = 20 \to 120$ résidents (plancher civique $B=1$ chacun) & \textit{Lentille Hyperviseur de nœud enveloppant} & \textbf{Hyperviseur enveloppant primaire d'immeuble \& d'îlot} (\texttt{FAIL\_OPEN}) & Exécute la Jurisprudence à deux vitesses, loquet laiton mécanique \& assainissement pathogènes/toxines uniquement. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -77,14 +77,14 @@ Les premières ébauches d'octobre 2026 de la Couche~2 proposaient à tort de v�
 
 Le Scénario~Zêta ($N_s = 20 \to 120$ résidents d'un immeuble collectif démarchandisé --- par exemple en coopérative d'habitation \texttt{FECHIMM} ou en \textbf{Fiducie d'utilité sociale [\texttt{FUS}, \texttt{art. 1270--1298 C.c.Q.}]} inspirée du modèle historique de \textbf{Milton-Parc} à Montréal --- chacun détenant un statut civique non décroissant $B = 1 \equiv 10\,000\,\mathrm{bp}$) exploite l'\textbf{Hyperviseur primaire de nœud enveloppant d'immeuble et d'îlot} qui encadre tous les nœuds enfants intérieurs (logements résidentiels, Foyer au rez-de-chaussée, Atelier au sous-sol et Studio acoustique)~:
 
-\subsection{1. Serrures intelligentes à bail de capacité hors ligne et sortie mécanique à sécurité intrinsèque}
+\subsection{1. Serrures intelligentes à bail de capacité hors ligne et sortie mécanique ouverte en cas de panne (\texttt{FAIL\_OPEN})}
 
 Lorsqu'une personne invitée de la fédération ou résidente déverrouille la porte d'un logement, son appareil local présente un jeton de bail de capacité anonyme \texttt{BBS+} ou \texttt{Ed25519} par NFC / BLE au contrôleur \texttt{ESP32-C6} de palier~2 de la porte. Après vérification de la signature contre la racine de Couche~5 mise en cache dans le Domaine~0, le microcontrôleur pilote un MOSFET alimentant la bobine du solénoïde de pêne dormant. Par les lois d'Ampère et de Faraday, la force de traction magnétique $F_{\mathrm{mag}}$ à travers l'entrefer $g$ vaut \parencite{griffiths2005introduction}~:
 \begin{equation}
     F_{\mathrm{mag}} = \frac{\mu_0\, N_{\mathrm{turns}}^2\, I^2\, A_{\mathrm{core}}}{2 g^2},
     \label{eq:l2-solenoid-force}
 \end{equation}
-mise à l'échelle en millinewtons (\texttt{mN}) à partir du courant de bobine $I_{\mathrm{ma}}$ et de l'entrefer $g_{\mathrm{um}}$. En stricte conformité avec \textbf{La Règle du Levier Rouge} et les exigences de sécurité incendie du \textbf{Code de construction du Québec (\texttt{CCQ})}, la poignée intérieure de la porte est mécaniquement couplée directement à la came de rétraction du pêne dormant~:~une personne occupante peut toujours sortir d'une seule main même si l'alimentation de l'immeuble et le silicium tombent entièrement en panne, et le contrôleur de porte ne journalise jamais d'horodatages d'entrée/sortie liés à une identité vers la Couche~3.
+mise à l'échelle en millinewtons (\texttt{mN}) à partir du courant de bobine $I_{\mathrm{ma}}$ et de l'entrefer $g_{\mathrm{um}}$. En stricte conformité avec \texttt{v3.6} et le \textbf{Code de construction du Québec (\texttt{CCQ})}, chaque porte de périmètre ou d'unité exécute impérativement une politique \textbf{ouverte en cas de panne (\texttt{FAIL\_OPEN})} : en perte d'alimentation, de réseau maillé ou lors d'un appel d'urgence, la serrure libère mécaniquement le passage, sans aucune mise en quarantaine ou blocage collectif. À l'intérieur, un loquet mécanique en laiton assure l'intimité physique par simple coupure numérique sans jamais journaliser d'horodatages d'entrée/sortie ni analyser les eaux usées autrement que par un dépistage limité \textbf{exclusivement aux pathogènes et toxines}.
 
 \subsection{2. Exécution de la jurisprudence à deux vitesses à l'échelle de l'immeuble}
 

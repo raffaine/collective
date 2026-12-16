@@ -1,0 +1,60 @@
+\chapter{Parcours de l'Onde F~:~Triage clinique zéro-nuage, chocs climatiques et sanctuaire des aînés (\texttt{Chi}, \texttt{Upsilon}, \texttt{Phi})}
+\label{ch:wave-f-walkthroughs}
+
+\epigraph{Lorsqu'une personne aînée retraitée repose dans sa suite sanctuaire et que son taux de tâches physiques tombe à zéro, sa voix constitutionnelle dans l'établissement ne descend jamais sous $B = 1$, et ses murs protègent sa chaleur et son silence sans jamais braquer une caméra ni un microphone vers son lit.}{--- Commentaire architectural sur le dialogue~3 (\texttt{D3}) et le \texttt{Scénario Phi}, Synthèse du Conseil de l'Horizon \texttt{v3.6}}
+
+\section{Vue d'ensemble de l'Onde F (Stade 3~:~Souveraineté clinique et résilience aux chocs)}
+\label{sec:l2-wave-f-overview}
+
+L'\textbf{Onde~F} rassemble les trois scénarios de résilience vitale du Stade~3~: les soins paramédicaux et pharmacopées ouvertes (\texttt{chi\_paramedic}), l'îlotage d'urgence face aux chocs climatiques et maritimes (\texttt{upsilon\_shock}), et le sanctuaire non panoptique des aînés (\texttt{phi\_elder}). Le tableau~\ref{tab:l2-wave-f-matrix} résume leurs invariants de Couche~2 en version \texttt{v3.6}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de liaison architecturale de Couche~2 du Conseil de l'Horizon \texttt{v3.6} pour l'Onde~F (Stade~3).}
+\label{tab:l2-wave-f-matrix}
+\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{1.9cm}p{2.8cm}p{3.1cm}p{3.5cm}@{}}
+\toprule
+\textbf{ID \& Slug du scénario} & \textbf{Régime de nœud ($N_s$)} & \textbf{Lentille primaire de Couche~6} & \textbf{Bail de frontière enveloppante (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ug})} & \textbf{Réflexe L2, métrologie \& ancrages \texttt{v3.6}} \\
+\midrule
+\textbf{\texttt{SCN-CHI-PARAMEDIC}} (\texttt{chi\_paramedic}) & $N_s = 8 \to 35$ cliniciens & \textit{Materia Medica} + \textit{Chembench} + \textit{Wellcraft} / \textit{Inner Eye} & Enveloppe d'intervention clinique~:~priorité \texttt{999} voie rapide & \texttt{triade clinique zéro-nuage Chi/Tau/Phi} en $R_0$~; pureté $\ge 9\,950\,\mathrm{bp}$, endotoxines $\le 500\,\mathrm{mEU/mL}$~; ISO Classe~5. \\
+\addlinespace[2pt]
+\textbf{\texttt{SCN-UPSILON-SHOCK}} (\texttt{upsilon\_shock}) & Continuité fédérée d'urgence & \textit{Harborline} + \textit{Hyperviseur} + \textit{Le Garde-Manger} & Enveloppe choc micro-réseau \& bassin (îlotage $<16\,\mathrm{ms}$, temps mort $2\text{--}4\,\mathrm{ms}$) & \texttt{RT-TECH-05} dans cycle $< 16\,\mathrm{ms}$~; SSR passage par zéro~; enveloppes \texttt{BIOME-01..12} (\texttt{Harborline}). \\
+\addlinespace[2pt]
+\textbf{\texttt{SCN-PHI-ELDER}} (\texttt{phi\_elder}) & $N_s = 6 \to 30$ (voix non décroissante $B=1$) & \textit{Wellcraft} / \textit{Inner Eye} + \textit{Lentille Enveloppe} & Enveloppe sanctuaire des aînés~:~$\le 4\,000\,\mathrm{cB}$, plancher $\ge 295\,150\,\mathrm{mK}$ & Interdiction surveillance biométrique continue~; cinématique mmWave \texttt{60\,GHz} *opt-in* ($< 1\,000\,\mathrm{ms}$), zéro caméra/mic/capteur porté. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Scénario Chi~:~Paramédics aigus, \textit{Materia Medica} et la \texttt{triade clinique zéro-nuage Chi/Tau/Phi} (\texttt{SCN-CHI-PARAMEDIC} / \texttt{chi\_paramedic})}
+\label{sec:l2-wave-f-chi}
+
+Le Scénario~Chi ($N_s = 8 \to 35$ paramédics d'\textit{Urgences-santé} / d'intervention communautaire, sages-femmes en maison de naissance [\texttt{OSFQ}] et cliniciennes en liaison avec les réseaux \texttt{CLSC} et \texttt{RAMQ}) détient la plus haute autorité de préemption dans La Pile Souveraine (\textbf{Palier de priorité \texttt{999}})~:
+\begin{itemize}
+    \item \textbf{Préemption instantanée de corridor et de micro-réseau en voie rapide~:} Lorsqu'une baie de traumatologie ou une e-ambulance médicale d'urgence est activée, la Couche~2 déclenche \texttt{PhysicalHazardClass::kClinicalTraumaSurgeOverride}, préemptant immédiatement les baux de priorité inférieure d'atelier, de four et d'ascenseur afin de garantir une alimentation chirurgicale ininterrompue ($\mathrm{mW}$), la garde exclusive du monte-charge et le dégagement du corridor (\texttt{mm}).
+    \item \textbf{Chaîne du froid clinique, arrêts durs stériles et portes \textit{Materia Medica} / \textit{Chembench} (\texttt{v3.6})~:} Les réfrigérateurs de banque de sang, de réactifs et de vaccins exécutent l'intégration de durée de vie d'Arrhenius par PT100 à 4~fils ($275\,150\text{--}277\,150\,\mathrm{mK}$)~; les autoclaves vérifient une létalité de Bigelow de 12~log à $\ge 394\,150\,\mathrm{mK}$ ($121{,}0\,^\circ\mathrm{C}$) et $205\,000\,\mathrm{Pa}$. Pour la préparation magistrale ouverte sous \textbf{\textit{Materia Medica}} (\texttt{MED-0}--\texttt{MED-3}) et \textbf{\textit{Chembench}} (\texttt{CHEM-0}--\texttt{CHEM-3}), l'interverrouillage de cuve en quarantaine exige impérativement $\mathtt{hplcGcMsPurityMinBp} \ge 9\,950\,\mathrm{bp}$, $\mathtt{endotoxinMaxMeuPerMl} \le 500\,\mathrm{mEU/mL}$, $\mathtt{metrologyDriftMaxBp} \le 50\,\mathrm{bp}$ et $0\,\mu\mathrm{g}$ de métaux lourds ou solvants résiduels avant de déverrouiller la distribution~; si la salle propre s'écarte d'ISO Classe~5, la Couche~2 impose un \textbf{Arrêt dur de palier~3}. Tout contrôle d'assainissement médical ou hydrique relève \textbf{exclusivement les pathogènes et toxines}.
+    \item \textbf{La \texttt{triade clinique zéro-nuage Chi/Tau/Phi} en $R_0$~:} Reliant la réanimation de terrain (\texttt{Chi}), les trousses mobiles de rétablissement \textit{Wellcraft} / \textit{Inner Eye} (\texttt{Tau}) et les soins prolongés aux aînés (\texttt{Phi}), la triade clinique zéro-nuage stocke chaque dossier au sein de l'anneau $R_0$ et de la grappe locale ($k \ge 5$), sans jamais transmettre de télémétrie médicale vers $R_2$ ni vers aucun serveur tiers.
+\end{itemize}
+
+% ==========================================================================
+\section{Scénario Upsilon~:~Chocs climatiques, \textit{Harborline} et îlotage par SSR à passage par zéro (\texttt{SCN-UPSILON-SHOCK} / \texttt{upsilon\_shock})}
+\label{sec:l2-wave-f-upsilon}
+
+Le Scénario~Upsilon met à l'épreuve la survie fédérée lorsque les chaînes d'approvisionnement externes de Couche~7 ou les réseaux électriques publics s'effondrent lors d'un blizzard, d'un feu de forêt, d'une inondation portuaire (\textbf{\textit{Harborline}}) ou d'une catastrophe majeure --- ancré au Québec dans la \textbf{mémoire collective du Grand Verglas de janvier 1998} (pannes prolongées du réseau d'\texttt{Hydro-Québec} sous $-25\,^\circ\mathrm{C}$)~:
+\begin{itemize}
+    \item \textbf{Îlotage sous-cyclique IEEE~1547 / CSA~C22.2 ($< 16\,\mathrm{ms}$) et temps mort \texttt{RT-TECH-05}~:} Les moniteurs de raccordement réseau \texttt{STM32H743} de palier~1 échantillonnent la tension CA d'\texttt{Hydro-Québec} ($120\mathrm{V}/240\mathrm{V}\;60\,\mathrm{Hz}$), l'angle de phase et la fréquence en millihertz ($\mathtt{grid\_freq\_mhz}$). À l'instant où $|f - 60\,000\,\mathrm{mHz}| > 500\,\mathrm{mHz}$ ou lorsque la tension s'écarte des bornes \texttt{IEEE~1547} / \texttt{CSA~C22.2 No.~107.1} / \texttt{CCQ Chapitre~V}, le commutateur statique de transfert automatique îlotte le micro-réseau en $< 16\,\mathrm{ms}$ en imposant un temps mort à ouverture avant fermeture de $2$ à $4\,\mathrm{ms}$ (\texttt{RT-TECH-05}) à l'intérieur du cycle d'îlotage $< 16\,\mathrm{ms}$ (tandis que les contacteurs électromécaniques de secours maintiennent $\tau_{\mathrm{dwell\_ms}} \ge 50\,\mathrm{ms}$).
+    \item \textbf{Délestage constitutionnel à 5 paliers et enveloppes \texttt{BIOME-01..12}~:} Des relais statiques à passage par zéro (\texttt{SSR}) commutant à $V_{\mathrm{CA}} = 0\,\mathrm{mV}$ délestent les départs de palier~5 (Fonderie), de palier~4 (CNC d'atelier) et de palier~3 (Charges discrétionnaires) sans pointes inductives EMI, préservant $100\,\%$ de continuité d'alimentation pour les paliers~1--2 vitaux, les quais \textit{Harborline}, la chaîne du froid clinique (\texttt{Chi}), la halte-garderie (\texttt{Delta}), le sanctuaire des aînés (\texttt{Phi}) et les bases du \textit{Garde-Manger} à travers les $12/12$ biomes \texttt{BIOME-01..12} ($213\,150\text{--}333\,150\,\mathrm{mK}$, batteries Sodium-ion certifiées jusqu'à $-25\,^\circ\mathrm{C}$).
+\end{itemize}
+
+% ==========================================================================
+\section{Scénario Phi~:~Sanctuaire des aînés, voix $B=1$ et cinématique mmWave \texttt{60\,GHz} \textit{opt-in} (\texttt{SCN-PHI-ELDER} / \texttt{phi\_elder})}
+\label{sec:l2-wave-f-phi}
+
+Le Scénario~Phi ($N_s = 6 \to 30$ gardiens de soins aux aînés et résidents seniors, articulé avec le \textbf{Mandat de protection [\texttt{art. 2166 C.c.Q.}]} et les \textbf{Directives médicales anticipées [\texttt{RLRQ, c. S-32.0001}]}) est la pierre angulaire humaine du \textbf{Socle civique universel non décroissant ($B = 1 \equiv 10\,000\,\mathrm{bp}$)} (\texttt{CCI-2}, \texttt{D3})~:~lorsqu'une personne aînée se retire des travaux physiques d'atelier ou de jardin ($\dot{r}_i(\tau) \to 0 \implies R_i(t) \to 0$), son poids de vote constitutionnel au sein de son ménage, de son immeuble (\texttt{Zêta}) et de son nœud sanctuaire des aînés ne descend jamais sous $V_i(t) = B = 1$.
+
+En Couche~2 (\texttt{v3.6}), le Scénario~Phi remplace toute surveillance continue par une sécurité ambiante rigoureuse~:
+\begin{itemize}
+    \item \textbf{Interdiction de la télémétrie biométrique continue (\texttt{INV\_ANTI\_PANOPTICON})~:} La surveillance radar biométrique continue des signes vitaux de citoyens endormis (fréquence respiratoire ou cardiaque) est \textbf{strictement interdite} en dehors des soins aigus explicites (\texttt{Scénario Chi}). Aucune caméra optique, aucun microphone d'ambiance et aucun capteur porté sur le corps ne peuvent être exigés dans les suites sanctuaires.
+    \item \textbf{Cinématique mmWave \texttt{60\,GHz} à consentement explicite (\textit{opt-in}, $< 1\,000\,\mathrm{ms}$) et sécurité ambiante~:} Lorsqu'une personne résidente active volontairement la détection de chute dans sa salle de bain ou son corridor par commutateur matériel dédié (\textit{opt-in}), un capteur radar cinématique \texttt{60\,GHz} détecte uniquement les vecteurs géométriques rapides de chute ou d'immobilité prolongée sur une fenêtre glissante effacée en matériel en $< 1\,000\,\mathrm{ms}$, sans enregistrer ni nuage de points ni signes vitaux. Ce dispositif complète le bouclier de silence priorité~\texttt{950} ($\le 4\,000\,\mathrm{cB}$), le plancher radiant ($\ge 295\,150\,\mathrm{mK}$), le suivi TTL dans \textit{Le Garde-Manger}, les coupures de cuisson à sec par induction (\texttt{INV\_VESSEL\_BOIL\_DRY\_CUTOFF}), les tirettes d'appel physiques et la chaîne \textbf{\textit{Wellcraft}} $\to$ \textbf{\textit{Inner Eye}} en $R_0$.
+\end{itemize}

@@ -84,6 +84,25 @@ Dans les chaudrons collectifs de soupe aux pois jaunes québécoise (\texttt{cul
     \item \textbf{Biogaz et qualité de l'air intérieur par infrarouge non dispersif NDIR (\texttt{ppm})~:} Dans les digesteurs anaérobies (\texttt{Scénario Mu}) et les tiers-lieux de travail partagé (\texttt{Scénario Épsilon}), la concentration gazeuse $c_{\mathrm{ppm}}$ ($\mathrm{CO_2}$ à $\lambda = 4{,}26\,\mu\mathrm{m}$, $\mathrm{CH_4}$ à $\lambda = 3{,}31\,\mu\mathrm{m}$) est tirée de la loi d'absorption optique de Beer--Lambert $I = I_0 e^{-\varepsilon c l}$ \parencite{hodgkinson2013non}, isolant totalement les fenêtres optiques du sulfure d'hydrogène $\mathrm{H_2S}$ corrosif.
 \end{itemize}
 
+\subsection{Registres d'essais en virgule fixe de \textit{Chembench} et \textit{Materia Medica} (\texttt{mEU/mL}, \texttt{bp}, \texttt{ug})}
+\label{sec:l2-chembench-materia-assays}
+
+La Version~3.6 soumet l'apothicairerie clinique et les réactifs industriels à la même discipline SI zéro-flottant via \texttt{shacl\_chi\_iota\_chembench\_v36} (\texttt{CHEM-0..3}) et \texttt{shacl\_chi\_materia\_medica\_v36} (\texttt{MED-0..3})~:
+\begin{itemize}
+    \item \textbf{Pureté d'essai clinique et plafond de pyrogènes~:} Spectrophotomètres CLHP/CG-SM et lecteurs cinétiques LAL rapportent la pureté de lot en points de base ($\mathtt{hplcGcMsPurityMinBp} \ge 9\,950$, soit $99{,}50\,\%$) et la concentration en endotoxines bactériennes en \textbf{milli-unités d'endotoxine par millilitre} ($\mathtt{endotoxinMaxMeuPerMl} \le 500\,\mathrm{mEU/mL}$).
+    \item \textbf{Récupération de solvants en boucle fermée et dérive de métrologie~:} Les bancs analytiques valident $\ge 3$ étalons répliqués (\texttt{Iota}, $\mathtt{metrologyDriftMaxBp} \le 50$), mesurent $\mathtt{solventClosedLoopRecoveryMinBp} \ge 9\,000$ et imposent un rejet nul ($\mathtt{untreatedChemicalEffluentUg} == 0$, $\mathtt{heavyMetalAndAzoDyeMg} == 0$).
+\end{itemize}
+
+\subsection{Enveloppes adaptatives de détection dans les douze biomes (\texttt{BIOME-01}--\texttt{BIOME-12})}
+\label{sec:l2-twelve-biome-envelopes}
+
+Sous \texttt{shacl\_biome\_adaptation\_v50}, chaque nœud étalonne ses seuils d'alarme en entiers SI sur le profil signé des 12 biomes (\texttt{BIOME-01} à \texttt{BIOME-12})~:
+\begin{itemize}
+    \item \textbf{Plages thermiques et humidité~:} Les bornes ambiantes couvrent $\mathtt{ambientDesignTempMinMk} \in [213\,150, 305\,150]\,\mathrm{mK}$ à $\mathtt{ambientDesignTempMaxMk} \in [280\,150, 333\,150]\,\mathrm{mK}$, incluant le fonctionnement hivernal $\mathrm{Na}$-ion à $248\,150\,\mathrm{mK}$ ($-25\,^\circ\mathrm{C}$) et l'indice IP65 / stress thermique WBGT en zones arides ou tropicales.
+    \item \textbf{Élévation structurale, acoustique et plancher hydrique~:} Les profils paramètrent la surélévation sur pieux ou pergélisol ($\mathtt{permafrostOrFloodPulseElevationMm} \in [0, 20\,000]\,\mathrm{mm}$), la charge de dalle ($\ge 150\,000\,000\,\mathrm{mg/m^2}$), les plafonds acoustiques jour/nuit ($300\text{--}920\,\mathrm{cB}$ / $250\text{--}500\,\mathrm{cB}$) et l'autonomie en eau ($20\,000\text{--}150\,000\,\mathrm{mL/personne/jour}$).
+    \item \textbf{Mode constitutionnel de zone souveraine (\texttt{BIOME-12})~:} Alors que \texttt{BIOME-01} à \texttt{BIOME-11} utilisent \texttt{STANDARD\_NODE\_VI\_1\_PLUS\_R}, \texttt{BIOME-12} (Zones ancestrales et autochtones souveraines) impose \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} avec zéro sortie externe par défaut.
+\end{itemize}
+
 \section{Loi d'Ashby et pipeline d'atténuation de la variété afférente en cinq étapes}
 \label{sec:l2-variety-attenuation}
 

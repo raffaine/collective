@@ -29,7 +29,7 @@ Publiée sous forme de lots JSON-LD et KiCad/STEP adressés par le contenu au se
 
 \begin{table}[htbp]
 \centering
-\caption{Archétypes canoniques de trousses de rétrofit hybrides «~Droit de réparer~» de Stade~II à travers les Vagues~A--F.}
+\caption{Archétypes canoniques de trousses de rétrofit hybrides «~Droit de réparer~» de Stade~II à travers les Ondes~A--G.}
 \label{tab:l2-retrofit-kit-archetypes}
 \footnotesize
 \begin{tabular}{@{}p{2.6cm}p{2.7cm}p{4.3cm}p{4.1cm}@{}}
@@ -47,12 +47,12 @@ Publiée sous forme de lots JSON-LD et KiCad/STEP adressés par le contenu au se
 \end{tabular}
 \end{table}
 
-\subsection{Élimination de la taxe de la cale parasitaire et réduction de l'incertitude diagnostique}
+\subsection{Élimination de la consommation continue de tare et réduction de l'incertitude diagnostique}
 
 Dès l'instant où un appareil de Stade~I est mis à niveau avec une trousse de rétrofit hybride de Stade~II et réussit sa séquence de vérification matériel-dans-la-boucle (HIL), son profil de registres en Couche~2 bénéficie de quatre améliorations physiques mesurables~:
 \begin{enumerate}
     \item \textbf{Promotion de provenance (\texttt{0x04} $\to$ \texttt{0x08})~:} \texttt{col-telemetryd} met à jour l'octet de qualité de l'appareil depuis \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} vers \texttt{QUALITY\_RETROFIT\_HYBRID = 0x08} (\texttt{HardwareFleetTier::kRightToRepairHybrid}).
-    \item \textbf{Élimination de la puissance de cale parasitaire ($\mathtt{parasitic\_shim\_overhead\_mw} \to 0$)~:} Comme le transformateur d'affichage propriétaire toujours sous tension, la radio Wi-Fi du vendeur et le mandataire externe d'émulation nuage sont physiquement retirés, la puissance de veille au repos chute de $45\,000\,\mathrm{mW}$ à $< 1\,200\,\mathrm{mW}$ (ou $10\,\mu\mathrm{A}$ en veille profonde sous Zephyr).
+    \item \textbf{Élimination de la consommation continue de tare ($\mathtt{shim\_tare\_overhead\_mw} \to 0$)~:} Comme le transformateur d'affichage propriétaire toujours sous tension, la radio Wi-Fi du vendeur et le mandataire externe d'émulation nuage sont physiquement retirés, la puissance de veille au repos chute de $45\,000\,\mathrm{mW}$ à $< 1\,200\,\mathrm{mW}$ (ou $10\,\mu\mathrm{A}$ en veille profonde sous Zephyr).
     \item \textbf{Transduction interne directe ($\pm 1\,500\,\mathrm{bp} \to \pm 350\,\mathrm{bp}$)~:} Parce que la sonde RTD PT100 à 4 fils ou le thermocouple se trouve désormais au centre géométrique de la chambre du four ou du plénum de la chambre froide plutôt que collé sur la tôle extérieure, le retard de diffusion thermique de $4\,\text{minutes}$ ($\tau_{\mathrm{lag}}$ dans l'équation~\eqref{eq:l2-shim-thermal-lag}) disparaît. L'incertitude diagnostique se resserre de $\pm 1\,500\,\mathrm{bp}$ ($\pm 15{,}0\,\%$) à $\pm 350\,\mathrm{bp}$ ($\pm 3{,}5\,\%$).
     \item \textbf{Réduction par 7 des blocages secs imprévus en plein lot~:} Comme le contrôleur ouvert surveille directement la résistance de l'élément chauffant $R_{\mathrm{coil}}(t) = V_{\mathrm{bus}}(t)/I_{\mathrm{shunt}}(t)$ et le courant de phase du moteur, les résidus d'innovation de Kalman interceptent les relais en voie de dégradation avant toute panne en plein lot, abaissant $\mathtt{unscheduled\_fault\_prob\_bp}$ de $350\,\mathrm{bp}$ ($3{,}50\,\%$) à $45\,\mathrm{bp}$ ($0{,}45\,\%$).
 \end{enumerate}
@@ -73,7 +73,7 @@ Tel qu'établi dans la Partie~III (\S3.3) du Guide du Conseil (\texttt{CCI-2}), 
 Concrètement, durant l'étape finale du flux de travail de rétrofit en Couche~4 (\texttt{wf.alpha.right\_to\_repair\_retrofit}), \texttt{col-telemetryd} exécute une \textbf{poignée de main automatisée de rodage matériel-dans-la-boucle (HIL) de 300 secondes}~:
 \begin{enumerate}
     \item Le nouveau contrôleur ouvert de Niveau~2 signe un défi d'identité cryptographique au moyen de son élément sécurisé embarqué \texttt{ATECC608A} ($sk_{\mathrm{hw}}$).
-    \item \texttt{col-actuated} balaye l'actionneur rétrofité à travers trois points de consigne d'étalonnage pendant que \texttt{col-sensord} vérifie que la réponse du transducteur interne suit le modèle physique de l'installation à l'intérieur de la borne d'incertitude de Stade~II ($\le 350\,\mathrm{bp}$) et que le tirage parasite en veille est passé sous le seuil de Stade~II.
+    \item \texttt{col-actuated} balaye l'actionneur rétrofité à travers trois points de consigne d'étalonnage pendant que \texttt{col-sensord} vérifie que la réponse du transducteur interne suit le modèle physique de l'installation à l'intérieur de la borne d'incertitude de Stade~II ($\le 350\,\mathrm{bp}$) et que la consommation continue de tare est passée sous le seuil de Stade~II.
     \item Une fois le rodage réussi, \texttt{col-telemetryd} émet une trame signée \texttt{RetrofitBurnInAttestationV50} sur \path{/run/collective/ipc/l2_l3.sock} vers \texttt{col-storaged}, qui inscrit l'enregistrement \texttt{ProofOfStewardshipRetrofitRecordV50} (Listing~\ref{lst:l2-stage2-retrofit-record}).
 \end{enumerate}
 
@@ -109,7 +109,7 @@ struct RetrofitBurnInAttestationV50 {
     std::array<uint8_t, 32> kit_blueprint_cid;     // CID adressé par le contenu de la trousse KiCad/Zephyr
     std::array<uint8_t, 32> tool_did_hash;         // Identité de l'appareil physique mis à niveau
     uint64_t burn_in_duration_ms{300'000};         // Vérification HIL en boucle fermée de 300 secondes
-    int64_t  pre_shim_overhead_mw{45'000};         // Tirage de la cale parasitaire de Stade I (45,0 W)
+    int64_t  pre_shim_overhead_mw{45'000};         // Consommation continue de tare de la cale Stade I (45,0 W)
     int64_t  post_idle_power_mw{850};              // Tirage au repos sous Zephyr au Stade II (0,85 W)
     uint16_t pre_uncertainty_bp{1'500};            // Stade I +/- 15,00 %
     uint16_t post_uncertainty_bp{350};             // Stade II +/- 3,50 %
@@ -144,3 +144,13 @@ struct ProofOfStewardshipRetrofitRecordV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{Bancs circulaires d'électronique, de puissance et de batteries (\texttt{v3.6})}
+\label{sec:l2-circuit-power-cell-benches}
+
+La Version~3.6 étend l'instrumentation circulaire de Stade~II à trois bancs de réfection validés par SHACL sous le \texttt{Scénario Alpha}~:
+\begin{itemize}
+    \item \textbf{\textit{Circuitbench} (\texttt{shacl\_alpha\_circuitbench\_v36})~:} La gravure et la récupération de circuits imprimés privilégient le fraisage CNC sans produits chimiques ($\mathtt{tier1ChemicalFreeCncMillingDefault} = \mathrm{true}$, $\mathtt{heavyMetalEffluentUg} == 0$), imposent des pistes réparables à la main ($\ge 200\,\mu\mathrm{m}$), proscrivent les cartes coulées ou verrouillées DRM, exigent $\ge 7\,000\,\mathrm{bp}$ de récupération et une soudure sans plomb ($\le 1\,000\,\mathrm{ppm}$ Pb), surveillent les hottes ($\mathrm{PM}_{2{,}5} \le 15\,\mu\mathrm{g/m^3}$), normalisent des modules de calcul sur support ($\ge 20\,\text{ans}$, revêtement IP65 rigoureux) et imposent le dépistage \texttt{Rho} d'implants matériels.
+    \item \textbf{\textit{Powerbench} (\texttt{shacl\_alpha\_powerbench\_v36})~:} Les bancs de rebobinage exigent du cuivre recyclé ($\ge 7\,000\,\mathrm{bp}$), proscrivent huiles diélectriques toxiques et bobines moulées non réparables, vérifient la résistance d'isolement $\ge 100\,\mathrm{M}\Omega$ (\texttt{Iota}) et les fumées $\le 15\,\mu\mathrm{g/m^3}$, imposent un cadenassage à deux Gardien(ne)s en haute tension et couplent l'isolement de barre omnibus au déclenchement mécanique du \textbf{Levier Rouge} ($1\text{--}4\,\mathrm{ms}$, $\mathtt{zeroSoftwareInTripPathVerified} = \mathrm{true}$).
+    \item \textbf{\textit{Cellbench} (\texttt{shacl\_alpha\_cellbench\_v36})~:} Le classement de batteries $\mathrm{LiFePO_4}$/$\mathrm{Na}$-ion de seconde vie ($\mathrm{SoH} \ge 8\,000\,\mathrm{bp}$ traction / $\ge 6\,500\,\mathrm{bp}$ stationnaire) borne la dispersion de résistance interne série à $\le 500\,\mathrm{bp}$, bannit les blocs collés et les cellules NMC en résidentiel $R_0$/$R_1$, exige des barrières céramiques Modalité~6, déclenche la coupure thermique dure entre $313\,150$ et $328\,150\,\mathrm{mK}$ ($40\text{--}55\,^\circ\mathrm{C}$), plafonne les poussières de démontage à $\le 15\,\mu\mathrm{g/m^3}$ $\mathrm{PM}_{2{,}5}$ et maintient zéro gramme à l'enfouissement.
+\end{itemize}

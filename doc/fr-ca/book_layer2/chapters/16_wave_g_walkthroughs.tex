@@ -1,0 +1,99 @@
+\chapter{Parcours de l'Onde G~:~Justice transformatrice, immunité adversariale et découplage terminal (\texttt{Psi}, \texttt{Rho}, \texttt{Omega})}
+\label{ch:wave-g-walkthroughs}
+
+\epigraph{Une technologie n'est souveraine que le jour où l'on peut tenter de corrompre ses capteurs, de fracturer son boîtier et de capturer son vote par maintenance dormante sans jamais lui faire trahir un secret clinique ni un bail de voisinage --- et où ses 12 biomes se passent enfin du nuage commercial.}{--- Commentaire architectural sur l'Onde~G, Synthèse du Conseil de l'Horizon \texttt{v3.6}}
+
+\section{Vue d'ensemble de l'Onde G (Stade 3~:~Justice, défense adversariale et découplage terminal)}
+\label{sec:l2-wave-g-overview}
+
+L'\textbf{Onde~G} couronne la matrice des 25 scénarios souverains en regroupant les trois fonctions terminales d'arbitrage, de défense immunitaire et de fermeture biorégionale~: \texttt{psi\_mediation}, \texttt{rho\_adversarial} et \texttt{omega\_decoupling}. Le tableau~\ref{tab:l2-wave-g-matrix} synthétise leurs spécifications \texttt{v3.6}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matrice de liaison architecturale de Couche~2 du Conseil de l'Horizon \texttt{v3.6} pour l'Onde~G (Stade~3).}
+\label{tab:l2-wave-g-matrix}
+\footnotesize
+\begin{tabular}{@{}p{2.4cm}p{1.9cm}p{2.8cm}p{3.1cm}p{3.5cm}@{}}
+\toprule
+\textbf{ID \& Slug du scénario} & \textbf{Régime de nœud ($N_s$)} & \textbf{Lentille primaire de Couche~6} & \textbf{Bail de frontière enveloppante (\texttt{cB}, \texttt{mW}, \texttt{mK}, \texttt{ug})} & \textbf{Réflexe L2, vérification \& fermeture \texttt{v3.6}} \\
+\midrule
+\textbf{\texttt{SCN-PSI-MEDIATION}} (\texttt{psi\_mediation}) & $N_s = 3 \to 25$ gardiens de justice & \textit{Peaceway} + \textit{Lentille Hyperviseur enveloppant} & Enveloppe communs de médiation PRD/Équijustice~:~$\le 4\,800\,\mathrm{cB}$ & Tampons circulaires L2 signés alimentant la \textbf{compilation de précédents par diff sémantique voie lente}. \\
+\addlinespace[2pt]
+\textbf{\texttt{SCN-RHO-ADVERSARIAL}} (\texttt{rho\_adversarial}) & Tests équipe rouge (\texttt{col-adversaryd}) & \textit{Studio Forge} + \textit{Tableau anomalies} & Enveloppe de quarantaine durcie (isolation matérielle par interverrouillage) & Effacement \texttt{NVRAM} $5\,\mathrm{ms}$~; vérification thermodynamique croisée~; \texttt{24/24} Red-Team (\texttt{8\,831}/\texttt{1\,169\,bp}) \& \texttt{98/98} tests. \\
+\addlinespace[2pt]
+\textbf{\texttt{SCN-OMEGA-DECOUPLING}} (\texttt{omega\_decoupling}) & Fédération multi-échelle complète ($N=1..N\gg 2$) & \texttt{17+ Lentilles} (\texttt{20} SHACL \texttt{@vocab: null}) sur \texttt{col-commonsd} & Hyperviseur enveloppant fractal 3~paliers (\textit{Pièce $\to$ Rue $\to$ Bassin versant}) & \textbf{Fermeture \textit{Lithos} \texttt{SIL-0}--\texttt{SIL-3}}, \texttt{12/12} biomes (\texttt{BIOME-12} FPIC sans sortie), séparation \texttt{L1 + SimL2}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ==========================================================================
+\section{Scénario Psi~:~Justice transformatrice, lentille \textit{Peaceway} et précédent en voie lente (\texttt{SCN-PSI-MEDIATION} / \texttt{psi\_mediation})}
+\label{sec:l2-wave-g-psi}
+
+Le Scénario~Psi ($N_s = 3 \to 25$ gardiens de médiation et de jurisprudence) opère à l'intérieur de l'Enveloppe des communs de médiation ($\le 4\,800\,\mathrm{cB}$) et sert de moteur institutionnel à la \textbf{Jurisprudence en voie lente (\texttt{D6})} à travers la lentille dédiée \textbf{\textit{Peaceway}}, ancrée au Québec dans les \textbf{Modes privés de prévention et de règlement des différends (\texttt{PRD}, \texttt{art. 1--7} et \texttt{Livre VII, art. 605--655 C.p.c.})} et le modèle d'\textit{\textbf{Équijustice}} (avec contournement strict en $< 500\,\mathrm{ms}$ sans médiation en cas de violence ou d'atteinte à l'intégrité, protégé par la résiliation immédiate de bail prévue à l'\texttt{art. 1974.1 C.c.Q.})~:
+\begin{itemize}
+    \item \textbf{Preuves matérielles objectives et non panoptiques de différends~:} Lorsque des nœuds enfants colocalisés subissent des frictions récurrentes sur des frontières physiques partagées --- par exemple des pointes de bruit contestées en soirée (\texttt{cB}), des dépassements de puissance sur un four partagé (\texttt{mW}) ou une usure au retour de la réserve d'outils (\texttt{wear\_index\_bp}) ---, la Couche~2 fournit dans \textit{Peaceway} des traces de frontière physiques signées cryptographiquement et attestées par \texttt{ATECC608A} (\texttt{EnvelopingPartitionTelemetryFrameV50}) ne contenant ni enregistrement audio ni surveillance personnelle (\texttt{Loi 25}).
+    \item \textbf{Compilation des diffs sémantiques ratifiés jusque dans les comparateurs matériels~:} Dès que les parties ratifient une résolution par diff sémantique en voie lente sous $V_i(t) = 1 + R_i(t)$ dans leur lentille de Couche~6, \texttt{col-commonsd} compile les nouveaux seuils de garde entiers directement à travers \texttt{col-kmsd} et \texttt{col-execd} jusque dans les registres comparateurs matériels de \texttt{col-actuated}, éliminant durablement la source du conflit interpersonnel.
+\end{itemize}
+
+% ==========================================================================
+\section{Scénario Rho~:~Immunité adversariale, effacement NVRAM en $5\,\mathrm{ms}$ et vérification thermodynamique croisée (\texttt{SCN-RHO-ADVERSARIAL} / \texttt{rho\_adversarial})}
+\label{sec:l2-wave-g-rho}
+
+Le Scénario~Rho valide l'immunité de l'établissement contre l'effraction physique, l'usurpation d'oracle, la capture de gouvernance et les assignations intrusives (en appui à la \textbf{\texttt{Loi 25}} [\texttt{RLRQ, c. P-39.1}], à l'\texttt{art. 5} de la \textit{Charte québécoise} et à la \textbf{\texttt{Loi 101 / Loi 96}}) sous contrainte continue d'équipe rouge exercée par \texttt{col-adversaryd} (Partie~V, \S5.11.2)~:
+\begin{enumerate}
+    \item \textbf{Mise à zéro \texttt{NVRAM} en $5\,\mathrm{ms}$ et vérification thermodynamique croisée (\texttt{v3.6})~:} L'ouverture d'un boîtier de terrain déclenche le micro-interrupteur normalement fermé du châssis, court-circuitant l'alimentation de sauvegarde par supercondensateur pour effacer intégralement les clés cryptographiques en \texttt{NVRAM} sur batterie en $\le 5\,\mathrm{ms}$ (en plus de l'effacement instantané de la SRAM du Domaine~0). Simultanément, toute tentative d'injection de bruit analogique ou d'usurpation d'un shunt solaire enfreint le seuil d'innovation normalisé de Mahalanobis ($\mathcal{M}_i(t)$ dans l'équation~\eqref{eq:l2-mahalanobis-anomaly}) et échoue à la \textbf{vérification thermodynamique croisée} (qui compare le débit d'eau ultrasonique aux microjoules du moteur de pompe et le flux thermique au bilan enthalpique voisin), mettant immédiatement en quarantaine le canal de capteur compromis.
+    \item \textbf{Campagnes \texttt{98/98} d'intégration et \texttt{24/24} Red-Team avec budget de vote inverse (\texttt{v3.6})~:} La batterie de validation \texttt{v3.6} enchaîne $98/98$ tests d'intégration déterministes zéro-flottant et $24/24$ scénarios d'attaque Red-Team de \texttt{col-adversaryd}, démontrant la résilience des nœuds sous un budget de vote inverse de $8\,831\,\mathrm{bp}$ contre $1\,169\,\mathrm{bp}$ avec un plancher anti-capture garanti $\ge 500\,\mathrm{bp}$, tout en incluant les trois portes canoniques formalisées au Listage~\ref{lst:l2-rho-chaos-suites}.
+\end{enumerate}
+
+\begin{lstlisting}[language=C++,caption={Suites déterministes de vérification du chaos du Conseil de l'Horizon \texttt{v3.6} pour le Scénario~Rho (\texttt{col-adversaryd} $\leftrightarrow$ \texttt{col-telemetryd} / \texttt{col-kmsd}).},label={lst:l2-rho-chaos-suites}]
+#pragma once
+#include <cstdint>
+
+namespace collective::layer2::chaos {
+
+struct ChaosVerificationReportV50 {
+    bool dormant_node_hijack_blocked{false};      // Test 1: B=10 000 bp bloque la capture par mainteneur unique
+    bool fast_path_wetvac_preempted_studio{false};// Test 2: Bris de conduite L2 outrepasse bail silence 4 200 cB
+    bool stage1_blind_fault_contained{false};     // Test 3: Defaut aveugle Stade I 0x04 declenche recuperation L4
+};
+
+[[nodiscard]] constexpr ChaosVerificationReportV50 RunHorizonV36ChaosSuite(
+    int64_t dormant_member_count_ns,              // ex., N_s = 50 membres avec R_j(t) -> 0
+    int64_t attacker_patch_delta_r_bp,            // ex., Delta R_attacker = 5 000 bp (0,50 R)
+    int32_t burst_pipe_moisture_ml,               // ex., 250 mL (>= seuil de 100 mL)
+    int32_t burst_pipe_flow_delta_ml_s,           // ex., 85 mL/s (>= seuil de 50 mL/s)
+    uint8_t stage1_shim_quality_flag,             // 0x04 = QUALITY_SCAVENGED_L7_SHIM
+    uint16_t pio_7seg_fault_code) noexcept {      // ex., 0xE04 panne en plein lot
+    ChaosVerificationReportV50 rep{};
+
+    // 1. Verification anti-capture en noeud dormant: V_i(t) = 10 000 + R_{i,bp}(t)
+    const int64_t total_node_weight_bp = (dormant_member_count_ns * 10'000LL) + attacker_patch_delta_r_bp;
+    const int64_t attacker_weight_bp   = 10'000LL + attacker_patch_delta_r_bp;
+    // La part de l'attaquant doit rester strictement sous 50% (5 000 bp) lorsque N_s > R_attacker + 2
+    rep.dormant_node_hijack_blocked =
+        (total_node_weight_bp > 0) && ((attacker_weight_bp * 10'000LL) / total_node_weight_bp < 5'000LL);
+
+    // 2. Preemption voie rapide aspirateur eau/poussiere sur bail silence Studio
+    rep.fast_path_wetvac_preempted_studio =
+        (burst_pipe_moisture_ml >= 100) && (burst_pipe_flow_delta_ml_s >= 50);
+
+    // 3. Confinement defaut aveugle en plein lot sur appareil Couche 7 recupere Stade I
+    rep.stage1_blind_fault_contained =
+        (stage1_shim_quality_flag == 0x04) && (pio_7seg_fault_code != 0);
+
+    return rep;
+}
+
+} // namespace collective::layer2::chaos
+\end{lstlisting}
+
+% ==========================================================================
+\section{Scénario Omega~:~Découplage terminal, \texttt{17+ Lentilles}, \texttt{12/12 Biomes} et fermeture \textit{Lithos} (\texttt{SCN-OMEGA-DECOUPLING} / \texttt{omega\_decoupling})}
+\label{sec:l2-wave-g-omega}
+
+Le Scénario~Omega représente l'horizon mûr de \textbf{La Pile Souveraine} en version \texttt{v3.6} à l'échelle d'une fédération biorégionale polycentrique dans le Bassin du Saint-Laurent et à travers l'ensemble des $12/12$ biomes ($N=1 \leftrightarrow N=2 \leftrightarrow N \gg 2$)~:
+\begin{enumerate}
+    \item \textbf{Hyperviseur de nœud enveloppant fractal à trois paliers et \texttt{BIOME-12} sans sortie~:} Chaque enveloppe de pièce ou d'immeuble (\texttt{Zêta}/\texttt{Épsilon}), enveloppe de rue, de ruelle ou de micro-réseau (\texttt{Bêta}/\texttt{Upsilon}) et enveloppe de bassin versant biorégional (\texttt{Êta}/\texttt{Mu}) arbitre des baux de frontière physiques aveugles au domaine (\texttt{cB}, \texttt{mW}, \texttt{uJ}, \texttt{mK}, \texttt{ug}, \texttt{mm}, \texttt{mL/s}) sur \texttt{col-telemetryd} et \texttt{col-meshd} (fibre optique OS2, Wi-Fi HaLow et maillage LoRa $\mathrm{SF7}\text{--}\mathrm{SF12}$ à $915\,\mathrm{MHz}$ sous régime sans licence \texttt{ISDE Canada} et appairage \texttt{QIX}) à travers les $12/12$ biomes \texttt{BIOME-01..12}. Sur les territoires \texttt{BIOME-12}, l'anneau réticulaire applique le verrouillage sans sortie \texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY} garantissant qu'aucune donnée écologique ou culturelle ne franchit $R_0$ sans consentement explicite signé.
+    \item \textbf{Fermeture complète à \texttt{17+ Lentilles}, \texttt{20} formes \texttt{SHACL}, \textit{Lithos} \texttt{SIL-0}--\texttt{SIL-3} et \texttt{L1 + SimL2}~:} À travers l'ensemble des \texttt{17+ Lentilles} de Couche~6 validées par \texttt{20} formes \texttt{SHACL} en monde fermé (\texttt{@vocab: null}) sur \texttt{col-commonsd} et strictement séparées du bac à sable \texttt{SimL2} (\path{engine/l2_sim/} sous \texttt{L1 + SimL2}), le parc matériel migre des cales externes non invasives de Stade~I (\texttt{0x04}) et des rétrofits hybrides de Stade~II (\texttt{0x08}) vers les \textbf{Jumeaux natifs à spécifications ouvertes de Stade~III (\texttt{0x02})} et le silicium émancipé \textbf{\textit{Lithos} (\texttt{SIL-0}--\texttt{SIL-3})}. Les pièces de rechange sont coulées et usinées localement selon des tolérances modulaires \texttt{M6}/\texttt{M8}, Gastronorm et ISO~; le tribut monétaire vers la Couche~7 tend vers zéro~; la carapace juridique se dissout proprement par la \textbf{liquidation volontaire de la coopérative (\texttt{art. 181 de la Loi sur les coopératives})} auprès du \textit{Registraire des entreprises du Québec (\texttt{REQ})} tandis qu'une \textbf{Fiducie d'utilité sociale perpétuelle dotée (\texttt{art. 1270 C.c.Q.})} couvre les taxes municipales (Ville de Montréal) et scolaires résiduelles~; enfin, la télémétrie prédictive à horizon de 40~heures transforme la maintenance en remplacements planifiés calmes de cinq minutes (\textit{Libération Zéro-Stat}).
+\end{enumerate}

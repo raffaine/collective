@@ -1,4 +1,4 @@
-\chapter{Réalité matérielle du Stade~I : cales parasitaires de Couche~2 sur appareils de Couche~7 récupérés}
+\chapter{Réalité matérielle du Stade~I : cales externes non invasives de Couche~2 sur appareils de Couche~7 récupérés}
 \label{ch:stage1-scavenged-shims}
 
 \epigraph{Lorsqu'un outil dépasse un certain seuil de complexité et d'enclosure propriétaire, il cesse d'être un instrument de liberté humaine pour devenir un moteur de dépendance obligatoire.}{--- d'après \textcite{illich1973}}
@@ -8,7 +8,7 @@
 
 Une erreur persistante en ingénierie des systèmes utopiques consiste à supposer qu'une nouvelle communauté démarre dans une salle blanche de science-fiction peuplée dès le Jour~0 de silicium ouvert sur mesure, de machinerie modulaire coulée avec précision et de capteurs natifs sur bus de terrain. Dans la réalité physique---et à l'intérieur du banc d'essai de simulation Oasis (\texttt{Scénario Tau : Genèse} sur le Lot~402 d'une ruelle verte de Rosemont--La Petite-Patrie ou de Pointe-Saint-Charles à Montréal)---les communautés s'amorcent à partir des décombres et des surplus de la Couche~7.
 
-Lorsqu'un n\oe{}ud de genèse de Stade~1A démarre avec sa réserve initiale de $20\,000\,\$$~CAD ($\Phi_0 = 2\,000\,000\,\text{\texttt{cents}}$), les Gardiens et Gardiennes ne dépensent pas $18\,000\,\$$~CAD pour commander un autoclave industriel sur mesure ou un foyer à induction ouvert taillé sur spécification. Ils achètent des réfrigérateurs commerciaux d'occasion sur \textit{Kijiji} ou \textit{Marketplace Montréal}, récupèrent des fours à sole triphasés de boulangerie provenant de restaurants fermés (raccordés au réseau d'\textit{Hydro-Québec} à $120\,\mathrm{V}/240\,\mathrm{V}$ ou $600\,\mathrm{V}$ à $60\,\mathrm{Hz}$ avant conversion vers le bus interne $48\,\mathrm{V}$~CC TBTS), ramassent des laveuses résidentielles usagées, réaffectent des vélos-cargos électriques à bus CAN verrouillé conçus pour affronter nos hivers montréalais et héritent de fraiseuses CNC de bureau ou d'imprimantes 3D dont les cartes électroniques sont noyées dans une résine époxy noire et verrouillées par la gestion des droits numériques du fabricant (\texttt{DRM}).
+Lorsqu'un n\oe{}ud de genèse de Stade~1A démarre avec sa réserve initiale de $20\,000\,\$$~CAD ($\Phi_0 = 2\,000\,000\,\text{\texttt{cents}}$), les Gardiens et Gardiennes s'appuient sur la \textbf{Trousse d'amorçage sans terre pour 5 amis} ($< 500\,\$$ au total, consommation soutenue $\le 12\,\mathrm{W}$ sur contrôleur \texttt{N100}/\texttt{ESP32-S3}/\texttt{RP2040}), n'épuisent pas $18\,000\,\$$~CAD pour un autoclave sur mesure, achètent des réfrigérateurs commerciaux d'occasion sur \textit{Kijiji} ou \textit{Marketplace Montréal}, récupèrent des fours à sole triphasés de boulangerie provenant de restaurants fermés (raccordés au réseau d'\textit{Hydro-Québec} à $120\,\mathrm{V}/240\,\mathrm{V}$ ou $600\,\mathrm{V}$ à $60\,\mathrm{Hz}$ avant conversion vers le bus interne $48\,\mathrm{V}$~CC TBTS), ramassent des laveuses résidentielles usagées, réaffectent des vélos-cargos électriques à bus CAN verrouillé conçus pour affronter nos hivers montréalais et héritent de fraiseuses CNC de bureau ou d'imprimantes 3D dont les cartes électroniques sont noyées dans une résine époxy noire et verrouillées par \texttt{DRM}. Lorsque le collectif évolue vers les ateliers et terres de Stade~2/3, cette trousse de $12\,\mathrm{W}$ s'élargit vers l'\textbf{Ancrage d'établissement mature \texttt{3x RK3588}} sans réécrire les schémas de Couche~2.
 
 Lors du Dialogue~7 et du Dialogue~8 (\texttt{CCI-6}), le Conseil d'horizon a codifié une loi de conception fondamentale régissant la façon dont La Pile Souveraine modélise cette évolution matérielle~:
 
@@ -30,7 +30,7 @@ Pourquoi le matériel opaque et hostile de Couche~7 coûte-t-il si cher à explo
 \toprule
 \textbf{Classe de pénalité} & \textbf{Couche primaire} & \textbf{Mécanisme cyber-physique} & \textbf{Coût opérationnel et thermodynamique} \\
 \midrule
-\textbf{1. Cales parasitaires de Couche~2} & Couche~2 (\texttt{col-telemetryd}) & Le micrologiciel verrouillé impose des pinces TC ouvrantes externes, des thermistances rubanées, des lecteurs optiques 7 segments et des mandataires locaux d'émulation infonuagique à l'extérieur de l'appareil. & Appel fantôme continu en veille ($\mathtt{parasitic\_shim\_overhead\_mw} \approx 15\,000\text{--}65\,000\,\mathrm{mW}$) plus une inférence thermique ou d'état grossière et déphasée (incertitude $\pm 1\,500\,\mathrm{bp}$). \\
+\textbf{1. Cales externes non invasives de Couche~2} & Couche~2 (\texttt{col-telemetryd}) & Le micrologiciel verrouillé impose des pinces TC ouvrantes externes, des thermistances rubanées, des lecteurs optiques 7 segments et des mandataires locaux d'émulation infonuagique à l'extérieur de l'appareil. & Consommation continue de tare des cales ($\mathtt{shim\_tare\_overhead\_mw} \approx 15\,000\text{--}65\,000\,\mathrm{mW}$) plus une inférence thermique ou d'état grossière et déphasée (incertitude $\pm 1\,500\,\mathrm{bp}$). \\
 \addlinespace[3pt]
 \textbf{2. Blocages secs aveugles en plein lot} & Couche~4 (\texttt{col-execd}) & Le micrologiciel scellé cache les harmoniques de roulements, l'usure des balais et la dérive de résistance des bobines derrière une seule DEL opaque \texttt{ERR\_42}, empêchant tout pronostic sur résidu de Kalman. & Forte probabilité de panne imprévue en plein lot ($\mathtt{unscheduled\_fault\_prob\_bp} \approx 350\,\mathrm{bp}$)~; les arrêts soudains figent la Couche~4 pendant que les horloges de périssabilité du \textit{Garde-Manger} courent vers le gaspillage. \\
 \addlinespace[3pt]
@@ -41,10 +41,10 @@ Pourquoi le matériel opaque et hostile de Couche~7 coûte-t-il si cher à explo
 \end{tabular}
 \end{table}
 
-\section{Ingénierie des cales parasitaires de Couche~2 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
-\label{sec:l2-parasitic-shim-engineering}
+\section{Ingénierie des cales externes non invasives de Couche~2 (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04})}
+\label{sec:l2-external-shim-engineering}
 
-Pour mettre en ligne dès le Jour~0 un appareil de Couche~7 récupéré de Stade~I sans enfreindre le coupe-circuit matériel ni compromettre sa fonction immédiate, la Couche~2 enveloppe la machine boîte noire d'une \textbf{cale parasitaire de Couche~2} non invasive pilotée par un n\oe{}ud de Niveau~3 \texttt{RP2040}/\texttt{RP2350} ou de Niveau~2 \texttt{ESP32-S3} (Figure~\ref{fig:l2-stage1-parasitic-shim}). Chaque trame émise par une telle interface porte explicitement l'étiquette de provenance \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} et une incertitude diagnostique de $\pm 1\,500\,\mathrm{bp}$ ($\pm 15{,}0\,\%$).
+Pour mettre en ligne dès le Jour~0 un appareil de Couche~7 récupéré de Stade~I sans enfreindre le coupe-circuit matériel ni compromettre sa fonction immédiate, la Couche~2 enveloppe la machine boîte noire d'une \textbf{cale externe non invasive de Couche~2} pilotée par un n\oe{}ud de Niveau~3 \texttt{RP2040}/\texttt{RP2350} ou de Niveau~2 \texttt{ESP32-S3} (Figure~\ref{fig:l2-stage1-external-shim}). Chaque trame émise par une telle interface porte explicitement l'étiquette de provenance \texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04} et une incertitude diagnostique de $\pm 1\,500\,\mathrm{bp}$ ($\pm 15{,}0\,\%$).
 
 \begin{figure}[htbp]
 \centering
@@ -66,7 +66,7 @@ Pour mettre en ligne dès le Jour~0 un appareil de Couche~7 récupéré de Stade
     };
 
     \node[shim, right=1.6cm of l7box, minimum width=5.6cm] (pio) {
-        \textbf{Cale parasitaire Niveau 3 RP2040 / ESP32-S3}\\[2pt]
+        \textbf{Cale externe Niveau 3 RP2040 / ESP32-S3}\\[2pt]
         1. Pince TC ouvrante sur cordon CA ($\hat{P}_{\mathrm{mw}}$)\\
         2. Thermistance CTN collée en paroi ($\hat{T}_{\mathrm{skin\_mk}}$)\\
         3. Matrice photodiodes sur DEL 7 seg. (ROC PIO)\\
@@ -86,11 +86,11 @@ Pour mettre en ligne dès le Jour~0 un appareil de Couche~7 récupéré de Stade
     \draw[arr] (pio.east) -- node[above, font=\scriptsize] {\texttt{RS-485} / \texttt{CAN-FD}} (telem.west);
 \end{tikzpicture}%
 }
-\caption{Anatomie d'une cale parasitaire de Couche~2 au Stade~I (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) enveloppant un appareil de Couche~7 à micrologiciel fermé.}
-\label{fig:l2-stage1-parasitic-shim}
+\caption{Anatomie d'une cale externe non invasive de Couche~2 au Stade~I (\texttt{QUALITY\_SCAVENGED\_L7\_SHIM = 0x04}) enveloppant un appareil de Couche~7 à micrologiciel fermé.}
+\label{fig:l2-stage1-external-shim}
 \end{figure}
 
-\subsection{Les cinq canaux matériels d'une cale parasitaire de Stade~I}
+\subsection{Les cinq canaux matériels d'une cale externe de Stade~I}
 
 \begin{enumerate}
     \item \textbf{Inférence d'état non invasive par transformateur de courant ouvrant (TC)~:} Comme les relais de puissance internes de l'appareil ne peuvent pas être interrogés, une pince ampèremétrique ferromagnétique ouvrante (par exemple \texttt{SCT-013-030}) est refermée autour du conducteur d'alimentation CA externe ($60\,\mathrm{Hz}$ sur le réseau $120\,\mathrm{V}/240\,\mathrm{V}$ d'\textit{Hydro-Québec}, conforme aux règles de sécurité du \texttt{CCQ Chapitre V}). En échantillonnant l'enveloppe de courant à $50/60\,\mathrm{Hz}$ à une cadence de $2\,400\,\mathrm{Hz}$, la cale infère des états opérationnels grossiers à partir de plateaux de puissance quantifiés~:
@@ -113,9 +113,9 @@ Pour mettre en ligne dès le Jour~0 un appareil de Couche~7 récupéré de Stade
 \section{Modèle mathématique du surcoût de la cale de Stade~I et des blocages secs aveugles}
 \label{sec:l2-stage1-math-model}
 
-Dans \path{src/stack/shared_stack_runtime.hpp}, \path{src/daemons/col-telemetryd/main.cpp} et \path{src/daemons/col-adversaryd/adversary_engine.hpp}, la friction matérielle du Stade~I est régie par deux structures C++20 déterministes~: la taxe exergétique parasitaire et le générateur de blocage sec aveugle en plein lot (Listing~\ref{lst:l2-stage1-shim-tribute}).
+Dans \path{src/stack/shared_stack_runtime.hpp}, \path{src/daemons/col-telemetryd/main.cpp} et \path{src/daemons/col-adversaryd/adversary_engine.hpp}, la friction matérielle du Stade~I est régie par deux structures C++20 déterministes~: la consommation continue de tare des cales et le générateur de blocage sec aveugle en plein lot (Listing~\ref{lst:l2-stage1-shim-tribute}).
 
-Étant donné un flux de travail par lot d'une durée $\Delta t_{\mathrm{batch\_ms}}$ exécuté sur une machine de Stade~I ayant une puissance active de procédé $P_{\mathrm{active\_mw}}$, une puissance de cale parasitaire et de veille $P_{\mathrm{shim\_mw}} = \mathtt{parasitic\_shim\_overhead\_mw}$ et un Coût de remplacement écologique de Stade~I élevé $\lambda_{\mathrm{ERC,StageI\_uj}}$, l'exergie totale du lot imputée en Couche~3 vaut~:
+Étant donné un flux de travail par lot d'une durée $\Delta t_{\mathrm{batch\_ms}}$ exécuté sur une machine de Stade~I ayant une puissance active de procédé $P_{\mathrm{active\_mw}}$, une consommation continue de tare de la cale $P_{\mathrm{shim\_mw}} = \mathtt{shim\_tare\_overhead\_mw}$ et un Coût de remplacement écologique de Stade~I élevé $\lambda_{\mathrm{ERC,StageI\_uj}}$, l'exergie totale du lot imputée en Couche~3 vaut~:
 \begin{equation}
     E_{\mathrm{total,StageI\_uj}} = \bigl(P_{\mathrm{active\_mw}} + P_{\mathrm{shim\_mw}}\bigr)\cdot \Delta t_{\mathrm{batch\_ms}} + \lambda_{\mathrm{ERC,StageI\_uj}}.
     \label{eq:l2-stage1-total-exergy}
@@ -129,17 +129,17 @@ Pire encore, comme le circuit imprimé scellé masque la dégradation des compos
     \item Puisqu'aucun fichier CAO ou schéma électronique ouvert n'existe encore pour l'unité de Stade~I, la panne escalade à travers les Couches~5 et~6 jusqu'à la Couche~7 (\texttt{col-adversaryd}), émettant un événement \texttt{ScavengedHardwareTributeEvent} qui soustrait de $\Phi_t$ le tribut fiduciaire externe pour pièce de rechange (\texttt{fiat\_tribute\_cents}) et bloque la station pendant $\mathtt{courier\_lead\_time\_ticks}$ ($48\text{--}120\,\mathrm{heures}$).
 \end{enumerate}
 
-\begin{lstlisting}[language=C++,caption={Structures de télémétrie de cale parasitaire de Couche~2 au Stade~I et d'événement d'escalade de tribut en Couche~7 (\texttt{col-telemetryd} et \texttt{col-adversaryd}).},label={lst:l2-stage1-shim-tribute}]
+\begin{lstlisting}[language=C++,caption={Structures de télémétrie de cale externe non invasive de Couche~2 au Stade~I et d'événement d'escalade de tribut en Couche~7 (\texttt{col-telemetryd} et \texttt{col-adversaryd}).},label={lst:l2-stage1-shim-tribute}]
 #pragma once
 #include <cstdint>
 #include <array>
 
 namespace collective::layer2 {
 
-struct Stage1ParasiticShimRegistersV50 {
+struct Stage1ExternalShimRegistersV50 {
     uint32_t appliance_tool_id{0};
     int64_t  inferred_active_power_mw{0};        // Depuis pince TC ouvrante externe (mW)
-    int64_t  parasitic_shim_overhead_mw{45'000}; // 45,0 W taxe fantôme/cale continue (mW)
+    int64_t  shim_tare_overhead_mw{45'000};      // 45,0 W consommation continue de tare (mW)
     int64_t  exterior_skin_temp_mk{293'150};     // Thermistance de surface rubanée (mK)
     int64_t  inferred_core_temp_mk{293'150};     // Estimation compensée du retard (+/- 1500 bp)
     uint32_t thermal_lag_tau_ms{240'000};        // Retard de diffusion thermique de 4 min du châssis

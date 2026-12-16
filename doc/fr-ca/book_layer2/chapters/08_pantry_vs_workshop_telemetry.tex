@@ -6,7 +6,7 @@
 \section{Fondement thermodynamique de la séparation des lentilles de Couche~6 (\texttt{CCI-3}, \texttt{D1}, \texttt{D5})}
 \label{sec:l2-thermodynamic-lens-separation}
 
-Dans la Partie~II (\S2.2) des Directives du Conseil de l'Horizon (\texttt{CCI-3}), le Conseil a établi pourquoi la Couche~6 n'est pas une «~super-application d'inventaire~» monolithique, mais plutôt un démon sémantique local de type HTTP (\texttt{col-commonsd} + \texttt{col-gatewayd}) servant des lentilles d'application distinctes~: \textbf{\textit{Le Garde-Manger}}, \textbf{\textit{L'Atelier}}, \textbf{\textit{La Boulangerie / Le Foyer}} et \textbf{\textit{L'Atelier de Forge du Scénario Zéro}}.
+Dans la Partie~II (\S2.2) des Directives du Conseil de l'Horizon (\texttt{CCI-3}), le Conseil a établi pourquoi la Couche~6 n'est pas une «~super-application d'inventaire~» monolithique, mais plutôt un démon sémantique local de type HTTP (\texttt{col-commonsd} + \texttt{col-gatewayd}) validé par $20$ formes \texttt{SHACL} en monde fermé (\texttt{@vocab: null}) servant plus de $17$ lentilles d'application distinctes (\texttt{17+ Lentilles} en \texttt{v3.6})~: notamment \textbf{\textit{Le Garde-Manger}}, \textbf{\textit{L'Atelier}}, \textbf{\textit{La Boulangerie / Le Foyer}}, \textbf{\textit{L'Atelier de Forge du Scénario Zéro}}, ainsi que les lentilles spécialisées \textbf{\textit{Circuitbench}}, \textbf{\textit{Powerbench}}, \textbf{\textit{Cellbench}}, \textbf{\textit{Chembench}}, \textbf{\textit{Materia Medica}}, \textbf{\textit{Atrium}}, \textbf{\textit{Wellcraft}}, \textbf{\textit{Inner Eye}}, \textbf{\textit{Waystation}}, \textbf{\textit{Peaceway}}, \textbf{\textit{Harborline}} et \textbf{\textit{Joy of Creating}}.
 
 Cette séparation en Couche~6 n'est pas une coquetterie d'ergonomie~; elle reflète trois régimes physiques et métrologiques fondamentalement incompatibles en Couche~1 et en Couche~2~:
 \begin{enumerate}
@@ -142,3 +142,13 @@ struct BakeryShelfClearanceRegistersV50 {
 
 } // namespace collective::layer2
 \end{lstlisting}
+
+\section{Limites strictes de rétention en \texttt{v3.6}~: assainissement, priorité trophique et traçabilité clinique}
+
+Trois frontières épistémiques supplémentaires gouvernent la télémétrie entre lentilles en version \texttt{v3.6}~:
+
+\begin{itemize}
+    \item \textbf{Dépistage limité exclusivement aux pathogènes et toxines (\texttt{Scénarios Zêta, Gamma, Chi})~:} Au sein des flux d'assainissement et d'hygiène hydrique ou hospitalière, les capteurs moléculaires et biologiques ne publient dans le registre que la détection de pathogènes et de toxines (conformité \texttt{0~mg} et seuils biologiques). Toute inférence d'identité humaine, de biomarqueurs hormonaux, pharmacologiques ou génétiques d'hôtes humains est exclue à la source par l'absence même de capteurs et de champs de schéma compatibles.
+    \item \textbf{Priorité trophique alimentaire de \textit{Chembench}~:} Lorsque les flux de réactifs chimiques et biologiques de \textit{Chembench} entrent en concurrence de ressources avec la fermentation de base, la culture alimentaire ou l'assainissement hydrique du \textit{Garde-Manger}, le démon \texttt{col-commonsd} applique une priorité trophique stricte en faveur de la sécurité alimentaire et hydrique avant toute synthèse secondaire.
+    \item \textbf{Garde clinique \textit{Wellcraft} $\rightarrow$ \textit{Inner Eye} confinée en $R_0$~:} Les dossiers de soins communautaires (\textit{Wellcraft}) et de santé mentale ou de rétablissement (\textit{Inner Eye}) forment une chaîne de garde souveraine confinée strictement au niveau $R_0$ et à la grappe de soins locale ($k \ge 5$, aucune sortie vers $R_2$ ni vers des tiers). Le basculement d'un patient entre soins somatiques et soutien thérapeutique s'effectue par jeton de garde matériel local, sans agrégation démographique dans le grand livre commun.
+\end{itemize}

@@ -75,13 +75,13 @@ Parce que la puissance rétrodiffusée reçue décroît selon la quatrième puis
 
 \subsection{3. Correction de \texttt{col-meshd}~: \texttt{FlowContractV50} entier et commérage DTN des bibliothèques souveraines}
 
-Comme établi à la Partie~I (\S1.3.E.3) et à la Partie~V (\S5.11.2) des Directives du Conseil de l'Horizon, \path{src/daemons/col-meshd/main.cpp} requiert deux mises à niveau précises en v3.2 (Listage~\ref{lst:l2-col-meshd-v50})~:
+Comme établi à la Partie~I (\S1.3.E.3) et à la Partie~V (\S5.11.2) des Directives du Conseil de l'Horizon, \path{src/daemons/col-meshd/main.cpp} intègre les deux mises à niveau canoniques de la base zéro-flottant (\texttt{v3.6}) illustrées au Listage~\ref{lst:l2-col-meshd-v50}~:
 \begin{enumerate}
     \item \textbf{Éradication de \texttt{double rate\_per\_tick} dans \texttt{FlowContract}~:} Remplacer l'ancien débit en virgule flottante IEEE-754 par des entiers canoniques de 64~bits en microjoules par battement (\texttt{int64\_t rate\_uj\_per\_tick}) et en milligrammes ou millilitres par battement.
     \item \textbf{Propagation par commérage DTN des trois bibliothèques souveraines et de \texttt{thermodynamicProof}~:} Sur fibre optique OS2, Wi-Fi HaLow $802.11\mathrm{ah}$, LoRa et briques de données \textit{sneakernet} de réseautage tolérant aux délais (\texttt{DTN}) transportées par les triporteurs cargo du Scénario~Bêta \parencite{fall2003,shapiro2011crdt}, \texttt{col-meshd} réplique les deltas adressés par le contenu des trois \textbf{Bibliothèques souveraines} (\textit{Graphe ontologique}, \textit{Registre d'orchestration} et fiches de \textit{Ligne de base physique} \texttt{collective:thermodynamicProof}) ainsi que les requêtes fédérées d'arrêt dur de contrainte réelle de niveau~3 destinées à \texttt{col-swarmd}.
 \end{enumerate}
 
-\begin{lstlisting}[language=C++,caption={Structure sans flottant \texttt{FlowContractV50} et enveloppe de commérage DTN des bibliothèques souveraines dans \texttt{col-meshd} (remédiation v3.2 de \texttt{src/daemons/col-meshd/main.cpp}).},label={lst:l2-col-meshd-v50}]
+\begin{lstlisting}[language=C++,caption={Structure sans flottant \texttt{FlowContractV50} et enveloppe de commérage DTN des bibliothèques souveraines dans \texttt{col-meshd} (base \texttt{v3.6} de \texttt{src/daemons/col-meshd/main.cpp}).},label={lst:l2-col-meshd-v50}]
 #pragma once
 #include <cstdint>
 #include <array>
@@ -130,3 +130,13 @@ static_assert(sizeof(SovereignLibraryGossipFrameV50) == 64,
 
 } // namespace collective::layer2::mesh
 \end{lstlisting}
+
+\section{Effacement cryptographique \texttt{Rho}, refuge transitoire \textit{Waystation} et gouvernance \texttt{BIOME-12} (\texttt{v3.6})}
+
+Au-delà de la couche de transport DTN, la version \texttt{v3.6} durcit trois mécanismes de souveraineté matérielle et réticulaire~:
+
+\begin{itemize}
+    \item \textbf{Effacement des clés \texttt{NVRAM} en $5\,\mathrm{ms}$ et vérification thermodynamique croisée (\texttt{Scénario Rho})~:} En cas de détection d'altération physique sur le boîtier du nœud ou de déclenchement du circuit d'urgence cryptographique, la porte matérielle court-circuite l'alimentation de sauvegarde par supercondensateur de la mémoire vive non volatile (\texttt{NVRAM} sur batterie), garantissant la mise à zéro intégrale des clés privées \texttt{Ed25519} en $\le 5\,\mathrm{ms}$. Parallèlement, la télémétrie réseau croise les relevés de puissance, de température et de débit via une vérification thermodynamique croisée~: un capteur compromis annonçant une baisse de production qui contredit le bilan enthalpique des capteurs voisins est immédiatement signalé et mis en quarantaine.
+    \item \textbf{Roulement éphémère \textit{Waystation} ($\le 48\,\mathrm{h}$) et zéro donnée migratoire~:} Les nœuds d'accueil pour personnes déplacées ou voyageurs exploitant la lentille \textbf{\textit{Waystation}} limitent les clés de session transitoires à une fenêtre de roulement automatique $\le 48\,\mathrm{h}$ sans persistance d'historique d'itinéraire, tout en appliquant un invariant matériel strict de $0\,\mathrm{octet}$ pour tout document d'identité civique ou statut d'immigration.
+    \item \textbf{Verrouillage réticulaire sans sortie pour \texttt{BIOME-12} (\texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY})~:} Pour les territoires des Premières Nations et peuples autochtones de \texttt{BIOME-12}, l'anneau réticulaire refuse structurellement tout routage sortant non autorisé~: aucune télémétrie écologique ou culturelle ne quitte l'anneau $R_0$ local sans signature cryptographique explicite de consentement libre, préalable et éclairé (\texttt{FPIC\_ANCESTRAL\_OPT\_IN\_ONLY}).
+\end{itemize}
